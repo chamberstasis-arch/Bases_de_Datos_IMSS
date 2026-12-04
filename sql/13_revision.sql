@@ -16,10 +16,6 @@ CREATE FUNCTION public.fn_revisar_reglas() RETURNS TABLE (regla text, violacione
 SELECT 'Órgano OOAD y UMAE a la vez', count(*)
   FROM organizacion.ooad o JOIN organizacion.umae u USING (organo_id)
 UNION ALL
-SELECT 'Consultorio con un área de otra unidad', count(*)
-  FROM organizacion.consultorio c JOIN organizacion.area_unidad a ON a.area_unidad_id = c.area_unidad_id
- WHERE a.unidad_medica_id <> c.unidad_medica_id
-UNION ALL
 SELECT 'Derechohabiente sin subtipo', count(*)
   FROM derechohabiencia.derechohabiente d
  WHERE NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado x WHERE x.derechohabiente_id = d.derechohabiente_id)
@@ -58,15 +54,17 @@ SELECT 'Solicitud recibida en un área de otra categoría', count(*)
   JOIN organizacion.area_medica m ON m.area_medica_id = a.area_medica_id
  WHERE m.categoria <> s.tipo_solicitud
 UNION ALL
-SELECT 'Detalle de solicitud de otro tipo, área o unidad, o liberado por quien no puede', count(*)
+SELECT 'Detalle de solicitud de otro tipo, área o unidad, o realizado o liberado por quien no puede', count(*)
   FROM laboratorio.detalle_solicitud d
   JOIN laboratorio.estudio e ON e.estudio_id = d.estudio_id
   JOIN laboratorio.solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
   JOIN organizacion.area_unidad ar ON ar.area_unidad_id = s.area_unidad_id
   JOIN organizacion.area_unidad ad ON ad.area_unidad_id = d.area_unidad_id
   LEFT JOIN personal.empleado l ON l.empleado_id = d.empleado_libera_id
+  LEFT JOIN personal.empleado z ON z.empleado_id = d.empleado_realiza_id
  WHERE e.tipo <> s.tipo_solicitud OR ad.area_medica_id <> e.area_medica_id OR ad.unidad_medica_id <> ar.unidad_medica_id
     OR (d.empleado_libera_id IS NOT NULL AND l.puesto NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico'))
+    OR (d.empleado_realiza_id IS NOT NULL AND z.puesto NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico'))
 UNION ALL
 SELECT 'Subtipo de detalle que no corresponde al tipo del estudio', count(*)
   FROM (SELECT detalle_solicitud_id, 'laboratorio' AS esperado FROM laboratorio.detalle_laboratorio
@@ -169,6 +167,10 @@ SELECT 'Llaves: secuencia por debajo del mayor ID de su tabla (el siguiente INSE
  WHERE d.classid = 'pg_class'::regclass AND d.refclassid = 'pg_class'::regclass AND d.deptype = 'a'
    AND (xpath('/row/m/text()', query_to_xml(format('SELECT max(%I) AS m FROM %s', a.attname, d.refobjid::regclass),
                                             false, true, '')))[1]::text::bigint > coalesce(q.last_value, 0)
+UNION ALL
+SELECT 'Llaves: número de consultorio repetido en la misma unidad médica', count(*)
+  FROM (SELECT a.unidad_medica_id, k.numero FROM organizacion.consultorio k JOIN organizacion.area_unidad a USING (area_unidad_id)
+         GROUP BY a.unidad_medica_id, k.numero HAVING count(*) > 1) x
 -- ---- Derechohabiencia
 UNION ALL
 SELECT 'Abre (1:1): derechohabiente sin expediente', count(*)
@@ -252,11 +254,11 @@ SELECT 'Arroja: estudio de laboratorio liberado al que le faltan resultados de s
   JOIN (SELECT estudio_id, count(*) AS n FROM laboratorio.detalle_estudio GROUP BY estudio_id) e USING (estudio_id)
   LEFT JOIN (SELECT detalle_solicitud_id, count(*) AS n FROM laboratorio.resultado GROUP BY detalle_solicitud_id) r
        USING (detalle_solicitud_id)
- WHERE d.fecha_hora_resultado IS NOT NULL AND coalesce(r.n, 0) < e.n
+ WHERE d.fecha_hora_validacion IS NOT NULL AND coalesce(r.n, 0) < e.n
 UNION ALL
 SELECT 'Arroja: resultado de un estudio que no se ha liberado', count(*)
   FROM laboratorio.detalle_solicitud d
- WHERE d.fecha_hora_resultado IS NULL
+ WHERE d.fecha_hora_validacion IS NULL
    AND EXISTS (SELECT 1 FROM laboratorio.resultado r WHERE r.detalle_solicitud_id = d.detalle_solicitud_id)
 -- ---- Hospitalización
 UNION ALL
@@ -433,20 +435,25 @@ SELECT 'Receta surtida sin piezas entregadas, o no surtida con piezas', count(*)
   FROM farmacia.receta r
  WHERE (r.farmacia_id IS NOT NULL) <> EXISTS (SELECT 1 FROM farmacia.detalle_receta d WHERE d.receta_id = r.receta_id AND d.cantidad_surtida > 0)
 UNION ALL
-SELECT 'Estudio con fecha de resultado sin quién lo liberó (o al revés), o de gabinete liberado sin interpretación', count(*)
-  FROM laboratorio.detalle_solicitud d
-  LEFT JOIN laboratorio.detalle_gabinete g USING (detalle_solicitud_id)
- WHERE (d.fecha_hora_resultado IS NULL) <> (d.empleado_libera_id IS NULL)
-    OR (g.detalle_solicitud_id IS NOT NULL AND (d.fecha_hora_resultado IS NULL) <> (g.interpretacion IS NULL))
+SELECT 'Estudio de gabinete validado sin interpretación, o interpretado sin validar', count(*)
+  FROM laboratorio.detalle_solicitud d JOIN laboratorio.detalle_gabinete g USING (detalle_solicitud_id)
+ WHERE (d.fecha_hora_validacion IS NULL) <> (g.interpretacion IS NULL)
 UNION ALL
-SELECT 'Solicitud completada con estudios sin liberar, o no completada con estudios liberados', count(*)
+SELECT 'Estudio realizado antes de que se admitiera su solicitud', count(*)
+  FROM laboratorio.detalle_solicitud d JOIN laboratorio.solicitud_estudio s USING (solicitud_estudio_id)
+ WHERE d.fecha_hora_realizacion < s.fecha_hora_admision
+UNION ALL
+-- solicitada o cancelada: sin admitir y nada realizado · recibida: admitida, nada realizado
+-- en_proceso: algo realizado y no todo entregado · completada: todos sus estudios entregados
+SELECT 'Solicitud cuyo estado no corresponde a la admisión y al avance de sus estudios', count(*)
   FROM laboratorio.solicitud_estudio s
- WHERE (s.estado = 'completada'
-        AND EXISTS (SELECT 1 FROM laboratorio.detalle_solicitud d
-                     WHERE d.solicitud_estudio_id = s.solicitud_estudio_id AND d.fecha_hora_resultado IS NULL))
-    OR (s.estado <> 'completada'
-        AND EXISTS (SELECT 1 FROM laboratorio.detalle_solicitud d
-                     WHERE d.solicitud_estudio_id = s.solicitud_estudio_id AND d.fecha_hora_resultado IS NOT NULL))
+  JOIN (SELECT solicitud_estudio_id, count(*) AS n, count(fecha_hora_realizacion) AS realizados,
+               count(fecha_hora_entrega) AS entregados
+          FROM laboratorio.detalle_solicitud GROUP BY solicitud_estudio_id) d USING (solicitud_estudio_id)
+ WHERE (s.fecha_hora_admision IS NULL) <> (s.estado IN ('solicitada', 'cancelada'))
+    OR CASE s.estado WHEN 'completada' THEN d.entregados < d.n
+                     WHEN 'en_proceso' THEN d.realizados = 0 OR d.entregados = d.n
+                     ELSE d.realizados > 0 END
 -- ---- Hospitalización
 UNION ALL
 SELECT 'Cama ocupada sin paciente (o al revés)', count(*)
@@ -496,13 +503,15 @@ SELECT 'Receta surtida en la farmacia de otra unidad que la de su cita', count(*
   JOIN organizacion.area_unidad a ON a.area_unidad_id = c.area_unidad_id
  WHERE f.unidad_medica_id <> a.unidad_medica_id
 UNION ALL
-SELECT 'Solicitud capturada, o estudio liberado, por personal de otra unidad', count(*)
+SELECT 'Solicitud capturada, o estudio realizado o liberado, por personal de otra unidad', count(*)
   FROM laboratorio.solicitud_estudio s
   JOIN organizacion.area_unidad ar ON ar.area_unidad_id = s.area_unidad_id
   JOIN (SELECT solicitud_estudio_id, empleado_captura_id AS empleado_id FROM laboratorio.solicitud_estudio
          WHERE empleado_captura_id IS NOT NULL
         UNION ALL
-        SELECT solicitud_estudio_id, empleado_libera_id FROM laboratorio.detalle_solicitud WHERE empleado_libera_id IS NOT NULL) x
+        SELECT solicitud_estudio_id, empleado_libera_id FROM laboratorio.detalle_solicitud WHERE empleado_libera_id IS NOT NULL
+        UNION ALL
+        SELECT solicitud_estudio_id, empleado_realiza_id FROM laboratorio.detalle_solicitud WHERE empleado_realiza_id IS NOT NULL) x
        USING (solicitud_estudio_id)
   JOIN personal.empleado e ON e.empleado_id = x.empleado_id
   JOIN organizacion.area_unidad ae ON ae.area_unidad_id = e.area_unidad_id

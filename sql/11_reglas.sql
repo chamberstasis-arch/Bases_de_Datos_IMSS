@@ -26,17 +26,6 @@ CREATE TRIGGER tg_disjunto BEFORE INSERT OR UPDATE ON organizacion.ooad
 CREATE TRIGGER tg_disjunto BEFORE INSERT OR UPDATE ON organizacion.umae
     FOR EACH ROW EXECUTE FUNCTION organizacion.fn_organo_disjunto();
 
-CREATE FUNCTION organizacion.fn_consultorio_area() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM organizacion.area_unidad
-                    WHERE area_unidad_id = NEW.area_unidad_id AND unidad_medica_id = NEW.unidad_medica_id) THEN
-        PERFORM public.fn_rechazar('El área del consultorio debe ser de la misma unidad médica');
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_area BEFORE INSERT OR UPDATE ON organizacion.consultorio
-    FOR EACH ROW EXECUTE FUNCTION organizacion.fn_consultorio_area();
-
 -- ---------------------------------------------------------------- Derechohabiencia
 CREATE FUNCTION derechohabiencia.fn_con_subtipo() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -156,6 +145,10 @@ BEGIN
     IF NEW.empleado_libera_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM personal.empleado
             WHERE empleado_id = NEW.empleado_libera_id AND puesto IN ('laboratorista', 'tecnico_radiologo', 'quimico')) THEN
         PERFORM public.fn_rechazar('Libera un laboratorista, técnico radiólogo o químico');
+    END IF;
+    IF NEW.empleado_realiza_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM personal.empleado
+            WHERE empleado_id = NEW.empleado_realiza_id AND puesto IN ('laboratorista', 'tecnico_radiologo', 'quimico')) THEN
+        PERFORM public.fn_rechazar('Realiza el estudio un laboratorista, técnico radiólogo o químico');
     END IF;
     RETURN NEW;
 END $$;

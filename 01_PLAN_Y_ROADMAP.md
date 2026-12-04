@@ -7,8 +7,10 @@
 | Generadores de CSV | adaptados a v15 | ✅ |
 | Zip de catálogos v15 | carga directa y análisis de campo (`ANALISIS_CATALOGOS_v15.md`) | ✅ |
 | Datos ficticios 2000–2026 | consistentes entre módulos; 22 consultas de ejemplo (`sql/32`) | ✅ |
-| Datos a escala | 1,000,000 de derechohabientes de 1 a 99 años, 46 millones de filas, coherencia clínica, plantilla `datos/plantilla.py` | ✅ |
-| Dos cargas | básica (5,000, versionada, fila por fila con todo activo, `sql/21`) y masiva (1,000,000, `sql/22` + `sql/14`); ambas exigen las 80 reglas de disparadores, cardinalidad y coherencia (`sql/13_revision.sql`) antes del COMMIT | ✅ |
+| Datos a escala | 1,000,000 de derechohabientes de 1 a 99 años, 45.5 millones de filas, coherencia clínica, plantilla `datos/plantilla.py` | ✅ |
+| Dos cargas | básica (5,000, versionada, fila por fila con todo activo, `sql/21`) y masiva (1,000,000, `sql/22` + `sql/14`); ambas exigen las 81 reglas de disparadores, cardinalidad y coherencia (`sql/13_revision.sql`) antes del COMMIT | ✅ |
+| Relacional actualizado | base 1:1 con el relacional del 4 de diciembre: 54 tablas, sin las de teléfonos y contactos (`REPORTE_RELACIONAL_v15.md`) | ✅ |
+| Ramas | `main` (pruebas, carga básica, sin zip) y `proyecto-completo` (zip y el millón) | ✅ |
 | Automatización | `construir.py` | ✅ |
 | Revisión | `ARQUITECTURA_v15.md` §5 | ⏳ |
 | Prueba en DBeaver | `sql/dbeaver/`, pasos en `EJECUCION.md` | ⏳ |

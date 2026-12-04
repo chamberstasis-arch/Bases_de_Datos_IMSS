@@ -23,16 +23,11 @@ CREATE TABLE personal.empleado (
                         ('base', 'confianza', 'eventual', 'sustituto', 'residente')),
     cedula_profesional  VARCHAR(10) CONSTRAINT uq_empleado_cedula_profesional UNIQUE,
     cedula_especialidad VARCHAR(10) CONSTRAINT uq_empleado_cedula_especialidad UNIQUE,
+    telefono            VARCHAR(15)  CONSTRAINT ck_empleado_telefono CHECK (telefono ~ '^[0-9]{10}$'),
+    correo_electronico  VARCHAR(100) CONSTRAINT ck_empleado_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
     CONSTRAINT ck_empleado_medico_con_cedula CHECK (puesto <> 'medico' OR cedula_profesional IS NOT NULL),
     CONSTRAINT ck_empleado_especialidad_con_cedula CHECK (especialidad_id IS NULL OR cedula_especialidad IS NOT NULL)
 );
 COMMENT ON TABLE personal.empleado IS '[ENTIDAD]';
 CREATE INDEX ix_empleado_area_unidad_id ON personal.empleado (area_unidad_id);
 CREATE INDEX ix_empleado_especialidad_id ON personal.empleado (especialidad_id);
-
-CREATE TABLE personal.telefono_empleado (
-    empleado_id INTEGER     CONSTRAINT fk_telefono_empleado_empleado REFERENCES personal.empleado ON DELETE CASCADE,
-    telefono    VARCHAR(15) CONSTRAINT ck_telefono_empleado_telefono CHECK (telefono ~ '^[0-9]{10}$'),
-    CONSTRAINT pk_telefono_empleado PRIMARY KEY (empleado_id, telefono)
-);
-COMMENT ON TABLE personal.telefono_empleado IS '[MULTIVALUADO] Empleado.telefono';

@@ -9,10 +9,20 @@ Diseño y construcción de una base de datos sobre el IMSS: E-R → modelo relac
 
 ## Cómo va (4 de diciembre de 2026)
 
-La base sigue el relacional **v15** (`IMSS_relacional_v15.drawio`) y carga el zip de catálogos v15
-(`Catalogos_BD_IMSS_v15-*.zip`). Todo se construye y comprueba con un comando: `python3 construir.py --temporal`
-(carga masiva, un millón de derechohabientes) o `python3 construir.py --temporal --carga basica` (5,000, en segundos).
-Guía completa en [`EJECUCION.md`](EJECUCION.md).
+La base es **1:1 con el relacional v15** (`IMSS_relacional_v15.drawio`, revisado el 4 de diciembre: 54 tablas,
+sin las de teléfonos y contactos) y carga los catálogos del zip v15. Todo se construye y comprueba con un comando:
+`python3 construir.py --temporal`. Guía completa en [`EJECUCION.md`](EJECUCION.md).
+
+### Ramas
+
+| Rama | Para qué | Trae | Carga por omisión |
+|---|---|---|---|
+| `main` | probar | todo, menos el zip de catálogos; la carga básica ya generada | básica: 5,000 derechohabientes, en segundos |
+| `proyecto-completo` | el proyecto real | lo de `main` más el zip de catálogos v15 y la huella del millón | masiva: 1,000,000, que se genera idéntica (unos 10 minutos) |
+
+Las dos tienen la misma estructura, las mismas reglas y los mismos catálogos ya convertidos (`datos/csv_zip/`).
+La masiva no se sube como CSV (son 4 GB): se genera con el zip y `construir.py` comprueba, archivo por archivo, que
+salió igual a la de referencia (`datos/csv_masiva.sha256`).
 
 | Entregable | Fecha planeada | Estado | Nota |
 |---|---|---|---|
@@ -20,8 +30,8 @@ Guía completa en [`EJECUCION.md`](EJECUCION.md).
 | Investigación de campo | 23 nov | 🟡 | formatos transcritos |
 | Modelo relacional | 26 nov | ✅ | v15; arquitectura en [`ARQUITECTURA_v15.md`](ARQUITECTURA_v15.md) |
 | Diccionario de datos | 26 nov | 🟡 | falta el documento |
-| Script | 29 nov | ✅ | `sql/`, igual al diagrama salvo 2 desviaciones declaradas |
-| Carga de datos | 29 nov | ✅ | dos cargas: básica (5,000 derechohabientes, en git) y masiva (1,000,000, 46.3 millones de filas); ninguna confirma datos que violen llaves, cardinalidades o reglas; 83 comprobaciones en 0 |
+| Script | 29 nov | ✅ | `sql/`, igual al relacional salvo 2 desviaciones declaradas |
+| Carga de datos | 29 nov | ✅ | dos cargas: básica (5,000 derechohabientes, en git) y masiva (1,000,000, 45.5 millones de filas); ninguna confirma datos que violen llaves, cardinalidades o reglas; 84 comprobaciones en 0 |
 | Prueba en DBeaver | — | ⏳ | la base se construye con `construir.py` y DBeaver se conecta a ella; scripts en `sql/dbeaver/` |
 | Interfaz y conexión desde un lenguaje anfitrión | 30 nov | ❌ | sin empezar |
 | CRUD | 1 dic | ❌ | sin empezar |
@@ -36,16 +46,16 @@ Guía completa en [`EJECUCION.md`](EJECUCION.md).
 
 - Python 3, solo biblioteca estándar.
 - PostgreSQL 15 o posterior con `btree_gist` (paquete *contrib*). Probado en 18.
-- Para la carga masiva y el análisis de campo: el zip `Catalogos_BD_IMSS_v15-*.zip` en la raíz. No se versiona;
-  pídelo al equipo. La carga básica no lo necesita.
+- Para la carga masiva y el análisis de campo: el zip `Catalogos_BD_IMSS_v15-*.zip` en la raíz. Viene en la rama
+  `proyecto-completo`, no en `main`. La carga básica no lo necesita.
 
 ### Construir y comprobar (desde la carpeta raíz)
 
 | Quiero… | Comando | Tiempo |
 |---|---|---|
-| Probar todo con 5,000 derechohabientes, sin tocar mi servidor | `python3 construir.py --temporal --carga basica` | 15 s |
-| Probar todo con 1,000,000, sin tocar mi servidor | `python3 construir.py --temporal` | 10 min |
-| Crear la base `imss` en mi servidor (básica o masiva) | `python3 construir.py --carga basica` · `python3 construir.py` | |
+| Probar todo, sin tocar mi servidor (básica en `main`, masiva en `proyecto-completo`) | `python3 construir.py --temporal` | 15 s · 10 min |
+| Elegir la carga | agrega `--carga basica` o `--carga masiva` (la masiva necesita el zip) | |
+| Crear la base `imss` en mi servidor | `python3 construir.py` | |
 | Rehacerla si ya existe | agrega `--recrear` | |
 | Otro volumen | agrega `--derechohabientes 50000` | |
 | Usar los CSV que ya tengo | agrega `--sin-regenerar` | |
@@ -61,8 +71,8 @@ borra al terminar. La masiva necesita unos 4 GB para CSV y 8 GB para la base.
 2. crea la estructura;
 3. la compara con el `.drawio`;
 4. carga los datos y exige las reglas;
-5. verifica: `sql/30`, 83 comprobaciones en 0;
-6. prueba que se rechacen datos inválidos: `sql/31`, 39 casos;
+5. verifica: `sql/30`, 84 comprobaciones en 0;
+6. prueba que se rechacen datos inválidos: `sql/31`, 46 casos;
 7. corre las consultas de ejemplo y regenera el diagrama.
 
 ### Sin `construir.py`
@@ -100,13 +110,14 @@ SELECT public.fn_exigir_reglas();                                       -- error
 | Mensaje o síntoma | Qué hacer |
 |---|---|
 | `La base «imss» ya existe` | agrega `--recrear`, o usa `--base otro_nombre` |
-| `No hay datos de la carga masiva` | falta el zip: consíguelo o usa `--carga basica` |
+| `No hay datos de la carga masiva` | falta el zip: cámbiate a la rama `proyecto-completo` o usa `--carga basica` |
 | `extension "btree_gist" is not available` | instala los paquetes *contrib* de PostgreSQL |
 | `Los datos violan reglas del modelo: …` | la carga no guardó nada; el mensaje dice qué regla y cuántas filas |
 | Después del 31 de julio de 2027 falla «Estatus del derechohabiente distinto de su derecho calculado» | regenera con otra fecha de corte (`HOY` en `datos/generar_datos_inventados.py`) |
 
-Más detalle, qué hace cada paso y dónde cambiar cada cosa: [`EJECUCION.md`](EJECUCION.md). Auditoría y pruebas
-de las cargas: [`REPORTE_CARGAS_v15.md`](REPORTE_CARGAS_v15.md).
+Más detalle, qué hace cada paso y dónde cambiar cada cosa: [`EJECUCION.md`](EJECUCION.md). Revisión contra el
+relacional, pruebas y auditoría: [`REPORTE_RELACIONAL_v15.md`](REPORTE_RELACIONAL_v15.md) (y, de las dos cargas,
+[`REPORTE_CARGAS_v15.md`](REPORTE_CARGAS_v15.md)).
 
 ---
 
@@ -114,17 +125,17 @@ de las cargas: [`REPORTE_CARGAS_v15.md`](REPORTE_CARGAS_v15.md).
 
 | Módulo (esquema) | Tablas |
 |---|---|
-| `organizacion` | 12 |
 | `laboratorio` | 9 |
-| `derechohabiencia` | 7 |
+| `organizacion` | 9 |
 | `expediente` | 7 |
-| `afiliacion` | 5 |
+| `derechohabiencia` | 6 |
 | `farmacia` | 5 |
 | `hospitalizacion` | 5 |
+| `afiliacion` | 4 |
 | `incapacidad` | 4 |
 | `consulta` | 3 |
-| `personal` | 3 |
-| **Total** | **60** (333 columnas, 81 llaves foráneas) |
+| `personal` | 2 |
+| **Total** | **54** (330 columnas, 75 llaves foráneas) |
 
 ![Tablas puente](relacional/png/01_tablas_puente.png)
 
@@ -137,15 +148,15 @@ en texto: [`relacional/ESQUEMA_RELACIONAL.md`](relacional/ESQUEMA_RELACIONAL.md)
 
 | Origen | Qué trae | Filas |
 |---|---|---|
-| Zip de catálogos v15 | 21 catálogos: unidades, áreas por unidad, estudios, patrones, registros patronales, medicamentos… | 33,269 |
-| Datos ficticios, carga básica | 5,000 derechohabientes con sus afiliaciones, citas, notas, recetas, estudios, hospitalizaciones e incapacidades de 2000 a 2026 | 301,517 |
-| Datos ficticios, carga masiva | lo mismo para 1,000,000 de derechohabientes | 46,341,247 |
+| Zip de catálogos v15 | 21 catálogos: unidades, áreas por unidad, estudios, patrones, registros patronales, medicamentos… | 31,255 |
+| Datos ficticios, carga básica | 5,000 derechohabientes con sus afiliaciones, citas, notas, recetas, estudios, hospitalizaciones e incapacidades de 2000 a 2026 | 294,568 |
+| Datos ficticios, carga masiva | lo mismo para 1,000,000 de derechohabientes | 45,492,633 |
 
 El análisis de campo del zip (qué cambió, qué alteró Excel, perfil de cada columna) está en
 [`ANALISIS_CATALOGOS_v15.md`](ANALISIS_CATALOGOS_v15.md) y en `ARQUITECTURA_v15.md` §4.
 
 Lo inventado se reconoce a simple vista: CURP con entidad `XX`, NSS de la subdelegación `00`, folios `FIC-`,
-teléfonos `000`. La carga masiva tiene **1,000,000 de derechohabientes de 1 a 99 años** repartidos en los 32 estados, con
+teléfonos `000`, correos en los dominios reservados `example.com`, `.net` y `.org`. La carga masiva tiene **1,000,000 de derechohabientes de 1 a 99 años** repartidos en los 32 estados, con
 **5.3 millones de citas** (de unas 116,000 en 2000 a 263,000 en 2025), 5.7 millones de notas médicas,
 2.4 millones de recetas y 800,000 solicitudes de estudios. Los valores salen de una plantilla amplia
 ([`datos/plantilla.py`](datos/plantilla.py): nombres por generación, 435 apellidos, 120 puestos, 24 padecimientos
@@ -168,11 +179,11 @@ completos distintos y 1.3 millones de textos de síntomas distintos. Los datos s
 | Cómo inserta | fila por fila con todo activo: llaves, `UNIQUE`, `CHECK`, llaves foráneas y disparadores | como `pg_restore`: sin llaves foráneas ni índices secundarios mientras copia; llaves primarias y `UNIQUE` siguen activos, y al final repone y revisa todo |
 | `construir.py --temporal` | 15 segundos | 10 minutos |
 
-Las dos exigen, antes de confirmar, 80 reglas en bloque (`sql/13_revision.sql`):
+Las dos exigen, antes de confirmar, 81 reglas en bloque (`sql/13_revision.sql`):
 
-- las 27 de los disparadores;
-- 22 de llaves y cardinalidades del E-R;
-- 31 de coherencia entre módulos.
+- las 26 de los disparadores;
+- 23 de llaves y cardinalidades del E-R;
+- 32 de coherencia entre módulos.
 
 Por ejemplo: un expediente por derechohabiente, y ninguno sin él; toda receta con medicamentos; toda estancia
 cubierta por camas del ingreso al egreso, sin huecos; quien está dado de baja no tiene nada abierto. Si un dato
@@ -190,12 +201,14 @@ año, médicos de un consultorio a lo largo del tiempo… Fecha de corte: 2 de d
 | Ruta | Contenido |
 |---|---|
 | `construir.py`, `EJECUCION.md` | construcción automática y guía |
+| `REPORTE_RELACIONAL_v15.md` | revisión contra el relacional actualizado (tablas de más), pruebas y auditoría |
 | `REPORTE_CARGAS_v15.md` | pruebas y auditoría de las dos cargas (llaves, cardinalidad, reglas) |
 | `IMSS_relacional_v15.drawio` | **modelo vigente** |
 | `ARQUITECTURA_v15.md` | arquitectura, contraste con v13, zip de catálogos, desviaciones y pendientes |
 | `ANALISIS_CATALOGOS_v15.md` | análisis de campo del zip de catálogos (generado) |
 | `sql/` | estructura (`00–12`), revisión de reglas (`13`), funciones de carga masiva (`14`), cargas (`20` zip, `21` básica, `22` masiva), verificación (`30`, `31`), consultas de ejemplo (`32`) y `dbeaver/` (generado) |
-| `datos/` | generadores y su plantilla (`plantilla.py`), comprobación contra el diagrama, análisis de campo, CSV del zip, `ajustes_zip.csv` y la carga básica (`csv_basica/`); la masiva (≈4 GB) se genera y no se versiona |
+| `datos/` | generadores y su plantilla (`plantilla.py`), comprobación contra el diagrama, análisis de campo, CSV del zip, `ajustes_zip.csv` y la carga básica (`csv_basica/`); la masiva (≈4 GB) se genera y no se versiona (en `proyecto-completo`, su huella `csv_masiva.sha256`) |
+| `auditoria/` | ataques a las reglas, conteos de incoherencias y prueba de mutación y concurrencia |
 | `relacional/` | diagrama generado leyendo la base |
 | `01_PLAN_Y_ROADMAP.md` | plan |
 | `Legacy/` | versiones y documentos anteriores: `v13/` (E-R y contexto), `zip_anterior/` (zip, cobertura y CLUES) |
@@ -205,7 +218,7 @@ año, médicos de un consultorio a lo largo del tiempo… Fecha de corte: 2 de d
 | Se queda fuera | Motivo |
 |---|---|
 | Formatos originales llenados | datos personales y médicos |
-| Zips de catálogos | traen un número de registro patronal que parece real (en la base se sustituye) |
+| Zips de catálogos (en `main`) | traen un número de registro patronal que parece real (en la base se sustituye); el zip v15 se versiona solo en `proyecto-completo` |
 | Documento de planeación | nombres completos de personas |
 | Transcripción de la revisión en clase | conversación de terceros |
 

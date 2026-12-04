@@ -3,6 +3,7 @@
 
 Revisa: tablas, columnas, tipos, NOT NULL, llave primaria, columnas generadas, UNIQUE de una columna,
 llaves foráneas (tabla origen -> tabla destino) y que toda llave foránea tenga índice.
+También señala errores del dibujo: una columna repetida en una tabla o una flecha suelta (sin tabla en un extremo).
 Uso:  PGDATABASE=imss python3 datos/verificar_modelo.py
 Sale con código 1 si hay alguna diferencia no declarada en DESVIACIONES.
 """
@@ -48,7 +49,7 @@ def leer_diagrama():
             salida += textos(k)
         return salida
 
-    tablas, nombre_de = {}, {}
+    tablas, nombre_de, errores = {}, {}, []
     for i, c in celdas.items():
         if not (i.startswith('t_') and c['padre'] == '1'):
             continue
@@ -63,12 +64,26 @@ def leer_diagrama():
                 raise SystemExit(f'No se pudo leer una fila de la tabla {nombre}: {partes}')
             columna, definicion = partes[0], ' '.join(partes[1:]).split()
             tipo, extra = definicion[0], definicion[1:]
+            if columna in columnas:
+                errores.append(f'dibujo: la columna {nombre}.{columna} aparece dos veces')
             columnas[columna] = dict(tipo=tipo, pk='PK' in marcas, fk='FK' in marcas,
                                      nn='NN' in extra or 'PK' in marcas, uq='UQ' in extra, gen='GEN' in extra)
         tablas[nombre] = columnas
-    llaves = collections.Counter((nombre_de[c['origen']], nombre_de[c['destino']])
-                                 for c in celdas.values() if c['arista'])
-    return tablas, llaves
+
+    def tabla(i):
+        """Tabla de un extremo de flecha: la flecha puede estar pegada a la tabla o a una de sus filas."""
+        while i in celdas and i not in nombre_de:
+            i = celdas[i]['padre']
+        return nombre_de.get(i)
+
+    llaves = collections.Counter()
+    for i, c in celdas.items():
+        if c['arista']:
+            if tabla(c['origen']) and tabla(c['destino']):
+                llaves[(tabla(c['origen']), tabla(c['destino']))] += 1
+            else:
+                errores.append(f'dibujo: flecha {i} sin tabla en un extremo (no está pegada)')
+    return tablas, llaves, errores
 
 
 def consulta(sql):
@@ -113,9 +128,9 @@ def tipo_base(t):
 
 
 def main():
-    modelo, fk_modelo = leer_diagrama()
+    modelo, fk_modelo, errores = leer_diagrama()
     base, fk_base, sin_indice = leer_base()
-    errores = [f'falta la tabla {t}' for t in sorted(set(modelo) - set(base))]
+    errores += [f'falta la tabla {t}' for t in sorted(set(modelo) - set(base))]
     errores += [f'tabla que no está en el diagrama: {t}' for t in sorted(set(base) - set(modelo))]
     aceptadas = []
     for t in sorted(set(modelo) & set(base)):

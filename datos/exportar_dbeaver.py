@@ -27,9 +27,8 @@ LIMITE = 10_000_000                     # bytes por archivo de datos, aproximado
 # Bloques de sql/21 (carga básica) en orden de carga: (tablas, columna para partir el bloque si es grande, o None).
 # Todas las tablas de un bloque que se parte tienen esa columna; así cada parte lleva sus subtipos.
 BLOQUES = [
-    (['organizacion.consultorio', 'personal.empleado', 'personal.telefono_empleado'], None),
-    (['derechohabiencia.derechohabiente', 'derechohabiencia.telefono_derechohabiente', 'derechohabiencia.asegurado',
-      'derechohabiencia.beneficiario'], 'derechohabiente_id'),
+    (['organizacion.consultorio', 'personal.empleado'], None),
+    (['derechohabiencia.derechohabiente', 'derechohabiencia.asegurado', 'derechohabiencia.beneficiario'], 'derechohabiente_id'),
     (['derechohabiencia.adscripcion', 'afiliacion.afiliacion', 'derechohabiencia.registro_beneficiario'], None),
     (['consulta.cita'], 'cita_id'),
     (['consulta.urgencia', 'consulta.triage'], 'cita_id'),

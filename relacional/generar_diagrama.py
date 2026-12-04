@@ -37,20 +37,20 @@ SELECT json_agg(t) FROM (
 
 MODULOS = {
     'organizacion': ('Organización y unidades médicas', '#E1FBFC', [
-        ['organo_desconcentrado', 'ooad', 'telefono_ooad', 'umae'],
-        [130, 'subdelegacion', 'telefono_subdelegacion', 'tipo_unidad_medica'],
-        ['unidad_medica', 'telefono_unidad'],
+        ['organo_desconcentrado', 'ooad', 'umae'],
+        [130, 'subdelegacion', 'tipo_unidad_medica'],
+        ['unidad_medica'],
         ['area_medica', 'area_unidad', 'consultorio']]),
     'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
         ['solicitud_estudio'], ['detalle_solicitud', 'detalle_laboratorio', 'detalle_gabinete'],
         ['resultado', 'estudio'], ['detalle_estudio', 'parametro', 'bloque']]),
-    'afiliacion': ('Afiliación', '#FFF2CC', [['patron', 'contacto_patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
+    'afiliacion': ('Afiliación', '#FFF2CC', [['patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
     'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [
-        ['derechohabiente', 'telefono_derechohabiente'], ['asegurado', 'beneficiario', 'parentesco'],
+        ['derechohabiente'], ['asegurado', 'beneficiario', 'parentesco'],
         ['registro_beneficiario', 'adscripcion']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['urgencia', 'triage']]),
     'farmacia': ('Farmacia', '#D5E8D4', [['farmacia', 'almacena', 'medicamento'], ['receta', 'detalle_receta']]),
-    'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado', 'telefono_empleado']]),
+    'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado']]),
     'expediente': ('Expediente clínico', '#E8F0D8', [
         ['expediente', 'alergia_expediente', 'padecimiento_expediente'], ['nota_medica', 'tipo_nota'],
         ['nota_consulta', 'nota_urgencia']]),

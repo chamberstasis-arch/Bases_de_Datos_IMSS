@@ -80,10 +80,7 @@ SELECT 'S3 Cita «programada» con fecha ya pasada (hoy)', count(*), (SELECT cou
 UNION ALL
 SELECT 'S4 Cita atendida/cancelada/no_asistio con fecha futura', count(*), NULL
   FROM consulta.cita WHERE estado IN ('atendida', 'no_asistio') AND fecha_hora > localtimestamp
-UNION ALL
-SELECT 'S5 Unidad sin órgano que la vista llama «UMAE»', count(*), (SELECT count(*) FROM organizacion.unidad_medica)
-  FROM organizacion.v_unidad_medica v JOIN organizacion.unidad_medica u USING (unidad_medica_id)
- WHERE u.organo_id IS NULL AND v.clase_organo = 'UMAE'
+
 -- ---------- dónde ocurre la cita
 UNION ALL
 SELECT 'U1 Cita en área que no es de consulta ni urgencias', count(*), (SELECT count(*) FROM consulta.cita)
@@ -108,7 +105,8 @@ SELECT 'U7 Medicina familiar fuera de la unidad de adscripción vigente', count(
   FROM cu JOIN derechohabiencia.adscripcion a ON a.derechohabiente_id = cu.derechohabiente_id
        AND cu.fecha_hora::date >= a.fecha_inicio AND (a.fecha_fin IS NULL OR cu.fecha_hora::date <= a.fecha_fin)
   JOIN organizacion.consultorio k ON k.consultorio_id = a.consultorio_id
- WHERE cu.tipo = 'medicina_familiar' AND k.unidad_medica_id <> cu.unidad
+  JOIN organizacion.area_unidad ak ON ak.area_unidad_id = k.area_unidad_id
+ WHERE cu.tipo = 'medicina_familiar' AND ak.unidad_medica_id <> cu.unidad
 UNION ALL
 SELECT 'U8 Cita antes de nacer el paciente', count(*), NULL
   FROM consulta.cita c JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id) WHERE c.fecha_hora::date < d.fecha_nacimiento
@@ -154,12 +152,13 @@ UNION ALL
 SELECT 'T3 Solicitud ordenada antes del día de su cita', count(*), NULL
   FROM laboratorio.solicitud_estudio s JOIN consulta.cita c USING (cita_id) WHERE s.fecha_orden < c.fecha_hora::date
 UNION ALL
-SELECT 'T4 Resultado de estudio antes de la admisión de la muestra', count(*), NULL
+SELECT 'T4 Estudio validado antes de la admisión de la muestra', count(*), NULL
   FROM laboratorio.detalle_solicitud d JOIN laboratorio.solicitud_estudio s USING (solicitud_estudio_id)
- WHERE d.fecha_hora_resultado < s.fecha_hora_admision
+ WHERE d.fecha_hora_validacion < s.fecha_hora_admision
 UNION ALL
-SELECT 'T5 Entrega sin admisión (CHECK con NULL)', count(*), NULL
-  FROM laboratorio.solicitud_estudio WHERE fecha_hora_entrega IS NOT NULL AND fecha_hora_admision IS NULL
+SELECT 'T5 Estudio entregado sin admisión de su solicitud', count(*), NULL
+  FROM laboratorio.detalle_solicitud d JOIN laboratorio.solicitud_estudio s USING (solicitud_estudio_id)
+ WHERE d.fecha_hora_entrega IS NOT NULL AND s.fecha_hora_admision IS NULL
 UNION ALL
 SELECT 'T6 Ingreso antes de su cita', count(*), NULL
   FROM hospitalizacion.ingreso i JOIN consulta.cita c USING (cita_id) WHERE i.fecha_hora_ingreso < c.fecha_hora
@@ -227,11 +226,11 @@ SELECT 'E4 Solicitud cancelada o sin recibir con resultados', count(*), NULL
 UNION ALL
 SELECT 'E5 Solicitud completada con algún detalle sin resultado', count(*), (SELECT count(*) FROM laboratorio.solicitud_estudio WHERE estado = 'completada')
   FROM laboratorio.solicitud_estudio s WHERE s.estado = 'completada' AND EXISTS (
-        SELECT 1 FROM laboratorio.detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id AND d.fecha_hora_resultado IS NULL)
+        SELECT 1 FROM laboratorio.detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id AND d.fecha_hora_validacion IS NULL)
 UNION ALL
-SELECT 'E6 Detalle de laboratorio con fecha de resultado pero sin resultados', count(*), NULL
+SELECT 'E6 Detalle de laboratorio validado pero sin resultados', count(*), NULL
   FROM laboratorio.detalle_laboratorio l JOIN laboratorio.detalle_solicitud d USING (detalle_solicitud_id)
- WHERE d.fecha_hora_resultado IS NOT NULL AND NOT EXISTS (SELECT 1 FROM laboratorio.resultado r WHERE r.detalle_solicitud_id = l.detalle_solicitud_id)
+ WHERE d.fecha_hora_validacion IS NOT NULL AND NOT EXISTS (SELECT 1 FROM laboratorio.resultado r WHERE r.detalle_solicitud_id = l.detalle_solicitud_id)
 UNION ALL
 SELECT 'E7 Urgencia con destino «hospitalizacion» sin ingreso', count(*), (SELECT count(*) FROM consulta.urgencia WHERE destino = 'hospitalizacion')
   FROM consulta.urgencia u WHERE destino = 'hospitalizacion' AND NOT EXISTS (SELECT 1 FROM hospitalizacion.ingreso i WHERE i.cita_id = u.cita_id)

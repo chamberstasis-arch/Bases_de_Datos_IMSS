@@ -25,16 +25,11 @@ CREATE TABLE derechohabiencia.derechohabiente (
     codigo_postal      CHAR(5)      NOT NULL CONSTRAINT ck_derechohabiente_codigo_postal CHECK (codigo_postal ~ '^[0-9]{5}$'),
     ciudad             VARCHAR(80),
     municipio          VARCHAR(80)  NOT NULL,
-    estado             VARCHAR(40)  NOT NULL
+    estado             VARCHAR(40)  NOT NULL,
+    telefono           VARCHAR(15)  CONSTRAINT ck_derechohabiente_telefono CHECK (telefono ~ '^[0-9]{10}$'),
+    correo_electronico VARCHAR(100) CONSTRAINT ck_derechohabiente_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$')
 );
 COMMENT ON TABLE derechohabiencia.derechohabiente IS '[ENTIDAD] Supertipo de Asegurado y Beneficiario';
-
-CREATE TABLE derechohabiencia.telefono_derechohabiente (
-    derechohabiente_id INTEGER     CONSTRAINT fk_telefono_derechohabiente_derechohabiente REFERENCES derechohabiencia.derechohabiente ON DELETE CASCADE,
-    telefono           VARCHAR(15) CONSTRAINT ck_telefono_derechohabiente_telefono CHECK (telefono ~ '^[0-9]{10}$'),
-    CONSTRAINT pk_telefono_derechohabiente PRIMARY KEY (derechohabiente_id, telefono)
-);
-COMMENT ON TABLE derechohabiencia.telefono_derechohabiente IS '[MULTIVALUADO] Derechohabiente.telefono';
 
 CREATE TABLE derechohabiencia.asegurado (
     derechohabiente_id INTEGER CONSTRAINT pk_asegurado PRIMARY KEY

@@ -1,6 +1,6 @@
 -- Cada caso intenta violar una regla y DEBE ser rechazado (o detectado). No deja cambios (ROLLBACK).
 -- SQL puro: funciona en psql y en DBeaver. Requiere los datos de 20_ y de una carga ficticia (21 o 22).
---   debe_fallar:        la base rechaza la sentencia (CHECK, UNIQUE, llave foránea o disparador).
+--   debe_fallar:        la base rechaza la sentencia (NOT NULL, CHECK, UNIQUE, llave foránea o disparador).
 --   debe_detectar:      la sentencia entra, pero fn_revisar_cardinalidad o fn_revisar_coherencia la señalan (y las
 --                       cargas, que llaman a fn_exigir_reglas antes del COMMIT, no guardarían nada).
 --   carga_debe_fallar:  dentro de una carga masiva (sin llaves foráneas ni disparadores mientras se copia), el dato
@@ -25,7 +25,7 @@ BEGIN
     EXCEPTION
         WHEN SQLSTATE 'P0099' THEN
             INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'FALLA', 'la sentencia inválida fue aceptada');
-        WHEN check_violation OR unique_violation OR foreign_key_violation OR exclusion_violation THEN
+        WHEN not_null_violation OR check_violation OR unique_violation OR foreign_key_violation OR exclusion_violation THEN
             INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'OK', left(SQLERRM, 90));
     END;
 END $$;
@@ -81,12 +81,18 @@ BEGIN
 PERFORM pg_temp.debe_fallar('Órgano OOAD y UMAE a la vez',
   $q$INSERT INTO organizacion.umae SELECT organo_id, 'x', NULL, NULL, NULL, 'x', '1', 'x', '01000', NULL, 'x', 'x' FROM organizacion.ooad LIMIT 1$q$);
 
-PERFORM pg_temp.debe_fallar('Consultorio con área de otra unidad',
-  $q$INSERT INTO organizacion.consultorio (consultorio_id, unidad_medica_id, area_unidad_id, numero)
-    SELECT 2000000000, 2, area_unidad_id, 'Z' FROM organizacion.area_unidad WHERE unidad_medica_id = 1 LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Número de consultorio repetido en su área',
+  $q$INSERT INTO organizacion.consultorio (consultorio_id, area_unidad_id, numero)
+    SELECT 2000000000, area_unidad_id, numero FROM organizacion.consultorio LIMIT 1$q$);
 
 PERFORM pg_temp.debe_fallar('Teléfono que no tiene 10 dígitos',
-  $q$INSERT INTO organizacion.telefono_unidad VALUES (1, '123')$q$);
+  $q$UPDATE organizacion.unidad_medica SET telefono = '123' WHERE unidad_medica_id = 1$q$);
+
+PERFORM pg_temp.debe_fallar('Correo electrónico sin formato de correo',
+  $q$UPDATE derechohabiencia.derechohabiente SET correo_electronico = 'sin arroba' WHERE derechohabiente_id = 1$q$);
+
+PERFORM pg_temp.debe_fallar('Registro patronal sin patrón',
+  $q$UPDATE afiliacion.registro_patronal SET patron_id = NULL WHERE registro_patronal_id = 1$q$);
 
 PERFORM pg_temp.debe_fallar('Derechohabiente sin subtipo (diferida)',
   $q$INSERT INTO derechohabiencia.derechohabiente SELECT 2000000000, 'ZZZZ000101HXXZZZ09', nombres, primer_apellido, segundo_apellido, 'H', fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado FROM derechohabiencia.derechohabiente LIMIT 1$q$);
@@ -151,7 +157,20 @@ PERFORM pg_temp.debe_fallar('Detalle procesado por un área que no hace el estud
 PERFORM pg_temp.debe_fallar('Liberar un estudio un médico',
   $q$UPDATE laboratorio.detalle_solicitud SET empleado_libera_id =
        (SELECT min(empleado_id) FROM personal.empleado WHERE puesto = 'medico')
-     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud)$q$);
+     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud WHERE fecha_hora_validacion IS NOT NULL)$q$);
+
+PERFORM pg_temp.debe_fallar('Realizar un estudio un médico',
+  $q$UPDATE laboratorio.detalle_solicitud SET empleado_realiza_id =
+       (SELECT min(empleado_id) FROM personal.empleado WHERE puesto = 'medico')
+     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud WHERE fecha_hora_realizacion IS NOT NULL)$q$);
+
+PERFORM pg_temp.debe_fallar('Estudio validado sin haberse realizado',
+  $q$UPDATE laboratorio.detalle_solicitud SET empleado_realiza_id = NULL, fecha_hora_realizacion = NULL
+     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud WHERE fecha_hora_validacion IS NOT NULL)$q$);
+
+PERFORM pg_temp.debe_fallar('Estudio entregado antes de validarse',
+  $q$UPDATE laboratorio.detalle_solicitud SET fecha_hora_entrega = fecha_hora_validacion - INTERVAL '1 minute'
+     WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM laboratorio.detalle_solicitud WHERE fecha_hora_entrega IS NOT NULL)$q$);
 
 PERFORM pg_temp.debe_fallar('Nota con dos subtipos',
   $q$INSERT INTO expediente.nota_urgencia (nota_medica_id, cita_id)
@@ -188,9 +207,10 @@ PERFORM pg_temp.debe_fallar('Defunción sin condición «fallecido»',
   $q$UPDATE hospitalizacion.egreso SET tipo_egreso = 'defuncion' WHERE egreso_id = 1$q$);
 
 PERFORM pg_temp.debe_fallar('Incapacidad a quien no es asegurado',
-  $q$INSERT INTO incapacidad.incapacidad (incapacidad_id, cita_id, ramo_seguro_id, tipo_incapacidad_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados)
-    SELECT 2000000000, c.cita_id, 1, 1, 'PRUEBA-1', CURRENT_DATE, CURRENT_DATE, 3 FROM consulta.cita c
-     WHERE NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado a WHERE a.derechohabiente_id = c.derechohabiente_id) LIMIT 1$q$);
+  $q$INSERT INTO incapacidad.incapacidad (incapacidad_id, cita_id, empleado_autoriza_id, ramo_seguro_id, tipo_incapacidad_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados)
+    SELECT 2000000000, c.cita_id, c.empleado_id, 1, 1, 'PRUEBA-1', CURRENT_DATE, CURRENT_DATE, 3 FROM consulta.cita c
+     WHERE c.empleado_id IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado a WHERE a.derechohabiente_id = c.derechohabiente_id) LIMIT 1$q$);
 
 PERFORM pg_temp.debe_fallar('Incapacidad que cubre el empleo de otra persona',
   $q$INSERT INTO incapacidad.cubre_empleo (incapacidad_id, afiliacion_id)
@@ -222,6 +242,14 @@ PERFORM pg_temp.debe_detectar('Cita atendida por un médico de otra unidad',
                                                     (SELECT unidad_medica_id FROM organizacion.area_unidad WHERE area_unidad_id = c.area_unidad_id)
                                               ORDER BY 1 LIMIT 1)
       WHERE cita_id = (SELECT min(cita_id) FROM consulta.cita WHERE estado = 'atendida')$q$);
+PERFORM pg_temp.debe_detectar('Llaves: número de consultorio repetido en la misma unidad médica',
+  $q$INSERT INTO organizacion.consultorio (consultorio_id, area_unidad_id, numero)
+    SELECT 2000000000, a2.area_unidad_id, k.numero FROM organizacion.consultorio k JOIN organizacion.area_unidad a USING (area_unidad_id)
+      JOIN organizacion.area_unidad a2 ON a2.unidad_medica_id = a.unidad_medica_id AND a2.area_unidad_id <> a.area_unidad_id
+     ORDER BY k.consultorio_id, a2.area_unidad_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar('Solicitud cuyo estado no corresponde a la admisión y al avance de sus estudios',
+  $q$UPDATE laboratorio.solicitud_estudio SET estado = 'recibida'
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM laboratorio.solicitud_estudio WHERE estado = 'completada')$q$);
 PERFORM pg_temp.debe_detectar('Derechohabiente dado de baja con afiliación, registro de beneficiario o adscripción abiertos',
   $q$UPDATE derechohabiencia.derechohabiente SET estatus = 'baja'
       WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiencia.adscripcion WHERE fecha_fin IS NULL)$q$);

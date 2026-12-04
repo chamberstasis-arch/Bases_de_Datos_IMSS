@@ -12,20 +12,14 @@ CREATE TABLE afiliacion.patron (
     ciudad        VARCHAR(80),
     municipio     VARCHAR(80)  NOT NULL,
     estado        VARCHAR(40)  NOT NULL,
-    telefono      VARCHAR(100) CONSTRAINT ck_patron_telefono CHECK (telefono ~ '^[0-9]{10}$')
+    telefono           VARCHAR(15)  CONSTRAINT ck_patron_telefono CHECK (telefono ~ '^[0-9]{10}$'),
+    correo_electronico VARCHAR(100) CONSTRAINT ck_patron_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$')
 );
 COMMENT ON TABLE afiliacion.patron IS '[ENTIDAD]';
 
-CREATE TABLE afiliacion.contacto_patron (
-    patron_id INTEGER      CONSTRAINT fk_contacto_patron_patron REFERENCES afiliacion.patron ON DELETE CASCADE,
-    contacto  VARCHAR(100),
-    CONSTRAINT pk_contacto_patron PRIMARY KEY (patron_id, contacto)
-);
-COMMENT ON TABLE afiliacion.contacto_patron IS '[MULTIVALUADO] Patron.contacto';
-
 CREATE TABLE afiliacion.registro_patronal (
     registro_patronal_id SERIAL CONSTRAINT pk_registro_patronal PRIMARY KEY,
-    patron_id            INTEGER       CONSTRAINT fk_registro_patronal_patron REFERENCES afiliacion.patron,
+    patron_id            INTEGER       NOT NULL CONSTRAINT fk_registro_patronal_patron REFERENCES afiliacion.patron,
     subdelegacion_id     INTEGER       NOT NULL CONSTRAINT fk_registro_patronal_subdelegacion REFERENCES organizacion.subdelegacion,
     numero_registro      CHAR(11)      NOT NULL CONSTRAINT uq_registro_patronal_numero UNIQUE,
     clase                SMALLINT      NOT NULL CONSTRAINT ck_registro_patronal_clase CHECK (clase BETWEEN 1 AND 5),

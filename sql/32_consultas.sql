@@ -9,7 +9,7 @@
 --    expediente → derechohabiente → cita → solicitud_estudio → detalle_solicitud → estudio (→ resultado → parámetro)
 SELECT x.expediente_id, d.derechohabiente_id, d.nombres || ' ' || d.primer_apellido AS paciente,
        s.folio_solicitud, s.fecha_orden, s.estado AS estado_solicitud, e.nombre AS estudio, e.tipo,
-       u.nombre AS unidad_que_procesa, ds.fecha_hora_resultado,
+       u.nombre AS unidad_que_procesa, ds.fecha_hora_realizacion, ds.fecha_hora_validacion, ds.fecha_hora_entrega,
        p.nombre AS parametro, coalesce(r.valor_numerico::text, r.valor_texto) AS valor, p.unidad_medida
   FROM expediente.expediente x
   JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
@@ -31,7 +31,7 @@ SELECT x.expediente_id, d.derechohabiente_id, d.nombres || ' ' || d.primer_apell
 
 -- 2. Estudios realizados en Veracruz (en unidades del estado), del más frecuente al menos frecuente.
 SELECT e.nombre AS estudio, e.tipo, count(*) AS veces,
-       count(*) FILTER (WHERE ds.fecha_hora_resultado IS NOT NULL) AS con_resultado,
+       count(*) FILTER (WHERE ds.fecha_hora_entrega IS NOT NULL) AS entregados,
        count(DISTINCT c.derechohabiente_id) AS pacientes
   FROM laboratorio.detalle_solicitud ds
   JOIN laboratorio.estudio e USING (estudio_id)
@@ -203,11 +203,13 @@ SELECT u.nombre AS umf, k.numero AS consultorio, a.turno, count(*) AS adscritos,
        count(*) FILTER (WHERE d.con_derecho_servicio_medico) AS con_derecho
   FROM derechohabiencia.adscripcion a
   JOIN organizacion.consultorio k USING (consultorio_id)
-  JOIN organizacion.unidad_medica u ON u.unidad_medica_id = k.unidad_medica_id
+  JOIN organizacion.area_unidad ak ON ak.area_unidad_id = k.area_unidad_id
+  JOIN organizacion.unidad_medica u ON u.unidad_medica_id = ak.unidad_medica_id
   JOIN derechohabiencia.v_derechohabiente d ON d.derechohabiente_id = a.derechohabiente_id
  WHERE a.fecha_fin IS NULL
-   AND u.unidad_medica_id = (SELECT k2.unidad_medica_id FROM derechohabiencia.adscripcion a2   -- ← cámbialo: la UMF con
+   AND u.unidad_medica_id = (SELECT ak2.unidad_medica_id FROM derechohabiencia.adscripcion a2  -- ← cámbialo: la UMF con
                                JOIN organizacion.consultorio k2 USING (consultorio_id)        --   más adscritos vigentes
+                               JOIN organizacion.area_unidad ak2 ON ak2.area_unidad_id = k2.area_unidad_id
                               WHERE a2.fecha_fin IS NULL GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1)
  GROUP BY u.nombre, k.numero, a.turno
  ORDER BY k.numero, a.turno;
@@ -291,7 +293,8 @@ SELECT k.consultorio_id, u.nombre AS unidad, m.matricula, m.nombres || ' ' || m.
        min(c.fecha_hora)::date AS desde, max(c.fecha_hora)::date AS hasta, count(*) AS consultas
   FROM consulta.cita c
   JOIN organizacion.consultorio k USING (consultorio_id)
-  JOIN organizacion.unidad_medica u ON u.unidad_medica_id = k.unidad_medica_id
+  JOIN organizacion.area_unidad ak ON ak.area_unidad_id = k.area_unidad_id
+  JOIN organizacion.unidad_medica u ON u.unidad_medica_id = ak.unidad_medica_id
   JOIN personal.empleado m ON m.empleado_id = c.empleado_id
  WHERE k.consultorio_id = (SELECT consultorio_id FROM derechohabiencia.adscripcion        -- ← cámbialo: el consultorio
                              GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1)                 --   con más adscritos

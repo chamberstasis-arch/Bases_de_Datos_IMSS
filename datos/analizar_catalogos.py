@@ -26,9 +26,7 @@ ESQUEMA = {'organo_desconcentrado': 'organizacion', 'tipo_unidad_medica': 'organ
            'ramo_seguro': 'incapacidad', 'tipo_incapacidad': 'incapacidad', 'umae': 'organizacion', 'ooad': 'organizacion',
            'unidad_medica': 'organizacion', 'estudio': 'laboratorio', 'subdelegacion': 'organizacion',
            'area_unidad': 'organizacion', 'detalle_estudio': 'laboratorio', 'registro_patronal': 'afiliacion'}
-DESTINO_EXTRA = {('ooad', 'telefono'): 'organizacion.telefono_ooad', ('unidad_medica', 'telefono'): 'organizacion.telefono_unidad',
-                 ('subdelegacion', 'telefono'): 'organizacion.telefono_subdelegacion',
-                 ('patron', 'correo_electronico'): 'afiliacion.contacto_patron'}
+IMSS = "(SELECT patron_id FROM afiliacion.patron WHERE rfc = 'IMS421231I45')"   # patrón agregado (preparar_datos_zip.py)
 
 
 def consulta(sql):
@@ -71,7 +69,7 @@ def main():
     for t, esq in ESQUEMA.items():
         columnas_v15[t] = [c for c, in consulta(f"SELECT column_name FROM information_schema.columns WHERE table_schema = '{esq}' "
                                                 f"AND table_name = '{t}' ORDER BY ordinal_position")]
-    extra = [(t, c, DESTINO_EXTRA.get((t, c), '(no se carga)')) for t, (_, filas) in archivos.items()
+    extra = [(t, c, '(no se carga)') for t, (_, filas) in archivos.items()
              for c in filas[0] if c not in columnas_v15[t]]
     faltan = [(t, c) for t, (_, filas) in archivos.items() for c in columnas_v15[t] if c not in filas[0]]
 
@@ -98,8 +96,8 @@ def main():
     q = {
         'Unidades en un estado distinto al de su OOAD': "SELECT count(*) FROM organizacion.unidad_medica u JOIN organizacion.ooad o USING (organo_id) WHERE u.estado <> o.estado_ubicacion",
         'Unidades de una UMAE en otro estado que la UMAE': "SELECT count(*) FROM organizacion.unidad_medica u JOIN organizacion.umae o USING (organo_id) WHERE u.estado <> o.estado",
-        'Patrones en un estado distinto al de la OOAD de su registro patronal': "SELECT count(*) FROM afiliacion.registro_patronal r JOIN afiliacion.patron p USING (patron_id) JOIN organizacion.subdelegacion s USING (subdelegacion_id) JOIN organizacion.ooad o ON o.organo_id = s.ooad_id WHERE p.estado <> o.estado_ubicacion",
-        'Registros patronales sin patrón (incorporación voluntaria, pensiones)': "SELECT count(*) FROM afiliacion.registro_patronal WHERE patron_id IS NULL",
+        'Patrones en un estado distinto al de la OOAD de su registro patronal': "SELECT count(*) FROM afiliacion.registro_patronal r JOIN afiliacion.patron p USING (patron_id) JOIN organizacion.subdelegacion s USING (subdelegacion_id) JOIN organizacion.ooad o ON o.organo_id = s.ooad_id WHERE p.estado <> o.estado_ubicacion AND p.patron_id <> " + IMSS,
+        'Registros patronales sin patrón en el zip (pensiones, incorporación voluntaria), a nombre del IMSS': "SELECT count(*) FROM afiliacion.registro_patronal WHERE patron_id = " + IMSS,
         '`numero_unidad` repetidos': "SELECT count(*) - count(DISTINCT numero_unidad) FROM organizacion.unidad_medica",
         'Unidades sin ninguna área': "SELECT count(*) FROM organizacion.unidad_medica u WHERE NOT EXISTS (SELECT 1 FROM organizacion.area_unidad a WHERE a.unidad_medica_id = u.unidad_medica_id)",
         'Unidades de primer nivel sin Medicina Familiar': "SELECT coalesce(string_agg(clave || ': ' || n, ', '), '0') FROM (SELECT t.clave, count(*) n FROM organizacion.unidad_medica u JOIN organizacion.tipo_unidad_medica t USING (tipo_unidad_medica_id) WHERE t.nivel_atencion = 1 AND NOT EXISTS (SELECT 1 FROM organizacion.area_unidad a WHERE a.unidad_medica_id = u.unidad_medica_id AND a.area_medica_id = 1) GROUP BY 1 ORDER BY 2 DESC) x",

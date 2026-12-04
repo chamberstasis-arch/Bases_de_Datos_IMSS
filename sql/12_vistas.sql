@@ -1,13 +1,5 @@
--- Atributos derivados que dependen de la fecha actual o de otra tabla (no se guardan).
-
-CREATE VIEW organizacion.v_unidad_medica AS
-SELECT um.unidad_medica_id, um.nombre, t.clave AS tipo, t.nivel_atencion,
-       od.nombre AS organo, CASE WHEN o.organo_id IS NOT NULL THEN 'OOAD' ELSE 'UMAE' END AS clase_organo,
-       um.municipio, um.estado, um.hora_apertura, um.hora_cierre
-  FROM organizacion.unidad_medica um
-  LEFT JOIN organizacion.tipo_unidad_medica t USING (tipo_unidad_medica_id)
-  LEFT JOIN organizacion.organo_desconcentrado od USING (organo_id)
-  LEFT JOIN organizacion.ooad o USING (organo_id);
+-- Atributos derivados que dependen de la fecha actual o de otra tabla (no se guardan): las 7 vistas que declara la
+-- página «Constraints y checks» del diagrama.
 
 CREATE VIEW afiliacion.v_afiliacion AS
 SELECT a.*,

@@ -1,4 +1,4 @@
--- Carga BASICA de datos ficticios: 158 derechohabientes (35 tablas)
+-- Carga BASICA de datos ficticios: 158 derechohabientes (33 tablas)
 -- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,
 -- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/21_carga_basica.sql
@@ -10,15 +10,11 @@ SET client_encoding = 'UTF8';
 BEGIN;
 
 \echo '  organizacion.consultorio'
-\copy organizacion.consultorio (consultorio_id, unidad_medica_id, area_unidad_id, numero) FROM 'datos/csv_basica/organizacion.consultorio.csv' WITH (FORMAT csv, HEADER true)
+\copy organizacion.consultorio (consultorio_id, area_unidad_id, numero) FROM 'datos/csv_basica/organizacion.consultorio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  personal.empleado'
-\copy personal.empleado (empleado_id, area_unidad_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, cedula_profesional, cedula_especialidad) FROM 'datos/csv_basica/personal.empleado.csv' WITH (FORMAT csv, HEADER true)
-\echo '  personal.telefono_empleado'
-\copy personal.telefono_empleado (empleado_id, telefono) FROM 'datos/csv_basica/personal.telefono_empleado.csv' WITH (FORMAT csv, HEADER true)
+\copy personal.empleado (empleado_id, area_unidad_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_basica/personal.empleado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.derechohabiente'
-\copy derechohabiencia.derechohabiente (derechohabiente_id, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado) FROM 'datos/csv_basica/derechohabiencia.derechohabiente.csv' WITH (FORMAT csv, HEADER true)
-\echo '  derechohabiencia.telefono_derechohabiente'
-\copy derechohabiencia.telefono_derechohabiente (derechohabiente_id, telefono) FROM 'datos/csv_basica/derechohabiencia.telefono_derechohabiente.csv' WITH (FORMAT csv, HEADER true)
+\copy derechohabiencia.derechohabiente (derechohabiente_id, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_basica/derechohabiencia.derechohabiente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.asegurado'
 \copy derechohabiencia.asegurado (derechohabiente_id, parentesco_id, nss) FROM 'datos/csv_basica/derechohabiencia.asegurado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.beneficiario'
@@ -44,9 +40,9 @@ BEGIN;
 \echo '  farmacia.detalle_receta'
 \copy farmacia.detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida) FROM 'datos/csv_basica/farmacia.detalle_receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  laboratorio.solicitud_estudio'
-\copy laboratorio.solicitud_estudio (solicitud_estudio_id, cita_id, area_unidad_id, empleado_captura_id, folio_solicitud, fecha_orden, tipo_solicitud, diagnostico_presuntivo, complemento_diagnostico, fecha_hora_admision, fecha_hora_entrega, estado) FROM 'datos/csv_basica/laboratorio.solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy laboratorio.solicitud_estudio (solicitud_estudio_id, cita_id, area_unidad_id, empleado_captura_id, folio_solicitud, fecha_orden, tipo_solicitud, diagnostico_presuntivo, complemento_diagnostico, fecha_hora_admision, estado) FROM 'datos/csv_basica/laboratorio.solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  laboratorio.detalle_solicitud'
-\copy laboratorio.detalle_solicitud (detalle_solicitud_id, solicitud_estudio_id, estudio_id, area_unidad_id, empleado_libera_id, metodo, fecha_hora_resultado) FROM 'datos/csv_basica/laboratorio.detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
+\copy laboratorio.detalle_solicitud (detalle_solicitud_id, solicitud_estudio_id, estudio_id, area_unidad_id, empleado_libera_id, empleado_realiza_id, metodo, fecha_hora_realizacion, fecha_hora_validacion, fecha_hora_entrega) FROM 'datos/csv_basica/laboratorio.detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
 \echo '  laboratorio.detalle_laboratorio'
 \copy laboratorio.detalle_laboratorio (detalle_solicitud_id) FROM 'datos/csv_basica/laboratorio.detalle_laboratorio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  laboratorio.detalle_gabinete'
@@ -107,7 +103,7 @@ BEGIN
     PERFORM setval(pg_get_serial_sequence('incapacidad.incapacidad', 'incapacidad_id'), (SELECT max(incapacidad_id) FROM incapacidad.incapacidad));
 END $$;
 
-ANALYZE organizacion.consultorio, personal.empleado, personal.telefono_empleado, derechohabiencia.derechohabiente, derechohabiencia.telefono_derechohabiente, derechohabiencia.asegurado, derechohabiencia.beneficiario, derechohabiencia.adscripcion, afiliacion.afiliacion, derechohabiencia.registro_beneficiario, consulta.cita, consulta.urgencia, consulta.triage, farmacia.farmacia, farmacia.almacena, farmacia.receta, farmacia.detalle_receta, laboratorio.solicitud_estudio, laboratorio.detalle_solicitud, laboratorio.detalle_laboratorio, laboratorio.detalle_gabinete, laboratorio.resultado, hospitalizacion.cama, hospitalizacion.ingreso, hospitalizacion.asigna, hospitalizacion.medico_trata, hospitalizacion.egreso, expediente.expediente, expediente.alergia_expediente, expediente.padecimiento_expediente, expediente.nota_medica, expediente.nota_consulta, expediente.nota_urgencia, incapacidad.incapacidad, incapacidad.cubre_empleo;
+ANALYZE organizacion.consultorio, personal.empleado, derechohabiencia.derechohabiente, derechohabiencia.asegurado, derechohabiencia.beneficiario, derechohabiencia.adscripcion, afiliacion.afiliacion, derechohabiencia.registro_beneficiario, consulta.cita, consulta.urgencia, consulta.triage, farmacia.farmacia, farmacia.almacena, farmacia.receta, farmacia.detalle_receta, laboratorio.solicitud_estudio, laboratorio.detalle_solicitud, laboratorio.detalle_laboratorio, laboratorio.detalle_gabinete, laboratorio.resultado, hospitalizacion.cama, hospitalizacion.ingreso, hospitalizacion.asigna, hospitalizacion.medico_trata, hospitalizacion.egreso, expediente.expediente, expediente.alergia_expediente, expediente.padecimiento_expediente, expediente.nota_medica, expediente.nota_consulta, expediente.nota_urgencia, incapacidad.incapacidad, incapacidad.cubre_empleo;
 \echo '  reglas del modelo (disparadores, cardinalidades y coherencia)'
 DO $$ BEGIN PERFORM public.fn_exigir_reglas(); END $$;
 

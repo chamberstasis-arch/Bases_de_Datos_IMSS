@@ -1,5 +1,9 @@
 # Reporte: cargas de datos, llaves y cardinalidad (4 de diciembre de 2026)
 
+> Este reporte es anterior a la revisión contra el relacional actualizado. Desde entonces la base tiene 54 tablas
+> (no 60), las cargas exigen 81 reglas (no 80), `sql/30` hace 84 comprobaciones y `sql/31` tiene 46 casos. Ver
+> [`REPORTE_RELACIONAL_v15.md`](REPORTE_RELACIONAL_v15.md).
+
 ## 1. Qué se pidió
 
 1. Tener dos opciones de carga de datos ficticios: una básica y una masiva.
@@ -90,8 +94,10 @@ dato inválido.
 - **Concurrencia:** la masiva toma bloqueos exclusivos de las tablas que llena (`ALTER TABLE`) durante toda la
   transacción. Nadie puede insertar mientras faltan las llaves foráneas.
 - **Inyección:** las funciones arman SQL dinámico solo con `regclass` y `format('%I')`.
-- **Datos sensibles:** zips, `Legacy/Formatos/`, planeación y revisiones siguen fuera de git (`.gitignore`). El
-  registro patronal 1 conserva su número ficticio (`datos/ajustes_zip.csv` dice «(reservado)»).
+- **Datos sensibles:** `Legacy/Formatos/`, planeación, revisiones y el zip anterior siguen fuera de git
+  (`.gitignore`). El zip de catálogos v15 se versiona solo en la rama `proyecto-completo`, por decisión del equipo;
+  trae el número original del registro patronal 1, pero la base carga uno ficticio (`datos/ajustes_zip.csv` dice
+  «(reservado)»).
 
 ### Aceptado (documentado)
 

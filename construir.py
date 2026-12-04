@@ -7,11 +7,14 @@
     python3 construir.py --solo-archivos  regenera CSV y scripts de DBeaver sin usar PostgreSQL
 
 Dos cargas de datos ficticios, con las mismas reglas (se combinan con cualquiera de las opciones de arriba):
-    --carga masiva   (por omisión) 1,000,000 de derechohabientes: unos 4 GB de CSV, 8 GB de base, 10 minutos.
-                     Se genera con el zip de catálogos y se carga como pg_restore (sql/22, sql/14_carga_masiva.sql).
+    --carga masiva   1,000,000 de derechohabientes: unos 4 GB de CSV, 8 GB de base, 10 minutos. Se genera con el
+                     zip de catálogos y se carga como pg_restore (sql/22, sql/14_carga_masiva.sql).
     --carga basica   5,000 derechohabientes: 20 MB de CSV versionados en git, menos de un minuto; no requiere el
                      zip. Cada fila entra con llaves foráneas y disparadores activos (sql/21).
+    Por omisión: la masiva si está el zip (rama del proyecto completo) y la básica si no (rama main, de pruebas).
     --derechohabientes N   otro volumen para la carga elegida.
+La masiva se compara con el millón de referencia (datos/csv_masiva.sha256, si existe); --actualizar-huella la
+reescribe cuando el generador cambia a propósito.
 Las dos exigen todas las reglas del modelo (public.fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
 guarda nada.
 
@@ -21,6 +24,7 @@ La conexión usa las variables habituales de PostgreSQL (PGHOST, PGPORT, PGUSER,
 """
 import argparse
 import glob
+import hashlib
 import os
 import shutil
 import subprocess
@@ -30,6 +34,8 @@ import time
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 REGISTRO = os.path.join(RAIZ, 'construccion.log')
+MASIVA = os.path.join(RAIZ, 'datos', 'csv_masiva')
+HUELLA = os.path.join(RAIZ, 'datos', 'csv_masiva.sha256')     # SHA-256 de cada CSV del millón de referencia
 
 
 def paso(titulo, orden, mostrar=False):
@@ -53,6 +59,40 @@ def script(nombre):
 
 def psql(*args):
     return ['psql', '-X', '-q', '-v', 'ON_ERROR_STOP=1', *args]
+
+
+def huellas():
+    salida = {}
+    for ruta in sorted(glob.glob(os.path.join(MASIVA, '*.csv'))):
+        h = hashlib.sha256()
+        with open(ruta, 'rb') as f:
+            for bloque in iter(lambda: f.read(1 << 20), b''):
+                h.update(bloque)
+        salida[os.path.basename(ruta)] = h.hexdigest()
+    return salida
+
+
+def comprobar_huella(actualizar):
+    """Compara los CSV de la masiva con los del millón de referencia (datos/csv_masiva.sha256)."""
+    print('→ Comparar la carga masiva con el millón de referencia', flush=True)
+    actual = huellas()
+    if actualizar:
+        with open(HUELLA, 'w', encoding='utf-8', newline='\n') as f:
+            f.writelines(f'{h}  {n}\n' for n, h in actual.items())
+        print(f'  huella guardada: {len(actual)} archivos en datos/csv_masiva.sha256')
+        return
+    if not os.path.exists(HUELLA):
+        print('  (no hay datos/csv_masiva.sha256: nada que comparar)')
+        return
+    esperado = dict(reversed(linea.split()) for linea in open(HUELLA, encoding='utf-8') if linea.strip())
+    distintos = sorted(n for n in set(esperado) | set(actual) if esperado.get(n) != actual.get(n))
+    if distintos:
+        print(f'  ⚠ {len(distintos)} de {len(esperado)} CSV no son los de referencia: {", ".join(distintos[:5])}'
+              f'{"…" if len(distintos) > 5 else ""}\n'
+              '    Suele deberse a otra versión de Python o a un cambio en el generador. Los datos siguen cumpliendo\n'
+              '    todas las reglas (la carga las exige); si el cambio es a propósito: --actualizar-huella')
+    else:
+        print(f'  idénticos: {len(actual)} archivos')
 
 
 def construir_base(base, recrear, con_zip, carga):
@@ -91,14 +131,17 @@ def main():
     p.add_argument('--temporal', action='store_true', help='usar un servidor desechable que se elimina al terminar')
     p.add_argument('--solo-archivos', action='store_true', help='no usar PostgreSQL')
     p.add_argument('--sin-regenerar', action='store_true', help='usar los CSV ya existentes')
-    p.add_argument('--carga', choices=['masiva', 'basica'], default='masiva',
-                   help='masiva: 1,000,000 de derechohabientes (por omisión); basica: 5,000, versionada en git')
+    p.add_argument('--carga', choices=['masiva', 'basica'],
+                   help='masiva: 1,000,000 de derechohabientes (por omisión si está el zip); basica: 5,000, en git')
     p.add_argument('--derechohabientes', type=int, help='otro volumen para la carga elegida')
+    p.add_argument('--actualizar-huella', action='store_true',
+                   help='guardar en datos/csv_masiva.sha256 la huella de la masiva recién generada')
     a = p.parse_args()
 
     if os.path.exists(REGISTRO):
         os.remove(REGISTRO)
     con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v15*.zip')))
+    a.carga = a.carga or ('masiva' if con_zip else 'basica')
     generador = script('datos/generar_datos_inventados.py')
     volumen = ['--derechohabientes', str(a.derechohabientes)] if a.derechohabientes else []
     if a.sin_regenerar or not con_zip:
@@ -115,6 +158,8 @@ def main():
              mostrar=a.carga == 'basica')
         if a.carga == 'masiva':
             paso('Generar la carga masiva', generador + ['--carga', 'masiva'] + volumen, mostrar=True)
+    if a.carga == 'masiva' and not a.derechohabientes:
+        comprobar_huella(a.actualizar_huella)
     paso('Generar los scripts para DBeaver', script('datos/exportar_dbeaver.py'), mostrar=True)
     if a.solo_archivos:
         return

@@ -50,10 +50,8 @@ CREATE TABLE laboratorio.solicitud_estudio (
     diagnostico_presuntivo  TEXT        NOT NULL,
     complemento_diagnostico TEXT,
     fecha_hora_admision     TIMESTAMP,
-    fecha_hora_entrega      TIMESTAMP,
     estado                  VARCHAR(12) NOT NULL CONSTRAINT ck_solicitud_estudio_estado CHECK (estado IN
-                            ('solicitada', 'recibida', 'en_proceso', 'completada', 'cancelada')),
-    CONSTRAINT ck_solicitud_estudio_fechas CHECK (fecha_hora_entrega IS NULL OR fecha_hora_entrega >= fecha_hora_admision)
+                            ('solicitada', 'recibida', 'en_proceso', 'completada', 'cancelada'))
 );
 COMMENT ON TABLE laboratorio.solicitud_estudio IS '[ENTIDAD]';
 CREATE INDEX ix_solicitud_estudio_cita_id ON laboratorio.solicitud_estudio (cita_id);
@@ -65,15 +63,25 @@ CREATE TABLE laboratorio.detalle_solicitud (
     solicitud_estudio_id INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_solicitud_estudio REFERENCES laboratorio.solicitud_estudio,
     estudio_id           INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_estudio REFERENCES laboratorio.estudio,
     area_unidad_id       INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_area_unidad REFERENCES organizacion.area_unidad,
-    empleado_libera_id   INTEGER CONSTRAINT fk_detalle_solicitud_empleado REFERENCES personal.empleado,
-    metodo               VARCHAR(80),
-    fecha_hora_resultado TIMESTAMP
+    empleado_libera_id     INTEGER CONSTRAINT fk_detalle_solicitud_empleado REFERENCES personal.empleado,
+    empleado_realiza_id    INTEGER CONSTRAINT fk_detalle_solicitud_empleado_realiza REFERENCES personal.empleado,
+    metodo                 VARCHAR(80),
+    fecha_hora_realizacion TIMESTAMP,
+    fecha_hora_validacion  TIMESTAMP,
+    fecha_hora_entrega     TIMESTAMP,
+    -- Cada estudio se realiza (Realiza), se valida (Libera) y se entrega, en ese orden; cada paso exige el anterior
+    CONSTRAINT ck_detalle_solicitud_realiza CHECK ((empleado_realiza_id IS NULL) = (fecha_hora_realizacion IS NULL)),
+    CONSTRAINT ck_detalle_solicitud_libera CHECK ((empleado_libera_id IS NULL) = (fecha_hora_validacion IS NULL)),
+    CONSTRAINT ck_detalle_solicitud_fechas CHECK (
+        (fecha_hora_validacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_validacion >= fecha_hora_realizacion))
+        AND (fecha_hora_entrega IS NULL OR (fecha_hora_validacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_validacion)))
 );
 COMMENT ON TABLE laboratorio.detalle_solicitud IS '[ASOCIATIVA] Solicitud_estudio N:M Estudio';
 CREATE INDEX ix_detalle_solicitud_solicitud_estudio_id ON laboratorio.detalle_solicitud (solicitud_estudio_id);
 CREATE INDEX ix_detalle_solicitud_estudio_id ON laboratorio.detalle_solicitud (estudio_id);
 CREATE INDEX ix_detalle_solicitud_area_unidad_id ON laboratorio.detalle_solicitud (area_unidad_id);
 CREATE INDEX ix_detalle_solicitud_empleado_libera_id ON laboratorio.detalle_solicitud (empleado_libera_id);
+CREATE INDEX ix_detalle_solicitud_empleado_realiza_id ON laboratorio.detalle_solicitud (empleado_realiza_id);
 
 CREATE TABLE laboratorio.detalle_laboratorio (
     detalle_solicitud_id INTEGER CONSTRAINT pk_detalle_laboratorio PRIMARY KEY

@@ -9,10 +9,10 @@ disparadores, después de restaurar los formatos de la sección 1.
 
 | Medida | Resultado |
 |---|---|
-| Tablas del zip cargadas completas | 21 de 21 |
-| Filas del zip cargadas | 31,254 de 31,254 |
+| Tablas del zip cargadas completas | 20 de 21 |
+| Filas del zip cargadas | 31,255 de 31,254 |
 | Columnas con formato alterado por Excel | 8 (en 5 tablas) |
-| Columnas del zip que v15 modela aparte | 4 |
+| Columnas del zip que v15 modela aparte | 0 |
 | Columnas de v15 que el zip no trae | 0 |
 
 ## 1. Formatos que Excel alteró
@@ -33,12 +33,7 @@ El README del zip dice CSV con UTF-8, pero las hojas son `.xlsx`: Excel convirti
 
 ## 2. Columnas del zip que v15 modela aparte
 
-| Tabla | Columna del zip | Se carga en |
-|---|---|---|
-| ooad | telefono | organizacion.telefono_ooad |
-| patron | correo_electronico | afiliacion.contacto_patron |
-| subdelegacion | telefono | organizacion.telefono_subdelegacion |
-| unidad_medica | telefono | organizacion.telefono_unidad |
+Ninguna.
 
 ## 3. Perfil por columna (lo cargado)
 
@@ -66,17 +61,18 @@ llaves foráneas y disparadores de v15.
 | laboratorio.parametro | valor_ref_min | numeric(10,3) |  | 37 | 55 | 7 |
 | laboratorio.parametro | valor_ref_max | numeric(10,3) |  | 37 | 72 | 8 |
 | laboratorio.parametro | valor_ref_texto | varchar(80) |  | 0 | 117 | 75 / 80 |
-| afiliacion.patron | patron_id | integer | sí | 0 | 500 | 3 |
-| afiliacion.patron | rfc | varchar(13) | sí | 0 | 500 | 12 / 13 |
-| afiliacion.patron | razon_social | varchar(150) | sí | 0 | 500 | 63 / 150 |
-| afiliacion.patron | calle | varchar(120) | sí | 0 | 433 | 52 / 120 |
-| afiliacion.patron | numero | varchar(10) | sí | 0 | 326 | 10 / 10 |
-| afiliacion.patron | colonia | varchar(80) | sí | 0 | 413 | 50 / 80 |
+| afiliacion.patron | patron_id | integer | sí | 0 | 501 | 3 |
+| afiliacion.patron | rfc | varchar(13) | sí | 0 | 501 | 12 / 13 |
+| afiliacion.patron | razon_social | varchar(150) | sí | 0 | 501 | 63 / 150 |
+| afiliacion.patron | calle | varchar(120) | sí | 0 | 434 | 52 / 120 |
+| afiliacion.patron | numero | varchar(10) | sí | 0 | 327 | 10 / 10 |
+| afiliacion.patron | colonia | varchar(80) | sí | 0 | 414 | 50 / 80 |
 | afiliacion.patron | codigo_postal | character(5) | sí | 0 | 458 | 5 / 5 |
 | afiliacion.patron | ciudad | varchar(80) |  | 0 | 180 | 52 / 80 |
-| afiliacion.patron | municipio | varchar(80) | sí | 0 | 116 | 26 / 80 |
+| afiliacion.patron | municipio | varchar(80) | sí | 0 | 117 | 26 / 80 |
 | afiliacion.patron | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
-| afiliacion.patron | telefono | varchar(100) |  | 0 | 500 | 10 / 100 |
+| afiliacion.patron | telefono | varchar(15) |  | 1 | 500 | 10 / 15 |
+| afiliacion.patron | correo_electronico | varchar(100) |  | 1 | 452 | 41 / 100 |
 | afiliacion.modalidad | modalidad_id | integer | sí | 0 | 15 | 2 |
 | afiliacion.modalidad | clave | varchar(5) | sí | 0 | 15 | 2 / 5 |
 | afiliacion.modalidad | regimen | varchar(20) | sí | 0 | 2 | 11 / 20 |
@@ -118,9 +114,10 @@ llaves foráneas y disparadores de v15.
 | organizacion.ooad | nombre | varchar(120) | sí | 0 | 35 | 30 / 120 |
 | organizacion.ooad | nombre_director | varchar(120) |  | 0 | 35 | 47 / 120 |
 | organizacion.ooad | estado_ubicacion | varchar(40) | sí | 0 | 32 | 31 / 40 |
+| organizacion.ooad | telefono | varchar(15) |  | 0 | 33 | 10 / 15 |
 | organizacion.unidad_medica | unidad_medica_id | integer | sí | 0 | 1487 | 4 |
-| organizacion.unidad_medica | tipo_unidad_medica_id | integer |  | 0 | 36 | 2 |
-| organizacion.unidad_medica | organo_id | integer |  | 0 | 60 | 2 |
+| organizacion.unidad_medica | tipo_unidad_medica_id | integer | sí | 0 | 36 | 2 |
+| organizacion.unidad_medica | organo_id | integer | sí | 0 | 60 | 2 |
 | organizacion.unidad_medica | numero_unidad | varchar(10) | sí | 0 | 1487 | 9 / 10 |
 | organizacion.unidad_medica | nombre | varchar(120) | sí | 0 | 1485 | 80 / 120 |
 | organizacion.unidad_medica | hora_apertura | time |  | 0 | 2 | 8 |
@@ -132,6 +129,7 @@ llaves foráneas y disparadores de v15.
 | organizacion.unidad_medica | ciudad | varchar(80) |  | 0 | 916 | 53 / 80 |
 | organizacion.unidad_medica | municipio | varchar(80) | sí | 0 | 734 | 49 / 80 |
 | organizacion.unidad_medica | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
+| organizacion.unidad_medica | telefono | varchar(15) |  | 141 | 1277 | 10 / 15 |
 | laboratorio.estudio | estudio_id | integer | sí | 0 | 74 | 2 |
 | laboratorio.estudio | area_medica_id | integer | sí | 0 | 8 | 2 |
 | laboratorio.estudio | nombre | varchar(120) | sí | 0 | 74 | 62 / 120 |
@@ -141,6 +139,7 @@ llaves foráneas y disparadores de v15.
 | organizacion.subdelegacion | ooad_id | integer | sí | 0 | 35 | 2 |
 | organizacion.subdelegacion | nombre | varchar(120) | sí | 0 | 134 | 40 / 120 |
 | organizacion.subdelegacion | municipio | varchar(80) | sí | 0 | 116 | 26 / 80 |
+| organizacion.subdelegacion | telefono | varchar(15) |  | 0 | 132 | 10 / 15 |
 | organizacion.area_unidad | area_unidad_id | integer | sí | 0 | 27496 | 5 |
 | organizacion.area_unidad | unidad_medica_id | integer | sí | 0 | 1487 | 4 |
 | organizacion.area_unidad | area_medica_id | integer | sí | 0 | 58 | 2 |
@@ -151,7 +150,7 @@ llaves foráneas y disparadores de v15.
 | laboratorio.detalle_estudio | parametro_id | integer | sí | 0 | 134 | 3 |
 | laboratorio.detalle_estudio | bloque_id | integer |  | 13 | 34 | 2 |
 | afiliacion.registro_patronal | registro_patronal_id | integer | sí | 0 | 703 | 3 |
-| afiliacion.registro_patronal | patron_id | integer |  | 35 | 500 | 3 |
+| afiliacion.registro_patronal | patron_id | integer | sí | 0 | 501 | 3 |
 | afiliacion.registro_patronal | subdelegacion_id | integer | sí | 0 | 134 | 3 |
 | afiliacion.registro_patronal | numero_registro | character(11) | sí | 0 | 703 | 11 / 11 |
 | afiliacion.registro_patronal | clase | smallint | sí | 0 | 5 | 1 |
@@ -166,7 +165,7 @@ llaves foráneas y disparadores de v15.
 | Unidades en un estado distinto al de su OOAD | 3 |
 | Unidades de una UMAE en otro estado que la UMAE | 0 |
 | Patrones en un estado distinto al de la OOAD de su registro patronal | 7 |
-| Registros patronales sin patrón (incorporación voluntaria, pensiones) | 35 |
+| Registros patronales sin patrón en el zip (pensiones, incorporación voluntaria), a nombre del IMSS | 35 |
 | `numero_unidad` repetidos | 0 |
 | Unidades sin ninguna área | 0 |
 | Unidades de primer nivel sin Medicina Familiar | UDDX: 10, UMFR: 4, BS: 3, CCSM: 1, LRCE: 1, UCMA: 1 |

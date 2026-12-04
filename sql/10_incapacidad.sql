@@ -21,7 +21,7 @@ COMMENT ON TABLE incapacidad.ramo_seguro IS '[ENTIDAD] Catálogo';
 CREATE TABLE incapacidad.incapacidad (
     incapacidad_id           SERIAL CONSTRAINT pk_incapacidad PRIMARY KEY,
     cita_id                  INTEGER     NOT NULL CONSTRAINT fk_incapacidad_cita REFERENCES consulta.cita,
-    empleado_autoriza_id     INTEGER     CONSTRAINT fk_incapacidad_empleado REFERENCES personal.empleado,
+    empleado_autoriza_id     INTEGER     NOT NULL CONSTRAINT fk_incapacidad_empleado REFERENCES personal.empleado,
     ramo_seguro_id           INTEGER     NOT NULL CONSTRAINT fk_incapacidad_ramo_seguro REFERENCES incapacidad.ramo_seguro,
     tipo_incapacidad_id      INTEGER     NOT NULL CONSTRAINT fk_incapacidad_tipo_incapacidad REFERENCES incapacidad.tipo_incapacidad,
     serie_folio              VARCHAR(20) NOT NULL CONSTRAINT uq_incapacidad_serie_folio UNIQUE,

@@ -1,5 +1,7 @@
 -- Ataques a las reglas de la base IMSS v15 (auditorías del 3 y 4 de diciembre de 2026).
 -- Cada caso DEBERÍA rechazarse; «ACEPTADO» marca una regla que se puede burlar. Todo se revierte (ROLLBACK).
+-- De cada caso aceptado se dice si la revisión en bloque (fn_revisar_*, las reglas que las cargas exigen y que
+-- sql/30 vuelve a correr) lo detecta después, o si pasa inadvertido.
 -- Requiere la base cargada (sql/20 y sql/21). SQL puro; probado solo con psql.
 --   psql -X -d imss -f auditoria/ataques.sql
 -- t(caso, sentencias...): '!' dispara las reglas diferidas a mitad del caso; '#' ejecuta sin exigir filas.
@@ -8,7 +10,7 @@ CREATE TEMP TABLE r (n serial, caso text, res text) ON COMMIT DROP;
 CREATE TEMP TABLE k (n text PRIMARY KEY, v bigint) ON COMMIT DROP;
 CREATE FUNCTION pg_temp.k(nombre text) RETURNS bigint LANGUAGE sql STABLE AS $$ SELECT v FROM k WHERE n = nombre $$;
 CREATE FUNCTION pg_temp.t(caso text, VARIADIC s text[]) RETURNS void LANGUAGE plpgsql AS $$
-DECLARE x text; c bigint;
+DECLARE x text; c bigint; detectadas text;
 BEGIN
   BEGIN
     SET CONSTRAINTS ALL DEFERRED;
@@ -19,9 +21,14 @@ BEGIN
       IF c = 0 THEN RAISE EXCEPTION '%', left(x, 70) USING ERRCODE = 'P0098'; END IF;
     END LOOP;
     SET CONSTRAINTS ALL IMMEDIATE;
-    RAISE EXCEPTION 'x' USING ERRCODE = 'P0099';
+    SELECT string_agg(v.regla, '; ') INTO detectadas
+      FROM (SELECT * FROM public.fn_revisar_reglas() UNION ALL SELECT * FROM public.fn_revisar_cardinalidad()
+            UNION ALL SELECT * FROM public.fn_revisar_coherencia()) v
+     WHERE v.violaciones > 0 AND v.regla NOT LIKE 'Llaves: secuencia%';   -- los IDs altos de prueba no cuentan
+    RAISE EXCEPTION '%', coalesce(detectadas, '') USING ERRCODE = 'P0099';
   EXCEPTION
-    WHEN SQLSTATE 'P0099' THEN INSERT INTO r (caso, res) VALUES (caso, 'ACEPTADO');
+    WHEN SQLSTATE 'P0099' THEN INSERT INTO r (caso, res) VALUES (caso, CASE WHEN SQLERRM = '' THEN 'ACEPTADO; la revisión NO lo detecta'
+                                                                        ELSE 'ACEPTADO; la revisión lo detecta: ' || left(SQLERRM, 90) END);
     WHEN SQLSTATE 'P0098' THEN INSERT INTO r (caso, res) VALUES (caso, 'sin caso: ' || SQLERRM);
     WHEN OTHERS THEN INSERT INTO r (caso, res) VALUES (caso, 'rechazado [' || SQLSTATE || ']: ' || left(SQLERRM, 70));
   END;
@@ -70,7 +77,7 @@ PERFORM pg_temp.t('A1 beneficiario con fin FUTURO y modalidad que no los permite
  WHERE NOT m.permite_beneficiarios AND a.fecha_baja IS NULL AND a.asegurado_id<>b.derechohabiente_id AND NOT EXISTS(SELECT 1 FROM afiliacion.afiliacion x JOIN afiliacion.modalidad y USING(modalidad_id) WHERE x.asegurado_id=a.asegurado_id AND x.fecha_baja IS NULL AND y.permite_beneficiarios) LIMIT 1$q$);
 PERFORM pg_temp.t('A3 cambiar afiliacion a modalidad sin beneficiarios teniendolos', 'UPDATE afiliacion.afiliacion SET modalidad_id=(SELECT min(modalidad_id) FROM afiliacion.modalidad WHERE NOT permite_beneficiarios) WHERE asegurado_id=(SELECT r.asegurado_id FROM derechohabiencia.registro_beneficiario r WHERE fecha_fin_vigencia IS NULL LIMIT 1) AND fecha_baja IS NULL');
 PERFORM pg_temp.t('A4 quitar puesto medico a quien atiende citas', $q$UPDATE personal.empleado SET puesto='enfermeria' WHERE empleado_id=(SELECT empleado_id FROM consulta.cita WHERE empleado_id IS NOT NULL LIMIT 1)$q$);
-PERFORM pg_temp.t('A3 mover consultorio de area dejando citas', 'UPDATE organizacion.consultorio c SET area_unidad_id=(SELECT area_unidad_id FROM organizacion.area_unidad a WHERE a.unidad_medica_id=c.unidad_medica_id AND a.area_unidad_id<>c.area_unidad_id LIMIT 1) WHERE consultorio_id=(SELECT consultorio_id FROM consulta.cita WHERE consultorio_id IS NOT NULL LIMIT 1)');
+PERFORM pg_temp.t('A3 mover consultorio de area dejando citas', 'UPDATE organizacion.consultorio c SET area_unidad_id=(SELECT a.area_unidad_id FROM organizacion.area_unidad a JOIN organizacion.area_unidad ac ON ac.unidad_medica_id=a.unidad_medica_id WHERE ac.area_unidad_id=c.area_unidad_id AND a.area_unidad_id<>c.area_unidad_id LIMIT 1) WHERE consultorio_id=(SELECT consultorio_id FROM consulta.cita WHERE consultorio_id IS NOT NULL LIMIT 1)');
 PERFORM pg_temp.t('A3 mover cita despues del egreso de urgencias', 'UPDATE consulta.cita SET fecha_hora=fecha_hora+interval ''30 days'' WHERE cita_id=(SELECT min(cita_id) FROM consulta.urgencia WHERE fecha_hora_egreso IS NOT NULL)');
 PERFORM pg_temp.t('A3 mover ingreso despues de su egreso', 'UPDATE hospitalizacion.ingreso i SET fecha_hora_ingreso=(SELECT fecha_hora+interval ''1 day'' FROM hospitalizacion.egreso e WHERE e.ingreso_id=i.ingreso_id) WHERE ingreso_id=(SELECT min(ingreso_id) FROM hospitalizacion.egreso)');
 PERFORM pg_temp.t('A3 cambiar categoria de un area con estudios', $q$UPDATE organizacion.area_medica SET categoria='administrativa' WHERE area_medica_id=45$q$);
@@ -178,8 +185,8 @@ PERFORM pg_temp.t('L18 subsecuente sin incapacidad inicial',
  $q$UPDATE incapacidad.incapacidad i SET tipo_incapacidad_id = 2 WHERE incapacidad_id = (SELECT min(x.incapacidad_id) FROM incapacidad.incapacidad x
       JOIN consulta.cita c USING (cita_id) WHERE x.tipo_incapacidad_id = 1 AND NOT EXISTS (SELECT 1 FROM incapacidad.incapacidad y JOIN consulta.cita c2 USING (cita_id)
       WHERE c2.derechohabiente_id = c.derechohabiente_id AND y.incapacidad_id <> x.incapacidad_id))$q$);
-PERFORM pg_temp.t('L19 entrega de estudios sin admisión (CHECK con NULL)',
- $q$UPDATE laboratorio.solicitud_estudio SET fecha_hora_admision = NULL WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM laboratorio.solicitud_estudio WHERE fecha_hora_entrega IS NOT NULL)$q$);
+PERFORM pg_temp.t('L19 estudios entregados sin admisión de la solicitud',
+ $q$UPDATE laboratorio.solicitud_estudio SET fecha_hora_admision = NULL WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM laboratorio.detalle_solicitud WHERE fecha_hora_entrega IS NOT NULL)$q$);
 PERFORM pg_temp.t('L20 solicitud cancelada que ya tiene resultados',
  $q$UPDATE laboratorio.solicitud_estudio SET estado = 'cancelada' WHERE solicitud_estudio_id = (SELECT min(d.solicitud_estudio_id) FROM laboratorio.resultado r JOIN laboratorio.detalle_solicitud d USING (detalle_solicitud_id))$q$);
 PERFORM pg_temp.t('L21 unidad con hora de cierre y sin hora de apertura (CHECK con NULL)',
@@ -224,8 +231,8 @@ PERFORM pg_temp.t('L33 defunción y después citas atendidas del mismo paciente'
       FROM hospitalizacion.egreso e2 JOIN hospitalizacion.ingreso i USING (ingreso_id) JOIN consulta.cita c USING (cita_id)
      WHERE EXISTS (SELECT 1 FROM consulta.cita c2 WHERE c2.derechohabiente_id = c.derechohabiente_id AND c2.fecha_hora > e2.fecha_hora AND c2.estado = 'atendida'))$q$);
 PERFORM pg_temp.t('L34 consultorio en un área de laboratorio',
- $q$INSERT INTO organizacion.consultorio (consultorio_id, unidad_medica_id, area_unidad_id, numero)
-    SELECT 999801, au.unidad_medica_id, au.area_unidad_id, 'ADV' FROM organizacion.area_unidad au JOIN organizacion.area_medica m USING (area_medica_id)
+ $q$INSERT INTO organizacion.consultorio (consultorio_id, area_unidad_id, numero)
+    SELECT 999801, au.area_unidad_id, 'ADV' FROM organizacion.area_unidad au JOIN organizacion.area_medica m USING (area_medica_id)
      WHERE m.categoria = 'laboratorio' LIMIT 1$q$);
 PERFORM pg_temp.t('L35 empleado con especialidad médica que no es médico',
  $q$UPDATE personal.empleado SET especialidad_id = 1, cedula_especialidad = 'ADV0000001' WHERE empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE puesto = 'enfermeria')$q$);

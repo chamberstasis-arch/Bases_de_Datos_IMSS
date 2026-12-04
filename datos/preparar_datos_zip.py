@@ -5,9 +5,10 @@ en los CSV y el script de carga del modelo IMSS_relacional_v15.drawio.
 El zip ya trae una hoja por tabla, con las columnas de v15. Aquí solo se:
   · restaura lo que Excel alteró: códigos postales sin el cero inicial (1645 -> 01645) y teléfonos guardados como
     número en notación científica (4.499139022E9 -> 4499139022);
-  · reparten las columnas que v15 modela aparte: el teléfono de OOAD, unidad médica y subdelegación va a su tabla
-    multivaluada (telefono_ooad, telefono_unidad, telefono_subdelegacion) y el correo del patrón a contacto_patron;
-  · sustituye el número del registro patronal reservado (posible dato tomado de un documento real).
+  · toma un solo teléfono y un solo correo por fila: v15 los modela como columnas simples (el zip trae uno);
+  · sustituye el número del registro patronal reservado (posible dato tomado de un documento real);
+  · da patrón a los registros patronales que el zip deja sin él (pensiones e incorporación voluntaria): v15 lo exige,
+    y en el IMSS esos registros los administra el propio Instituto, que se agrega como patrón.
 Cada dato que cambia (no los formatos de Excel) queda en datos/ajustes_zip.csv.
 
 Salida: datos/csv_zip/*.csv y sql/20_carga_datos_zip.sql
@@ -21,6 +22,10 @@ from comun import Ajustes, Carga, cp, digitos, entero, hoja, lista, ruta_zip, te
 
 # Registros patronales cuyo número se sustituye por uno ficticio (el zip trae uno que parece tomado de un documento real)
 REGISTROS_RESERVADOS = {1}
+# Patrón de los registros sin patrón en el zip: el IMSS (datos públicos de su oficina central)
+IMSS = dict(rfc='IMS421231I45', razon_social='Instituto Mexicano del Seguro Social', calle='Paseo de la Reforma',
+            numero='476', colonia='Juárez', codigo_postal='06600', ciudad='Ciudad de México', municipio='Cuauhtémoc',
+            estado='Ciudad de México', telefono=None, correo_electronico=None)
 DOMICILIO = ['calle', 'numero', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
 
 
@@ -71,29 +76,22 @@ def main():
               a.recortar('umae.especialidad_principal', entero(r['organo_id']), r['especialidad_principal'], 80),
               *domicilio('umae', entero(r['organo_id']), r)) for r in umae])
     ooad = h('15_ooad.xlsx')
-    c.tabla('organizacion.ooad', ['organo_id', 'nombre', 'nombre_director', 'estado_ubicacion'],
-            [(entero(r['organo_id']), texto(r['nombre']), texto(r['nombre_director']), texto(r['estado_ubicacion']))
-             for r in ooad])
-    c.tabla('organizacion.telefono_ooad', ['organo_id', 'telefono'],
-            [(entero(r['organo_id']), t) for r in ooad
-             for t in a.telefonos('telefono_ooad.telefono', entero(r['organo_id']), r['telefono'])])
+    c.tabla('organizacion.ooad', ['organo_id', 'nombre', 'nombre_director', 'estado_ubicacion', 'telefono'],
+            [(entero(r['organo_id']), texto(r['nombre']), texto(r['nombre_director']), texto(r['estado_ubicacion']),
+              a.telefono('ooad.telefono', entero(r['organo_id']), r['telefono'])) for r in ooad])
     subs = h('18_subdelegacion.xlsx')
-    c.tabla('organizacion.subdelegacion', ['subdelegacion_id', 'ooad_id', 'nombre', 'municipio'],
-            [(entero(r['subdelegacion_id']), entero(r['ooad_id']), texto(r['nombre']), texto(r['municipio'])) for r in subs])
-    c.tabla('organizacion.telefono_subdelegacion', ['subdelegacion_id', 'telefono'],
-            [(entero(r['subdelegacion_id']), t) for r in subs
-             for t in a.telefonos('telefono_subdelegacion.telefono', entero(r['subdelegacion_id']), r['telefono'])])
+    c.tabla('organizacion.subdelegacion', ['subdelegacion_id', 'ooad_id', 'nombre', 'municipio', 'telefono'],
+            [(entero(r['subdelegacion_id']), entero(r['ooad_id']), texto(r['nombre']), texto(r['municipio']),
+              a.telefono('subdelegacion.telefono', entero(r['subdelegacion_id']), r['telefono'])) for r in subs])
     unidades = h('16_unidad_medica.xlsx')
     c.tabla('organizacion.unidad_medica',
             ['unidad_medica_id', 'tipo_unidad_medica_id', 'organo_id', 'numero_unidad', 'nombre', 'hora_apertura',
-             'hora_cierre', *DOMICILIO],
+             'hora_cierre', *DOMICILIO, 'telefono'],
             [(entero(u['unidad_medica_id']), entero(u['tipo_unidad_medica_id']), entero(u['organo_id']),
               texto(u['numero_unidad']), a.recortar('unidad_medica.nombre', entero(u['unidad_medica_id']), u['nombre'], 120),
-              hora(u['hora_apertura']), hora(u['hora_cierre']), *domicilio('unidad_medica', entero(u['unidad_medica_id']), u))
+              hora(u['hora_apertura']), hora(u['hora_cierre']), *domicilio('unidad_medica', entero(u['unidad_medica_id']), u),
+              a.telefono('unidad_medica.telefono', entero(u['unidad_medica_id']), u['telefono']))
              for u in unidades])
-    c.tabla('organizacion.telefono_unidad', ['unidad_medica_id', 'telefono'],
-            [(entero(u['unidad_medica_id']), t) for u in unidades
-             for t in a.telefonos('telefono_unidad.telefono', entero(u['unidad_medica_id']), u['telefono'])])
     c.tabla('organizacion.area_unidad', ['area_unidad_id', 'unidad_medica_id', 'area_medica_id', 'piso_ala', 'estatus'],
             [(entero(r['area_unidad_id']), entero(r['unidad_medica_id']), entero(r['area_medica_id']), texto(r['piso_ala']),
               texto(r['estatus'])) for r in h('19_area_unidad.xlsx')])
@@ -105,13 +103,23 @@ def main():
             [(entero(r['parentesco_id']), texto(r['clave']), a.recortar('parentesco.parentesco', entero(r['parentesco_id']), r['parentesco'], 40))
              for r in h('08_parentesco.xlsx')])
     patrones = h('06_patron.xlsx')
-    c.tabla('afiliacion.patron', ['patron_id', 'rfc', 'razon_social', *DOMICILIO, 'telefono'],
-            [(entero(r['patron_id']), texto(r['rfc']), a.recortar('patron.razon_social', entero(r['patron_id']), r['razon_social'], 150),
-              *domicilio('patron', entero(r['patron_id']), r), a.telefono('patron.telefono', entero(r['patron_id']), r['telefono']))
-             for r in patrones])
-    # v15 no tiene correo: es un contacto del patrón (atributo multivaluado)
-    c.tabla('afiliacion.contacto_patron', ['patron_id', 'contacto'],
-            [(entero(r['patron_id']), x) for r in patrones for x in lista(r['correo_electronico'])])
+
+    def correo(id_, valor):
+        partes = lista(valor)
+        if len(partes) > 1:
+            a.anotar('patron.correo_electronico', id_, valor, partes[0], 'la columna admite un solo correo')
+        return partes[0] if partes else None
+
+    filas_patron = [(entero(r['patron_id']), texto(r['rfc']),
+                     a.recortar('patron.razon_social', entero(r['patron_id']), r['razon_social'], 150),
+                     *domicilio('patron', entero(r['patron_id']), r), a.telefono('patron.telefono', entero(r['patron_id']), r['telefono']),
+                     correo(entero(r['patron_id']), r['correo_electronico'])) for r in patrones]
+    imss = max(f[0] for f in filas_patron) + 1
+    a.anotar('patron', imss, '(no existe)', IMSS['razon_social'],
+             'se agrega como patrón de los registros de pensiones e incorporación voluntaria (v15 exige patrón)')
+    filas_patron.append((imss, IMSS['rfc'], IMSS['razon_social'], *(IMSS[x] for x in DOMICILIO), IMSS['telefono'],
+                         IMSS['correo_electronico']))
+    c.tabla('afiliacion.patron', ['patron_id', 'rfc', 'razon_social', *DOMICILIO, 'telefono', 'correo_electronico'], filas_patron)
 
     def registro(r):
         i = entero(r['registro_patronal_id'])
@@ -120,7 +128,12 @@ def main():
             a.anotar('registro_patronal.numero_registro', i, '(reservado)', f'{i:011d}',
                      'se sustituye por uno ficticio: parece tomado de un documento real')
             numero = f'{i:011d}'
-        return (i, entero(r['patron_id']), entero(r['subdelegacion_id']), numero, entero(r['clase']),
+        patron = entero(r['patron_id'])
+        if patron is None:
+            a.anotar('registro_patronal.patron_id', i, '(vacío)', imss,
+                     'registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS')
+            patron = imss
+        return (i, patron, entero(r['subdelegacion_id']), numero, entero(r['clase']),
                 digitos(r['fraccion']).zfill(3), decimal(r['prima']), texto(r['estado']))
 
     c.tabla('afiliacion.registro_patronal',

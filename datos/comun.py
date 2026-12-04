@@ -104,16 +104,6 @@ class Ajustes:
             self.anotar(columna, id_, valor, solo, 'la columna admite un solo teléfono')
         return solo
 
-    def telefonos(self, columna, id_, valor):
-        salida = []
-        for parte in lista(digitos(valor)):
-            solo = re.sub(r'\D', '', parte)
-            if len(solo) != 10:
-                self.anotar(columna, id_, parte, None, 'no tiene 10 dígitos')
-            elif solo not in salida:
-                salida.append(solo)
-        return salida
-
     def escribir(self):
         ruta = os.path.join(RAIZ, 'datos', 'ajustes_zip.csv')
         with open(ruta, 'w', newline='', encoding='utf-8') as f:

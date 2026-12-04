@@ -2,12 +2,12 @@
 """Genera datos FICTICIOS para las tablas que el zip de catálogos no cubre: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
-  · básica:  5,000 derechohabientes (unas 240 mil filas). Se versiona en git y se carga fila por fila con todo activo.
-  · masiva:  1,000,000 (unos 46 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
+  · básica:  5,000 derechohabientes (unas 295 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · masiva:  1,000,000 (unos 45 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
   CURP con entidad 'XX' (no existe) · NSS de la subdelegación '00' · matrícula 'F…' · folios 'FIC-…'
-  teléfonos que inician con '000' (10 dígitos)
+  teléfonos que inician con '000' (10 dígitos) · correos con los dominios reservados example.com/.net/.org
 Valores de la plantilla datos/plantilla.py (nombres por generación, apellidos, puestos, padecimientos, textos
 clínicos) y de los catálogos de apoyo del zip (direcciones, síntomas, diagnósticos, triage, gabinete).
 
@@ -107,13 +107,13 @@ COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
 DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
 VITALES = 'peso talla presion_arterial temperatura frecuencia_cardiaca glucosa saturacion_oxigeno'
 PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False)
-    ('organizacion.consultorio', 'consultorio_id unidad_medica_id area_unidad_id numero', False),
+    ('organizacion.consultorio', 'consultorio_id area_unidad_id numero', False),
     ('personal.empleado', 'empleado_id area_unidad_id especialidad_id matricula curp nombres primer_apellido '
-                          'segundo_apellido puesto tipo_contrato cedula_profesional cedula_especialidad', False),
-    ('personal.telefono_empleado', 'empleado_id telefono', False),
+                          'segundo_apellido puesto tipo_contrato cedula_profesional cedula_especialidad '
+                          'telefono correo_electronico', False),
     ('derechohabiencia.derechohabiente', 'derechohabiente_id curp nombres primer_apellido segundo_apellido sexo '
-                                         'fecha_nacimiento lugar_nacimiento estatus ' + DOMICILIO, True),
-    ('derechohabiencia.telefono_derechohabiente', 'derechohabiente_id telefono', True),
+                                         'fecha_nacimiento lugar_nacimiento estatus ' + DOMICILIO +
+                                         ' telefono correo_electronico', True),
     ('derechohabiencia.asegurado', 'derechohabiente_id parentesco_id nss', True),
     ('derechohabiencia.beneficiario', 'derechohabiente_id', True),
     ('derechohabiencia.adscripcion', 'adscripcion_id derechohabiente_id consultorio_id turno fecha_inicio fecha_fin', True),
@@ -132,9 +132,10 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False)
                                 'cantidad_surtida', True),
     ('laboratorio.solicitud_estudio', 'solicitud_estudio_id cita_id area_unidad_id empleado_captura_id folio_solicitud '
                                       'fecha_orden tipo_solicitud diagnostico_presuntivo complemento_diagnostico '
-                                      'fecha_hora_admision fecha_hora_entrega estado', True),
+                                      'fecha_hora_admision estado', True),
     ('laboratorio.detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id area_unidad_id '
-                                      'empleado_libera_id metodo fecha_hora_resultado', True),
+                                      'empleado_libera_id empleado_realiza_id metodo fecha_hora_realizacion '
+                                      'fecha_hora_validacion fecha_hora_entrega', True),
     ('laboratorio.detalle_laboratorio', 'detalle_solicitud_id', True),
     ('laboratorio.detalle_gabinete', 'detalle_solicitud_id interpretacion archivo', True),
     ('laboratorio.resultado', 'resultado_id detalle_solicitud_id detalle_estudio_id valor_numerico valor_texto', True),
@@ -159,7 +160,6 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False)
 # Columnas con IDs generados por estado: al unir se les suma lo que ocupan los estados anteriores.
 DESPLAZA = {
     'derechohabiencia.derechohabiente': {'derechohabiente_id': 'P'},
-    'derechohabiencia.telefono_derechohabiente': {'derechohabiente_id': 'P'},
     'derechohabiencia.asegurado': {'derechohabiente_id': 'P'},
     'derechohabiencia.beneficiario': {'derechohabiente_id': 'P'},
     'derechohabiencia.adscripcion': {'adscripcion_id': 'adscripcion', 'derechohabiente_id': 'P'},
@@ -207,6 +207,9 @@ IDENTIDADES = [  # secuencias que hay que avanzar después de insertar con IDs e
 ]
 
 R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el generador de su estado
+# Segundo generador por estado, solo para los datos que v15 agregó (correo, realización y validación de estudios):
+# así R sigue la misma secuencia y el resto de los datos no cambia.
+R2 = random.Random(SEMILLA)
 
 
 class G:
@@ -276,6 +279,14 @@ def digito_luhn(n10):
 
 def telefono():
     return f'000{R.randrange(10**7):07d}'
+
+
+def correo(nombres, apellido, sufijo, dominio):
+    """nombre.apellido + sufijo en un dominio reservado para ejemplos (no puede ser la dirección de nadie)."""
+    def limpio(x):
+        x = unicodedata.normalize('NFKD', x.split()[0].lower()).encode('ascii', 'ignore').decode()
+        return re.sub('[^a-z]', '', x) or 'x'
+    return f'{limpio(nombres)}.{limpio(apellido)}{sufijo}@{dominio}'
 
 
 def fecha_entre(a, b):
@@ -525,12 +536,11 @@ def preparar(n_total):
         nom, a1, a2 = nombre_para(sexo, nac), apellido(), apellido()
         ced = f'0{eid:07d}' if cedula else None
         ced_esp = f'1{eid:07d}' if cedula and esp else None
-        filas['empleado'].append((eid, G.areas[u].get(area), G.especialidad[esp] if esp else None, f'F{eid:07d}',
-                                  curp_completa(curp_base(nom, a1, a2, nac, sexo), nac.year, curps_empleado, R),
-                                  nom, a1, a2, puesto,
-                                  R.choices(['base', 'confianza', 'eventual', 'sustituto'], [78, 10, 7, 5])[0], ced, ced_esp))
-        if R.random() < 0.6:
-            filas['telefono_empleado'].append((eid, telefono()))
+        curp = curp_completa(curp_base(nom, a1, a2, nac, sexo), nac.year, curps_empleado, R)
+        contrato = R.choices(['base', 'confianza', 'eventual', 'sustituto'], [78, 10, 7, 5])[0]
+        tel = telefono() if R.random() < 0.6 else None
+        filas['empleado'].append((eid, G.areas[u].get(area), G.especialidad[esp] if esp else None, f'F{eid:07d}', curp,
+                                  nom, a1, a2, puesto, contrato, ced, ced_esp, tel, correo(nom, a1, eid, 'example.org')))
         return eid
 
     def plaza(u, area, puesto, esp=None, cedula=True):
@@ -570,7 +580,7 @@ def preparar(n_total):
             for _ in range(n):
                 num += 1
                 cid = len(filas['consultorio']) + 1
-                filas['consultorio'].append((cid, u, G.areas[u][area], str(num)))
+                filas['consultorio'].append((cid, G.areas[u][area], str(num)))
                 pl = plaza(u, area, 'medico', esp)
                 G.consultorios[(u, area)].append((cid, pl))
                 G.plazas_medico[u].append(pl)
@@ -626,9 +636,10 @@ def en_estado(d, e):
 # ---------------------------------------------------------------------------------------------- un estado
 def generar_estado(k):
     """Toda la historia de la población de un estado, con IDs locales (1, 2, …). Escribe sus CSV parciales."""
-    global R
+    global R, R2
     estado = G.estados[k]
     R = random.Random(f'{SEMILLA}:{estado}')
+    R2 = random.Random(f'{SEMILLA}:{estado}:v15')
     objetivo = G.objetivo[estado]
     filas = defaultdict(list)
     areas = G.areas
@@ -1468,24 +1479,35 @@ def generar_estado(k):
             estado_s, admision, entrega = 'solicitada', None, None
         recibe = 45 if clase_ == 'laboratorio' and 45 in areas[u] else G.estudios[elegidos[0]][0]
         filas['solicitud_estudio'].append((sid, c['id'], areas[u][recibe], quien(G.capturista[u], orden.date()), '',
-                                           orden.date(), clase_, c['dx'], None, admision, entrega, estado_s))
+                                           orden.date(), clase_, c['dx'], None, admision, estado_s))
         for i in elegidos:
             did = len(filas['detalle_solicitud']) + 1
             area_e = G.estudios[i][0]
             listo = estado_s == 'completada'
-            libera = quien(R.choice(G.liberadores[(u, area_e)]), entrega.date()) if listo else None
+            # cada estudio: se realiza poco después de la admisión, se valida (libera) antes de entregarse y se
+            # entrega cuando la solicitud se completa; en proceso, ya se realizó pero no se ha validado
+            realizacion = realiza = validacion = libera = None
+            if estado_s in ('completada', 'en_proceso'):
+                realizacion = admision + timedelta(minutes=R2.randrange(5, 31) if clase_ == 'laboratorio' else R2.randrange(10, 91))
+                if realizacion > AHORA:
+                    realizacion = admision
+                realiza = quien(R2.choice(G.liberadores[(u, area_e)]), realizacion.date())
+            if listo:
+                validacion = max(realizacion + timedelta(minutes=5), entrega - timedelta(minutes=R2.randrange(5, 61)))
+                libera = quien(R.choice(G.liberadores[(u, area_e)]), validacion.date())
+            fechas = (realizacion, validacion, entrega if listo else None)
             if clase_ == 'gabinete':
                 pl = G.plantillas.get(i)
                 metodo = texto(pl['metodo'])[:80] if pl else 'Estudio de gabinete'
-                filas['detalle_solicitud'].append((did, sid, i, areas[u][area_e], libera, metodo, entrega if listo else None))
+                filas['detalle_solicitud'].append((did, sid, i, areas[u][area_e], libera, realiza, metodo, *fechas))
                 hallazgo = R.random() < 0.18
                 interp = (texto(pl['interpretacion_hallazgo_ejemplo' if hallazgo else 'interpretacion_normal']) if pl
                           else 'Sin alteraciones aparentes') if listo else None
                 ext = (texto(pl['archivo_ejemplo']) or '.dcm').rsplit('.', 1)[-1] if pl else 'dcm'
                 filas['detalle_gabinete'].append((did, interp, ext if listo else None))
                 continue
-            filas['detalle_solicitud'].append((did, sid, i, areas[u][area_e], libera, R.choice(P.METODOS_LABORATORIO),
-                                               entrega if listo else None))
+            filas['detalle_solicitud'].append((did, sid, i, areas[u][area_e], libera, realiza,
+                                               R.choice(P.METODOS_LABORATORIO), *fechas))
             filas['detalle_laboratorio'].append((did,))
             if not listo:
                 continue
@@ -1624,16 +1646,17 @@ def generar_estado(k):
     for p, info in personas.items():
         d = info['hogar']['dir']
         nacio = estado if R.random() < 0.78 else R.choice(otros_estados or [estado])
+        tel = None
+        if R.random() < 0.7:
+            tel = telefono()
+            if R.random() < 0.2:
+                telefono()      # v14 guardaba un segundo teléfono; v15, uno solo. Se sortea igual para no mover a R
+        anios_corte = edad(info['nac'])
+        mail = (correo(info['nom'], info['ap1'], R2.randrange(10, 1000), R2.choice(['example.com', 'example.net']))
+                if R2.random() < (0.65 if anios_corte >= 18 else 0.35 if anios_corte >= 12 else 0) else None)
         filas['derechohabiente'].append((p, curp_base(info['nom'], info['ap1'], info['ap2'], info['nac'], info['sexo']),
                                          info['nom'], info['ap1'], info['ap2'], info['sexo'], info['nac'], nacio,
-                                         info['estatus'], *d))
-        if R.random() < 0.7:
-            t1 = telefono()
-            filas['telefono_derechohabiente'].append((p, t1))
-            if R.random() < 0.2:
-                t2 = telefono()
-                if t2 != t1:
-                    filas['telefono_derechohabiente'].append((p, t2))
+                                         info['estatus'], *d, tel, mail))
     for p, c in sorted(calidad.items()):                       # el NSS se completa al unir (es único nacional)
         if afil.get(p):
             alta = min(a[5] for a in afil[p])

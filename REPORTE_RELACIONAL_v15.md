@@ -76,8 +76,8 @@ demás sale idéntico** a la versión anterior. Se comprobó comparando los CSV,
 | 3 | Comparación de los CSV con la versión anterior, tabla por tabla y columna por columna | ✅ ver §3 |
 | 4 | Comparación de la base con el relacional (`datos/verificar_modelo.py`) | ✅ 54 tablas, 330 columnas, 75 llaves foráneas: coincide, con las 2 desviaciones declaradas |
 | 5 | El verificador contra el `.drawio` original, sin las correcciones | ✅ señala la columna repetida y la flecha suelta |
-| 6 | Determinismo: la masiva generada dos veces da los mismos CSV | {P6} |
-| 7 | Rama `main`, sin zip: `construir.py --temporal` elige la básica | {P7} |
+| 6 | Determinismo y huella: `proyecto-completo` clonada de GitHub, `construir.py --temporal` desde cero | ✅ 500 s; la masiva generada en el clon es idéntica a la de referencia (33 de 33 archivos); 84 comprobaciones en 0; 46/46; la construcción no cambia ningún archivo versionado. Además, la versión anterior regenerada desde git es idéntica byte por byte a la que había |
+| 7 | `main` clonada de GitHub, sin zip: `construir.py --temporal` | ✅ 10 s; elige sola la básica; 84 comprobaciones en 0; 46/46 |
 | 8 | `sql/instalar_todo.sql` solo con `psql` | ✅ 6 s: estructura, zip, básica, verificación y 46/46 |
 | 9 | Scripts de DBeaver (`INSERT`) en una base vacía | ✅ las mismas filas que con `\copy` (26,828 citas, 6,544 estudios, 4,494 empleados, 501 patrones), 0 violaciones y 46/46 |
 | 10 | `auditoria/ataques.sql`, `auditoria/incoherencias.sql` y `auditoria/mutacion_y_concurrencia.sh` sobre la básica | ✅ corren sin error; resultados en §5 |

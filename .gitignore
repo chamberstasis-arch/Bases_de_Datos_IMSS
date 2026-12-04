@@ -4,6 +4,8 @@ Legacy/Formatos/
 # No se publican: citan identificadores o traen nombres completos de personas
 *.zip
 Legacy/Planeaci*
+# Rama proyecto-completo: el zip de catálogos v15 sí se versiona (decisión del equipo, 4 de diciembre de 2026)
+!Catalogos_BD_IMSS_v15*.zip
 Legacy/Revisi*
 
 __pycache__/

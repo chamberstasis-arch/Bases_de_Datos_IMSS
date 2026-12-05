@@ -12,7 +12,7 @@ __pycache__/
 
 # Generados por construir.py
 construccion.log
-sql/dbeaver/
+sql/sql_puro/
 
 # Carga masiva de datos ficticios: se regenera con construir.py (4 GB). La básica (datos/csv_basica) sí se versiona.
 datos/csv_masiva/

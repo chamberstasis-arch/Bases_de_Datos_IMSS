@@ -6,6 +6,7 @@
 > - **Comprobado en cada carga:** `sql/30` revisa 27 reglas de consistencia.
 > - **Pendiente, por decisión del equipo:** las secciones 2 a 4 (disparadores y validación al insertar).
 > - **No cambian:** los conteos de abajo describen los datos de antes de la corrección.
+> - **Nombres:** los scripts de `sql/dbeaver/` se llaman ahora `sql/sql_puro/` (`datos/exportar_sql_puro.py`): son los mismos, para el editor de cualquier cliente.
 
 Segunda autoauditoría (la hizo quien escribió los scripts), esta vez intentando romper la base. Complementa
 `AUDITORIA_v15.md`; no se corrigió nada.

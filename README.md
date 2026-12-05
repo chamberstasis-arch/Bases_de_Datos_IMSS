@@ -32,7 +32,7 @@ salió igual a la de referencia (`datos/csv_masiva.sha256`).
 | Diccionario de datos | 26 nov | 🟡 | falta el documento |
 | Script | 29 nov | ✅ | `sql/`, igual al relacional salvo 2 desviaciones declaradas |
 | Carga de datos | 29 nov | ✅ | dos cargas: básica (5,000 derechohabientes, en git) y masiva (1,000,000, 45.5 millones de filas); ninguna confirma datos que violen llaves, cardinalidades o reglas; 84 comprobaciones en 0 |
-| Prueba en DBeaver | — | ⏳ | la base se construye con `construir.py` y DBeaver se conecta a ella; scripts en `sql/dbeaver/` |
+| Conexión desde cualquier cliente | — | 🟡 | `construir.py` deja la base en el servidor y muestra los datos de conexión; probado con `psql`, falta con los clientes gráficos del equipo |
 | Interfaz y conexión desde un lenguaje anfitrión | 30 nov | ❌ | sin empezar |
 | CRUD | 1 dic | ❌ | sin empezar |
 | Integración, pruebas y ensayo | 9 dic | ⏳ | |
@@ -55,13 +55,15 @@ salió igual a la de referencia (`datos/csv_masiva.sha256`).
 |---|---|---|
 | Probar todo, sin tocar mi servidor (básica en `main`, masiva en `proyecto-completo`) | `python3 construir.py --temporal` | 15 s · 10 min |
 | Elegir la carga | agrega `--carga basica` o `--carga masiva` (la masiva necesita el zip) | |
-| Crear la base `imss` en mi servidor | `python3 construir.py` | |
+| Crear la base `imss` en mi servidor y conectarme con cualquier cliente | `python3 construir.py` | |
+| Usar otro servidor (local, contenedor o remoto) | agrega `--host`, `--puerto` y `--usuario` | |
 | Rehacerla si ya existe | agrega `--recrear` | |
 | Otro volumen | agrega `--derechohabientes 50000` | |
 | Usar los CSV que ya tengo | agrega `--sin-regenerar` | |
-| Solo generar CSV y scripts de DBeaver | `python3 construir.py --solo-archivos` | |
+| Solo generar CSV y scripts de SQL puro | `python3 construir.py --solo-archivos` | |
 
-La conexión se toma de `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`. Cada paso se detiene al primer error y deja el
+La conexión se toma de `--host`, `--puerto` y `--usuario`, o de `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`; si el
+servidor pide contraseña y no está en `PGPASSWORD`, se pregunta una vez. Cada paso se detiene al primer error y deja el
 detalle en `construccion.log`. Con `--temporal`, el servidor se crea en una carpeta `servidor_temporal_*` y se
 borra al terminar. La masiva necesita unos 4 GB para CSV y 8 GB para la base.
 
@@ -89,12 +91,15 @@ borra al terminar. La masiva necesita unos 4 GB para CSV y 8 GB para la base.
   3. `sql/21_carga_basica.sql` **o** `sql/22_carga_masiva.sql`, no las dos;
   4. `sql/30_verificacion.sql`;
   5. `sql/31_pruebas_reglas.sql`.
-- En DBeaver: los archivos de `sql/dbeaver/`, en el orden de [`EJECUCION.md`](EJECUCION.md#en-dbeaver).
+- Desde el editor de cualquier cliente: los archivos de SQL puro de `sql/sql_puro/` (`--solo-archivos` los genera), en
+  el orden de [`EJECUCION.md`](EJECUCION.md#cargar-desde-el-editor-de-un-cliente-sin-construirpy-ni-psql).
 
 ### Consultar
 
-Conéctate a la base `imss` desde `psql` o DBeaver y abre [`sql/32_consultas.sql`](sql/32_consultas.sql): 22
-consultas entre módulos que funcionan con las dos cargas.
+Conéctate a la base `imss` con cualquier cliente de PostgreSQL (DBeaver, pgAdmin, DataGrip, VS Code, `psql`…): al
+terminar, `construir.py` muestra servidor, puerto, base, usuario y la URL. Las tablas están en un esquema por módulo,
+no en `public` ([`EJECUCION.md`](EJECUCION.md#conectarse-desde-cualquier-cliente)). Abre
+[`sql/32_consultas.sql`](sql/32_consultas.sql): 22 consultas entre módulos que funcionan con las dos cargas.
 
 Para revisar las reglas en cualquier momento:
 
@@ -206,7 +211,7 @@ año, médicos de un consultorio a lo largo del tiempo… Fecha de corte: 2 de d
 | `IMSS_relacional_v15.drawio` | **modelo vigente** |
 | `ARQUITECTURA_v15.md` | arquitectura, contraste con v13, zip de catálogos, desviaciones y pendientes |
 | `ANALISIS_CATALOGOS_v15.md` | análisis de campo del zip de catálogos (generado) |
-| `sql/` | estructura (`00–12`), revisión de reglas (`13`), funciones de carga masiva (`14`), cargas (`20` zip, `21` básica, `22` masiva), verificación (`30`, `31`), consultas de ejemplo (`32`) y `dbeaver/` (generado) |
+| `sql/` | estructura (`00–12`), revisión de reglas (`13`), funciones de carga masiva (`14`), cargas (`20` zip, `21` básica, `22` masiva), verificación (`30`, `31`), consultas de ejemplo (`32`) y `sql_puro/` (generado: los mismos scripts sin órdenes de `psql`, para el editor de cualquier cliente) |
 | `datos/` | generadores y su plantilla (`plantilla.py`), comprobación contra el diagrama, análisis de campo, CSV del zip, `ajustes_zip.csv` y la carga básica (`csv_basica/`); la masiva (≈4 GB) se genera y no se versiona (en `proyecto-completo`, su huella `csv_masiva.sha256`) |
 | `auditoria/` | ataques a las reglas, conteos de incoherencias y prueba de mutación y concurrencia |
 | `relacional/` | diagrama generado leyendo la base |

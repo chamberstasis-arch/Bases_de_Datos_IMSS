@@ -441,8 +441,8 @@ Los 4 se rechazan, cada uno por su motivo: al copiar, al reponer índices y llav
 
 Además:
 
-- los scripts de `sql/dbeaver/` (carga básica con `INSERT`), ejecutados con `psql` en una base vacía, cargan las
-  mismas filas y pasan las mismas reglas;
+- los scripts de SQL puro de `sql/sql_puro/` (carga básica con `INSERT`, para el editor de cualquier cliente),
+  ejecutados con `psql` en una base vacía, cargan las mismas filas y pasan las mismas reglas;
 - `sql/instalar_todo.sql` funciona solo con `psql`;
 - dos generaciones de la masiva producen CSV idénticos byte por byte (`datos/csv_masiva.sha256`, en la rama
   `proyecto-completo`, guarda la huella del millón de referencia);

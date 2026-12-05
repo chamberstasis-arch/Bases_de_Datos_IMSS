@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Genera en sql/dbeaver/ scripts de SQL puro (sin órdenes de psql) para ejecutar desde DBeaver.
+"""Genera en sql/sql_puro/ scripts de SQL puro (sin órdenes de psql), para el editor SQL de cualquier cliente.
 
+Sirven para cargar la base sin construir.py ni psql: desde DBeaver, pgAdmin, DataGrip, VS Code o cualquier cliente
+que ejecute un script SQL. Lo normal es construir la base con construir.py y solo conectarse con el cliente.
 Se construyen a partir de sql/00-14, 20, 21, 22, 30, 31, 32 y de los CSV; no requiere el zip ni PostgreSQL.
 Datos ficticios, las dos cargas:
   · Básica (datos/csv_basica, 5,000 derechohabientes): como INSERT en archivos de unos 10 MB
@@ -8,9 +10,9 @@ Datos ficticios, las dos cargas:
     mismo archivo: las reglas de participación total se revisan al confirmar cada uno. El último archivo exige
     todas las reglas (public.fn_exigir_reglas).
   · Masiva (datos/csv_masiva, un millón, varios GB; solo si ya se generó): como INSERT sería inmanejable. Se escribe
-    3_carga_masiva_psql.sql, sql/22 con rutas absolutas, para ejecutarla con el cliente psql (en DBeaver: clic
-    derecho en la base → Herramientas → Ejecutar script), o se construye con construir.py --carga masiva.
-Uso:  python3 datos/exportar_dbeaver.py
+    3_carga_masiva_psql.sql, sql/22 con rutas absolutas, que necesita el cliente psql; o se construye con
+    construir.py --carga masiva.
+Uso:  python3 datos/exportar_sql_puro.py
 """
 import csv
 import glob
@@ -20,7 +22,7 @@ import shutil
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SQL = os.path.join(RAIZ, 'sql')
-SALIDA = os.path.join(SQL, 'dbeaver')
+SALIDA = os.path.join(SQL, 'sql_puro')
 FILAS_POR_INSERT = 500
 LIMITE = 10_000_000                     # bytes por archivo de datos, aproximado
 
@@ -144,10 +146,10 @@ def main():
         tamano = sum(os.path.getsize(os.path.join(carpeta_csv, n)) for n in csv_masiva)
         absoluto = leer('22_carga_masiva.sql').replace("FROM 'datos/", f"FROM '{RAIZ}/datos/")
         con_psql['3_carga_masiva_psql.sql'] = (
-            f'-- Carga masiva: {tamano / 1e9:.1f} GB de CSV. Como INSERT serían inmanejables en el editor de DBeaver.\n'
-            '-- En lugar de 3_carga_basica_*.sql (no las dos: chocarían los IDs). Ejecutar con el cliente psql: en\n'
-            '-- DBeaver, clic derecho en la base → Herramientas → Ejecutar script (usa psql), o en una terminal:\n'
-            '--   psql -d imss -f sql/dbeaver/3_carga_masiva_psql.sql\n'
+            f'-- Carga masiva: {tamano / 1e9:.1f} GB de CSV. Como INSERT serían inmanejables en el editor de un cliente.\n'
+            '-- En lugar de 3_carga_basica_*.sql (no las dos: chocarían los IDs). Usa \\copy, así que solo corre con\n'
+            '-- el cliente psql (algunos clientes gráficos lo invocan, p. ej. DBeaver: Herramientas → Ejecutar script):\n'
+            '--   psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql\n'
             '-- Las rutas de los CSV son absolutas: este archivo solo sirve en esta computadora.\n' + absoluto)
     archivos.update({
         '4_verificacion.sql': leer('30_verificacion.sql'),
@@ -156,15 +158,15 @@ def main():
     })
     for nombre, contenido in con_psql.items():
         with open(os.path.join(SALIDA, nombre), 'w', encoding='utf-8') as f:
-            f.write('-- ARCHIVO GENERADO por datos/exportar_dbeaver.py. No editar a mano.\n' + contenido)
-        print(f'  sql/dbeaver/{nombre:32} {os.path.getsize(os.path.join(SALIDA, nombre)) / 1e6:6.2f} MB (para psql)')
+            f.write('-- ARCHIVO GENERADO por datos/exportar_sql_puro.py. No editar a mano.\n' + contenido)
+        print(f'  sql/sql_puro/{nombre:32} {os.path.getsize(os.path.join(SALIDA, nombre)) / 1e6:6.2f} MB (para psql)')
     for nombre, contenido in archivos.items():
         if re.search(r'^\\', contenido, re.M):
-            raise SystemExit(f'{nombre} contiene órdenes de psql; DBeaver no las ejecuta')
-        cabecera = '-- ARCHIVO GENERADO por datos/exportar_dbeaver.py. No editar a mano.\n'
+            raise SystemExit(f'{nombre} contiene órdenes de psql; el editor de un cliente no las ejecuta')
+        cabecera = '-- ARCHIVO GENERADO por datos/exportar_sql_puro.py. No editar a mano.\n'
         with open(os.path.join(SALIDA, nombre), 'w', encoding='utf-8') as f:
             f.write(cabecera + contenido + '\n')
-        print(f'  sql/dbeaver/{nombre:32} {os.path.getsize(os.path.join(SALIDA, nombre)) / 1e6:6.2f} MB')
+        print(f'  sql/sql_puro/{nombre:32} {os.path.getsize(os.path.join(SALIDA, nombre)) / 1e6:6.2f} MB')
 
 
 if __name__ == '__main__':

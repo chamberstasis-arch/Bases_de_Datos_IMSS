@@ -1,4 +1,4 @@
--- Verificación posterior a la carga. SQL puro: funciona en psql y en DBeaver.
+-- Verificación posterior a la carga. SQL puro: funciona en psql y en el editor de cualquier cliente.
 
 -- 1. Filas por tabla. Si la llave primaria es un ID con secuencia: su rango, cuántos números faltan dentro del rango
 --    (huecos) y el siguiente valor que dará la secuencia (debe ser mayor que el último ID). En los datos ficticios los

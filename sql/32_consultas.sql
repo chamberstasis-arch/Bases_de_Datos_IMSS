@@ -1,4 +1,4 @@
--- Consultas de ejemplo que cruzan módulos. SQL puro: funciona en psql y en DBeaver (Ctrl+Enter sobre cada una).
+-- Consultas de ejemplo que cruzan módulos. SQL puro: funciona en psql y en cualquier cliente (ejecuta cada una aparte).
 -- Los datos van de 2000 a la fecha de corte (2 de diciembre de 2026), más citas programadas hasta mayo de 2027.
 -- Solo leen; requieren la base cargada (sql/20 y una carga ficticia: sql/21 básica o sql/22 masiva).
 -- Los valores marcados con «← cámbialo» son de ejemplo; donde va una subconsulta, puedes poner un número.

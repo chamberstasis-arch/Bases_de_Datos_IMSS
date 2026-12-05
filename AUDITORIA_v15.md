@@ -6,6 +6,7 @@
 > - **Pendiente, por decisión del equipo:** las reglas por disparador (A1 a A5). La prioridad es la integridad y
 >   consistencia de los datos, no la validación al insertar.
 > - **Siguen vigentes:** C y D.
+> - **Nombres:** los scripts de `sql/dbeaver/` se llaman ahora `sql/sql_puro/` (`datos/exportar_sql_puro.py`): son los mismos, para el editor de cualquier cliente.
 
 Autoauditoría: la hizo quien escribió los scripts. Se hizo sobre una base construida desde una copia limpia del
 repositorio (sin el zip), cargada con los archivos de `sql/dbeaver/` mediante `psql`. No se corrigió nada.

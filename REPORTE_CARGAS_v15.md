@@ -2,7 +2,7 @@
 
 > Este reporte es anterior a la revisión contra el relacional actualizado. Desde entonces la base tiene 54 tablas
 > (no 60), las cargas exigen 81 reglas (no 80), `sql/30` hace 84 comprobaciones y `sql/31` tiene 46 casos. Ver
-> [`REPORTE_RELACIONAL_v15.md`](REPORTE_RELACIONAL_v15.md).
+> [`REPORTE_RELACIONAL_v15.md`](REPORTE_RELACIONAL_v15.md). Además, los scripts de `sql/dbeaver/` se llaman ahora `sql/sql_puro/` (`datos/exportar_sql_puro.py`): son los mismos, para el editor de cualquier cliente.
 
 ## 1. Qué se pidió
 

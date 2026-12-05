@@ -1,5 +1,7 @@
 # Reporte: base 1:1 con el relacional actualizado (4 de diciembre de 2026)
 
+> Después de este reporte, los scripts de `sql/dbeaver/` se llaman ahora `sql/sql_puro/` (`datos/exportar_sql_puro.py`): son los mismos, para el editor de cualquier cliente.
+
 ## 1. Qué se pidió
 
 1. Revisar si la base tenía más tablas que el relacional actual, en especial las de atributos multivaluados que

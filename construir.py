@@ -2,9 +2,13 @@
 """Construye la base del IMSS (modelo v15) de principio a fin con un solo comando.
 
     python3 construir.py --temporal     prueba todo en un servidor PostgreSQL desechable
-    python3 construir.py                crea la base «imss» en tu servidor PostgreSQL
+    python3 construir.py                crea la base «imss» en tu servidor PostgreSQL y dice cómo conectarte a ella
+                                        desde cualquier cliente (DBeaver, pgAdmin, DataGrip, VS Code, psql…)
     python3 construir.py --recrear      igual, borrando antes la base «imss» si existe
-    python3 construir.py --solo-archivos  regenera CSV y scripts de DBeaver sin usar PostgreSQL
+    python3 construir.py --solo-archivos  regenera CSV y scripts de SQL puro sin usar PostgreSQL
+
+El servidor puede ser cualquiera: local, en un contenedor o remoto. Se indica con --host, --puerto y --usuario (o
+con PGHOST, PGPORT y PGUSER); la contraseña, con PGPASSWORD, o se pregunta una vez si el servidor la pide.
 
 Dos cargas de datos ficticios, con las mismas reglas (se combinan con cualquiera de las opciones de arriba):
     --carga masiva   1,000,000 de derechohabientes: unos 4 GB de CSV, 8 GB de base, 10 minutos. Se genera con el
@@ -18,11 +22,11 @@ reescribe cuando el generador cambia a propósito.
 Las dos exigen todas las reglas del modelo (public.fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
 guarda nada.
 
-Pasos: CSV (si está el zip de catálogos) → scripts DBeaver → estructura → comparación con el .drawio →
+Pasos: CSV (si está el zip de catálogos) → scripts de SQL puro → estructura → comparación con el .drawio →
 carga → verificación → pruebas de reglas → consultas de ejemplo → diagrama relacional → análisis de campo del zip.
-La conexión usa las variables habituales de PostgreSQL (PGHOST, PGPORT, PGUSER, PGPASSWORD).
 """
 import argparse
+import getpass
 import glob
 import hashlib
 import os
@@ -95,14 +99,41 @@ def comprobar_huella(actualizar):
         print(f'  idénticos: {len(actual)} archivos')
 
 
+def conectar(base):
+    """Comprueba la conexión al servidor; si pide contraseña y no está en PGPASSWORD, la pregunta una sola vez.
+    Devuelve si la base ya existe."""
+    def probar():
+        # -w: nunca preguntar; LC_ALL=C: mensajes en inglés, para reconocer el de contraseña
+        return subprocess.run(['psql', '-XAtqw', '-d', 'postgres', '-c',
+                               f"SELECT 1 FROM pg_database WHERE datname = '{base}'"],
+                              capture_output=True, text=True, env={**os.environ, 'LC_ALL': 'C'})
+    r = probar()
+    if r.returncode and 'password' in r.stderr and not os.environ.get('PGPASSWORD') and sys.stdin.isatty():
+        usuario = os.environ.get('PGUSER') or getpass.getuser()
+        os.environ['PGPASSWORD'] = getpass.getpass(f'Contraseña del usuario «{usuario}» en el servidor: ')
+        r = probar()
+    if r.returncode:
+        raise SystemExit('✗ No hay conexión con PostgreSQL:\n' + r.stderr +
+                         'Revisa que el servidor esté encendido y los datos de conexión (--host, --puerto, --usuario;\n'
+                         'la contraseña en PGPASSWORD), o prueba sin servidor propio:  python3 construir.py --temporal')
+    return bool(r.stdout.strip())
+
+
+def mostrar_conexion(base):
+    """Los datos que pide cualquier cliente de PostgreSQL para abrir la base."""
+    usuario, puerto = subprocess.run(['psql', '-XAtq', '-d', base, '-c', "SELECT current_user, current_setting('port')"],
+                                     capture_output=True, text=True, check=True).stdout.strip().split('|')
+    host = os.environ.get('PGHOST', '')
+    servidor = 'localhost' if not host or host.startswith('/') else host     # un socket Unix se ve como localhost
+    print('\nConéctate desde cualquier cliente de PostgreSQL (DBeaver, pgAdmin, DataGrip, VS Code, psql…):\n'
+          f'    servidor {servidor} · puerto {puerto} · base {base} · usuario {usuario}\n'
+          f'    URL: postgresql://{usuario}@{servidor}:{puerto}/{base}  ·  JDBC: jdbc:postgresql://{servidor}:{puerto}/{base}\n'
+          '    Las tablas están en un esquema por módulo (organizacion, personal, consulta…), no en public.')
+
+
 def construir_base(base, recrear, con_zip, carga):
     os.environ['PGDATABASE'] = base
-    existe = subprocess.run(['psql', '-XAtq', '-d', 'postgres', '-c',
-                             f"SELECT 1 FROM pg_database WHERE datname = '{base}'"], capture_output=True, text=True)
-    if existe.returncode:
-        raise SystemExit('✗ No hay conexión con PostgreSQL:\n' + existe.stderr +
-                         'Arranca el servidor o usa:  python3 construir.py --temporal')
-    if existe.stdout.strip():
+    if conectar(base):
         if not recrear:
             raise SystemExit(f'✗ La base «{base}» ya existe. Usa --recrear para borrarla y crearla de nuevo.')
         paso(f'Borrar la base {base}', ['dropdb', base])
@@ -136,7 +167,13 @@ def main():
     p.add_argument('--derechohabientes', type=int, help='otro volumen para la carga elegida')
     p.add_argument('--actualizar-huella', action='store_true',
                    help='guardar en datos/csv_masiva.sha256 la huella de la masiva recién generada')
+    p.add_argument('--host', help='servidor de PostgreSQL (por omisión: PGHOST, o el local)')
+    p.add_argument('--puerto', help='puerto (por omisión: PGPORT, o 5432)')
+    p.add_argument('--usuario', help='usuario (por omisión: PGUSER, o el de tu sesión)')
     a = p.parse_args()
+    for opcion, variable in ((a.host, 'PGHOST'), (a.puerto, 'PGPORT'), (a.usuario, 'PGUSER')):
+        if opcion:
+            os.environ[variable] = opcion
 
     if os.path.exists(REGISTRO):
         os.remove(REGISTRO)
@@ -160,7 +197,8 @@ def main():
             paso('Generar la carga masiva', generador + ['--carga', 'masiva'] + volumen, mostrar=True)
     if a.carga == 'masiva' and not a.derechohabientes:
         comprobar_huella(a.actualizar_huella)
-    paso('Generar los scripts para DBeaver', script('datos/exportar_dbeaver.py'), mostrar=True)
+    paso('Generar los scripts de SQL puro (para el editor de cualquier cliente)', script('datos/exportar_sql_puro.py'),
+         mostrar=True)
     if a.solo_archivos:
         return
 
@@ -170,6 +208,7 @@ def main():
     if not a.temporal:
         construir_base(a.base, a.recrear, con_zip, a.carga)
         print(f'\n✓ Base «{a.base}» construida y verificada (carga {a.carga}).')
+        mostrar_conexion(a.base)
         return
 
     # el socket va en /tmp (ruta corta, sin espacios); los datos, en disco: la base ocupa varios GB y /tmp suele ser RAM

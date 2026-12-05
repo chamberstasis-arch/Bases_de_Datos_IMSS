@@ -1,5 +1,5 @@
 -- Cada caso intenta violar una regla y DEBE ser rechazado (o detectado). No deja cambios (ROLLBACK).
--- SQL puro: funciona en psql y en DBeaver. Requiere los datos de 20_ y de una carga ficticia (21 o 22).
+-- SQL puro: funciona en psql y en el editor de cualquier cliente. Requiere los datos de 20_ y de una carga ficticia (21 o 22).
 --   debe_fallar:        la base rechaza la sentencia (NOT NULL, CHECK, UNIQUE, llave foránea o disparador).
 --   debe_detectar:      la sentencia entra, pero fn_revisar_cardinalidad o fn_revisar_coherencia la señalan (y las
 --                       cargas, que llaman a fn_exigir_reglas antes del COMMIT, no guardarían nada).

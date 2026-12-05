@@ -13,7 +13,7 @@
 | Ramas | `main` (pruebas, carga básica, sin zip) y `proyecto-completo` (zip y el millón) | ✅ |
 | Automatización | `construir.py` | ✅ |
 | Revisión | `ARQUITECTURA_v15.md` §5 | ⏳ |
-| Prueba en DBeaver | `sql/dbeaver/`, pasos en `EJECUCION.md` | ⏳ |
+| Conexión desde cualquier cliente | `construir.py` muestra los datos de conexión; pasos en `EJECUCION.md`. Probado con `psql`; falta con los clientes gráficos | 🟡 |
 | Diccionario de datos | | pendiente |
 | Interfaz y conexión | | pendiente |
 | CRUD | | pendiente |

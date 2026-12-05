@@ -16,7 +16,7 @@ contraseña `imss` (más abajo, [«Conectarse desde cualquier cliente»](#conect
 
 | Momento | Qué pasa |
 |---|---|
-| Construir la imagen (`up` lo hace la primera vez; `--build` lo repite) | imagen `imss-bd`: PostgreSQL 18 oficial (Debian 13), Python 3 y solo los archivos que usa `construir.py`. El `.dockerignore` deja fuera `.git`, los documentos, `Legacy/` y `.env` |
+| Construir la imagen (`up` lo hace la primera vez; `--build` lo repite) | imagen `imss-bd`: PostgreSQL 18 oficial (Debian 13), Python 3 y solo los archivos que usa `construir.py`. El `.dockerignore` deja fuera `.git`, los documentos y `.env` |
 | Primer arranque | crea el servidor en el volumen `imss_datos` y corre `construir.py` dentro del contenedor, con todos sus pasos y comprobaciones. Construye la base como `imss_construccion` y al final la renombra `imss`: ningún cliente ve una base a medias |
 | Si algo falla | el contenedor se detiene y `docker compose logs` dice por qué. No queda una `imss` incompleta, y el siguiente arranque vuelve a intentarlo |
 | Arranques siguientes | la base ya existe: el servidor queda listo en un segundo |
@@ -76,13 +76,7 @@ Necesita el zip de catálogos en la carpeta, y el zip viene en `proyecto-complet
 El contenedor genera el millón y, si está `datos/csv_masiva.sha256`, lo compara con el de referencia. Después lo
 carga, exige las reglas y borra los CSV del contenedor.
 
-Probado el 4 de diciembre en una computadora de 20 hilos:
-- tardó 11 minutos y medio: generar, 1.3; cargar y exigir las reglas, 5.2; verificar, 2.8; probar, 1.6;
-- el millón salió idéntico al de referencia (33 de 33 archivos, con el Python 3.13 de la imagen);
-- 84 comprobaciones en 0 y 46 de 46 pruebas;
-- la base ocupa 7.7 GB.
-
-Falta confirmar con la masiva que, al terminar, el WAL de la carga se libere; con la básica sí se libera.
+Con 20 hilos tarda unos 11 minutos y la base ocupa 7.7 GB; el millón sale idéntico al de referencia.
 
 ### Desde otro contenedor
 

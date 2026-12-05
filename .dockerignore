@@ -1,5 +1,4 @@
-# A la imagen solo entra lo que necesita construir.py. Lo demás se queda fuera: .git, documentos, Legacy/ (y los
-# formatos privados que pueda haber en la carpeta), .env y la carga masiva ya generada (se genera dentro).
+# A la imagen solo entra lo que necesita construir.py: nada de .git, documentos, archivos privados ni .env.
 *
 !construir.py
 !IMSS_relacional_v15.drawio

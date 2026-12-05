@@ -1,4 +1,4 @@
--- Carga MASIVA de datos ficticios: 27,247 derechohabientes (33 tablas)
+-- Carga MASIVA de datos ficticios: 1,000,000 derechohabientes (33 tablas)
 -- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,
 -- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/22_carga_masiva.sql

@@ -1,23 +1,13 @@
 # Arquitectura de la BD — relacional v15
 
 Fuente que manda: `IMSS_relacional_v15.drawio`, páginas «Relacional v15» y «Constraints y checks».
-Los catálogos vienen de `Catalogos_BD_IMSS_v15-*.zip`. Lo construido antes (v13 y el zip anterior) está en `Legacy/`.
-
-> **Estado (4 de diciembre de 2026):** los scripts implementan v15, 1:1 con el relacional actualizado (sin las
-> tablas de atributos multivaluados de teléfono y contacto; §3.3), y cargan el zip de catálogos v15. La sección 3
-> describe el cambio desde v13; la 4, el zip nuevo; la 5 y la 6, cómo quedó. Para ejecutar, ver `EJECUCION.md`.
+Los catálogos vienen de `Catalogos_BD_IMSS_v15-*.zip`. Para construir y ejecutar, ver `EJECUCION.md`.
 
 ## 1. Resumen
 
-| | v13 | v15 (primera versión) | **v15 actual** (§3.3) |
-|---|---|---|---|
-| Tablas | 62 | 60 | **54** |
-| Columnas | 322 | 333 | **330** |
-| Llaves foráneas | 84 | 81 | **75** |
-
-De v13 a v15 salieron 3 tablas y entró 1; cambiaron 13 nombres y casi todos los módulos cambiaron columnas, tipos
-u obligatoriedad, así que `sql/00–12` se reescribió desde v15. La revisión del relacional del 4 de diciembre quitó
-6 tablas más (los teléfonos y el contacto pasan a ser columnas) y una llave redundante.
+La base es 1:1 con el relacional del 4 de diciembre de 2026: **54 tablas, 330 columnas, 75 llaves foráneas**, sin las
+tablas de atributos multivaluados de teléfono y contacto (§3). `datos/verificar_modelo.py` compara la base con el
+diagrama en cada construcción.
 
 ## 2. Arquitectura
 
@@ -95,44 +85,7 @@ snake_case en singular; llaves `SERIAL` o identidad; nombres `pk_`, `fk_`, `uq_`
 toda FK; `ON DELETE RESTRICT` salvo los dos multivaluados que quedan (`alergia_expediente`,
 `padecimiento_expediente`), subtipos, `detalle_receta` y `detalle_estudio`.
 
-## 3. Contraste: qué cambió
-
-### 3.1 Tablas
-
-| Cambio | Detalle |
-|---|---|
-| Salen | `nota_hospitalizacion`, `estudio_indicacion`, `egreso_indicacion` (las indicaciones pasan a `TEXT`) |
-| Entra | `adscripcion` (derechohabiente–consultorio, con turno e historial) |
-| Renombres de teléfonos | `ooad_telefono`→`telefono_ooad`; igual en subdelegación, unidad (`telefono_unidad`), derechohabiente y empleado |
-| Otros multivaluados | `patron_contacto`→`contacto_patron`, `expediente_alergia`→`alergia_expediente`, `expediente_padecimiento`→`padecimiento_expediente` |
-| Relaciones | `farmacia_medicamento`→`almacena`, `incapacidad_afiliacion`→`cubre_empleo`, `asignacion_cama`→`asigna`, `hospitalizacion_empleado`→`medico_trata` |
-| Entidad | `hospitalizacion`→`ingreso` (`hospitalizacion_id`→`ingreso_id`) |
-
-### 3.2 Columnas
-
-| Tabla | v15 |
-|---|---|
-| umae, ooad | PK = `organo_id`; desaparecen `umae_id` y `ooad_id`; ganan `nombre` |
-| area_medica | + `categoria` |
-| derechohabiente | − `consultorio_id`, `turno` (van a `adscripcion`) |
-| patron | + `telefono` |
-| solicitud_estudio | − `folio_cita`, `fecha_hora_cita`; `fecha_orden` pasa a `DATE` |
-| estudio | + `indicaciones`; `area_medica_id` obligatorio |
-| parametro | − `seccion` |
-| resultado | `valor` → `valor_numerico` y `valor_texto` |
-| nota_medica / nota_consulta | los signos vitales e `imc` bajan a `nota_consulta` |
-| triage | `triage_id` es PK propia; `talla` pasa a metros `NUMERIC(3,2)` |
-| ingreso | + `via_procedencia`, `diagnostico_ingreso` |
-| egreso | + `diagnostico_egreso`, `condicion_clinica`, `indicaciones`; `ingreso_id` único |
-| asigna | PK propia `asigna_id`; + `motivo_cambio` |
-| medico_trata | PK propia; + `rol`, `fecha_hora_inicio`, `fecha_hora_fin` |
-| cama | + `censable` |
-| modalidad | `clave` pasa de número a texto |
-
-Además se acortan muchos `VARCHAR`, y los domicilios, `numero_unidad`, `empleado.curp` y `tipo_contrato`
-pasan a obligatorios.
-
-### 3.3 Revisión del relacional (4 de diciembre de 2026)
+## 3. Revisión del relacional (4 de diciembre de 2026)
 
 El relacional actualizado (el `IMSS_relacional_v15.drawio` de la raíz) quita los atributos multivaluados de
 teléfono y contacto, y la base quedó igual a él: `datos/verificar_modelo.py` no encuentra ninguna diferencia
@@ -159,7 +112,7 @@ E-R (página 3) conserva `fecha_hora_entrega` en `Solicitud_estudio` además de 
 
 ## 4. El zip de catálogos v15 (4 de diciembre de 2026)
 
-Sustituye al zip anterior, que ahora está en `Legacy/zip_anterior/`. Ya viene armado para v15:
+Viene armado para v15:
 
 - `01_carga_directa_postgresql`: una hoja por tabla (21), con las columnas del diagrama, en orden de llaves foráneas;
 - `02_unidades_por_nivel_opcional`: las mismas 1,487 unidades repartidas por nivel (no se usa);
@@ -169,28 +122,7 @@ Sustituye al zip anterior, que ahora está en `Legacy/zip_anterior/`. Ya viene a
 El perfil completo de cada columna está en [`ANALISIS_CATALOGOS_v15.md`](ANALISIS_CATALOGOS_v15.md), que
 `construir.py` regenera.
 
-### 4.1 Qué cambió respecto al zip anterior
-
-| Tabla | Antes → ahora | Cambio |
-|---|---|---|
-| `area_medica` | 50 → 58 | entran Microbiología, tres gabinetes (cardiología, neumología, neurofisiología), Farmacia y tres administrativas; la `categoria` ya es oficial y difiere de la nuestra en 5 áreas |
-| `area_unidad` | 19,308 → 27,496 | el reparto de áreas por unidad se rehízo; trae `piso_ala` (p. ej. «Planta Baja - Urgencias») y `estatus` (todas activas) |
-| `unidad_medica` | 1,487 = | `numero_unidad` ahora es único (p. ej. `AS-000033`); trae su teléfono |
-| `estudio` | 55 → 74 | cada estudio trae su área: electrocardiograma y espirometría ya están en sus gabinetes |
-| `parametro`, `bloque`, `detalle_estudio` | 146 → 134, 44 → 34, 194 → 166 | catálogo de laboratorio depurado |
-| `modalidad` | 12 → 15 | claves y descripciones según la Ley del Seguro Social; dos cambian de régimen |
-| `medicamento` | 185 → 187 | 11 vías corregidas; ya no hay vía «vaginal» |
-| `tipo_nota` | 6 inventados → 16 oficiales | p. ej. Historia clínica, Nota de primera vez, Nota de choque y reanimación |
-| `tipo_incapacidad` | inventado → oficial | la recaída se define para **riesgos de trabajo** |
-| `registro_patronal` | 703 = | clase, fracción, prima y estado ya vienen (antes eran ficticios): 640 vigentes, 39 suspendidos, 24 de baja |
-| `patron` | 500 = | + `correo_electronico` |
-| `ooad`, `subdelegacion` | = | + `telefono` |
-| `parentesco`, `ramo_seguro` | = | dos nombres más cortos; `ramo_seguro` trae descripción |
-
-Ya no vienen: CLUES, establecimientos de salud, matriz de servicios por tipo de unidad, procedimientos
-quirúrgicos y los documentos PDF y DOCX del zip anterior.
-
-### 4.2 Análisis de campo
+### 4.1 Análisis de campo
 
 | Revisión | Resultado |
 |---|---|
@@ -446,6 +378,4 @@ Además:
 - `sql/instalar_todo.sql` funciona solo con `psql`;
 - dos generaciones de la masiva producen CSV idénticos byte por byte (`datos/csv_masiva.sha256`, en la rama
   `proyecto-completo`, guarda la huella del millón de referencia);
-- fuera de lo que cambió el relacional, los datos son los mismos que antes de la revisión (`REPORTE_RELACIONAL_v15.md` §3).
-
-El detalle de las pruebas y la auditoría está en `REPORTE_CARGAS_v15.md`.
+- fuera de lo que cambió el relacional, los datos son los mismos que antes de la revisión.

@@ -98,7 +98,6 @@ def comprobar_huella(actualizar):
     else:
         print(f'  idénticos: {len(actual)} archivos')
 
-
 def conectar(base):
     """Comprueba la conexión al servidor; si pide contraseña y no está en PGPASSWORD, la pregunta una sola vez.
     Devuelve si la base ya existe."""
@@ -153,7 +152,6 @@ def construir_base(base, recrear, con_zip, carga):
     paso('Generar el diagrama y el esquema en texto', script('relacional/generar_diagrama.py'), mostrar=True)
     if con_zip:
         paso('Análisis de campo de los catálogos (ANALISIS_CATALOGOS_v15.md)', script('datos/analizar_catalogos.py'), mostrar=True)
-
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

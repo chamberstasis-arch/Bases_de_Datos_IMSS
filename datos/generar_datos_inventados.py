@@ -207,8 +207,8 @@ IDENTIDADES = [  # secuencias que hay que avanzar después de insertar con IDs e
 ]
 
 R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el generador de su estado
-# Segundo generador por estado, solo para los datos que v15 agregó (correo, realización y validación de estudios):
-# así R sigue la misma secuencia y el resto de los datos no cambia.
+# Segundo generador por estado, solo para el correo y las fechas de realización y validación de estudios: así R
+# sigue la misma secuencia y el resto de los datos no cambia.
 R2 = random.Random(SEMILLA)
 
 
@@ -1456,7 +1456,7 @@ def generar_estado(k):
                                  edad(personas[p]['nac'], c['fh'].date()), u)
         if not posibles:
             continue
-        clase_ = G.estudios[R.choice(posibles)][1]              # cada solicitud es de un solo tipo (v15)
+        clase_ = G.estudios[R.choice(posibles)][1]              # cada solicitud es de un solo tipo
         posibles = [i for i in posibles if G.estudios[i][1] == clase_]
         elegidos = R.sample(posibles, min(len(posibles), R.choices([1, 2, 3], [50, 32, 18])[0]))
         sid = len(filas['solicitud_estudio']) + 1
@@ -1650,7 +1650,7 @@ def generar_estado(k):
         if R.random() < 0.7:
             tel = telefono()
             if R.random() < 0.2:
-                telefono()      # v14 guardaba un segundo teléfono; v15, uno solo. Se sortea igual para no mover a R
+                telefono()      # sorteo descartado: conserva la secuencia de R y, con ella, los mismos CSV
         anios_corte = edad(info['nac'])
         mail = (correo(info['nom'], info['ap1'], R2.randrange(10, 1000), R2.choice(['example.com', 'example.net']))
                 if R2.random() < (0.65 if anios_corte >= 18 else 0.35 if anios_corte >= 12 else 0) else None)
@@ -1828,7 +1828,7 @@ def main():
     with ctx.Pool(a.procesos) as pool:
         totales = dict(pool.imap_unordered(unir_tabla, tareas))
     shutil.rmtree(PARTES, ignore_errors=True)
-    escribir_sql(a.carga, n)
+    escribir_sql(a.carga, acumulado['P'])
 
     total = 0
     for tabla, _, por_estado in PLAN:

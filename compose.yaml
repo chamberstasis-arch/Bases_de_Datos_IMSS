@@ -1,22 +1,17 @@
-# Servidor PostgreSQL 18 con la base «imss», listo para conectarse desde cualquier cliente.
-#
-#   docker compose up -d --wait     la primera vez construye la imagen y la base, y espera a que esté lista
-#   docker compose logs -f          ver el avance y los datos de conexión
-#   docker compose stop / start     apagar y encender (la base se conserva)
-#   docker compose down -v          borrar el contenedor y la base; el siguiente «up» la construye de nuevo
-#
-# Conexión: servidor localhost · puerto 5433 · base imss · usuario imss · contraseña imss.
-# Para cambiar algo, copia .env.ejemplo como .env.
+# Servidor PostgreSQL 18 con la base «imss».
+#   docker compose up -d --wait     construye la imagen y la base, y espera a que esté lista
+#   docker compose down -v          borra el contenedor y la base
+# Conexión: localhost · puerto 5433 · base imss · usuario imss · contraseña imss. Para cambiarlos: .env.ejemplo → .env
 name: imss
 
 services:
   bd:
     build: .
     environment:
-      # usuario y contraseña cuentan solo al crear el volumen; para cambiarlos después: docker compose down -v
+      # usuario y contraseña cuentan solo al crear el volumen
       POSTGRES_USER: ${IMSS_USUARIO:-imss}
       POSTGRES_PASSWORD: ${IMSS_CONTRASENA:-imss}
-      IMSS_PUERTO: ${IMSS_PUERTO:-5433}           # solo para el mensaje con los datos de conexión
+      IMSS_PUERTO: ${IMSS_PUERTO:-5433}           # solo para el mensaje de conexión
       IMSS_CARGA: ${IMSS_CARGA:-}                 # vacío: básica sin el zip, masiva con él
       IMSS_DERECHOHABIENTES: ${IMSS_DERECHOHABIENTES:-}
     ports:

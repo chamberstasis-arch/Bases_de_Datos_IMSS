@@ -12,6 +12,7 @@
 | Relacional actualizado | base 1:1 con el relacional del 4 de diciembre: 54 tablas, sin las de teléfonos y contactos (`REPORTE_RELACIONAL_v15.md`) | ✅ |
 | Ramas | `main` (pruebas, carga básica, sin zip) y `proyecto-completo` (zip y el millón) | ✅ |
 | Automatización | `construir.py` | ✅ |
+| Servidor en Docker | rama `docker-main`: `compose.yaml`, `Dockerfile`, `docker/iniciar.sh`; `docker compose up -d --wait` construye y verifica la base, y cualquier cliente se conecta | ✅ |
 | Revisión | `ARQUITECTURA_v15.md` §5 | ⏳ |
 | Conexión desde cualquier cliente | `construir.py` muestra los datos de conexión; pasos en `EJECUCION.md`. Probado con `psql`; falta con los clientes gráficos | 🟡 |
 | Diccionario de datos | | pendiente |

@@ -1,6 +1,98 @@
 # Cómo construir y probar la base
 
-## Requisitos
+## Con Docker
+
+Rama `docker-main`. Solo hace falta Docker: el servidor, Python y sus versiones vienen en la imagen. Desde la carpeta
+raíz:
+
+```
+docker compose up -d --wait
+```
+
+Al terminar, cualquier cliente se conecta con servidor `localhost`, puerto `5433`, base `imss`, usuario `imss` y
+contraseña `imss` (más abajo, [«Conectarse desde cualquier cliente»](#conectarse-desde-cualquier-cliente)).
+
+### Qué hace
+
+| Momento | Qué pasa |
+|---|---|
+| Construir la imagen (`up` lo hace la primera vez; `--build` lo repite) | imagen `imss-bd`: PostgreSQL 18 oficial (Debian 13), Python 3 y solo los archivos que usa `construir.py`. El `.dockerignore` deja fuera `.git`, los documentos, `Legacy/` y `.env` |
+| Primer arranque | crea el servidor en el volumen `imss_datos` y corre `construir.py` dentro del contenedor, con todos sus pasos y comprobaciones. Construye la base como `imss_construccion` y al final la renombra `imss`: ningún cliente ve una base a medias |
+| Si algo falla | el contenedor se detiene y `docker compose logs` dice por qué. No queda una `imss` incompleta, y el siguiente arranque vuelve a intentarlo |
+| Arranques siguientes | la base ya existe: el servidor queda listo en un segundo |
+
+El punto de entrada es `docker/iniciar.sh`: arranca PostgreSQL con el de la imagen oficial y, si la base no existe,
+la construye. El contenedor se reporta «healthy» cuando la base `imss` está completa; `--wait` espera a eso.
+
+| Quiero… | Comando |
+|---|---|
+| Ver el avance y los datos de conexión | `docker compose logs -f` |
+| Abrir `psql` dentro del contenedor | `docker compose exec bd psql -U imss -d imss` |
+| Apagar o encender (la base se conserva) | `docker compose stop` · `docker compose start` |
+| Reconstruir desde cero, por ejemplo tras cambiar `sql/` o los generadores | `docker compose down -v` y luego `docker compose up -d --build --wait` |
+| Traer el registro de la construcción | `docker compose cp bd:/imss/construccion.log .` |
+
+### Por qué esta imagen y estos ajustes
+
+- **Imagen oficial de PostgreSQL, sobre Debian 13.** Trae el servidor, `psql` y `btree_gist`, y se actualiza con
+  cada versión menor. Ubuntu daría lo mismo, pero habría que agregar el repositorio de PostgreSQL e instalarlo.
+  Alpine es más chica, pero su biblioteca C (musl) hace más lentos a Python y a PostgreSQL.
+- **Collation `C.UTF-8` del proveedor interno de PostgreSQL.** Es la más rápida para ordenar y crear índices, y no
+  depende de la versión del sistema. Ordena por código de carácter: `Zeta` antes que `arbol`, y `Árbol` después de
+  `nube`. Para ordenar en español: `ORDER BY nombre COLLATE "es-MX-x-icu"`.
+- **WAL mínimo y confirmación asíncrona** (`wal_level=minimal`, `synchronous_commit=off`). Cargan más rápido. Un
+  apagón puede perder las últimas transacciones, pero no corrompe la base: `fsync` sigue activo.
+- **Solo mientras se construye la base:** puntos de control cada 8 GB de WAL o 30 minutos, y el WAL viejo se borra
+  en lugar de guardarse para reusarlo. Al terminar, todo vuelve a lo normal y un punto de control libera el WAL de la
+  carga. Sin esto, con la masiva quedaban 8 GB ocupados de más.
+- **Memoria.**
+  - `shared_buffers=1GB`;
+  - `maintenance_work_mem=1GB`, para los índices de la masiva;
+  - 1 GB de `/dev/shm` (`shm_size`) para las consultas en paralelo: el límite normal de Docker, 64 MB, no alcanza.
+
+  En Docker Desktop, dale al menos 4 GB a la máquina virtual.
+
+Los ajustes fijos están en `docker/postgresql.conf` y entran al `postgresql.conf` del volumen al crearlo. Los de la
+construcción los pone y los quita `docker/iniciar.sh`.
+
+### Configurar (`.env`)
+
+Copia `.env.ejemplo` como `.env` y cambia lo que necesites:
+
+| Variable | Por omisión | Para qué |
+|---|---|---|
+| `IMSS_USUARIO`, `IMSS_CONTRASENA` | `imss`, `imss` | usuario del servidor. Solo cuentan al crear el volumen; para cambiarlos, `docker compose down -v` |
+| `IMSS_PUERTO` | `5433` | puerto en tu computadora |
+| `IMSS_ESCUCHA` | `127.0.0.1` | solo esta computadora; `0.0.0.0` acepta también la red local (cambia antes la contraseña) |
+| `IMSS_CARGA` | vacío | `basica` o `masiva`; vacío: básica sin el zip, masiva con él |
+| `IMSS_DERECHOHABIENTES` | vacío | otro volumen para la carga elegida (necesita el zip) |
+
+### La carga masiva en Docker
+
+Necesita el zip de catálogos en la carpeta, y el zip viene en `proyecto-completo`. Hay dos formas:
+- traer los archivos de Docker a esa rama: `git merge docker-main` desde `proyecto-completo`;
+- o copiar el zip a la carpeta.
+
+El contenedor genera el millón y, si está `datos/csv_masiva.sha256`, lo compara con el de referencia. Después lo
+carga, exige las reglas y borra los CSV del contenedor.
+
+Probado el 4 de diciembre en una computadora de 20 hilos:
+- tardó 11 minutos y medio: generar, 1.3; cargar y exigir las reglas, 5.2; verificar, 2.8; probar, 1.6;
+- el millón salió idéntico al de referencia (33 de 33 archivos, con el Python 3.13 de la imagen);
+- 84 comprobaciones en 0 y 46 de 46 pruebas;
+- la base ocupa 7.7 GB.
+
+Falta confirmar con la masiva que, al terminar, el WAL de la carga se libere; con la básica sí se libera.
+
+### Desde otro contenedor
+
+Un cliente que también corre en Docker (por ejemplo, pgAdmin) no llega a `localhost:5433`, porque dentro de su
+contenedor `localhost` es él mismo. Tienes dos opciones:
+- en Docker Desktop, usa el servidor `host.docker.internal` y el puerto `5433`;
+- conecta el cliente a la red de este proyecto, con `docker network connect imss_default NOMBRE_DEL_CONTENEDOR`, y
+  usa el servidor `bd` y el puerto `5432`.
+
+## Requisitos (sin Docker)
 
 - Python 3 (solo biblioteca estándar).
 - PostgreSQL 15 o posterior con la extensión `btree_gist` (paquetes *contrib*). Probado en 18.
@@ -84,6 +176,9 @@ Beekeeper, `psql`… y cualquier lenguaje anfitrión con su controlador. Todos p
 | URL | `postgresql://USUARIO@localhost:5432/imss`; en JDBC, `jdbc:postgresql://localhost:5432/imss` |
 
 Desde una terminal: `psql -h localhost -p 5432 -U USUARIO -d imss`.
+
+**Con Docker** (rama `docker-main`): servidor `localhost`, puerto `5433`, base `imss`, usuario `imss`, contraseña
+`imss` (o los de tu `.env`); URL `postgresql://imss:imss@localhost:5433/imss`.
 
 Las tablas no están en `public`: cada módulo es un esquema (`organizacion`, `personal`, `derechohabiencia`,
 `afiliacion`, `consulta`, `farmacia`, `laboratorio`, `hospitalizacion`, `expediente`, `incapacidad`). En el árbol

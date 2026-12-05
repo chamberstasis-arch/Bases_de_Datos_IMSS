@@ -19,6 +19,7 @@ sin las de teléfonos y contactos) y carga los catálogos del zip v15. Todo se c
 |---|---|---|---|
 | `main` | probar | todo, menos el zip de catálogos; la carga básica ya generada | básica: 5,000 derechohabientes, en segundos |
 | `proyecto-completo` | el proyecto real | lo de `main` más el zip de catálogos v15 y la huella del millón | masiva: 1,000,000, que se genera idéntica (unos 10 minutos) |
+| `docker-main` | probar sin instalar PostgreSQL ni Python | lo de `main` más el servidor en Docker (`compose.yaml`) | básica, construida dentro del contenedor |
 
 Las dos tienen la misma estructura, las mismas reglas y los mismos catálogos ya convertidos (`datos/csv_zip/`).
 La masiva no se sube como CSV (son 4 GB): se genera con el zip y `construir.py` comprueba, archivo por archivo, que
@@ -42,7 +43,44 @@ salió igual a la de referencia (`datos/csv_masiva.sha256`).
 
 ## Uso
 
-### Requisitos
+### Con Docker (sin instalar PostgreSQL ni Python)
+
+Solo hace falta Docker: Docker Desktop en Windows o macOS, o Docker Engine con `docker compose` en Linux. Desde la
+carpeta raíz:
+
+```
+docker compose up -d --wait
+```
+
+La primera vez construye la imagen y la base. Igual que `construir.py`, la compara con el `.drawio`, carga, exige
+las reglas, verifica (84 comprobaciones) y prueba que se rechacen datos inválidos (46 casos). Con la carga básica
+tarda unos 15 segundos, más la descarga de la imagen la primera vez. `--wait` regresa cuando la base está lista;
+si algo falla, el contenedor se detiene y `docker compose logs` dice por qué.
+
+Después, conéctate desde cualquier cliente de PostgreSQL (DBeaver, pgAdmin, DataGrip, VS Code, `psql`…) o desde un
+lenguaje anfitrión:
+
+| Dato | Valor |
+|---|---|
+| Servidor (host) | `localhost` |
+| Puerto | `5433` (no `5432`, para no chocar con un PostgreSQL ya instalado) |
+| Base | `imss` |
+| Usuario / contraseña | `imss` / `imss` |
+| URL | `postgresql://imss:imss@localhost:5433/imss` · JDBC: `jdbc:postgresql://localhost:5433/imss` |
+
+Las tablas están en un esquema por módulo (`organizacion`, `consulta`…), no en `public`.
+
+| Quiero… | Comando |
+|---|---|
+| Ver el avance y los datos de conexión | `docker compose logs -f` |
+| Abrir `psql` dentro del contenedor | `docker compose exec bd psql -U imss -d imss` |
+| Apagar o encender (la base se conserva) | `docker compose stop` · `docker compose start` |
+| Reconstruir desde cero (por ejemplo, tras cambiar `sql/` o los generadores) | `docker compose down -v` y luego `docker compose up -d --build --wait` |
+| Cambiar el puerto, el usuario, la contraseña o la carga | copia `.env.ejemplo` como `.env` y edítalo |
+
+Qué trae la imagen, cómo se ajustó y cómo usar la masiva: [`EJECUCION.md`](EJECUCION.md#con-docker).
+
+### Requisitos (sin Docker)
 
 - Python 3, solo biblioteca estándar.
 - PostgreSQL 15 o posterior con `btree_gist` (paquete *contrib*). Probado en 18.
@@ -115,7 +153,10 @@ SELECT public.fn_exigir_reglas();                                       -- error
 | Mensaje o síntoma | Qué hacer |
 |---|---|
 | `La base «imss» ya existe` | agrega `--recrear`, o usa `--base otro_nombre` |
-| `No hay datos de la carga masiva` | falta el zip: cámbiate a la rama `proyecto-completo` o usa `--carga basica` |
+| `No hay datos de la carga masiva` | falta el zip: cámbiate a la rama `proyecto-completo` o usa `--carga basica` (en Docker, `IMSS_CARGA` vacío o `basica` en `.env`) |
+| Docker: `port is already allocated` | el puerto 5433 está ocupado: pon otro en `IMSS_PUERTO` (`.env`) |
+| Docker: `container imss-bd-1 exited (1)` | no se pudo construir la base: `docker compose logs` dice por qué; corrige y vuelve a `docker compose up -d --wait` |
+| Docker: cambié usuario o contraseña en `.env` y no cambian | solo cuentan al crear el volumen: `docker compose down -v` y vuelve a levantarlo |
 | `extension "btree_gist" is not available` | instala los paquetes *contrib* de PostgreSQL |
 | `Los datos violan reglas del modelo: …` | la carga no guardó nada; el mensaje dice qué regla y cuántas filas |
 | Después del 31 de julio de 2027 falla «Estatus del derechohabiente distinto de su derecho calculado» | regenera con otra fecha de corte (`HOY` en `datos/generar_datos_inventados.py`) |
@@ -206,6 +247,7 @@ año, médicos de un consultorio a lo largo del tiempo… Fecha de corte: 2 de d
 | Ruta | Contenido |
 |---|---|
 | `construir.py`, `EJECUCION.md` | construcción automática y guía |
+| `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | el servidor en Docker (rama `docker-main`) |
 | `REPORTE_RELACIONAL_v15.md` | revisión contra el relacional actualizado (tablas de más), pruebas y auditoría |
 | `REPORTE_CARGAS_v15.md` | pruebas y auditoría de las dos cargas (llaves, cardinalidad, reglas) |
 | `IMSS_relacional_v15.drawio` | **modelo vigente** |

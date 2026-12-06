@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compara la base instalada contra la página relacional de IMSS_relacional_v15.drawio.
+"""Compara la base instalada contra la página relacional de modelo/IMSS_relacional_v15.drawio.
 
 Revisa: tablas, columnas, tipos, NOT NULL, llave primaria, columnas generadas, UNIQUE de una columna,
 llaves foráneas (tabla origen -> tabla destino) y que toda llave foránea tenga índice.
@@ -16,9 +16,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIAGRAMA = os.path.join(RAIZ, 'IMSS_relacional_v15.drawio')
+DIAGRAMA = os.path.join(RAIZ, 'modelo', 'IMSS_relacional_v15.drawio')
 
-# Diferencias aceptadas a propósito (documentadas en ARQUITECTURA_v15.md)
+# Diferencias aceptadas a propósito (documentadas en docs/arquitectura.md)
 DESVIACIONES = {
     ('cita', 'tipo', 'TIPO VARCHAR(20)'): "el valor 'medicina_familiar' de la regla no cabe en VARCHAR(15)",
     ('medico_trata', 'rol', 'TIPO VARCHAR(20)'): "el valor 'interconsultante' de la regla no cabe en VARCHAR(15)",

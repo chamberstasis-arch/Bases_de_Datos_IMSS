@@ -1,7 +1,7 @@
 # Arquitectura de la BD — relacional v15
 
-Fuente que manda: `IMSS_relacional_v15.drawio`, páginas «Relacional v15» y «Constraints y checks».
-Los catálogos vienen de `Catalogos_BD_IMSS_v15-*.zip`. Para construir y ejecutar, ver `EJECUCION.md`.
+Fuente que manda: [`modelo/IMSS_relacional_v15.drawio`](../modelo/IMSS_relacional_v15.drawio), páginas «Relacional v15» y «Constraints y checks».
+Los catálogos vienen de `Catalogos_BD_IMSS_v15-*.zip`. Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
 
 ## 1. Resumen
 
@@ -87,7 +87,7 @@ toda FK; `ON DELETE RESTRICT` salvo los dos multivaluados que quedan (`alergia_e
 
 ## 3. Revisión del relacional (4 de diciembre de 2026)
 
-El relacional actualizado (el `IMSS_relacional_v15.drawio` de la raíz) quita los atributos multivaluados de
+El relacional actualizado (`modelo/IMSS_relacional_v15.drawio`) quita los atributos multivaluados de
 teléfono y contacto, y la base quedó igual a él: `datos/verificar_modelo.py` no encuentra ninguna diferencia
 fuera de las dos desviaciones de §5.1.
 
@@ -119,7 +119,7 @@ Viene armado para v15:
 - `03_catalogos_apoyo_poblado`: direcciones, diagnósticos, síntomas, niveles de triage, escala de Glasgow y
   plantillas de gabinete, para generar datos.
 
-El perfil completo de cada columna está en [`ANALISIS_CATALOGOS_v15.md`](ANALISIS_CATALOGOS_v15.md), que
+El perfil completo de cada columna está en [`analisis-catalogos.md`](analisis-catalogos.md), que
 `construir.py` regenera.
 
 ### 4.1 Análisis de campo

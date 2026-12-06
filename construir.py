@@ -138,7 +138,7 @@ def construir_base(base, recrear, con_zip, carga):
         paso(f'Borrar la base {base}', ['dropdb', base])
     paso(f'Crear la base {base}', ['createdb', '--encoding=UTF8', '--template=template0', base])
     paso('Estructura, reglas y vistas', psql('-1', '-f', 'sql/instalar_esquema.sql'))
-    paso('Comparar la base contra IMSS_relacional_v15.drawio', script('datos/verificar_modelo.py'), mostrar=True)
+    paso('Comparar la base contra modelo/IMSS_relacional_v15.drawio', script('datos/verificar_modelo.py'), mostrar=True)
     paso('Cargar datos del zip', psql('-f', 'sql/20_carga_datos_zip.sql'))
     if carga == 'basica':
         paso('Carga básica de datos ficticios (fila por fila, con todo activo)', psql('-f', 'sql/21_carga_basica.sql'))
@@ -149,9 +149,9 @@ def construir_base(base, recrear, con_zip, carga):
     salida = paso('Probar que las reglas rechazan datos inválidos', psql('-f', 'sql/31_pruebas_reglas.sql'))
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-5:]))
     paso('Correr las consultas de ejemplo', psql('-f', 'sql/32_consultas.sql'))
-    paso('Generar el diagrama y el esquema en texto', script('relacional/generar_diagrama.py'), mostrar=True)
+    paso('Generar el diagrama y el esquema en texto', script('modelo/generar_diagrama.py'), mostrar=True)
     if con_zip:
-        paso('Análisis de campo de los catálogos (ANALISIS_CATALOGOS_v15.md)', script('datos/analizar_catalogos.py'), mostrar=True)
+        paso('Análisis de campo de los catálogos (docs/analisis-catalogos.md)', script('datos/analizar_catalogos.py'), mostrar=True)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

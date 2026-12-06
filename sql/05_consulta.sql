@@ -7,7 +7,7 @@ CREATE TABLE consulta.cita (
     consultorio_id     INTEGER     CONSTRAINT fk_cita_consultorio REFERENCES organizacion.consultorio,
     empleado_id        INTEGER     CONSTRAINT fk_cita_empleado REFERENCES personal.empleado,
     fecha_hora         TIMESTAMP   NOT NULL,
-    -- tipo: v15 dice VARCHAR(15), pero 'medicina_familiar' mide 17 (ARQUITECTURA_v15.md §5.1, desviación 1)
+    -- tipo: v15 dice VARCHAR(15), pero 'medicina_familiar' mide 17 (docs/arquitectura.md §5.1, desviación 1)
     tipo               VARCHAR(20) NOT NULL CONSTRAINT ck_cita_tipo CHECK (tipo IN ('medicina_familiar', 'especialidad', 'urgencia')),
     motivo             TEXT,
     estado             VARCHAR(12) NOT NULL CONSTRAINT ck_cita_estado CHECK (estado IN

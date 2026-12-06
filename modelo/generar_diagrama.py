@@ -2,11 +2,11 @@
 """Genera el modelo relacional leyendo el catálogo de la base ya instalada.
 
 Salidas:
-  relacional/IMSS_relacional.drawio     (completo, tablas puente y una página por módulo)
-  relacional/png/*.png                  (vista previa; requiere rsvg-convert)
-  relacional/ESQUEMA_RELACIONAL.md      (notación textual)
+  docs/diagramas/IMSS_relacional_por_modulo.drawio  (completo, tablas puente y una página por módulo)
+  docs/diagramas/*.png                              (vista previa; requiere rsvg-convert)
+  docs/esquema-relacional.md                        (notación textual)
 
-Uso: PGDATABASE=imss python3 relacional/generar_diagrama.py
+Uso: PGDATABASE=imss python3 modelo/generar_diagrama.py
 """
 import json
 import os
@@ -14,7 +14,8 @@ import shutil
 import subprocess
 from html import escape
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs')
+DIAGRAMAS = os.path.join(DOCS, 'diagramas')
 
 CONSULTA = """
 SELECT json_agg(t) FROM (
@@ -395,14 +396,14 @@ def main():
     en_layout = {f'{e}.{n}' for e, m in MODULOS.items() for n in nombres(m[2])}
     if en_layout != set(tablas):
         raise SystemExit(f'El acomodo no coincide con la base. Faltan: {set(tablas) - en_layout}; sobran: {en_layout - set(tablas)}')
+    os.makedirs(DIAGRAMAS, exist_ok=True)
     paginas = [pagina_completa(tablas), pagina_puentes(tablas)] + [pagina_modulo(tablas, e) for e in MODULOS]
-    with open(os.path.join(AQUI, 'IMSS_relacional.drawio'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(DIAGRAMAS, 'IMSS_relacional_por_modulo.drawio'), 'w', encoding='utf-8') as f:
         f.write(a_drawio(paginas))
-    with open(os.path.join(AQUI, 'ESQUEMA_RELACIONAL.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(DOCS, 'esquema-relacional.md'), 'w', encoding='utf-8') as f:
         f.write(a_markdown(tablas))
     if shutil.which('rsvg-convert'):
-        carpeta = os.path.join(AQUI, 'png')
-        os.makedirs(carpeta, exist_ok=True)
+        carpeta = DIAGRAMAS
         archivos = ['00_completo', '01_tablas_puente'] + [f'{i:02d}_{e}' for i, e in enumerate(MODULOS, 2)]
         for nombre, p in zip(archivos, paginas):
             svg, ancho, _ = a_svg(p)

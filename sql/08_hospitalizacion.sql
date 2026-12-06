@@ -60,7 +60,7 @@ CREATE INDEX ix_asigna_cama_id ON hospitalizacion.asigna (cama_id);
 
 CREATE TABLE hospitalizacion.medico_trata (
     medico_trata_id   SERIAL CONSTRAINT pk_medico_trata PRIMARY KEY,
-    -- rol: v15 dice VARCHAR(15), pero 'interconsultante' mide 16 (ARQUITECTURA_v15.md §5.1, desviación 2)
+    -- rol: v15 dice VARCHAR(15), pero 'interconsultante' mide 16 (docs/arquitectura.md §5.1, desviación 2)
     ingreso_id        INTEGER     NOT NULL CONSTRAINT fk_medico_trata_ingreso REFERENCES hospitalizacion.ingreso,
     empleado_id       INTEGER     NOT NULL CONSTRAINT fk_medico_trata_empleado REFERENCES personal.empleado,
     rol               VARCHAR(20) NOT NULL CONSTRAINT ck_medico_trata_rol CHECK (rol IN ('tratante', 'residente', 'interconsultante')),

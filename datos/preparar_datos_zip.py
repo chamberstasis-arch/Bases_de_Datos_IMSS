@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convierte los catálogos oficiales para v15 (Catalogos_BD_IMSS_v15-*.zip, carpeta 01_carga_directa_postgresql)
-en los CSV y el script de carga del modelo IMSS_relacional_v15.drawio.
+en los CSV y el script de carga del modelo modelo/IMSS_relacional_v15.drawio.
 
 El zip ya trae una hoja por tabla, con las columnas de v15. Aquí solo se:
   · restaura lo que Excel alteró: códigos postales sin el cero inicial (1645 -> 01645) y teléfonos guardados como

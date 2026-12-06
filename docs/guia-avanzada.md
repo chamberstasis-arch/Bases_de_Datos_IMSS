@@ -1,9 +1,10 @@
-# Cómo construir y probar la base
+# Guía avanzada
+
+Detalles de la construcción, la configuración y las dos cargas de datos. Para empezar, basta el [README](../README.md).
 
 ## Con Docker
 
-Rama `docker-main`. Solo hace falta Docker: el servidor, Python y sus versiones vienen en la imagen. Desde la carpeta
-raíz:
+Solo hace falta Docker: el servidor, Python y sus versiones vienen en la imagen. Desde la carpeta raíz del repositorio:
 
 ```
 docker compose up -d --wait
@@ -70,7 +71,7 @@ Copia `.env.ejemplo` como `.env` y cambia lo que necesites:
 ### La carga masiva en Docker
 
 Necesita el zip de catálogos en la carpeta, y el zip viene en `proyecto-completo`. Hay dos formas:
-- traer los archivos de Docker a esa rama: `git merge docker-main` desde `proyecto-completo`;
+- traer los archivos de Docker a esa rama: `git merge main` desde `proyecto-completo`;
 - o copiar el zip a la carpeta.
 
 El contenedor genera el millón y, si está `datos/csv_masiva.sha256`, lo compara con el de referencia. Después lo
@@ -146,13 +147,13 @@ detiene y deja el detalle en `construccion.log`.
 | 2 | Datos ficticios (2000–2026) → CSV, un proceso por estado: siempre la básica y, con la carga masiva, la masiva (que luego se compara con la de referencia; si difiere, avisa) | `datos/generar_datos_inventados.py` y su plantilla `datos/plantilla.py` | una fila no tiene las columnas esperadas |
 | 3 | Scripts de SQL puro, para el editor de cualquier cliente | `datos/exportar_sql_puro.py` | un CSV no coincide con su carga |
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
-| 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `IMSS_relacional_v15.drawio` |
+| 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v15.drawio` |
 | 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
 | 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 84 comprobaciones no da 0 (26 de disparadores, 23 de llaves y cardinalidad, 32 de coherencia entre módulos y 3 más) |
 | 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, o la carga masiva deja pasar un dato inválido (46 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
-| 10 | Diagrama | `relacional/generar_diagrama.py` | el acomodo o la clasificación quedaron desactualizados |
-| 11 | Análisis de campo del zip | `datos/analizar_catalogos.py` → `ANALISIS_CATALOGOS_v15.md` | no se puede leer el zip |
+| 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |
+| 11 | Análisis de campo del zip | `datos/analizar_catalogos.py` → `docs/analisis-catalogos.md` | no se puede leer el zip |
 
 ## Conectarse desde cualquier cliente
 
@@ -171,7 +172,7 @@ Beekeeper, `psql`… y cualquier lenguaje anfitrión con su controlador. Todos p
 
 Desde una terminal: `psql -h localhost -p 5432 -U USUARIO -d imss`.
 
-**Con Docker** (rama `docker-main`): servidor `localhost`, puerto `5433`, base `imss`, usuario `imss`, contraseña
+**Con Docker**: servidor `localhost`, puerto `5433`, base `imss`, usuario `imss`, contraseña
 `imss` (o los de tu `.env`); URL `postgresql://imss:imss@localhost:5433/imss`.
 
 Las tablas no están en `public`: cada módulo es un esquema (`organizacion`, `personal`, `derechohabiencia`,
@@ -204,7 +205,7 @@ generan: no se editan a mano. Se probaron con `psql` en una base vacía; en el e
 
 | Cambio | Archivo |
 |---|---|
-| Una tabla o columna | primero el `.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
+| Una tabla o columna | primero `modelo/IMSS_relacional_v15.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
 | Una regla | `CHECK` en `sql/01`–`10`, o disparador en `sql/11` (y su caso en `sql/31`) |
 | Cómo se adapta un dato del zip | `datos/preparar_datos_zip.py` |
 | Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v15*.zip` más reciente |

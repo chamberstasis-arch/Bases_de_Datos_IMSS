@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Análisis de campo de los catálogos oficiales (Catalogos_BD_IMSS_v15-*.zip) contra el modelo v15.
 
-Lee el zip tal como viene y la base ya cargada, y escribe ANALISIS_CATALOGOS_v15.md con:
+Lee el zip tal como viene y la base ya cargada, y escribe docs/analisis-catalogos.md con:
   1. formatos que Excel alteró en el zip (y que preparar_datos_zip.py restaura);
   2. columnas del zip que v15 no tiene en esa tabla, y a dónde van;
   3. perfil de cada columna cargada: tipo v15, obligatoria, nulos, distintos y largo máximo contra su límite;
@@ -18,7 +18,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import RAIZ, hoja, ruta_zip, texto  # noqa: E402
 
-SALIDA = os.path.join(RAIZ, 'ANALISIS_CATALOGOS_v15.md')
+SALIDA = os.path.join(RAIZ, 'docs', 'analisis-catalogos.md')
 CARPETA = '01_carga_directa_postgresql'
 ESQUEMA = {'organo_desconcentrado': 'organizacion', 'tipo_unidad_medica': 'organizacion', 'area_medica': 'organizacion',
            'bloque': 'laboratorio', 'parametro': 'laboratorio', 'patron': 'afiliacion', 'modalidad': 'afiliacion',
@@ -191,6 +191,7 @@ def main():
           '',
           tabla_md(['Catálogo', 'Filas', 'Contenido', 'Uso en el generador'], apoyo),
           '']
+    os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     with open(SALIDA, 'w', encoding='utf-8') as f:
         f.write('\n'.join(md))
     print(f'  {os.path.basename(SALIDA)}: {len(formatos)} columnas con formato de Excel, {len(extra)} columnas aparte, '

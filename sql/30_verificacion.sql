@@ -38,7 +38,7 @@ SELECT 'Órgano sin subtipo' AS regla, count(*) AS violaciones
  WHERE NOT EXISTS (SELECT 1 FROM organizacion.ooad x WHERE x.organo_id = o.organo_id)
    AND NOT EXISTS (SELECT 1 FROM organizacion.umae x WHERE x.organo_id = o.organo_id)
 UNION ALL
-SELECT 'Estatus del derechohabiente distinto de su derecho calculado', count(*)   -- usa CURRENT_DATE (ver EJECUCION.md)
+SELECT 'Estatus del derechohabiente distinto de su derecho calculado', count(*)   -- usa CURRENT_DATE (ver docs/guia-avanzada.md)
   FROM derechohabiencia.v_derechohabiente
  WHERE (estatus = 'vigente') <> con_derecho_servicio_medico
 UNION ALL

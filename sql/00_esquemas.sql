@@ -1,4 +1,4 @@
--- BD IMSS · según IMSS_relacional_v15.drawio
+-- BD IMSS · según modelo/IMSS_relacional_v15.drawio
 -- Un esquema por módulo. Requiere PostgreSQL 15 o posterior.
 CREATE EXTENSION IF NOT EXISTS btree_gist;   -- para la restricción de exclusión (traslapes de cama)
 

@@ -1,1454 +1,1487 @@
 expediente_id,alergia
-4,Penicilina
-4,Látex
-4,Sulfonamidas
-6,Látex
-25,Mariscos
-25,Ácaros del polvo
-26,Sulfonamidas
-30,Mariscos
-30,Penicilina
-30,Cefalosporinas
-32,Ácaros del polvo
-32,Quinolonas
-40,Penicilina
-49,Picadura de hormiga
-50,Huevo
-51,Picadura de hormiga
-78,Sulfonamidas
-78,Leche de vaca
-81,Lidocaína
-81,AINEs
-84,Látex
-84,Codeína
-110,Mariscos
-110,AINEs
-110,Cefalosporinas
-116,Metamizol
-118,Clorhexidina
-118,Yodo (medio de contraste)
-131,Penicilina
-131,Ácaros del polvo
-134,Pelo de gato
-144,Leche de vaca
-144,AINEs
-145,Ácaros del polvo
-161,Níquel
-161,AINEs
-161,Clorhexidina
-163,Moho
-163,Leche de vaca
-165,Ácido acetilsalicílico
-165,Polen
-165,Nueces
-166,Pelo de gato
-166,Fenitoína
-172,Picadura de abeja
-173,Sulfonamidas
-173,Polen
-175,Ácaros del polvo
-175,Gluten
-179,Cefalosporinas
-182,Penicilina
-195,Látex
-198,Ácido acetilsalicílico
-200,AINEs
-200,Níquel
-204,Fresa
-205,Látex
-216,Metamizol
-217,Cacahuate
-217,Picadura de abeja
-217,Cefalosporinas
-219,Sulfonamidas
-219,Codeína
-222,Tetraciclinas
-237,Polen
-239,Penicilina
-239,Cefalosporinas
-239,Polen
-252,Penicilina
-259,Macrólidos
-262,Nueces
-262,Fresa
-270,Mariscos
-270,Fresa
-272,Pelo de gato
-272,Mariscos
-272,Carbamazepina
-273,Ácido acetilsalicílico
-288,Sulfonamidas
-289,Ácido acetilsalicílico
-291,Níquel
-291,AINEs
-291,Penicilina
-294,Cefalosporinas
-312,Sulfonamidas
-312,AINEs
-317,Sulfonamidas
-317,Leche de vaca
-317,AINEs
-323,AINEs
-329,Gluten
-346,Penicilina
-346,Gluten
-353,Fresa
-362,Ácido acetilsalicílico
-362,Polen
-370,Soya
-370,Cefalosporinas
-381,Cefalosporinas
-382,Sulfonamidas
-382,Macrólidos
-388,AINEs
-390,Metamizol
-390,Penicilina
-391,Látex
-392,Cefalosporinas
-402,Penicilina
-409,Ácaros del polvo
-409,Clorhexidina
-409,Esparadrapo
-416,Fresa
-422,Mariscos
-422,Picadura de hormiga
-422,Carbamazepina
-424,Ácido acetilsalicílico
-426,Sulfonamidas
-428,Fresa
-428,AINEs
-431,AINEs
-431,Cefalosporinas
-437,Látex
-438,Pelo de gato
-439,Ácaros del polvo
-444,Picadura de hormiga
-444,Látex
-466,Leche de vaca
-467,Penicilina
-468,Pelo de gato
-472,Penicilina
-472,Soya
-476,Picadura de hormiga
-480,Metamizol
-480,Quinolonas
+7,Tetraciclinas
+10,Ácaros del polvo
+10,Penicilina
+12,Lidocaína
+12,Penicilina
+16,Ácaros del polvo
+16,Macrólidos
+16,Níquel
+18,AINEs
+18,Penicilina
+28,Soya
+30,Codeína
+30,Látex
+35,Leche de vaca
+35,Tetraciclinas
+37,Mariscos
+37,Pelo de gato
+38,Gluten
+38,Látex
+39,Ácido acetilsalicílico
+39,Pescado
+39,Polen
+41,AINEs
+46,Ácaros del polvo
+48,Látex
+48,Mariscos
+62,AINEs
+67,Penicilina
+86,Tetraciclinas
+86,Ácido acetilsalicílico
+89,Macrólidos
+91,Morfina
+92,Mariscos
+92,Huevo
+94,Metamizol
+94,Látex
+99,Sulfonamidas
+101,Quinolonas
+107,Sulfonamidas
+107,Tetraciclinas
+113,Quinolonas
+116,Látex
+116,Ácaros del polvo
+122,Fresa
+137,Huevo
+138,Penicilina
+138,Tetraciclinas
+138,Metamizol
+146,Penicilina
+146,AINEs
+146,Ácido acetilsalicílico
+147,Pelo de gato
+147,Soya
+147,Clorhexidina
+148,Látex
+154,AINEs
+165,Pelo de gato
+165,Quinolonas
+167,Picadura de hormiga
+167,Penicilina
+168,Picadura de hormiga
+168,Penicilina
+169,Cacahuate
+169,Fenitoína
+169,AINEs
+172,Sulfonamidas
+172,AINEs
+180,Sulfonamidas
+181,Mariscos
+182,Morfina
+192,Yodo (medio de contraste)
+192,Nueces
+192,Pelo de gato
+198,Sulfonamidas
+210,Tetraciclinas
+211,Clorhexidina
+216,Penicilina
+219,Metamizol
+224,Penicilina
+234,Quinolonas
+234,Macrólidos
+243,Cacahuate
+243,Fresa
+248,Gluten
+248,Polen
+249,Látex
+249,Gluten
+251,Fresa
+255,Fenitoína
+255,AINEs
+255,Pescado
+258,Ácido acetilsalicílico
+262,Cacahuate
+262,Penicilina
+262,Sulfonamidas
+275,Carbamazepina
+275,Nueces
+278,Cefalosporinas
+286,Ácaros del polvo
+287,Fenitoína
+297,Picadura de hormiga
+297,Morfina
+298,Lidocaína
+298,Ácido acetilsalicílico
+300,Macrólidos
+300,Fenitoína
+300,Ácaros del polvo
+311,Sulfonamidas
+315,Polen
+318,Metamizol
+318,Esparadrapo
+318,Penicilina
+325,Lidocaína
+325,Sulfonamidas
+326,Macrólidos
+326,Leche de vaca
+326,Látex
+332,Penicilina
+351,AINEs
+355,Polen
+360,Penicilina
+368,Ácido acetilsalicílico
+368,Codeína
+377,Clorhexidina
+378,Leche de vaca
+378,Clorhexidina
+379,Ácido acetilsalicílico
+386,Cefalosporinas
+395,AINEs
+395,Sulfonamidas
+410,Paracetamol
+411,Látex
+411,Mariscos
+419,AINEs
+419,Sulfonamidas
+428,Látex
+428,Penicilina
+434,Cefalosporinas
+434,Penicilina
+434,Ácido acetilsalicílico
+439,Fresa
+440,Látex
+440,Penicilina
+440,Fenitoína
+443,Picadura de hormiga
+460,Fresa
+468,Codeína
+468,Huevo
+474,Quinolonas
+474,Penicilina
+479,Cacahuate
+479,Quinolonas
+484,Penicilina
+485,Cacahuate
+485,Pelo de gato
 485,Sulfonamidas
-491,Soya
-491,Ácido acetilsalicílico
-491,Lidocaína
-493,Sulfonamidas
-493,Quinolonas
-500,Polen
-502,AINEs
-503,AINEs
-509,Fresa
-509,Látex
-525,Soya
-525,Ácaros del polvo
-527,Nueces
-532,Sulfonamidas
-532,Penicilina
-532,Fresa
-533,Polen
-533,Sulfonamidas
-534,Yodo (medio de contraste)
-535,Fresa
-535,Morfina
-535,Látex
-539,Fresa
-543,AINEs
-548,Ácaros del polvo
-557,Ácido acetilsalicílico
-557,AINEs
-557,Codeína
-567,Leche de vaca
-567,Picadura de hormiga
-572,Mariscos
-588,Ácido acetilsalicílico
-591,Ácaros del polvo
-591,Cacahuate
-591,Macrólidos
-596,Pelo de gato
-610,Macrólidos
-612,Nueces
-614,Pelo de gato
-618,Moho
-618,Macrólidos
-618,Cefalosporinas
-624,Ácaros del polvo
-624,Látex
-643,Leche de vaca
-643,Yodo (medio de contraste)
-647,Penicilina
-652,Macrólidos
-654,Leche de vaca
-658,Látex
-661,Pescado
-661,Clorhexidina
-664,Polen
+493,Soya
+493,Penicilina
+507,Sulfonamidas
+507,Penicilina
+508,Fresa
+508,Paracetamol
+516,Moho
+516,Gluten
+516,Níquel
+518,Penicilina
+522,Soya
+522,Polen
+522,Sulfonamidas
+529,AINEs
+542,Pelo de gato
+542,Ácido acetilsalicílico
+551,Ácido acetilsalicílico
+551,Yodo (medio de contraste)
+551,Penicilina
+553,AINEs
+553,Penicilina
+559,Penicilina
+559,Codeína
+559,Ácido acetilsalicílico
+562,Penicilina
+568,Látex
+587,Níquel
+587,Yodo (medio de contraste)
+594,Cefalosporinas
+602,Huevo
+610,Mariscos
+610,Penicilina
+610,Sulfonamidas
+617,Sulfonamidas
+617,Mariscos
+617,Látex
+623,AINEs
+628,Penicilina
+632,Esparadrapo
+638,Cacahuate
+639,Ácido acetilsalicílico
+643,Esparadrapo
+643,AINEs
+653,Picadura de hormiga
+657,Polen
+661,Soya
+661,Ácido acetilsalicílico
+664,Codeína
 664,Penicilina
-667,Quinolonas
-671,Codeína
-673,Sulfonamidas
-673,Ácaros del polvo
-673,Yodo (medio de contraste)
-679,Polen
-679,Penicilina
-680,Fresa
-683,Gluten
-683,Ácido acetilsalicílico
-683,Cefalosporinas
-688,Fresa
-690,Ácido acetilsalicílico
-690,Látex
-693,Ácaros del polvo
-693,Fresa
-703,Penicilina
-720,Mariscos
-720,Sulfonamidas
-720,Carbamazepina
-722,Ácido acetilsalicílico
-722,Macrólidos
-722,AINEs
-725,Nueces
-725,Quinolonas
-730,Polen
-734,Macrólidos
-734,Leche de vaca
-739,Gluten
-742,Ácaros del polvo
-742,Quinolonas
-742,Sulfonamidas
-747,Sulfonamidas
-753,Níquel
-753,Látex
-754,Pelo de gato
-754,Picadura de hormiga
+668,Codeína
+668,Sulfonamidas
+675,Ácaros del polvo
+675,Penicilina
+675,Codeína
+684,Látex
+684,Moho
+686,Macrólidos
+699,Sulfonamidas
+699,Látex
+711,Penicilina
+723,Ácido acetilsalicílico
+732,Pelo de gato
+735,Látex
+736,AINEs
+736,Látex
+736,Yodo (medio de contraste)
+740,Látex
+747,Nueces
+748,Metamizol
+748,Ácaros del polvo
+752,Morfina
+752,Polen
+754,Níquel
+754,Sulfonamidas
+754,Moho
+757,Látex
+757,Morfina
+757,Polen
+758,Látex
 758,Penicilina
-760,Pelo de gato
-767,Metamizol
-767,Picadura de hormiga
-767,Ácido acetilsalicílico
-769,Pelo de gato
-774,Sulfonamidas
-779,Ácido acetilsalicílico
-779,Penicilina
-779,Cacahuate
-786,Penicilina
-786,Látex
-803,Níquel
-806,Mariscos
-809,Fresa
-810,AINEs
-810,Picadura de abeja
-814,Sulfonamidas
-814,AINEs
-817,Leche de vaca
-828,Pelo de gato
-828,Picadura de abeja
-833,Cefalosporinas
-834,Ácaros del polvo
-837,Penicilina
-838,AINEs
-838,Mariscos
-840,Macrólidos
-852,Mariscos
-852,Yodo (medio de contraste)
-867,Ácido acetilsalicílico
-882,Mariscos
-882,Paracetamol
-882,AINEs
-886,Sulfonamidas
-887,Leche de vaca
-887,Huevo
-889,Sulfonamidas
-890,Penicilina
-890,Gluten
-893,Ácido acetilsalicílico
-893,Mariscos
-900,Fresa
-900,AINEs
-907,Penicilina
-915,Carbamazepina
-915,Clorhexidina
-917,Sulfonamidas
-923,AINEs
-929,Codeína
-929,Ácido acetilsalicílico
-937,Pelo de gato
-939,Látex
-947,Pelo de gato
-947,Moho
-948,Yodo (medio de contraste)
-948,Ácido acetilsalicílico
-952,Morfina
-957,Ácido acetilsalicílico
-966,Sulfonamidas
-966,Pelo de gato
-966,Soya
-977,AINEs
-977,Sulfonamidas
-989,Cefalosporinas
-989,Nueces
-997,Penicilina
-997,AINEs
-1001,Polen
-1001,Picadura de hormiga
-1002,Ácaros del polvo
-1002,AINEs
-1002,Látex
-1003,Látex
-1017,Penicilina
+759,AINEs
+759,Macrólidos
+761,Penicilina
+761,Ácaros del polvo
+761,Mariscos
+764,Pelo de gato
+775,Mariscos
+776,Gluten
+778,Gluten
+778,Penicilina
+781,Penicilina
+782,Mariscos
+785,Leche de vaca
+785,Penicilina
+787,Ácido acetilsalicílico
+792,Lidocaína
+792,Ácaros del polvo
+801,Ácido acetilsalicílico
+801,Fresa
+804,Sulfonamidas
+804,Huevo
+807,Penicilina
+808,Picadura de abeja
+811,Pelo de gato
+811,Picadura de hormiga
+818,Látex
+822,Sulfonamidas
+822,AINEs
+823,Huevo
+823,Ácaros del polvo
+824,Sulfonamidas
+828,Penicilina
+838,Lidocaína
+839,Ácaros del polvo
+839,Picadura de hormiga
+840,Níquel
+840,Carbamazepina
+844,Penicilina
+844,AINEs
+845,Polen
+846,Mariscos
+846,Cacahuate
+854,AINEs
+854,Leche de vaca
+863,Fresa
+863,Cefalosporinas
+863,Nueces
+872,Cefalosporinas
+872,Mariscos
+872,Macrólidos
+876,Sulfonamidas
+876,Cefalosporinas
+877,Penicilina
+878,Sulfonamidas
+879,Esparadrapo
+888,Moho
+888,Ácido acetilsalicílico
+888,Tetraciclinas
+916,Penicilina
+930,Codeína
+933,Picadura de abeja
+933,Pelo de gato
+935,AINEs
+935,Látex
+935,Ácaros del polvo
+940,Látex
+940,Sulfonamidas
+950,Polen
+950,Nueces
+954,Ácido acetilsalicílico
+956,Ácido acetilsalicílico
+956,Polen
+956,Pelo de gato
+958,Cefalosporinas
+958,Picadura de hormiga
+960,Látex
+960,Yodo (medio de contraste)
+969,Penicilina
+970,Mariscos
+977,Esparadrapo
+995,Polen
+995,Yodo (medio de contraste)
+1007,Gluten
+1007,Penicilina
+1010,Cefalosporinas
+1013,AINEs
+1013,Paracetamol
+1013,Nueces
+1018,Fenitoína
+1018,Polen
+1018,Látex
 1022,Ácido acetilsalicílico
-1024,Sulfonamidas
-1043,Polen
-1043,Nueces
-1055,AINEs
-1058,Cefalosporinas
-1058,Ácido acetilsalicílico
-1078,Penicilina
-1081,Sulfonamidas
-1084,Morfina
-1087,Morfina
-1091,Carbamazepina
-1093,Ácaros del polvo
-1105,Metamizol
-1105,Moho
-1109,Cacahuate
-1112,Polen
-1113,Penicilina
-1113,Látex
-1123,Metamizol
-1123,Penicilina
-1123,Tetraciclinas
-1132,Carbamazepina
-1132,Penicilina
-1136,Sulfonamidas
-1139,Pescado
-1140,Yodo (medio de contraste)
-1142,Cacahuate
-1150,Penicilina
-1150,AINEs
+1049,Penicilina
+1058,Esparadrapo
+1062,AINEs
+1062,Macrólidos
+1064,Pescado
+1065,Fresa
+1077,Penicilina
+1077,Soya
+1086,Penicilina
+1086,Fenitoína
+1096,Polen
+1118,Sulfonamidas
+1118,Penicilina
+1118,Fresa
+1130,Ácido acetilsalicílico
+1133,Cefalosporinas
+1138,Sulfonamidas
+1138,Penicilina
+1139,AINEs
+1139,Penicilina
+1142,Mariscos
+1142,Sulfonamidas
 1152,Pelo de gato
-1152,Polen
-1159,Huevo
-1159,Penicilina
-1160,AINEs
-1160,Sulfonamidas
-1160,Látex
-1162,Látex
-1162,Penicilina
-1162,Macrólidos
-1163,Cefalosporinas
-1163,Yodo (medio de contraste)
-1163,Fenitoína
-1167,Picadura de abeja
-1194,AINEs
-1202,Penicilina
-1208,Mariscos
-1208,Picadura de abeja
-1211,Yodo (medio de contraste)
-1211,Picadura de abeja
-1222,Huevo
-1226,Ácido acetilsalicílico
-1228,Esparadrapo
-1228,Níquel
-1241,Quinolonas
-1243,Sulfonamidas
-1243,Cefalosporinas
-1243,AINEs
-1245,AINEs
-1245,Picadura de abeja
+1153,Penicilina
+1153,Ácaros del polvo
+1156,AINEs
+1156,Sulfonamidas
+1156,Quinolonas
+1164,Gluten
+1170,Metamizol
+1170,Sulfonamidas
+1171,Quinolonas
+1179,Clorhexidina
+1179,Penicilina
+1179,Mariscos
+1185,Yodo (medio de contraste)
+1185,Pelo de gato
+1188,Sulfonamidas
+1195,Fresa
+1195,Fenitoína
+1195,Metamizol
+1203,Cacahuate
+1209,Pescado
+1229,Polen
+1243,Ácido acetilsalicílico
+1250,Látex
 1253,Metamizol
-1253,Tetraciclinas
-1253,Polen
-1255,Ácido acetilsalicílico
-1256,Penicilina
-1259,Morfina
-1260,AINEs
-1262,Sulfonamidas
-1262,Níquel
-1264,Tetraciclinas
-1264,Leche de vaca
-1276,Sulfonamidas
-1287,Ácaros del polvo
-1291,Leche de vaca
-1293,Ácaros del polvo
-1293,Morfina
-1301,Lidocaína
-1314,Clorhexidina
-1324,Fresa
-1332,Picadura de abeja
-1335,Ácido acetilsalicílico
-1340,Cacahuate
-1340,Ácido acetilsalicílico
-1343,Penicilina
-1345,Fenitoína
-1354,AINEs
-1364,Níquel
-1364,Morfina
-1364,AINEs
-1370,Penicilina
-1370,Sulfonamidas
-1373,Penicilina
-1373,Polen
-1374,Picadura de hormiga
-1374,Polen
-1374,Mariscos
-1379,Polen
-1406,Mariscos
-1408,Sulfonamidas
-1408,Ácido acetilsalicílico
-1416,Sulfonamidas
-1425,Lidocaína
-1425,Pelo de gato
-1428,Sulfonamidas
-1432,Mariscos
-1432,Polen
-1442,Ácaros del polvo
-1442,AINEs
-1446,Polen
-1446,Tetraciclinas
-1446,Fresa
-1451,Látex
-1457,Níquel
-1472,Yodo (medio de contraste)
-1476,Carbamazepina
-1490,Ácido acetilsalicílico
-1492,Cefalosporinas
-1493,Ácido acetilsalicílico
-1501,Cefalosporinas
-1503,Gluten
-1503,Ácido acetilsalicílico
-1505,Cefalosporinas
-1513,Níquel
+1253,Sulfonamidas
+1253,Leche de vaca
+1254,Fenitoína
+1267,Carbamazepina
+1267,Quinolonas
+1267,Ácido acetilsalicílico
+1268,Penicilina
+1273,Cefalosporinas
+1274,Lidocaína
+1274,Fresa
+1274,Cefalosporinas
+1275,Sulfonamidas
+1276,Penicilina
+1276,Lidocaína
+1276,Macrólidos
+1277,Huevo
+1277,Esparadrapo
+1277,Ácido acetilsalicílico
+1280,Mariscos
+1285,AINEs
+1285,Sulfonamidas
+1286,Sulfonamidas
+1288,Ácido acetilsalicílico
+1299,Mariscos
+1299,AINEs
+1302,Cefalosporinas
+1308,Carbamazepina
+1310,Clorhexidina
+1315,Gluten
+1318,Penicilina
+1318,Cacahuate
+1319,Fresa
+1323,Macrólidos
+1329,Mariscos
+1329,Látex
+1337,Ácaros del polvo
+1345,Penicilina
+1346,Penicilina
+1353,Fenitoína
+1353,Polen
+1359,Quinolonas
+1362,Ácaros del polvo
+1367,Morfina
+1367,Tetraciclinas
+1369,Carbamazepina
+1388,Ácido acetilsalicílico
+1388,Ácaros del polvo
+1388,Polen
+1391,Carbamazepina
+1407,Clorhexidina
+1407,Gluten
+1407,Penicilina
+1417,Ácido acetilsalicílico
+1435,Nueces
+1435,Picadura de hormiga
+1435,Penicilina
+1437,Huevo
+1437,Cacahuate
+1440,Polen
+1440,Fenitoína
+1447,Sulfonamidas
+1447,Tetraciclinas
+1447,Penicilina
+1451,Clorhexidina
+1452,Fresa
+1452,Penicilina
+1452,Tetraciclinas
+1474,Penicilina
+1492,Sulfonamidas
+1496,Sulfonamidas
+1497,Ácido acetilsalicílico
+1504,Paracetamol
+1510,Cacahuate
+1510,Sulfonamidas
+1510,Fenitoína
+1513,Morfina
 1513,Sulfonamidas
-1514,Mariscos
-1514,Polen
-1522,Picadura de hormiga
-1524,Penicilina
-1527,AINEs
-1527,Penicilina
-1532,Polen
-1534,Metamizol
-1534,Penicilina
-1537,Fenitoína
-1539,Codeína
-1539,Fresa
-1540,Polen
-1540,Metamizol
-1543,Mariscos
-1543,Macrólidos
-1544,Polen
-1556,Picadura de hormiga
-1556,Polen
-1556,Cacahuate
-1560,Penicilina
-1560,Yodo (medio de contraste)
-1561,Polen
-1566,Gluten
-1566,AINEs
-1568,Penicilina
-1568,AINEs
-1568,Pelo de gato
-1571,AINEs
-1571,Ácaros del polvo
-1574,Polen
-1574,Yodo (medio de contraste)
-1575,Penicilina
-1588,Tetraciclinas
-1589,Penicilina
-1589,Fresa
-1589,Látex
-1603,Sulfonamidas
-1603,Cefalosporinas
-1609,Polen
-1609,Gluten
-1610,Huevo
-1610,Polen
-1610,Látex
-1624,Quinolonas
-1624,Moho
-1624,Huevo
-1626,Sulfonamidas
-1626,Picadura de hormiga
-1628,Níquel
-1643,Leche de vaca
-1644,AINEs
-1652,AINEs
-1677,Clorhexidina
-1677,AINEs
-1677,Penicilina
-1679,Yodo (medio de contraste)
-1679,AINEs
-1686,AINEs
-1691,Yodo (medio de contraste)
-1691,Lidocaína
-1693,Metamizol
-1696,Cacahuate
-1696,Fresa
-1698,Pelo de gato
-1700,Fenitoína
-1700,Penicilina
-1710,Codeína
-1720,Sulfonamidas
-1720,AINEs
-1723,Soya
-1723,AINEs
-1727,Paracetamol
-1732,Penicilina
-1742,Fresa
-1742,AINEs
-1746,AINEs
-1749,Yodo (medio de contraste)
-1749,Leche de vaca
-1756,Picadura de abeja
-1756,Moho
-1766,Cefalosporinas
-1766,Mariscos
-1773,Carbamazepina
-1773,Paracetamol
-1777,Cacahuate
-1777,Paracetamol
-1777,Codeína
-1782,Cacahuate
-1782,Soya
-1782,Lidocaína
-1784,Pescado
-1789,Ácaros del polvo
-1805,Polen
-1808,Pelo de gato
-1813,Pelo de gato
-1813,Paracetamol
-1822,Yodo (medio de contraste)
-1827,Pelo de gato
-1828,Látex
-1828,Fresa
-1828,Gluten
-1829,Polen
-1835,Penicilina
-1835,Mariscos
-1844,Látex
-1844,Picadura de abeja
-1844,Huevo
-1847,AINEs
-1847,Pelo de gato
-1847,Ácido acetilsalicílico
-1848,Moho
-1848,Leche de vaca
-1851,Esparadrapo
-1864,Carbamazepina
-1868,Polen
-1871,Lidocaína
-1871,Sulfonamidas
-1871,Quinolonas
-1874,Leche de vaca
-1888,Ácido acetilsalicílico
-1888,Látex
-1891,Látex
-1891,Ácaros del polvo
-1898,Níquel
-1900,Penicilina
-1908,Gluten
-1929,Polen
-1935,Nueces
-1935,Yodo (medio de contraste)
-1948,Cacahuate
-1948,Penicilina
-1949,Nueces
-1971,Leche de vaca
-1981,Huevo
-1981,Sulfonamidas
-1997,Látex
-2013,AINEs
-2013,Ácaros del polvo
-2016,Níquel
-2016,Fenitoína
-2016,AINEs
-2018,Látex
-2018,Soya
-2018,Sulfonamidas
-2020,Soya
-2020,Penicilina
-2020,Cefalosporinas
-2028,Polen
-2028,Fresa
-2028,Gluten
-2030,AINEs
-2030,Codeína
-2030,Carbamazepina
-2033,Látex
-2044,Metamizol
-2045,Huevo
-2045,Penicilina
-2050,Penicilina
-2050,Leche de vaca
-2051,AINEs
-2051,Látex
-2055,Látex
-2055,Fresa
-2057,Níquel
-2059,Nueces
-2059,AINEs
-2064,Penicilina
-2070,Carbamazepina
-2070,Picadura de hormiga
-2087,Fresa
-2088,Nueces
-2088,Sulfonamidas
-2090,Picadura de hormiga
-2090,Látex
-2094,Fresa
-2099,Ácido acetilsalicílico
-2099,Polen
-2099,Níquel
-2104,Ácaros del polvo
-2104,Látex
-2106,Ácaros del polvo
-2106,Metamizol
-2110,Soya
-2110,Sulfonamidas
-2110,Ácido acetilsalicílico
-2125,Sulfonamidas
-2125,Ácaros del polvo
-2139,Ácido acetilsalicílico
-2140,Penicilina
-2145,AINEs
-2145,Ácido acetilsalicílico
-2145,Polen
-2158,Lidocaína
-2158,Metamizol
-2163,Metamizol
-2167,AINEs
-2167,Mariscos
-2167,Yodo (medio de contraste)
-2170,Mariscos
-2170,AINEs
-2189,AINEs
-2192,Pelo de gato
-2197,Cacahuate
-2197,Polen
-2197,Macrólidos
-2198,Sulfonamidas
+1514,Cefalosporinas
+1518,Sulfonamidas
+1531,Mariscos
+1531,Sulfonamidas
+1543,Penicilina
+1545,Ácaros del polvo
+1545,Pelo de gato
+1546,AINEs
+1549,Ácido acetilsalicílico
+1549,Cefalosporinas
+1552,Yodo (medio de contraste)
+1555,AINEs
+1555,Esparadrapo
+1564,Moho
+1564,Tetraciclinas
+1566,Penicilina
+1566,Sulfonamidas
+1569,Ácido acetilsalicílico
+1574,Sulfonamidas
+1586,Látex
+1587,Sulfonamidas
+1591,Polen
+1594,Picadura de abeja
+1600,Esparadrapo
+1601,Pescado
+1605,Cefalosporinas
+1605,Mariscos
+1617,Picadura de hormiga
+1617,Tetraciclinas
+1623,Polen
+1629,Ácido acetilsalicílico
+1640,AINEs
+1643,Cefalosporinas
+1643,Pelo de gato
+1661,Moho
+1661,Polen
+1661,Penicilina
+1666,Látex
+1666,Metamizol
+1666,Polen
+1678,Esparadrapo
+1681,Tetraciclinas
+1681,Polen
+1681,Látex
+1684,AINEs
+1687,Látex
+1698,Paracetamol
+1709,Quinolonas
+1709,Carbamazepina
+1709,Clorhexidina
+1711,Quinolonas
+1712,Níquel
+1712,Penicilina
+1714,Penicilina
+1714,Pescado
+1720,Nueces
+1731,Metamizol
+1734,Sulfonamidas
+1736,AINEs
+1738,Pescado
+1739,Huevo
+1739,AINEs
+1741,Polen
+1741,Metamizol
+1747,AINEs
+1747,Cefalosporinas
+1752,Esparadrapo
+1764,Yodo (medio de contraste)
+1764,Sulfonamidas
+1772,Látex
+1776,Yodo (medio de contraste)
+1779,Sulfonamidas
+1779,Cefalosporinas
+1789,Sulfonamidas
+1789,Penicilina
+1789,Látex
+1791,Metamizol
+1791,Cefalosporinas
+1797,Penicilina
+1807,Ácaros del polvo
+1814,Carbamazepina
+1816,Polen
+1826,Pelo de gato
+1826,Huevo
+1830,Huevo
+1830,Ácido acetilsalicílico
+1831,Moho
+1833,Moho
+1833,Yodo (medio de contraste)
+1834,Mariscos
+1834,Penicilina
+1839,AINEs
+1850,Cacahuate
+1852,Ácido acetilsalicílico
+1852,Polen
+1853,Codeína
+1853,Picadura de hormiga
+1857,Carbamazepina
+1857,Penicilina
+1857,Huevo
+1861,Ácido acetilsalicílico
+1861,Sulfonamidas
+1868,Sulfonamidas
+1880,Huevo
+1880,Soya
+1883,Yodo (medio de contraste)
+1890,Soya
+1890,Lidocaína
+1891,Metamizol
+1891,Cacahuate
+1898,Macrólidos
+1900,Mariscos
+1920,Moho
+1920,Esparadrapo
+1930,Ácaros del polvo
+1934,Tetraciclinas
+1934,AINEs
+1936,Polen
+1937,Polen
+1937,Ácido acetilsalicílico
+1938,Sulfonamidas
+1938,Mariscos
+1954,Lidocaína
+1955,Nueces
+1960,Yodo (medio de contraste)
+1960,Penicilina
+1963,Penicilina
+1964,Carbamazepina
+1970,Pelo de gato
+1976,Cefalosporinas
+1976,Clorhexidina
+1980,AINEs
+1982,Cefalosporinas
+1986,Pelo de gato
+1986,Cefalosporinas
+1987,AINEs
+1987,Morfina
+1987,Penicilina
+1993,Codeína
+1993,Quinolonas
+1995,Quinolonas
+1995,Lidocaína
+1995,Cefalosporinas
+1999,Yodo (medio de contraste)
+2005,Sulfonamidas
+2005,Picadura de hormiga
+2017,Penicilina
+2017,Pelo de gato
+2017,Ácido acetilsalicílico
+2023,Soya
+2023,AINEs
+2029,Cefalosporinas
+2029,Ácido acetilsalicílico
+2031,Quinolonas
+2033,Ácido acetilsalicílico
+2034,AINEs
+2040,Penicilina
+2043,Ácido acetilsalicílico
+2043,Penicilina
+2047,Codeína
+2047,Penicilina
+2054,Penicilina
+2054,Ácido acetilsalicílico
+2056,Polen
+2056,Penicilina
+2060,Yodo (medio de contraste)
+2081,Penicilina
+2085,Ácido acetilsalicílico
+2085,Látex
+2085,AINEs
+2091,Látex
+2091,Cacahuate
+2093,Ácido acetilsalicílico
+2103,Carbamazepina
+2103,Quinolonas
+2106,Polen
+2112,Morfina
+2112,Pescado
+2112,Mariscos
+2113,Sulfonamidas
+2113,Polen
+2116,Mariscos
+2119,Metamizol
+2121,Polen
+2121,Paracetamol
+2121,Moho
+2128,Níquel
+2129,Penicilina
+2129,Moho
+2129,Metamizol
+2132,Pelo de gato
+2132,Carbamazepina
+2132,Codeína
+2138,Penicilina
+2139,Leche de vaca
+2142,Picadura de abeja
+2146,AINEs
+2154,Ácido acetilsalicílico
+2154,Yodo (medio de contraste)
+2154,Polen
+2155,Pescado
+2158,Paracetamol
+2158,Sulfonamidas
+2175,Penicilina
+2176,Sulfonamidas
+2180,AINEs
+2186,Ácaros del polvo
+2196,Penicilina
+2198,Fresa
 2198,Penicilina
-2198,Yodo (medio de contraste)
-2205,Metamizol
-2216,Ácido acetilsalicílico
-2217,Ácido acetilsalicílico
-2217,Codeína
-2219,Pelo de gato
-2220,Sulfonamidas
-2234,Metamizol
-2234,Leche de vaca
-2234,Picadura de abeja
-2239,Picadura de hormiga
-2241,Látex
-2241,Codeína
-2242,Polen
-2243,Penicilina
-2243,Huevo
-2243,Clorhexidina
-2244,AINEs
-2244,Pelo de gato
-2247,Cefalosporinas
-2247,Fresa
-2247,Ácido acetilsalicílico
-2255,Nueces
-2255,Penicilina
-2258,Polen
-2258,Ácido acetilsalicílico
-2263,Fresa
-2263,Huevo
-2263,Penicilina
-2276,Huevo
-2280,AINEs
-2281,Ácido acetilsalicílico
-2292,Ácido acetilsalicílico
-2293,Pelo de gato
-2294,Látex
-2299,Penicilina
-2299,Quinolonas
-2300,Penicilina
-2303,Penicilina
-2303,Ácido acetilsalicílico
-2309,Penicilina
-2318,Mariscos
-2318,Penicilina
-2328,Níquel
-2329,Sulfonamidas
-2329,Ácido acetilsalicílico
-2331,Pelo de gato
-2339,Látex
-2339,Penicilina
-2339,Polen
-2351,Moho
-2351,Látex
-2369,Polen
-2381,AINEs
-2381,Tetraciclinas
-2385,Ácido acetilsalicílico
-2391,Sulfonamidas
-2391,Ácido acetilsalicílico
-2409,Látex
-2409,Quinolonas
-2425,Paracetamol
-2432,Penicilina
-2433,Penicilina
-2437,Ácido acetilsalicílico
-2441,Sulfonamidas
-2441,Ácaros del polvo
-2462,Mariscos
-2464,Penicilina
-2465,Polen
-2465,Látex
-2466,Soya
-2468,Ácido acetilsalicílico
-2468,Fenitoína
-2486,Huevo
-2488,Codeína
-2488,Sulfonamidas
-2488,Moho
-2489,Fresa
-2490,Nueces
-2497,Sulfonamidas
-2497,Yodo (medio de contraste)
-2501,Huevo
-2501,Pelo de gato
-2504,Pescado
-2508,Picadura de hormiga
-2509,Ácaros del polvo
-2509,Sulfonamidas
-2511,Penicilina
-2511,Níquel
-2515,Sulfonamidas
-2515,AINEs
-2525,Cefalosporinas
-2526,Sulfonamidas
-2528,Mariscos
-2530,Sulfonamidas
-2530,Lidocaína
+2198,Codeína
+2199,Quinolonas
+2201,Sulfonamidas
+2201,Ácaros del polvo
+2221,Ácaros del polvo
+2221,Nueces
+2225,Penicilina
+2226,Látex
+2237,Gluten
+2240,Leche de vaca
+2241,Polen
+2242,Níquel
+2247,Sulfonamidas
+2247,Nueces
+2248,Leche de vaca
+2249,Ácido acetilsalicílico
+2249,Lidocaína
+2252,Carbamazepina
+2264,Gluten
+2271,Fenitoína
+2280,Pelo de gato
+2280,Sulfonamidas
+2288,Penicilina
+2295,Quinolonas
+2301,Ácido acetilsalicílico
+2301,Látex
+2304,Ácaros del polvo
+2307,Gluten
+2307,Fresa
+2315,Carbamazepina
+2318,Pescado
+2318,Cefalosporinas
+2325,Picadura de hormiga
+2326,AINEs
+2329,Nueces
+2329,Metamizol
+2343,Esparadrapo
+2348,Ácaros del polvo
+2348,Sulfonamidas
+2350,Látex
+2350,Mariscos
+2351,Mariscos
+2355,Mariscos
+2363,Cefalosporinas
+2363,AINEs
+2374,Soya
+2374,Pescado
+2374,Metamizol
+2375,Cefalosporinas
+2375,Penicilina
+2377,Penicilina
+2377,Pescado
+2380,Polen
+2380,Yodo (medio de contraste)
+2380,Látex
+2381,Polen
+2381,Sulfonamidas
+2387,AINEs
+2387,Sulfonamidas
+2391,Morfina
+2391,Mariscos
+2398,Cefalosporinas
+2399,Yodo (medio de contraste)
+2421,Huevo
+2421,Fenitoína
+2423,Níquel
+2425,Fresa
+2449,Codeína
+2449,Sulfonamidas
+2449,Moho
+2450,Fresa
+2451,Nueces
+2458,Sulfonamidas
+2458,Yodo (medio de contraste)
+2462,Huevo
+2462,Pelo de gato
+2465,Pescado
+2469,Picadura de hormiga
+2470,Ácaros del polvo
+2470,Sulfonamidas
+2472,Penicilina
+2472,Níquel
+2476,Sulfonamidas
+2476,AINEs
+2486,Cefalosporinas
+2487,Sulfonamidas
+2489,Mariscos
+2491,Sulfonamidas
+2491,Lidocaína
+2496,Látex
+2500,Quinolonas
+2514,Mariscos
+2514,Metamizol
+2518,Yodo (medio de contraste)
+2520,Mariscos
 2535,Látex
-2540,Moho
-2542,Soya
-2546,Sulfonamidas
-2546,Morfina
-2546,Látex
-2548,Picadura de abeja
-2554,AINEs
-2563,Morfina
-2563,Cefalosporinas
-2580,Metamizol
-2581,Moho
-2582,Metamizol
-2582,Sulfonamidas
-2583,Penicilina
-2583,Cacahuate
-2584,Níquel
-2584,Polen
-2584,Fresa
-2597,Metamizol
-2601,Soya
-2601,Cefalosporinas
-2602,Huevo
-2603,Látex
-2603,Fenitoína
-2604,Soya
-2604,Cefalosporinas
-2605,Sulfonamidas
-2606,Metamizol
-2606,Sulfonamidas
-2606,Polen
-2608,Ácido acetilsalicílico
-2608,Sulfonamidas
-2610,Sulfonamidas
-2610,Lidocaína
-2616,Pelo de gato
-2616,Látex
-2618,Sulfonamidas
-2618,Carbamazepina
-2623,AINEs
-2623,Penicilina
-2625,Yodo (medio de contraste)
-2628,AINEs
-2628,Látex
-2629,Huevo
-2629,Látex
-2629,Soya
-2642,Huevo
-2655,Huevo
-2655,Cefalosporinas
-2659,Metamizol
-2660,Mariscos
-2661,Clorhexidina
-2661,Leche de vaca
-2662,Penicilina
-2669,AINEs
-2676,Macrólidos
-2677,Ácaros del polvo
+2535,Paracetamol
+2535,Quinolonas
+2546,Tetraciclinas
+2547,Moho
+2553,AINEs
+2556,Pelo de gato
+2556,Morfina
+2560,Codeína
+2564,Sulfonamidas
+2564,Penicilina
+2566,Codeína
+2566,Ácido acetilsalicílico
+2576,Carbamazepina
+2576,Picadura de abeja
+2576,Leche de vaca
+2577,Ácaros del polvo
+2577,AINEs
+2585,Codeína
+2585,Látex
+2588,AINEs
+2588,Níquel
+2589,Ácaros del polvo
+2591,AINEs
+2591,Látex
+2591,Picadura de abeja
+2603,Sulfonamidas
+2610,Soya
+2610,AINEs
+2617,Leche de vaca
+2618,Metamizol
+2618,Pescado
+2618,Clorhexidina
+2620,Gluten
+2620,Sulfonamidas
+2621,Ácaros del polvo
+2623,Nueces
+2623,Ácido acetilsalicílico
+2624,Penicilina
+2625,Carbamazepina
+2633,Pescado
+2633,Sulfonamidas
+2647,AINEs
+2647,Cacahuate
+2665,Leche de vaca
+2666,Sulfonamidas
+2666,Penicilina
+2666,Gluten
+2669,Yodo (medio de contraste)
+2669,Huevo
+2689,Leche de vaca
+2690,Cacahuate
+2692,Ácido acetilsalicílico
 2692,Penicilina
-2695,Tetraciclinas
-2700,Lidocaína
-2700,Látex
-2706,Sulfonamidas
-2706,Metamizol
-2710,Yodo (medio de contraste)
-2710,Metamizol
-2723,Látex
-2723,Penicilina
-2728,Leche de vaca
-2728,Nueces
-2735,Ácaros del polvo
-2738,Codeína
-2738,Metamizol
-2738,Sulfonamidas
-2740,Leche de vaca
-2740,Sulfonamidas
-2754,Ácido acetilsalicílico
-2754,Níquel
-2756,Fresa
-2764,Tetraciclinas
-2770,Huevo
-2770,Penicilina
-2770,Cefalosporinas
-2776,Cacahuate
-2779,Ácido acetilsalicílico
-2789,Penicilina
-2801,Cacahuate
-2801,Morfina
-2806,Sulfonamidas
-2821,Mariscos
-2838,Pelo de gato
-2838,Codeína
-2845,Leche de vaca
-2847,Picadura de hormiga
-2847,Yodo (medio de contraste)
-2848,AINEs
-2849,Mariscos
-2849,Tetraciclinas
-2850,Ácido acetilsalicílico
-2850,Penicilina
-2853,Cefalosporinas
-2853,Látex
-2863,Látex
-2863,Cefalosporinas
-2873,Clorhexidina
-2873,AINEs
-2873,Ácido acetilsalicílico
-2880,Huevo
-2880,Sulfonamidas
-2880,Yodo (medio de contraste)
-2887,Penicilina
-2894,Látex
-2899,Cacahuate
-2899,Picadura de abeja
-2903,Cefalosporinas
-2906,Leche de vaca
-2906,Quinolonas
-2908,Yodo (medio de contraste)
-2908,Ácaros del polvo
-2915,Huevo
-2915,Látex
-2919,Sulfonamidas
-2919,Soya
-2919,Pelo de gato
-2925,Cacahuate
-2925,Sulfonamidas
-2945,Pescado
-2947,Macrólidos
-2951,Picadura de abeja
+2693,Níquel
+2703,AINEs
+2707,Penicilina
+2718,Penicilina
+2718,Moho
+2718,Ácido acetilsalicílico
+2719,Soya
+2724,Morfina
+2724,Quinolonas
+2726,Pescado
+2726,Metamizol
+2726,Leche de vaca
+2737,Sulfonamidas
+2737,Mariscos
+2739,Huevo
+2740,Mariscos
+2743,Sulfonamidas
+2745,Carbamazepina
+2745,Penicilina
+2745,Clorhexidina
+2746,Cefalosporinas
+2746,Picadura de hormiga
+2761,Mariscos
+2763,Carbamazepina
+2765,Cefalosporinas
+2765,Sulfonamidas
+2765,Látex
+2776,Quinolonas
+2776,Ácaros del polvo
+2783,Sulfonamidas
+2784,AINEs
+2784,Metamizol
+2784,Mariscos
+2793,Polen
+2806,Huevo
+2809,Penicilina
+2817,Sulfonamidas
+2824,Sulfonamidas
+2827,Mariscos
+2827,Penicilina
+2827,Látex
+2842,Penicilina
+2845,Clorhexidina
+2860,Látex
+2860,Metamizol
+2871,Penicilina
+2871,Cefalosporinas
+2873,Penicilina
+2873,Látex
+2876,Picadura de hormiga
+2884,AINEs
+2884,Penicilina
+2890,Sulfonamidas
+2894,Esparadrapo
+2895,Níquel
+2896,Quinolonas
+2898,Mariscos
+2898,Pelo de gato
+2907,Quinolonas
+2907,Sulfonamidas
+2907,AINEs
+2909,AINEs
+2909,Cacahuate
+2909,Fresa
+2912,Metamizol
+2916,Morfina
+2917,Leche de vaca
+2917,Ácaros del polvo
+2918,Mariscos
+2918,Yodo (medio de contraste)
+2918,Ácaros del polvo
+2921,Ácaros del polvo
+2921,Nueces
+2928,AINEs
+2928,Penicilina
+2931,Sulfonamidas
+2932,AINEs
+2933,Pelo de gato
+2946,Pescado
+2947,Sulfonamidas
+2950,Fenitoína
+2952,Soya
+2952,Metamizol
+2953,Quinolonas
 2953,Penicilina
-2959,Paracetamol
-2959,Penicilina
-2960,Gluten
-2970,Látex
-2971,Sulfonamidas
-2971,Penicilina
-2979,AINEs
-2982,Penicilina
-2982,Tetraciclinas
-2982,Ácaros del polvo
-2997,Sulfonamidas
-3015,Pelo de gato
-3015,Carbamazepina
-3016,Metamizol
-3033,Tetraciclinas
-3033,Látex
-3042,Morfina
-3042,Yodo (medio de contraste)
-3048,Quinolonas
-3048,Penicilina
-3049,Clorhexidina
-3049,Sulfonamidas
-3050,Sulfonamidas
-3050,Yodo (medio de contraste)
-3056,Polen
-3056,Ácaros del polvo
-3066,Metamizol
-3066,Fresa
-3069,Penicilina
-3069,Polen
-3088,Clorhexidina
-3088,Moho
-3088,Ácido acetilsalicílico
-3105,Cefalosporinas
-3107,Penicilina
-3107,Yodo (medio de contraste)
-3117,Cacahuate
-3117,Níquel
-3119,Sulfonamidas
-3124,Carbamazepina
-3125,Penicilina
-3147,Látex
-3147,Penicilina
-3149,Penicilina
-3150,Ácido acetilsalicílico
-3150,Yodo (medio de contraste)
-3157,Mariscos
-3157,Nueces
-3158,Clorhexidina
-3158,Látex
-3158,Esparadrapo
+2956,Huevo
+2956,Mariscos
+2956,Fresa
+2967,Ácaros del polvo
+2970,Polen
+2974,Penicilina
+2977,Macrólidos
+2985,Cacahuate
+2987,AINEs
+2987,Cacahuate
+2995,Soya
+2995,Sulfonamidas
+3002,Penicilina
+3002,Picadura de hormiga
+3009,AINEs
+3009,Penicilina
+3010,Látex
+3015,Huevo
+3015,Metamizol
+3034,Nueces
+3034,Morfina
+3034,Penicilina
+3036,Látex
+3044,Picadura de hormiga
+3049,Macrólidos
+3049,Mariscos
+3049,Pescado
+3054,Ácaros del polvo
+3060,Penicilina
+3060,Pelo de gato
+3063,Metamizol
+3070,Níquel
+3077,Mariscos
+3078,Picadura de hormiga
+3092,Picadura de abeja
+3102,Penicilina
+3102,Fresa
+3103,Ácido acetilsalicílico
+3103,Fresa
+3103,Ácaros del polvo
+3112,Ácido acetilsalicílico
+3122,Quinolonas
+3122,Pelo de gato
+3125,Polen
+3131,Ácaros del polvo
+3131,Pelo de gato
+3134,Látex
+3134,Lidocaína
+3136,Sulfonamidas
+3136,Ácido acetilsalicílico
+3140,AINEs
+3143,Mariscos
+3143,Tetraciclinas
+3143,Metamizol
+3146,Nueces
+3150,AINEs
+3153,Ácaros del polvo
+3155,Sulfonamidas
+3155,Cacahuate
+3155,Ácido acetilsalicílico
+3161,Nueces
+3161,Esparadrapo
+3165,AINEs
 3165,Yodo (medio de contraste)
-3165,Tetraciclinas
-3167,Sulfonamidas
-3170,Cefalosporinas
-3170,Polen
-3170,Codeína
-3175,Polen
-3175,Huevo
-3175,Pescado
-3176,Penicilina
-3178,Macrólidos
-3193,Leche de vaca
-3193,Pelo de gato
-3193,Huevo
-3195,Níquel
-3202,Mariscos
-3204,Sulfonamidas
-3218,Níquel
-3218,Ácido acetilsalicílico
-3224,Látex
-3225,Ácaros del polvo
-3232,Moho
-3232,Ácido acetilsalicílico
-3244,Penicilina
-3248,Gluten
-3248,Fresa
-3250,Penicilina
-3251,Cefalosporinas
-3251,Soya
-3253,AINEs
-3253,Fenitoína
-3254,Mariscos
-3254,AINEs
-3254,Picadura de hormiga
-3261,Pelo de gato
-3261,Sulfonamidas
-3261,Penicilina
-3271,Penicilina
-3271,AINEs
-3271,Huevo
+3165,Mariscos
+3166,Yodo (medio de contraste)
+3168,Polen
+3168,Metamizol
+3174,Codeína
+3174,Nueces
+3177,Látex
+3177,Sulfonamidas
+3191,Huevo
+3191,Cacahuate
+3201,Sulfonamidas
+3204,Picadura de hormiga
+3218,Leche de vaca
+3223,Ácido acetilsalicílico
+3223,Polen
+3223,Carbamazepina
+3224,Sulfonamidas
+3225,Quinolonas
+3225,Fenitoína
+3225,Látex
+3231,Lidocaína
+3237,Quinolonas
+3237,Mariscos
+3240,Cefalosporinas
+3240,Gluten
+3252,Lidocaína
+3261,Carbamazepina
+3269,Sulfonamidas
+3269,AINEs
+3269,Metamizol
+3271,Cefalosporinas
+3275,AINEs
+3275,Penicilina
+3275,Ácido acetilsalicílico
+3280,Níquel
+3280,Ácido acetilsalicílico
 3280,AINEs
-3286,Penicilina
-3286,Cefalosporinas
-3292,Cacahuate
-3292,Sulfonamidas
-3293,Níquel
-3298,Cacahuate
-3298,Tetraciclinas
-3301,Penicilina
-3301,Lidocaína
-3301,Polen
-3305,Ácido acetilsalicílico
-3307,Sulfonamidas
-3307,AINEs
-3308,Ácaros del polvo
-3310,Polen
-3312,Penicilina
-3312,Pelo de gato
-3312,Cefalosporinas
-3317,Látex
-3317,Níquel
-3333,Sulfonamidas
-3337,Ácaros del polvo
-3337,Mariscos
-3337,Sulfonamidas
-3340,Huevo
-3352,Esparadrapo
-3355,Cefalosporinas
-3361,Paracetamol
-3361,Penicilina
-3363,Látex
-3363,AINEs
-3363,Yodo (medio de contraste)
-3364,Fresa
-3367,Carbamazepina
-3370,Cacahuate
-3375,Yodo (medio de contraste)
-3379,Polen
-3379,Ácaros del polvo
-3379,Mariscos
-3389,Yodo (medio de contraste)
-3396,Penicilina
-3396,Sulfonamidas
-3398,Mariscos
-3398,Picadura de hormiga
-3400,Mariscos
-3400,Clorhexidina
-3400,Níquel
-3407,Penicilina
-3409,Quinolonas
-3409,Mariscos
-3413,Codeína
-3415,Lidocaína
-3415,Clorhexidina
-3418,Pelo de gato
-3430,Codeína
-3431,Huevo
-3433,Moho
-3433,Níquel
-3444,Fenitoína
-3444,Codeína
-3446,Picadura de abeja
-3450,Ácaros del polvo
-3452,Gluten
-3452,Penicilina
-3456,Metamizol
-3460,AINEs
-3461,Fresa
-3461,Picadura de abeja
-3465,Ácido acetilsalicílico
-3466,Picadura de abeja
-3468,Polen
-3468,Mariscos
-3472,Huevo
-3478,Morfina
-3478,Penicilina
-3478,Ácido acetilsalicílico
-3480,Macrólidos
-3481,Quinolonas
-3481,Pelo de gato
-3485,Morfina
-3485,Esparadrapo
-3489,Cefalosporinas
-3490,Ácaros del polvo
-3490,Picadura de abeja
-3490,Cefalosporinas
-3491,Mariscos
-3491,Ácaros del polvo
-3498,Polen
-3507,Esparadrapo
-3507,Cacahuate
-3507,Ácaros del polvo
-3508,AINEs
-3511,AINEs
-3513,Carbamazepina
-3518,Gluten
-3519,Yodo (medio de contraste)
-3522,Penicilina
-3527,Tetraciclinas
-3528,Polen
-3534,Penicilina
-3538,Leche de vaca
-3538,Fresa
-3546,Polen
-3546,Carbamazepina
-3547,Pelo de gato
-3547,Látex
-3554,Pelo de gato
-3554,Látex
-3555,Yodo (medio de contraste)
-3555,Penicilina
-3557,Paracetamol
-3557,AINEs
-3557,Tetraciclinas
+3283,AINEs
+3283,Látex
+3284,Huevo
+3284,Sulfonamidas
+3289,Ácido acetilsalicílico
+3311,Látex
+3313,Paracetamol
+3313,Sulfonamidas
+3314,Pelo de gato
+3314,Yodo (medio de contraste)
+3317,Cefalosporinas
+3318,Pelo de gato
+3319,Cefalosporinas
+3325,Pescado
+3325,Cacahuate
+3336,Tetraciclinas
+3336,Leche de vaca
+3336,Mariscos
+3342,AINEs
+3342,Tetraciclinas
+3347,Macrólidos
+3364,Sulfonamidas
+3370,Fresa
+3370,Polen
+3370,Sulfonamidas
+3371,Clorhexidina
+3371,Pelo de gato
+3381,Fenitoína
+3381,Penicilina
+3383,Mariscos
+3383,Paracetamol
+3390,Fenitoína
+3404,Macrólidos
+3404,Metamizol
+3405,Polen
+3410,Penicilina
+3425,Fenitoína
+3425,Polen
+3428,Picadura de abeja
+3437,Fresa
+3440,Fenitoína
+3440,Tetraciclinas
+3440,Penicilina
+3442,AINEs
+3448,Níquel
+3454,Cefalosporinas
+3454,Sulfonamidas
+3459,Penicilina
+3459,Nueces
+3459,Polen
+3470,Lidocaína
+3486,Níquel
+3490,AINEs
+3490,Macrólidos
+3493,Huevo
+3493,Cefalosporinas
+3496,Ácaros del polvo
+3496,Mariscos
+3504,Ácaros del polvo
+3508,Sulfonamidas
+3508,Ácaros del polvo
+3509,Esparadrapo
+3511,Ácaros del polvo
+3511,Látex
+3531,Gluten
+3531,AINEs
+3538,Yodo (medio de contraste)
+3538,Ácido acetilsalicílico
+3539,Polen
+3539,Fresa
+3545,Mariscos
+3557,Polen
+3557,Codeína
+3559,Látex
 3559,Penicilina
-3559,Macrólidos
-3559,Ácaros del polvo
-3562,Cacahuate
-3562,Picadura de hormiga
-3562,AINEs
-3565,AINEs
-3568,Cacahuate
-3569,Leche de vaca
-3571,Cefalosporinas
-3571,Ácaros del polvo
-3584,Penicilina
-3587,Cefalosporinas
-3587,Clorhexidina
-3587,Macrólidos
-3592,Leche de vaca
-3601,Paracetamol
-3601,Ácido acetilsalicílico
-3615,Penicilina
-3627,Sulfonamidas
-3627,Codeína
-3627,Gluten
-3631,Esparadrapo
-3631,Penicilina
-3639,Clorhexidina
-3639,Cacahuate
-3640,Nueces
-3645,AINEs
-3653,Huevo
-3653,Mariscos
-3661,Quinolonas
-3661,Ácido acetilsalicílico
-3661,Níquel
-3662,Cacahuate
-3676,Picadura de hormiga
-3678,Cacahuate
-3678,Penicilina
-3679,Yodo (medio de contraste)
-3679,Pelo de gato
-3690,AINEs
-3690,Yodo (medio de contraste)
-3694,Yodo (medio de contraste)
-3698,Mariscos
-3698,Ácido acetilsalicílico
-3700,Látex
-3710,Penicilina
-3715,Picadura de abeja
-3715,Ácido acetilsalicílico
-3732,Leche de vaca
-3732,Látex
-3734,Leche de vaca
-3734,AINEs
-3736,Codeína
-3736,Cefalosporinas
-3754,Tetraciclinas
-3754,Paracetamol
-3756,Gluten
-3762,Leche de vaca
-3771,Picadura de abeja
-3778,Látex
-3779,Ácido acetilsalicílico
-3803,Huevo
-3804,Pescado
-3804,Ácaros del polvo
-3810,Yodo (medio de contraste)
-3818,Polen
-3820,Sulfonamidas
-3823,Ácido acetilsalicílico
-3828,Huevo
-3828,Codeína
+3559,Moho
+3561,Mariscos
+3561,Látex
+3562,Esparadrapo
+3565,Pelo de gato
+3565,Penicilina
+3569,Penicilina
+3574,Penicilina
+3574,Metamizol
+3574,Sulfonamidas
+3579,Picadura de abeja
+3592,Penicilina
+3593,Sulfonamidas
+3598,Leche de vaca
+3598,Picadura de abeja
+3598,Ácido acetilsalicílico
+3601,Nueces
+3601,Sulfonamidas
+3608,Penicilina
+3608,Leche de vaca
+3608,Ácido acetilsalicílico
+3613,Clorhexidina
+3613,Picadura de hormiga
+3613,Penicilina
+3615,Nueces
+3615,Metamizol
+3624,Esparadrapo
+3624,Penicilina
+3630,Lidocaína
+3631,Ácaros del polvo
+3636,Esparadrapo
+3644,Polen
+3648,Leche de vaca
+3651,Metamizol
+3651,Ácido acetilsalicílico
+3658,Penicilina
+3658,Mariscos
+3658,Pelo de gato
+3661,Esparadrapo
+3661,Picadura de hormiga
+3661,Carbamazepina
+3674,Mariscos
+3674,Látex
+3684,AINEs
+3705,Penicilina
+3705,AINEs
+3711,Pelo de gato
+3723,Paracetamol
+3724,Sulfonamidas
+3731,Mariscos
+3743,Esparadrapo
+3743,Níquel
+3760,Ácido acetilsalicílico
+3760,Clorhexidina
+3771,Ácido acetilsalicílico
+3774,Sulfonamidas
+3774,Metamizol
+3774,Penicilina
+3787,Mariscos
+3787,Sulfonamidas
+3787,Moho
+3788,Penicilina
+3789,Mariscos
+3789,Leche de vaca
+3793,Pelo de gato
+3798,Penicilina
+3799,AINEs
+3799,Picadura de abeja
+3800,Paracetamol
+3812,AINEs
+3812,Huevo
+3817,Nueces
+3817,Polen
+3822,Clorhexidina
+3822,Ácido acetilsalicílico
+3822,Huevo
+3824,Gluten
 3828,Cacahuate
-3831,Polen
-3835,Quinolonas
-3835,Sulfonamidas
+3829,Sulfonamidas
+3829,Ácido acetilsalicílico
+3830,Nueces
+3830,Ácido acetilsalicílico
+3838,Sulfonamidas
+3839,Ácaros del polvo
+3840,Penicilina
+3840,Cefalosporinas
+3841,Nueces
+3841,Penicilina
+3841,Sulfonamidas
 3843,Penicilina
-3846,Ácido acetilsalicílico
-3848,Paracetamol
-3848,Cefalosporinas
-3848,Penicilina
-3849,Sulfonamidas
-3855,Metamizol
-3861,Sulfonamidas
-3861,Codeína
-3865,Polen
-3865,Penicilina
-3869,Gluten
-3869,Paracetamol
-3869,Soya
-3870,Metamizol
-3870,Paracetamol
-3871,Soya
-3872,Fenitoína
-3872,Gluten
-3878,Fenitoína
-3878,Ácaros del polvo
-3879,Penicilina
-3893,Penicilina
-3898,Látex
-3898,AINEs
-3903,AINEs
-3915,Penicilina
-3915,Pelo de gato
-3916,AINEs
-3918,Sulfonamidas
-3919,AINEs
-3933,Sulfonamidas
-3937,Sulfonamidas
-3937,Mariscos
-3940,Polen
-3946,Fresa
-3949,Picadura de abeja
-3955,Moho
-3962,Pescado
-3962,Ácaros del polvo
-3962,AINEs
-3979,Sulfonamidas
-3990,Polen
-3990,Mariscos
-3997,Látex
-3997,Polen
-4003,Macrólidos
-4003,Tetraciclinas
-4013,Paracetamol
-4013,Sulfonamidas
-4014,Metamizol
-4015,Macrólidos
-4015,Penicilina
-4032,Penicilina
-4032,Ácaros del polvo
-4033,Leche de vaca
-4036,Ácaros del polvo
+3846,Penicilina
+3854,AINEs
+3854,Mariscos
+3858,Ácido acetilsalicílico
+3858,Picadura de abeja
+3863,Yodo (medio de contraste)
+3863,Polen
+3865,AINEs
+3865,Leche de vaca
+3868,AINEs
+3873,Ácido acetilsalicílico
+3873,Gluten
+3876,Huevo
+3876,Penicilina
+3880,Ácaros del polvo
+3890,Cacahuate
+3890,Picadura de hormiga
+3901,Níquel
+3902,Ácido acetilsalicílico
+3902,Penicilina
+3905,Sulfonamidas
+3905,Quinolonas
+3907,Huevo
+3917,AINEs
+3917,Mariscos
+3919,Nueces
+3919,Sulfonamidas
+3921,Mariscos
+3922,Mariscos
+3923,Penicilina
+3929,Látex
+3930,Níquel
+3939,Penicilina
+3948,Yodo (medio de contraste)
+3949,Polen
+3949,Sulfonamidas
+3957,AINEs
+3957,Ácaros del polvo
+3959,Huevo
+3959,Fenitoína
+3964,Nueces
+3964,Ácido acetilsalicílico
+3967,Macrólidos
+3973,Polen
+3978,Pescado
+3980,Ácaros del polvo
+3985,Fenitoína
+3985,AINEs
+3987,Nueces
+3990,Sulfonamidas
+3990,Penicilina
+3990,Lidocaína
+3996,Quinolonas
+4001,Leche de vaca
+4001,Clorhexidina
+4003,Sulfonamidas
+4004,Látex
+4004,Penicilina
+4006,Níquel
+4006,Ácaros del polvo
+4006,Yodo (medio de contraste)
+4013,Polen
+4013,Ácido acetilsalicílico
+4014,Ácido acetilsalicílico
+4025,Yodo (medio de contraste)
+4028,Ácaros del polvo
+4028,Pelo de gato
+4035,AINEs
 4036,Sulfonamidas
-4043,Mariscos
-4043,AINEs
-4054,Mariscos
-4054,Sulfonamidas
-4064,Ácido acetilsalicílico
-4074,Nueces
-4082,Codeína
-4086,Penicilina
-4090,Leche de vaca
-4090,AINEs
+4041,Sulfonamidas
+4041,Fresa
+4047,Quinolonas
+4047,Tetraciclinas
+4051,Pelo de gato
+4051,Sulfonamidas
+4059,Picadura de hormiga
+4059,Tetraciclinas
+4059,Penicilina
+4062,Sulfonamidas
+4062,Penicilina
+4069,Moho
+4072,Sulfonamidas
+4083,Polen
+4083,Mariscos
 4090,Látex
-4094,Cefalosporinas
-4097,Polen
-4098,Penicilina
-4098,Mariscos
-4098,AINEs
-4100,Pelo de gato
-4111,Penicilina
-4111,Cacahuate
-4116,Picadura de hormiga
-4122,Metamizol
-4122,Ácaros del polvo
-4139,Mariscos
-4145,Picadura de abeja
-4156,Ácido acetilsalicílico
-4156,Cacahuate
-4161,Fenitoína
-4171,Níquel
-4174,Penicilina
-4174,Cacahuate
-4185,Penicilina
-4185,Tetraciclinas
-4194,Sulfonamidas
-4194,AINEs
-4197,Morfina
-4200,Lidocaína
-4203,Yodo (medio de contraste)
-4205,AINEs
-4205,Sulfonamidas
-4216,Tetraciclinas
-4216,Mariscos
-4225,Penicilina
-4236,Ácido acetilsalicílico
-4238,Ácido acetilsalicílico
-4239,Nueces
-4243,AINEs
-4243,Sulfonamidas
-4244,Penicilina
-4245,Picadura de hormiga
-4245,Quinolonas
-4248,Nueces
-4254,Penicilina
-4256,Látex
-4265,Polen
-4271,Penicilina
-4271,Sulfonamidas
-4272,Penicilina
-4272,Pelo de gato
-4272,Sulfonamidas
-4273,Clorhexidina
-4275,Picadura de hormiga
-4275,Cacahuate
-4290,Pelo de gato
-4290,Penicilina
-4291,Penicilina
-4304,Ácaros del polvo
-4304,Sulfonamidas
-4304,Látex
-4306,Ácido acetilsalicílico
-4313,Penicilina
-4313,Mariscos
-4314,Cacahuate
-4324,Látex
-4324,Penicilina
-4331,Morfina
-4339,Cacahuate
-4339,Picadura de hormiga
-4339,Leche de vaca
-4343,Cefalosporinas
-4343,Ácaros del polvo
-4345,Metamizol
-4348,Penicilina
-4354,Huevo
-4354,Penicilina
-4363,Ácido acetilsalicílico
-4374,Pelo de gato
-4374,Penicilina
-4383,Sulfonamidas
-4383,Penicilina
-4388,Morfina
-4388,AINEs
-4390,Polen
-4390,Ácido acetilsalicílico
-4394,Quinolonas
-4403,Picadura de hormiga
-4409,AINEs
-4431,Quinolonas
-4431,Picadura de hormiga
-4443,Metamizol
-4450,Penicilina
-4462,Mariscos
-4467,Soya
-4470,Penicilina
-4470,Carbamazepina
-4470,Soya
-4476,Picadura de abeja
-4480,Macrólidos
-4480,Huevo
-4491,Gluten
-4491,Morfina
-4504,Cacahuate
-4504,Macrólidos
-4506,Picadura de hormiga
-4506,Ácido acetilsalicílico
-4512,Morfina
-4518,Soya
-4528,Polen
-4528,Carbamazepina
-4529,Penicilina
-4529,Mariscos
-4543,Penicilina
-4546,Ácido acetilsalicílico
-4548,Ácaros del polvo
-4549,Gluten
-4549,Fenitoína
-4559,Clorhexidina
-4562,Cefalosporinas
-4563,Metamizol
-4579,AINEs
-4579,Sulfonamidas
-4606,Penicilina
-4606,Leche de vaca
-4607,Sulfonamidas
-4619,Ácido acetilsalicílico
-4620,Metamizol
-4620,Pelo de gato
-4620,Tetraciclinas
-4624,Pelo de gato
-4626,Cefalosporinas
-4629,Polen
-4631,Sulfonamidas
-4631,Ácaros del polvo
-4635,Leche de vaca
-4639,AINEs
-4645,Cacahuate
-4649,Metamizol
-4649,Ácido acetilsalicílico
-4660,Sulfonamidas
-4660,Pelo de gato
-4662,Polen
-4662,Mariscos
-4662,Picadura de hormiga
-4665,Látex
-4666,Ácaros del polvo
-4666,Ácido acetilsalicílico
-4671,AINEs
-4671,Carbamazepina
-4673,Sulfonamidas
-4673,Lidocaína
-4683,Yodo (medio de contraste)
-4683,Penicilina
-4701,Paracetamol
-4722,Penicilina
-4730,Fresa
-4740,Fresa
-4740,Sulfonamidas
-4745,Penicilina
+4090,Polen
+4096,Macrólidos
+4096,Tetraciclinas
+4106,Paracetamol
+4106,Sulfonamidas
+4107,Metamizol
+4108,Macrólidos
+4108,Penicilina
+4125,Penicilina
+4125,Ácaros del polvo
+4126,Leche de vaca
+4129,Ácaros del polvo
+4129,Sulfonamidas
+4136,Mariscos
+4136,AINEs
+4147,Mariscos
+4147,Sulfonamidas
+4157,Ácido acetilsalicílico
+4165,Ácido acetilsalicílico
+4167,Sulfonamidas
+4167,Mariscos
+4173,Quinolonas
+4187,Penicilina
+4187,Cefalosporinas
+4200,Polen
+4208,Polen
+4220,Metamizol
+4226,Cefalosporinas
+4226,Sulfonamidas
+4229,Níquel
+4229,Picadura de hormiga
+4246,Polen
+4248,Sulfonamidas
+4250,AINEs
+4250,Nueces
+4253,Codeína
+4259,Sulfonamidas
+4260,Esparadrapo
+4267,Codeína
+4267,Ácaros del polvo
+4274,Penicilina
+4277,Leche de vaca
+4277,Penicilina
+4279,Sulfonamidas
+4283,Látex
+4283,Penicilina
+4289,Pescado
+4289,Fresa
+4294,Níquel
+4294,Pelo de gato
+4294,Látex
+4302,Cacahuate
+4304,Huevo
+4316,Gluten
+4319,Tetraciclinas
+4323,Huevo
+4325,Cacahuate
+4332,AINEs
+4339,Látex
+4339,Pescado
+4344,Ácido acetilsalicílico
+4345,Ácido acetilsalicílico
+4356,Carbamazepina
+4360,Nueces
+4361,Sulfonamidas
+4363,Penicilina
+4364,Clorhexidina
+4364,Moho
+4370,Penicilina
+4370,Mariscos
+4372,AINEs
+4372,Metamizol
+4385,Ácaros del polvo
+4391,AINEs
+4392,Mariscos
+4392,Nueces
+4397,Sulfonamidas
+4397,Picadura de abeja
+4399,Látex
+4402,AINEs
+4406,Picadura de hormiga
+4406,Penicilina
+4406,Fresa
+4407,Sulfonamidas
+4408,Soya
+4408,Ácaros del polvo
+4411,Picadura de hormiga
+4417,Picadura de abeja
+4420,Ácido acetilsalicílico
+4428,Ácido acetilsalicílico
+4428,Huevo
+4428,Penicilina
+4450,Fresa
+4457,Huevo
+4457,Picadura de abeja
+4463,Fenitoína
+4468,Polen
+4469,Morfina
+4481,Soya
+4481,Pescado
+4490,Esparadrapo
+4490,Pelo de gato
+4492,Macrólidos
+4492,Polen
+4492,Pescado
+4497,Penicilina
+4498,Mariscos
+4507,AINEs
+4507,Ácido acetilsalicílico
+4527,Huevo
+4527,Carbamazepina
+4530,Ácido acetilsalicílico
+4532,Ácido acetilsalicílico
+4533,Nueces
+4537,AINEs
+4537,Sulfonamidas
+4538,Penicilina
+4539,Picadura de hormiga
+4539,Quinolonas
+4542,Nueces
+4548,Penicilina
+4550,Látex
+4559,Polen
+4565,Penicilina
+4565,Sulfonamidas
+4566,Penicilina
+4566,Pelo de gato
+4566,Sulfonamidas
+4567,Clorhexidina
+4569,Picadura de hormiga
+4569,Cacahuate
+4584,Pelo de gato
+4584,Penicilina
+4585,Penicilina
+4598,Ácaros del polvo
+4598,Sulfonamidas
+4598,Látex
+4600,Ácido acetilsalicílico
+4607,Penicilina
+4607,Mariscos
+4608,Cacahuate
+4618,Látex
+4618,Penicilina
+4625,Morfina
+4633,Cacahuate
+4633,Picadura de hormiga
+4633,Leche de vaca
+4637,Cefalosporinas
+4637,Ácaros del polvo
+4639,Metamizol
+4642,Penicilina
+4648,Huevo
+4648,Penicilina
+4657,Ácido acetilsalicílico
+4668,Pelo de gato
+4668,Penicilina
+4677,Sulfonamidas
+4677,Penicilina
+4682,Morfina
+4682,AINEs
+4684,Polen
+4684,Ácido acetilsalicílico
+4688,Quinolonas
+4697,Picadura de hormiga
+4703,AINEs
+4732,Sulfonamidas
+4733,AINEs
+4734,Morfina
+4734,Soya
+4734,Leche de vaca
+4742,Soya
+4743,Huevo
 4746,Ácido acetilsalicílico
-4751,Mariscos
-4751,Pescado
-4755,Mariscos
-4762,Leche de vaca
-4768,Mariscos
-4768,Sulfonamidas
-4777,Picadura de abeja
-4779,AINEs
-4779,Picadura de hormiga
-4786,Pescado
-4786,Tetraciclinas
-4790,Fresa
-4793,Macrólidos
-4793,Penicilina
-4798,Pescado
-4802,Soya
-4802,Yodo (medio de contraste)
-4804,Mariscos
-4804,Esparadrapo
-4804,Penicilina
-4809,Nueces
-4818,Polen
-4819,Ácido acetilsalicílico
-4819,Mariscos
-4819,AINEs
-4820,Gluten
-4820,AINEs
-4821,Penicilina
-4821,Yodo (medio de contraste)
-4822,Cefalosporinas
-4826,AINEs
-4826,Sulfonamidas
-4826,Cacahuate
-4828,Cacahuate
-4828,Sulfonamidas
-4829,Pelo de gato
-4837,Paracetamol
-4839,Moho
-4839,Mariscos
-4842,AINEs
-4842,Leche de vaca
-4842,Metamizol
-4850,Pelo de gato
-4850,Tetraciclinas
-4860,AINEs
-4861,Fenitoína
-4861,Tetraciclinas
-4862,Sulfonamidas
-4867,Látex
-4867,Nueces
-4870,Nueces
-4871,Penicilina
-4872,Pelo de gato
-4872,Codeína
-4877,AINEs
-4877,Látex
-4877,Penicilina
-4879,Metamizol
-4879,Macrólidos
-4892,Lidocaína
-4893,Carbamazepina
-4895,Quinolonas
-4898,Quinolonas
-4899,Polen
-4912,Sulfonamidas
-4913,Ácido acetilsalicílico
-4913,Mariscos
-4922,Polen
-4922,Penicilina
-4924,Látex
-4932,Pelo de gato
-4949,Picadura de abeja
-4955,Tetraciclinas
-4960,Fresa
-4960,Ácaros del polvo
-4965,Ácido acetilsalicílico
-4965,Penicilina
-4966,Sulfonamidas
-4966,Fenitoína
-4971,Huevo
-4971,Leche de vaca
-4971,Sulfonamidas
-4983,Picadura de hormiga
-4994,Ácido acetilsalicílico
-4994,AINEs
-4995,Látex
-4995,Penicilina
-4998,Ácido acetilsalicílico
-4998,Gluten
-4998,Mariscos
+4748,Cacahuate
+4748,Lidocaína
+4748,Mariscos
+4754,Moho
+4756,Metamizol
+4756,Fenitoína
+4781,Penicilina
+4782,Tetraciclinas
+4786,Penicilina
+4786,Sulfonamidas
+4792,Ácaros del polvo
+4792,Penicilina
+4803,Morfina
+4807,Látex
+4809,Picadura de abeja
+4810,Macrólidos
+4812,Macrólidos
+4812,Codeína
+4814,Quinolonas
+4814,Penicilina
+4817,Penicilina
+4820,Fenitoína
+4827,Mariscos
+4827,Picadura de abeja
+4827,Níquel
+4829,Penicilina
+4831,Polen
+4831,Huevo
+4837,Leche de vaca
+4837,Metamizol
+4837,AINEs
+4849,Penicilina
+4868,Carbamazepina
+4871,Sulfonamidas
+4885,Látex
+4890,Penicilina
+4898,Níquel
+4899,AINEs
+4903,Sulfonamidas
+4904,Penicilina
+4904,Látex
+4905,Sulfonamidas
+4906,Sulfonamidas
+4906,Pelo de gato
+4921,Huevo
+4921,Ácido acetilsalicílico
+4943,Nueces
+4943,Quinolonas
+4944,Picadura de hormiga
+4944,Clorhexidina
+4952,Polen
+4952,Sulfonamidas
+4953,Látex
+4953,Leche de vaca
+4954,Pescado
+4954,Polen
+4958,Carbamazepina
+4958,Paracetamol
+4967,Penicilina
+4967,Sulfonamidas
+4968,Picadura de abeja
+4984,Cefalosporinas
+4984,Ácaros del polvo
+4984,Macrólidos
+4991,Pelo de gato
+4992,Soya

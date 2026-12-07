@@ -14,5 +14,6 @@
 \ir 10_incapacidad.sql
 \ir 11_reglas.sql
 \ir 12_vistas.sql
+\ir 12_reglas_datos.sql
 \ir 13_revision.sql
 \ir 14_carga_masiva.sql

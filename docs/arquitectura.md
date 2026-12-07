@@ -185,20 +185,20 @@ Los datos van del **1 de enero de 2000 a la fecha de corte (2 de diciembre de 20
 hasta mayo de 2027. Así se puede consultar cualquier año, por ejemplo 2007. El objetivo es que toda consulta que
 cruce módulos dé resultados coherentes. `datos/generar_datos_inventados.py` cumple esto:
 
-- **Volumen:** dos cargas con las mismas reglas (§5.5): la básica, de 5,000 derechohabientes (294,121 filas,
+- **Volumen:** dos cargas con las mismas reglas (§5.5): la básica, de 5,000 derechohabientes (291,194 filas,
   versionada en git), y la masiva, de 1,000,000 (se cambia con `--derechohabientes`), con unas 5 citas por persona
-  en promedio: 5.3 millones de citas y 45.5 millones de filas ficticias. La población de cada estado es proporcional a
+  en promedio: 5.3 millones de citas y 45.9 millones de filas ficticias. La población de cada estado es proporcional a
   sus UMF en el catálogo (Veracruz, Jalisco y Estado de México son los más grandes), con una UMF por cada
   6,000 personas, un consultorio de medicina familiar por cada 1,500 y un hospital por cada 14,000.
 - **Edad de 1 a 99 años:** todos nacieron entre el 1 de enero de 1928 y el 2 de diciembre de 2025. Nadie tiene
   menos de 1 año al corte ni llega a 100 durante 2027; las defunciones ocurren después del primer año de vida.
 - **Plantilla:** los valores salen de `datos/plantilla.py` y de los catálogos de apoyo del zip. Hay nombres
   tradicionales y actuales según el año de nacimiento, nombres compuestos, 435 apellidos con frecuencias tipo
-  Zipf, 120 puestos de trabajo, 35 alergias, 24 padecimientos crónicos y frases clínicas. Los hijos llevan el
+  Zipf, 120 puestos de trabajo, 35 alergias, 25 padecimientos crónicos y frases clínicas. Los hijos llevan el
   primer apellido del padre y el primero de la madre. La CURP sigue las reglas de RENAPO (segundo nombre si el
   primero es María o José, partículas, palabras altisonantes, homoclave y dígito verificador). El NSS tiene año
   de alta, año de nacimiento y dígito verificador.
-- **Coherencia clínica:**
+- **Coherencia clínica** (los criterios están en `datos/reglas/*.csv`, no en el código):
   - el diagnóstico de cada cita es acorde a sexo y edad: embarazo solo en mujeres de 15 a 45, próstata solo en
     hombres, demencia senil desde los 60, control del niño sano antes de los 10, perinatales en el primer año;
   - el motivo y los síntomas son del mismo sistema que el diagnóstico;
@@ -209,7 +209,15 @@ cruce módulos dé resultados coherentes. `datos/generar_datos_inventados.py` cu
   - la receta y los estudios corresponden a la clave CIE-10 (metformina y HbA1c para diabetes, losartán y ECG para
     hipertensión…), con presentaciones pediátricas para niños y sin soluciones intravenosas en las recetas;
   - los padecimientos crónicos del expediente tienen fecha de inicio y generan consultas de control
-    (DiabetIMSS para diabetes e hipertensión), y quien los tiene consulta más.
+    (DiabetIMSS para diabetes e hipertensión), y quien los tiene consulta más; todo diagnóstico crónico queda como
+    padecimiento en el expediente, y no conviven los que se excluyen (diabetes tipo 1 y 2);
+  - cada medicamento respeta su edad mínima, su frecuencia y el diagnóstico que lo justifica;
+  - los menores tienen la presión y la frecuencia cardiaca de su edad;
+  - las defunciones tienen una causa que las explica, y lo ambulatorio no se hospitaliza ni llega en rojo;
+  - el grupo sanguíneo es el del expediente y la prueba de embarazo concuerda con el diagnóstico;
+  - las indicaciones corresponden a la edad y a lo que la persona padece.
+- **Familia, empleo y domicilio:** entre hermanos que no son gemelos hay al menos nueve meses; las modalidades del
+  campo y del hogar tienen sus propios puestos; el código postal es del estado.
 - **Personal por plazas:** cada consultorio, laboratorio o puesto tiene una sucesión de titulares a lo largo de
   los años. Mientras la ocupan tienen entre 27 y 65 años, según su CURP, y cada consulta, estudio o nota lo firma
   quien ocupaba la plaza ese día.
@@ -262,7 +270,7 @@ comprobar después.
 
 | | Básica (`sql/21_carga_basica.sql`) | Masiva (`sql/22_carga_masiva.sql`) |
 |---|---|---|
-| Volumen | 5,000 derechohabientes, 294,121 filas, CSV en git | 1,000,000, 45,461,075 filas, CSV generados (4 GB) y comparados con su huella |
+| Volumen | 5,000 derechohabientes, 291,194 filas, CSV en git | 1,000,000, 45,932,209 filas, CSV generados (4 GB) y comparados con su huella |
 | Inserción | `\copy` con todo activo: cada fila pasa por llaves primarias, `UNIQUE`, `CHECK`, llaves foráneas y disparadores | como `pg_restore` (`sql/14_carga_masiva.sql`): sin llaves foráneas, índices secundarios ni disparadores mientras copia; llaves primarias, `UNIQUE` y `CHECK` siguen activos |
 | Al terminar de copiar | ajusta secuencias, `ANALYZE`, `fn_exigir_reglas()` | repone índices (los únicos parciales revisan todas las filas), `ANALYZE`, repone llaves foráneas (PostgreSQL revisa cada una contra todas las filas), comprueba que se repuso exactamente lo que se quitó, enciende disparadores, `fn_exigir_reglas()` |
 | Si algo falla | no se guarda nada | no se guarda nada |
@@ -274,7 +282,9 @@ funciones encuentra algo:
 - `fn_revisar_reglas()`: las 26 reglas de los disparadores de `sql/11`, sobre todas las filas.
 - `fn_revisar_cardinalidad()`: 23 reglas de llaves y de las cardinalidades del E-R que una llave foránea o un
   `UNIQUE` no alcanzan a exigir (los mínimos, sobre todo).
-- `fn_revisar_coherencia()`: 39 reglas de negocio entre módulos y de coherencia clínica.
+- `fn_revisar_coherencia()`: 33 reglas de negocio entre módulos.
+- `fn_revisar_clinica()`: 21 reglas de coherencia clínica y de contenido, con los criterios de `datos/reglas/*.csv`
+  (llegan a la base como las vistas `public.regla_*`, que no son parte del modelo).
 
 Ninguna depende de la fecha actual: la de corte se toma de los datos (la última cita ya ocurrida).
 
@@ -344,18 +354,24 @@ ID de su tabla. Una tercera, que el número de consultorio no se repita en la un
   - nadie tiene dos citas a la vez ni citas mientras está internado;
   - las incapacidades no se traslapan;
   - las subsecuentes tienen una inicial previa.
-- **Clínica:**
-  - recetas sin medicamentos contraindicados por una alergia, sin principios activos repetidos ni dos
-    antiinflamatorios;
-  - la talla del adulto no cambia, y quien tiene obesidad en su expediente tiene el IMC correspondiente;
-  - ni diagnósticos impropios de la edad ni menores de 15 en Medicina Interna.
+
+**Coherencia clínica y de contenido** (`fn_revisar_clinica`):
+
+- **Recetas:** nada a lo que el paciente es alérgico, sin principios activos repetidos ni dos antiinflamatorios, y
+  cada fármaco con su edad mínima, frecuencia y diagnóstico.
+- **Mediciones:** talla estable en el adulto, IMC acorde a la obesidad, presión y frecuencia cardiaca acordes a la
+  edad del menor.
+- **Diagnósticos:** acordes a la edad y al área de especialidad; los crónicos, en el expediente; sin combinaciones que
+  se excluyen; causas de muerte, hospitalizaciones e incapacidades plausibles.
+- **Laboratorio e indicaciones:** grupo sanguíneo, prueba de embarazo e indicaciones que no contradicen al paciente.
+- **Familia, empleo y domicilio:** hermanos, puestos y códigos postales.
 
 `sql/31_pruebas_reglas.sql` comprueba que todo esto funciona:
 
 - 33 datos inválidos que la base rechaza, entre ellos un teléfono de 3 dígitos, un correo sin arroba, un registro
   patronal sin patrón, un estudio validado sin haberse realizado o entregado antes de validarse, y uno realizado
   por un médico;
-- 16 huecos que la revisión detecta, por ejemplo un derechohabiente sin expediente, una receta sin medicamentos,
+- 31 huecos que la revisión detecta, por ejemplo un derechohabiente sin expediente, una receta sin medicamentos,
   una estancia con un minuto sin cama, un número de consultorio repetido en la unidad o una solicitud cuyo estado
   no corresponde al avance de sus estudios;
 - 4 datos inválidos metidos durante una carga masiva, ya sin llaves foráneas: un segundo expediente para el mismo
@@ -371,17 +387,17 @@ Los 4 se rechazan, cada uno por su motivo: al copiar, al reponer índices y llav
 | | Básica | Masiva |
 |---|---|---|
 | Estructura contra el diagrama | 54 tablas, 330 columnas, 75 llaves foráneas: coincide | igual |
-| Filas cargadas | 31,255 del zip + 294,121 ficticias | 31,255 + 45,461,075 (generadas; ver nota) |
-| Carga, con las 88 reglas exigidas antes del COMMIT | 5 s | 4 min |
-| `sql/30`: 90 comprobaciones | todas en 0 | ver nota |
+| Filas cargadas | 31,255 del zip + 291,194 ficticias | 31,255 + 45,932,209 (generadas; ver nota) |
+| Carga, con las 103 reglas exigidas antes del COMMIT | 5 s | 4 min |
+| `sql/30`: 105 comprobaciones | todas en 0 | ver nota |
 | IDs de las tablas con secuencia | de 1 al total, sin huecos; secuencia en el último + 1 | igual |
-| `sql/31`: datos inválidos rechazados o detectados | 53 de 53 | ver nota |
+| `sql/31`: datos inválidos rechazados o detectados | 68 de 68 | ver nota |
 | `sql/32`: 22 consultas | todas devuelven filas, salvo «hospitalizados ahora» (nadie internado al corte entre 5,000) | todas devuelven filas |
 | Total | 15 s | 9 min |
 
-**Nota sobre la masiva:** con las reglas de coherencia clínica, se probó con 100,000 derechohabientes (90
-comprobaciones en 0 y 53 de 53 pruebas) y el millón se generó completo, pero no se ha vuelto a cargar. Sus tiempos
-son de la medición anterior.
+**Nota sobre la masiva:** con las reglas actuales se probó con 100,000 derechohabientes (105 comprobaciones en 0 y
+68 de 68 pruebas) y el millón se generó completo, pero su carga no se ha terminado de comprobar. Sus tiempos son de
+la medición anterior.
 
 Además:
 

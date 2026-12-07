@@ -541,71 +541,203 @@ SELECT 'Incapacidades traslapadas de la misma persona', count(*)
   JOIN incapacidad.incapacidad b ON b.incapacidad_id > a.incapacidad_id
   JOIN consulta.cita cb ON cb.cita_id = b.cita_id AND cb.derechohabiente_id = ca.derechohabiente_id
  WHERE a.fecha_inicio <= b.fecha_fin AND b.fecha_inicio <= a.fecha_fin
--- ---- Coherencia clínica
-UNION ALL
--- Las mismas familias que ALERGIA_FARMACOS en datos/plantilla.py
+$$;
+COMMENT ON FUNCTION public.fn_revisar_coherencia() IS
+    'Reglas de negocio entre módulos que no dependen de la fecha actual (todas deben dar 0)';
+
+-- Coherencia clínica y de contenido. Los criterios (edades, fármacos, signos, claves CIE-10…) no están aquí sino en
+-- las vistas public.regla_* (12_reglas_datos.sql, que sale de datos/reglas/*.csv, los mismos que usa el generador).
+-- Las expresiones se evalúan primero sobre los catálogos o los valores distintos: así la masiva no se alarga.
+CREATE FUNCTION public.fn_revisar_clinica() RETURNS TABLE (regla text, violaciones bigint) LANGUAGE sql STABLE AS $$
+WITH
+parametro AS (SELECT nombre, valor FROM public.regla_parametros),
+-- diagnóstico de cada cita atendida o en atención (una fila por nota)
+dx_cita AS (SELECT x.cita_id, n.diagnostico FROM expediente.nota_consulta x JOIN expediente.nota_medica n USING (nota_medica_id)
+            UNION ALL
+            SELECT x.cita_id, n.diagnostico FROM expediente.nota_urgencia x JOIN expediente.nota_medica n USING (nota_medica_id)),
+-- cada renglón recetado con la edad del paciente
+recetado AS (SELECT d.detalle_receta_id, d.receta_id, d.medicamento_id, d.frecuencia, r.cita_id, c.derechohabiente_id,
+                    date_part('year', age(r.fecha_expedicion, h.fecha_nacimiento)) AS edad
+               FROM farmacia.detalle_receta d JOIN farmacia.receta r USING (receta_id)
+               JOIN consulta.cita c USING (cita_id) JOIN derechohabiencia.derechohabiente h USING (derechohabiente_id)),
+-- las reglas de medicamentos.csv que le tocan a cada medicamento del catálogo
+farmaco AS (SELECT m.medicamento_id, x.edad_min, x.frecuencias, x.requiere_dx, x.familia
+              FROM farmacia.medicamento m JOIN public.regla_medicamentos x
+                ON lower(m.nombre) ~ x.patron AND (x.presentacion IS NULL OR lower(m.presentacion) ~ x.presentacion)),
+activos AS (SELECT m.medicamento_id, string_to_array(lower(m.nombre), ' / ') ||
+                   ARRAY(SELECT DISTINCT f.familia FROM farmaco f WHERE f.medicamento_id = m.medicamento_id AND f.familia IS NOT NULL) AS a
+              FROM farmacia.medicamento m),
+-- para cada texto de diagnóstico distinto, el rango de edad que le toca: manda la regla por texto, luego la clave
+dx_distinto AS (SELECT DISTINCT diagnostico FROM expediente.nota_medica),
+dx_edad AS (SELECT DISTINCT ON (d.diagnostico) d.diagnostico, x.edad_min, x.edad_max
+              FROM dx_distinto d JOIN public.regla_diagnosticos_edad x
+                ON (x.texto IS NOT NULL AND lower(substr(d.diagnostico, strpos(d.diagnostico, ' ') + 1)) ~ x.texto)
+                OR starts_with(d.diagnostico, x.clave)
+             ORDER BY d.diagnostico, (x.texto IS NULL), length(x.clave) DESC NULLS LAST, x.n),
+cronico AS (SELECT d.diagnostico, p.padecimiento
+              FROM dx_distinto d JOIN public.regla_padecimientos p
+                ON EXISTS (SELECT 1 FROM unnest(string_to_array(p.claves, ';')) k WHERE starts_with(d.diagnostico, k))),
+diagnosticado AS (SELECT n.expediente_id, x.clave_a, x.clave_b, n.fecha_hora,
+                         starts_with(n.diagnostico, x.clave_a) AS es_a, starts_with(n.diagnostico, x.clave_b) AS es_b
+                    FROM expediente.nota_medica n JOIN public.regla_excluyentes x
+                      ON starts_with(n.diagnostico, x.clave_a) OR starts_with(n.diagnostico, x.clave_b)),
+grave AS (SELECT (SELECT patron FROM public.regla_gravedad WHERE regla = 'causa_muerte') AS causa_muerte,
+                 (SELECT patron FROM public.regla_gravedad WHERE regla = 'ambulatorio') AS ambulatorio,
+                 (SELECT patron FROM public.regla_gravedad WHERE regla = 'sin_incapacidad') AS sin_incapacidad),
+estudio AS (SELECT s.cita_id, c.derechohabiente_id, p.nombre, r.valor_texto, r.valor_numerico, s.diagnostico_presuntivo AS dx
+              FROM laboratorio.resultado r JOIN laboratorio.detalle_estudio de USING (detalle_estudio_id)
+              JOIN laboratorio.parametro p USING (parametro_id)
+              JOIN laboratorio.detalle_solicitud ds USING (detalle_solicitud_id)
+              JOIN laboratorio.solicitud_estudio s USING (solicitud_estudio_id) JOIN consulta.cita c USING (cita_id)
+             WHERE p.nombre IN (SELECT parametro FROM public.regla_resultados)),
+indicacion AS (SELECT n.expediente_id, n.recomendaciones AS texto, n.diagnostico AS dx, n.fecha_hora FROM expediente.nota_medica n
+               UNION ALL
+               SELECT x.expediente_id, e.indicaciones, i.diagnostico_ingreso, e.fecha_hora
+                 FROM hospitalizacion.egreso e JOIN hospitalizacion.ingreso i USING (ingreso_id)
+                 JOIN consulta.cita c USING (cita_id) JOIN expediente.expediente x USING (derechohabiente_id)),
+indicacion_distinta AS (SELECT DISTINCT texto FROM indicacion),
+indicacion_regla AS (SELECT t.texto, x.edad_max, x.requiere_dx, x.requiere_padecimiento
+                       FROM indicacion_distinta t JOIN public.regla_textos x ON t.texto ~ x.texto),
+-- hijos de cada asegurado: el único lugar de esta función que depende de cómo se guarda el parentesco
+hijo AS (SELECT DISTINCT r.asegurado_id, h.derechohabiente_id, h.fecha_nacimiento
+           FROM derechohabiencia.registro_beneficiario r JOIN derechohabiencia.parentesco p USING (parentesco_id)
+           JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = r.beneficiario_id
+          WHERE p.clave IN ('HIJO', 'HEST', 'HINC'))
+-- ---- Recetas
 SELECT 'Receta con un medicamento al que el paciente es alérgico', count(*)
-  FROM (VALUES ('Penicilina', 'amoxicilina|ampicilina|penicilina|dicloxacilina'),
-               ('Cefalosporinas', '^cef'),
-               ('Sulfonamidas', 'sulfametoxazol|sulfadiazina'),
-               ('AINEs', 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib|metamizol|acetilsalicílico'),
-               ('Ácido acetilsalicílico', 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|acetilsalicílico'),
-               ('Metamizol', 'metamizol'), ('Paracetamol', 'paracetamol'),
-               ('Macrólidos', 'azitromicina|claritromicina|eritromicina'), ('Quinolonas', 'floxacino'),
-               ('Tetraciclinas', 'doxiciclina|tetraciclina'), ('Morfina', '^morfina'), ('Carbamazepina', 'carbamazepina'),
-               ('Fenitoína', 'fenitoína'), ('Lidocaína', 'lidocaína')) f (alergia, patron)
+  FROM public.regla_alergias f
+  JOIN farmacia.medicamento m ON lower(m.nombre) ~ f.patron
   JOIN expediente.alergia_expediente al USING (alergia)
   JOIN expediente.expediente e USING (expediente_id)
-  JOIN consulta.cita c USING (derechohabiente_id)
-  JOIN farmacia.receta r USING (cita_id)
-  JOIN farmacia.detalle_receta d USING (receta_id)
-  JOIN farmacia.medicamento m ON m.medicamento_id = d.medicamento_id AND lower(m.nombre) ~ f.patron
+  JOIN recetado r ON r.derechohabiente_id = e.derechohabiente_id AND r.medicamento_id = m.medicamento_id
 UNION ALL
 SELECT 'Receta que repite un principio activo o junta dos antiinflamatorios', count(*)
-  FROM (SELECT d.detalle_receta_id, d.receta_id, string_to_array(lower(m.nombre), ' / ') AS activos,
-               lower(m.nombre) ~ 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib' AS aine
-          FROM farmacia.detalle_receta d JOIN farmacia.medicamento m USING (medicamento_id)) a
-  JOIN (SELECT d.detalle_receta_id, d.receta_id, string_to_array(lower(m.nombre), ' / ') AS activos,
-               lower(m.nombre) ~ 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib' AS aine
-          FROM farmacia.detalle_receta d JOIN farmacia.medicamento m USING (medicamento_id)) b
+  FROM farmacia.detalle_receta a JOIN farmacia.detalle_receta b
     ON b.receta_id = a.receta_id AND b.detalle_receta_id > a.detalle_receta_id
- WHERE a.activos && b.activos OR (a.aine AND b.aine)
+  JOIN activos x ON x.medicamento_id = a.medicamento_id JOIN activos y ON y.medicamento_id = b.medicamento_id
+ WHERE x.a && y.a
 UNION ALL
-SELECT 'Talla de un adulto que cambia más de 5 cm entre mediciones', count(*)
+SELECT 'Medicamento recetado por debajo de su edad mínima', count(*)
+  FROM recetado r JOIN farmaco f USING (medicamento_id) WHERE r.edad < f.edad_min
+UNION ALL
+SELECT 'Medicamento con una frecuencia que no le corresponde', count(*)
+  FROM recetado r JOIN farmaco f USING (medicamento_id) WHERE r.frecuencia <> ALL (string_to_array(f.frecuencias, ';'))
+UNION ALL
+SELECT 'Medicamento recetado sin el diagnóstico que lo justifica', count(*)
+  FROM recetado r JOIN farmaco f USING (medicamento_id)
+ WHERE f.requiere_dx IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM dx_cita d WHERE d.cita_id = r.cita_id AND d.diagnostico ~ f.requiere_dx)
+-- ---- Mediciones
+UNION ALL
+SELECT 'Talla de un adulto que cambia más de lo admitido entre mediciones', count(*)
   FROM (SELECT c.derechohabiente_id
           FROM (SELECT cita_id, talla FROM expediente.nota_consulta UNION ALL SELECT cita_id, talla FROM consulta.triage) x
           JOIN consulta.cita c USING (cita_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
          WHERE c.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years'
-         GROUP BY c.derechohabiente_id HAVING max(x.talla) - min(x.talla) > 0.05) q
+         GROUP BY c.derechohabiente_id
+        HAVING max(x.talla) - min(x.talla) > (SELECT valor FROM parametro WHERE nombre = 'talla_adulto_max_cambio_m')) q
 UNION ALL
-SELECT 'Adulto con obesidad en su expediente y un IMC menor de 29', count(*)
+SELECT 'Adulto con obesidad en su expediente y un IMC bajo', count(*)
   FROM expediente.padecimiento_expediente p
   JOIN expediente.expediente e USING (expediente_id)
   JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
   JOIN expediente.nota_medica n USING (expediente_id)
   JOIN expediente.nota_consulta x USING (nota_medica_id)
- WHERE p.padecimiento = 'Obesidad' AND n.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years' AND x.imc < 29
+ WHERE p.padecimiento = 'Obesidad' AND n.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years'
+   AND x.imc < (SELECT valor FROM parametro WHERE nombre = 'imc_min_obesidad')
 UNION ALL
-SELECT 'Diagnóstico impropio de la edad (transmisión sexual, alcohol, menopausia, enfisema…)', count(*)
-  FROM expediente.nota_medica n
-  JOIN expediente.expediente e USING (expediente_id)
-  JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
- WHERE date_part('year', age(n.fecha_hora, d.fecha_nacimiento)) <
-       CASE WHEN n.diagnostico ~ '^(A5[1-9]|A6[0-3]|F10|F15)' THEN 12
-            WHEN n.diagnostico ~ '^(J43|J84\.1|G12\.2|K70|N41)' THEN 15
-            WHEN n.diagnostico ~ '^N95' THEN 40
-            ELSE 0 END
+SELECT 'Menor con presión o frecuencia cardiaca fuera de lo normal para su edad en consulta', count(*)
+  FROM expediente.nota_consulta x JOIN expediente.nota_medica n USING (nota_medica_id)
+  JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+  JOIN public.regla_signos_vitales s
+    ON date_part('year', age(n.fecha_hora, d.fecha_nacimiento)) BETWEEN s.edad_min AND s.edad_max
+ WHERE split_part(x.presion_arterial, '/', 1)::int NOT BETWEEN s.sistolica_min AND s.sistolica_max
+    OR split_part(x.presion_arterial, '/', 2)::int NOT BETWEEN s.diastolica_min AND s.diastolica_max
+    OR x.frecuencia_cardiaca NOT BETWEEN s.fc_min AND s.fc_max
+-- ---- Diagnósticos
 UNION ALL
-SELECT 'Menor de 15 años en consulta de Medicina Interna', count(*)
+SELECT 'Diagnóstico fuera de la edad en que se admite', count(*)
+  FROM expediente.nota_medica n JOIN dx_edad x USING (diagnostico)
+  JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+ -- un día de margen en el tope: una nota de urgencias puede escribirse pasada la medianoche del cumpleaños
+ WHERE date_part('year', age(n.fecha_hora, d.fecha_nacimiento)) < x.edad_min
+    OR date_part('year', age(n.fecha_hora - INTERVAL '1 day', d.fecha_nacimiento)) > x.edad_max
+UNION ALL
+SELECT 'Consulta de especialidad en un área que no corresponde a la edad o al sexo', count(*)
   FROM consulta.cita c
   JOIN organizacion.area_unidad a USING (area_unidad_id)
   JOIN organizacion.area_medica m USING (area_medica_id)
+  JOIN public.regla_areas x ON x.area = m.nombre
   JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
- WHERE c.tipo = 'especialidad' AND m.nombre = 'Medicina Interna'
-   AND c.fecha_hora < d.fecha_nacimiento + INTERVAL '15 years'
+ WHERE c.tipo = 'especialidad'
+   AND (date_part('year', age(c.fecha_hora, d.fecha_nacimiento)) NOT BETWEEN x.edad_min AND x.edad_max OR d.sexo <> x.sexo)
+UNION ALL
+SELECT 'Diagnóstico crónico sin su padecimiento en el expediente', count(*)
+  FROM expediente.nota_medica n JOIN cronico k USING (diagnostico)
+ WHERE NOT EXISTS (SELECT 1 FROM expediente.padecimiento_expediente p
+                    WHERE p.expediente_id = n.expediente_id AND p.padecimiento = k.padecimiento)
+UNION ALL
+-- claves distintas: no conviven. La misma clave dos veces: ocurre una sola vez (más de 60 días es otro episodio)
+SELECT 'Persona con diagnósticos que se excluyen o repetidos cuando ocurren una sola vez', count(*)
+  FROM (SELECT expediente_id FROM diagnosticado GROUP BY expediente_id, clave_a, clave_b
+        HAVING CASE WHEN clave_a = clave_b THEN max(fecha_hora) - min(fecha_hora) > INTERVAL '60 days'
+                    ELSE bool_or(es_a) AND bool_or(es_b) END) q
+-- ---- Gravedad
+UNION ALL
+SELECT 'Defunción por un diagnóstico que no la explica', count(*)
+  FROM (SELECT d.diagnostico FROM consulta.urgencia u JOIN dx_cita d USING (cita_id) WHERE u.destino = 'defuncion'
+        UNION ALL
+        SELECT diagnostico_egreso FROM hospitalizacion.egreso WHERE tipo_egreso = 'defuncion') x, grave g
+ WHERE x.diagnostico !~ g.causa_muerte
+UNION ALL
+SELECT 'Hospitalización o triage rojo por un padecimiento ambulatorio', count(*)
+  FROM (SELECT diagnostico_ingreso AS diagnostico FROM hospitalizacion.ingreso
+        UNION ALL
+        SELECT d.diagnostico FROM consulta.triage t JOIN dx_cita d USING (cita_id) WHERE t.color = 'rojo') x, grave g
+ WHERE x.diagnostico ~ g.ambulatorio
+UNION ALL
+SELECT 'Incapacidad por enfermedad general con un motivo que no incapacita', count(*)
+  FROM incapacidad.incapacidad i JOIN incapacidad.ramo_seguro s USING (ramo_seguro_id)
+  JOIN dx_cita d USING (cita_id), grave g
+ WHERE s.clave = 'EG' AND d.diagnostico ~ g.sin_incapacidad
+-- ---- Laboratorio
+UNION ALL
+SELECT 'Grupo sanguíneo o factor Rh distinto al del expediente', count(*)
+  FROM estudio r JOIN public.regla_resultados x ON x.parametro = r.nombre
+  JOIN expediente.expediente e USING (derechohabiente_id)
+ WHERE (x.regla = 'grupo_sanguineo' AND r.valor_texto IS DISTINCT FROM rtrim(e.tipo_sangre, '+-'))
+    OR (x.regla = 'factor_rh' AND (r.valor_texto = 'Positivo') <> (right(e.tipo_sangre, 1) = '+'))
+UNION ALL
+SELECT 'Prueba de embarazo que contradice el diagnóstico', count(*)
+  FROM estudio r JOIN public.regla_resultados x ON x.parametro = r.nombre
+ WHERE (x.regla = 'embarazo' AND (r.valor_texto = 'Positivo') <> (r.dx ~ x.patron))
+    OR (x.regla = 'embarazo_hcg' AND (r.valor_numerico > 25) <> (r.dx ~ x.patron))
+-- ---- Indicaciones, familia, empleo y domicilio
+UNION ALL
+SELECT 'Indicación impropia de la edad o de lo que padece la persona', count(*)
+  FROM indicacion i JOIN indicacion_regla x USING (texto)
+  JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+ WHERE date_part('year', age(i.fecha_hora, d.fecha_nacimiento)) > x.edad_max
+    OR (x.requiere_dx IS NOT NULL AND i.dx !~ x.requiere_dx
+        AND NOT EXISTS (SELECT 1 FROM expediente.padecimiento_expediente p
+                         WHERE p.expediente_id = i.expediente_id AND p.padecimiento ~ x.requiere_padecimiento))
+UNION ALL
+SELECT 'Hermanos nacidos con pocos meses de diferencia sin ser gemelos', count(*)
+  FROM hijo a JOIN hijo b ON b.asegurado_id = a.asegurado_id AND b.derechohabiente_id > a.derechohabiente_id
+ WHERE abs(a.fecha_nacimiento - b.fecha_nacimiento) > 1
+   AND abs(a.fecha_nacimiento - b.fecha_nacimiento) < (SELECT valor FROM parametro WHERE nombre = 'intervalo_hermanos_dias')
+UNION ALL
+SELECT 'Puesto de trabajo que no corresponde a la modalidad', count(*)
+  FROM afiliacion.afiliacion a JOIN afiliacion.modalidad m USING (modalidad_id)
+ WHERE m.clave IN (SELECT modalidad FROM public.regla_puestos)
+   AND a.puesto_trabajo NOT IN (SELECT puesto FROM public.regla_puestos p WHERE p.modalidad = m.clave)
+UNION ALL
+SELECT 'Código postal que no corresponde al estado del domicilio', count(*)
+  FROM derechohabiencia.derechohabiente d JOIN public.regla_cp_estados x USING (estado)
+ WHERE left(d.codigo_postal, 2)::int NOT BETWEEN x.cp_min AND x.cp_max
 $$;
-COMMENT ON FUNCTION public.fn_revisar_coherencia() IS
-    'Reglas de negocio entre módulos que no dependen de la fecha actual (todas deben dar 0)';
+COMMENT ON FUNCTION public.fn_revisar_clinica() IS
+    'Coherencia clínica y de contenido según las reglas de datos/reglas (todas deben dar 0)';
 
 CREATE FUNCTION public.fn_exigir_reglas() RETURNS void LANGUAGE plpgsql AS $$
 DECLARE malas text;
@@ -613,11 +745,12 @@ BEGIN
     SELECT string_agg(format('%s (%s)', regla, violaciones), '; ') INTO malas
       FROM (SELECT * FROM public.fn_revisar_reglas()
             UNION ALL SELECT * FROM public.fn_revisar_cardinalidad()
-            UNION ALL SELECT * FROM public.fn_revisar_coherencia()) x
+            UNION ALL SELECT * FROM public.fn_revisar_coherencia()
+            UNION ALL SELECT * FROM public.fn_revisar_clinica()) x
      WHERE violaciones > 0;
     IF malas IS NOT NULL THEN
         RAISE EXCEPTION 'Los datos violan reglas del modelo: %', malas USING ERRCODE = 'check_violation';
     END IF;
 END $$;
 COMMENT ON FUNCTION public.fn_exigir_reglas() IS
-    'Error si alguna regla de fn_revisar_reglas, fn_revisar_cardinalidad o fn_revisar_coherencia no da 0';
+    'Error si alguna regla de fn_revisar_reglas, _cardinalidad, _coherencia o _clinica no da 0';

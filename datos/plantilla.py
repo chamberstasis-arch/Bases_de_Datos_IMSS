@@ -7,6 +7,8 @@ senil en niños, control del niño sano en adultos, etc.
 """
 import re
 
+from reglas import leer
+
 
 def _unicos(texto):
     vistos = []
@@ -151,35 +153,6 @@ Cefalosporinas, Metamizol, Yodo (medio de contraste), Huevo, Leche de vaca, Caca
 abeja, Picadura de hormiga, Níquel, Tetraciclinas, Macrólidos, Quinolonas, Carbamazepina, Fenitoína, Codeína,
 Morfina, Lidocaína, Gluten, Soya, Pescado, Moho, Esparadrapo, Clorhexidina, Paracetamol
 """)
-
-# nombre, prefijos CIE-10 del catálogo, edad mínima, edad típica de inicio (min, max), probabilidad por grupo de
-# edad (<15, 15-39, 40-59, 60+), sexo (None = ambos)
-PADECIMIENTOS = [
-    ('Diabetes mellitus tipo 2', ('E11',), 25, (35, 65), (0, .03, .16, .27), None),
-    ('Hipertensión arterial sistémica', ('I10', 'I11'), 25, (35, 65), (0, .05, .22, .42), None),
-    ('Dislipidemia', ('E78',), 20, (30, 60), (0, .06, .18, .22), None),
-    ('Obesidad', ('E66',), 6, (8, 45), (.08, .18, .24, .18), None),
-    ('Asma', ('J45',), 3, (3, 30), (.06, .04, .03, .03), None),
-    ('Enfermedad pulmonar obstructiva crónica', ('J44',), 45, (50, 75), (0, 0, .02, .07), None),
-    ('Hipotiroidismo', ('E03',), 15, (20, 60), (0, .02, .05, .06), 'M'),
-    ('Enfermedad renal crónica', ('N18',), 30, (45, 75), (0, .003, .02, .07), None),
-    ('Artritis reumatoide', ('M05', 'M06'), 20, (30, 60), (0, .005, .015, .02), None),
-    ('Osteoartrosis', ('M15', 'M16', 'M17'), 40, (45, 75), (0, 0, .07, .2), None),
-    ('Cardiopatía isquémica', ('I20', 'I25'), 40, (45, 80), (0, 0, .02, .07), None),
-    ('Insuficiencia cardíaca', ('I50',), 50, (55, 85), (0, 0, .005, .04), None),
-    ('Epilepsia', ('G40',), 1, (2, 30), (.008, .008, .008, .008), None),
-    ('Trastorno depresivo', ('F32', 'F33'), 15, (18, 60), (0, .04, .05, .05), None),
-    ('Trastorno de ansiedad', ('F41',), 15, (18, 50), (0, .04, .04, .03), None),
-    ('Hiperplasia prostática benigna', ('N40',), 50, (50, 80), (0, 0, .06, .25), 'H'),
-    ('Insuficiencia venosa periférica', ('I83', 'I87'), 30, (35, 70), (0, .02, .07, .12), None),
-    ('Enfermedad por reflujo gastroesofágico', ('K21',), 15, (20, 60), (0, .04, .07, .08), None),
-    ('Migraña', ('G43',), 12, (14, 40), (0, .06, .04, .02), None),
-    ('Hipertiroidismo', ('E05',), 18, (20, 50), (0, .005, .005, .004), None),
-    ('Gota', ('M10',), 30, (35, 70), (0, .002, .015, .03), 'H'),
-    ('Psoriasis', ('L40',), 10, (15, 50), (.002, .01, .012, .012), None),
-    ('Fibrilación auricular', ('I48',), 50, (60, 85), (0, 0, .004, .03), None),
-    ('Cirrosis hepática', ('K74',), 35, (45, 70), (0, 0, .006, .01), None),
-]
 
 TIPOS_SANGRE = (['O+', 'A+', 'B+', 'O-', 'A-', 'AB+', 'B-', 'AB-'], [59, 24, 9, 3, 2, 2, 0.6, 0.4])
 
@@ -370,28 +343,6 @@ def por_clave(tabla, clave):
     return None
 
 
-# Alergia del expediente -> nombres de medicamento que no se le recetan a quien la tiene (expresión sobre el nombre en
-# minúsculas). sql/13_revision.sql revisa lo mismo sobre la base: si cambia aquí, cambia allá.
-_AINES = 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina'
-ALERGIA_FARMACOS = {
-    'Penicilina': 'amoxicilina|ampicilina|penicilina|dicloxacilina',
-    'Cefalosporinas': '^cef',
-    'Sulfonamidas': 'sulfametoxazol|sulfadiazina',
-    'AINEs': _AINES + '|celecoxib|metamizol|acetilsalicílico',
-    'Ácido acetilsalicílico': _AINES + '|acetilsalicílico',
-    'Metamizol': 'metamizol',
-    'Paracetamol': 'paracetamol',
-    'Macrólidos': 'azitromicina|claritromicina|eritromicina',
-    'Quinolonas': 'floxacino',
-    'Tetraciclinas': 'doxiciclina|tetraciclina',
-    'Morfina': '^morfina',
-    'Carbamazepina': 'carbamazepina',
-    'Fenitoína': 'fenitoína',
-    'Lidocaína': 'lidocaína',
-}
-# Antiinflamatorios que no se combinan entre sí en una misma receta
-AINES_NO_COMBINABLES = _AINES + '|celecoxib'
-
 URGENCIAS_MEDICAMENTOS = [8, 10, 12, 18, 20, 34, 77, 110, 116, 121, 122, 124, 132, 134, 145, 157, 169, 170, 171]
 # Estudios (id de 17_estudio.xlsx) que se piden para cada categoría.
 ESTUDIOS_POR_CATEGORIA = {
@@ -449,34 +400,11 @@ _TEXTO_MUJER = re.compile(r'(?i)ces[aá]rea|histerectom|salpingoclasia|ovari|[u�
 _TEXTO_HOMBRE = re.compile(r'(?i)pr[oó]stat|test[ií]c|escrot|glande|prepucio')
 
 
-# Diagnósticos propios de cierta edad: clave CIE-10 (completa o sus 3 primeros caracteres) -> (mínima, máxima)
-_ADOLESCENTE, _JOVEN, _ADULTO = (12, 120), (15, 120), (18, 120)
-EDAD_POR_CLAVE = {
-    # transmisión sexual (la sífilis congénita, A50, queda fuera)
-    'A51': _JOVEN, 'A53': _JOVEN, 'A54': _JOVEN, 'A56': _JOVEN, 'A59': _JOVEN, 'A60': _JOVEN, 'A63': _JOVEN,
-    'B02.2': _ADULTO, 'D25': _ADULTO, 'D68.6': _JOVEN, 'E66': (6, 120), 'E88.8': _ADOLESCENTE,
-    'F10': _JOVEN, 'F15': _JOVEN, 'F25': _JOVEN, 'F31': _JOVEN, 'F32': _ADOLESCENTE, 'F33': _ADOLESCENTE,
-    'F45': _ADOLESCENTE, 'F50': _ADOLESCENTE,
-    'G12.2': (25, 120), 'G35': _JOVEN, 'G44.0': _ADULTO, 'G45': (30, 120), 'G56': _ADULTO, 'G57.1': _ADULTO,
-    'G63.2': (25, 120), 'G81.9': (30, 120),
-    'H34': (30, 120), 'H35.0': (25, 120), 'H35.3': (55, 120), 'H35.8': (25, 120), 'H36': (25, 120), 'H81.0': _ADULTO,
-    'H91.1': (55, 120), 'H91.9': _ADULTO,
-    'J42': (30, 120), 'J43': (40, 120), 'J84.1': (45, 120),
-    'K00.6': (17, 120), 'K05.3': _ADULTO, 'K25': _ADOLESCENTE, 'K26': _ADOLESCENTE, 'K57': (30, 120),
-    'K70': (30, 120), 'K80': _JOVEN, 'K81': _JOVEN, 'K83': _JOVEN, 'K85': _JOVEN, 'K86.1': _ADULTO,
-    'N30.1': _ADULTO, 'N39.3': _ADULTO, 'N41': _ADULTO, 'N64.4': (12, 50), 'N70': _JOVEN, 'N71': _JOVEN,
-    'N72': _JOVEN, 'N73': _JOVEN, 'N76': _ADOLESCENTE, 'N80': (15, 50), 'N83': (12, 50), 'N95': (45, 65),
-    'N97': (18, 45),
-    'R56.0': (0, 6), 'R73.0': _ADOLESCENTE,
-    'Z02.1': _ADULTO, 'Z13.1': _ADULTO, 'Z13.6': _ADULTO, 'Z27.8': (0, 9), 'Z95.1': (30, 120),
-}
-# Lo mismo cuando la clave es genérica (p. ej. Z98.8) y la edad la dice la descripción
-EDAD_POR_TEXTO = [
-    (r'artroplastia|prótesis articular', (40, 120)),
-    (r'histerectom|mastectom', (25, 120)),
-    (r'hemorroidectom|túnel carpiano|safenectom|\badulto\b', _ADULTO),
-    (r'colecistectom|septoplast', _JOVEN),
-]
+# Diagnósticos propios de cierta edad (datos/reglas/diagnosticos_edad.csv): mandan las reglas por texto, útiles
+# cuando la clave es genérica (p. ej. Z98.8), y después la clave completa o sus 3 primeros caracteres.
+_EDADES = leer('diagnosticos_edad')
+EDAD_POR_TEXTO = [(x['texto'], (x['edad_min'], x['edad_max'])) for x in _EDADES if x['texto']]
+EDAD_POR_CLAVE = {x['clave']: (x['edad_min'], x['edad_max']) for x in _EDADES if x['clave']}
 
 
 def _rango_edad(clave, texto):

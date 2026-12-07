@@ -1,0 +1,5 @@
+parametro,regla,patron
+Grupo Sanguíneo ABO,grupo_sanguineo,
+Factor Rh (Antígeno D),factor_rh,
+Prueba Inmunológica de Embarazo en Orina,embarazo,^(Z32\.1|Z3[345]|O)
+Fracción Beta-hCG Cuantitativa,embarazo_hcg,^(Z32\.1|Z3[345]|O)

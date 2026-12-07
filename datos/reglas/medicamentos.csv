@@ -1,0 +1,11 @@
+patron,presentacion,edad_min,frecuencias,requiere_dx,familia
+ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib,,,,,AINE
+metotrexato,,,cada 7 días,,
+azitromicina,,,cada 24 horas,,
+levotiroxina,,,en ayunas;cada 24 horas,,
+floxacino,tableta|cápsula|comprimido|gragea|inyectable,18,,,
+tramadol,,12,,,
+doxiciclina,,8,,,
+acetilsalicílico,,12,,,
+insulina,,,,^(E1[0-4]|O24),
+.,tableta|cápsula|comprimido|gragea,6,,,

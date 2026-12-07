@@ -3,6 +3,7 @@
 --   debe_fallar:        la base rechaza la sentencia (NOT NULL, CHECK, UNIQUE, llave foránea o disparador).
 --   debe_detectar:      la sentencia entra, pero fn_revisar_cardinalidad o fn_revisar_coherencia la señalan (y las
 --                       cargas, que llaman a fn_exigir_reglas antes del COMMIT, no guardarían nada).
+--   debe_detectar_clinica: lo mismo para fn_revisar_clinica (las reglas de datos/reglas).
 --   carga_debe_fallar:  dentro de una carga masiva (sin llaves foráneas ni disparadores mientras se copia), el dato
 --                       inválido se rechaza igual: al copiarlo, al reponer índices y llaves, o al exigir las reglas.
 --                       Con un millón de derechohabientes esta parte tarda un par de minutos.
@@ -39,6 +40,25 @@ BEGIN
         SELECT coalesce(sum(x.violaciones), 0) INTO detectadas
           FROM (SELECT * FROM public.fn_revisar_cardinalidad() UNION ALL SELECT * FROM public.fn_revisar_coherencia()) x
          WHERE x.regla = debe_detectar.regla;
+        RAISE EXCEPTION '%', detectadas USING ERRCODE = 'P0098';                -- deshace la sentencia
+    EXCEPTION
+        WHEN SQLSTATE 'P0098' THEN
+            INSERT INTO prueba (regla, resultado, detalle)
+            VALUES (regla, CASE WHEN SQLERRM::bigint > 0 THEN 'OK' WHEN afectadas = 0 THEN 'SIN CASO' ELSE 'FALLA' END,
+                    CASE WHEN SQLERRM::bigint > 0 THEN 'detectada por la revisión (' || SQLERRM || ')'
+                         WHEN afectadas = 0 THEN 'no hubo filas que probar' ELSE 'la revisión no la detectó' END);
+    END;
+END $$;
+
+CREATE FUNCTION pg_temp.debe_detectar_clinica(regla text, sentencia text) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint; detectadas bigint;
+BEGIN
+    BEGIN
+        EXECUTE sentencia;
+        GET DIAGNOSTICS afectadas = ROW_COUNT;
+        SELECT coalesce(sum(x.violaciones), 0) INTO detectadas
+          FROM public.fn_revisar_clinica() x
+         WHERE x.regla = debe_detectar_clinica.regla;
         RAISE EXCEPTION '%', detectadas USING ERRCODE = 'P0098';                -- deshace la sentencia
     EXCEPTION
         WHEN SQLSTATE 'P0098' THEN
@@ -257,26 +277,28 @@ PERFORM pg_temp.debe_detectar('Derechohabiente dado de baja con afiliación, reg
 PERFORM pg_temp.debe_detectar('Estatus del derechohabiente distinto de su derecho a la fecha de corte',
   $q$UPDATE derechohabiencia.derechohabiente SET estatus = 'no_vigente'
       WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiencia.derechohabiente WHERE estatus = 'vigente')$q$);
-PERFORM pg_temp.debe_detectar('Receta con un medicamento al que el paciente es alérgico',
+
+-- ---- Coherencia clínica y de contenido (datos/reglas)
+PERFORM pg_temp.debe_detectar_clinica('Receta con un medicamento al que el paciente es alérgico',
   $q$INSERT INTO expediente.alergia_expediente
     SELECT e.expediente_id, 'Paracetamol' FROM farmacia.detalle_receta d JOIN farmacia.medicamento m USING (medicamento_id)
       JOIN farmacia.receta r USING (receta_id) JOIN consulta.cita c USING (cita_id)
       JOIN expediente.expediente e USING (derechohabiente_id)
      WHERE m.nombre = 'Paracetamol' ORDER BY d.detalle_receta_id LIMIT 1$q$);
-PERFORM pg_temp.debe_detectar('Receta que repite un principio activo o junta dos antiinflamatorios',
+PERFORM pg_temp.debe_detectar_clinica('Receta que repite un principio activo o junta dos antiinflamatorios',
   $q$INSERT INTO farmacia.detalle_receta
     SELECT 2000000000, d.receta_id, m2.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias, d.cantidad, 0
       FROM farmacia.detalle_receta d JOIN farmacia.receta r USING (receta_id) JOIN farmacia.medicamento m USING (medicamento_id)
       JOIN farmacia.medicamento m2 ON m2.nombre = m.nombre AND m2.medicamento_id <> m.medicamento_id
      WHERE r.farmacia_id IS NULL ORDER BY d.detalle_receta_id LIMIT 1$q$);
-PERFORM pg_temp.debe_detectar('Talla de un adulto que cambia más de 5 cm entre mediciones',
+PERFORM pg_temp.debe_detectar_clinica('Talla de un adulto que cambia más de lo admitido entre mediciones',
   $q$UPDATE expediente.nota_consulta SET talla = talla + 0.20
       WHERE nota_medica_id = (SELECT min(x.nota_medica_id) FROM expediente.nota_consulta x JOIN consulta.cita c USING (cita_id)
               JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
              WHERE c.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years'
                AND (SELECT count(*) FROM expediente.nota_consulta x2 JOIN consulta.cita c2 USING (cita_id)
                      WHERE c2.derechohabiente_id = c.derechohabiente_id) > 1)$q$);
-PERFORM pg_temp.debe_detectar('Adulto con obesidad en su expediente y un IMC menor de 29',
+PERFORM pg_temp.debe_detectar_clinica('Adulto con obesidad en su expediente y un IMC bajo',
   $q$INSERT INTO expediente.padecimiento_expediente
     SELECT n.expediente_id, 'Obesidad' FROM expediente.nota_consulta x JOIN expediente.nota_medica n USING (nota_medica_id)
       JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
@@ -284,17 +306,93 @@ PERFORM pg_temp.debe_detectar('Adulto con obesidad en su expediente y un IMC men
        AND NOT EXISTS (SELECT 1 FROM expediente.padecimiento_expediente p
                         WHERE p.expediente_id = n.expediente_id AND p.padecimiento = 'Obesidad')
      ORDER BY n.nota_medica_id LIMIT 1$q$);
-PERFORM pg_temp.debe_detectar('Diagnóstico impropio de la edad (transmisión sexual, alcohol, menopausia, enfisema…)',
+PERFORM pg_temp.debe_detectar_clinica('Diagnóstico fuera de la edad en que se admite',
   $q$UPDATE expediente.nota_medica SET diagnostico = 'F10.1 Trastorno por consumo perjudicial de alcohol'
       WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM expediente.nota_medica n
               JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
              WHERE n.fecha_hora < d.fecha_nacimiento + INTERVAL '10 years')$q$);
-PERFORM pg_temp.debe_detectar('Menor de 15 años en consulta de Medicina Interna',
+PERFORM pg_temp.debe_detectar_clinica('Consulta de especialidad en un área que no corresponde a la edad o al sexo',
   $q$UPDATE consulta.cita SET consultorio_id = NULL, area_unidad_id =
        (SELECT min(a.area_unidad_id) FROM organizacion.area_unidad a JOIN organizacion.area_medica m USING (area_medica_id)
          WHERE m.nombre = 'Medicina Interna')
      WHERE cita_id = (SELECT min(c.cita_id) FROM consulta.cita c JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
              WHERE c.tipo = 'especialidad' AND c.fecha_hora < d.fecha_nacimiento + INTERVAL '10 years')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado por debajo de su edad mínima',
+  $q$INSERT INTO farmacia.detalle_receta
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM farmacia.medicamento WHERE nombre = 'Tramadol'),
+           '1', 'cada 8 horas', 3, 1, 0
+      FROM farmacia.receta r JOIN consulta.cita c USING (cita_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+     WHERE r.farmacia_id IS NULL AND r.fecha_expedicion < d.fecha_nacimiento + INTERVAL '10 years' ORDER BY r.receta_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar_clinica('Medicamento con una frecuencia que no le corresponde',
+  $q$INSERT INTO farmacia.detalle_receta
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM farmacia.medicamento WHERE nombre = 'Metotrexato'),
+           '1', 'cada 8 horas', 3, 1, 0
+      FROM farmacia.receta r JOIN consulta.cita c USING (cita_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+     WHERE r.farmacia_id IS NULL ORDER BY r.receta_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado sin el diagnóstico que lo justifica',
+  $q$INSERT INTO farmacia.detalle_receta
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM farmacia.medicamento WHERE nombre = 'Insulina glargina'),
+           '1', 'cada 24 horas', 3, 1, 0
+      FROM farmacia.receta r JOIN consulta.cita c USING (cita_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+     WHERE r.farmacia_id IS NULL AND NOT EXISTS (SELECT 1 FROM expediente.nota_consulta x JOIN expediente.nota_medica n USING (nota_medica_id) WHERE x.cita_id = r.cita_id AND n.diagnostico ~ '^(E1|O24)') ORDER BY r.receta_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar_clinica('Menor con presión o frecuencia cardiaca fuera de lo normal para su edad en consulta',
+  $q$UPDATE expediente.nota_consulta SET frecuencia_cardiaca = 55
+      WHERE nota_medica_id = (SELECT min(x.nota_medica_id) FROM expediente.nota_consulta x JOIN consulta.cita c USING (cita_id)
+              JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+             WHERE c.fecha_hora < d.fecha_nacimiento + INTERVAL '1 year')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Diagnóstico crónico sin su padecimiento en el expediente',
+  $q$DELETE FROM expediente.padecimiento_expediente
+      WHERE padecimiento = 'Hipertensión arterial sistémica'
+        AND expediente_id = (SELECT min(expediente_id) FROM expediente.nota_medica WHERE diagnostico LIKE 'I10%')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Persona con diagnósticos que se excluyen o repetidos cuando ocurren una sola vez',
+  $q$UPDATE expediente.nota_medica SET diagnostico = 'E10.9 Diabetes mellitus tipo 1 sin complicaciones'
+      WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM expediente.nota_medica n
+              WHERE n.diagnostico NOT LIKE 'E1%' AND EXISTS (SELECT 1 FROM expediente.nota_medica o
+                     WHERE o.expediente_id = n.expediente_id AND o.diagnostico LIKE 'E11%'))$q$);
+PERFORM pg_temp.debe_detectar_clinica('Defunción por un diagnóstico que no la explica',
+  $q$UPDATE hospitalizacion.egreso SET diagnostico_egreso = 'E78.2 Hiperlipidemia mixta'
+      WHERE egreso_id = (SELECT min(egreso_id) FROM hospitalizacion.egreso WHERE tipo_egreso = 'defuncion')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Hospitalización o triage rojo por un padecimiento ambulatorio',
+  $q$UPDATE hospitalizacion.ingreso SET diagnostico_ingreso = 'K02.1 Caries de la dentina'
+      WHERE ingreso_id = (SELECT min(ingreso_id) FROM hospitalizacion.ingreso)$q$);
+PERFORM pg_temp.debe_detectar_clinica('Incapacidad por enfermedad general con un motivo que no incapacita',
+  $q$UPDATE expediente.nota_medica SET diagnostico = 'Z00.0 Examen médico general'
+      WHERE nota_medica_id = (SELECT min(x.nota_medica_id) FROM expediente.nota_consulta x
+              JOIN incapacidad.incapacidad i USING (cita_id) JOIN incapacidad.ramo_seguro s USING (ramo_seguro_id)
+             WHERE s.clave = 'EG')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Grupo sanguíneo o factor Rh distinto al del expediente',
+  $q$UPDATE laboratorio.resultado SET valor_texto = 'A, B, AB u O'
+      WHERE resultado_id = (SELECT min(r.resultado_id) FROM laboratorio.resultado r
+              JOIN laboratorio.detalle_estudio de USING (detalle_estudio_id) JOIN laboratorio.parametro p USING (parametro_id)
+             WHERE p.nombre = 'Grupo Sanguíneo ABO')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Prueba de embarazo que contradice el diagnóstico',
+  $q$UPDATE laboratorio.resultado SET valor_texto = 'Positivo'
+      WHERE resultado_id = (SELECT min(r.resultado_id) FROM laboratorio.resultado r
+              JOIN laboratorio.detalle_estudio de USING (detalle_estudio_id) JOIN laboratorio.parametro p USING (parametro_id)
+              JOIN laboratorio.detalle_solicitud ds USING (detalle_solicitud_id)
+              JOIN laboratorio.solicitud_estudio s USING (solicitud_estudio_id)
+             WHERE p.nombre = 'Prueba Inmunológica de Embarazo en Orina' AND r.valor_texto = 'Negativo'
+               AND s.diagnostico_presuntivo !~ '^(O|Z3)')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Indicación impropia de la edad o de lo que padece la persona',
+  $q$UPDATE expediente.nota_medica SET recomendaciones = 'Lactancia materna exclusiva.'
+      WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM expediente.nota_medica n
+              JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+             WHERE n.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Hermanos nacidos con pocos meses de diferencia sin ser gemelos',
+  $q$WITH hijo AS (SELECT r.asegurado_id, h.derechohabiente_id AS id, h.fecha_nacimiento AS f
+              FROM derechohabiencia.registro_beneficiario r JOIN derechohabiencia.parentesco p USING (parentesco_id)
+              JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = r.beneficiario_id WHERE p.clave = 'HIJO'),
+         par AS (SELECT a.f, b.id FROM hijo a JOIN hijo b ON b.asegurado_id = a.asegurado_id AND b.f > a.f
+                  ORDER BY b.id LIMIT 1)
+    UPDATE derechohabiencia.derechohabiente d SET fecha_nacimiento = par.f + 100 FROM par WHERE d.derechohabiente_id = par.id$q$);
+PERFORM pg_temp.debe_detectar_clinica('Puesto de trabajo que no corresponde a la modalidad',
+  $q$UPDATE afiliacion.afiliacion SET puesto_trabajo = 'Abogado'
+      WHERE afiliacion_id = (SELECT min(a.afiliacion_id) FROM afiliacion.afiliacion a
+              JOIN afiliacion.modalidad m USING (modalidad_id) WHERE m.clave = '13')$q$);
+PERFORM pg_temp.debe_detectar_clinica('Código postal que no corresponde al estado del domicilio',
+  $q$UPDATE derechohabiencia.derechohabiente SET codigo_postal = '01000'
+      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiencia.derechohabiente
+              WHERE estado <> 'Ciudad de México')$q$);
 
 -- ---- Carga masiva: sin llaves foráneas ni disparadores mientras copia, y aun así no guarda datos inválidos
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos expedientes del mismo derechohabiente)',

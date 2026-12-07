@@ -29,7 +29,7 @@ SELECT t.table_schema AS modulo, t.table_name AS tabla,
 SELECT * FROM filas_por_tabla ORDER BY modulo, tabla;
 
 -- 2. Reglas sobre los datos cargados (todas deben dar 0). Con un millón de derechohabientes tarda un minuto.
---    Las tres funciones de 13_revision.sql son las que las cargas exigen antes del COMMIT; aquí se agregan las de
+--    Las funciones de 13_revision.sql son las que las cargas exigen antes del COMMIT; aquí se agregan las de
 --    los catálogos del zip. Se guardan en una tabla temporal para calcularlas una sola vez (mostrarlas y decidir si
 --    hay violaciones).
 CREATE TEMP TABLE verificacion AS
@@ -46,6 +46,9 @@ SELECT regla, violaciones FROM public.fn_revisar_cardinalidad()
 UNION ALL
 -- ---- Coherencia entre módulos: derecho a servicio, defunciones, bajas, misma unidad, orden de las fechas
 SELECT regla, violaciones FROM public.fn_revisar_coherencia()
+UNION ALL
+-- ---- Coherencia clínica y de contenido, con los criterios de datos/reglas
+SELECT regla, violaciones FROM public.fn_revisar_clinica()
 UNION ALL
 SELECT 'Tabla vacía', count(*) FROM filas_por_tabla WHERE filas = 0;
 

@@ -254,6 +254,48 @@ PERFORM pg_temp.debe_detectar('Derechohabiente dado de baja con afiliación, reg
   $q$UPDATE derechohabiencia.derechohabiente SET estatus = 'baja'
       WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiencia.adscripcion WHERE fecha_fin IS NULL)$q$);
 
+PERFORM pg_temp.debe_detectar('Estatus del derechohabiente distinto de su derecho a la fecha de corte',
+  $q$UPDATE derechohabiencia.derechohabiente SET estatus = 'no_vigente'
+      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiencia.derechohabiente WHERE estatus = 'vigente')$q$);
+PERFORM pg_temp.debe_detectar('Receta con un medicamento al que el paciente es alérgico',
+  $q$INSERT INTO expediente.alergia_expediente
+    SELECT e.expediente_id, 'Paracetamol' FROM farmacia.detalle_receta d JOIN farmacia.medicamento m USING (medicamento_id)
+      JOIN farmacia.receta r USING (receta_id) JOIN consulta.cita c USING (cita_id)
+      JOIN expediente.expediente e USING (derechohabiente_id)
+     WHERE m.nombre = 'Paracetamol' ORDER BY d.detalle_receta_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar('Receta que repite un principio activo o junta dos antiinflamatorios',
+  $q$INSERT INTO farmacia.detalle_receta
+    SELECT 2000000000, d.receta_id, m2.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias, d.cantidad, 0
+      FROM farmacia.detalle_receta d JOIN farmacia.receta r USING (receta_id) JOIN farmacia.medicamento m USING (medicamento_id)
+      JOIN farmacia.medicamento m2 ON m2.nombre = m.nombre AND m2.medicamento_id <> m.medicamento_id
+     WHERE r.farmacia_id IS NULL ORDER BY d.detalle_receta_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar('Talla de un adulto que cambia más de 5 cm entre mediciones',
+  $q$UPDATE expediente.nota_consulta SET talla = talla + 0.20
+      WHERE nota_medica_id = (SELECT min(x.nota_medica_id) FROM expediente.nota_consulta x JOIN consulta.cita c USING (cita_id)
+              JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+             WHERE c.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years'
+               AND (SELECT count(*) FROM expediente.nota_consulta x2 JOIN consulta.cita c2 USING (cita_id)
+                     WHERE c2.derechohabiente_id = c.derechohabiente_id) > 1)$q$);
+PERFORM pg_temp.debe_detectar('Adulto con obesidad en su expediente y un IMC menor de 29',
+  $q$INSERT INTO expediente.padecimiento_expediente
+    SELECT n.expediente_id, 'Obesidad' FROM expediente.nota_consulta x JOIN expediente.nota_medica n USING (nota_medica_id)
+      JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+     WHERE x.imc < 25 AND n.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years'
+       AND NOT EXISTS (SELECT 1 FROM expediente.padecimiento_expediente p
+                        WHERE p.expediente_id = n.expediente_id AND p.padecimiento = 'Obesidad')
+     ORDER BY n.nota_medica_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar('Diagnóstico impropio de la edad (transmisión sexual, alcohol, menopausia, enfisema…)',
+  $q$UPDATE expediente.nota_medica SET diagnostico = 'F10.1 Trastorno por consumo perjudicial de alcohol'
+      WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM expediente.nota_medica n
+              JOIN expediente.expediente e USING (expediente_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+             WHERE n.fecha_hora < d.fecha_nacimiento + INTERVAL '10 years')$q$);
+PERFORM pg_temp.debe_detectar('Menor de 15 años en consulta de Medicina Interna',
+  $q$UPDATE consulta.cita SET consultorio_id = NULL, area_unidad_id =
+       (SELECT min(a.area_unidad_id) FROM organizacion.area_unidad a JOIN organizacion.area_medica m USING (area_medica_id)
+         WHERE m.nombre = 'Medicina Interna')
+     WHERE cita_id = (SELECT min(c.cita_id) FROM consulta.cita c JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+             WHERE c.tipo = 'especialidad' AND c.fecha_hora < d.fecha_nacimiento + INTERVAL '10 years')$q$);
+
 -- ---- Carga masiva: sin llaves foráneas ni disparadores mientras copia, y aun así no guarda datos inválidos
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos expedientes del mismo derechohabiente)',
   'expediente.expediente',

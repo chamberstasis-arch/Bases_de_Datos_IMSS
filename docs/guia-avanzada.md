@@ -119,7 +119,7 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 | | Carga básica | Carga masiva |
 |---|---|---|
 | Derechohabientes | 5,000 | 1,000,000 |
-| Filas ficticias | 294,568 | 45,492,633 |
+| Filas ficticias | 294,121 | 45,461,075 |
 | CSV | `datos/csv_basica/` (20 MB, **en git**) | `datos/csv_masiva/` (4 GB, se genera; necesita el zip). Se compara archivo por archivo con el millón de referencia (`datos/csv_masiva.sha256`) |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y disparadores (los de participación total, al COMMIT) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
@@ -149,8 +149,8 @@ detiene y deja el detalle en `construccion.log`.
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
 | 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v15.drawio` |
 | 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
-| 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 84 comprobaciones no da 0 (26 de disparadores, 23 de llaves y cardinalidad, 32 de coherencia entre módulos y 3 más) |
-| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, o la carga masiva deja pasar un dato inválido (46 casos) |
+| 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 90 comprobaciones no da 0 (26 de disparadores, 23 de llaves y cardinalidad, 39 de coherencia entre módulos y clínica, y 2 más) |
+| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, o la carga masiva deja pasar un dato inválido (53 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
 | 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |
 | 11 | Análisis de campo del zip | `datos/analizar_catalogos.py` → `docs/analisis-catalogos.md` | no se puede leer el zip |
@@ -193,8 +193,8 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |
 | | `3_carga_masiva_psql.sql` (solo si ya generaste la masiva) | usa `\copy`, así que solo corre con el cliente `psql`: `psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql` (algunos clientes gráficos lo invocan; en DBeaver, *Herramientas* → *Ejecutar script*). Sus rutas son absolutas: solo sirve en la computadora donde se generó |
-| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 84 comprobaciones en 0 (con la masiva tarda un minuto) |
-| 5 | `5_pruebas_reglas.sql` | 46 de 46 correctas; no deja cambios |
+| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 90 comprobaciones en 0 (con la masiva tarda un minuto) |
+| 5 | `5_pruebas_reglas.sql` | 53 de 53 correctas; no deja cambios |
 | 6 | `6_consultas.sql` | 22 consultas que cruzan módulos; conviene ejecutar cada una aparte |
 
 Son SQL puro, sin órdenes de `psql`. Cada archivo es una transacción. Si algo falla, corrige y ejecuta `ROLLBACK`
@@ -220,8 +220,10 @@ No edites `sql/20`, `sql/21`, `sql/22` ni los CSV: los generadores los sobrescri
 ## Fecha de corte de los datos
 
 Los datos ficticios van del **1 de enero de 2000 al 2 de diciembre de 2026**: hasta ese día hay citas atendidas,
-y después solo citas programadas (hasta mayo de 2027). Las vistas calculan la vigencia con la fecha actual
-(`CURRENT_DATE`). Ninguna vigencia de los datos vence entre el corte y el 31 de julio de 2027, así que hasta
-entonces el estatus guardado coincide con el derecho calculado. Después, la comprobación «Estatus del derechohabiente distinto de su derecho calculado» puede
-dejar de dar 0. Se corrige regenerando los datos con otra fecha de corte (`HOY` en
+y después solo citas programadas (hasta mayo de 2027). Las verificaciones se hacen a la fecha de corte, así que la
+base se puede construir en cualquier fecha.
+
+Las vistas, en cambio, calculan la vigencia con la fecha actual (`CURRENT_DATE`). Desde el 1 de agosto de 2027 vencen
+algunas vigencias, y `v_derechohabiente` mostrará sin derecho a personas cuyo estatus guardado, que es el del corte,
+dice `vigente`. Para moverlo, regenera los datos con otra fecha de corte (`HOY` en
 `datos/generar_datos_inventados.py`).

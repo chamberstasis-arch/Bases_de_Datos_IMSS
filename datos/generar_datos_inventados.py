@@ -2,7 +2,7 @@
 """Genera datos FICTICIOS para las tablas que el zip de catálogos no cubre: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
-  · básica:  5,000 derechohabientes (unas 295 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · básica:  5,000 derechohabientes (unas 294 mil filas). Se versiona en git y se carga fila por fila con todo activo.
   · masiva:  1,000,000 (unos 45 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
@@ -29,7 +29,8 @@ Reglas (las cargas no confirman nada sin public.fn_exigir_reglas() y sql/30_veri
     estancia con médico tratante y cubierta por camas del ingreso al egreso; quien atiende es de la misma unidad.
   · Coherencia clínica: el diagnóstico de cada cita es acorde a sexo y edad; el motivo y los síntomas son del mismo
     sistema; la receta, los estudios, la especialidad y el área de hospitalización corresponden al diagnóstico;
-    los padecimientos crónicos del expediente generan sus consultas de control.
+    los padecimientos crónicos del expediente generan sus consultas de control. La receta respeta las alergias y no
+    repite principio activo; la talla de cada persona crece y luego se mantiene, y el peso concuerda con su obesidad.
   · Incapacidades en series: inicial, subsecuentes y recaída (solo de riesgo de trabajo, como dice el catálogo).
 
 Cada estado se genera en un proceso aparte con IDs locales; al final se renumeran en un solo juego de CSV, con IDs
@@ -103,6 +104,14 @@ TRIAGE = {
 }
 COLOR_POR_GRAVEDAD = {'Grave': ([15, 35, 40, 10, 0]), 'Moderada': ([2, 10, 43, 37, 8]), 'Leve': ([0, 3, 30, 52, 15])}
 COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
+
+# talla media en cm por edad en años; entre dos puntos se interpola
+TALLA_POR_EDAD = {
+    'H': [(0, 50), (1, 76), (2, 87), (5, 110), (10, 138), (12, 149), (15, 169), (18, 171)],
+    'M': [(0, 50), (1, 74), (2, 86), (5, 109), (10, 138), (12, 150), (15, 157), (18, 158)],
+}
+# grado de obesidad (None: sobrepeso, sin grado) -> rango de IMC adulto y peso en el sorteo
+OBESIDAD = {'I': ((30.7, 33.5), 55), 'II': ((35.7, 38.5), 20), 'III': ((40.7, 43), 10), None: ((27, 31), 15)}
 
 DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
 VITALES = 'peso talla presion_arterial temperatura frecuencia_cardiaca glucosa saturacion_oxigeno'
@@ -477,6 +486,15 @@ def preparar(n_total):
     G.sint_nino_sano = nino_sano[0] if nino_sano else None
     G.cat_pesos = {ctx: {g: (list(p), acumular(p.values())) for g, p in grupos.items()}
                    for ctx, grupos in P.PESOS_CATEGORIA.items()}
+    # medicamentos que cada alergia prohíbe y principios activos de cada uno (para no repetirlos en una receta)
+    G.alergia_meds = {a: {m for m, x in G.med.items() if re.search(patron, x[0].lower())}
+                      for a, patron in P.ALERGIA_FARMACOS.items()}
+    G.activos = {m: set(x[0].lower().split(' / ')) | ({'AINE'} if re.search(P.AINES_NO_COMBINABLES, x[0].lower()) else set())
+                 for m, x in G.med.items()}
+    G.dx_obesidad = []                                          # (diagnóstico, rango de IMC, peso en el sorteo)
+    for i in con_prefijo(('E66',)):
+        grado = re.search(r'grado (I+)\b', G.dx[i][6])
+        G.dx_obesidad.append((i, *OBESIDAD[grado and grado.group(1)]))
     G.med_cat = {c: [m for m in ids if m in G.med] for c, ids in P.MEDICAMENTOS_POR_CATEGORIA.items()}
     G.med_urg = [m for m in P.URGENCIAS_MEDICAMENTOS if m in G.med and G.med[m][2] != 'intravenosa']
     G.est_cat = {c: [i for i in ids if i in G.estudios] for c, ids in P.ESTUDIOS_POR_CATEGORIA.items()}
@@ -1041,7 +1059,8 @@ def generar_estado(k):
         return None, quien(R.choice(G.plazas_medico[u]), d)
 
     def permitida(area, sexo, e):
-        return (area != 14 or e < 16) and (area != 16 or (sexo == 'M' and e >= 12))
+        # 12 Medicina Interna (adultos), 14 Pediatría, 16 Ginecología y Obstetricia
+        return (area != 12 or e >= 16) and (area != 14 or e < 16) and (area != 16 or (sexo == 'M' and e >= 12))
 
     def consulta(p, d):
         """Medicina familiar en su UMF o, a veces, especialidad en un hospital de su estado (según el diagnóstico)."""
@@ -1188,12 +1207,40 @@ def generar_estado(k):
         a, b = R.choice(rs)
         return round(R.uniform(a, b), decimales) if decimales else R.randint(int(a), int(b))
 
+    # ------------------------------------------------------------------ complexión (la misma en todas las visitas)
+    # Obesidad: un solo grado por persona; sus diagnósticos E66 y su peso lo respetan.
+    obesidad = {i for i, x in enumerate(G.padec) if x[0] == 'Obesidad'}
+    for p, info in personas.items():
+        info['factor_talla'] = 1 + 0.035 * min(max(R.gauss(0, 1), -2), 2)
+        info['pos_imc'] = R.random()                            # lugar de la persona dentro de su rango de IMC
+        info['imc_adulto'], info['imc_menor'] = (19, 29.5), (15, 19)
+        con_e66 = [c for c in citas_de[p] if c['dx'].startswith('E66')]
+        cronico = any(i in obesidad for i, _ in info['cronicos'])
+        if not (cronico or con_e66):
+            continue
+        ops = [x for x in G.dx_obesidad if not (cronico and G.dx[x[0]][2] == 'E66.9')]
+        grado, rango_imc, _ = R.choices(ops, [x[2] for x in ops])[0]
+        info['imc_adulto'], info['imc_menor'] = rango_imc, (21, 25)
+        for c in con_e66:
+            c['dx'] = G.dx[grado][0]
+            if c['motivo'].startswith('Control: '):
+                c['motivo'] = f'Control: {G.dx[grado][6]}'
+
     def tallas(p, cuando):
-        e = edad(personas[p]['nac'], cuando)
-        cm = (R.uniform(50, 70) if e < 1 else 75 + e * 6.3 + R.uniform(-6, 6) if e < 15
-              else R.gauss(171 if personas[p]['sexo'] == 'H' else 158, 6) - (4 if e >= 70 else 0))
-        talla = round(min(max(cm, 45), 200) / 100, 2)
-        imc = R.uniform(15, 20) if e < 12 else R.uniform(19, 34)
+        """Peso y talla: crecen con la edad; ya adulto, la talla no cambia (salvo un poco en la vejez)."""
+        info = personas[p]
+        t = (cuando - info['nac']).days / 365.25
+        puntos = TALLA_POR_EDAD[info['sexo']]
+        cm = puntos[-1][1] - min(4.0, max(0.0, t - 65) * 0.2)
+        for (a, x), (b, y) in zip(puntos, puntos[1:]):
+            if t < b:
+                cm = x + (y - x) * max(0.0, t - a) / (b - a)
+                break
+        talla = round(cm * info['factor_talla'] / 100, 2)
+        adulto = min(max((t - 12) / 8, 0), 1)                   # 0 hasta los 12 años, 1 desde los 20
+        menor = info['imc_menor'] if t >= 5 else (15, 19)       # la obesidad se diagnostica desde los 6 años
+        lo, hi = (m + (a - m) * adulto for m, a in zip(menor, info['imc_adulto']))
+        imc = lo + (hi - lo) * info['pos_imc'] + R.uniform(-0.6, 0.6)
         return round(imc * talla ** 2, 2), talla
 
     def vitales_triage(p, cuando, color):
@@ -1348,6 +1395,12 @@ def generar_estado(k):
     def muerte_dt(p):
         return datetime.combine(personas[p]['muerte'], datetime.min.time()) if personas[p]['muerte'] else datetime.max
 
+    # ------------------------------------------------------------------ alergias (antes de recetar)
+    alergias = {}
+    for p in personas:
+        if R.random() < 0.18:
+            alergias[p] = list(dict.fromkeys(elegir(P.ALERGIAS, G.alergias_acum) for _ in range(R.choice([1, 1, 1, 2, 2, 3]))))
+
     # ------------------------------------------------------------------ farmacia
     def medicamentos(cie, cat, e, fid, urgente):
         clave = (cie, cat, e < 12, fid, urgente)
@@ -1418,10 +1471,17 @@ def generar_estado(k):
         e = edad(personas[c['p']]['nac'], exp.date())
         cronico = c['plan'] == 'cronico'
         ops = medicamentos(c['dx'].split(' ', 1)[0], c['cat'], e, fid, c['tipo'] == 'urgencia')
+        vetados = set().union(*(G.alergia_meds.get(a, ()) for a in alergias.get(c['p'], ())))
+        ops = [m for m in ops if m not in vetados]              # nada a lo que el paciente sea alérgico
         if not ops:                                             # control sin fármacos (p. ej. niño sano): sin receta
             filas['receta'].pop()
             continue
-        for k3, m in enumerate(R.sample(ops, min(len(ops), R.choices([1, 2, 3, 4], [40, 33, 20, 7] if cronico else [45, 35, 18, 2])[0]))):
+        cuantos = R.choices([1, 2, 3, 4], [40, 33, 20, 7] if cronico else [45, 35, 18, 2])[0]
+        recetados = []
+        for m in R.sample(ops, len(ops)):                       # sin repetir principio activo ni juntar dos AINEs
+            if len(recetados) < cuantos and not any(G.activos[m] & G.activos[x] for x in recetados):
+                recetados.append(m)
+        for k3, m in enumerate(recetados):
             frec, dur = frecuencia_y_dias(m, cronico)
             cant = R.randrange(1, 4) if cronico else R.randrange(1, 3)
             if fid_s is None:
@@ -1536,13 +1596,7 @@ def generar_estado(k):
         tope = min(primera.get(p, HOY), HOY)
         filas['expediente'].append((p, p, fecha_entre(min(max(info['nac'], inicio), tope), tope),
                                     R.choices(*P.TIPOS_SANGRE)[0]))
-        if R.random() < 0.18:
-            vistas = set()
-            for _ in range(R.choice([1, 1, 1, 2, 2, 3])):
-                a = elegir(P.ALERGIAS, G.alergias_acum)
-                if a not in vistas:
-                    vistas.add(a)
-                    filas['alergia_expediente'].append((p, a))
+        filas['alergia_expediente'] += [(p, a) for a in alergias.get(p, ())]
         for idx, _ in info['cronicos']:
             filas['padecimiento_expediente'].append((p, G.padec[idx][0]))
 

@@ -370,6 +370,28 @@ def por_clave(tabla, clave):
     return None
 
 
+# Alergia del expediente -> nombres de medicamento que no se le recetan a quien la tiene (expresión sobre el nombre en
+# minúsculas). sql/13_revision.sql revisa lo mismo sobre la base: si cambia aquí, cambia allá.
+_AINES = 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina'
+ALERGIA_FARMACOS = {
+    'Penicilina': 'amoxicilina|ampicilina|penicilina|dicloxacilina',
+    'Cefalosporinas': '^cef',
+    'Sulfonamidas': 'sulfametoxazol|sulfadiazina',
+    'AINEs': _AINES + '|celecoxib|metamizol|acetilsalicílico',
+    'Ácido acetilsalicílico': _AINES + '|acetilsalicílico',
+    'Metamizol': 'metamizol',
+    'Paracetamol': 'paracetamol',
+    'Macrólidos': 'azitromicina|claritromicina|eritromicina',
+    'Quinolonas': 'floxacino',
+    'Tetraciclinas': 'doxiciclina|tetraciclina',
+    'Morfina': '^morfina',
+    'Carbamazepina': 'carbamazepina',
+    'Fenitoína': 'fenitoína',
+    'Lidocaína': 'lidocaína',
+}
+# Antiinflamatorios que no se combinan entre sí en una misma receta
+AINES_NO_COMBINABLES = _AINES + '|celecoxib'
+
 URGENCIAS_MEDICAMENTOS = [8, 10, 12, 18, 20, 34, 77, 110, 116, 121, 122, 124, 132, 134, 145, 157, 169, 170, 171]
 # Estudios (id de 17_estudio.xlsx) que se piden para cada categoría.
 ESTUDIOS_POR_CATEGORIA = {
@@ -427,9 +449,45 @@ _TEXTO_MUJER = re.compile(r'(?i)ces[aá]rea|histerectom|salpingoclasia|ovari|[u�
 _TEXTO_HOMBRE = re.compile(r'(?i)pr[oó]stat|test[ií]c|escrot|glande|prepucio')
 
 
+# Diagnósticos propios de cierta edad: clave CIE-10 (completa o sus 3 primeros caracteres) -> (mínima, máxima)
+_ADOLESCENTE, _JOVEN, _ADULTO = (12, 120), (15, 120), (18, 120)
+EDAD_POR_CLAVE = {
+    # transmisión sexual (la sífilis congénita, A50, queda fuera)
+    'A51': _JOVEN, 'A53': _JOVEN, 'A54': _JOVEN, 'A56': _JOVEN, 'A59': _JOVEN, 'A60': _JOVEN, 'A63': _JOVEN,
+    'B02.2': _ADULTO, 'D25': _ADULTO, 'D68.6': _JOVEN, 'E66': (6, 120), 'E88.8': _ADOLESCENTE,
+    'F10': _JOVEN, 'F15': _JOVEN, 'F25': _JOVEN, 'F31': _JOVEN, 'F32': _ADOLESCENTE, 'F33': _ADOLESCENTE,
+    'F45': _ADOLESCENTE, 'F50': _ADOLESCENTE,
+    'G12.2': (25, 120), 'G35': _JOVEN, 'G44.0': _ADULTO, 'G45': (30, 120), 'G56': _ADULTO, 'G57.1': _ADULTO,
+    'G63.2': (25, 120), 'G81.9': (30, 120),
+    'H34': (30, 120), 'H35.0': (25, 120), 'H35.3': (55, 120), 'H35.8': (25, 120), 'H36': (25, 120), 'H81.0': _ADULTO,
+    'H91.1': (55, 120), 'H91.9': _ADULTO,
+    'J42': (30, 120), 'J43': (40, 120), 'J84.1': (45, 120),
+    'K00.6': (17, 120), 'K05.3': _ADULTO, 'K25': _ADOLESCENTE, 'K26': _ADOLESCENTE, 'K57': (30, 120),
+    'K70': (30, 120), 'K80': _JOVEN, 'K81': _JOVEN, 'K83': _JOVEN, 'K85': _JOVEN, 'K86.1': _ADULTO,
+    'N30.1': _ADULTO, 'N39.3': _ADULTO, 'N41': _ADULTO, 'N64.4': (12, 50), 'N70': _JOVEN, 'N71': _JOVEN,
+    'N72': _JOVEN, 'N73': _JOVEN, 'N76': _ADOLESCENTE, 'N80': (15, 50), 'N83': (12, 50), 'N95': (45, 65),
+    'N97': (18, 45),
+    'R56.0': (0, 6), 'R73.0': _ADOLESCENTE,
+    'Z02.1': _ADULTO, 'Z13.1': _ADULTO, 'Z13.6': _ADULTO, 'Z27.8': (0, 9), 'Z95.1': (30, 120),
+}
+# Lo mismo cuando la clave es genérica (p. ej. Z98.8) y la edad la dice la descripción
+EDAD_POR_TEXTO = [
+    (r'artroplastia|prótesis articular', (40, 120)),
+    (r'histerectom|mastectom', (25, 120)),
+    (r'hemorroidectom|túnel carpiano|safenectom|\badulto\b', _ADULTO),
+    (r'colecistectom|septoplast', _JOVEN),
+]
+
+
 def _rango_edad(clave, texto):
     """(edad mínima, edad máxima) en que el diagnóstico es plausible."""
     t = texto.lower()
+    for patron, rango in EDAD_POR_TEXTO:
+        if re.search(patron, t):
+            return rango
+    propio = por_clave(EDAD_POR_CLAVE, clave)
+    if propio:
+        return propio
     if clave.startswith('P'):
         return 0, 0
     if clave.startswith(('J21', 'L22')) or 'lactante' in t:

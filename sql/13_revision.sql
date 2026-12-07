@@ -10,7 +10,7 @@
 --                              ficticios (sql/21 básica y sql/22 masiva) la llaman antes del COMMIT: si los datos
 --                              no cumplen, no se guarda nada.
 -- Ninguna depende de la fecha actual (la fecha de corte se toma de los datos: la última cita ya ocurrida), así que
--- siguen dando 0 aunque pase el tiempo. Las que sí dependen de CURRENT_DATE están solo en sql/30_verificacion.sql.
+-- siguen dando 0 aunque pase el tiempo y la base se puede construir en cualquier fecha.
 
 CREATE FUNCTION public.fn_revisar_reglas() RETURNS TABLE (regla text, violaciones bigint) LANGUAGE sql STABLE AS $$
 SELECT 'Órgano OOAD y UMAE a la vez', count(*)
@@ -309,6 +309,17 @@ WITH corte AS (SELECT max(fecha_hora) AS t FROM consulta.cita WHERE estado <> 'p
                    JOIN hospitalizacion.ingreso i USING (ingreso_id) JOIN consulta.cita c USING (cita_id)
                   WHERE e.tipo_egreso = 'defuncion')
 -- ---- Derechohabiencia y afiliación
+-- El estatus guardado vale a la fecha de corte (el día siguiente a la última cita ocurrida), no a la de hoy
+SELECT 'Estatus del derechohabiente distinto de su derecho a la fecha de corte', count(*)
+  FROM derechohabiencia.derechohabiente d, (SELECT t::date + 1 AS dia FROM corte) h
+ WHERE (d.estatus = 'vigente') <> (d.estatus <> 'baja' AND (
+       EXISTS (SELECT 1 FROM afiliacion.afiliacion a WHERE a.asegurado_id = d.derechohabiente_id
+                  AND a.fecha_baja IS NULL AND coalesce(a.fecha_fin_vigencia, 'infinity') >= h.dia)
+    OR EXISTS (SELECT 1 FROM derechohabiencia.registro_beneficiario r
+                 JOIN afiliacion.afiliacion a ON a.asegurado_id = r.asegurado_id
+                      AND a.fecha_baja IS NULL AND coalesce(a.fecha_fin_vigencia, 'infinity') >= h.dia
+                WHERE r.beneficiario_id = d.derechohabiente_id AND coalesce(r.fecha_fin_vigencia, 'infinity') >= h.dia)))
+UNION ALL
 SELECT 'Derechohabiente dado de baja con afiliación, registro de beneficiario o adscripción abiertos', count(*)
   FROM derechohabiencia.derechohabiente d, corte
  WHERE d.estatus = 'baja'
@@ -530,6 +541,68 @@ SELECT 'Incapacidades traslapadas de la misma persona', count(*)
   JOIN incapacidad.incapacidad b ON b.incapacidad_id > a.incapacidad_id
   JOIN consulta.cita cb ON cb.cita_id = b.cita_id AND cb.derechohabiente_id = ca.derechohabiente_id
  WHERE a.fecha_inicio <= b.fecha_fin AND b.fecha_inicio <= a.fecha_fin
+-- ---- Coherencia clínica
+UNION ALL
+-- Las mismas familias que ALERGIA_FARMACOS en datos/plantilla.py
+SELECT 'Receta con un medicamento al que el paciente es alérgico', count(*)
+  FROM (VALUES ('Penicilina', 'amoxicilina|ampicilina|penicilina|dicloxacilina'),
+               ('Cefalosporinas', '^cef'),
+               ('Sulfonamidas', 'sulfametoxazol|sulfadiazina'),
+               ('AINEs', 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib|metamizol|acetilsalicílico'),
+               ('Ácido acetilsalicílico', 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|acetilsalicílico'),
+               ('Metamizol', 'metamizol'), ('Paracetamol', 'paracetamol'),
+               ('Macrólidos', 'azitromicina|claritromicina|eritromicina'), ('Quinolonas', 'floxacino'),
+               ('Tetraciclinas', 'doxiciclina|tetraciclina'), ('Morfina', '^morfina'), ('Carbamazepina', 'carbamazepina'),
+               ('Fenitoína', 'fenitoína'), ('Lidocaína', 'lidocaína')) f (alergia, patron)
+  JOIN expediente.alergia_expediente al USING (alergia)
+  JOIN expediente.expediente e USING (expediente_id)
+  JOIN consulta.cita c USING (derechohabiente_id)
+  JOIN farmacia.receta r USING (cita_id)
+  JOIN farmacia.detalle_receta d USING (receta_id)
+  JOIN farmacia.medicamento m ON m.medicamento_id = d.medicamento_id AND lower(m.nombre) ~ f.patron
+UNION ALL
+SELECT 'Receta que repite un principio activo o junta dos antiinflamatorios', count(*)
+  FROM (SELECT d.detalle_receta_id, d.receta_id, string_to_array(lower(m.nombre), ' / ') AS activos,
+               lower(m.nombre) ~ 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib' AS aine
+          FROM farmacia.detalle_receta d JOIN farmacia.medicamento m USING (medicamento_id)) a
+  JOIN (SELECT d.detalle_receta_id, d.receta_id, string_to_array(lower(m.nombre), ' / ') AS activos,
+               lower(m.nombre) ~ 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib' AS aine
+          FROM farmacia.detalle_receta d JOIN farmacia.medicamento m USING (medicamento_id)) b
+    ON b.receta_id = a.receta_id AND b.detalle_receta_id > a.detalle_receta_id
+ WHERE a.activos && b.activos OR (a.aine AND b.aine)
+UNION ALL
+SELECT 'Talla de un adulto que cambia más de 5 cm entre mediciones', count(*)
+  FROM (SELECT c.derechohabiente_id
+          FROM (SELECT cita_id, talla FROM expediente.nota_consulta UNION ALL SELECT cita_id, talla FROM consulta.triage) x
+          JOIN consulta.cita c USING (cita_id) JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+         WHERE c.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years'
+         GROUP BY c.derechohabiente_id HAVING max(x.talla) - min(x.talla) > 0.05) q
+UNION ALL
+SELECT 'Adulto con obesidad en su expediente y un IMC menor de 29', count(*)
+  FROM expediente.padecimiento_expediente p
+  JOIN expediente.expediente e USING (expediente_id)
+  JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+  JOIN expediente.nota_medica n USING (expediente_id)
+  JOIN expediente.nota_consulta x USING (nota_medica_id)
+ WHERE p.padecimiento = 'Obesidad' AND n.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years' AND x.imc < 29
+UNION ALL
+SELECT 'Diagnóstico impropio de la edad (transmisión sexual, alcohol, menopausia, enfisema…)', count(*)
+  FROM expediente.nota_medica n
+  JOIN expediente.expediente e USING (expediente_id)
+  JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+ WHERE date_part('year', age(n.fecha_hora, d.fecha_nacimiento)) <
+       CASE WHEN n.diagnostico ~ '^(A5[1-9]|A6[0-3]|F10|F15)' THEN 12
+            WHEN n.diagnostico ~ '^(J43|J84\.1|G12\.2|K70|N41)' THEN 15
+            WHEN n.diagnostico ~ '^N95' THEN 40
+            ELSE 0 END
+UNION ALL
+SELECT 'Menor de 15 años en consulta de Medicina Interna', count(*)
+  FROM consulta.cita c
+  JOIN organizacion.area_unidad a USING (area_unidad_id)
+  JOIN organizacion.area_medica m USING (area_medica_id)
+  JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+ WHERE c.tipo = 'especialidad' AND m.nombre = 'Medicina Interna'
+   AND c.fecha_hora < d.fecha_nacimiento + INTERVAL '15 years'
 $$;
 COMMENT ON FUNCTION public.fn_revisar_coherencia() IS
     'Reglas de negocio entre módulos que no dependen de la fecha actual (todas deben dar 0)';

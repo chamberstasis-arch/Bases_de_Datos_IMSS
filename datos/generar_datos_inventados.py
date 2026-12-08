@@ -396,7 +396,7 @@ def preparar(n_total, cobertura=False):
               valor_ref_min=texto(r['valor_ref_min']), valor_ref_max=texto(r['valor_ref_max']),
               valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
         [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
-              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')],
+              parametro_id=entero(r['parametro_id'])) for r in h('20_detalle_estudio.xlsx')],
         {i: s for i, (s, _, _) in P.ESTUDIO_SEXO_EDAD.items() if s})
     parametros = {x['parametro_id']: x for x in parametros}
     G.renglones = defaultdict(list)                             # estudio -> [(detalle_estudio_id, parametro)]

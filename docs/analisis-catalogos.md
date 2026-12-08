@@ -57,8 +57,6 @@ llaves foráneas y disparadores.
 | area_medica | descripcion | text |  | 0 | 58 | 123 |
 | area_medica | categoria | varchar(20) | sí | 0 | 8 | 17 / 20 |
 | area_medica | admite_camas | boolean | sí | 0 | 2 | 5 |
-| bloque | bloque_id | integer | sí | 0 | 34 | 2 |
-| bloque | nombre | varchar(80) | sí | 0 | 34 | 27 / 80 |
 | parametro | parametro_id | integer | sí | 0 | 150 | 3 |
 | parametro | nombre | varchar(80) | sí | 0 | 134 | 53 / 80 |
 | parametro | unidad_medida | varchar(20) |  | 0 | 36 | 13 / 20 |
@@ -123,7 +121,6 @@ llaves foráneas y disparadores.
 | detalle_estudio | detalle_estudio_id | integer | sí | 0 | 187 | 3 |
 | detalle_estudio | estudio_id | integer | sí | 0 | 44 | 2 |
 | detalle_estudio | parametro_id | integer | sí | 0 | 150 | 3 |
-| detalle_estudio | bloque_id | integer |  | 15 | 34 | 2 |
 | registro_patronal | registro_patronal_id | integer | sí | 0 | 703 | 3 |
 | registro_patronal | patron_id | integer | sí | 0 | 501 | 3 |
 | registro_patronal | subdelegacion_id | integer | sí | 0 | 134 | 3 |

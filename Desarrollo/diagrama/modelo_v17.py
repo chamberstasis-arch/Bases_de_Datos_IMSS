@@ -30,7 +30,7 @@ MODULOS = {  # clave: (título, color de v15, columnas de tablas dentro del recu
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita', 'triage']]),
     'expediente': ('Expediente clínico', '#E8F0D8', [['expediente'], ['nota_medica', 'signos_vitales']]),
     'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
-        ['solicitud_estudio', 'detalle_solicitud'], ['estudio', 'resultado'], ['detalle_estudio', 'bloque', 'parametro']]),
+        ['solicitud_estudio', 'detalle_solicitud'], ['estudio', 'resultado'], ['detalle_estudio', 'parametro']]),
     'farmacia': ('Farmacia', '#D5E8D4', [['medicamento'], ['receta', 'detalle_receta']]),
     'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad']]),
     'hospitalizacion': ('Hospitalización', '#FADBE7', [['ingreso', 'egreso'], ['medico_trata', 'asigna', 'cama']]),
@@ -429,17 +429,12 @@ tabla('parametro', 'laboratorio', 'Valor que se mide y su rango de referencia', 
     'valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max'],
    ['Sin cambios (simplificación que ya hizo el equipo).'])
 
-tabla('bloque', 'laboratorio', 'Sección de un informe de resultados (Fórmula Roja, Química Sanguínea…)', [
-    ('bloque_id', 'SERIAL', 'PK', ''),
-    ('nombre', 'VARCHAR(80)', 'NN UQ', ''),
-], [], ['Se queda: 12 de sus 34 nombres se usan en varios estudios, y como tabla el nombre se escribe una sola vez.'])
-
-tabla('detalle_estudio', 'laboratorio', 'Qué parámetros lleva un estudio y en qué sección del informe', [
+tabla('detalle_estudio', 'laboratorio', 'Qué parámetros lleva un estudio', [
     ('detalle_estudio_id', 'SERIAL', 'PK', ''),
     ('estudio_id', 'INTEGER', 'FK:estudio NN', ''),
     ('parametro_id', 'INTEGER', 'FK:parametro NN', ''),
-    ('bloque_id', 'INTEGER', 'FK:bloque', 'sección del informe'),
-], ['UNIQUE (estudio_id, parametro_id)', 'FK estudio ON DELETE CASCADE'], ['Sin cambios.'])
+], ['UNIQUE (estudio_id, parametro_id)', 'FK estudio ON DELETE CASCADE'],
+   ['Sin bloque_id: se eliminó la tabla bloque (la sección del informe es formato de entrega, no dato del modelo).'])
 
 tabla('solicitud_estudio', 'laboratorio', 'Orden de estudios emitida en una atención', [
     ('solicitud_estudio_id', 'SERIAL', 'PK', ''),

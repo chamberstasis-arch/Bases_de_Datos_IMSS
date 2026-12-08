@@ -101,10 +101,10 @@ Las reglas de la cancelación:
 Los datos ficticios siguen teniendo un registro por persona: el modelo admite el segundo, y las pruebas de reglas
 registran uno a mano (dos expedientes, un tercero rechazado, datos distintos rechazados).
 
-**¿Hace falta `bloque`?** Es la sección del informe de resultados (Fórmula Roja, Química Sanguínea…). Ninguna regla
-la usa. Solo agrupa los parámetros al imprimir el informe. 12 de sus 34 nombres se repiten en varios estudios; como
-columna de texto en `detalle_estudio`, esos nombres se escribirían una vez por renglón (187), con riesgo de
-variantes. Se queda como catálogo: es opcional para el negocio, pero evita repetir texto.
+**¿Hace falta `bloque`?** No: se eliminó. Era la sección del informe de resultados (Fórmula Roja, Química
+Sanguínea…). Ninguna regla ni vista la usaba, era opcional (15 renglones sin ella) y no alcanzaba para dar formato al
+informe (no guardaba el orden de secciones ni de parámetros). Agrupar el informe es tarea de la presentación, no del
+modelo. Si se necesitara, basta una columna `seccion` en `detalle_estudio`.
 
 ## 5. Tablas y columnas
 
@@ -608,27 +608,15 @@ Restricciones: `UNIQUE (nombre, sexo, edad_min)` · `sexo IN ('H', 'M', 'A')` ·
 
 Cambios: Sin cambios respecto a v16.
 
-#### `bloque`
-
-**Responsabilidad:** Sección de un informe de resultados (Fórmula Roja, Química Sanguínea…).
-
-| Columna | Tipo | Llave | Nulo | Nota |
-|---|---|---|---|---|
-| `bloque_id` | SERIAL | PK | no |  |
-| `nombre` | VARCHAR(80) | UQ | no |  |
-
-Cambios: Sin cambios respecto a v16.
-
 #### `detalle_estudio`
 
-**Responsabilidad:** Qué parámetros lleva un estudio y en qué sección del informe.
+**Responsabilidad:** Qué parámetros lleva un estudio.
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
 | `detalle_estudio_id` | SERIAL | PK | no |  |
 | `estudio_id` | INTEGER | FK → `estudio` | no |  |
 | `parametro_id` | INTEGER | FK → `parametro` | no |  |
-| `bloque_id` | INTEGER | FK → `bloque` | sí | sección del informe |
 
 Restricciones: `UNIQUE (estudio_id, parametro_id)`
 
@@ -829,17 +817,16 @@ Cambios: `ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valore
 24. `detalle_receta`
 25. `estudio`
 26. `parametro`
-27. `bloque`
-28. `detalle_estudio`
-29. `solicitud_estudio`
-30. `detalle_solicitud`
-31. `resultado`
-32. `ingreso`
-33. `egreso`
-34. `cama`
-35. `asigna`
-36. `medico_trata`
-37. `incapacidad`
+27. `detalle_estudio`
+28. `solicitud_estudio`
+29. `detalle_solicitud`
+30. `resultado`
+31. `ingreso`
+32. `egreso`
+33. `cama`
+34. `asigna`
+35. `medico_trata`
+36. `incapacidad`
 <!-- /ORDEN -->
 
 ## 7. Conteos
@@ -848,7 +835,7 @@ Cambios: `ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valore
 | | Tablas | Columnas | Llaves foráneas | Circuitos |
 |---|---|---|---|---|
 | v16 | 38 | 271 | 49 | 12 |
-| **v17** | **37** | **269** | **48** | **12** |
+| **v17** | **36** | **266** | **47** | **12** |
 <!-- /CONTEO -->
 
 Los 12 circuitos están justificados en la página 2 del diagrama. Ninguno es nuevo: el que pasaba por el área del

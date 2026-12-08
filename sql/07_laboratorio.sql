@@ -28,23 +28,15 @@ CREATE TABLE parametro (
 );
 COMMENT ON TABLE parametro IS '[ENTIDAD] {laboratorio} Valor que se mide y su rango de referencia';
 
-CREATE TABLE bloque (
-    bloque_id SERIAL CONSTRAINT pk_bloque PRIMARY KEY,
-    nombre    VARCHAR(80) NOT NULL CONSTRAINT uq_bloque_nombre UNIQUE
-);
-COMMENT ON TABLE bloque IS '[ENTIDAD] {laboratorio} Sección de un informe de resultados';
-
 CREATE TABLE detalle_estudio (
     detalle_estudio_id SERIAL CONSTRAINT pk_detalle_estudio PRIMARY KEY,
     estudio_id         INTEGER NOT NULL CONSTRAINT fk_detalle_estudio_estudio REFERENCES estudio ON DELETE CASCADE,
     parametro_id       INTEGER NOT NULL CONSTRAINT fk_detalle_estudio_parametro REFERENCES parametro,
-    bloque_id          INTEGER CONSTRAINT fk_detalle_estudio_bloque REFERENCES bloque,
     CONSTRAINT uq_detalle_estudio_estudio_parametro UNIQUE (estudio_id, parametro_id)
 );
-COMMENT ON TABLE detalle_estudio IS '[ASOCIATIVA] {laboratorio} Qué parámetros lleva un estudio y en qué sección del informe';
+COMMENT ON TABLE detalle_estudio IS '[ASOCIATIVA] {laboratorio} Qué parámetros lleva un estudio';
 CREATE INDEX ix_detalle_estudio_estudio_id ON detalle_estudio (estudio_id);
 CREATE INDEX ix_detalle_estudio_parametro_id ON detalle_estudio (parametro_id);
-CREATE INDEX ix_detalle_estudio_bloque_id ON detalle_estudio (bloque_id);
 
 CREATE TABLE solicitud_estudio (
     solicitud_estudio_id   SERIAL CONSTRAINT pk_solicitud_estudio PRIMARY KEY,

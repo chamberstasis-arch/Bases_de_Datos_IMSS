@@ -174,7 +174,7 @@ def main():
               valor_ref_min=decimal(r['valor_ref_min']), valor_ref_max=decimal(r['valor_ref_max']),
               valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
         [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
-              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')],
+              parametro_id=entero(r['parametro_id'])) for r in h('20_detalle_estudio.xlsx')],
         SEXO_ESTUDIO)
     por_nombre = {}
     for p in parametros:
@@ -188,9 +188,7 @@ def main():
     columnas = ['parametro_id', 'nombre', 'unidad_medida', 'sexo', 'edad_min', 'edad_max', 'valor_ref_min', 'valor_ref_max',
                 'valor_ref_texto']
     c.tabla('parametro', columnas, [[p[k] for k in columnas] for p in parametros])
-    c.tabla('bloque', ['bloque_id', 'nombre'],
-            [(entero(r['bloque_id']), texto(r['nombre'])) for r in h('04_bloque.xlsx')])
-    columnas = ['detalle_estudio_id', 'estudio_id', 'parametro_id', 'bloque_id']
+    columnas = ['detalle_estudio_id', 'estudio_id', 'parametro_id']
     c.tabla('detalle_estudio', columnas, [[d[k] for k in columnas] for d in detalles])
 
     c.escribir('sql/20_carga_datos_zip.sql', 'Carga de los catálogos oficiales (zip Catalogos_BD_IMSS_v15)', [

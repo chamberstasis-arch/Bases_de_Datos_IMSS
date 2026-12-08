@@ -20,7 +20,7 @@ from comun import RAIZ, hoja, ruta_zip, texto  # noqa: E402
 
 SALIDA = os.path.join(RAIZ, 'docs', 'analisis-catalogos.md')
 CARPETA = '01_carga_directa_postgresql'
-TABLAS = ['organo_desconcentrado', 'tipo_unidad_medica', 'area_medica', 'bloque', 'parametro', 'patron', 'modalidad',
+TABLAS = ['organo_desconcentrado', 'tipo_unidad_medica', 'area_medica', 'parametro', 'patron', 'modalidad',
           'medicamento', 'especialidad', 'unidad_medica', 'estudio', 'subdelegacion', 'area_unidad', 'detalle_estudio',
           'registro_patronal']
 # columnas que en la base se llaman distinto que en el zip: (tabla, columna del zip) -> columna de la base

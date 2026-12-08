@@ -6,7 +6,6 @@
 --   área médica, tipo de unidad, órgano desconcentrado: los de un servicio o una unidad usados
 --   especialidad: algún empleado · modalidad, registro patronal, patrón, subdelegación: alguna afiliación
 --   medicamento: alguna receta · estudio: alguna solicitud · parámetro y renglón de estudio: algún resultado
---   bloque: algún renglón de estudio usado
 
 CREATE TEMP VIEW cobertura AS
 WITH servicio_usado AS (
@@ -66,12 +65,7 @@ SELECT 'parametro', count(*), count(*) FILTER (WHERE parametro_id NOT IN (SELECT
 UNION ALL
 SELECT 'detalle_estudio', count(*),
        count(*) FILTER (WHERE (estudio_id, parametro_id) NOT IN (SELECT estudio_id, parametro_id FROM renglon_usado))
-  FROM detalle_estudio
-UNION ALL
-SELECT 'bloque', count(*),
-       count(*) FILTER (WHERE bloque_id NOT IN (SELECT de.bloque_id FROM detalle_estudio de JOIN renglon_usado USING (estudio_id, parametro_id)
-                                                 WHERE de.bloque_id IS NOT NULL))
-  FROM bloque;
+  FROM detalle_estudio;
 
 SELECT * FROM cobertura;
 

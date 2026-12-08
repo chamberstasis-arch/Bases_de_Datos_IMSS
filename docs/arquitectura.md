@@ -6,7 +6,7 @@ en `Desarrollo/05_guia_relacional_v17.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**37 tablas, 269 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 266 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -54,7 +54,7 @@ misma hora, más de un ingreso abierto e incapacidades traslapadas.
 | consulta | cita, triage |
 | expediente | expediente, nota_medica, signos_vitales |
 | farmacia | medicamento, receta, detalle_receta |
-| laboratorio | estudio, parametro, bloque, detalle_estudio, solicitud_estudio, detalle_solicitud, resultado |
+| laboratorio | estudio, parametro, detalle_estudio, solicitud_estudio, detalle_solicitud, resultado |
 | hospitalizacion | ingreso, egreso, cama, asigna, medico_trata |
 | incapacidad | incapacidad |
 

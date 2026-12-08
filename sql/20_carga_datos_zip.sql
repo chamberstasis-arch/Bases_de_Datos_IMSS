@@ -18,8 +18,7 @@ BEGIN;
 \copy medicamento (medicamento_id, nombre, presentacion, via_administracion) FROM 'datos/csv_zip/medicamento.csv' WITH (FORMAT csv, HEADER true)
 \copy estudio (estudio_id, area_medica_id, nombre, preparacion) FROM 'datos/csv_zip/estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy parametro (parametro_id, nombre, unidad_medida, sexo, edad_min, edad_max, valor_ref_min, valor_ref_max, valor_ref_texto) FROM 'datos/csv_zip/parametro.csv' WITH (FORMAT csv, HEADER true)
-\copy bloque (bloque_id, nombre) FROM 'datos/csv_zip/bloque.csv' WITH (FORMAT csv, HEADER true)
-\copy detalle_estudio (detalle_estudio_id, estudio_id, parametro_id, bloque_id) FROM 'datos/csv_zip/detalle_estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy detalle_estudio (detalle_estudio_id, estudio_id, parametro_id) FROM 'datos/csv_zip/detalle_estudio.csv' WITH (FORMAT csv, HEADER true)
 
 -- Los IDs se insertaron explícitos: avanzar las secuencias.
 SELECT setval(pg_get_serial_sequence('organo_desconcentrado', 'organo_id'), (SELECT max(organo_id) FROM organo_desconcentrado)) \g /dev/null
@@ -35,7 +34,6 @@ SELECT setval(pg_get_serial_sequence('modalidad', 'modalidad_id'), (SELECT max(m
 SELECT setval(pg_get_serial_sequence('medicamento', 'medicamento_id'), (SELECT max(medicamento_id) FROM medicamento)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('estudio', 'estudio_id'), (SELECT max(estudio_id) FROM estudio)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('parametro', 'parametro_id'), (SELECT max(parametro_id) FROM parametro)) \g /dev/null
-SELECT setval(pg_get_serial_sequence('bloque', 'bloque_id'), (SELECT max(bloque_id) FROM bloque)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('detalle_estudio', 'detalle_estudio_id'), (SELECT max(detalle_estudio_id) FROM detalle_estudio)) \g /dev/null
 
 COMMIT;

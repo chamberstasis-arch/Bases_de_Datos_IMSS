@@ -118,8 +118,8 @@ COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
 DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
 PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); en orden de carga
     ('consultorio', 'consultorio_id area_unidad_id numero', False),
-    ('empleado', 'empleado_id area_unidad_id especialidad_id matricula curp nombres primer_apellido segundo_apellido '
-                 'puesto tipo_contrato cedula_profesional cedula_especialidad telefono correo_electronico', False),
+    ('empleado', 'empleado_id consultorio_id especialidad_id matricula curp nombres primer_apellido segundo_apellido '
+                 'puesto tipo_contrato turno cedula_profesional cedula_especialidad telefono correo_electronico', False),
     ('derechohabiente', 'derechohabiente_id nss agregado_medico curp nombres primer_apellido segundo_apellido sexo '
                         'fecha_nacimiento lugar_nacimiento fecha_alta fecha_defuncion tipo_sangre ' + DOMICILIO +
                         ' telefono correo_electronico', True),
@@ -127,15 +127,15 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('adscripcion', 'adscripcion_id derechohabiente_id consultorio_id turno fecha_inicio fecha_fin', True),
     ('afiliacion', 'afiliacion_id derechohabiente_id registro_patronal_id modalidad_id puesto_trabajo '
                    'fecha_alta fecha_fin_vigencia fecha_baja', True),
-    ('cita', 'cita_id derechohabiente_id area_unidad_id empleado_id fecha_hora motivo estatus', True),
-    ('urgencia', 'cita_id fecha_hora_egreso destino', True),
+    ('cita', 'cita_id derechohabiente_id area_unidad_id empleado_id fecha_hora motivo estatus fecha_hora_egreso_urgencias '
+             'destino_urgencias', True),
     ('triage', 'triage_id cita_id fecha_hora_inicio fecha_hora_fin color apertura_ocular respuesta_verbal '
                'respuesta_motora', True),
     ('receta', 'receta_id cita_id folio fecha_expedicion fecha_surtido', True),
     ('detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad '
                        'cantidad_surtida', True),
     ('solicitud_estudio', 'solicitud_estudio_id cita_id folio fecha_orden diagnostico_presuntivo fecha_hora_admision '
-                          'estatus', True),
+                          'fecha_hora_cancelacion', True),
     ('detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id empleado_realiza_id empleado_libera_id '
                           'metodo fecha_hora_realizacion fecha_hora_liberacion fecha_hora_entrega interpretacion '
                           'archivo', True),
@@ -161,7 +161,6 @@ DESPLAZA = {
     'adscripcion': {'adscripcion_id': 'adscripcion', 'derechohabiente_id': 'P'},
     'afiliacion': {'afiliacion_id': 'afiliacion', 'derechohabiente_id': 'P'},
     'cita': {'cita_id': 'cita', 'derechohabiente_id': 'P'},
-    'urgencia': {'cita_id': 'cita'},
     'triage': {'triage_id': 'triage', 'cita_id': 'cita'},
     'receta': {'receta_id': 'receta', 'cita_id': 'cita'},
     'detalle_receta': {'detalle_receta_id': 'detalle_receta', 'receta_id': 'receta'},
@@ -179,8 +178,8 @@ DESPLAZA = {
     'incapacidad': {'incapacidad_id': 'incapacidad', 'cita_id': 'cita'},
 }
 ENTIDADES = sorted({e for cols in DESPLAZA.values() for e in cols.values()} - {'P'})   # = nombre de su tabla
-# secuencias que hay que avanzar después de insertar con IDs explícitos (urgencia hereda el ID de su cita)
-IDENTIDADES = [(t, c.split()[0]) for t, c, _ in PLAN if t != 'urgencia']
+# secuencias que hay que avanzar después de insertar con IDs explícitos
+IDENTIDADES = [(t, c.split()[0]) for t, c, _ in PLAN]
 
 R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el generador de su estado
 # Segundo generador por estado, solo para el correo y las fechas de realización y validación de estudios: así R
@@ -520,7 +519,7 @@ def preparar(n_total):
     filas = defaultdict(list)
     curps_empleado = set()
 
-    def empleado(u, area, puesto, esp, cedula, nac):
+    def empleado(u, area, puesto, esp, cedula, nac, cons, turno):
         eid = len(filas['empleado']) + 1
         sexo = R.choice('HM')
         nom, a1, a2 = nombre_para(sexo, nac), apellido(), apellido()
@@ -529,19 +528,43 @@ def preparar(n_total):
         curp = curp_completa(curp_base(nom, a1, a2, nac, sexo), nac.year, curps_empleado, R)
         contrato = R.choices(['base', 'confianza', 'eventual', 'sustituto'], [78, 10, 7, 5])[0]
         tel = telefono() if R.random() < 0.6 else None
-        filas['empleado'].append((eid, G.areas[u].get(area), G.especialidad[esp] if esp else None, f'F{eid:07d}', curp,
-                                  nom, a1, a2, puesto, contrato, ced, ced_esp, tel, correo(nom, a1, eid, 'example.org')))
+        if turno is None:                                       # sin R: el resto de los datos no cambia
+            turno = (('matutino', 'vespertino', 'nocturno')[eid % 3] if u not in G.cons_mf and puesto == 'enfermeria'
+                     else ('matutino', 'vespertino')[eid % 2] if puesto == 'enfermeria' else 'matutino')
+        filas['empleado'].append((eid, cons, G.especialidad[esp] if esp else None, f'F{eid:07d}', curp,
+                                  nom, a1, a2, puesto, contrato, turno, ced, ced_esp, tel,
+                                  correo(nom, a1, eid, 'example.org')))
         return eid
 
-    def plaza(u, area, puesto, esp=None, cedula=True):
-        """Sucesión de titulares desde antes de 2000 hasta después del corte; edad de 27 a 65 mientras la ocupan."""
+    numero = defaultdict(int)                                   # unidad -> último número de consultorio
+    cuartos = {}                                                # (unidad, área) -> cuarto de trabajo
+
+    def nuevo_consultorio(u, area):
+        numero[u] += 1
+        cid = len(filas['consultorio']) + 1
+        filas['consultorio'].append((cid, G.areas[u][area], str(numero[u])))
+        return cid
+
+    def cuarto(u, area):
+        """El cuarto de trabajo del personal de un servicio sin consultorio propio (laboratorio, farmacia, oficinas…)."""
+        if area not in G.areas[u]:
+            return None
+        if (u, area) not in cuartos:
+            cuartos[(u, area)] = nuevo_consultorio(u, area)
+        return cuartos[(u, area)]
+
+    def plaza(u, area, puesto, esp=None, cedula=True, cons=None, turno=None):
+        """Sucesión de titulares desde antes de 2000 hasta después del corte; edad de 27 a 65 mientras la ocupan.
+        Todos los titulares quedan en el mismo consultorio (o cuarto de trabajo) y turno."""
+        if cons is None:
+            cons = cuarto(u, area)
         titulares, t = [], date(1998, 1, 1) - timedelta(days=R.randrange(3650))
         while True:
             e0 = R.randint(27, 45)
             dur = min(R.randint(6, 22), 65 - e0)
             nac = anios(t, -e0) - timedelta(days=R.randrange(1, 365))
             hasta = anios(t, dur)
-            eid = empleado(u, area, puesto, esp, cedula, nac)
+            eid = empleado(u, area, puesto, esp, cedula, nac, cons, turno)
             if hasta >= FIN_ABIERTO:
                 titulares.append((t, None, eid))
                 return titulares
@@ -562,21 +585,20 @@ def preparar(n_total):
     for u in activas:
         es_umf = u in G.cons_mf
         pob = G.pob_hospital.get(u, 0)
-        num = 0
         for area, esp in CONSULTA_AREAS.items():
             if area not in G.areas[u] or (area == 1 and not es_umf) or (es_umf and area not in (1, 3)):
                 continue
             n = (G.cons_mf[u] if area == 1 else max(1, G.cons_mf.get(u, 4) // 4) if area == 3
                  else max(3, round(pob / 8000)) if area == 9 else max(1, round(pob / 30000)))
-            for _ in range(n):
-                num += 1
-                cid = len(filas['consultorio']) + 1
-                filas['consultorio'].append((cid, G.areas[u][area], str(num)))
-                pl = plaza(u, area, 'medico', esp)
+            for j in range(n):
+                cid = nuevo_consultorio(u, area)
+                # urgencias trabaja las 24 horas: sus consultorios se reparten en los tres turnos
+                turno = ('matutino', 'vespertino', 'nocturno')[j % 3] if area == 9 else 'matutino'
+                pl = plaza(u, area, 'medico', esp, cons=cid, turno=turno)
                 G.consultorios[(u, area)].append((cid, pl))
                 G.plazas_medico[u].append(pl)
                 if area == 1:                                   # medicina familiar: otro médico en el turno vespertino
-                    G.vespertino[cid] = plaza(u, area, 'medico', esp)
+                    G.vespertino[cid] = plaza(u, area, 'medico', esp, cons=cid, turno='vespertino')
                     G.plazas_medico[u].append(G.vespertino[cid])
         G.especialidades[u] = sorted({a for (x, a) in G.consultorios if x == u and a not in (1, 3, 9)})
         extra = 1 + int(pob // 60000)
@@ -626,7 +648,7 @@ def validar_personal(filas):
     """Lo que exige la base del personal: matrícula y CURP únicas, y cédula para cada médico."""
     for columna in (3, 4):
         assert len({f[columna] for f in filas['empleado']}) == len(filas['empleado'])
-    assert all(f[10] for f in filas['empleado'] if f[8] == 'medico')
+    assert all(f[11] for f in filas['empleado'] if f[8] == 'medico')
 
 
 def preparar_reglas(h, con_prefijo):
@@ -1514,9 +1536,9 @@ def generar_estado(k):
             fila[4] = R.choices(['disponible', 'mantenimiento', 'bloqueada'], [94, 4, 2])[0]
 
     for c in citas:                                             # ya con su estado y destino definitivos
-        filas['cita'].append((c['id'], c['p'], areas[c['u']][c['area']], c['medico'], c['fh'], c['motivo'], c['estado']))
-        if c['tipo'] == 'urgencia':
-            filas['urgencia'].append((c['id'], c['egreso_urg'], c['destino']))
+        urg = c['tipo'] == 'urgencia'
+        filas['cita'].append((c['id'], c['p'], areas[c['u']][c['area']], c['medico'], c['fh'], c['motivo'], c['estado'],
+                              c['egreso_urg'] if urg else None, c['destino'] if urg else None))
 
     def muerte_dt(p):
         return datetime.combine(personas[p]['muerte'], datetime.min.time()) if personas[p]['muerte'] else datetime.max
@@ -1661,7 +1683,8 @@ def generar_estado(k):
             estado_s, entrega = R.choice(['recibida', 'en_proceso']), None
         else:
             estado_s, admision, entrega = 'solicitada', None, None
-        filas['solicitud_estudio'].append((sid, c['id'], '', orden.date(), c['dx'], admision, estado_s))
+        cancelacion = orden + timedelta(hours=1) if estado_s == 'cancelada' else None    # el estatus se calcula
+        filas['solicitud_estudio'].append((sid, c['id'], '', orden.date(), c['dx'], admision, cancelacion))
         for i in elegidos:
             did = len(filas['detalle_solicitud']) + 1
             area_e = G.estudios[i][0]
@@ -1897,7 +1920,7 @@ def validar_estado(filas, personas, calidad):
     assert all(n == 1 or c in con_ingreso for c, n in por_cita.items())
     # una defunción en urgencias o en el hospital lleva la fecha de defunción de la persona
     ingreso_de = {i[0]: i[1] for i in filas['ingreso']}
-    muertes = [(u[0], u[1]) for u in filas['urgencia'] if u[2] == 'defuncion']
+    muertes = [(c[0], c[7]) for c in filas['cita'] if c[8] == 'defuncion']
     muertes += [(ingreso_de[e[1]], e[2]) for e in filas['egreso'] if e[3] == 'defuncion']
     assert all(personas[cita[c][1]]['muerte'] == cuando.date() for c, cuando in muertes)
     # cada resultado, del renglón que corresponde al sexo y a la edad del paciente el día de la orden
@@ -1990,7 +2013,7 @@ def escribir_sql(carga, n):
     if carga == 'basica':
         sql += ['-- Cada fila entra con todo activo: llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones',
                 '-- de los disparadores. En modo carga (imss.carga) no corren los automáticos: los CSV ya traen los',
-                '-- expedientes, notas y urgencias que crearían (docs/disparadores.md). Antes del COMMIT, fn_exigir_reglas',
+                '-- expedientes y notas que crearían (docs/disparadores.md). Antes del COMMIT, fn_exigir_reglas',
                 '-- revisa además las cardinalidades del E-R y la coherencia entre módulos. Si algo falla, no se guarda nada.',
                 r'\set ON_ERROR_STOP on', "SET client_encoding = 'UTF8';", 'BEGIN;', "SET LOCAL imss.carga = 'on';", '']
     else:

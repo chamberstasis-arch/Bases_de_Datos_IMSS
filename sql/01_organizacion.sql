@@ -83,5 +83,5 @@ CREATE TABLE consultorio (
     numero         VARCHAR(10) NOT NULL,
     CONSTRAINT uq_consultorio_area_numero UNIQUE (area_unidad_id, numero)
 );
-COMMENT ON TABLE consultorio IS '[ENTIDAD] {organizacion} Cuarto de consulta dentro de un servicio';
+COMMENT ON TABLE consultorio IS '[ENTIDAD] {organizacion} Cuarto de consulta o de trabajo dentro de un servicio';
 CREATE INDEX ix_consultorio_area_unidad_id ON consultorio (area_unidad_id);

@@ -211,8 +211,22 @@ PERFORM pg_temp.debe_fallar('Incapacidad con un ramo que no está en la lista',
 
 -- ---- Disparadores
 PERFORM pg_temp.debe_fallar('Egreso de urgencias antes de la cita',
-  $q$UPDATE urgencia u SET fecha_hora_egreso = c.fecha_hora - INTERVAL '1 hour'
-      FROM cita c WHERE c.cita_id = u.cita_id AND u.cita_id = (SELECT min(cita_id) FROM urgencia)$q$);
+  $q$UPDATE cita SET fecha_hora_egreso_urgencias = fecha_hora - INTERVAL '1 hour'
+      WHERE cita_id = (SELECT min(cita_id) FROM cita WHERE fecha_hora_egreso_urgencias IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Egreso de urgencias sin su destino',
+  $q$UPDATE cita SET destino_urgencias = NULL
+      WHERE cita_id = (SELECT min(cita_id) FROM cita WHERE fecha_hora_egreso_urgencias IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Egreso de urgencias en una cita que no está atendida',
+  $q$INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, estatus, fecha_hora_egreso_urgencias, destino_urgencias)
+    SELECT derechohabiente_id, area_unidad_id, fecha_hora + INTERVAL '1 minute', 'cancelada', fecha_hora_egreso_urgencias,
+           destino_urgencias
+      FROM cita WHERE fecha_hora_egreso_urgencias IS NOT NULL ORDER BY cita_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Solicitud de estudios cancelada después de admitirse',
+  $q$UPDATE solicitud_estudio SET fecha_hora_cancelacion = fecha_hora_admision + INTERVAL '1 hour'
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio WHERE fecha_hora_admision IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Solicitud de estudios cancelada antes de ordenarse',
+  $q$UPDATE solicitud_estudio SET fecha_hora_cancelacion = fecha_orden - 1 + TIME '10:00'
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio WHERE fecha_hora_admision IS NULL)$q$);
 PERFORM pg_temp.debe_fallar('Resultado con parámetro de otro estudio',
   $q$INSERT INTO resultado (resultado_id, detalle_solicitud_id, parametro_id, valor_texto)
     SELECT 2000000000, d.detalle_solicitud_id, p.parametro_id, '1' FROM detalle_solicitud d, parametro p
@@ -263,8 +277,8 @@ PERFORM pg_temp.debe_fallar('Cita sin derecho a servicio médico',
 PERFORM pg_temp.debe_fallar('Cita atendida por alguien que no es médico',
   $q$UPDATE cita SET empleado_id = (SELECT min(empleado_id) FROM empleado WHERE puesto = 'enfermeria') WHERE cita_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Cita atendida por un médico de otra unidad',
-  $q$UPDATE cita c SET empleado_id = (SELECT e.empleado_id FROM empleado e JOIN area_unidad a USING (area_unidad_id)
-                                       WHERE e.puesto = 'medico' AND a.unidad_medica_id <>
+  $q$UPDATE cita c SET empleado_id = (SELECT e.empleado_id FROM v_empleado e
+                                       WHERE e.puesto = 'medico' AND e.unidad_medica_id <>
                                              (SELECT unidad_medica_id FROM area_unidad WHERE area_unidad_id = c.area_unidad_id)
                                        ORDER BY 1 LIMIT 1)
       WHERE cita_id = (SELECT min(cita_id) FROM cita WHERE estatus = 'atendida')$q$);
@@ -283,8 +297,20 @@ PERFORM pg_temp.debe_fallar('Nota de consulta firmada por otro médico que el qu
       FROM v_cita c WHERE c.cita_id = n.cita_id AND c.tipo <> 'urgencia'
        AND n.nota_medica_id = (SELECT min(n2.nota_medica_id) FROM nota_medica n2 JOIN v_cita c2 USING (cita_id)
                                 WHERE c2.tipo <> 'urgencia')$q$);
-PERFORM pg_temp.debe_fallar('Urgencia registrada en una cita que no es de urgencias',
-  $q$INSERT INTO urgencia (cita_id) SELECT cita_id FROM v_cita WHERE tipo <> 'urgencia' LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Egreso de urgencias en una cita que no es de urgencias',
+  $q$UPDATE cita SET fecha_hora_egreso_urgencias = fecha_hora + INTERVAL '1 hour', destino_urgencias = 'alta_domicilio'
+      WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE tipo <> 'urgencia' AND estatus = 'atendida')$q$);
+PERFORM pg_temp.debe_fallar('Triage en una cita que no es de urgencias',
+  $q$INSERT INTO triage (cita_id, fecha_hora_inicio, color)
+    SELECT cita_id, fecha_hora, 'verde' FROM v_cita WHERE tipo <> 'urgencia' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Estudio realizado en una solicitud cancelada',
+  $q$UPDATE detalle_solicitud d SET empleado_realiza_id = x.empleado_realiza_id, fecha_hora_realizacion = s.fecha_orden + TIME '23:00'
+      FROM solicitud_estudio s,
+           (SELECT empleado_realiza_id FROM detalle_solicitud WHERE empleado_realiza_id IS NOT NULL ORDER BY 1 LIMIT 1) x
+     WHERE s.solicitud_estudio_id = d.solicitud_estudio_id
+       AND d.detalle_solicitud_id = (SELECT min(d2.detalle_solicitud_id) FROM detalle_solicitud d2
+                                       JOIN solicitud_estudio s2 USING (solicitud_estudio_id)
+                                      WHERE s2.fecha_hora_cancelacion IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Receta en una cita que no se atendió',
   $q$INSERT INTO receta (cita_id, folio, fecha_expedicion)
     SELECT cita_id, 'PRUEBA-X', fecha_hora FROM cita WHERE estatus = 'cancelada' ORDER BY cita_id LIMIT 1$q$);
@@ -353,7 +379,7 @@ PERFORM pg_temp.debe_cumplir('Nota capturada a mano solo con su cita: queda en e
       FROM v_cita WHERE estatus = 'atendida' AND tipo <> 'urgencia' ORDER BY cita_id LIMIT 1$q$,
   $q$SELECT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c USING (cita_id) JOIN expediente x USING (expediente_id)
                      WHERE n.sintomas = 'PRUEBA nota a mano' AND x.derechohabiente_id = c.derechohabiente_id)$q$);
-PERFORM pg_temp.debe_cumplir('Urgencia: se registra sola con su nota inicial, y con el egreso la cita queda atendida',
+PERFORM pg_temp.debe_cumplir('Urgencia: al empezar se crea su nota inicial, y con el egreso la cita queda atendida',
   $q$DO $d$
     DECLARE area integer; medico integer; paciente integer; c integer;
             t timestamp := date_trunc('minute', LOCALTIMESTAMP) - INTERVAL '2 hours';
@@ -367,10 +393,11 @@ PERFORM pg_temp.debe_cumplir('Urgencia: se registra sola con su nota inicial, y 
         INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
         VALUES (paciente, area, medico, t, 'PRUEBA urgencia', 'en_atencion') RETURNING cita_id INTO c;
         UPDATE nota_medica SET diagnostico = 'R07.4 Dolor en el pecho, no especificado' WHERE cita_id = c;
-        UPDATE urgencia SET fecha_hora_egreso = t + INTERVAL '1 hour', destino = 'alta_domicilio' WHERE cita_id = c;
+        INSERT INTO triage (cita_id, fecha_hora_inicio, fecha_hora_fin, color) VALUES (c, t, t + INTERVAL '10 minutes', 'amarillo');
+        UPDATE cita SET fecha_hora_egreso_urgencias = t + INTERVAL '1 hour', destino_urgencias = 'alta_domicilio' WHERE cita_id = c;
     END $d$$q$,
-  $q$SELECT EXISTS (SELECT 1 FROM cita c JOIN urgencia u USING (cita_id) JOIN nota_medica n USING (cita_id)
-                     WHERE c.motivo = 'PRUEBA urgencia' AND c.estatus = 'atendida' AND u.destino = 'alta_domicilio'
+  $q$SELECT EXISTS (SELECT 1 FROM cita c JOIN nota_medica n USING (cita_id)
+                     WHERE c.motivo = 'PRUEBA urgencia' AND c.estatus = 'atendida' AND c.destino_urgencias = 'alta_domicilio'
                        AND n.tipo = 'inicial')$q$);
 PERFORM pg_temp.debe_cumplir('Hospitalización: el ingreso cierra la urgencia, el cambio de cama cierra la anterior y el egreso por defunción libera camas y médicos y da de baja a la persona',
   $q$DO $d$
@@ -406,14 +433,14 @@ PERFORM pg_temp.debe_cumplir('Hospitalización: el ingreso cierra la urgencia, e
         INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egreso)
         VALUES (i, t + INTERVAL '5 hours', 'defuncion', 'I21.9 Infarto agudo del miocardio, sin otra especificación');
     END $d$$q$,
-  $q$SELECT u.destino = 'hospitalizacion' AND c.estatus = 'atendida'
+  $q$SELECT c.destino_urgencias = 'hospitalizacion' AND c.estatus = 'atendida'
             AND (SELECT count(*) FROM asigna a WHERE a.ingreso_id = i.ingreso_id) = 2
             AND NOT EXISTS (SELECT 1 FROM asigna a WHERE a.ingreso_id = i.ingreso_id AND a.fecha_hora_fin IS NULL)
             AND NOT EXISTS (SELECT 1 FROM medico_trata m WHERE m.ingreso_id = i.ingreso_id AND m.fecha_hora_fin IS NULL)
             AND d.fecha_defuncion IS NOT NULL
             AND NOT EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL)
             AND NOT EXISTS (SELECT 1 FROM adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_fin IS NULL)
-       FROM cita c JOIN urgencia u USING (cita_id) JOIN ingreso i USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
+       FROM cita c JOIN ingreso i USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
       WHERE c.motivo = 'PRUEBA hospital'$q$);
 PERFORM pg_temp.debe_cumplir('Cambio de consultorio: la adscripción nueva cierra la anterior',
   $q$INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
@@ -422,11 +449,15 @@ PERFORM pg_temp.debe_cumplir('Cambio de consultorio: la adscripción nueva cierr
      WHERE a.fecha_fin IS NULL AND a.fecha_inicio < CURRENT_DATE AND d.fecha_defuncion IS NULL ORDER BY 1 LIMIT 1$q$,
   $q$SELECT EXISTS (SELECT 1 FROM adscripcion a JOIN adscripcion b USING (derechohabiente_id)
                      WHERE b.fecha_inicio = CURRENT_DATE AND b.fecha_fin IS NULL AND a.fecha_fin = CURRENT_DATE - 1)$q$);
-PERFORM pg_temp.debe_cumplir('Solicitud de estudios: el estatus sale de la admisión y del avance de sus estudios',
-  $q$UPDATE solicitud_estudio SET estatus = 'recibida' WHERE estatus = 'completada'$q$,
-  $q$SELECT NOT EXISTS (SELECT 1 FROM solicitud_estudio s WHERE s.estatus = 'recibida'
-                          AND EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id
-                                         AND d.fecha_hora_realizacion IS NOT NULL))$q$);
+PERFORM pg_temp.debe_cumplir('Solicitud de estudios: el estatus se calcula; cancelar una sin admitir la deja cancelada',
+  $q$UPDATE solicitud_estudio SET fecha_hora_cancelacion = fecha_orden + TIME '23:59'
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio
+                                     WHERE fecha_hora_admision IS NULL AND fecha_hora_cancelacion IS NULL)$q$,
+  $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'cancelada' AND fecha_hora_cancelacion = fecha_orden + TIME '23:59')
+            AND NOT EXISTS (SELECT 1 FROM v_solicitud_estudio s
+                             WHERE s.estatus = 'recibida'
+                               AND EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id
+                                              AND d.fecha_hora_realizacion IS NOT NULL))$q$);
 PERFORM pg_temp.debe_cumplir('Farmacia: al entregar piezas, la receta queda surtida',
   $q$UPDATE detalle_receta SET cantidad_surtida = cantidad
       WHERE detalle_receta_id = (SELECT min(d.detalle_receta_id) FROM detalle_receta d JOIN receta r USING (receta_id)

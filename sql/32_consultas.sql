@@ -14,10 +14,10 @@ SELECT x.expediente_id, d.derechohabiente_id, d.nombres || ' ' || d.primer_apell
   FROM expediente x
   JOIN derechohabiente d USING (derechohabiente_id)
   JOIN cita c ON c.derechohabiente_id = d.derechohabiente_id
-  JOIN solicitud_estudio s ON s.cita_id = c.cita_id
+  JOIN v_solicitud_estudio s ON s.cita_id = c.cita_id
   JOIN detalle_solicitud ds ON ds.solicitud_estudio_id = s.solicitud_estudio_id
   JOIN v_estudio e ON e.estudio_id = ds.estudio_id
-  LEFT JOIN empleado t ON t.empleado_id = ds.empleado_realiza_id
+  LEFT JOIN v_empleado t ON t.empleado_id = ds.empleado_realiza_id
   LEFT JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
   LEFT JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
   LEFT JOIN resultado r ON r.detalle_solicitud_id = ds.detalle_solicitud_id
@@ -35,7 +35,7 @@ SELECT e.nombre AS estudio, e.tipo, count(*) AS veces,
        count(DISTINCT c.derechohabiente_id) AS pacientes
   FROM detalle_solicitud ds
   JOIN v_estudio e USING (estudio_id)
-  JOIN empleado t ON t.empleado_id = ds.empleado_realiza_id
+  JOIN v_empleado t ON t.empleado_id = ds.empleado_realiza_id
   JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
   JOIN solicitud_estudio s USING (solicitud_estudio_id)
@@ -49,7 +49,7 @@ SELECT u.estado, u.nombre AS unidad, count(*) AS estudios,
        count(*) FILTER (WHERE e.tipo = 'laboratorio') AS laboratorio, count(*) FILTER (WHERE e.tipo = 'gabinete') AS gabinete
   FROM detalle_solicitud ds
   JOIN v_estudio e USING (estudio_id)
-  JOIN empleado t ON t.empleado_id = ds.empleado_realiza_id
+  JOIN v_empleado t ON t.empleado_id = ds.empleado_realiza_id
   JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
  GROUP BY u.estado, u.nombre
@@ -159,10 +159,11 @@ SELECT u.estado, u.nombre AS hospital, e.tipo_egreso, count(*) AS egresos, round
  ORDER BY u.estado, u.nombre, egresos DESC;
 
 -- 11. Urgencias: color del primer triage contra el destino del paciente.
-SELECT t.color, coalesce(u.destino, '(sigue en urgencias)') AS destino, count(*) AS urgencias
-  FROM urgencia u
+SELECT t.color, coalesce(u.destino_urgencias, '(sigue en urgencias)') AS destino, count(*) AS urgencias
+  FROM v_cita u
   JOIN LATERAL (SELECT color FROM triage x WHERE x.cita_id = u.cita_id ORDER BY x.fecha_hora_inicio LIMIT 1) t ON true
- GROUP BY t.color, u.destino
+ WHERE u.tipo = 'urgencia'
+ GROUP BY t.color, u.destino_urgencias
  ORDER BY array_position(ARRAY['rojo', 'naranja', 'amarillo', 'verde', 'azul'], t.color), urgencias DESC;
 
 -- 12. Incapacidades por ramo y patrón (los empleos vigentes al iniciar): certificados y días autorizados.
@@ -189,12 +190,12 @@ SELECT estudio, parametro, count(*) AS resultados, count(*) FILTER (WHERE fuera_
 SELECT m.matricula, m.nombres || ' ' || m.primer_apellido AS medico, coalesce(es.nombre, 'Medicina general') AS especialidad,
        u.nombre AS unidad, count(*) AS consultas_atendidas
   FROM cita c
-  JOIN empleado m ON m.empleado_id = c.empleado_id
+  JOIN v_empleado m ON m.empleado_id = c.empleado_id
   LEFT JOIN especialidad es ON es.especialidad_id = m.especialidad_id
   JOIN area_unidad au ON au.area_unidad_id = m.area_unidad_id
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
  WHERE c.estatus = 'atendida'
- GROUP BY m.empleado_id, es.nombre, u.nombre
+ GROUP BY m.empleado_id, m.matricula, m.nombres, m.primer_apellido, es.nombre, u.nombre
  ORDER BY consultas_atendidas DESC
  LIMIT 20;
 
@@ -250,7 +251,7 @@ SELECT e.nombre AS estudio, count(DISTINCT ds.detalle_solicitud_id) AS veces,
   FROM detalle_solicitud ds
   JOIN solicitud_estudio s USING (solicitud_estudio_id)
   JOIN v_estudio e USING (estudio_id)
-  JOIN empleado t ON t.empleado_id = ds.empleado_realiza_id
+  JOIN v_empleado t ON t.empleado_id = ds.empleado_realiza_id
   JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
   LEFT JOIN resultado r ON r.detalle_solicitud_id = ds.detalle_solicitud_id
@@ -281,8 +282,8 @@ SELECT d.estado, count(*) FILTER (WHERE c.propio) AS asegurados, count(*) FILTER
 
 -- 21. Defunciones registradas en urgencias y en hospitalización, por año.
 SELECT anio, sum(urgencias) AS en_urgencias, sum(hospital) AS en_hospital
-  FROM (SELECT extract(year FROM u.fecha_hora_egreso)::int AS anio, 1 AS urgencias, 0 AS hospital
-          FROM urgencia u WHERE u.destino = 'defuncion'
+  FROM (SELECT extract(year FROM u.fecha_hora_egreso_urgencias)::int AS anio, 1 AS urgencias, 0 AS hospital
+          FROM cita u WHERE u.destino_urgencias = 'defuncion'
         UNION ALL
         SELECT extract(year FROM e.fecha_hora_egreso)::int, 0, 1 FROM egreso e WHERE e.tipo_egreso = 'defuncion') x
  GROUP BY anio
@@ -303,9 +304,11 @@ SELECT k.consultorio_id, u.nombre AS unidad, m.matricula, m.nombres || ' ' || m.
  GROUP BY k.consultorio_id, u.nombre, m.empleado_id
  ORDER BY consultas DESC;
 
--- 23. ¿Dónde me toca? Unidad, consultorio y turno de la adscripción vigente, y mi último médico familiar.
+-- 23. ¿Dónde me toca? Unidad, consultorio y turno de la adscripción vigente, el médico de ese consultorio y turno
+--     (empleado.consultorio_id y turno; si la plaza cambió de titular, el que atendió más recientemente) y el último
+--     médico familiar que me atendió.
 SELECT d.derechohabiente_id, d.nombres || ' ' || d.primer_apellido AS paciente, u.nombre AS unidad,
-       k.numero AS consultorio, a.turno, ult.medico AS ultimo_medico_familiar
+       k.numero AS consultorio, a.turno, med.medico AS medico_del_consultorio, ult.medico AS ultimo_medico_familiar
   FROM adscripcion a
   JOIN derechohabiente d USING (derechohabiente_id)
   JOIN consultorio k ON k.consultorio_id = a.consultorio_id
@@ -315,6 +318,11 @@ SELECT d.derechohabiente_id, d.nombres || ' ' || d.primer_apellido AS paciente, 
                       WHERE c.derechohabiente_id = a.derechohabiente_id AND c.tipo = 'medicina_familiar'
                         AND c.estatus = 'atendida'
                       ORDER BY c.fecha_hora DESC LIMIT 1) ult ON true
+  LEFT JOIN LATERAL (SELECT m.nombres || ' ' || m.primer_apellido AS medico FROM empleado m
+                      WHERE m.consultorio_id = a.consultorio_id AND m.turno = a.turno AND m.puesto = 'medico'
+                      ORDER BY (SELECT max(c.fecha_hora) FROM cita c WHERE c.empleado_id = m.empleado_id) DESC NULLS LAST,
+                               m.empleado_id DESC
+                      LIMIT 1) med ON true
  WHERE a.fecha_fin IS NULL
  ORDER BY d.derechohabiente_id
  LIMIT 20;

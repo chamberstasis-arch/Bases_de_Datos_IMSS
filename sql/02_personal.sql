@@ -8,7 +8,7 @@ COMMENT ON TABLE especialidad IS '[ENTIDAD] {personal} Especialidad médica';
 
 CREATE TABLE empleado (
     empleado_id         SERIAL CONSTRAINT pk_empleado PRIMARY KEY,
-    area_unidad_id      INTEGER     CONSTRAINT fk_empleado_area_unidad REFERENCES area_unidad,
+    consultorio_id      INTEGER     CONSTRAINT fk_empleado_consultorio REFERENCES consultorio,  -- su área y unidad son las del consultorio
     especialidad_id     INTEGER     CONSTRAINT fk_empleado_especialidad REFERENCES especialidad,
     matricula           VARCHAR(12) NOT NULL CONSTRAINT uq_empleado_matricula UNIQUE,
     curp                CHAR(18)    NOT NULL CONSTRAINT uq_empleado_curp UNIQUE
@@ -21,6 +21,7 @@ CREATE TABLE empleado (
                          'asistente_medica', 'trabajo_social', 'administrativo')),
     tipo_contrato       VARCHAR(20) NOT NULL CONSTRAINT ck_empleado_tipo_contrato CHECK (tipo_contrato IN
                         ('base', 'confianza', 'eventual', 'sustituto', 'residente')),
+    turno               VARCHAR(10) NOT NULL CONSTRAINT ck_empleado_turno CHECK (turno IN ('matutino', 'vespertino', 'nocturno')),
     cedula_profesional  VARCHAR(10) CONSTRAINT uq_empleado_cedula_profesional UNIQUE,
     cedula_especialidad VARCHAR(10) CONSTRAINT uq_empleado_cedula_especialidad UNIQUE,
     telefono            VARCHAR(15)  CONSTRAINT ck_empleado_telefono CHECK (telefono ~ '^[0-9]{10}$'),
@@ -29,5 +30,5 @@ CREATE TABLE empleado (
     CONSTRAINT ck_empleado_especialidad_con_cedula CHECK (especialidad_id IS NULL OR cedula_especialidad IS NOT NULL)
 );
 COMMENT ON TABLE empleado IS '[ENTIDAD] {personal} Persona que trabaja en el IMSS';
-CREATE INDEX ix_empleado_area_unidad_id ON empleado (area_unidad_id);
+CREATE INDEX ix_empleado_consultorio_id ON empleado (consultorio_id);
 CREATE INDEX ix_empleado_especialidad_id ON empleado (especialidad_id);

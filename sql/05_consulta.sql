@@ -9,25 +9,23 @@ CREATE TABLE cita (
     fecha_hora         TIMESTAMP   NOT NULL,
     motivo             TEXT,
     estatus            VARCHAR(12) NOT NULL CONSTRAINT ck_cita_estatus CHECK (estatus IN
-                       ('programada', 'en_atencion', 'atendida', 'cancelada', 'no_asistio'))
+                       ('programada', 'en_atencion', 'atendida', 'cancelada', 'no_asistio')),
+    -- Solo en citas de urgencias (lo cuida el disparador de cita): cuándo y a dónde salió del servicio
+    fecha_hora_egreso_urgencias TIMESTAMP,
+    destino_urgencias  VARCHAR(20) CONSTRAINT ck_cita_destino_urgencias CHECK (destino_urgencias IN
+                       ('alta_domicilio', 'hospitalizacion', 'traslado', 'alta_voluntaria', 'defuncion')),
+    CONSTRAINT ck_cita_egreso_con_destino CHECK ((fecha_hora_egreso_urgencias IS NULL) = (destino_urgencias IS NULL)),
+    CONSTRAINT ck_cita_egreso_despues CHECK (fecha_hora_egreso_urgencias IS NULL OR fecha_hora_egreso_urgencias >= fecha_hora),
+    CONSTRAINT ck_cita_egreso_atendida CHECK (fecha_hora_egreso_urgencias IS NULL OR estatus = 'atendida')
 );
 COMMENT ON TABLE cita IS '[ENTIDAD] {consulta} Una atención a una persona en un servicio';
 CREATE INDEX ix_cita_derechohabiente_id ON cita (derechohabiente_id, fecha_hora);
 CREATE INDEX ix_cita_area_unidad_id ON cita (area_unidad_id, fecha_hora);
 CREATE INDEX ix_cita_empleado_id ON cita (empleado_id);
 
-CREATE TABLE urgencia (
-    cita_id           INTEGER CONSTRAINT pk_urgencia PRIMARY KEY
-                      CONSTRAINT fk_urgencia_cita REFERENCES cita ON DELETE CASCADE,
-    fecha_hora_egreso TIMESTAMP,
-    destino           VARCHAR(20) CONSTRAINT ck_urgencia_destino CHECK (destino IN
-                      ('alta_domicilio', 'hospitalizacion', 'traslado', 'alta_voluntaria', 'defuncion'))
-);
-COMMENT ON TABLE urgencia IS '[SUBTIPO] {consulta} Cómo terminó una atención de urgencias';
-
 CREATE TABLE triage (
     triage_id         SERIAL CONSTRAINT pk_triage PRIMARY KEY,
-    cita_id           INTEGER    NOT NULL CONSTRAINT fk_triage_urgencia REFERENCES urgencia,
+    cita_id           INTEGER    NOT NULL CONSTRAINT fk_triage_cita REFERENCES cita,   -- solo citas de urgencias
     fecha_hora_inicio TIMESTAMP  NOT NULL,
     fecha_hora_fin    TIMESTAMP,
     color             VARCHAR(8) NOT NULL CONSTRAINT ck_triage_color CHECK (color IN ('rojo', 'naranja', 'amarillo', 'verde', 'azul')),

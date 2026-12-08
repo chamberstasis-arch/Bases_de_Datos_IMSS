@@ -8,10 +8,10 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 
 | | |
 |---|---|
-| Modelo | 38 tablas en el esquema `public`, 271 columnas y 49 llaves foráneas |
+| Modelo | 37 tablas en el esquema `public`, 271 columnas y 48 llaves foráneas (relacional v17) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 204,732 filas ficticias y 31,200 de los catálogos oficiales |
-| Comprobaciones | 97 verificaciones de consistencia y 94 pruebas de reglas, en cada construcción |
+| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 201,627 filas ficticias y 31,200 de los catálogos oficiales |
+| Comprobaciones | 96 verificaciones de consistencia y 100 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -166,7 +166,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 |---|---|
 | `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | servidor en Docker |
 | `construir.py` | construcción y verificación automáticas de la base |
-| `modelo/` | modelo relacional vigente (`IMSS_relacional_v16.drawio`) y su generador de diagramas |
+| `modelo/` | modelo relacional vigente (`IMSS_relacional_v17.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
 | `docs/` | documentación |

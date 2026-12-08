@@ -9,6 +9,13 @@ SELECT c.*,
   JOIN area_unidad a USING (area_unidad_id)
   JOIN area_medica m USING (area_medica_id);
 
+-- Área y unidad donde trabaja un empleado: las de su consultorio
+CREATE VIEW v_empleado AS
+SELECT e.*, k.area_unidad_id, a.unidad_medica_id
+  FROM empleado e
+  LEFT JOIN consultorio k USING (consultorio_id)
+  LEFT JOIN area_unidad a ON a.area_unidad_id = k.area_unidad_id;
+
 CREATE VIEW v_afiliacion AS
 SELECT a.*,
        CASE WHEN a.fecha_baja IS NOT NULL THEN 'baja'
@@ -50,10 +57,20 @@ SELECT e.*, m.categoria AS tipo
   FROM estudio e
   JOIN area_medica m USING (area_medica_id);
 
+-- Estatus: cancelada si tiene fecha de cancelación; si no, solicitada (sin admitir), recibida (admitida, ningún estudio
+-- realizado), completada (todos sus estudios entregados) o en_proceso (lo demás)
 CREATE VIEW v_solicitud_estudio AS
-SELECT s.*, (SELECT string_agg(DISTINCT e.tipo, ', ') FROM detalle_solicitud d JOIN v_estudio e USING (estudio_id)
-              WHERE d.solicitud_estudio_id = s.solicitud_estudio_id) AS tipo_solicitud
-  FROM solicitud_estudio s;
+SELECT s.*, d.tipo_solicitud,
+       CASE WHEN s.fecha_hora_cancelacion IS NOT NULL THEN 'cancelada'
+            WHEN s.fecha_hora_admision IS NULL THEN 'solicitada'
+            WHEN d.realizados = 0 THEN 'recibida'
+            WHEN d.entregados = d.n THEN 'completada'
+            ELSE 'en_proceso' END AS estatus
+  FROM solicitud_estudio s
+  CROSS JOIN LATERAL (SELECT string_agg(DISTINCT e.tipo, ', ') AS tipo_solicitud, count(*) AS n,
+                             count(x.fecha_hora_realizacion) AS realizados, count(x.fecha_hora_entrega) AS entregados
+                        FROM detalle_solicitud x JOIN v_estudio e USING (estudio_id)
+                       WHERE x.solicitud_estudio_id = s.solicitud_estudio_id) d;
 
 -- ¿El renglón de un parámetro corresponde a una persona de ese sexo, nacida ese día, en esa fecha?
 CREATE FUNCTION fn_parametro_aplica(p_sexo char, p_edad_min smallint, p_edad_max smallint,

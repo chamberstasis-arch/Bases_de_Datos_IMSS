@@ -33,7 +33,7 @@ BLOQUES = [
     (['derechohabiente'], 'derechohabiente_id'),
     (['beneficiario', 'adscripcion', 'afiliacion'], None),
     (['cita'], 'cita_id'),
-    (['urgencia', 'triage'], 'cita_id'),
+    (['triage'], 'cita_id'),
     (['receta', 'detalle_receta'], 'receta_id'),
     (['solicitud_estudio', 'detalle_solicitud', 'resultado'], None),
     (['cama', 'ingreso', 'asigna', 'medico_trata', 'egreso'], None),

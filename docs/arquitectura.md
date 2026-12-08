@@ -1,16 +1,30 @@
-# Arquitectura de la BD — relacional v16
+# Arquitectura de la BD — relacional v17
 
-Fuente que manda: [`modelo/IMSS_relacional_v16.drawio`](../modelo/IMSS_relacional_v16.drawio), páginas «Relacional
-v16» y «Constraints y checks v16». Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
+Fuente que manda: [`modelo/IMSS_relacional_v17.drawio`](../modelo/IMSS_relacional_v17.drawio), páginas «Relacional
+v17» y «Constraints y checks v17». Lo genera `Desarrollo/diagrama/modelo_v17.py`, y los cambios respecto a v16 están
+en `Desarrollo/05_guia_relacional_v17.md`. Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
 
 ## 1. Resumen
 
-**38 tablas, 271 columnas, 49 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**37 tablas, 271 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
-El diagrama v16 no trae el E-R. El de la versión anterior sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y
-no está actualizado a v16.
+El diagrama v17 no trae el E-R. El de v15 sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y no está
+actualizado.
+
+### Cambios de v17
+
+| Cambio | Antes (v16) | Ahora |
+|---|---|---|
+| El empleado está adscrito a un consultorio | `empleado.area_unidad_id` | `empleado.consultorio_id`; su área y su unidad son las del consultorio (`v_empleado`). Sin el triángulo empleado–consultorio–área |
+| Turno del empleado | no estaba | `empleado.turno` con `CHECK` (matutino, vespertino, nocturno). El del derechohabiente sigue en `adscripcion.turno` (matutino, vespertino) |
+| Urgencia | tabla `urgencia` (subtipo de cita) | `cita.fecha_hora_egreso_urgencias` y `cita.destino_urgencias`, opcionales; `triage.cita_id` apunta a `cita` |
+| Estatus de la solicitud de estudios | `solicitud_estudio.estatus`, que recalculaba un disparador | `solicitud_estudio.fecha_hora_cancelacion`; el estatus se calcula en `v_solicitud_estudio` |
+
+El médico familiar de un derechohabiente es el del consultorio y turno de su adscripción vigente (consulta 23 de
+`sql/32_consultas.sql`). `empleado` también guarda al personal que ya dejó su plaza, así que en un consultorio y turno
+puede haber varios médicos a lo largo de los años: no hay `UNIQUE (consultorio_id, turno)`.
 
 ## 2. Capas
 
@@ -29,32 +43,35 @@ no está actualizado a v16.
 | personal | especialidad, empleado |
 | derechohabiencia | derechohabiente, beneficiario, adscripcion |
 | afiliacion | patron, registro_patronal, modalidad, afiliacion |
-| consulta | cita, urgencia, triage |
+| consulta | cita, triage |
 | expediente | expediente, nota_medica, signos_vitales |
 | farmacia | medicamento, receta, detalle_receta |
 | laboratorio | estudio, parametro, bloque, detalle_estudio, solicitud_estudio, detalle_solicitud, resultado |
 | hospitalizacion | ingreso, egreso, cama, asigna, medico_trata |
 | incapacidad | incapacidad |
 
-**Ejes del modelo.** `cita` es el centro de la operación: de ella salen urgencia, receta, solicitud de estudio,
-ingreso, incapacidad, nota médica y signos vitales. `area_unidad` es el punto de servicio. Quien cotiza y quien es
+**Ejes del modelo.** `cita` es el centro de la operación: de ella salen triage, receta, solicitud de estudio,
+ingreso, incapacidad, nota médica y signos vitales; una cita de urgencias guarda además su egreso y su destino.
+`area_unidad` es el punto de servicio, y `consultorio` el cuarto donde trabaja cada empleado y al que se adscribe cada
+derechohabiente. Quien cotiza y quien es
 beneficiario son la misma tabla, `derechohabiente`; `beneficiario` une a un titular con un familiar.
 
 **Convenciones.** snake_case en singular; llaves `SERIAL`; nombres `pk_`, `fk_`, `uq_`, `ck_`, `ix_`;
-`ON DELETE CASCADE` solo en `urgencia`, `detalle_receta` y `detalle_estudio` (hacia su estudio).
+`ON DELETE CASCADE` solo en `detalle_receta` y `detalle_estudio` (hacia su estudio).
 
 ## 3. Qué cuida la base y qué no
 
 La base cuida:
 
-- los dominios (`CHECK`), las llaves y la unicidad;
+- los dominios y la coherencia dentro de la fila (`CHECK`: por ejemplo, el egreso y el destino de urgencias van
+  juntos, y una solicitud admitida no se cancela), las llaves y la unicidad;
 - que dos pacientes no ocupen la misma cama;
 - con disparadores, las reglas del negocio que cruzan filas o tablas: quién puede atender, firmar o liberar, el
   derecho a servicio, el ciclo de vida de la cita, el orden de las fechas y las defunciones.
 
 Los disparadores también completan lo que el negocio exige siempre. Al dar de alta a una persona se abre su
-expediente. Una cita de urgencias trae su registro de urgencia, y una cita que empieza a atenderse trae su nota
-médica. El egreso libera la cama, y una defunción da de baja lo que seguía vigente.
+expediente. Una cita que empieza a atenderse trae su nota médica, y una de urgencias queda atendida al registrar su
+egreso. El egreso hospitalario libera la cama, y una defunción da de baja lo que seguía vigente.
 
 Todo eso está en [disparadores](disparadores.md), con cómo se captura a mano. Cada validación tiene su revisión en
 bloque en `sql/13`; esa revisión es la que usa la carga masiva, que copia sin disparadores.
@@ -67,11 +84,12 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 | Dato | Vista |
 |---|---|
 | Tipo de cita (de la categoría del área) | `v_cita` |
+| Área y unidad donde trabaja un empleado (las de su consultorio) | `v_empleado` |
 | Edad y derecho a servicio médico, con las ocho semanas de conservación (LSS, art. 109) | `v_derechohabiente` |
 | Situación de la afiliación | `v_afiliacion` |
 | Glasgow total | `v_triage` |
 | Límite de 72 horas de la receta (informativo) | `v_receta` |
-| Tipo de estudio y de solicitud | `v_estudio`, `v_solicitud_estudio` |
+| Tipo de estudio y de solicitud · estatus de la solicitud (cancelación, admisión y avance) | `v_estudio`, `v_solicitud_estudio` |
 | Resultado con su rango de referencia | `v_resultado` |
 | Días de estancia · cama ocupada | `v_ingreso` · `v_cama` |
 | Paciente y médico de la incapacidad · empleos que ampara | `v_incapacidad` · `v_incapacidad_empleo` |
@@ -87,7 +105,7 @@ patrón de los registros sin patrón, y restaura los formatos que alteró Excel.
 `datos/ajustes_zip.csv`. Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con `CHECK`, no
 tablas.
 
-### 5.2 Datos de v16
+### 5.2 Datos desde v16
 
 `datos/csv_zip` y `datos/csv_basica` se generan con el zip de catálogos real
 (`Catalogos_BD_IMSS_v15-20261204T065624Z-1-001.zip`, en la rama `proyecto-completo`), con las mismas reglas que la
@@ -101,6 +119,7 @@ carga masiva. Lo que cambió respecto a v15:
 | `tipo_sangre` | pasa del expediente a la persona |
 | `signos_vitales` | una toma por consulta y por triage, con frecuencia respiratoria |
 | Alergias y padecimientos | no están en v16 |
+| Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos |
 
 ### 5.3 Reglas de los datos ficticios
 
@@ -114,14 +133,14 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 
 | Función | Qué revisa | Reglas |
 |---|---|---|
-| `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 8 |
-| `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 19 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 51 |
+| `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
+| `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 18 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 52 |
 | `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 18 |
 
-`sql/31_pruebas_reglas.sql` tiene 94 casos:
+`sql/31_pruebas_reglas.sql` tiene 100 casos:
 
-- 55 datos que la base rechaza;
+- 61 datos que la base rechaza;
 - 8 flujos de captura a mano que los automáticos completan;
 - 27 que la revisión en bloque detecta, 18 de ellos clínicos;
 - 4 durante una carga masiva.
@@ -132,5 +151,6 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|
 | Formato del agregado médico | el de §5.2 |
 | Quién libera y realiza estudios | laboratorista, técnico radiólogo o químico |
-| Series de incapacidad | v16 no liga la subsecuente con su inicial: se reconocen por persona, ramo y fechas |
-| E-R | falta actualizarlo a v16 |
+| Series de incapacidad | no se liga la subsecuente con su inicial: se reconocen por persona, ramo y fechas |
+| Urgencia dentro de `cita` (v17) | egreso y destino como columnas opcionales de `cita`; por confirmar con el profesor |
+| E-R | falta actualizarlo a v17 |

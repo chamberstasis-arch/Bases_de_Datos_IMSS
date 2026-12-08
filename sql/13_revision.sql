@@ -14,9 +14,6 @@
 -- siguen dando 0 aunque pase el tiempo y la base se puede construir en cualquier fecha.
 
 CREATE FUNCTION fn_revisar_reglas() RETURNS TABLE (regla text, violaciones bigint) LANGUAGE sql STABLE AS $$
-SELECT 'Urgencia con egreso antes de la cita', count(*)
-  FROM urgencia u JOIN cita c USING (cita_id) WHERE u.fecha_hora_egreso < c.fecha_hora
-UNION ALL
 SELECT 'Resultado de un parámetro que no es del estudio', count(*)
   FROM resultado r JOIN detalle_solicitud d USING (detalle_solicitud_id)
  WHERE NOT EXISTS (SELECT 1 FROM detalle_estudio e WHERE e.estudio_id = d.estudio_id AND e.parametro_id = r.parametro_id)
@@ -100,13 +97,9 @@ SELECT 'Se adscribe (1:N): derechohabiente sin adscripción', count(*)
  WHERE NOT EXISTS (SELECT 1 FROM adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id)
 -- ---- Consulta y expediente
 UNION ALL
-SELECT 'Cita ES urgencia: cita en urgencias sin su registro de urgencia', count(*)
+SELECT 'Clasificada (1:N): cita de urgencias sin triage', count(*)
   FROM v_cita c
- WHERE c.tipo = 'urgencia' AND NOT EXISTS (SELECT 1 FROM urgencia u WHERE u.cita_id = c.cita_id)
-UNION ALL
-SELECT 'Clasificada (1:N): urgencia sin triage', count(*)
-  FROM urgencia u
- WHERE NOT EXISTS (SELECT 1 FROM triage t WHERE t.cita_id = u.cita_id)
+ WHERE c.tipo = 'urgencia' AND NOT EXISTS (SELECT 1 FROM triage t WHERE t.cita_id = c.cita_id)
 UNION ALL
 SELECT 'Genera / Describe: cita atendida (o en atención) sin nota médica', count(*)
   FROM cita c
@@ -159,18 +152,18 @@ SELECT 'Asigna: estancia con huecos o traslapes de cama (las camas cubren del in
     OR (a.ultima AND a.fecha_hora_fin IS DISTINCT FROM e.fecha_hora_egreso)
 UNION ALL
 SELECT 'Deriva: urgencia con destino hospitalización sin ingreso, o ingreso por urgencias sin ese destino', count(*)
-  FROM (SELECT u.cita_id FROM urgencia u
-         WHERE u.destino = 'hospitalizacion'
+  FROM (SELECT u.cita_id FROM cita u
+         WHERE u.destino_urgencias = 'hospitalizacion'
            AND NOT EXISTS (SELECT 1 FROM ingreso i WHERE i.cita_id = u.cita_id)
         UNION ALL
         SELECT i.cita_id FROM ingreso i
          WHERE (i.via_procedencia = 'urgencias')
-               <> EXISTS (SELECT 1 FROM urgencia u WHERE u.cita_id = i.cita_id AND u.destino = 'hospitalizacion')) x
+               <> EXISTS (SELECT 1 FROM cita u WHERE u.cita_id = i.cita_id AND u.destino_urgencias = 'hospitalizacion')) x
 UNION ALL
 SELECT 'Defunción registrada más de una vez para la misma persona (en urgencias y en hospitalización)', count(*)
   FROM (SELECT m.derechohabiente_id
-          FROM (SELECT c.derechohabiente_id FROM urgencia u JOIN cita c USING (cita_id)
-                 WHERE u.destino = 'defuncion'
+          FROM (SELECT c.derechohabiente_id FROM cita c
+                 WHERE c.destino_urgencias = 'defuncion'
                 UNION ALL
                 SELECT c.derechohabiente_id FROM egreso e JOIN ingreso i USING (ingreso_id)
                   JOIN cita c USING (cita_id) WHERE e.tipo_egreso = 'defuncion') m
@@ -182,8 +175,8 @@ COMMENT ON FUNCTION fn_revisar_cardinalidad() IS
 
 CREATE FUNCTION fn_revisar_coherencia() RETURNS TABLE (regla text, violaciones bigint) LANGUAGE sql STABLE AS $$
 WITH corte AS (SELECT max(fecha_hora) AS t FROM cita WHERE estatus <> 'programada'),   -- fecha de corte de los datos
-     muertes AS (SELECT c.derechohabiente_id, u.fecha_hora_egreso AS cuando
-                   FROM urgencia u JOIN cita c USING (cita_id) WHERE u.destino = 'defuncion'
+     muertes AS (SELECT c.derechohabiente_id, c.fecha_hora_egreso_urgencias AS cuando
+                   FROM cita c WHERE c.destino_urgencias = 'defuncion'
                  UNION ALL
                  SELECT c.derechohabiente_id, e.fecha_hora_egreso FROM egreso e
                    JOIN ingreso i USING (ingreso_id) JOIN cita c USING (cita_id)
@@ -343,18 +336,22 @@ SELECT 'Nota médica en el expediente de otra persona que la de su cita', count(
  WHERE x.derechohabiente_id <> c.derechohabiente_id
 -- ---- Urgencias
 UNION ALL
-SELECT 'Urgencia registrada en una cita que no es de urgencias', count(*)
-  FROM urgencia u JOIN v_cita c USING (cita_id) WHERE c.tipo <> 'urgencia'
+SELECT 'Egreso o destino de urgencias en una cita que no es de urgencias', count(*)
+  FROM v_cita c
+ WHERE c.tipo <> 'urgencia' AND (c.fecha_hora_egreso_urgencias IS NOT NULL OR c.destino_urgencias IS NOT NULL)
 UNION ALL
-SELECT 'Urgencia: egreso y destino van juntos, y faltan solo si la cita sigue en atención', count(*)
-  FROM urgencia u JOIN cita c USING (cita_id)
- WHERE (u.fecha_hora_egreso IS NULL) <> (u.destino IS NULL) OR (u.fecha_hora_egreso IS NULL) <> (c.estatus = 'en_atencion')
+SELECT 'Triage en una cita que no es de urgencias', count(*)
+  FROM triage t JOIN v_cita c USING (cita_id) WHERE c.tipo <> 'urgencia'
+UNION ALL
+SELECT 'Cita de urgencias: sin egreso solo mientras sigue en atención', count(*)
+  FROM v_cita c
+ WHERE c.tipo = 'urgencia' AND (c.fecha_hora_egreso_urgencias IS NULL) <> (c.estatus = 'en_atencion')
 UNION ALL
 SELECT 'Triage o nota de urgencias fuera del periodo de la urgencia', count(*)
   FROM (SELECT cita_id, fecha_hora_inicio AS cuando FROM triage
         UNION ALL SELECT cita_id, fecha_hora FROM nota_medica) t
-  JOIN urgencia u USING (cita_id) JOIN cita c USING (cita_id)
- WHERE t.cuando < c.fecha_hora OR t.cuando > u.fecha_hora_egreso
+  JOIN v_cita c USING (cita_id)
+ WHERE c.tipo = 'urgencia' AND (t.cuando < c.fecha_hora OR t.cuando > c.fecha_hora_egreso_urgencias)
 -- ---- Farmacia y laboratorio
 UNION ALL
 SELECT 'Receta surtida sin piezas entregadas, o no surtida con piezas', count(*)
@@ -371,9 +368,9 @@ SELECT 'Estudio realizado o liberado por quien no puede', count(*)
 UNION ALL
 SELECT 'Estudio realizado y liberado por personal de distintas unidades', count(*)
   FROM detalle_solicitud d
-  JOIN empleado r ON r.empleado_id = d.empleado_realiza_id JOIN area_unidad ar ON ar.area_unidad_id = r.area_unidad_id
-  JOIN empleado l ON l.empleado_id = d.empleado_libera_id JOIN area_unidad al ON al.area_unidad_id = l.area_unidad_id
- WHERE ar.unidad_medica_id <> al.unidad_medica_id
+  JOIN v_empleado r ON r.empleado_id = d.empleado_realiza_id
+  JOIN v_empleado l ON l.empleado_id = d.empleado_libera_id
+ WHERE r.unidad_medica_id <> l.unidad_medica_id
 UNION ALL
 SELECT 'Estudio de gabinete liberado sin interpretación, o interpretación en un estudio que no la lleva', count(*)
   FROM detalle_solicitud d JOIN v_estudio e USING (estudio_id)
@@ -384,17 +381,9 @@ SELECT 'Estudio realizado antes de que se admitiera su solicitud', count(*)
   FROM detalle_solicitud d JOIN solicitud_estudio s USING (solicitud_estudio_id)
  WHERE d.fecha_hora_realizacion < s.fecha_hora_admision
 UNION ALL
--- solicitada o cancelada: sin admitir y nada realizado · recibida: admitida, nada realizado
--- en_proceso: algo realizado y no todo entregado · completada: todos sus estudios entregados
-SELECT 'Solicitud cuyo estatus no corresponde a la admisión y al avance de sus estudios', count(*)
-  FROM solicitud_estudio s
-  JOIN (SELECT solicitud_estudio_id, count(*) AS n, count(fecha_hora_realizacion) AS realizados,
-               count(fecha_hora_entrega) AS entregados
-          FROM detalle_solicitud GROUP BY solicitud_estudio_id) d USING (solicitud_estudio_id)
- WHERE (s.fecha_hora_admision IS NULL) <> (s.estatus IN ('solicitada', 'cancelada'))
-    OR CASE s.estatus WHEN 'completada' THEN d.entregados < d.n
-                      WHEN 'en_proceso' THEN d.realizados = 0 OR d.entregados = d.n
-                      ELSE d.realizados > 0 END
+SELECT 'Estudio realizado en una solicitud cancelada', count(*)
+  FROM detalle_solicitud d JOIN solicitud_estudio s USING (solicitud_estudio_id)
+ WHERE d.fecha_hora_realizacion IS NOT NULL AND s.fecha_hora_cancelacion IS NOT NULL
 UNION ALL
 SELECT 'Parámetro con dos rangos de referencia para el mismo sexo y edad', count(*)
   FROM parametro a
@@ -433,9 +422,8 @@ SELECT 'Médico tratante fuera del periodo de la estancia', count(*)
 -- ---- La misma unidad: el personal trabaja en la unidad donde atiende
 UNION ALL
 SELECT 'Cita atendida por un médico de otra unidad', count(*)
-  FROM v_cita c JOIN empleado m USING (empleado_id)
-  JOIN area_unidad am ON am.area_unidad_id = m.area_unidad_id
- WHERE am.unidad_medica_id <> c.unidad_medica_id
+  FROM v_cita c JOIN v_empleado m USING (empleado_id)
+ WHERE m.unidad_medica_id <> c.unidad_medica_id
 UNION ALL
 SELECT 'Nota de consulta firmada por otro médico que el que atendió la cita', count(*)
   FROM nota_medica n JOIN v_cita c USING (cita_id)
@@ -443,15 +431,14 @@ SELECT 'Nota de consulta firmada por otro médico que el que atendió la cita', 
 UNION ALL
 SELECT 'Nota de urgencias firmada por un médico de otra unidad', count(*)
   FROM nota_medica n JOIN v_cita c USING (cita_id)
-  JOIN empleado m ON m.empleado_id = n.empleado_id
-  JOIN area_unidad am ON am.area_unidad_id = m.area_unidad_id
- WHERE c.tipo = 'urgencia' AND am.unidad_medica_id <> c.unidad_medica_id
+  JOIN v_empleado m ON m.empleado_id = n.empleado_id
+ WHERE c.tipo = 'urgencia' AND m.unidad_medica_id <> c.unidad_medica_id
 UNION ALL
 SELECT 'Cama o médico tratante de otra unidad que la del ingreso', count(*)
   FROM ingreso i JOIN v_cita c USING (cita_id)
   JOIN (SELECT a.ingreso_id, k.area_unidad_id FROM asigna a JOIN cama k USING (cama_id)
         UNION ALL
-        SELECT t.ingreso_id, m.area_unidad_id FROM medico_trata t JOIN empleado m USING (empleado_id)) x
+        SELECT t.ingreso_id, m.area_unidad_id FROM medico_trata t JOIN v_empleado m USING (empleado_id)) x
        USING (ingreso_id)
   JOIN area_unidad ax ON ax.area_unidad_id = x.area_unidad_id
  WHERE ax.unidad_medica_id <> c.unidad_medica_id
@@ -598,7 +585,7 @@ SELECT 'Persona con diagnósticos que se excluyen o repetidos cuando ocurren una
 -- ---- Gravedad
 UNION ALL
 SELECT 'Defunción por un diagnóstico que no la explica', count(*)
-  FROM (SELECT d.diagnostico FROM urgencia u JOIN dx_cita d USING (cita_id) WHERE u.destino = 'defuncion'
+  FROM (SELECT d.diagnostico FROM cita u JOIN dx_cita d USING (cita_id) WHERE u.destino_urgencias = 'defuncion'
         UNION ALL
         SELECT diagnostico_egreso FROM egreso WHERE tipo_egreso = 'defuncion') x, grave g
  WHERE x.diagnostico !~ g.causa_muerte

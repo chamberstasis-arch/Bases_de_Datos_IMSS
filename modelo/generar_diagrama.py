@@ -45,7 +45,7 @@ MODULOS = {
         ['solicitud_estudio'], ['detalle_solicitud'], ['resultado', 'estudio'], ['detalle_estudio', 'parametro', 'bloque']]),
     'afiliacion': ('Afiliación', '#FFF2CC', [['patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
     'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [['derechohabiente'], ['beneficiario', 'adscripcion']]),
-    'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['urgencia', 'triage']]),
+    'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['triage']]),
     'farmacia': ('Farmacia', '#D5E8D4', [['medicamento'], ['receta', 'detalle_receta']]),
     'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado']]),
     'expediente': ('Expediente clínico', '#E8F0D8', [['expediente'], ['nota_medica', 'signos_vitales']]),
@@ -173,7 +173,7 @@ def pagina_completa(tablas):
     for clave in list(p.nodos):
         for fk in tablas[clave]['fks']:
             p.enlazar(clave, fk, fk['ref'])
-    p.textos.append((40, 36, f'IMSS — Modelo relacional v16 · {len(tablas)} tablas', 28))
+    p.textos.append((40, 36, f'IMSS — Modelo relacional v17 · {len(tablas)} tablas', 28))
     p.leyenda(40, 56)
     return p
 

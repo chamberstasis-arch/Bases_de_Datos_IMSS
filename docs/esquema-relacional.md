@@ -14,7 +14,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Laboratorio y gabinete
 
-- **solicitud_estudio** [ENTIDAD] (solicitud_estudio_id `PK`, cita_id `FK→cita`, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision ?, estatus)
+- **solicitud_estudio** [ENTIDAD] (solicitud_estudio_id `PK`, cita_id `FK→cita`, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision ?, fecha_hora_cancelacion ?)
 - **detalle_solicitud** [ASOCIATIVA] (detalle_solicitud_id `PK`, solicitud_estudio_id `FK→solicitud_estudio`, estudio_id `FK→estudio`, empleado_realiza_id `FK→empleado` ?, empleado_libera_id `FK→empleado` ?, metodo ?, fecha_hora_realizacion ?, fecha_hora_liberacion ?, fecha_hora_entrega ?, interpretacion ?, archivo ?)
 - **resultado** [ASOCIATIVA] (resultado_id `PK`, detalle_solicitud_id `FK→detalle_solicitud`, parametro_id `FK→parametro`, valor_numerico ?, valor_texto ?)
 - **estudio** [ENTIDAD] (estudio_id `PK`, area_medica_id `FK→area_medica`, nombre, preparacion ?)
@@ -37,9 +37,8 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Consulta y urgencias
 
-- **cita** [ENTIDAD] (cita_id `PK`, derechohabiente_id `FK→derechohabiente`, area_unidad_id `FK→area_unidad`, empleado_id `FK→empleado` ?, fecha_hora, motivo ?, estatus)
-- **urgencia** [SUBTIPO] (cita_id `PK` `FK→cita`, fecha_hora_egreso ?, destino ?)
-- **triage** [ENTIDAD] (triage_id `PK`, cita_id `FK→urgencia`, fecha_hora_inicio, fecha_hora_fin ?, color, apertura_ocular ?, respuesta_verbal ?, respuesta_motora ?)
+- **cita** [ENTIDAD] (cita_id `PK`, derechohabiente_id `FK→derechohabiente`, area_unidad_id `FK→area_unidad`, empleado_id `FK→empleado` ?, fecha_hora, motivo ?, estatus, fecha_hora_egreso_urgencias ?, destino_urgencias ?)
+- **triage** [ENTIDAD] (triage_id `PK`, cita_id `FK→cita`, fecha_hora_inicio, fecha_hora_fin ?, color, apertura_ocular ?, respuesta_verbal ?, respuesta_motora ?)
 
 ## Farmacia
 
@@ -50,7 +49,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 ## Personal
 
 - **especialidad** [ENTIDAD] (especialidad_id `PK`, nombre)
-- **empleado** [ENTIDAD] (empleado_id `PK`, area_unidad_id `FK→area_unidad` ?, especialidad_id `FK→especialidad` ?, matricula, curp, nombres, primer_apellido, segundo_apellido ?, puesto, tipo_contrato, cedula_profesional ?, cedula_especialidad ?, telefono ?, correo_electronico ?)
+- **empleado** [ENTIDAD] (empleado_id `PK`, consultorio_id `FK→consultorio` ?, especialidad_id `FK→especialidad` ?, matricula, curp, nombres, primer_apellido, segundo_apellido ?, puesto, tipo_contrato, turno, cedula_profesional ?, cedula_especialidad ?, telefono ?, correo_electronico ?)
 
 ## Expediente clínico
 

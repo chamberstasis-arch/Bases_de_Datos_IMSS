@@ -53,8 +53,9 @@ CREATE TABLE solicitud_estudio (
     fecha_orden            DATE        NOT NULL,
     diagnostico_presuntivo TEXT        NOT NULL,
     fecha_hora_admision    TIMESTAMP,
-    estatus                VARCHAR(12) NOT NULL CONSTRAINT ck_solicitud_estudio_estatus CHECK (estatus IN
-                           ('solicitada', 'recibida', 'en_proceso', 'completada', 'cancelada'))
+    fecha_hora_cancelacion TIMESTAMP,   -- el estatus se calcula en v_solicitud_estudio
+    CONSTRAINT ck_solicitud_estudio_cancelacion CHECK (fecha_hora_cancelacion IS NULL OR fecha_hora_admision IS NULL),
+    CONSTRAINT ck_solicitud_estudio_cancelacion_fecha CHECK (fecha_hora_cancelacion IS NULL OR fecha_hora_cancelacion::date >= fecha_orden)
 );
 COMMENT ON TABLE solicitud_estudio IS '[ENTIDAD] {laboratorio} Orden de estudios emitida en una atención';
 CREATE INDEX ix_solicitud_estudio_cita_id ON solicitud_estudio (cita_id);

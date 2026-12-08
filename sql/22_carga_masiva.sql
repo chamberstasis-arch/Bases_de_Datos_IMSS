@@ -1,4 +1,4 @@
--- Carga MASIVA de datos ficticios: 1,000,000 derechohabientes (23 tablas)
+-- Carga MASIVA de datos ficticios: 1,000,000 derechohabientes (22 tablas)
 -- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,
 -- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/22_carga_masiva.sql
@@ -13,12 +13,12 @@ SET synchronous_commit = off;
 BEGIN;
 SET LOCAL imss.carga = 'on';
 
-DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'derechohabiente', 'beneficiario', 'adscripcion', 'afiliacion', 'cita', 'urgencia', 'triage', 'receta', 'detalle_receta', 'solicitud_estudio', 'detalle_solicitud', 'resultado', 'cama', 'ingreso', 'asigna', 'medico_trata', 'egreso', 'expediente', 'nota_medica', 'signos_vitales', 'incapacidad']::regclass[]); END $$;
+DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'derechohabiente', 'beneficiario', 'adscripcion', 'afiliacion', 'cita', 'triage', 'receta', 'detalle_receta', 'solicitud_estudio', 'detalle_solicitud', 'resultado', 'cama', 'ingreso', 'asigna', 'medico_trata', 'egreso', 'expediente', 'nota_medica', 'signos_vitales', 'incapacidad']::regclass[]); END $$;
 
 \echo '  consultorio'
 \copy consultorio (consultorio_id, area_unidad_id, numero) FROM 'datos/csv_masiva/consultorio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  empleado'
-\copy empleado (empleado_id, area_unidad_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_masiva/empleado.csv' WITH (FORMAT csv, HEADER true)
+\copy empleado (empleado_id, consultorio_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, turno, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_masiva/empleado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiente'
 \copy derechohabiente (derechohabiente_id, nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, fecha_defuncion, tipo_sangre, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_masiva/derechohabiente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  beneficiario'
@@ -28,9 +28,7 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  afiliacion'
 \copy afiliacion (afiliacion_id, derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta, fecha_fin_vigencia, fecha_baja) FROM 'datos/csv_masiva/afiliacion.csv' WITH (FORMAT csv, HEADER true)
 \echo '  cita'
-\copy cita (cita_id, derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus) FROM 'datos/csv_masiva/cita.csv' WITH (FORMAT csv, HEADER true)
-\echo '  urgencia'
-\copy urgencia (cita_id, fecha_hora_egreso, destino) FROM 'datos/csv_masiva/urgencia.csv' WITH (FORMAT csv, HEADER true)
+\copy cita (cita_id, derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus, fecha_hora_egreso_urgencias, destino_urgencias) FROM 'datos/csv_masiva/cita.csv' WITH (FORMAT csv, HEADER true)
 \echo '  triage'
 \copy triage (triage_id, cita_id, fecha_hora_inicio, fecha_hora_fin, color, apertura_ocular, respuesta_verbal, respuesta_motora) FROM 'datos/csv_masiva/triage.csv' WITH (FORMAT csv, HEADER true)
 \echo '  receta'
@@ -38,7 +36,7 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  detalle_receta'
 \copy detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida) FROM 'datos/csv_masiva/detalle_receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  solicitud_estudio'
-\copy solicitud_estudio (solicitud_estudio_id, cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, estatus) FROM 'datos/csv_masiva/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy solicitud_estudio (solicitud_estudio_id, cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_masiva/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_solicitud'
 \copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_id, estudio_id, empleado_realiza_id, empleado_libera_id, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_masiva/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
 \echo '  resultado'

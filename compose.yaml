@@ -12,7 +12,7 @@ services:
       POSTGRES_USER: ${IMSS_USUARIO:-imss}
       POSTGRES_PASSWORD: ${IMSS_CONTRASENA:-imss}
       IMSS_PUERTO: ${IMSS_PUERTO:-5433}           # solo para el mensaje de conexión
-      IMSS_CARGA: ${IMSS_CARGA:-}                 # vacío: básica sin el zip, masiva con él
+      IMSS_CARGA: ${IMSS_CARGA:-}                 # vacío o basica: 5,000; masiva: el millón (montar_completa.py)
       IMSS_DERECHOHABIENTES: ${IMSS_DERECHOHABIENTES:-}
     ports:
       # 5433 para no chocar con un PostgreSQL ya instalado en 5432; 127.0.0.1: solo desde esta computadora

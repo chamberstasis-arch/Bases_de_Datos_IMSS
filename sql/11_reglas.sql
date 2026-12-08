@@ -31,15 +31,16 @@ CREATE FUNCTION fn_diagnostico_pendiente() RETURNS text LANGUAGE sql IMMUTABLE A
 $$;
 
 -- Derecho a servicio médico en un día: afiliación propia, o ser beneficiario de quien la tiene, con las ocho
--- semanas de conservación de derechos (Ley del Seguro Social, art. 109)
+-- semanas de conservación de derechos (Ley del Seguro Social, art. 109). La modalidad 40 (continuación voluntaria)
+-- cotiza para la pensión, pero no da servicio médico.
 CREATE FUNCTION fn_tiene_derecho(paciente integer, dia date) RETURNS boolean LANGUAGE sql STABLE AS $$
 SELECT EXISTS (SELECT 1 FROM afiliacion a
-                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia
+                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_id NOT IN (SELECT modalidad_id FROM modalidad WHERE clave = '40')
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
     OR EXISTS (SELECT 1 FROM beneficiario r JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
                 WHERE r.familiar_id = paciente AND (r.fecha_baja IS NULL OR r.fecha_baja >= dia)
-                  AND a.fecha_alta <= dia
+                  AND a.fecha_alta <= dia AND a.modalidad_id NOT IN (SELECT modalidad_id FROM modalidad WHERE clave = '40')
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
 $$;
@@ -666,7 +667,7 @@ BEGIN
     SELECT c.derechohabiente_id, d.fecha_defuncion INTO paciente, muerte
       FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.cita_id = NEW.cita_id;
     IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
-                    WHERE a.derechohabiente_id = paciente AND m.clave <> 'PE' AND a.fecha_alta <= NEW.fecha_inicio
+                    WHERE a.derechohabiente_id = paciente AND m.clave NOT IN ('PE', '40') AND a.fecha_alta <= NEW.fecha_inicio
                       AND (a.fecha_baja IS NULL OR a.fecha_baja > NEW.fecha_inicio)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= NEW.fecha_inicio)) THEN
         PERFORM fn_rechazar('Solo un asegurado con empleo vigente al iniciar recibe incapacidad');

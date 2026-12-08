@@ -3,6 +3,8 @@ Legacy/Formatos/
 
 # No se publican: citan identificadores o traen nombres completos de personas
 *.zip
+# El zip de catálogos oficiales sí se versiona: con él se genera la carga completa (montar_completa.py)
+!Catalogos_BD_IMSS_v15*.zip
 Legacy/Planeaci*
 Legacy/Revisi*
 

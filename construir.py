@@ -15,7 +15,7 @@ Dos cargas de datos ficticios, con las mismas reglas (se combinan con cualquiera
                      zip de catálogos y se carga como pg_restore (sql/22, sql/14_carga_masiva.sql).
     --carga basica   5,000 derechohabientes: 20 MB de CSV versionados en git, menos de un minuto; no requiere el
                      zip. Cada fila entra con llaves foráneas y disparadores activos (sql/21).
-    Por omisión: la masiva si está el zip (rama del proyecto completo) y la básica si no (rama main, de pruebas).
+    Por omisión: la básica. La completa, con el millón, se pide con --carga masiva o con montar_completa.py.
     --derechohabientes N   otro volumen para la carga elegida.
 La masiva se compara con el millón de referencia (datos/csv_masiva.sha256, si existe); --actualizar-huella la
 reescribe cuando el generador cambia a propósito.
@@ -151,6 +151,9 @@ def construir_base(base, recrear, con_zip, carga):
     salida = paso('Probar que las reglas rechazan datos inválidos', psql('-f', 'sql/31_pruebas_reglas.sql'))
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-5:]))
     paso('Correr las consultas de ejemplo', psql('-f', 'sql/32_consultas.sql'))
+    if carga == 'masiva':
+        paso('Revisar que todo dato de catálogo se use (sql/33_cobertura.sql)', psql('-f', 'sql/33_cobertura.sql'),
+             mostrar=True)
     paso('Generar el diagrama y el esquema en texto', script('modelo/generar_diagrama.py'), mostrar=True)
     if con_zip:
         paso('Análisis de campo de los catálogos (docs/analisis-catalogos.md)', script('datos/analizar_catalogos.py'), mostrar=True)
@@ -163,7 +166,7 @@ def main():
     p.add_argument('--solo-archivos', action='store_true', help='no usar PostgreSQL')
     p.add_argument('--sin-regenerar', action='store_true', help='usar los CSV ya existentes')
     p.add_argument('--carga', choices=['masiva', 'basica'],
-                   help='masiva: 1,000,000 de derechohabientes (por omisión si está el zip); basica: 5,000, en git')
+                   help='basica (por omisión): 5,000 derechohabientes, en git; masiva: 1,000,000, necesita el zip')
     p.add_argument('--derechohabientes', type=int, help='otro volumen para la carga elegida')
     p.add_argument('--actualizar-huella', action='store_true',
                    help='guardar en datos/csv_masiva.sha256 la huella de la masiva recién generada')
@@ -179,7 +182,7 @@ def main():
         os.remove(REGISTRO)
     paso('Pasar las reglas de datos/reglas a SQL', script('datos/reglas.py'), mostrar=True)
     con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v15*.zip')))
-    a.carga = a.carga or ('masiva' if con_zip else 'basica')
+    a.carga = a.carga or 'basica'
     generador = script('datos/generar_datos_inventados.py')
     volumen = ['--derechohabientes', str(a.derechohabientes)] if a.derechohabientes else []
     if a.sin_regenerar or not con_zip:

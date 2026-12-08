@@ -24,13 +24,15 @@ SELECT a.*,
   FROM afiliacion a;
 
 -- Derecho a servicio médico: sin fecha de defunción y con afiliación vigente propia o de su titular, o dentro de las
--- ocho semanas de conservación de derechos posteriores a la baja (Ley del Seguro Social, art. 109).
+-- ocho semanas de conservación de derechos posteriores a la baja (Ley del Seguro Social, art. 109). La modalidad 40
+-- (continuación voluntaria) no da servicio médico.
 -- Se arma como un LEFT JOIN contra el conjunto de personas con derecho: con EXISTS sobre un CTE materializado, el
 -- planificador podía recorrer el CTE completo por cada persona (cuadrático: no terminaba con un millón).
 CREATE VIEW v_derechohabiente AS
 WITH cubre AS NOT MATERIALIZED (
-         SELECT derechohabiente_id FROM afiliacion
-          WHERE (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
+         SELECT derechohabiente_id FROM afiliacion a
+          WHERE a.modalidad_id NOT IN (SELECT modalidad_id FROM modalidad WHERE clave = '40')
+            AND (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
             AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56)),
      con_derecho AS (
          SELECT derechohabiente_id FROM cubre
@@ -106,14 +108,14 @@ SELECT i.*, c.derechohabiente_id, c.empleado_id AS empleado_autoriza_id
   FROM incapacidad i
   JOIN cita c USING (cita_id);
 
--- Una pensión (modalidad PE) no es un empleo
+-- Una pensión (modalidad PE) no es un empleo, ni la continuación voluntaria (40)
 CREATE VIEW v_incapacidad_empleo AS
 SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_id
   FROM incapacidad i
   JOIN cita c USING (cita_id)
   JOIN afiliacion a ON a.derechohabiente_id = c.derechohabiente_id
   JOIN modalidad m ON m.modalidad_id = a.modalidad_id
- WHERE m.clave <> 'PE'
+ WHERE m.clave NOT IN ('PE', '40')
    AND a.fecha_alta <= i.fecha_inicio
    AND (a.fecha_baja IS NULL OR a.fecha_baja > i.fecha_inicio)
    AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= i.fecha_inicio);

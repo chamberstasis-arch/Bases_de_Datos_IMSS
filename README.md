@@ -10,7 +10,7 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 |---|---|
 | Modelo | 37 tablas en el esquema `public`, 271 columnas y 48 llaves foráneas (relacional v17) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 201,627 filas ficticias y 31,200 de los catálogos oficiales |
+| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 201,841 filas ficticias y 31,198 de los catálogos oficiales. Con `python3 montar_completa.py`, un millón (39.3 millones de filas), con todos los datos de los catálogos en uso |
 | Comprobaciones | 96 verificaciones de consistencia y 100 pruebas de reglas, en cada construcción |
 
 ## Requisitos
@@ -89,6 +89,8 @@ Si el cliente corre en otro contenedor, o quieres abrir el servidor a tu red loc
 | Ver el registro de la construcción | `docker compose logs` |
 | Borrar todo y reconstruir desde cero | `docker compose down -v` y luego `docker compose up -d --build --wait` |
 | Aplicar cambios nuevos del repositorio | ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente) |
+| Montar la base completa, con el millón de derechohabientes (unos 20 minutos) | `python3 montar_completa.py` |
+| Volver a la base pequeña | `docker compose down -v` y luego `docker compose up -d --build --wait` |
 
 Los comandos se ejecutan dentro de la carpeta del proyecto.
 
@@ -165,7 +167,9 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | Ruta | Contenido |
 |---|---|
 | `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | servidor en Docker |
-| `construir.py` | construcción y verificación automáticas de la base |
+| `construir.py` | construcción y verificación automáticas de la base (por omisión, la pequeña) |
+| `montar_completa.py` | monta la base completa, con el millón de derechohabientes |
+| `Catalogos_BD_IMSS_v15-*.zip` | catálogos oficiales con los que se generan los datos |
 | `modelo/` | modelo relacional vigente (`IMSS_relacional_v17.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
@@ -177,6 +181,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 |---|---|
 | [Guía avanzada](docs/guia-avanzada.md) | configuración, cargas de datos, otros clientes y detalles de Docker |
 | [Arquitectura](docs/arquitectura.md) | capas, reglas, derivados y datos |
+| [Guía de inserción con SQL](docs/insertar-datos.md) | cómo insertar con SQL un paciente, sus citas, recetas, estudios, urgencias, hospitalizaciones e incapacidades, paso a paso |
 | [Disparadores](docs/disparadores.md) | qué valida y qué completa la base sola, y cómo capturar a mano (alta, consulta, urgencia, hospitalización…) |
 | [Esquema relacional](docs/esquema-relacional.md) | tablas, llaves y columnas en texto |
 | [Diagramas](docs/diagramas/00_completo.png) | diagrama completo y uno por módulo |

@@ -24,7 +24,8 @@ cargas cumplen exactamente las mismas reglas.
 
 ## 1. Cómo se captura a mano
 
-Los ejemplos usan IDs ilustrativos. Cada `INSERT` o `UPDATE` suelto es su propia transacción.
+Resumen por flujo. La guía completa, con cada `INSERT` y cómo encontrar los IDs, está en
+[guía de inserción con SQL](insertar-datos.md). Los ejemplos usan IDs ilustrativos. Cada `INSERT` o `UPDATE` suelto es su propia transacción.
 
 ### Alta de una persona
 

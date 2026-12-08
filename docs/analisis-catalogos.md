@@ -10,7 +10,7 @@ disparadores, después de restaurar los formatos de la sección 1.
 | Medida | Resultado |
 |---|---|
 | Tablas del zip cargadas completas | 11 de 15 |
-| Filas del zip cargadas | 31,200 de 31,159 |
+| Filas del zip cargadas | 31,198 de 31,159 |
 | Columnas con formato alterado por Excel | 5 (en 3 tablas) |
 | Columnas del zip que no se cargan en su tabla | 1 |
 | Columnas del modelo que la hoja no trae | 8: organo_desconcentrado.tipo, organo_desconcentrado.nombre_director, organo_desconcentrado.telefono, organo_desconcentrado.estado, organo_desconcentrado.especialidad_principal, parametro.sexo, parametro.edad_min, parametro.edad_max |
@@ -120,7 +120,7 @@ llaves foráneas y disparadores.
 | area_unidad | area_medica_id | integer | sí | 0 | 58 | 2 |
 | area_unidad | piso_ala | varchar(40) |  | 0 | 45 | 32 / 40 |
 | area_unidad | estatus | varchar(15) | sí | 0 | 1 | 6 / 15 |
-| detalle_estudio | detalle_estudio_id | integer | sí | 0 | 189 | 3 |
+| detalle_estudio | detalle_estudio_id | integer | sí | 0 | 187 | 3 |
 | detalle_estudio | estudio_id | integer | sí | 0 | 44 | 2 |
 | detalle_estudio | parametro_id | integer | sí | 0 | 150 | 3 |
 | detalle_estudio | bloque_id | integer |  | 15 | 34 | 2 |

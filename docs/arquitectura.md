@@ -35,7 +35,7 @@ puede haber varios médicos a lo largo de los años: no hay `UNIQUE (consultorio
 | 3. Derivados | 2 columnas generadas (`signos_vitales.imc`, `incapacidad.fecha_fin`) y las vistas | `sql/12` |
 | 4. Revisión | funciones que revisan los datos en bloque | `sql/13`, `sql/14` |
 | 5. Carga | catálogos del zip y datos ficticios | `sql/20`, `sql/21`, `sql/22` |
-| 6. Verificación | consistencia, pruebas de rechazo y consultas de ejemplo | `sql/30`, `sql/31`, `sql/32` |
+| 6. Verificación | consistencia, pruebas de rechazo, consultas de ejemplo y, en la carga completa, cobertura de los catálogos | `sql/30`–`sql/33` |
 
 | Módulo | Tablas |
 |---|---|
@@ -119,6 +119,8 @@ carga masiva. Lo que cambió respecto a v15:
 | `tipo_sangre` | pasa del expediente a la persona |
 | `signos_vitales` | una toma por consulta y por triage, con frecuencia respiratoria |
 | Alergias y padecimientos | no están en v16 |
+| Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan un tiempo después de su último empleo |
+| Cobertura (carga completa) | cada dato de los catálogos se usa al menos una vez: todo servicio de toda unidad tiene personal; las 75 especialidades, las 16 modalidades, los 187 medicamentos (los inyectables, en urgencias), los 74 estudios y sus parámetros aparecen en los datos. Lo exige `sql/33_cobertura.sql` |
 | Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos |
 
 ### 5.3 Reglas de los datos ficticios

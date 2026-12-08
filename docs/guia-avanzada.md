@@ -65,14 +65,32 @@ Copia `.env.ejemplo` como `.env` y cambia lo que necesites:
 | `IMSS_USUARIO`, `IMSS_CONTRASENA` | `imss`, `imss` | usuario del servidor. Solo cuentan al crear el volumen; para cambiarlos, `docker compose down -v` |
 | `IMSS_PUERTO` | `5433` | puerto en tu computadora |
 | `IMSS_ESCUCHA` | `127.0.0.1` | solo esta computadora; `0.0.0.0` acepta también la red local (cambia antes la contraseña) |
-| `IMSS_CARGA` | vacío | `basica` o `masiva`; vacío: básica sin el zip, masiva con él |
+| `IMSS_CARGA` | vacío | vacío o `basica`: 5,000 derechohabientes; `masiva`: el millón (necesita el zip; ver abajo) |
 | `IMSS_DERECHOHABIENTES` | vacío | otro volumen para la carga elegida (necesita el zip) |
 
-### La carga masiva en Docker
+### La base completa (el millón)
 
-Necesita el zip de catálogos en la carpeta, y el zip viene en `proyecto-completo`. Hay dos formas:
-- traer los archivos de Docker a esa rama: `git merge main` desde `proyecto-completo`;
-- o copiar el zip a la carpeta.
+Por omisión se construye la base pequeña. La completa se monta con un solo comando, desde la carpeta del proyecto:
+
+```
+python3 montar_completa.py
+```
+
+El script hace tres cosas:
+- Usa el zip de catálogos que viene en el repositorio, en la raíz.
+- No pregunta nada: reemplaza la base actual (lo capturado a mano se pierde; respáldalo antes con `pg_dump`).
+- Ejecuta `docker compose down -v` y `docker compose up -d --build --wait` con `IMSS_CARGA=masiva`.
+
+En la completa se usa cada dato de los catálogos al menos una vez:
+- todas las unidades, servicios, áreas, especialidades y modalidades;
+- todos los registros patronales;
+- todos los medicamentos, estudios, parámetros y bloques.
+
+Al construirla, `sql/33_cobertura.sql` lo comprueba y detiene la construcción si algo queda sin usar.
+
+Sin Docker, `python3 montar_completa.py --sin-docker` hace lo mismo en tu PostgreSQL; agrega `--host`, `--puerto` y
+`--usuario` si hace falta. Para volver a la pequeña: `docker compose down -v` y `docker compose up -d --build
+--wait`.
 
 El contenedor genera el millón y, si está `datos/csv_masiva.sha256`, lo compara con el de referencia. Después lo
 carga, exige las reglas y borra los CSV del contenedor.
@@ -91,8 +109,7 @@ contenedor `localhost` es él mismo. Tienes dos opciones:
 
 - Python 3 (solo biblioteca estándar).
 - PostgreSQL 15 o posterior con la extensión `btree_gist` (paquetes *contrib*). Probado en 18.
-- Para la carga masiva: el zip de catálogos `Catalogos_BD_IMSS_v15-*.zip` en la raíz. Viene en la rama
-  `proyecto-completo`; `main` no lo trae y usa la carga básica.
+- Para la carga masiva: el zip de catálogos `Catalogos_BD_IMSS_v15-*.zip` en la raíz. Viene en el repositorio.
 - Opcional: `rsvg-convert` (para las imágenes).
 
 ## Un solo comando (desde la carpeta raíz)
@@ -106,8 +123,8 @@ contenedor `localhost` es él mismo. Tienes dos opciones:
 | Otro nombre de base | `python3 construir.py --base imss_pruebas` |
 | Solo regenerar CSV y scripts de SQL puro | `python3 construir.py --solo-archivos` |
 | No regenerar los CSV | agrega `--sin-regenerar` |
-| **Carga básica** (5,000 derechohabientes, sin zip; la de por omisión en `main`) | agrega `--carga basica` |
-| **Carga masiva** (1,000,000; la de por omisión si está el zip) | agrega `--carga masiva` |
+| **Carga básica** (5,000 derechohabientes, sin zip; la de por omisión) | no agregues nada, o `--carga basica` |
+| **Carga masiva** (1,000,000; necesita el zip) | agrega `--carga masiva`, o usa `python3 montar_completa.py --sin-docker` |
 | Otro volumen para la carga elegida | agrega `--derechohabientes 30000` |
 | Guardar como referencia la masiva recién generada | agrega `--actualizar-huella` (solo si el generador cambió a propósito) |
 
@@ -119,7 +136,7 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 | | Carga básica | Carga masiva |
 |---|---|---|
 | Derechohabientes | 5,000 | 1,000,000 |
-| Filas ficticias | 201,627 | 40,375,834 |
+| Filas ficticias | 201,841 | 39,335,436 |
 | CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (4 GB, se genera; necesita el zip). Se compara archivo por archivo con el millón de referencia (`datos/csv_masiva.sha256`) |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
@@ -131,7 +148,7 @@ En ninguna de las dos se confirma algo que viole una regla: si un dato rompe una
 o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla ficticia van de 1 al total, sin
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
-La masiva ocupa varios GB entre los CSV y la base (con v16 todavía no se ha generado ni medido). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+La masiva ocupa unos 4 GB de CSV y unos 8 GB de base. Con v17 se genera en unos 100 s, se carga en 4.3 minutos y se verifica, prueba y revisa su cobertura en otros 9 (20 hilos). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.
@@ -151,6 +168,7 @@ detiene y deja el detalle en `construccion.log`.
 | 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 96 comprobaciones no da 0 (7 de disparadores, 18 de llaves y cardinalidad, 52 de coherencia y políticas, 18 clínicas y de contenido, y tablas vacías) |
 | 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (100 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
+| 9b | Cobertura de catálogos (solo la completa) | `sql/33_cobertura.sql` | algún dato de catálogo quedó sin usar |
 | 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |
 | 11 | Análisis de campo del zip | `datos/analizar_catalogos.py` → `docs/analisis-catalogos.md` | no se puede leer el zip |
 

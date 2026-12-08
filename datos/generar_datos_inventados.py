@@ -361,8 +361,10 @@ def apellido():
 
 
 # ---------------------------------------------------------------------------------------------- preparación
-def preparar(n_total):
-    """Catálogos del zip, unidades activas, personal, farmacias y población objetivo por estado."""
+def preparar(n_total, cobertura=False):
+    """Catálogos del zip, unidades activas, personal, farmacias y población objetivo por estado.
+    Con cobertura (la carga masiva), todo servicio de toda unidad tiene su cuarto de trabajo y su personal, y entre
+    todos cubren las especialidades del catálogo: ningún dato de catálogo queda sin usar (sql/33_cobertura.sql)."""
     def h(n):
         return hoja(n, carpeta='01_carga_directa_postgresql')
 
@@ -394,7 +396,8 @@ def preparar(n_total):
               valor_ref_min=texto(r['valor_ref_min']), valor_ref_max=texto(r['valor_ref_max']),
               valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
         [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
-              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')])
+              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')],
+        {i: s for i, (s, _, _) in P.ESTUDIO_SEXO_EDAD.items() if s})
     parametros = {x['parametro_id']: x for x in parametros}
     G.renglones = defaultdict(list)                             # estudio -> [(detalle_estudio_id, parametro)]
     for r in detalles:
@@ -404,6 +407,7 @@ def preparar(n_total):
     G.obligatorias = {entero(r['modalidad_id']) for r in h('07_modalidad.xlsx') if texto(r['regimen']).lower() == 'obligatorio'}
     G.modalidad[MODALIDAD_PENSIONADOS['clave']] = max(G.modalidad.values()) + 1     # la agrega preparar_datos_zip.py
     G.obligatorias.add(G.modalidad['PE'])
+    G.sin_servicio = {G.modalidad['40']}                        # continuación voluntaria: sin servicio médico
 
     # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
     G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)
@@ -468,6 +472,9 @@ def preparar(n_total):
     preparar_reglas(h, con_prefijo)
     G.med_cat = {c: [m for m in ids if m in G.med] for c, ids in P.MEDICAMENTOS_POR_CATEGORIA.items()}
     G.med_urg = [m for m in P.URGENCIAS_MEDICAMENTOS if m in G.med and G.med[m][2] != 'intravenosa']
+    G.med_iny = {c: [m for m in ids if m in G.med] for c, ids in P.URGENCIAS_INYECTABLES.items()}
+    G.area_info = {entero(r['area_medica_id']): (texto(r['nombre']), texto(r['categoria']).lower())
+                   for r in h('03_area_medica.xlsx')}
     G.est_cat = {c: [i for i in ids if i in G.estudios] for c, ids in P.ESTUDIOS_POR_CATEGORIA.items()}
 
     # ------------------------------------------------------------------ unidades y población por estado
@@ -641,6 +648,33 @@ def preparar(n_total):
             G.reg_todos[e].append(rid)
             if vigente:
                 G.reg_vigente[e].append(rid)
+
+    # ------------------------------------------------------------------ cobertura: todo servicio con personal
+    if cobertura:
+        usadas = {f[2] for f in filas['empleado'] if f[2]}
+        pendientes = [n for n, i in sorted(G.especialidad.items(), key=lambda x: x[1]) if i not in usadas]
+        por_categoria = {'laboratorio': ('laboratorista', 'quimico'), 'gabinete': ('tecnico_radiologo',),
+                         'farmacia': ('farmaceutico',), 'administrativa': ('administrativo', 'asistente_medica')}
+        for u in sorted(G.unidades):
+            for area in sorted(G.areas[u]):
+                if (u, area) in cuartos or G.consultorios.get((u, area)):
+                    continue
+                nombre, categoria = G.area_info.get(area, ('', ''))
+                if categoria in por_categoria:
+                    opciones = por_categoria[categoria]
+                    puesto_ = opciones[(u + area) % len(opciones)]
+                    plaza(u, area, puesto_, cedula=puesto_ in ('laboratorista', 'quimico', 'tecnico_radiologo'))
+                    continue
+                if nombre in G.especialidad:
+                    esp = nombre
+                elif pendientes:
+                    esp = pendientes.pop(0)
+                else:
+                    esp = None
+                if esp in pendientes:
+                    pendientes.remove(esp)
+                plaza(u, area, 'medico', esp)
+        validar_personal(filas)
     return filas
 
 
@@ -895,7 +929,7 @@ def generar_estado(k):
             fin = t + timedelta(days=int(R.expovariate(1 / 2600)) + 180)
             if hasta and fin >= hasta:
                 fin = hasta
-            mod = R.choices([modalidad['10'], modalidad['13'], modalidad['14'], modalidad['34']], [88, 5, 3, 4])[0]
+            mod = R.choices([modalidad[x] for x in ('10', '13', '14', '34', '17', '30')], [88, 5, 3, 4, 0.3, 0.3])[0]
             if fin >= HOY and R.random() < 0.93:                # empleo vigente: registro vigente, sin repetir
                 r = R.choice([x for x in en_estado(G.reg_vigente, e) if x not in abiertos] or en_estado(G.reg_vigente, e))
                 abiertos.add(r)
@@ -958,6 +992,14 @@ def generar_estado(k):
             trabajar(t, inicio)
             if not afil[t]:                                     # recién contratado: su primer empleo sigue vigente
                 afiliar(t, R.choice(en_estado(G.reg_vigente, estado)), modalidad['10'], inicio, puesto=puesto())
+            ultima = max(a[7] or HOY for a in afil[t])
+            if ultima < HOY - timedelta(days=400) and R.random() < 0.15:
+                # sin empleo: continuación voluntaria (modalidad 40) por un tiempo; cotiza para la pensión pero no da
+                # servicio médico ni admite beneficiarios, así que termina antes del corte
+                inicio_40 = ultima + timedelta(days=1)
+                baja_40 = min(inicio_40 + timedelta(days=R.randrange(180, 2200)), HOY - timedelta(days=30))
+                afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['40'], inicio_40, baja=baja_40)
+                calidad[t] = 'VO'
         elif calid == 'PE':
             retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
             trabajar(t, max(anios(nac, R.randint(17, 25)), date(1980, 1, 1)), retiro)
@@ -1094,7 +1136,8 @@ def generar_estado(k):
 
     # ------------------------------------------------------------------ cobertura (días con derecho)
     def propios(p):
-        return unir([[a[5], min(a[7] - timedelta(days=1) if a[7] else FIN_ABIERTO, a[6] or FIN_ABIERTO)] for a in afil.get(p, [])])
+        return unir([[a[5], min(a[7] - timedelta(days=1) if a[7] else FIN_ABIERTO, a[6] or FIN_ABIERTO)]
+                     for a in afil.get(p, []) if a[3] not in G.sin_servicio])
 
     cob_propia = {p: propios(p) for p in personas}
     cobertura = {}
@@ -1112,7 +1155,8 @@ def generar_estado(k):
         return i >= 0 and d <= tramos[i][1]
 
     def vigentes(p, dia):
-        return [a for a in afil.get(p, []) if a[5] <= dia and (a[7] is None or a[7] > dia) and (a[6] is None or a[6] >= dia)]
+        return [a for a in afil.get(p, []) if a[5] <= dia and (a[7] is None or a[7] > dia) and (a[6] is None or a[6] >= dia)
+                and a[3] not in G.sin_servicio]
 
     # ------------------------------------------------------------------ adscripción
     adscripciones = defaultdict(list)
@@ -1552,8 +1596,10 @@ def generar_estado(k):
         if r is None:
             surt = G.surtido[fid]
             propios = P.por_clave(P.MEDICAMENTOS_POR_CLAVE, cie)
-            lista = list(dict.fromkeys((propios if propios is not None else G.med_cat.get(cat, [])) + (G.med_urg if urgente else [])))
-            base = [m for m in lista if m in G.med and m in surt and G.med[m][2] != 'intravenosa']
+            lista = list(dict.fromkeys((propios if propios is not None else G.med_cat.get(cat, []))
+                                       + (G.med_urg + G.med_iny.get(cat, []) if urgente else [])))
+            # los inyectables intravenosos solo se aplican en urgencias
+            base = [m for m in lista if m in G.med and m in surt and (urgente or G.med[m][2] != 'intravenosa')]
             if e < 12:
                 ped = [m for m in base if re.search(r'(?i)suspensi|soluci[oó]n oral|jarabe|supositorio|nebulizar|crema|ótica|oftálmica', G.med[m][1])]
                 base = ped or base
@@ -2057,7 +2103,7 @@ def main():
     CARPETA = os.path.join(RAIZ, 'datos', CARGAS[a.carga]['carpeta'])
     PARTES = os.path.join(CARPETA, '.partes')
     t0 = time.time()
-    globales = preparar(n)
+    globales = preparar(n, cobertura=a.carga == 'masiva')
     os.makedirs(CARPETA, exist_ok=True)
     for viejo in os.listdir(CARPETA):                           # todo lo de la carpeta es generado
         if viejo.endswith('.csv'):

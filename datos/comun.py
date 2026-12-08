@@ -206,11 +206,12 @@ def rangos_parametro(p):
     return rangos
 
 
-def parametros_por_rango(parametros, detalles):
+def parametros_por_rango(parametros, detalles, sexo_estudio=None):
     """Un renglón de parametro por cada rango de referencia (rangos_parametro) y, en detalle_estudio, uno por cada
-    renglón: cada estudio lleva todos. El primer rango conserva el ID del zip; los demás toman IDs nuevos, después del
-    último, en el orden del zip. Devuelve (parametros, detalles) en el orden del zip, con los renglones nuevos junto a
-    su original."""
+    renglón: cada estudio lleva todos, salvo los rangos del otro sexo en un estudio de un solo sexo (sexo_estudio:
+    estudio -> 'H' o 'M'; p. ej. el perfil prenatal no lleva la hemoglobina de hombres, que nunca se usaría). El
+    primer rango conserva el ID del zip; los demás toman IDs nuevos, después del último, en el orden del zip. Devuelve
+    (parametros, detalles) en el orden del zip, con los renglones nuevos junto a su original."""
     sig_p = max(p['parametro_id'] for p in parametros) + 1
     renglones, salida_p = {}, []
     for p in sorted(parametros, key=lambda x: x['parametro_id']):
@@ -228,6 +229,8 @@ def parametros_por_rango(parametros, detalles):
             did = d['detalle_estudio_id'] if k == 0 else sig_d
             sig_d += k > 0
             salida_d.append(dict(d, detalle_estudio_id=did, parametro_id=pid))
+    sexo_de = {p['parametro_id']: p['sexo'] for p in salida_p}
+    salida_d = [d for d in salida_d if sexo_de[d['parametro_id']] in ('A', (sexo_estudio or {}).get(d['estudio_id'], sexo_de[d['parametro_id']]))]
     validar_parametros(salida_p)
     return salida_p, salida_d
 

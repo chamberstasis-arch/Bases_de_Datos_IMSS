@@ -26,6 +26,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import (MODALIDAD_PENSIONADOS, Ajustes, Carga, cp, digitos, entero, hoja, lista,  # noqa: E402
                    parametros_por_rango, ruta_zip, texto)
+from plantilla import ESTUDIO_SEXO_EDAD  # noqa: E402
+
+# Estudios de un solo sexo: no llevan los rangos de referencia del otro (comun.parametros_por_rango)
+SEXO_ESTUDIO = {i: s for i, (s, _, _) in ESTUDIO_SEXO_EDAD.items() if s}
 
 # Registros patronales cuyo número se sustituye por uno ficticio (el zip trae uno que parece tomado de un documento real)
 REGISTROS_RESERVADOS = {1}
@@ -170,7 +174,8 @@ def main():
               valor_ref_min=decimal(r['valor_ref_min']), valor_ref_max=decimal(r['valor_ref_max']),
               valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
         [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
-              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')])
+              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')],
+        SEXO_ESTUDIO)
     por_nombre = {}
     for p in parametros:
         por_nombre.setdefault(p['nombre'], []).append(p)

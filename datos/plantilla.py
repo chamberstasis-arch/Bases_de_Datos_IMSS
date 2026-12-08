@@ -276,7 +276,7 @@ PESOS_CATEGORIA = {
 }
 # Medicamentos (id de 09_medicamento.xlsx) para cada categoría de diagnóstico.
 MEDICAMENTOS_POR_CATEGORIA = {
-    'Enfermedades infecciosas': [21, 22, 23, 24, 29, 31, 36, 42, 43, 47, 52, 56, 57, 58, 63, 64, 65, 1, 2, 129, 125],
+    'Enfermedades infecciosas': [21, 22, 23, 24, 29, 31, 36, 42, 43, 47, 52, 56, 57, 58, 63, 64, 65, 1, 2, 3, 129, 125],
     'Neoplasias': [1, 17, 108, 120, 115, 162, 164, 185],
     'Enfermedades endocrinas': [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 106, 107, 82, 84, 85],
     'Enfermedades del sistema nervioso': [1, 5, 146, 147, 148, 150, 151, 152, 155, 161],
@@ -292,7 +292,7 @@ MEDICAMENTOS_POR_CATEGORIA = {
     'Traumatismos': [1, 4, 6, 7, 9, 11, 17, 174, 182, 183],
     'Trastornos mentales': [153, 154, 155, 156, 159, 160],
     'Enfermedades del oído': [186, 187, 21, 1],
-    'Síntomas y signos': [1, 4, 11, 123, 142],
+    'Síntomas y signos': [1, 3, 4, 11, 123, 142],
     'Embarazo': [162, 163, 164, 166, 1, 165],
     'Enfermedades de la sangre': [164, 162, 165, 168],
     'Afecciones perinatales': [2, 22, 143, 129, 60, 164],
@@ -321,10 +321,10 @@ ESTUDIOS_POR_CLAVE = {
     'E78': [13, 14], 'N18': [16, 15, 28, 29, 1, 59], 'E03': [22, 61], 'E05': [22, 61], 'J45': [45, 55, 1],
     'J44': [45, 55, 21], 'K21': [74], 'K29': [74, 1], 'N40': [37, 59, 27], 'I20': [20, 54, 68, 69, 13],
     'I25': [54, 68, 69, 70, 13], 'I48': [54, 70, 68, 5], 'I50': [54, 68, 45, 10], 'M17': [47], 'M16': [47],
-    'M05': [36, 2, 1], 'M06': [36, 2, 1], 'G40': [72, 65], 'Z34': [39, 49, 27, 1], 'Z35': [39, 49, 27, 1, 8],
+    'M05': [36, 2, 1], 'M06': [36, 2, 1], 'G40': [72, 65], 'Z34': [39, 49, 27, 1, 23, 33, 34, 35], 'Z35': [39, 49, 27, 1, 8, 23, 33, 34],
     'Z00': [], 'C50': [51, 60, 1], 'C61': [37, 59], 'C53': [44, 50], 'N30': [27, 40], 'N39': [27, 40], 'N10': [27, 40, 1],
     'A09': [30, 31, 42], 'J18': [45, 1], 'J02': [41], 'J03': [41], 'D50': [1, 18], 'K80': [48, 14], 'K35': [1, 48],
-    'S': [47, 56, 57, 63, 65], 'M54': [57, 56], 'O': [49, 1, 27, 38], 'Z12.3': [51], 'Z12.4': [44], 'Z12.5': [37],
+    'S': [47, 56, 57, 63, 65], 'M54': [57, 56, 53], 'O': [49, 1, 27, 38, 23, 7], 'Z12.3': [51], 'Z12.4': [44], 'Z12.5': [37],
 }
 
 
@@ -337,14 +337,30 @@ def por_clave(tabla, clave):
 
 
 URGENCIAS_MEDICAMENTOS = [8, 10, 12, 18, 20, 34, 77, 110, 116, 121, 122, 124, 132, 134, 145, 157, 169, 170, 171]
+# Inyectables que se aplican en urgencias, por categoría del diagnóstico (solo en citas de urgencias, en hospitales)
+URGENCIAS_INYECTABLES = {
+    'Enfermedades infecciosas': [26, 28, 33, 34, 35, 40, 46, 49, 50, 51, 53, 54, 55, 169],
+    'Enfermedades del sistema respiratorio': [34, 110, 111, 112, 172],
+    'Enfermedades del sistema digestivo': [116, 121, 122, 49, 169, 170, 171],
+    'Enfermedades del sistema circulatorio': [20, 77, 91, 92, 173, 172],
+    'Enfermedades del sistema nervioso': [149, 157, 158],
+    'Traumatismos': [19, 20, 174, 175, 158, 170],
+    'Embarazo': [176, 177, 171],
+    'Enfermedades de la piel': [172, 111],
+    'Enfermedades del sistema genitourinario': [34, 40, 50, 77],
+    'Síntomas y signos': [169, 121, 122, 110],
+    'Enfermedades endocrinas': [171, 169, 111],
+    'Trastornos mentales': [157, 158],
+    'Neoplasias': [122, 20, 110],
+}
 # Estudios (id de 17_estudio.xlsx) que se piden para cada categoría.
 ESTUDIOS_POR_CATEGORIA = {
-    'Enfermedades infecciosas': [1, 2, 27, 30, 31, 32, 40, 41, 42, 43, 45],
+    'Enfermedades infecciosas': [1, 2, 27, 30, 31, 32, 40, 41, 42, 43, 45, 33, 34, 35],
     'Neoplasias': [1, 10, 14, 19, 48, 52, 66],
-    'Enfermedades endocrinas': [8, 9, 10, 11, 12, 13, 22, 26, 28, 61],
-    'Enfermedades del sistema nervioso': [1, 10, 15, 65, 72, 73],
+    'Enfermedades endocrinas': [8, 9, 10, 11, 12, 13, 22, 26, 28, 61, 24, 25],
+    'Enfermedades del sistema nervioso': [1, 10, 15, 65, 72, 73, 53],
     'Enfermedades del ojo': [8, 11],
-    'Enfermedades del sistema circulatorio': [1, 10, 13, 15, 20, 54, 68, 69, 70, 71, 62],
+    'Enfermedades del sistema circulatorio': [1, 10, 13, 15, 20, 54, 68, 69, 70, 71, 62, 6, 7],
     'Enfermedades del sistema respiratorio': [1, 21, 41, 43, 45, 55, 58, 66],
     'Enfermedades de la piel': [1, 36, 63],
     'Enfermedades del sistema genitourinario': [16, 27, 28, 29, 37, 40, 44, 50, 59],
@@ -355,8 +371,8 @@ ESTUDIOS_POR_CATEGORIA = {
     'Trastornos mentales': [1, 10, 22],
     'Enfermedades del oído': [1, 58],
     'Síntomas y signos': [1, 9, 15, 27, 45, 48, 54],
-    'Embarazo': [1, 4, 23, 27, 38, 39, 49],
-    'Enfermedades de la sangre': [1, 3, 5, 18],
+    'Embarazo': [1, 4, 23, 27, 38, 39, 49, 33, 34],
+    'Enfermedades de la sangre': [1, 3, 5, 18, 6, 7],
     'Afecciones perinatales': [1, 4, 8, 15],
 }
 

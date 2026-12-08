@@ -35,21 +35,21 @@ $$;
 -- cotiza para la pensión, pero no da servicio médico.
 CREATE FUNCTION fn_tiene_derecho(paciente integer, dia date) RETURNS boolean LANGUAGE sql STABLE AS $$
 SELECT EXISTS (SELECT 1 FROM afiliacion a
-                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_id NOT IN (SELECT modalidad_id FROM modalidad WHERE clave = '40')
+                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_clave <> '40'
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
     OR EXISTS (SELECT 1 FROM beneficiario r JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
                 WHERE r.familiar_id = paciente AND (r.fecha_baja IS NULL OR r.fecha_baja >= dia)
-                  AND a.fecha_alta <= dia AND a.modalidad_id NOT IN (SELECT modalidad_id FROM modalidad WHERE clave = '40')
+                  AND a.fecha_alta <= dia AND a.modalidad_clave <> '40'
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
 $$;
 
 -- Unidad médica donde trabaja un empleado: la del área de su consultorio (NULL si no tiene consultorio)
-CREATE FUNCTION fn_unidad_empleado(empleado integer) RETURNS integer LANGUAGE sql STABLE AS $$
+CREATE FUNCTION fn_unidad_empleado(empleado varchar) RETURNS integer LANGUAGE sql STABLE AS $$
     SELECT a.unidad_medica_id
       FROM empleado e JOIN consultorio k USING (consultorio_id) JOIN area_unidad a ON a.area_unidad_id = k.area_unidad_id
-     WHERE e.empleado_id = empleado
+     WHERE e.matricula = empleado
 $$;
 
 -- ======================================== Organización
@@ -84,11 +84,17 @@ CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON estudio FOR EACH ROW EXECUT
 -- ======================================== Derechohabiencia
 CREATE FUNCTION fn_derechohabiente_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    -- agregado médico: número, sexo (M/F), año de nacimiento y tipo de asegurado o parentesco
-    IF NEW.agregado_medico !~ '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO|CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'
+    -- agregado médico: número, sexo (M/F), año de nacimiento y tipo de asegurado (registro de asegurado) o
+    -- parentesco (registro de beneficiario)
+    IF NEW.agregado_medico !~ (CASE NEW.tipo_registro WHEN 'asegurado' THEN '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO)$'
+                                   ELSE '^[0-9][MF][0-9]{4}(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$' END)
        OR substr(NEW.agregado_medico, 2, 1) <> (CASE NEW.sexo WHEN 'H' THEN 'M' ELSE 'F' END)
        OR substr(NEW.agregado_medico, 3, 4) <> to_char(NEW.fecha_nacimiento, 'YYYY') THEN
-        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo o al año de nacimiento', NEW.agregado_medico));
+        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo, al año de nacimiento o al registro de %s',
+                                   NEW.agregado_medico, NEW.tipo_registro));
+    END IF;
+    IF TG_OP = 'UPDATE' AND NEW.tipo_registro <> OLD.tipo_registro THEN
+        PERFORM fn_rechazar('El tipo de registro no cambia: la persona puede tener otro registro del otro tipo');
     END IF;
     -- el segundo registro de una persona (CURP) lleva sus mismos datos personales; al cambiarlos en uno, el
     -- automático los copia al otro
@@ -169,16 +175,50 @@ BEGIN
     END IF;
     IF NEW.fecha_baja IS NULL
        AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = NEW.titular_id AND a.fecha_baja IS NULL)
-       AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
+       AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
                         WHERE a.derechohabiente_id = NEW.titular_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios) THEN
         PERFORM fn_rechazar(format('La modalidad del titular %s no admite beneficiarios', NEW.titular_id));
     END IF;
     IF baja > LEAST(b.fecha_defuncion, t.fecha_defuncion) THEN
         PERFORM fn_rechazar('El beneficiario sigue vigente después de la defunción del titular o del familiar');
     END IF;
+    IF t.tipo_registro <> 'asegurado' THEN
+        PERFORM fn_rechazar(format('El titular %s es un registro de beneficiario: el titular es un registro de asegurado',
+                                   NEW.titular_id));
+    END IF;
     RETURN NEW;
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON beneficiario FOR EACH ROW EXECUTE FUNCTION fn_beneficiario_validar();
+
+-- Agregado médico de una persona dentro de un NSS: el primer número libre, sexo (M/F), año de nacimiento y tipo
+CREATE FUNCTION fn_agregado_medico(persona integer, numero char(11), tipo text) RETURNS varchar LANGUAGE sql STABLE AS $$
+SELECT n || r.resto
+  FROM (SELECT CASE d.sexo WHEN 'H' THEN 'M' ELSE 'F' END || to_char(d.fecha_nacimiento, 'YYYY') || tipo AS resto
+          FROM derechohabiente d WHERE d.derechohabiente_id = persona) r,
+       generate_series(1, 9) n
+ WHERE NOT EXISTS (SELECT 1 FROM derechohabiente o
+                    WHERE o.nss = numero AND o.agregado_medico = n || r.resto AND o.derechohabiente_id <> persona)
+ ORDER BY n LIMIT 1
+$$;
+
+-- Registro nuevo (o corregido) en beneficiario: el registro de beneficiario del familiar toma el NSS del titular y se
+-- recalcula su agregado médico con el registro más reciente (fecha de alta). Los anteriores quedan como historial.
+CREATE FUNCTION fn_beneficiario_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE r beneficiario; numero char(11);
+BEGIN
+    IF fn_en_carga() THEN
+        RETURN NULL;
+    END IF;
+    SELECT * INTO r FROM beneficiario WHERE familiar_id = NEW.familiar_id ORDER BY fecha_alta DESC, beneficiario_id DESC LIMIT 1;
+    SELECT nss INTO numero FROM derechohabiente WHERE derechohabiente_id = r.titular_id;
+    UPDATE derechohabiente
+       SET nss = numero, agregado_medico = fn_agregado_medico(derechohabiente_id, numero, r.parentesco)
+     WHERE derechohabiente_id = NEW.familiar_id AND tipo_registro = 'beneficiario'
+       AND (nss, right(agregado_medico, 4)) IS DISTINCT FROM (numero, r.parentesco);
+    RETURN NULL;
+END $$;
+CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF titular_id, parentesco, fecha_alta ON beneficiario
+    FOR EACH ROW EXECUTE FUNCTION fn_beneficiario_automatico();
 
 -- Cambio de consultorio: la adscripción nueva cierra la vigente el día anterior
 CREATE FUNCTION fn_adscripcion_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -222,6 +262,10 @@ CREATE FUNCTION fn_afiliacion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE p derechohabiente;
 BEGIN
     SELECT * INTO p FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id;
+    IF p.tipo_registro <> 'asegurado' THEN
+        PERFORM fn_rechazar(format('El derechohabiente %s es un registro de beneficiario: la afiliación va en su registro de asegurado',
+                                   NEW.derechohabiente_id));
+    END IF;
     IF NEW.fecha_alta < p.fecha_nacimiento + INTERVAL '15 years' THEN
         PERFORM fn_rechazar('Afiliación antes de los 15 años del asegurado');
     END IF;
@@ -271,33 +315,33 @@ BEGIN
                 OR (OLD.estatus = 'en_atencion' AND NEW.estatus = 'atendida')) THEN
         PERFORM fn_rechazar(format('Una cita %s no puede pasar a %s', OLD.estatus, NEW.estatus));
     END IF;
-    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_id IS NULL THEN
+    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_matricula IS NULL THEN
         PERFORM fn_rechazar('Una cita en atención o atendida necesita al médico que la atiende');
     END IF;
     IF NEW.estatus IN ('en_atencion', 'atendida', 'no_asistio') AND NEW.fecha_hora > LOCALTIMESTAMP THEN
         PERFORM fn_rechazar('Una cita futura no puede estar en atención, atendida ni con inasistencia');
     END IF;
-    IF NEW.empleado_id IS NOT NULL THEN
-        SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
+    IF NEW.empleado_matricula IS NOT NULL THEN
+        SELECT e.puesto INTO puesto FROM empleado e WHERE e.matricula = NEW.empleado_matricula;
         IF puesto <> 'medico' THEN
-            PERFORM fn_rechazar(format('La cita la atiende un médico: el empleado %s es %s', NEW.empleado_id, puesto));
+            PERFORM fn_rechazar(format('La cita la atiende un médico: el empleado %s es %s', NEW.empleado_matricula, puesto));
         END IF;
-        IF fn_unidad_empleado(NEW.empleado_id) <> unidad THEN
-            PERFORM fn_rechazar(format('El médico %s trabaja en otra unidad médica', NEW.empleado_id));
+        IF fn_unidad_empleado(NEW.empleado_matricula) <> unidad THEN
+            PERFORM fn_rechazar(format('El médico %s trabaja en otra unidad médica', NEW.empleado_matricula));
         END IF;
     END IF;
     IF NEW.fecha_hora::date < p.fecha_nacimiento OR NEW.fecha_hora::date > p.fecha_defuncion THEN
         PERFORM fn_rechazar('La cita es anterior al nacimiento o posterior a la defunción del paciente');
     END IF;
     IF TG_OP = 'INSERT' OR NEW.fecha_hora <> OLD.fecha_hora OR NEW.derechohabiente_id <> OLD.derechohabiente_id
-       OR NEW.empleado_id IS DISTINCT FROM OLD.empleado_id THEN
+       OR NEW.empleado_matricula IS DISTINCT FROM OLD.empleado_matricula THEN
         IF NOT fn_tiene_derecho(NEW.derechohabiente_id, NEW.fecha_hora::date) THEN
             PERFORM fn_rechazar(format('El derechohabiente %s no tiene derecho a servicio médico el %s',
                                        NEW.derechohabiente_id, NEW.fecha_hora::date));
         END IF;
         IF EXISTS (SELECT 1 FROM cita c WHERE c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora
                       AND (c.derechohabiente_id IN (SELECT o.derechohabiente_id FROM derechohabiente o WHERE o.curp = p.curp)
-                           OR c.empleado_id = NEW.empleado_id)) THEN
+                           OR c.empleado_matricula = NEW.empleado_matricula)) THEN
             PERFORM fn_rechazar(format('El paciente o el médico ya tiene otra cita el %s', NEW.fecha_hora));
         END IF;
     END IF;
@@ -322,8 +366,8 @@ BEGIN
     IF NEW.estatus IN ('en_atencion', 'atendida')
        AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = NEW.cita_id) THEN
         SELECT x.expediente_id INTO expediente FROM expediente x WHERE x.derechohabiente_id = NEW.derechohabiente_id;
-        INSERT INTO nota_medica (expediente_id, cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
-        VALUES (expediente, NEW.cita_id, NEW.empleado_id,
+        INSERT INTO nota_medica (expediente_id, cita_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico)
+        VALUES (expediente, NEW.cita_id, NEW.empleado_matricula,
                 CASE WHEN categoria = 'urgencias' THEN 'inicial'
                      WHEN NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.expediente_id = expediente) THEN 'historia_clinica'
                      ELSE 'evolucion' END,
@@ -409,9 +453,9 @@ BEGIN
     IF dueno <> c.derechohabiente_id THEN
         PERFORM fn_rechazar(format('La nota va al expediente del paciente de la cita %s, no al de otra persona', c.cita_id));
     END IF;
-    SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
+    SELECT e.puesto INTO puesto FROM empleado e WHERE e.matricula = NEW.empleado_matricula;
     IF puesto <> 'medico' THEN
-        PERFORM fn_rechazar(format('La nota médica la firma un médico: el empleado %s es %s', NEW.empleado_id, puesto));
+        PERFORM fn_rechazar(format('La nota médica la firma un médico: el empleado %s es %s', NEW.empleado_matricula, puesto));
     END IF;
     IF c.estatus NOT IN ('en_atencion', 'atendida') THEN
         PERFORM fn_rechazar(format('La cita %s está %s: solo una cita en atención o atendida lleva nota', c.cita_id, c.estatus));
@@ -423,14 +467,14 @@ BEGIN
         IF NEW.fecha_hora::date <> c.fecha_hora::date THEN
             PERFORM fn_rechazar('La nota de consulta se escribe el día de la cita');
         END IF;
-        IF NEW.empleado_id IS DISTINCT FROM c.empleado_id THEN
+        IF NEW.empleado_matricula IS DISTINCT FROM c.empleado_matricula THEN
             PERFORM fn_rechazar('La nota de consulta la firma el médico que atendió la cita');
         END IF;
         IF NEW.tipo IN ('choque_reanimacion', 'observacion', 'egreso') THEN
             PERFORM fn_rechazar(format('El tipo de nota %s es solo de urgencias', NEW.tipo));
         END IF;
     ELSE
-        IF fn_unidad_empleado(NEW.empleado_id) <> c.unidad_medica_id THEN
+        IF fn_unidad_empleado(NEW.empleado_matricula) <> c.unidad_medica_id THEN
             PERFORM fn_rechazar('La nota de urgencias la firma un médico de la misma unidad');
         END IF;
         IF NEW.tipo NOT IN ('inicial', 'evolucion', 'referencia_traslado', 'choque_reanimacion', 'observacion', 'egreso') THEN
@@ -497,7 +541,7 @@ CREATE FUNCTION fn_detalle_receta_automatico() RETURNS trigger LANGUAGE plpgsql 
 BEGIN
     IF NOT fn_en_carga() AND NEW.cantidad_surtida > 0 THEN
         UPDATE receta SET fecha_surtido = GREATEST(LOCALTIMESTAMP(0), fecha_expedicion)
-         WHERE receta_id = NEW.receta_id AND fecha_surtido IS NULL;
+         WHERE folio = NEW.receta_folio AND fecha_surtido IS NULL;
     END IF;
     RETURN NULL;
 END $$;
@@ -510,7 +554,7 @@ CREATE FUNCTION fn_detalle_solicitud_antes() RETURNS trigger LANGUAGE plpgsql AS
 BEGIN
     IF NOT fn_en_carga() AND NEW.fecha_hora_realizacion IS NOT NULL THEN
         UPDATE solicitud_estudio SET fecha_hora_admision = NEW.fecha_hora_realizacion
-         WHERE solicitud_estudio_id = NEW.solicitud_estudio_id AND fecha_hora_admision IS NULL;
+         WHERE folio = NEW.solicitud_estudio_folio AND fecha_hora_admision IS NULL;
     END IF;
     RETURN NEW;
 END $$;
@@ -520,19 +564,19 @@ CREATE TRIGGER tg_automatico BEFORE INSERT OR UPDATE ON detalle_solicitud
 CREATE FUNCTION fn_detalle_solicitud_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE categoria text;
 BEGIN
-    IF (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_realiza_id) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico')
-       OR (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_libera_id) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico') THEN
+    IF (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_realiza_matricula) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico')
+       OR (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_libera_matricula) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico') THEN
         PERFORM fn_rechazar('Un estudio lo realizan y liberan laboratoristas, técnicos radiólogos o químicos');
     END IF;
-    IF fn_unidad_empleado(NEW.empleado_realiza_id) <> fn_unidad_empleado(NEW.empleado_libera_id) THEN
+    IF fn_unidad_empleado(NEW.empleado_realiza_matricula) <> fn_unidad_empleado(NEW.empleado_libera_matricula) THEN
         PERFORM fn_rechazar('Quien realiza y quien libera un estudio trabajan en la misma unidad');
     END IF;
     IF NEW.fecha_hora_realizacion < (SELECT fecha_hora_admision FROM solicitud_estudio
-                                      WHERE solicitud_estudio_id = NEW.solicitud_estudio_id) THEN
+                                      WHERE folio = NEW.solicitud_estudio_folio) THEN
         PERFORM fn_rechazar('El estudio se realizó antes de admitir la solicitud');
     END IF;
     IF NEW.fecha_hora_realizacion IS NOT NULL
-       AND (SELECT fecha_hora_cancelacion FROM solicitud_estudio WHERE solicitud_estudio_id = NEW.solicitud_estudio_id) IS NOT NULL THEN
+       AND (SELECT fecha_hora_cancelacion FROM solicitud_estudio WHERE folio = NEW.solicitud_estudio_folio) IS NOT NULL THEN
         PERFORM fn_rechazar('No se realiza un estudio de una solicitud cancelada');
     END IF;
     SELECT m.categoria INTO categoria FROM estudio e JOIN area_medica m USING (area_medica_id) WHERE e.estudio_id = NEW.estudio_id;
@@ -552,7 +596,7 @@ BEGIN
     END IF;
     IF NOT (SELECT fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
               FROM parametro p, detalle_solicitud d
-              JOIN solicitud_estudio s USING (solicitud_estudio_id) JOIN cita c USING (cita_id)
+              JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita c USING (cita_id)
               JOIN derechohabiente h USING (derechohabiente_id)
              WHERE p.parametro_id = NEW.parametro_id AND d.detalle_solicitud_id = NEW.detalle_solicitud_id) THEN
         PERFORM fn_rechazar('El rango del parámetro no corresponde al sexo o a la edad del paciente');
@@ -635,10 +679,10 @@ DECLARE i ingreso; salida timestamp;
 BEGIN
     SELECT * INTO i FROM ingreso WHERE ingreso_id = NEW.ingreso_id;
     SELECT fecha_hora_egreso INTO salida FROM egreso WHERE ingreso_id = NEW.ingreso_id;
-    IF (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_id) <> 'medico' THEN
-        PERFORM fn_rechazar(format('El empleado %s no es médico', NEW.empleado_id));
+    IF (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_matricula) <> 'medico' THEN
+        PERFORM fn_rechazar(format('El empleado %s no es médico', NEW.empleado_matricula));
     END IF;
-    IF fn_unidad_empleado(NEW.empleado_id)
+    IF fn_unidad_empleado(NEW.empleado_matricula)
        <> (SELECT a.unidad_medica_id FROM cita c JOIN area_unidad a USING (area_unidad_id) WHERE c.cita_id = i.cita_id) THEN
         PERFORM fn_rechazar('El médico tratante es de otra unidad que la del ingreso');
     END IF;
@@ -687,10 +731,12 @@ CREATE TRIGGER tg_automatico AFTER INSERT ON egreso FOR EACH ROW EXECUTE FUNCTIO
 -- ======================================== Incapacidades
 CREATE FUNCTION fn_incapacidad_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE paciente integer; muerte date; fin date := NEW.fecha_inicio + NEW.dias_autorizados - 1;
+        propia varchar;     -- folio con el que ya está guardada la fila que se actualiza (nulo al insertar)
 BEGIN
+    IF TG_OP = 'UPDATE' THEN propia := OLD.serie_folio; END IF;
     SELECT c.derechohabiente_id, d.fecha_defuncion INTO paciente, muerte
       FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.cita_id = NEW.cita_id;
-    IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
+    IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
                     WHERE a.derechohabiente_id = paciente AND m.clave NOT IN ('PE', '40') AND a.fecha_alta <= NEW.fecha_inicio
                       AND (a.fecha_baja IS NULL OR a.fecha_baja > NEW.fecha_inicio)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= NEW.fecha_inicio)) THEN
@@ -701,21 +747,21 @@ BEGIN
     END IF;
     IF EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id) JOIN derechohabiente o USING (derechohabiente_id)
                 WHERE o.curp = (SELECT curp FROM derechohabiente WHERE derechohabiente_id = paciente)
-                  AND i.incapacidad_id <> NEW.incapacidad_id
+                  AND i.serie_folio IS DISTINCT FROM propia
                   AND i.fecha_inicio <= fin AND NEW.fecha_inicio <= i.fecha_fin) THEN
         PERFORM fn_rechazar('La incapacidad se traslapa con otra de la misma persona');
     END IF;
     IF NEW.tipo = 'SUB' AND NOT EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
                                          WHERE c.derechohabiente_id = paciente AND i.ramo_seguro = NEW.ramo_seguro
-                                           AND i.fecha_fin = NEW.fecha_inicio - 1 AND i.incapacidad_id <> NEW.incapacidad_id) THEN
+                                           AND i.fecha_fin = NEW.fecha_inicio - 1 AND i.serie_folio IS DISTINCT FROM propia) THEN
         PERFORM fn_rechazar('Una subsecuente empieza al día siguiente de que termina otra incapacidad de su ramo');
     END IF;
     IF NEW.tipo = 'REC' AND NOT EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
                                          WHERE c.derechohabiente_id = paciente AND i.ramo_seguro = NEW.ramo_seguro
-                                           AND i.fecha_fin < NEW.fecha_inicio AND i.incapacidad_id <> NEW.incapacidad_id) THEN
+                                           AND i.fecha_fin < NEW.fecha_inicio AND i.serie_folio IS DISTINCT FROM propia) THEN
         PERFORM fn_rechazar('Una recaída necesita una incapacidad anterior de su ramo');
     END IF;
-    IF EXISTS (SELECT 1 FROM incapacidad i WHERE i.cita_id = NEW.cita_id AND i.incapacidad_id <> NEW.incapacidad_id)
+    IF EXISTS (SELECT 1 FROM incapacidad i WHERE i.cita_id = NEW.cita_id AND i.serie_folio IS DISTINCT FROM propia)
        AND NOT EXISTS (SELECT 1 FROM ingreso h WHERE h.cita_id = NEW.cita_id) THEN
         PERFORM fn_rechazar('Una cita sin hospitalización expide una sola incapacidad');
     END IF;

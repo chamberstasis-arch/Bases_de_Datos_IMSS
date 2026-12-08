@@ -12,9 +12,8 @@ CREATE TABLE medicamento (
 COMMENT ON TABLE medicamento IS '[ENTIDAD] {farmacia} Medicamento del cuadro básico';
 
 CREATE TABLE receta (
-    receta_id        SERIAL CONSTRAINT pk_receta PRIMARY KEY,
+    folio            VARCHAR(20) CONSTRAINT pk_receta PRIMARY KEY,
     cita_id          INTEGER     NOT NULL CONSTRAINT fk_receta_cita REFERENCES cita,
-    folio            VARCHAR(20) NOT NULL CONSTRAINT uq_receta_folio UNIQUE,
     fecha_expedicion TIMESTAMP   NOT NULL CONSTRAINT ck_receta_expedicion CHECK (fecha_expedicion::date <= CURRENT_DATE),
     fecha_surtido    TIMESTAMP,
     CONSTRAINT ck_receta_surtido CHECK (fecha_surtido IS NULL OR fecha_surtido >= fecha_expedicion)
@@ -24,7 +23,7 @@ CREATE INDEX ix_receta_cita_id ON receta (cita_id);
 
 CREATE TABLE detalle_receta (
     detalle_receta_id SERIAL CONSTRAINT pk_detalle_receta PRIMARY KEY,
-    receta_id         INTEGER     NOT NULL CONSTRAINT fk_detalle_receta_receta REFERENCES receta ON DELETE CASCADE,
+    receta_folio      VARCHAR(20) NOT NULL CONSTRAINT fk_detalle_receta_receta REFERENCES receta ON DELETE CASCADE,
     medicamento_id    INTEGER     NOT NULL CONSTRAINT fk_detalle_receta_medicamento REFERENCES medicamento,
     dosis             VARCHAR(40) NOT NULL,
     frecuencia        VARCHAR(40) NOT NULL,
@@ -32,8 +31,8 @@ CREATE TABLE detalle_receta (
     cantidad          SMALLINT    NOT NULL CONSTRAINT ck_detalle_receta_cantidad CHECK (cantidad > 0),
     cantidad_surtida  SMALLINT    NOT NULL,
     CONSTRAINT ck_detalle_receta_surtida CHECK (cantidad_surtida BETWEEN 0 AND cantidad),
-    CONSTRAINT uq_detalle_receta_receta_medicamento UNIQUE (receta_id, medicamento_id)
+    CONSTRAINT uq_detalle_receta_receta_medicamento UNIQUE (receta_folio, medicamento_id)
 );
 COMMENT ON TABLE detalle_receta IS '[ASOCIATIVA] {farmacia} Un medicamento recetado y cuánto se surtió';
-CREATE INDEX ix_detalle_receta_receta_id ON detalle_receta (receta_id);
+CREATE INDEX ix_detalle_receta_receta_folio ON detalle_receta (receta_folio);
 CREATE INDEX ix_detalle_receta_medicamento_id ON detalle_receta (medicamento_id);

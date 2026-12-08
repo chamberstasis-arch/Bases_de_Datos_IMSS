@@ -120,10 +120,10 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('consultorio', 'consultorio_id area_unidad_id numero', False),
     ('empleado', 'empleado_id consultorio_id especialidad_id matricula curp nombres primer_apellido segundo_apellido '
                  'puesto tipo_contrato turno cedula_profesional cedula_especialidad telefono correo_electronico', False),
-    ('derechohabiente', 'derechohabiente_id nss agregado_medico curp nombres primer_apellido segundo_apellido sexo '
+    ('derechohabiente', 'derechohabiente_id nss agregado_medico tipo_registro curp nombres primer_apellido segundo_apellido sexo '
                         'fecha_nacimiento lugar_nacimiento fecha_alta fecha_defuncion tipo_sangre ' + DOMICILIO +
                         ' telefono correo_electronico', True),
-    ('beneficiario', 'beneficiario_id titular_id familiar_id parentesco fecha_baja', True),
+    ('beneficiario', 'beneficiario_id titular_id familiar_id parentesco fecha_alta fecha_baja', True),
     ('adscripcion', 'adscripcion_id derechohabiente_id consultorio_id turno fecha_inicio fecha_fin', True),
     ('afiliacion', 'afiliacion_id derechohabiente_id registro_patronal_id modalidad_id puesto_trabajo '
                    'fecha_alta fecha_fin_vigencia fecha_baja', True),
@@ -154,6 +154,34 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('incapacidad', 'incapacidad_id cita_id serie_folio ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados',
      True),
 ]
+# Llaves que en la base son un código y no un número (v18). El generador trabaja por dentro con consecutivos (PLAN) y
+# publicar() los cambia al escribir cada CSV: el ID propio de estas tablas desaparece y quien las referencia lleva el código.
+SIN_ID = {'empleado': 'empleado_id', 'receta': 'receta_id', 'solicitud_estudio': 'solicitud_estudio_id',
+          'incapacidad': 'incapacidad_id'}
+CODIGOS = {   # columna interna -> (columna en la base, consecutivo -> código)
+    'empleado_id': ('empleado_matricula', lambda n: f'F{n:07d}'),
+    'empleado_realiza_id': ('empleado_realiza_matricula', lambda n: f'F{n:07d}'),
+    'empleado_libera_id': ('empleado_libera_matricula', lambda n: f'F{n:07d}'),
+    'receta_id': ('receta_folio', lambda n: f'FIC-R{n:08d}'),
+    'solicitud_estudio_id': ('solicitud_estudio_folio', lambda n: f'FIC-S{n:08d}'),
+    'modalidad_id': ('modalidad_clave', lambda n: next(c for c, i in G.modalidad.items() if i == n)),
+}
+
+
+def publicar(tabla, columnas):
+    """(columnas del CSV, función que convierte una fila interna en la fila que se carga)."""
+    quedan = [(i, c) for i, c in enumerate(columnas) if c != SIN_ID.get(tabla)]
+    cambia = [(k, CODIGOS[c][1]) for k, (_, c) in enumerate(quedan) if c in CODIGOS]
+
+    def fila(x):
+        y = [x[i] for i, _ in quedan]
+        for k, codigo in cambia:
+            if y[k] not in (None, ''):
+                y[k] = codigo(int(y[k]))
+        return y
+    return [CODIGOS[c][0] if c in CODIGOS else c for _, c in quedan], fila
+
+
 # Columnas con IDs generados por estado: al unir se les suma lo que ocupan los estados anteriores.
 DESPLAZA = {
     'derechohabiente': {'derechohabiente_id': 'P'},
@@ -179,7 +207,7 @@ DESPLAZA = {
 }
 ENTIDADES = sorted({e for cols in DESPLAZA.values() for e in cols.values()} - {'P'})   # = nombre de su tabla
 # secuencias que hay que avanzar después de insertar con IDs explícitos
-IDENTIDADES = [(t, c.split()[0]) for t, c, _ in PLAN]
+IDENTIDADES = [(t, c.split()[0]) for t, c, _ in PLAN if t not in SIN_ID]
 
 R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el generador de su estado
 # Segundo generador por estado, solo para el correo y las fechas de realización y validación de estudios: así R
@@ -1886,7 +1914,15 @@ def generar_estado(k):
             a[0] = len(filas['adscripcion']) + 1
             filas['adscripcion'].append(a)
 
-    # ------------------------------------------------------------------ derechohabientes
+    # ------------------------------------------------------------------ beneficiarios y derechohabientes
+    ultimo_registro = {}                                        # una fila por titular y familiar: el más reciente
+    for r in registros:                                         # ya vienen en orden de alta
+        ultimo_registro[(r[1], r[2])] = r
+    filas['beneficiario'] = [(i, r[1], r[2], r[3], r[4], r[5]) for i, r in enumerate(ultimo_registro.values(), 1)]
+    manda = {}                  # registro más reciente de cada familiar (fecha de alta, luego ID): da NSS y agregado
+    for b in filas['beneficiario']:
+        if b[2] not in manda or (b[4], b[0]) > (manda[b[2]][4], manda[b[2]][0]):
+            manda[b[2]] = b
     for p, info in personas.items():
         d = info['hogar']['dir']
         nacio = estado if R.random() < 0.78 else R.choice(otros_estados or [estado])
@@ -1898,24 +1934,20 @@ def generar_estado(k):
         anios_corte = edad(info['nac'])
         mail = (correo(info['nom'], info['ap1'], R2.randrange(10, 1000), R2.choice(['example.com', 'example.net']))
                 if R2.random() < (0.65 if anios_corte >= 18 else 0.35 if anios_corte >= 12 else 0) else None)
-        # el NSS y el agregado médico se completan al unir (el NSS es único nacional): quien cotiza lleva sus años de
-        # alta y nacimiento; su familiar, '=' y el ID del titular, de quien hereda el NSS
+        # el NSS y el agregado médico se completan al unir (el NSS es único nacional): quien cotiza (registro de
+        # asegurado) lleva sus años de alta y nacimiento; su familiar (registro de beneficiario), '=' y el ID del
+        # titular de su registro más reciente, de quien hereda el NSS, y el parentesco de ese registro
         propias = [a[5] for a in afil.get(p, [])]
         altas_ = propias + [r[4] for r in reg_de.get(p, [])]
         if propias:
-            numero, calidad_ = f'{min(propias):%y}{info["nac"]:%y}', calidad[p]
+            numero, calidad_, tipo_registro = f'{min(propias):%y}{info["nac"]:%y}', calidad[p], 'asegurado'
         else:
-            vigente = max(reg_de[p], key=lambda r: (r[5] is None or r[5] >= HOY, r[4]))
-            numero, calidad_ = f'={vigente[1]}', vigente[3]
+            numero, calidad_, tipo_registro = f'={manda[p][1]}', manda[p][3], 'beneficiario'
         agregado = f'{"M" if info["sexo"] == "H" else "F"}{info["nac"]:%Y}{calidad_}'
-        filas['derechohabiente'].append((p, numero, agregado,
+        filas['derechohabiente'].append((p, numero, agregado, tipo_registro,
                                          curp_base(info['nom'], info['ap1'], info['ap2'], info['nac'], info['sexo']),
                                          info['nom'], info['ap1'], info['ap2'], info['sexo'], info['nac'], nacio,
                                          min(altas_), info['muerte'], sangre[p], *d, tel, mail))
-    ultimo_registro = {}                                        # una fila por titular y familiar: el más reciente
-    for r in registros:                                         # ya vienen en orden de alta
-        ultimo_registro[(r[1], r[2])] = r
-    filas['beneficiario'] = [(i, r[1], r[2], r[3], r[5]) for i, r in enumerate(ultimo_registro.values(), 1)]
 
     validar_estado(filas, personas, calidad)
 
@@ -1997,7 +2029,8 @@ def unir_tabla(args):
     filas = 0
     with open(os.path.join(CARPETA, tabla + '.csv'), 'w', newline='', encoding='utf-8') as salida:
         w = csv.writer(salida, lineterminator='\n')
-        w.writerow(columnas)
+        encabezado, convertir = publicar(tabla, columnas)
+        w.writerow(encabezado)
         for k in range(n_estados):
             ruta = os.path.join(PARTES, f'{k:02d}', tabla + '.csv')
             if not os.path.exists(ruta):
@@ -2029,7 +2062,7 @@ def unir_tabla(args):
                         fila[2] = f'FIC-I{int(fila[0]):08d}'
                     elif tabla == 'detalle_solicitud' and fila[10]:
                         fila[10] = f'ficticio/gabinete/{int(fila[0]):08d}.{fila[10]}'
-                    w.writerow(fila)
+                    w.writerow(convertir(fila))
                     filas += 1
     return tabla, filas
 
@@ -2072,7 +2105,7 @@ def escribir_sql(carga, n):
                 f'DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY[{lista}]::regclass[]); END $$;', '']
     for tabla, columnas, _ in PLAN:
         sql.append(f"\\echo '  {tabla}'")
-        sql.append(f"\\copy {tabla} ({', '.join(columnas.split())}) FROM 'datos/{carpeta}/{tabla}.csv' "
+        sql.append(f"\\copy {tabla} ({', '.join(publicar(tabla, columnas.split())[0])}) FROM 'datos/{carpeta}/{tabla}.csv' "
                    f"WITH (FORMAT csv, HEADER true)")
     # bloques DO con PERFORM: SQL puro, sin salida y sin \\g /dev/null (que no existe en psql de Windows)
     sql += ['', '-- Los IDs se insertaron explícitos: avanzar las secuencias.', 'DO $$', 'BEGIN']
@@ -2129,8 +2162,9 @@ def main():
         if not por_estado:
             with open(os.path.join(CARPETA, tabla + '.csv'), 'w', newline='', encoding='utf-8') as f:
                 w = csv.writer(f, lineterminator='\n')
-                w.writerow(columnas.split())
-                w.writerows(globales[tabla])
+                encabezado, convertir = publicar(tabla, columnas.split())
+                w.writerow(encabezado)
+                w.writerows(map(convertir, globales[tabla]))
     tareas = [(t, desplazamientos, len(G.estados)) for t, _, por_estado in PLAN if por_estado]
     tareas.sort(key=lambda x: -sum(os.path.getsize(os.path.join(PARTES, f'{k:02d}', x[0] + '.csv'))
                                    for k in range(len(G.estados))))

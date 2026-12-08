@@ -20,9 +20,9 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  empleado'
 \copy empleado (empleado_id, consultorio_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, turno, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_masiva/empleado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiente'
-\copy derechohabiente (derechohabiente_id, nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, fecha_defuncion, tipo_sangre, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_masiva/derechohabiente.csv' WITH (FORMAT csv, HEADER true)
+\copy derechohabiente (derechohabiente_id, nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, fecha_defuncion, tipo_sangre, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_masiva/derechohabiente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  beneficiario'
-\copy beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_baja) FROM 'datos/csv_masiva/beneficiario.csv' WITH (FORMAT csv, HEADER true)
+\copy beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta, fecha_baja) FROM 'datos/csv_masiva/beneficiario.csv' WITH (FORMAT csv, HEADER true)
 \echo '  adscripcion'
 \copy adscripcion (adscripcion_id, derechohabiente_id, consultorio_id, turno, fecha_inicio, fecha_fin) FROM 'datos/csv_masiva/adscripcion.csv' WITH (FORMAT csv, HEADER true)
 \echo '  afiliacion'

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convierte los catálogos oficiales (Catalogos_BD_IMSS_v15-*.zip, carpeta 01_carga_directa_postgresql) en los CSV y
-el script de carga del modelo modelo/IMSS_relacional_v17.drawio.
+el script de carga del modelo modelo/IMSS_relacional_v18.drawio.
 
 El zip trae una hoja por tabla con las columnas de la versión 15. Aquí se:
   · restaura lo que Excel alteró: códigos postales sin el cero inicial (1645 -> 01645) y teléfonos guardados como
@@ -89,9 +89,10 @@ def main():
     c.tabla('organo_desconcentrado',
             ['organo_id', 'tipo', 'nombre', 'nombre_director', 'telefono', 'estado', 'especialidad_principal'],
             [organo(r) for r in h('01_organo_desconcentrado.xlsx')])
-    c.tabla('tipo_unidad_medica', ['tipo_unidad_medica_id', 'clave', 'nombre', 'nivel_atencion'],
-            [(entero(r['tipo_unidad_medica_id']), texto(r['clave']), texto(r['nombre']), entero(r['nivel_atencion']))
-             for r in h('02_tipo_unidad_medica.xlsx')])
+    tipos = h('02_tipo_unidad_medica.xlsx')
+    clave_tipo = {entero(r['tipo_unidad_medica_id']): texto(r['clave']) for r in tipos}   # el zip enlaza por ID
+    c.tabla('tipo_unidad_medica', ['clave', 'nombre', 'nivel_atencion'],
+            [(texto(r['clave']), texto(r['nombre']), entero(r['nivel_atencion'])) for r in tipos])
     c.tabla('area_medica', ['area_medica_id', 'nombre', 'descripcion', 'categoria', 'admite_camas'],
             [(entero(r['area_medica_id']), texto(r['nombre']), texto(r['descripcion']),
               'medicina_familiar' if texto(r['nombre']) == 'Medicina Familiar' else texto(r['categoria']),
@@ -102,9 +103,9 @@ def main():
               a.telefono('subdelegacion.telefono', entero(r['subdelegacion_id']), r['telefono'])) for r in subs])
     unidades = h('16_unidad_medica.xlsx')
     c.tabla('unidad_medica',
-            ['unidad_medica_id', 'tipo_unidad_medica_id', 'organo_id', 'numero_unidad', 'nombre', 'hora_apertura',
+            ['unidad_medica_id', 'tipo_unidad_medica_clave', 'organo_id', 'numero_unidad', 'nombre', 'hora_apertura',
              'hora_cierre', *DOMICILIO, 'telefono'],
-            [(entero(u['unidad_medica_id']), entero(u['tipo_unidad_medica_id']), entero(u['organo_id']),
+            [(entero(u['unidad_medica_id']), clave_tipo[entero(u['tipo_unidad_medica_id'])], entero(u['organo_id']),
               texto(u['numero_unidad']), a.recortar('unidad_medica.nombre', entero(u['unidad_medica_id']), u['nombre'], 120),
               hora(u['hora_apertura']), hora(u['hora_cierre']), *domicilio('unidad_medica', entero(u['unidad_medica_id']), u),
               a.telefono('unidad_medica.telefono', entero(u['unidad_medica_id']), u['telefono']))
@@ -153,14 +154,14 @@ def main():
     c.tabla('registro_patronal',
             ['registro_patronal_id', 'patron_id', 'subdelegacion_id', 'numero_registro', 'clase', 'fraccion', 'prima', 'estatus'],
             [registro(r) for r in h('21_registro_patronal.xlsx')])
-    modalidades = [(entero(r['modalidad_id']), texto(r['clave']), texto(r['regimen']).lower(), texto(r['descripcion']),
+    modalidades = [(texto(r['clave']), texto(r['regimen']).lower(), texto(r['descripcion']),
                     booleano(r['permite_beneficiarios'])) for r in h('07_modalidad.xlsx')]
     pe = MODALIDAD_PENSIONADOS
-    modalidades.append((max(m[0] for m in modalidades) + 1, pe['clave'], pe['regimen'], pe['descripcion'],
+    modalidades.append((pe['clave'], pe['regimen'], pe['descripcion'],
                         pe['permite_beneficiarios']))
-    a.anotar('modalidad', modalidades[-1][0], '(no existe)', pe['clave'],
+    a.anotar('modalidad', pe['clave'], '(no existe)', pe['clave'],
              'modalidad interna para pensionados (no oficial): compartían la 10 con los trabajadores activos')
-    c.tabla('modalidad', ['modalidad_id', 'clave', 'regimen', 'descripcion', 'permite_beneficiarios'], modalidades)
+    c.tabla('modalidad', ['clave', 'regimen', 'descripcion', 'permite_beneficiarios'], modalidades)
 
     # ---------------------------------------------------------------- farmacia y laboratorio
     c.tabla('medicamento', ['medicamento_id', 'nombre', 'presentacion', 'via_administracion'],
@@ -192,7 +193,7 @@ def main():
     c.tabla('detalle_estudio', columnas, [[d[k] for k in columnas] for d in detalles])
 
     c.escribir('sql/20_carga_datos_zip.sql', 'Carga de los catálogos oficiales (zip Catalogos_BD_IMSS_v15)', [
-        (t, columnas[0]) for t, columnas, _ in c.tablas])
+        (t, columnas[0]) for t, columnas, _ in c.tablas if columnas[0].endswith('_id')])   # sin secuencia: PK de código
     a.escribir()
 
 

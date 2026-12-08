@@ -7,10 +7,9 @@ CREATE TABLE especialidad (
 COMMENT ON TABLE especialidad IS '[ENTIDAD] {personal} Especialidad médica';
 
 CREATE TABLE empleado (
-    empleado_id         SERIAL CONSTRAINT pk_empleado PRIMARY KEY,
+    matricula           VARCHAR(12) CONSTRAINT pk_empleado PRIMARY KEY,
     consultorio_id      INTEGER     CONSTRAINT fk_empleado_consultorio REFERENCES consultorio,  -- su área y unidad son las del consultorio
     especialidad_id     INTEGER     CONSTRAINT fk_empleado_especialidad REFERENCES especialidad,
-    matricula           VARCHAR(12) NOT NULL CONSTRAINT uq_empleado_matricula UNIQUE,
     curp                CHAR(18)    NOT NULL CONSTRAINT uq_empleado_curp UNIQUE
                         CONSTRAINT ck_empleado_curp CHECK (curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'),
     nombres             VARCHAR(80) NOT NULL,

@@ -30,12 +30,12 @@ Resumen por flujo. La guía completa, con cada `INSERT` y cómo encontrar los ID
 ### Alta de una persona
 
 ```sql
-INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, sexo, fecha_nacimiento, fecha_alta,
-                             calle, numero_exterior, colonia, codigo_postal, municipio, estado)
-VALUES ('12345678901', '1M1990OR', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'H', '1990-01-01', CURRENT_DATE,
+INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
+                             fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado)
+VALUES ('12345678901', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'H', '1990-01-01', CURRENT_DATE,
         'Reforma', '10', 'Centro', '06000', 'Cuauhtémoc', 'Ciudad de México');
 -- automático: se abre su expediente, con fecha de apertura igual a la de alta
-INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta) VALUES (…);
+INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta) VALUES (…);
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio) VALUES (…, CURRENT_DATE);
 ```
 
@@ -51,7 +51,7 @@ los admita.
 ### Consulta
 
 ```sql
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
 VALUES (…, …, …, '2026-12-10 09:00', 'Tos y fiebre', 'programada');
 UPDATE cita SET estatus = 'en_atencion' WHERE cita_id = 900;
 -- automático: nota médica en el expediente del paciente, del médico de la cita, con los síntomas del motivo
@@ -98,7 +98,7 @@ atendida. El triage (cero o más por cita) solo se registra en citas de urgencia
 INSERT INTO ingreso (cita_id, fecha_hora_ingreso, via_procedencia, diagnostico_ingreso) VALUES (901, …, 'urgencias', '…');
 -- automático: si la urgencia seguía abierta, se cierra con destino hospitalización a la hora del ingreso
 INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio) VALUES (…);
-INSERT INTO medico_trata (ingreso_id, empleado_id, rol, fecha_hora_inicio) VALUES (…, 'tratante', …);
+INSERT INTO medico_trata (ingreso_id, empleado_matricula, rol, fecha_hora_inicio) VALUES (…, 'tratante', …);
 INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio, motivo_cambio) VALUES (…, 'Cambio de cama');
 -- automático: la cama anterior se libera a la hora del cambio
 INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egreso, condicion_clinica) VALUES (…);
@@ -109,8 +109,8 @@ INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egre
 
 ```sql
 INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo) VALUES (…);
-INSERT INTO detalle_solicitud (solicitud_estudio_id, estudio_id) VALUES (…);
-UPDATE detalle_solicitud SET empleado_realiza_id = …, fecha_hora_realizacion = … WHERE …;
+INSERT INTO detalle_solicitud (solicitud_estudio_folio, estudio_id) VALUES (…);
+UPDATE detalle_solicitud SET empleado_realiza_matricula = …, fecha_hora_realizacion = … WHERE …;
 -- automático: si la solicitud no estaba admitida, se admite a esa hora
 ```
 
@@ -161,13 +161,14 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `subdelegacion` | V | depende de un órgano de tipo OOAD | Subdelegación que depende de un órgano que no es OOAD |
 | `cama` | V | solo en áreas que admiten camas | Cama en un área que no admite camas |
 | `estudio` | V | su área es de laboratorio o de gabinete | Estudio de un área que no es de laboratorio ni de gabinete |
-| `derechohabiente` | V | agregado médico acorde al sexo y al año de nacimiento; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros: lo exige el índice `uq_derechohabiente_curp_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
+| `derechohabiente` | V | agregado médico acorde al sexo, al año de nacimiento y al tipo de registro (tipo de asegurado o parentesco); el tipo de registro no cambia; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros, uno de cada tipo: lo exige `uq_derechohabiente_curp_tipo_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
 | | A | al darse de alta, abre su expediente (uno por registro); al registrarse su defunción, cierra lo que seguía abierto (ver §1); un cambio de nombre, sexo, nacimiento, tipo de sangre o defunción se copia al otro registro de la persona | Abre (1:1); Persona fallecida…; Registros de la misma persona… |
-| `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción | Califica; Beneficiario sin baja de un titular cuya modalidad no admite… |
+| `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción; el titular es un registro de asegurado | Califica; Beneficiario sin baja de un titular cuya modalidad no admite…; Titular que no es un registro de asegurado |
+| | A | un registro nuevo (o un cambio de titular, parentesco o fecha de alta) recalcula el NSS y el agregado médico del registro de beneficiario del familiar con su registro más reciente; los anteriores quedan como historial | Registro de beneficiario sin el NSS del titular o el parentesco de su registro más reciente |
 | `adscripcion` | V | sin dos adscripciones en el mismo periodo; no sigue después de la defunción | Se adscribe: dos adscripciones… |
 | | A | la nueva cierra la vigente el día anterior | — |
 | `registro_patronal` | V | no se suspende ni se da de baja con afiliaciones vigentes | Afiliación vigente en un registro patronal no vigente |
-| `afiliacion` | V | desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción | Afiliación antes de los 15 años…; Afiliación vigente en un registro… |
+| `afiliacion` | V | solo en un registro de asegurado; desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción | Afiliación de un registro de beneficiario; Afiliación antes de los 15 años…; Afiliación vigente en un registro… |
 | `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad (la de su consultorio); entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora; con notas ya registradas no cambia de paciente. Egreso y destino de urgencias solo en citas de urgencias, no antes de sus triages ni de sus notas; una defunción coincide con la fecha registrada (que vayan juntos, no antes de la cita y solo en una atendida lo exigen los `CHECK`) | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas…; Egreso o destino de urgencias en una cita que no es de urgencias; Triage o nota de urgencias fuera del periodo… |
 | | A (`tg_egreso_urgencias`, antes de escribir) | al registrar el egreso de urgencias, la cita en atención queda atendida | Cita de urgencias: sin egreso solo mientras sigue en atención |
 | | A | al pasar a en atención o atendida, crea la nota médica pendiente; con destino de urgencias defunción, la registra en la persona | Genera / Describe; Defunción en urgencias o en el egreso distinta… |

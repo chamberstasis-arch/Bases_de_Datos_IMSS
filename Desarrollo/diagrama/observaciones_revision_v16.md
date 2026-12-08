@@ -14,9 +14,9 @@ la justificación de cada atributo en [`justificacion_atributos_v16.md`](justifi
 | | Primera versión | Esta revisión |
 |---|---|---|
 | Tablas | 38 | 38 |
-| Columnas | 268 | 270 |
-| Llaves foráneas | 47 | 48 |
-| Circuitos | 10 | 11 (uno más, justificado: el autor de la nota) |
+| Columnas | 268 | 271 |
+| Llaves foráneas | 47 | 49 |
+| Circuitos | 10 | 12 (dos más, justificados: el autor de la nota y el expediente de la nota) |
 
 Las fuentes están al final. Marco cuáles leí completas y cuáles solo conozco por resultados de búsqueda.
 
@@ -46,7 +46,8 @@ cita sin persona y con señas particulares. Pero una atención **siempre es de a
 - `cita.derechohabiente_id` es obligatorio.
 - `senas_particulares` se quita.
 - El paciente sin identificar queda fuera del alcance.
-- La nota llega al expediente así: `nota_medica` → `cita` → `derechohabiente` ← `expediente` (uno por persona).
+- La nota queda en el expediente de la persona (`nota_medica.expediente_id`), y es el resultado de su cita
+  (`nota_medica.cita_id`). Las dos llaves deben ser del mismo paciente.
 
 En la práctica hospitalaria al desconocido se le abre un registro provisional con un folio, y trabajo social busca
 su identidad. No encontré un procedimiento oficial del IMSS para esto; solo procedimientos estatales de trabajo

@@ -5,7 +5,7 @@ v16» y «Constraints y checks v16». Para construir y ejecutar, ver la [guía a
 
 ## 1. Resumen
 
-**38 tablas, 270 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**38 tablas, 271 columnas, 49 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -116,13 +116,13 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|---|
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 8 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 19 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 50 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 51 |
 | `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 18 |
 
-`sql/31_pruebas_reglas.sql` tiene 90 casos:
+`sql/31_pruebas_reglas.sql` tiene 94 casos:
 
-- 52 datos que la base rechaza;
-- 7 flujos de captura a mano que los automáticos completan;
+- 55 datos que la base rechaza;
+- 8 flujos de captura a mano que los automáticos completan;
 - 27 que la revisión en bloque detecta, 18 de ellos clínicos;
 - 4 durante una carga masiva.
 

@@ -252,13 +252,18 @@ BEGIN
             PERFORM fn_rechazar(format('El paciente o el médico ya tiene otra cita el %s', NEW.fecha_hora));
         END IF;
     END IF;
+    IF TG_OP = 'UPDATE' AND NEW.derechohabiente_id <> OLD.derechohabiente_id
+       AND EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = NEW.cita_id) THEN
+        PERFORM fn_rechazar(format('La cita %s ya tiene notas en el expediente de su paciente: no cambia de paciente',
+                                   NEW.cita_id));
+    END IF;
     RETURN NEW;
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON cita FOR EACH ROW EXECUTE FUNCTION fn_cita_validar();
 
 -- Una cita de urgencias trae su registro de urgencia; una cita que empieza a atenderse trae su nota médica
 CREATE FUNCTION fn_cita_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE categoria text;
+DECLARE categoria text; expediente integer;
 BEGIN
     IF fn_en_carga() THEN
         RETURN NULL;
@@ -270,11 +275,11 @@ BEGIN
     END IF;
     IF NEW.estatus IN ('en_atencion', 'atendida')
        AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = NEW.cita_id) THEN
-        INSERT INTO nota_medica (cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
-        VALUES (NEW.cita_id, NEW.empleado_id,
+        SELECT x.expediente_id INTO expediente FROM expediente x WHERE x.derechohabiente_id = NEW.derechohabiente_id;
+        INSERT INTO nota_medica (expediente_id, cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
+        VALUES (expediente, NEW.cita_id, NEW.empleado_id,
                 CASE WHEN categoria = 'urgencias' THEN 'inicial'
-                     WHEN NOT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c USING (cita_id)
-                                       WHERE c.derechohabiente_id = NEW.derechohabiente_id) THEN 'historia_clinica'
+                     WHEN NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.expediente_id = expediente) THEN 'historia_clinica'
                      ELSE 'evolucion' END,
                 NEW.fecha_hora, NEW.motivo, fn_diagnostico_pendiente());
     END IF;
@@ -370,6 +375,9 @@ BEGIN
     IF TG_OP = 'DELETE' THEN
         PERFORM fn_rechazar('El expediente clínico no se borra (NOM-004: se conserva al menos cinco años)');
     END IF;
+    IF TG_OP = 'UPDATE' AND NEW.derechohabiente_id <> OLD.derechohabiente_id THEN
+        PERFORM fn_rechazar('El expediente es de una sola persona: no cambia de derechohabiente');
+    END IF;
     IF NEW.fecha_apertura < (SELECT fecha_nacimiento FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id) THEN
         PERFORM fn_rechazar('El expediente no puede abrirse antes del nacimiento');
     END IF;
@@ -378,12 +386,19 @@ END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE OR DELETE ON expediente FOR EACH ROW EXECUTE FUNCTION fn_expediente_validar();
 
 CREATE FUNCTION fn_nota_medica_validar() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE c record; puesto text;
+DECLARE c record; puesto text; dueno integer;
 BEGIN
     IF TG_OP = 'DELETE' THEN
         PERFORM fn_rechazar('Una nota médica no se borra: se corrige con otra nota (NOM-004)');
     END IF;
     SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    IF NEW.expediente_id IS NULL THEN                                   -- captura a mano: basta con la cita
+        SELECT x.expediente_id INTO NEW.expediente_id FROM expediente x WHERE x.derechohabiente_id = c.derechohabiente_id;
+    END IF;
+    SELECT x.derechohabiente_id INTO dueno FROM expediente x WHERE x.expediente_id = NEW.expediente_id;
+    IF dueno <> c.derechohabiente_id THEN
+        PERFORM fn_rechazar(format('La nota va al expediente del paciente de la cita %s, no al de otra persona', c.cita_id));
+    END IF;
     SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
     IF puesto <> 'medico' THEN
         PERFORM fn_rechazar(format('La nota médica la firma un médico: el empleado %s es %s', NEW.empleado_id, puesto));
@@ -427,8 +442,7 @@ CREATE FUNCTION fn_nota_medica_automatico() RETURNS trigger LANGUAGE plpgsql AS 
 BEGIN
     IF NOT fn_en_carga() THEN
         UPDATE expediente SET fecha_apertura = NEW.fecha_hora::date
-         WHERE derechohabiente_id = (SELECT derechohabiente_id FROM cita WHERE cita_id = NEW.cita_id)
-           AND fecha_apertura > NEW.fecha_hora::date;
+         WHERE expediente_id = NEW.expediente_id AND fecha_apertura > NEW.fecha_hora::date;
     END IF;
     RETURN NULL;
 END $$;

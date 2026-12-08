@@ -309,12 +309,13 @@ tabla('expediente', 'expediente', 'Carpeta clínica de una persona: se abre una 
 ], ['fecha_apertura <= CURRENT_DATE'],
    ['Se queda, como aprobó el profesor: ligado al derechohabiente y con su fecha de apertura. Pierde `tipo_sangre` '
     '(pasa a `derechohabiente`) y las alergias y padecimientos (fuera del alcance).',
-    'Las notas no lo referencian: llegan a él por su cita (`nota_medica` → `cita` → `derechohabiente` ← '
-    '`expediente`). Con las dos llaves se formaría un cuadrado.'])
+    'Su responsabilidad es guardar las notas médicas del paciente (reglas de negocio y NOM-004): cada nota lo '
+    'referencia con `expediente_id`.'])
 
 tabla('nota_medica', 'expediente', 'Lo que el médico escribe de una atención', [
     ('nota_medica_id', 'SERIAL', 'PK', ''),
     ('cita_id', 'INTEGER', 'FK:cita NN NUEVO', 'antes en nota_consulta y nota_urgencia'),
+    ('expediente_id', 'INTEGER', 'FK:expediente NN', 'el expediente que la guarda'),
     ('empleado_id', 'INTEGER', 'FK:empleado NN', 'quien la elabora y firma'),
     ('tipo', 'VARCHAR(20)', 'NN NUEVO', 'antes tipo_nota_id'),
     ('fecha_hora', 'TIMESTAMP', 'NN', ''),
@@ -326,7 +327,8 @@ tabla('nota_medica', 'expediente', 'Lo que el médico escribe de una atención',
     "'contrarreferencia', 'control_prenatal', 'control_nino_sano', 'control_cronico', 'salud_trabajo', "
     "'choque_reanimacion', 'observacion', 'egreso')"],
    ['Una sola tabla de notas: absorbe `nota_consulta` y `nota_urgencia` y se pega a la cita.',
-    'Se quita `expediente_id`: la cita ya dice de quién es y el expediente es el de esa persona.',
+    'Conserva `expediente_id`: el expediente guarda las notas del paciente, y la nota es el resultado de su cita '
+    '(`cita_id`). Las dos deben ser de la misma persona (circuito justificado; lo exige un disparador).',
     '`empleado_id` se conserva: la NOM-004 (5.10) pide en toda nota el nombre de quien la elabora, y la de '
     'interconsulta la escribe el médico consultado, no el de la cita.',
     '`tipo_nota` pasa a la columna `tipo`: 13 valores, porque «de urgencias» sale de la cita.'])
@@ -943,6 +945,9 @@ CIRCUITOS_JUSTIFICADOS = [  # (tablas del circuito, por qué se conserva)
                                              '(distintos en 628 citas de urgencias pediátricas).'),
     ('nota_medica → empleado ← cita ← nota_medica', 'Quien escribe la nota contra quien atendió la cita: la NOM-004 '
                                                      'pide el autor de cada nota y la interconsulta la firma otro médico.'),
+    ('nota_medica → expediente → derechohabiente ← cita ← nota_medica',
+     'El expediente guarda las notas del paciente y la nota es el resultado de una cita: las dos llaves son del '
+     'mismo paciente (lo exige un disparador).'),
     ('resultado → parametro ← detalle_estudio → estudio ← detalle_solicitud',
      'Medición contra catálogo: el estudio ya no se guarda dos veces.'),
     ('detalle_solicitud → empleado ← cita ← solicitud_estudio',
@@ -979,7 +984,7 @@ def pagina_reglas():
            '<b>Vistas:</b><br>• tipo de cita: urgencias → urgencia; medicina_familiar → medicina_familiar; otra → '
            'especialidad (categoría del área)<br>• edad y vigencia del derechohabiente (afiliación vigente, o la '
            'de su titular)<br>• cama ocupada: asignación sin fecha_hora_fin<br>• empleos que ampara una incapacidad: '
-           'afiliaciones vigentes al inicio<br>• contenido del expediente: notas y signos de las citas de la '
+           'afiliaciones vigentes al inicio<br>• contenido del expediente: sus notas, y los signos de las citas de la '
            'persona<br>• tipo de estudio y de solicitud: categoría del área del estudio<br>• Glasgow total: suma de '
            'sus tres componentes')
     cajas.append(('#FFFFFF', der, 12))

@@ -147,7 +147,7 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('egreso', 'egreso_id ingreso_id fecha_hora_egreso tipo_egreso diagnostico_egreso condicion_clinica '
                'indicaciones persona_recibe', True),
     ('expediente', 'expediente_id derechohabiente_id fecha_apertura', True),
-    ('nota_medica', 'nota_medica_id cita_id empleado_id tipo fecha_hora sintomas diagnostico pronostico '
+    ('nota_medica', 'nota_medica_id cita_id expediente_id empleado_id tipo fecha_hora sintomas diagnostico pronostico '
                     'recomendaciones', True),
     ('signos_vitales', 'signos_vitales_id cita_id fecha_hora peso talla presion_sistolica presion_diastolica '
                        'temperatura frecuencia_cardiaca frecuencia_respiratoria glucosa saturacion_oxigeno', True),
@@ -174,7 +174,7 @@ DESPLAZA = {
     'medico_trata': {'medico_trata_id': 'medico_trata', 'ingreso_id': 'ingreso'},
     'egreso': {'egreso_id': 'egreso', 'ingreso_id': 'ingreso'},
     'expediente': {'expediente_id': 'P', 'derechohabiente_id': 'P'},
-    'nota_medica': {'nota_medica_id': 'nota_medica', 'cita_id': 'cita'},
+    'nota_medica': {'nota_medica_id': 'nota_medica', 'cita_id': 'cita', 'expediente_id': 'P'},
     'signos_vitales': {'signos_vitales_id': 'signos_vitales', 'cita_id': 'cita'},
     'incapacidad': {'incapacidad_id': 'incapacidad', 'cita_id': 'cita'},
 }
@@ -1732,7 +1732,7 @@ def generar_estado(k):
 
     def nota(p, tipo, quien_, fh, sintomas, diag, grav, e, c):
         nid = len(filas['nota_medica']) + 1
-        filas['nota_medica'].append((nid, c['id'], quien_, tipo, fh, sintomas, diag, pronostico(grav),
+        filas['nota_medica'].append((nid, c['id'], p, quien_, tipo, fh, sintomas, diag, pronostico(grav),
                                      recomendaciones(c, edad(personas[p]['nac'], fh.date()))))
 
     vistos = set()

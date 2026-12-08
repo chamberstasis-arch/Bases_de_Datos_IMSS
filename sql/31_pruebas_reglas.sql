@@ -231,6 +231,18 @@ PERFORM pg_temp.debe_fallar('Borrar un expediente clínico',
   $q$DELETE FROM expediente WHERE expediente_id = (SELECT min(expediente_id) FROM expediente)$q$);
 PERFORM pg_temp.debe_fallar('Borrar una nota médica',
   $q$DELETE FROM nota_medica WHERE nota_medica_id = (SELECT min(nota_medica_id) FROM nota_medica)$q$);
+PERFORM pg_temp.debe_fallar('Nota médica en el expediente de otra persona que la de su cita',
+  $q$UPDATE nota_medica n SET expediente_id = (SELECT min(x.expediente_id) FROM expediente x WHERE x.expediente_id <> n.expediente_id)
+      WHERE nota_medica_id = (SELECT min(nota_medica_id) FROM nota_medica)$q$);
+PERFORM pg_temp.debe_fallar('Expediente que cambia de derechohabiente',
+  $q$UPDATE expediente SET derechohabiente_id = (SELECT max(derechohabiente_id) FROM derechohabiente)
+      WHERE expediente_id = (SELECT min(expediente_id) FROM expediente)$q$);
+PERFORM pg_temp.debe_fallar('Cita con notas en el expediente que cambia de paciente',
+  $q$UPDATE cita c SET derechohabiente_id = b.familiar_id
+      FROM beneficiario b
+     WHERE b.titular_id = c.derechohabiente_id AND b.fecha_baja IS NULL
+       AND c.cita_id = (SELECT min(c2.cita_id) FROM cita c2 JOIN beneficiario b2 ON b2.titular_id = c2.derechohabiente_id
+                         WHERE b2.fecha_baja IS NULL AND EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c2.cita_id))$q$);
 PERFORM pg_temp.debe_fallar('Subdelegación que depende de un órgano que no es OOAD',
   $q$UPDATE subdelegacion SET ooad_id = (SELECT min(organo_id) FROM organo_desconcentrado WHERE tipo = 'UMAE')
       WHERE subdelegacion_id = 1$q$);
@@ -332,8 +344,15 @@ PERFORM pg_temp.debe_cumplir('Consulta: al empezar la atención se crea la nota 
         UPDATE cita SET estatus = 'atendida' WHERE cita_id = c;
     END $d$$q$,
   $q$SELECT EXISTS (SELECT 1 FROM cita c JOIN nota_medica n USING (cita_id)
+                       JOIN expediente x ON x.expediente_id = n.expediente_id AND x.derechohabiente_id = c.derechohabiente_id
                      WHERE c.motivo = 'PRUEBA consulta' AND c.estatus = 'atendida' AND n.diagnostico LIKE 'J00%'
                        AND n.empleado_id = c.empleado_id AND n.sintomas = 'PRUEBA consulta')$q$);
+PERFORM pg_temp.debe_cumplir('Nota capturada a mano solo con su cita: queda en el expediente del paciente',
+  $q$INSERT INTO nota_medica (cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
+    SELECT cita_id, empleado_id, 'evolucion', fecha_hora, 'PRUEBA nota a mano', 'J00 Rinofaringitis aguda [resfriado común]'
+      FROM v_cita WHERE estatus = 'atendida' AND tipo <> 'urgencia' ORDER BY cita_id LIMIT 1$q$,
+  $q$SELECT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c USING (cita_id) JOIN expediente x USING (expediente_id)
+                     WHERE n.sintomas = 'PRUEBA nota a mano' AND x.derechohabiente_id = c.derechohabiente_id)$q$);
 PERFORM pg_temp.debe_cumplir('Urgencia: se registra sola con su nota inicial, y con el egreso la cita queda atendida',
   $q$DO $d$
     DECLARE area integer; medico integer; paciente integer; c integer;

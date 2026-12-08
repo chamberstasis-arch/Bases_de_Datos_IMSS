@@ -96,11 +96,11 @@ SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_id
    AND (a.fecha_baja IS NULL OR a.fecha_baja > i.fecha_inicio)
    AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= i.fecha_inicio);
 
--- Contenido del expediente: las notas y las tomas de signos de las citas de la persona
+-- Contenido del expediente: sus notas médicas, y las tomas de signos de las citas de la persona
 CREATE VIEW v_expediente AS
-SELECT x.expediente_id, x.derechohabiente_id, c.cita_id, n.fecha_hora, 'nota' AS registro, n.nota_medica_id AS registro_id,
+SELECT x.expediente_id, x.derechohabiente_id, n.cita_id, n.fecha_hora, 'nota' AS registro, n.nota_medica_id AS registro_id,
        n.tipo, n.diagnostico
-  FROM expediente x JOIN cita c USING (derechohabiente_id) JOIN nota_medica n USING (cita_id)
+  FROM expediente x JOIN nota_medica n USING (expediente_id)
 UNION ALL
 SELECT x.expediente_id, x.derechohabiente_id, c.cita_id, s.fecha_hora, 'signos_vitales', s.signos_vitales_id, NULL, NULL
   FROM expediente x JOIN cita c USING (derechohabiente_id) JOIN signos_vitales s USING (cita_id);

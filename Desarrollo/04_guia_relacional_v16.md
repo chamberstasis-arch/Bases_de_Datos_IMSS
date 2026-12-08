@@ -20,11 +20,11 @@ En el diagrama, las columnas en **verde** (en negritas en la sección 6) son nue
 | | Tablas | Columnas | Llaves foráneas | Circuitos |
 |---|---|---|---|---|
 | Hoy (v15 corregido) | 53 | 335 | 76 | 22 |
-| **v16** | **38** | **270** | **48** | **11** |
+| **v16** | **38** | **271** | **49** | **12** |
 <!-- /CONTEO -->
 
 - Todas las relaciones son binarias y no hay relaciones de una tabla consigo misma.
-- Los 11 circuitos que quedan están justificados uno por uno en la sección 7. Hay dos triángulos y dos cuadrados;
+- Los 12 circuitos que quedan están justificados uno por uno en la sección 7. Hay dos triángulos y tres cuadrados;
   los demás son vueltas largas entre papeles distintos.
 - **Los módulos solo agrupan el dibujo.** En la base todas las tablas quedan en un solo esquema (sección 3).
 - Organización y expediente cambian poco. Lo que más cambia es derechohabiencia (propuesta del profesor), las notas
@@ -36,6 +36,7 @@ En el diagrama, las columnas en **verde** (en negritas en la sección 6) son nue
 - Se quitan del todo `alergia` y `padecimiento`: quedan fuera del alcance.
 - `cita.derechohabiente_id` vuelve a ser obligatorio y el paciente sin identificar queda fuera del alcance.
 - Vuelven `expediente`, `bloque` y el autor de la nota (`nota_medica.empleado_id`).
+- `nota_medica.expediente_id` se conserva: el expediente guarda las notas médicas del paciente (reglas de negocio).
 - `signos_vitales` gana la frecuencia respiratoria.
 - Se uniforman los nombres: `estatus`, `numero_exterior`, `folio`, `fecha_alta`, `preparacion` y otros.
 
@@ -118,7 +119,6 @@ Se quedan: `expediente` (como lo aprobó el profesor, sin sangre ni alergias) y 
 | `cita.tipo` | Cada área tiene un solo tipo de cita (26,381 citas). Sale de `area_medica.categoria` |
 | `triage.motivo_atencion` | Igual a `cita.motivo` (4,114 de 4,114) |
 | Siete signos vitales de `triage` y `nota_consulta` | Pasan a `signos_vitales`. `presion_arterial` («120/80») se separa en sistólica y diastólica |
-| `nota_medica.expediente_id` | El expediente es el de la persona de la cita; con `cita_id` cerraba un cuadrado |
 | `receta.farmacia_id` | Siempre la farmacia de la unidad de la cita (10,264 de 10,264) |
 | `receta.horas_limite`, `fecha_hora_limite` | Siempre 72 horas (11,980 de 11,980): es política |
 | `estudio.tipo`, `solicitud_estudio.tipo_solicitud` | Es la categoría del área del estudio (74 de 74) |
@@ -175,7 +175,6 @@ Hoy las notas ocupan cuatro tablas y repiten datos en otras dos:
 |---|---|
 | `nota_consulta` y `nota_urgencia` solo se distinguen en la llave (una apunta a `cita`, la otra a `urgencia`) y en que la de consulta guarda signos vitales | El profesor: «se pegan a la cita y van a tener exactamente lo mismo» |
 | `tipo_nota.contexto` repite lo que dice el subtipo, que a su vez sale del área de la cita | Tres tipos de urgencias son tipos de consulta con otro nombre: inicial, evolución y traslado |
-| `nota_medica` → `expediente` → `derechohabiente` ← `cita` ← subtipo: un cuadrado | La cita ya dice de quién es la nota |
 | Los signos vitales están en `nota_consulta` y en `triage` | Siete columnas repetidas y la presión como texto. El profesor: «ponerlo en un solo lugar» |
 
 Propuesta: cada tabla con una responsabilidad.
@@ -214,9 +213,11 @@ Los 16 tipos de nota quedan en 13, porque «de urgencias» sale de la cita:
 | Nota de Observación de Urgencias | `observacion` |
 | Nota de Egreso de Urgencias | `egreso` |
 
-**El expediente** sigue siendo una tabla: uno por persona, con su fecha de apertura, como lo aprobó el profesor. Una
-nota queda en el expediente de la persona de su cita (`nota_medica` → `cita` → `derechohabiente` ← `expediente`). No
-lleva una llave directa al expediente porque diría lo mismo por dos caminos.
+**El expediente** sigue siendo una tabla: uno por persona, con su fecha de apertura, como lo aprobó el profesor. Su
+responsabilidad, según las reglas de negocio, es guardar las notas médicas del paciente: cada nota lleva
+`expediente_id`. La cita no es parte del expediente; la nota es el resultado de la cita y por eso también lleva
+`cita_id`. Las dos llaves forman un cuadrado (`nota_medica` → `expediente` → `derechohabiente` ← `cita` ←
+`nota_medica`) que se justifica en la sección 7: un disparador exige que sean del mismo paciente.
 
 ## 6. Tablas y atributos
 
@@ -602,7 +603,7 @@ Cambios: Se quita `motivo_atencion` (igual a `cita.motivo` en 4,114 de 4,114). L
 
 Restricciones: `fecha_apertura <= CURRENT_DATE`
 
-Cambios: Se queda, como aprobó el profesor: ligado al derechohabiente y con su fecha de apertura. Pierde `tipo_sangre` (pasa a `derechohabiente`) y las alergias y padecimientos (fuera del alcance). Las notas no lo referencian: llegan a él por su cita (`nota_medica` → `cita` → `derechohabiente` ← `expediente`). Con las dos llaves se formaría un cuadrado.
+Cambios: Se queda, como aprobó el profesor: ligado al derechohabiente y con su fecha de apertura. Pierde `tipo_sangre` (pasa a `derechohabiente`) y las alergias y padecimientos (fuera del alcance). Su responsabilidad es guardar las notas médicas del paciente (reglas de negocio y NOM-004): cada nota lo referencia con `expediente_id`.
 
 #### `nota_medica`
 
@@ -612,6 +613,7 @@ Cambios: Se queda, como aprobó el profesor: ligado al derechohabiente y con su 
 |---|---|---|---|---|
 | `nota_medica_id` | SERIAL | PK | no |  |
 | **`cita_id`** | INTEGER | FK → `cita` | no | antes en nota_consulta y nota_urgencia |
+| `expediente_id` | INTEGER | FK → `expediente` | no | el expediente que la guarda |
 | `empleado_id` | INTEGER | FK → `empleado` | no | quien la elabora y firma |
 | **`tipo`** | VARCHAR(20) |  | no | antes tipo_nota_id |
 | `fecha_hora` | TIMESTAMP |  | no |  |
@@ -622,7 +624,7 @@ Cambios: Se queda, como aprobó el profesor: ligado al derechohabiente y con su 
 
 Restricciones: `tipo IN ('historia_clinica', 'inicial', 'evolucion', 'interconsulta', 'referencia_traslado', 'contrarreferencia', 'control_prenatal', 'control_nino_sano', 'control_cronico', 'salud_trabajo', 'choque_reanimacion', 'observacion', 'egreso')`
 
-Cambios: Una sola tabla de notas: absorbe `nota_consulta` y `nota_urgencia` y se pega a la cita. Se quita `expediente_id`: la cita ya dice de quién es y el expediente es el de esa persona. `empleado_id` se conserva: la NOM-004 (5.10) pide en toda nota el nombre de quien la elabora, y la de interconsulta la escribe el médico consultado, no el de la cita. `tipo_nota` pasa a la columna `tipo`: 13 valores, porque «de urgencias» sale de la cita.
+Cambios: Una sola tabla de notas: absorbe `nota_consulta` y `nota_urgencia` y se pega a la cita. Conserva `expediente_id`: el expediente guarda las notas del paciente, y la nota es el resultado de su cita (`cita_id`). Las dos deben ser de la misma persona (circuito justificado; lo exige un disparador). `empleado_id` se conserva: la NOM-004 (5.10) pide en toda nota el nombre de quien la elabora, y la de interconsulta la escribe el médico consultado, no el de la cita. `tipo_nota` pasa a la columna `tipo`: 13 valores, porque «de urgencias» sale de la cita.
 
 #### `signos_vitales`
 
@@ -931,8 +933,8 @@ Cambios: `ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valore
 
 ## 7. Relaciones y circuitos
 
-Las 48 llaves son binarias. Se cuentan como circuitos las vueltas independientes del conjunto de llaves, igual
-que en `02_…`. Pasan de 22 a 11, y cada uno guarda dos hechos distintos:
+Las 49 llaves son binarias. Se cuentan como circuitos las vueltas independientes del conjunto de llaves, igual
+que en `02_…`. Pasan de 22 a 12, y cada uno guarda dos hechos distintos:
 
 | # | Circuito | Forma | Por qué se conserva |
 |---|---|---|---|
@@ -947,6 +949,7 @@ que en `02_…`. Pasan de 22 a 11, y cada uno guarda dos hechos distintos:
 | 9 | `asigna` → `cama` → `area_unidad` ← `cita` ← `ingreso` | 5 tablas | Dónde está la cama contra dónde se originó el ingreso |
 | 10 | `detalle_solicitud` → `estudio` → `area_medica` ← `area_unidad` ← `cita` ← `solicitud_estudio` | 6 tablas | Catálogo de estudios contra lugar de atención |
 | 11 | `afiliacion` → `registro_patronal` → `subdelegacion` → `organo_desconcentrado` ← `unidad_medica` ← `area_unidad` ← `cita` → `derechohabiente` | 8 tablas | Dónde cotiza contra dónde se atiende |
+| 12 | `nota_medica` → `expediente` → `derechohabiente` ← `cita` ← `nota_medica` | cuadrado | El expediente guarda las notas del paciente y la nota es el resultado de su cita. Un disparador exige que las dos llaves sean de la misma persona |
 
 Quitar cualquiera obliga a perder un dato. Los dos triángulos (3 y 4) solo se quitarían dejando de guardar dónde
 trabaja cada empleado, dónde fue cada cita o quién escribió cada nota.
@@ -955,7 +958,6 @@ Circuitos que se eliminan con v16:
 - asegurado y beneficiario por dos caminos;
 - cita y consultorio;
 - empleado y consultorio;
-- la nota y su expediente;
 - incapacidad y su médico;
 - solicitud y su área, y quién capturó;
 - detalle y su área;
@@ -988,7 +990,7 @@ Lo que se calcula en vistas y no se guarda:
 - Empleos que ampara una incapacidad: afiliaciones vigentes en `fecha_inicio`.
 - Tipo de estudio y de solicitud: categoría del área del estudio.
 - Glasgow total y fecha límite de la receta. El límite es política y queda solo como vista informativa.
-- Contenido del expediente: las notas y los signos de las citas de la persona.
+- Contenido del expediente: sus notas, y los signos de las citas de la persona.
 
 Columnas generadas (dependen solo de su fila): `signos_vitales.imc` e `incapacidad.fecha_fin`.
 
@@ -1071,8 +1073,8 @@ Los datos ficticios tienen además errores que conviene corregir al migrar (ver 
 
 ### Comprobar
 
-1. `python3 .claude/skills/revisar-diseno/revisar.py` sobre el SQL nuevo: debe dar 38 tablas, 270 columnas, 48
-   llaves y 11 circuitos.
+1. `python3 .claude/skills/revisar-diseno/revisar.py` sobre el SQL nuevo: debe dar 38 tablas, 271 columnas, 49
+   llaves y 12 circuitos.
 2. `python3 Desarrollo/diagrama/modelo_v16.py` debe terminar con «0 tramos sobre tablas, 0 tramos encimados».
 3. Copiar el diagrama aprobado a `modelo/IMSS_relacional_v16.drawio` y apuntar `datos/verificar_modelo.py` a él.
 4. No levantar el contenedor sin permiso.

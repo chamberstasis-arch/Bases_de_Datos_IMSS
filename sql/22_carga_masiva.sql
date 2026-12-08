@@ -56,7 +56,7 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  expediente'
 \copy expediente (expediente_id, derechohabiente_id, fecha_apertura) FROM 'datos/csv_masiva/expediente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  nota_medica'
-\copy nota_medica (nota_medica_id, cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico, pronostico, recomendaciones) FROM 'datos/csv_masiva/nota_medica.csv' WITH (FORMAT csv, HEADER true)
+\copy nota_medica (nota_medica_id, cita_id, expediente_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico, pronostico, recomendaciones) FROM 'datos/csv_masiva/nota_medica.csv' WITH (FORMAT csv, HEADER true)
 \echo '  signos_vitales'
 \copy signos_vitales (signos_vitales_id, cita_id, fecha_hora, peso, talla, presion_sistolica, presion_diastolica, temperatura, frecuencia_cardiaca, frecuencia_respiratoria, glucosa, saturacion_oxigeno) FROM 'datos/csv_masiva/signos_vitales.csv' WITH (FORMAT csv, HEADER true)
 \echo '  incapacidad'

@@ -1,6 +1,8 @@
 -- Módulo 9: Expediente clínico
 
--- Las notas y los signos llegan al expediente por su cita: nota_medica → cita → derechohabiente ← expediente
+-- El expediente guarda las notas médicas del paciente (NOM-004): cada nota pertenece a un expediente y es el
+-- resultado de una cita de esa misma persona (lo exige tg_validar de nota_medica). Los signos vitales se toman
+-- durante la cita y se consultan por ella.
 CREATE TABLE expediente (
     expediente_id      SERIAL CONSTRAINT pk_expediente PRIMARY KEY,
     derechohabiente_id INTEGER NOT NULL CONSTRAINT uq_expediente_derechohabiente UNIQUE
@@ -13,6 +15,7 @@ CREATE INDEX ix_expediente_derechohabiente_id ON expediente (derechohabiente_id)
 CREATE TABLE nota_medica (
     nota_medica_id  SERIAL CONSTRAINT pk_nota_medica PRIMARY KEY,
     cita_id         INTEGER     NOT NULL CONSTRAINT fk_nota_medica_cita REFERENCES cita,
+    expediente_id   INTEGER     NOT NULL CONSTRAINT fk_nota_medica_expediente REFERENCES expediente,
     empleado_id     INTEGER     NOT NULL CONSTRAINT fk_nota_medica_empleado REFERENCES empleado,
     tipo            VARCHAR(20) NOT NULL CONSTRAINT ck_nota_medica_tipo CHECK (tipo IN
                     ('historia_clinica', 'inicial', 'evolucion', 'interconsulta', 'referencia_traslado',
@@ -25,7 +28,8 @@ CREATE TABLE nota_medica (
     recomendaciones TEXT
 );
 COMMENT ON TABLE nota_medica IS '[ENTIDAD] {expediente} Lo que el médico escribe de una atención';
-CREATE INDEX ix_nota_medica_cita_id ON nota_medica (cita_id, fecha_hora);
+CREATE INDEX ix_nota_medica_expediente_id ON nota_medica (expediente_id, fecha_hora);
+CREATE INDEX ix_nota_medica_cita_id ON nota_medica (cita_id);
 CREATE INDEX ix_nota_medica_empleado_id ON nota_medica (empleado_id);
 
 CREATE TABLE signos_vitales (

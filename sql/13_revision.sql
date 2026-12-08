@@ -265,8 +265,7 @@ SELECT 'Cita, o apertura del expediente, anterior al nacimiento del paciente', c
 UNION ALL
 SELECT 'Expediente abierto después de su primera nota médica', count(*)
   FROM expediente x
-  JOIN (SELECT c.derechohabiente_id, min(n.fecha_hora) AS primera FROM nota_medica n JOIN cita c USING (cita_id)
-         GROUP BY c.derechohabiente_id) n USING (derechohabiente_id)
+  JOIN (SELECT expediente_id, min(fecha_hora) AS primera FROM nota_medica GROUP BY expediente_id) n USING (expediente_id)
  WHERE x.fecha_apertura > n.primera::date
 UNION ALL
 SELECT 'Cita programada en el pasado, o en atención desde antes de la víspera del corte', count(*)
@@ -338,6 +337,10 @@ SELECT 'Tipo de nota que no corresponde a una consulta o a una urgencia', count(
 UNION ALL
 SELECT 'Nota médica redactada por alguien que no es médico', count(*)
   FROM nota_medica n JOIN empleado e USING (empleado_id) WHERE e.puesto <> 'medico'
+UNION ALL
+SELECT 'Nota médica en el expediente de otra persona que la de su cita', count(*)
+  FROM nota_medica n JOIN expediente x USING (expediente_id) JOIN cita c USING (cita_id)
+ WHERE x.derechohabiente_id <> c.derechohabiente_id
 -- ---- Urgencias
 UNION ALL
 SELECT 'Urgencia registrada en una cita que no es de urgencias', count(*)

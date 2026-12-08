@@ -219,7 +219,8 @@ Podría faltar: quién hizo el triage (enfermería o médico). Agregarlo cerrar�
 
 | Atributo | Qué es | Quién y cuándo | Por qué así |
 |---|---|---|---|
-| `cita_id` | Atención a la que pertenece | — | El expediente es el de la persona de esa cita |
+| `cita_id` | Atención de la que resulta | — | La nota es el resultado de la cita |
+| `expediente_id` | Expediente que la guarda | — | El expediente guarda las notas médicas del paciente (reglas de negocio, NOM-004). Debe ser el del paciente de la cita |
 | `empleado_id` | Quien la escribe y la firma | El médico | NOM-004 (5.10). En interconsulta o en un cambio de turno no es el médico de la cita |
 | `tipo` | Historia clínica, inicial, evolución, interconsulta… (13) | — | Lista fija de la norma y de los programas del IMSS |
 | `fecha_hora` | Cuándo se escribió | — | Puede ser horas después de la cita (1,078 notas son de otro día) |

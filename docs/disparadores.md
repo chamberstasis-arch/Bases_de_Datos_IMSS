@@ -49,14 +49,18 @@ los admita.
 INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
 VALUES (…, …, …, '2026-12-10 09:00', 'Tos y fiebre', 'programada');
 UPDATE cita SET estatus = 'en_atencion' WHERE cita_id = 900;
--- automático: nota médica del médico de la cita, con los síntomas del motivo y diagnóstico «Pendiente de diagnóstico»
+-- automático: nota médica en el expediente del paciente, del médico de la cita, con los síntomas del motivo
+--             y diagnóstico «Pendiente de diagnóstico»
 UPDATE nota_medica SET diagnostico = 'J00 Rinofaringitis aguda', recomendaciones = '…' WHERE cita_id = 900;
 UPDATE cita SET estatus = 'atendida' WHERE cita_id = 900;
 INSERT INTO receta (cita_id, folio, fecha_expedicion) VALUES (900, 'R-000123', LOCALTIMESTAMP);
 INSERT INTO detalle_receta (…) VALUES (…);
 ```
 
-Si la persona no tenía notas, la primera es `historia_clinica`; si ya tenía, es `evolucion`. Una cita no queda
+El expediente guarda las notas médicas de la persona: cada nota lleva `expediente_id` y la `cita_id` de la que
+resulta, y las dos deben ser del mismo paciente. Al capturar una nota a mano basta con dar la cita: si falta
+`expediente_id`, se toma el expediente de su paciente. Si el expediente aún no tenía notas, la primera es
+`historia_clinica`; si ya tenía, es `evolucion`. Una cita no queda
 atendida mientras su nota diga «Pendiente de diagnóstico». También puede registrarse de una vez, dentro de una
 transacción:
 
@@ -155,14 +159,14 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | | A | la nueva cierra la vigente el día anterior | — |
 | `registro_patronal` | V | no se suspende ni se da de baja con afiliaciones vigentes | Afiliación vigente en un registro patronal no vigente |
 | `afiliacion` | V | desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción | Afiliación antes de los 15 años…; Afiliación vigente en un registro… |
-| `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad; entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas… |
+| `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad; entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora; con notas ya registradas no cambia de paciente | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas… |
 | | A | en urgencias, crea su registro de urgencia; al pasar a en atención o atendida, crea la nota médica pendiente | Cita ES urgencia; Genera / Describe |
 | | D | al COMMIT: si está en atención o atendida, tiene nota; si está atendida, la nota tiene diagnóstico; en urgencias, tiene su urgencia, sin egreso mientras está en atención y con egreso cuando está atendida | Genera / Describe; Cita atendida con una nota médica sin diagnóstico; Urgencia: egreso y destino… |
 | `urgencia` | V | solo en citas de urgencias; egreso no anterior a la cita; egreso y destino juntos; una defunción coincide con la fecha registrada | Urgencia registrada en una cita que no es de urgencias; Urgencia con egreso antes de la cita… |
 | | A | con el egreso, la cita queda atendida; con destino defunción, se registra en la persona | — |
 | `triage` | V | dentro del periodo de la urgencia | Triage o nota de urgencias fuera del periodo… |
-| `expediente` | V | no se borra (NOM-004); no se abre antes del nacimiento | Abre (1:1); Cita, o apertura del expediente, anterior al nacimiento |
-| `nota_medica` | V | no se borra; la firma un médico; su cita está en atención o atendida; no es anterior a la cita. En consulta: el mismo día, la firma el médico de la cita y el tipo no es de urgencias. En urgencias: médico de la misma unidad, tipo de urgencias y no después del egreso. La de una cita atendida no vuelve a quedar pendiente | Nota médica redactada por alguien que no es médico; Nota de consulta…; Tipo de nota que no corresponde… |
+| `expediente` | V | no se borra (NOM-004); no cambia de derechohabiente; no se abre antes del nacimiento | Abre (1:1); Cita, o apertura del expediente, anterior al nacimiento |
+| `nota_medica` | V | no se borra; sin `expediente_id`, toma el del paciente de su cita; su expediente es el del paciente de su cita; la firma un médico; su cita está en atención o atendida; no es anterior a la cita. En consulta: el mismo día, la firma el médico de la cita y el tipo no es de urgencias. En urgencias: médico de la misma unidad, tipo de urgencias y no después del egreso. La de una cita atendida no vuelve a quedar pendiente | Nota médica en el expediente de otra persona que la de su cita; Nota médica redactada por alguien que no es médico; Nota de consulta…; Tipo de nota que no corresponde… |
 | | A | si es anterior a la apertura del expediente, el expediente se abrió ese día | Expediente abierto después de su primera nota |
 | `signos_vitales` | V | no anteriores a su cita | Nota, signos… anterior a su cita |
 | `receta`, `solicitud_estudio`, `ingreso`, `incapacidad` | V (`tg_documento`) | se emiten en una cita en atención o atendida, y no antes de ella | Nota, receta… de una cita que no está en atención ni atendida; …anterior a su cita |

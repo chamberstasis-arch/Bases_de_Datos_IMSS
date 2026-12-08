@@ -87,9 +87,46 @@ Si el cliente corre en otro contenedor, o quieres abrir el servidor a tu red loc
 | Apagar el servidor (los datos se conservan) | `docker compose stop` |
 | Encenderlo de nuevo | `docker compose start` |
 | Ver el registro de la construcción | `docker compose logs` |
-| Borrar todo y reconstruir desde cero (necesario si ya tenías la base v15) | `docker compose down -v` y luego `docker compose up -d --build --wait` |
+| Borrar todo y reconstruir desde cero | `docker compose down -v` y luego `docker compose up -d --build --wait` |
+| Aplicar cambios nuevos del repositorio | ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente) |
 
 Los comandos se ejecutan dentro de la carpeta del proyecto.
+
+## Actualizar a la versión más reciente
+
+La base se construye una sola vez, cuando se crea el volumen. Después, cada arranque solo la enciende. Por eso
+`git pull` por sí solo no cambia nada en el servidor: si el repositorio trae cambios en tablas, columnas, reglas o
+datos, hay que rehacer la imagen y la base:
+
+```
+git pull
+docker compose down -v
+docker compose up -d --build --wait
+```
+
+- `git pull` baja los cambios. Si avisa que tienes archivos modificados, revísalos con `git status` antes de seguir.
+- `docker compose down -v` borra el contenedor **y el volumen con la base anterior**. Sin `-v` el volumen se queda
+  y el registro dice «La base «imss» ya está construida»: seguirías con la versión vieja.
+- `--build` arma la imagen otra vez con los archivos nuevos. Sin él, Docker reutiliza la copia anterior del
+  proyecto.
+
+**Lo que capturaste a mano se pierde con `-v`.** Si lo necesitas, respáldalo antes de borrar:
+
+```
+docker compose exec bd pg_dump -U imss -d imss > respaldo.sql
+```
+
+El respaldo trae la estructura vieja: sirve para consultar o copiar los datos, pero puede no cargar tal cual en la
+base nueva si cambiaron las columnas.
+
+**Comprobar la actualización.** `docker compose logs bd` debe terminar con «Base «imss» lista», sin líneas que
+empiecen con ✗. Para revisar una tabla en particular, por ejemplo la nota médica:
+
+```
+docker compose exec bd psql -U imss -d imss -c "\d nota_medica"
+```
+
+Sin Docker, basta con `git pull` y luego `python3 construir.py --recrear`.
 
 ## Configuración opcional
 
@@ -106,6 +143,7 @@ El usuario y la contraseña solo cuentan al crear la base: para cambiarlos, `doc
 | El contenedor se detiene al arrancar | `docker compose logs` indica el paso que falló; al volver a arrancar se intenta de nuevo |
 | El cliente no conecta | espera a que `docker compose up` termine y revisa servidor `localhost`, puerto `5433`, base `imss` |
 | Cambié usuario o contraseña y no se aplican | `docker compose down -v` y vuelve a levantarlo |
+| Hice `git pull` pero la base no cambió | falta borrar el volumen y reconstruir: [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente) |
 | Docker Desktop se queda sin memoria | en *Settings* → *Resources*, asígnale al menos 4 GB |
 
 ## Instalación sin Docker

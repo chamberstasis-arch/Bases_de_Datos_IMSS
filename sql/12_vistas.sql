@@ -18,18 +18,23 @@ SELECT a.*,
 
 -- Derecho a servicio médico: sin fecha de defunción y con afiliación vigente propia o de su titular, o dentro de las
 -- ocho semanas de conservación de derechos posteriores a la baja (Ley del Seguro Social, art. 109).
+-- Se arma como un LEFT JOIN contra el conjunto de personas con derecho: con EXISTS sobre un CTE materializado, el
+-- planificador podía recorrer el CTE completo por cada persona (cuadrático: no terminaba con un millón).
 CREATE VIEW v_derechohabiente AS
-WITH cubre AS (SELECT DISTINCT derechohabiente_id FROM afiliacion
-                WHERE (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
-                  AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56))
+WITH cubre AS NOT MATERIALIZED (
+         SELECT derechohabiente_id FROM afiliacion
+          WHERE (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
+            AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56)),
+     con_derecho AS (
+         SELECT derechohabiente_id FROM cubre
+         UNION
+         SELECT b.familiar_id FROM beneficiario b JOIN cubre x ON x.derechohabiente_id = b.titular_id
+          WHERE b.fecha_baja IS NULL OR b.fecha_baja >= CURRENT_DATE)
 SELECT d.*,
        date_part('year', age(coalesce(d.fecha_defuncion, CURRENT_DATE), d.fecha_nacimiento))::int AS edad,
-       d.fecha_defuncion IS NULL AND (
-           EXISTS (SELECT 1 FROM cubre x WHERE x.derechohabiente_id = d.derechohabiente_id)
-        OR EXISTS (SELECT 1 FROM beneficiario b JOIN cubre x ON x.derechohabiente_id = b.titular_id
-                    WHERE b.familiar_id = d.derechohabiente_id AND (b.fecha_baja IS NULL OR b.fecha_baja >= CURRENT_DATE)))
-       AS con_derecho_servicio_medico
-  FROM derechohabiente d;
+       d.fecha_defuncion IS NULL AND s.derechohabiente_id IS NOT NULL AS con_derecho_servicio_medico
+  FROM derechohabiente d
+  LEFT JOIN con_derecho s ON s.derechohabiente_id = d.derechohabiente_id;
 
 CREATE VIEW v_triage AS
 SELECT t.*, t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora AS glasgow

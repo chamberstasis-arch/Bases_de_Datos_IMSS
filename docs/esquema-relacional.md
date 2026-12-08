@@ -55,7 +55,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 ## Expediente clínico
 
 - **expediente** [ENTIDAD] (expediente_id `PK`, derechohabiente_id `FK→derechohabiente`, fecha_apertura)
-- **nota_medica** [ENTIDAD] (nota_medica_id `PK`, cita_id `FK→cita`, empleado_id `FK→empleado`, tipo, fecha_hora, sintomas ?, diagnostico, pronostico ?, recomendaciones ?)
+- **nota_medica** [ENTIDAD] (nota_medica_id `PK`, cita_id `FK→cita`, expediente_id `FK→expediente`, empleado_id `FK→empleado`, tipo, fecha_hora, sintomas ?, diagnostico, pronostico ?, recomendaciones ?)
 - **signos_vitales** [ENTIDAD] (signos_vitales_id `PK`, cita_id `FK→cita`, fecha_hora, peso ?, talla ?, presion_sistolica ?, presion_diastolica ?, temperatura ?, frecuencia_cardiaca ?, frecuencia_respiratoria ?, glucosa ?, saturacion_oxigeno ?, imc ?)
 
 ## Hospitalización

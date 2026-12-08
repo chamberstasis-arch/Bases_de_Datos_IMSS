@@ -58,7 +58,7 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  signos_vitales'
 \copy signos_vitales (signos_vitales_id, cita_id, fecha_hora, peso, talla, presion_sistolica, presion_diastolica, temperatura, frecuencia_cardiaca, frecuencia_respiratoria, glucosa, saturacion_oxigeno) FROM 'datos/csv_masiva/signos_vitales.csv' WITH (FORMAT csv, HEADER true)
 \echo '  incapacidad'
-\copy incapacidad (incapacidad_id, cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados, documento_identificacion, numero_identificacion) FROM 'datos/csv_masiva/incapacidad.csv' WITH (FORMAT csv, HEADER true)
+\copy incapacidad (incapacidad_id, cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados) FROM 'datos/csv_masiva/incapacidad.csv' WITH (FORMAT csv, HEADER true)
 
 -- Los IDs se insertaron explícitos: avanzar las secuencias.
 DO $$

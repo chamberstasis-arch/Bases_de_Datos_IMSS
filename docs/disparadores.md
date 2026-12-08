@@ -161,8 +161,8 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `subdelegacion` | V | depende de un órgano de tipo OOAD | Subdelegación que depende de un órgano que no es OOAD |
 | `cama` | V | solo en áreas que admiten camas | Cama en un área que no admite camas |
 | `estudio` | V | su área es de laboratorio o de gabinete | Estudio de un área que no es de laboratorio ni de gabinete |
-| `derechohabiente` | V | agregado médico acorde al sexo y al año de nacimiento; la defunción no es anterior a atenciones ya registradas | Agregado médico…; Persona fallecida con… posteriores |
-| | A | al darse de alta, abre su expediente; al registrarse su defunción, cierra lo que seguía abierto (ver §1) | Abre (1:1); Persona fallecida… |
+| `derechohabiente` | V | agregado médico acorde al sexo y al año de nacimiento; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros: lo exige el índice `uq_derechohabiente_curp_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
+| | A | al darse de alta, abre su expediente (uno por registro); al registrarse su defunción, cierra lo que seguía abierto (ver §1); un cambio de nombre, sexo, nacimiento, tipo de sangre o defunción se copia al otro registro de la persona | Abre (1:1); Persona fallecida…; Registros de la misma persona… |
 | `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción | Califica; Beneficiario sin baja de un titular cuya modalidad no admite… |
 | `adscripcion` | V | sin dos adscripciones en el mismo periodo; no sigue después de la defunción | Se adscribe: dos adscripciones… |
 | | A | la nueva cierra la vigente el día anterior | — |
@@ -184,13 +184,13 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `resultado` | V | el parámetro es del estudio pedido y su rango corresponde al sexo y a la edad del paciente | Resultado de un parámetro que no es del estudio; Resultado con un parámetro que no corresponde al sexo o a la edad… |
 | `ingreso` | V | por urgencias solo si viene de una cita de urgencias con destino hospitalización | Deriva |
 | | A | si la urgencia seguía abierta, se cierra con destino hospitalización a la hora del ingreso (y la cita queda atendida) | Deriva |
-| | D | al COMMIT: nadie tiene dos ingresos sin egreso | Paciente con más de un ingreso sin egreso |
+| | D | al COMMIT: nadie tiene dos ingresos sin egreso (por persona: cualquiera de sus registros) | Paciente con más de un ingreso sin egreso |
 | `asigna` | V | cama censable, disponible si se ocupa, de la unidad del ingreso; dentro de la estancia | Asignación de una cama no censable; Cama en mantenimiento o bloqueada ocupada; Cama o médico tratante de otra unidad…; Asigna: estancia con huecos… |
 | | A | una asignación nueva cierra la anterior a la misma hora | Asigna: estancia con huecos o traslapes de cama |
 | `medico_trata` | V | es médico, de la unidad del ingreso, dentro de la estancia | Médico tratante que no es médico; …fuera del periodo… |
 | `egreso` | V | no anterior al ingreso; una defunción coincide con la fecha registrada | Egreso anterior al ingreso; Defunción… distinta de la fecha de defunción |
 | | A | libera la cama y los médicos; con defunción, se registra en la persona | Asigna; Médico tratante fuera del periodo… |
-| `incapacidad` | V | solo para quien tiene empleo vigente al iniciar; no después de la defunción; sin traslapes; la subsecuente empieza al día siguiente de otra de su ramo y la recaída tiene una anterior; una por cita, salvo en hospitalización | Incapacidad sin un empleo vigente al iniciar; Incapacidades traslapadas…; Subsecuente…; Recaída…; Cita sin ingreso hospitalario con más de una incapacidad |
+| `incapacidad` | V | solo para quien tiene empleo vigente al iniciar; no después de la defunción; sin traslapes (por persona: cualquiera de sus registros); la subsecuente empieza al día siguiente de otra de su ramo y la recaída tiene una anterior; una por cita, salvo en hospitalización | Incapacidad sin un empleo vigente al iniciar; Incapacidades traslapadas…; Subsecuente…; Recaída…; Cita sin ingreso hospitalario con más de una incapacidad |
 
 ## 3. Modo carga
 

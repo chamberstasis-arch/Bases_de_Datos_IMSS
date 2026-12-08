@@ -88,6 +88,24 @@ Las reglas de la cancelación:
 - **Disparador y revisión en bloque:** no se realiza un estudio de una solicitud cancelada.
 - **Lo que se quita:** el disparador que recalculaba el estatus (`tg_estatus`) y la regla en bloque que lo comparaba.
 
+## 4b. Correcciones posteriores a la primera versión de v17
+
+| Cambio | Antes | Ahora | Por qué |
+|---|---|---|---|
+| CURP | `NOT NULL UNIQUE`: una fila por persona | `NOT NULL` y `CHECK`, sin `UNIQUE`; índice `uq_derechohabiente_curp_registro (curp, agregado_medico ~ parentesco)` | Una persona física puede estar registrada como asegurado (su NSS) y como beneficiario (el NSS de su titular), y tener hasta dos expedientes. El índice permite un registro de cada tipo, nunca un tercero |
+| Datos de la persona | — | disparador: el segundo registro trae los mismos datos personales; un cambio o la defunción se copian al otro | Los dos registros repiten nombre, sexo, nacimiento, tipo de sangre y defunción: no deben contradecirse |
+| Reglas de la persona | por registro (`derechohabiente_id`) | por CURP: citas a la misma hora, un ingreso abierto, incapacidades sin traslape | Con dos registros, una persona podría estar internada dos veces a la vez |
+| `incapacidad.documento_identificacion`, `numero_identificacion` | opcionales, con CHECK | se quitan | La identificación que mostró la persona no es responsabilidad del certificado: la persona ya está identificada por su registro |
+| Diagrama | la página 1 solo mostraba NN y UQ | también CK, U1/U2… (UNIQUE de varias columnas), UQ* (parcial o con expresión) y EX; la regla de fechas de `detalle_solicitud` se escribe literal | `verificar_modelo.py` compara ahora todas esas marcas con la base |
+
+Los datos ficticios siguen teniendo un registro por persona: el modelo admite el segundo, y las pruebas de reglas
+registran uno a mano (dos expedientes, un tercero rechazado, datos distintos rechazados).
+
+**¿Hace falta `bloque`?** Es la sección del informe de resultados (Fórmula Roja, Química Sanguínea…). Ninguna regla
+la usa. Solo agrupa los parámetros al imprimir el informe. 12 de sus 34 nombres se repiten en varios estudios; como
+columna de texto en `detalle_estudio`, esos nombres se escribirían una vez por renglón (187), con riesgo de
+variantes. Se queda como catálogo: es opcional para el negocio, pero evita repetir texto.
+
 ## 5. Tablas y columnas
 
 <!-- TABLAS -->
@@ -264,7 +282,7 @@ Cambios: `area_unidad_id` se cambia por `consultorio_id`: el empleado está adsc
 | `derechohabiente_id` | SERIAL | PK | no |  |
 | `nss` | CHAR(11) |  | no | el beneficiario lleva el NSS de su titular |
 | `agregado_medico` | VARCHAR(10) |  | no | campo normal, no calculado |
-| `curp` | CHAR(18) | UQ | no | una fila por persona |
+| **`curp`** | CHAR(18) |  | no | sin UNIQUE: hasta dos registros por persona (asegurado y beneficiario) |
 | `nombres` | VARCHAR(80) |  | no |  |
 | `primer_apellido` | VARCHAR(60) |  | no |  |
 | `segundo_apellido` | VARCHAR(60) |  | sí |  |
@@ -285,9 +303,9 @@ Cambios: `area_unidad_id` se cambia por `consultorio_id`: el empleado está adsc
 | `telefono` | VARCHAR(15) |  | sí |  |
 | `correo_electronico` | VARCHAR(100) |  | sí |  |
 
-Restricciones: `UNIQUE (nss, agregado_medico)` · `nss ~ '^[0-9]{11}$'` · `curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'` · `sexo IN ('H', 'M')` · `fecha_nacimiento <= CURRENT_DATE` · `fecha_alta >= fecha_nacimiento` · `fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento` · `tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')` · `codigo_postal ~ '^[0-9]{5}$'` · `telefono ~ '^[0-9]{10}$'` · `correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'`
+Restricciones: `UNIQUE (nss, agregado_medico)` · `UNIQUE (curp, agregado_medico ~ '(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$')  (índice: a lo más un registro de asegurado y uno de beneficiario por persona)` · `nss ~ '^[0-9]{11}$'` · `curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'` · `sexo IN ('H', 'M')` · `fecha_nacimiento <= CURRENT_DATE` · `fecha_alta >= fecha_nacimiento` · `fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento` · `tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')` · `codigo_postal ~ '^[0-9]{5}$'` · `telefono ~ '^[0-9]{10}$'` · `correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'`
 
-Cambios: Sin cambios respecto a v16.
+Cambios: Absorbe `asegurado` (NSS) y el subtipo vacío `beneficiario`. Se quitan `identificado` y `senas_particulares` (el paciente sin identificar queda fuera del alcance) y `estatus` (la vigencia se calcula). Recibe `tipo_sangre` de `expediente`. Todo lo que era obligatorio «si está identificado» vuelve a ser `NOT NULL`. v17: `curp` deja de ser UNIQUE. Una persona física puede tener dos registros, uno como asegurado (su NSS) y otro como beneficiario (el NSS de su titular), cada uno con su expediente: hasta dos expedientes. Un índice único sobre la CURP y el tipo de registro (el final del agregado médico) impide un tercero. Los datos personales de los dos registros coinciden (disparador), y las reglas de una persona (citas a la misma hora, un ingreso abierto, incapacidades sin traslape) se revisan por CURP.
 
 #### `beneficiario`
 
@@ -652,7 +670,7 @@ Cambios: `estatus` se cambia por `fecha_hora_cancelacion`: el estatus sale de la
 | `interpretacion` | TEXT |  | sí | informe de gabinete; lo escribe quien libera |
 | `archivo` | VARCHAR(255) |  | sí | ruta de la imagen (DICOM) o del informe (PDF) |
 
-Restricciones: `UNIQUE (solicitud_estudio_id, estudio_id)` · `(empleado_realiza_id IS NULL) = (fecha_hora_realizacion IS NULL)` · `(empleado_libera_id IS NULL) = (fecha_hora_liberacion IS NULL)` · `liberación ≥ realización y entrega ≥ liberación, cada paso exige el anterior (igual que hoy)`
+Restricciones: `UNIQUE (solicitud_estudio_id, estudio_id)` · `(empleado_realiza_id IS NULL) = (fecha_hora_realizacion IS NULL)` · `(empleado_libera_id IS NULL) = (fecha_hora_liberacion IS NULL)` · `(fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= fecha_hora_realizacion)) AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_liberacion))`
 
 Cambios: Sin cambios respecto a v16.
 
@@ -776,12 +794,10 @@ Cambios: Sin cambios respecto a v16.
 | `fecha_inicio` | DATE |  | no |  |
 | `dias_autorizados` | SMALLINT |  | no |  |
 | `fecha_fin` | DATE |  | generada | fecha_inicio + dias - 1 |
-| `documento_identificacion` | VARCHAR(30) |  | sí |  |
-| `numero_identificacion` | VARCHAR(30) |  | sí |  |
 
-Restricciones: `ramo_seguro IN ('EG', 'RT', 'MAT')` · `tipo IN ('INI', 'SUB', 'REC')` · `fecha_expedicion <= CURRENT_DATE` · `dias_autorizados > 0` · `fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED` · `documento_identificacion IN ('INE', 'pasaporte', 'cedula_profesional', 'licencia')` · `(documento_identificacion IS NULL) = (numero_identificacion IS NULL)`
+Restricciones: `ramo_seguro IN ('EG', 'RT', 'MAT')` · `tipo IN ('INI', 'SUB', 'REC')` · `fecha_expedicion <= CURRENT_DATE` · `dias_autorizados > 0` · `fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED`
 
-Cambios: Sin cambios respecto a v16.
+Cambios: `ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valores cada una). Se quitan `incapacidad_inicial_id` (flujo del negocio) y `empleado_autoriza_id` (es el médico de la cita: 1,000 de 1,000). `cubre_empleo` se quita: los empleos amparados son las afiliaciones vigentes al inicio (1,000 de 1,000). v17: se quitan `documento_identificacion` y `numero_identificacion`: la identificación que mostró la persona no es responsabilidad del certificado de incapacidad (la persona ya está identificada por su registro).
 <!-- /TABLAS -->
 
 ## 6. Orden de creación
@@ -832,7 +848,7 @@ Cambios: Sin cambios respecto a v16.
 | | Tablas | Columnas | Llaves foráneas | Circuitos |
 |---|---|---|---|---|
 | v16 | 38 | 271 | 49 | 12 |
-| **v17** | **37** | **271** | **48** | **12** |
+| **v17** | **37** | **269** | **48** | **12** |
 <!-- /CONTEO -->
 
 Los 12 circuitos están justificados en la página 2 del diagrama. Ninguno es nuevo: el que pasaba por el área del

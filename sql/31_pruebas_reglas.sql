@@ -458,6 +458,51 @@ PERFORM pg_temp.debe_cumplir('Solicitud de estudios: el estatus se calcula; canc
                              WHERE s.estatus = 'recibida'
                                AND EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id
                                               AND d.fecha_hora_realizacion IS NOT NULL))$q$);
+PERFORM pg_temp.debe_cumplir('Una persona como asegurado y como beneficiario: dos registros, dos expedientes, y un cambio de nombre se copia al otro',
+  $q$DO $d$
+    DECLARE x derechohabiente; t derechohabiente;
+    BEGIN
+        -- un asegurado adulto que no es beneficiario de nadie, y un titular cuya modalidad admite beneficiarios
+        SELECT d.* INTO x FROM derechohabiente d
+         WHERE d.fecha_defuncion IS NULL AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
+           AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL)
+           AND NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.familiar_id = d.derechohabiente_id)
+         ORDER BY 1 LIMIT 1;
+        SELECT d.* INTO t FROM derechohabiente d
+         WHERE d.fecha_defuncion IS NULL AND d.derechohabiente_id <> x.derechohabiente_id
+           AND EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
+                        WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios)
+           AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
+                            WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND NOT m.permite_beneficiarios)
+         ORDER BY 1 LIMIT 1;
+        INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo,
+                                     fecha_nacimiento, fecha_alta, tipo_sangre, calle, numero_exterior, colonia,
+                                     codigo_postal, municipio, estado)
+        VALUES (t.nss, '9' || substr(x.agregado_medico, 2, 5) || 'CONY', x.curp, x.nombres, x.primer_apellido,
+                x.segundo_apellido, x.sexo, x.fecha_nacimiento, CURRENT_DATE, x.tipo_sangre, x.calle, x.numero_exterior,
+                x.colonia, x.codigo_postal, x.municipio, x.estado);
+        INSERT INTO beneficiario (titular_id, familiar_id, parentesco)
+        SELECT t.derechohabiente_id, derechohabiente_id, 'CONY' FROM derechohabiente
+         WHERE curp = x.curp AND derechohabiente_id <> x.derechohabiente_id;
+        UPDATE derechohabiente SET nombres = 'PRUEBA' WHERE derechohabiente_id = x.derechohabiente_id;
+    END $d$$q$,
+  $q$SELECT (SELECT count(*) FROM expediente e JOIN derechohabiente d USING (derechohabiente_id) WHERE d.nombres = 'PRUEBA') = 2
+            AND (SELECT count(DISTINCT curp) FROM derechohabiente WHERE nombres = 'PRUEBA') = 1$q$);
+PERFORM pg_temp.debe_fallar('Dos registros de beneficiario de la misma persona (a lo más uno de cada tipo)',
+  $q$INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo,
+                               fecha_nacimiento, fecha_alta, tipo_sangre, calle, numero_exterior, colonia, codigo_postal,
+                               municipio, estado)
+    SELECT d.nss, '8' || substr(d.agregado_medico, 2), d.curp, d.nombres, d.primer_apellido, d.segundo_apellido, d.sexo,
+           d.fecha_nacimiento, d.fecha_alta, d.tipo_sangre, d.calle, d.numero_exterior, d.colonia, d.codigo_postal,
+           d.municipio, d.estado
+      FROM derechohabiente d WHERE d.agregado_medico ~ 'CONY$' ORDER BY 1 LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Segundo registro de una persona con otros datos personales',
+  $q$INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, sexo, fecha_nacimiento, fecha_alta,
+                               calle, numero_exterior, colonia, codigo_postal, municipio, estado)
+    SELECT d.nss, '9' || substr(d.agregado_medico, 2, 5) || 'CONY', d.curp, 'OTRO NOMBRE', d.primer_apellido, d.sexo,
+           d.fecha_nacimiento, d.fecha_alta, d.calle, d.numero_exterior, d.colonia, d.codigo_postal, d.municipio, d.estado
+      FROM derechohabiente d WHERE d.agregado_medico ~ '(OR|ES|PE|FA|VO)$' AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
+     ORDER BY 1 LIMIT 1$q$);
 PERFORM pg_temp.debe_cumplir('Farmacia: al entregar piezas, la receta queda surtida',
   $q$UPDATE detalle_receta SET cantidad_surtida = cantidad
       WHERE detalle_receta_id = (SELECT min(d.detalle_receta_id) FROM detalle_receta d JOIN receta r USING (receta_id)

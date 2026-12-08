@@ -67,4 +67,4 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Incapacidades
 
-- **incapacidad** [ENTIDAD] (incapacidad_id `PK`, cita_id `FK→cita`, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados, fecha_fin ?, documento_identificacion ?, numero_identificacion ?)
+- **incapacidad** [ENTIDAD] (incapacidad_id `PK`, cita_id `FK→cita`, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados, fecha_fin ?)

@@ -151,8 +151,8 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
                     'recomendaciones', True),
     ('signos_vitales', 'signos_vitales_id cita_id fecha_hora peso talla presion_sistolica presion_diastolica '
                        'temperatura frecuencia_cardiaca frecuencia_respiratoria glucosa saturacion_oxigeno', True),
-    ('incapacidad', 'incapacidad_id cita_id serie_folio ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados '
-                    'documento_identificacion numero_identificacion', True),
+    ('incapacidad', 'incapacidad_id cita_id serie_folio ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados',
+     True),
 ]
 # Columnas con IDs generados por estado: al unir se les suma lo que ocupan los estados anteriores.
 DESPLAZA = {
@@ -1863,8 +1863,7 @@ def generar_estado(k):
         if 'incap' not in c or c['estado'] != 'atendida':
             continue
         tipo, ramo, inicio, dias = c['incap']
-        filas['incapacidad'].append((len(filas['incapacidad']) + 1, c['id'], '', ramo, tipo, c['fh'].date(), inicio, dias,
-                                     R.choice(['INE', 'pasaporte', 'licencia']), ''))
+        filas['incapacidad'].append((len(filas['incapacidad']) + 1, c['id'], '', ramo, tipo, c['fh'].date(), inicio, dias))
 
     # ------------------------------------------------------------------ cierre de adscripciones
     for p, info in personas.items():
@@ -2027,7 +2026,7 @@ def unir_tabla(args):
                     elif tabla == 'solicitud_estudio':
                         fila[2] = f'FIC-S{int(fila[0]):08d}'
                     elif tabla == 'incapacidad':
-                        fila[2], fila[9] = f'FIC-I{int(fila[0]):08d}', f'FIC{int(fila[0]):09d}'
+                        fila[2] = f'FIC-I{int(fila[0]):08d}'
                     elif tabla == 'detalle_solicitud' and fila[10]:
                         fila[10] = f'ficticio/gabinete/{int(fila[0]):08d}.{fila[10]}'
                     w.writerow(fila)

@@ -90,6 +90,16 @@ BEGIN
        OR substr(NEW.agregado_medico, 3, 4) <> to_char(NEW.fecha_nacimiento, 'YYYY') THEN
         PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo o al año de nacimiento', NEW.agregado_medico));
     END IF;
+    -- el segundo registro de una persona (CURP) lleva sus mismos datos personales; al cambiarlos en uno, el
+    -- automático los copia al otro
+    IF TG_OP = 'INSERT' AND EXISTS (
+           SELECT 1 FROM derechohabiente o
+            WHERE o.curp = NEW.curp AND o.derechohabiente_id <> NEW.derechohabiente_id
+              AND (o.nombres, o.primer_apellido, o.segundo_apellido, o.sexo, o.fecha_nacimiento, o.tipo_sangre, o.fecha_defuncion)
+                  IS DISTINCT FROM (NEW.nombres, NEW.primer_apellido, NEW.segundo_apellido, NEW.sexo, NEW.fecha_nacimiento,
+                                    NEW.tipo_sangre, NEW.fecha_defuncion)) THEN
+        PERFORM fn_rechazar(format('La CURP %s ya está registrada con otros datos personales', NEW.curp));
+    END IF;
     IF TG_OP = 'UPDATE' AND NEW.fecha_defuncion IS NOT NULL AND NEW.fecha_defuncion IS DISTINCT FROM OLD.fecha_defuncion THEN
         IF EXISTS (SELECT 1 FROM cita c WHERE c.derechohabiente_id = NEW.derechohabiente_id
                       AND c.estatus <> 'programada' AND c.fecha_hora::date > NEW.fecha_defuncion)
@@ -103,7 +113,8 @@ BEGIN
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON derechohabiente FOR EACH ROW EXECUTE FUNCTION fn_derechohabiente_validar();
 
--- Alta: se abre su expediente (NOM-004: uno por persona). Defunción: se cierra lo que seguía abierto a su nombre.
+-- Alta: se abre su expediente (uno por registro; una persona con dos registros tiene dos). Defunción: se cierra lo
+-- que seguía abierto a su nombre. Datos personales y defunción se copian al otro registro de la misma persona.
 CREATE FUNCTION fn_derechohabiente_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE muerte date := NEW.fecha_defuncion;
 BEGIN
@@ -113,7 +124,17 @@ BEGIN
     IF TG_OP = 'INSERT' THEN
         INSERT INTO expediente (derechohabiente_id, fecha_apertura)
         VALUES (NEW.derechohabiente_id, LEAST(NEW.fecha_alta, CURRENT_DATE));
-    ELSIF muerte IS NOT NULL AND muerte IS DISTINCT FROM OLD.fecha_defuncion THEN
+    ELSE
+        UPDATE derechohabiente o
+           SET nombres = NEW.nombres, primer_apellido = NEW.primer_apellido, segundo_apellido = NEW.segundo_apellido,
+               sexo = NEW.sexo, fecha_nacimiento = NEW.fecha_nacimiento, tipo_sangre = NEW.tipo_sangre,
+               fecha_defuncion = NEW.fecha_defuncion
+         WHERE o.curp = NEW.curp AND o.derechohabiente_id <> NEW.derechohabiente_id
+           AND (o.nombres, o.primer_apellido, o.segundo_apellido, o.sexo, o.fecha_nacimiento, o.tipo_sangre, o.fecha_defuncion)
+               IS DISTINCT FROM (NEW.nombres, NEW.primer_apellido, NEW.segundo_apellido, NEW.sexo, NEW.fecha_nacimiento,
+                                 NEW.tipo_sangre, NEW.fecha_defuncion);
+    END IF;
+    IF TG_OP = 'UPDATE' AND muerte IS NOT NULL AND muerte IS DISTINCT FROM OLD.fecha_defuncion THEN
         DELETE FROM cita
          WHERE derechohabiente_id = NEW.derechohabiente_id AND estatus = 'programada' AND fecha_hora::date > muerte;
         UPDATE afiliacion SET fecha_baja = muerte
@@ -125,7 +146,8 @@ BEGIN
     END IF;
     RETURN NULL;
 END $$;
-CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF fecha_defuncion ON derechohabiente
+CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF fecha_defuncion, nombres, primer_apellido, segundo_apellido, sexo,
+                                         fecha_nacimiento, tipo_sangre ON derechohabiente
     FOR EACH ROW EXECUTE FUNCTION fn_derechohabiente_automatico();
 
 CREATE FUNCTION fn_beneficiario_validar() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -274,7 +296,8 @@ BEGIN
                                        NEW.derechohabiente_id, NEW.fecha_hora::date));
         END IF;
         IF EXISTS (SELECT 1 FROM cita c WHERE c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora
-                      AND (c.derechohabiente_id = NEW.derechohabiente_id OR c.empleado_id = NEW.empleado_id)) THEN
+                      AND (c.derechohabiente_id IN (SELECT o.derechohabiente_id FROM derechohabiente o WHERE o.curp = p.curp)
+                           OR c.empleado_id = NEW.empleado_id)) THEN
             PERFORM fn_rechazar(format('El paciente o el médico ya tiene otra cita el %s', NEW.fecha_hora));
         END IF;
     END IF;
@@ -559,8 +582,9 @@ CREATE FUNCTION fn_ingreso_unico_abierto() RETURNS trigger LANGUAGE plpgsql AS $
 DECLARE paciente integer;
 BEGIN
     SELECT derechohabiente_id INTO paciente FROM cita WHERE cita_id = NEW.cita_id;
-    IF (SELECT count(*) FROM cita c JOIN ingreso i USING (cita_id)
-         WHERE c.derechohabiente_id = paciente
+    IF (SELECT count(*) FROM cita c JOIN ingreso i USING (cita_id)              -- cualquiera de sus registros (CURP)
+         WHERE c.derechohabiente_id IN (SELECT o.derechohabiente_id FROM derechohabiente o
+                                         WHERE o.curp = (SELECT curp FROM derechohabiente WHERE derechohabiente_id = paciente))
            AND NOT EXISTS (SELECT 1 FROM egreso e WHERE e.ingreso_id = i.ingreso_id)) > 1 THEN
         PERFORM fn_rechazar(format('El derechohabiente %s ya tiene un ingreso sin egreso', paciente));
     END IF;
@@ -675,8 +699,9 @@ BEGIN
     IF NEW.fecha_inicio > muerte THEN
         PERFORM fn_rechazar('La incapacidad empieza después de la defunción');
     END IF;
-    IF EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
-                WHERE c.derechohabiente_id = paciente AND i.incapacidad_id <> NEW.incapacidad_id
+    IF EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id) JOIN derechohabiente o USING (derechohabiente_id)
+                WHERE o.curp = (SELECT curp FROM derechohabiente WHERE derechohabiente_id = paciente)
+                  AND i.incapacidad_id <> NEW.incapacidad_id
                   AND i.fecha_inicio <= fin AND NEW.fecha_inicio <= i.fecha_fin) THEN
         PERFORM fn_rechazar('La incapacidad se traslapa con otra de la misma persona');
     END IF;

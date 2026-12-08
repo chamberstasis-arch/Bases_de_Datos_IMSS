@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Compara la base instalada contra la página relacional de modelo/IMSS_relacional_v17.drawio.
 
-Revisa: tablas, columnas, tipos, NOT NULL, llave primaria, columnas generadas, UNIQUE de una columna,
-llaves foráneas (tabla origen -> tabla destino) y que toda llave foránea tenga índice.
+Revisa: tablas, columnas, tipos, NOT NULL, llave primaria, columnas generadas, UNIQUE de una columna, columnas con
+CHECK (CK), UNIQUE de varias columnas (U1, U2…), UNIQUE parciales o con expresión (UQ*), exclusiones (EX), llaves
+foráneas (tabla origen -> tabla destino) y que toda llave foránea tenga índice.
 También señala errores del dibujo: una columna repetida en una tabla o una flecha suelta (sin tabla en un extremo).
 Uso:  PGDATABASE=imss python3 datos/verificar_modelo.py
 Sale con código 1 si hay alguna diferencia no declarada en DESVIACIONES.
@@ -64,7 +65,9 @@ def leer_diagrama():
             if columna in columnas:
                 errores.append(f'dibujo: la columna {nombre}.{columna} aparece dos veces')
             columnas[columna] = dict(tipo=tipo, pk='PK' in marcas, fk='FK' in marcas,
-                                     nn='NN' in extra or 'PK' in marcas, uq='UQ' in extra, gen='GEN' in extra)
+                                     nn='NN' in extra or 'PK' in marcas, uq='UQ' in extra, gen='GEN' in extra,
+                                     ck='CK' in extra, uq_parcial='UQ*' in extra, ex='EX' in extra,
+                                     grupos=[x for x in extra if re.fullmatch(r'U\d+', x)])
         tablas[nombre] = columnas
 
     def tabla(i):
@@ -102,7 +105,8 @@ def leer_base():
           FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
           JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
          WHERE c.relkind = 'r' AND {ESQUEMAS} ORDER BY c.relname, a.attnum"""):
-        tablas[tabla][col] = dict(tipo=tipo, nn=nn == 't', gen=gen == 't', pk=pk == 't', uq=uq == 't', fk=fk == 't')
+        tablas[tabla][col] = dict(tipo=tipo, nn=nn == 't', gen=gen == 't', pk=pk == 't', uq=uq == 't', fk=fk == 't',
+                                  ck=False, uq_parcial=False, ex=False)
     llaves = collections.Counter((a, b) for a, b in consulta(f"""
         SELECT c.relname, r.relname FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid
           JOIN pg_class r ON r.oid = k.confrelid JOIN pg_namespace n ON n.oid = c.relnamespace
@@ -113,7 +117,33 @@ def leer_base():
          WHERE k.contype = 'f' AND {ESQUEMAS}
            AND NOT EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = k.conrelid AND i.indpred IS NULL
                             AND i.indkey[0] = k.conkey[1])""")
-    return tablas, llaves, sin_indice
+    # columnas en un CHECK; UNIQUE de varias columnas; UNIQUE parciales o con expresión; exclusiones
+    for tabla, col in consulta(f"""
+        SELECT DISTINCT c.relname, a.attname FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid
+          JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum = ANY (k.conkey)
+         WHERE k.contype = 'c' AND {ESQUEMAS}"""):
+        tablas[tabla][col]['ck'] = True
+    compuestos = collections.defaultdict(set)
+    for tabla, cols in consulta(f"""
+        SELECT c.relname, string_agg(a.attname, ',' ORDER BY a.attname)
+          FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid JOIN pg_namespace n ON n.oid = c.relnamespace
+          JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum = ANY (i.indkey)
+         WHERE i.indisunique AND NOT i.indisprimary AND i.indpred IS NULL AND i.indexprs IS NULL AND i.indnatts > 1
+           AND {ESQUEMAS} GROUP BY c.relname, i.indexrelid"""):
+        compuestos[tabla].add(frozenset(cols.split(',')))
+    for tabla, col, texto in consulta(f"""
+        SELECT c.relname, a.attname, coalesce(pg_get_expr(i.indexprs, i.indrelid), '')
+          FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid JOIN pg_namespace n ON n.oid = c.relnamespace
+          JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
+         WHERE i.indisunique AND (i.indpred IS NOT NULL OR i.indexprs IS NOT NULL) AND {ESQUEMAS}
+           AND (a.attnum = ANY (i.indkey) OR pg_get_expr(i.indexprs, i.indrelid) ~ ('\\m' || a.attname || '\\M'))"""):
+        tablas[tabla][col]['uq_parcial'] = True
+    for tabla, col in consulta(f"""
+        SELECT DISTINCT c.relname, a.attname FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid
+          JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0
+         WHERE k.contype = 'x' AND {ESQUEMAS} AND pg_get_constraintdef(k.oid) ~ ('\\m' || a.attname || '\\M')"""):
+        tablas[tabla][col]['ex'] = True
+    return tablas, llaves, sin_indice, compuestos
 
 
 def tipo_base(t):
@@ -126,7 +156,7 @@ def tipo_base(t):
 
 def main():
     modelo, fk_modelo, errores = leer_diagrama()
-    base, fk_base, sin_indice = leer_base()
+    base, fk_base, sin_indice, compuestos = leer_base()
     errores += [f'falta la tabla {t}' for t in sorted(set(modelo) - set(base))]
     errores += [f'tabla que no está en el diagrama: {t}' for t in sorted(set(base) - set(modelo))]
     aceptadas = []
@@ -141,14 +171,26 @@ def main():
                 aceptadas.append(f'{t}.{c} es {tipo_base(y["tipo"])}: {DESVIACIONES[declarado]}')
             elif tipo_base(x['tipo']) != tipo_base(y['tipo']):
                 errores.append(f'{t}.{c}: tipo {y["tipo"]}, el diagrama dice {x["tipo"]}')
-            for clave, etiqueta in (('nn', 'NOT NULL'), ('pk', 'PK'), ('fk', 'FK'), ('gen', 'GENERADA')):
+            for clave, etiqueta in (('nn', 'NOT NULL'), ('pk', 'PK'), ('fk', 'FK'), ('gen', 'GENERADA'), ('ck', 'CHECK (CK)'),
+                                    ('uq_parcial', 'UNIQUE parcial o con expresión (UQ*)'), ('ex', 'exclusión (EX)')):
                 if x[clave] != y[clave]:
                     errores.append(f'{t}.{c}: {etiqueta} = {y[clave]}, el diagrama dice {x[clave]}')
+            if y['uq'] and not x['uq']:
+                errores.append(f'{t}.{c}: es UNIQUE, el diagrama no lo marca (UQ)')
             if x['uq'] and not y['uq']:
                 if (t, c, 'UNIQUE') in DESVIACIONES:
                     aceptadas.append(f'{t}.{c} sin UNIQUE: {DESVIACIONES[(t, c, "UNIQUE")]}')
                 else:
                     errores.append(f'{t}.{c}: falta UNIQUE')
+        grupos = collections.defaultdict(set)
+        for c, x in m.items():
+            for g in x['grupos']:
+                grupos[g].add(c)
+        dibujados = {frozenset(v) for v in grupos.values()}
+        errores += [f'{t}: UNIQUE ({", ".join(sorted(g))}) en la base, el diagrama no lo marca (U1, U2…)'
+                    for g in compuestos[t] - dibujados]
+        errores += [f'{t}: el diagrama marca UNIQUE ({", ".join(sorted(g))}) y la base no lo tiene'
+                    for g in dibujados - compuestos[t]]
     for par in sorted(set(fk_modelo) | set(fk_base)):
         if fk_modelo[par] != fk_base[par]:
             errores.append(f'llaves {par[0]} -> {par[1]}: hay {fk_base[par]}, el diagrama dibuja {fk_modelo[par]}')

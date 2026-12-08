@@ -6,7 +6,7 @@ en `Desarrollo/05_guia_relacional_v17.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**37 tablas, 271 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**37 tablas, 269 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -21,10 +21,18 @@ actualizado.
 | Turno del empleado | no estaba | `empleado.turno` con `CHECK` (matutino, vespertino, nocturno). El del derechohabiente sigue en `adscripcion.turno` (matutino, vespertino) |
 | Urgencia | tabla `urgencia` (subtipo de cita) | `cita.fecha_hora_egreso_urgencias` y `cita.destino_urgencias`, opcionales; `triage.cita_id` apunta a `cita` |
 | Estatus de la solicitud de estudios | `solicitud_estudio.estatus`, que recalculaba un disparador | `solicitud_estudio.fecha_hora_cancelacion`; el estatus se calcula en `v_solicitud_estudio` |
+| CURP | `UNIQUE`: una fila por persona | `NOT NULL` y `CHECK`, sin `UNIQUE`: una persona puede tener dos registros (asegurado y beneficiario), cada uno con su expediente; el índice `uq_derechohabiente_curp_registro` impide un tercero |
+| Identificación en la incapacidad | `documento_identificacion`, `numero_identificacion` | se quitan: no son responsabilidad del certificado |
+| Restricciones en el diagrama | la página 1 solo mostraba NN y UQ | también CK, U1/U2… (UNIQUE de varias columnas), UQ* (parcial o con expresión) y EX; `verificar_modelo.py` las compara con la base |
 
 El médico familiar de un derechohabiente es el del consultorio y turno de su adscripción vigente (consulta 23 de
 `sql/32_consultas.sql`). `empleado` también guarda al personal que ya dejó su plaza, así que en un consultorio y turno
 puede haber varios médicos a lo largo de los años: no hay `UNIQUE (consultorio_id, turno)`.
+
+**Dos registros por persona.** Los dos registros de una persona (misma CURP) comparten nombre, sexo, nacimiento,
+tipo de sangre y defunción: un disparador rechaza un segundo registro con otros datos y copia al otro registro
+cualquier corrección o la defunción. Lo que es de la persona y no del registro se revisa por CURP: dos citas a la
+misma hora, más de un ingreso abierto e incapacidades traslapadas.
 
 ## 2. Capas
 
@@ -137,13 +145,13 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|---|
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 18 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 52 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 53 |
 | `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 18 |
 
-`sql/31_pruebas_reglas.sql` tiene 100 casos:
+`sql/31_pruebas_reglas.sql` tiene 103 casos:
 
-- 61 datos que la base rechaza;
-- 8 flujos de captura a mano que los automáticos completan;
+- 63 datos que la base rechaza;
+- 9 flujos de captura a mano que los automáticos completan;
 - 27 que la revisión en bloque detecta, 18 de ellos clínicos;
 - 4 durante una carga masiva.
 

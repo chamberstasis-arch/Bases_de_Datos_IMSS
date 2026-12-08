@@ -4,7 +4,7 @@ CREATE TABLE derechohabiente (
     derechohabiente_id SERIAL CONSTRAINT pk_derechohabiente PRIMARY KEY,
     nss                CHAR(11)    NOT NULL CONSTRAINT ck_derechohabiente_nss CHECK (nss ~ '^[0-9]{11}$'),
     agregado_medico    VARCHAR(10) NOT NULL,
-    curp               CHAR(18)    NOT NULL CONSTRAINT uq_derechohabiente_curp UNIQUE
+    curp               CHAR(18)    NOT NULL       -- sin UNIQUE: hasta dos registros por persona (índice de abajo)
                        CONSTRAINT ck_derechohabiente_curp CHECK (curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'),
     nombres            VARCHAR(80) NOT NULL,
     primer_apellido    VARCHAR(60) NOT NULL,
@@ -31,6 +31,11 @@ CREATE TABLE derechohabiente (
     CONSTRAINT ck_derechohabiente_defuncion CHECK (fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento)
 );
 COMMENT ON TABLE derechohabiente IS '[ENTIDAD] {derechohabiencia} Persona con derecho a atención médica';
+-- Una persona física (CURP) tiene a lo más dos registros: uno como asegurado (su NSS; el agregado médico termina en
+-- OR, ES, PE, FA o VO) y otro como beneficiario (el NSS de su titular; el agregado termina en su parentesco). Cada
+-- registro tiene su expediente: una persona llega a tener dos. Sus datos personales coinciden (disparador).
+CREATE UNIQUE INDEX uq_derechohabiente_curp_registro
+    ON derechohabiente (curp, (agregado_medico ~ '(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'));
 
 -- parentesco del familiar con su titular: CONY cónyuge, CONC concubina(o), UCIV unión civil, HIJO menor de 16 años,
 -- HEST estudiante de 16 a 25, HINC mayor de 16 con incapacidad, PADR padre, MADR madre

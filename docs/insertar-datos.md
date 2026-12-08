@@ -115,7 +115,7 @@ Lo que debe cumplirse:
 
 | Dato | Regla |
 |---|---|
-| `curp` | formato oficial, única |
+| `curp` | formato oficial. Una persona puede tener hasta dos registros, uno como asegurado y otro como beneficiario (ver §3) |
 | `nss` | 11 dígitos. Quien cotiza tiene el suyo; un beneficiario lleva el de su titular |
 | `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un beneficiario va su parentesco: `CONY`, `HIJO`… Ejemplo: `1M1990OR` |
 | `sexo` | `H` o `M` |
@@ -158,6 +158,14 @@ COMMIT;
 
 Los hijos deben ser al menos 12 años menores que el titular. Primero va la afiliación del titular, porque se revisa
 que su modalidad admita beneficiarios.
+
+**Si el familiar ya es asegurado.** Una persona puede tener dos registros: el suyo como asegurado y otro como
+beneficiario, con el NSS de su titular y su parentesco en el agregado médico. Cada registro tiene su expediente.
+- El segundo registro lleva los mismos datos personales que el primero; si no, se rechaza.
+- Una corrección posterior en uno se copia sola al otro.
+- No se permite un tercer registro.
+- Con dos registros, la CURP ya no basta para encontrar uno: agrega el agregado médico, por ejemplo
+  `WHERE curp = '…' AND agregado_medico LIKE '%CONY'`.
 
 ## 4. Cita de medicina familiar
 
@@ -434,9 +442,8 @@ Solo para un asegurado con empleo vigente al iniciar; un pensionado no recibe in
 atención o atendida.
 
 ```sql
-INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados,
-                         documento_identificacion, numero_identificacion)
-SELECT max(c.cita_id), 'INC-000123', 'EG', 'INI', CURRENT_DATE, CURRENT_DATE, 3, 'INE', 'ABC123456'
+INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
+SELECT max(c.cita_id), 'INC-000123', 'EG', 'INI', CURRENT_DATE, CURRENT_DATE, 3
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
 -- fecha_fin se calcula sola
 ```
@@ -509,4 +516,5 @@ de 2026). Si capturas una cita atendida posterior, la fecha de corte avanza. Ent
 | `violates check constraint "ck_cita_egreso_con_destino"` | `fecha_hora_egreso_urgencias` y `destino_urgencias` van juntos |
 | `violates check constraint "ck_solicitud_estudio_cancelacion"` | una solicitud admitida ya no se cancela |
 | `El agregado médico … no corresponde` | revisar sexo (`M`/`F`) y año de nacimiento en el agregado |
-| `violates unique constraint` | CURP, folio, NSS con agregado, o número ya usados |
+| `violates unique constraint` | folio, NSS con agregado o número ya usados; o un segundo registro del mismo tipo para la misma CURP (`uq_derechohabiente_curp_registro`) |
+| `La CURP … ya está registrada con otros datos personales` | el segundo registro de una persona debe traer su mismo nombre, sexo, nacimiento y tipo de sangre |

@@ -19,9 +19,9 @@ SELECT 'Resultado de un parámetro que no es del estudio', count(*)
  WHERE NOT EXISTS (SELECT 1 FROM detalle_estudio e WHERE e.estudio_id = d.estudio_id AND e.parametro_id = r.parametro_id)
 UNION ALL
 SELECT 'Paciente con más de un ingreso sin egreso', count(*)
-  FROM (SELECT c.derechohabiente_id FROM ingreso i JOIN cita c USING (cita_id)
+  FROM (SELECT d.curp FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
          WHERE NOT EXISTS (SELECT 1 FROM egreso e WHERE e.ingreso_id = i.ingreso_id)
-         GROUP BY c.derechohabiente_id HAVING count(*) > 1) x
+         GROUP BY d.curp HAVING count(*) > 1) x                         -- por persona: cualquiera de sus registros
 UNION ALL
 SELECT 'Egreso anterior al ingreso', count(*)
   FROM egreso e JOIN ingreso i USING (ingreso_id) WHERE e.fecha_hora_egreso < i.fecha_hora_ingreso
@@ -290,7 +290,8 @@ UNION ALL
 SELECT 'Médico o paciente con dos citas a la misma hora', count(*)
   FROM (SELECT empleado_id FROM cita WHERE empleado_id IS NOT NULL GROUP BY empleado_id, fecha_hora HAVING count(*) > 1
         UNION ALL
-        SELECT derechohabiente_id FROM cita GROUP BY derechohabiente_id, fecha_hora HAVING count(*) > 1) x
+        SELECT 1 FROM cita c JOIN derechohabiente d USING (derechohabiente_id)       -- por persona (CURP)
+         GROUP BY d.curp, c.fecha_hora HAVING count(*) > 1) x
 UNION ALL
 SELECT 'Cita atendida por alguien que no es médico', count(*)
   FROM cita c JOIN empleado e USING (empleado_id) WHERE e.puesto <> 'medico'
@@ -468,9 +469,16 @@ SELECT 'Cita sin ingreso hospitalario con más de una incapacidad', count(*)
  WHERE NOT EXISTS (SELECT 1 FROM ingreso h WHERE h.cita_id = x.cita_id)
 UNION ALL
 SELECT 'Incapacidades traslapadas de la misma persona', count(*)
-  FROM v_incapacidad a
-  JOIN v_incapacidad b ON b.incapacidad_id > a.incapacidad_id AND b.derechohabiente_id = a.derechohabiente_id
+  FROM v_incapacidad a JOIN derechohabiente da ON da.derechohabiente_id = a.derechohabiente_id
+  JOIN v_incapacidad b ON b.incapacidad_id > a.incapacidad_id
+  JOIN derechohabiente db ON db.derechohabiente_id = b.derechohabiente_id AND db.curp = da.curp   -- misma persona
  WHERE a.fecha_inicio <= b.fecha_fin AND b.fecha_inicio <= a.fecha_fin
+UNION ALL
+SELECT 'Registros de la misma persona (CURP) con datos personales o defunción distintos', count(*)
+  FROM derechohabiente a JOIN derechohabiente b ON b.curp = a.curp AND b.derechohabiente_id > a.derechohabiente_id
+ WHERE (a.nombres, a.primer_apellido, a.segundo_apellido, a.sexo, a.fecha_nacimiento, a.tipo_sangre, a.fecha_defuncion)
+       IS DISTINCT FROM (b.nombres, b.primer_apellido, b.segundo_apellido, b.sexo, b.fecha_nacimiento, b.tipo_sangre,
+                         b.fecha_defuncion)
 $$;
 COMMENT ON FUNCTION fn_revisar_coherencia() IS
     'Reglas de negocio y políticas entre módulos que no dependen de la fecha actual (todas deben dar 0)';

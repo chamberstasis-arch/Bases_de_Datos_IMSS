@@ -171,7 +171,7 @@ tabla('derechohabiente', 'derechohabiencia', 'Persona con derecho a atención m�
     ('derechohabiente_id', 'SERIAL', 'PK', ''),
     ('nss', 'CHAR(11)', 'NN NUEVO', 'el beneficiario lleva el NSS de su titular'),
     ('agregado_medico', 'VARCHAR(10)', 'NN NUEVO', 'campo normal, no calculado'),
-    ('curp', 'CHAR(18)', 'NN UQ', 'una fila por persona'),
+    ('curp', 'CHAR(18)', 'NN NUEVO', 'sin UNIQUE: hasta dos registros por persona (asegurado y beneficiario)'),
     ('nombres', 'VARCHAR(80)', 'NN', ''),
     ('primer_apellido', 'VARCHAR(60)', 'NN', ''),
     ('segundo_apellido', 'VARCHAR(60)', '', ''),
@@ -191,14 +191,22 @@ tabla('derechohabiente', 'derechohabiencia', 'Persona con derecho a atención m�
     ('estado', 'VARCHAR(40)', 'NN', ''),
     ('telefono', 'VARCHAR(15)', '', ''),
     ('correo_electronico', 'VARCHAR(100)', '', ''),
-], ['UNIQUE (nss, agregado_medico)', "nss ~ '^[0-9]{11}$'", CURP, "sexo IN ('H', 'M')",
+], ['UNIQUE (nss, agregado_medico)',
+    "UNIQUE (curp, agregado_medico ~ '(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$')  (índice: a lo más un registro de "
+    "asegurado y uno de beneficiario por persona)",
+    "nss ~ '^[0-9]{11}$'", CURP, "sexo IN ('H', 'M')",
     'fecha_nacimiento <= CURRENT_DATE', 'fecha_alta >= fecha_nacimiento',
     'fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento',
     "tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')", CP, TEL, CORREO],
    ['Absorbe `asegurado` (NSS) y el subtipo vacío `beneficiario`.',
     'Se quitan `identificado` y `senas_particulares` (el paciente sin identificar queda fuera del alcance) y `estatus` '
     '(la vigencia se calcula). Recibe `tipo_sangre` de `expediente`.',
-    'Todo lo que era obligatorio «si está identificado» vuelve a ser `NOT NULL`.'])
+    'Todo lo que era obligatorio «si está identificado» vuelve a ser `NOT NULL`.',
+    'v17: `curp` deja de ser UNIQUE. Una persona física puede tener dos registros, uno como asegurado (su NSS) y otro '
+    'como beneficiario (el NSS de su titular), cada uno con su expediente: hasta dos expedientes. Un índice único '
+    'sobre la CURP y el tipo de registro (el final del agregado médico) impide un tercero. Los datos personales de '
+    'los dos registros coinciden (disparador), y las reglas de una persona (citas a la misma hora, un ingreso '
+    'abierto, incapacidades sin traslape) se revisan por CURP.'])
 
 tabla('beneficiario', 'derechohabiencia', 'Quién es beneficiario de quién y con qué parentesco', [
     ('beneficiario_id', 'SERIAL', 'PK', ''),
@@ -461,7 +469,9 @@ tabla('detalle_solicitud', 'laboratorio', 'Un estudio pedido, quién lo hizo y s
 ], ['UNIQUE (solicitud_estudio_id, estudio_id)',
     '(empleado_realiza_id IS NULL) = (fecha_hora_realizacion IS NULL)',
     '(empleado_libera_id IS NULL) = (fecha_hora_liberacion IS NULL)',
-    'liberación ≥ realización y entrega ≥ liberación, cada paso exige el anterior (igual que hoy)'],
+    '(fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= '
+    'fecha_hora_realizacion)) AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND '
+    'fecha_hora_entrega >= fecha_hora_liberacion))'],
    ['Absorbe `detalle_gabinete` (interpretación y archivo) y elimina `detalle_laboratorio`, que solo tenía la llave.',
     'Se quita `area_unidad_id`: es el área del estudio en la unidad de la cita (6,365 de 6,365).',
     'Nuevo `UNIQUE (solicitud_estudio_id, estudio_id)`: ningún estudio se repite en una orden.',
@@ -545,19 +555,18 @@ tabla('incapacidad', 'incapacidad', 'Días de reposo autorizados en una atenció
     ('fecha_inicio', 'DATE', 'NN', ''),
     ('dias_autorizados', 'SMALLINT', 'NN', ''),
     ('fecha_fin', 'DATE', 'GEN', 'fecha_inicio + dias - 1'),
-    ('documento_identificacion', 'VARCHAR(30)', '', ''),
-    ('numero_identificacion', 'VARCHAR(30)', '', ''),
 ], ["ramo_seguro IN ('EG', 'RT', 'MAT')", "tipo IN ('INI', 'SUB', 'REC')", 'fecha_expedicion <= CURRENT_DATE',
-    'dias_autorizados > 0', 'fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED',
-    "documento_identificacion IN ('INE', 'pasaporte', 'cedula_profesional', 'licencia')",
-    '(documento_identificacion IS NULL) = (numero_identificacion IS NULL)'],
+    'dias_autorizados > 0', 'fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED'],
    ['`ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valores cada una).',
     'Se quitan `incapacidad_inicial_id` (flujo del negocio) y `empleado_autoriza_id` (es el médico de la cita: '
     '1,000 de 1,000).',
-    '`cubre_empleo` se quita: los empleos amparados son las afiliaciones vigentes al inicio (1,000 de 1,000).'])
+    '`cubre_empleo` se quita: los empleos amparados son las afiliaciones vigentes al inicio (1,000 de 1,000).',
+    'v17: se quitan `documento_identificacion` y `numero_identificacion`: la identificación que mostró la persona no '
+    'es responsabilidad del certificado de incapacidad (la persona ya está identificada por su registro).'])
 
 # v17: en verde solo lo que cambia respecto a v16; las demás tablas, «Sin cambios»
-CAMBIAN_V17 = {'empleado': {'consultorio_id', 'turno'}, 'consultorio': set(),
+CAMBIAN_V17 = {'empleado': {'consultorio_id', 'turno'}, 'consultorio': set(), 'derechohabiente': {'curp'},
+               'incapacidad': set(),
                'cita': {'fecha_hora_egreso_urgencias', 'destino_urgencias'}, 'triage': {'cita_id'},
                'solicitud_estudio': {'fecha_hora_cancelacion'}}
 for _t, _info in T.items():
@@ -643,14 +652,43 @@ def orden_creacion():
 
 
 # --------------------------------------------------------------------------------------------- draw.io
-TITULO, FILA, W_K, W_N, W_T = 40, 20, 50, 160, 140
+TITULO, FILA, W_K, W_N, W_T = 40, 20, 50, 175, 185
 ANCHO = W_K + W_N + W_T
 VERDE = '#2E7D32'
 
 
-def texto_tipo(c):
+def restricciones(t):
+    """Marcas de restricción de cada columna, sacadas de las reglas de la tabla:
+    CK = la columna está en un CHECK · U1, U2… = forma parte de un UNIQUE de varias columnas (mismo número, mismo
+    UNIQUE) · UQ* = UNIQUE parcial o con expresión (índice; la condición está en la página 2) · EX = exclusión."""
+    cols = [c[0] for c in T[t]['cols']]
+    salida, grupo = collections.defaultdict(list), 0
+
+    def nombradas(texto):
+        return [c for c in cols if re.search(rf'\b{c}\b', texto)]
+    for r in T[t]['reglas']:
+        if r.startswith('UNIQUE'):
+            dentro = re.match(r'UNIQUE (?:NULLS NOT DISTINCT )?\((.*?)\)(?: WHERE|  \(|$)', r).group(1)
+            if ' WHERE ' in r or '~' in dentro:
+                for c in nombradas(dentro):
+                    salida[c].append('UQ*')
+            else:
+                grupo += 1
+                for c in nombradas(dentro):
+                    salida[c].append(f'U{grupo}')
+        elif r.startswith('EXCLUDE'):
+            for c in nombradas(r):
+                salida[c].append('EX')
+        elif not r.startswith('FK') and 'GENERATED' not in r:
+            for c in nombradas(r):
+                if 'CK' not in salida[c]:
+                    salida[c].append('CK')
+    return salida
+
+
+def texto_tipo(c, extra_r=()):
     m = marcas(c)
-    extra = [x for x in ('NN', 'UQ', 'GEN') if x in m and not ('PK' in m and x == 'NN')]
+    extra = [x for x in ('NN', 'UQ', 'GEN') if x in m and not ('PK' in m and x == 'NN')] + list(extra_r)
     return c[1] + ('  ' + ' '.join(extra) if extra else '')
 
 
@@ -902,7 +940,9 @@ def a_drawio():
     cel('titulo', 'IMSS v17 — Diagrama relacional por módulos',
         'text;html=1;fontSize=44;fontStyle=1;align=left;verticalAlign=middle;', 0, -330, 2400, 80)
     ley = ('<b>Notación</b> (igual que v15)<br>PK = llave primaria (subrayada) · FK = llave foránea · PK FK = la PK '
-           'también es FK<br>NN = NOT NULL · UQ = UNIQUE · GEN = columna generada (STORED)<br>'
+           'también es FK<br>NN = NOT NULL · UQ = UNIQUE · GEN = columna generada (STORED) · CK = está en un CHECK<br>'
+           'U1, U2… = forma parte de un UNIQUE de varias columnas (mismo número, mismo UNIQUE) · UQ* = UNIQUE '
+           'parcial o con expresión (índice) · EX = exclusión (sin traslapes). El detalle de cada una, en la página 2<br>'
            '<b>Pata de gallo</b> (lado de la tabla hija, donde está la FK): ‖ = exactamente uno (FK NOT NULL) · '
            'o| = cero o uno (FK opcional) · o&lt; = cero o muchos · o| en la hija = 1:1<br><br>'
            f'<font color="{VERDE}"><b>Verde</b></font> = columna nueva, movida o renombrada en v17.<br>'
@@ -936,6 +976,7 @@ def a_drawio():
             'rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;'
             'swimlaneFillColor=#FFFFFF;fontSize=14;fontFamily=Arial;', x, y, w, h)
         npk = sum('PK' in marcas(c) for c in info['cols'])
+        marcas_r = restricciones(t)
         for i, c in enumerate(info['cols']):
             m = marcas(c)
             rid = f'r_{t}_{i}'
@@ -949,7 +990,7 @@ def a_drawio():
             color = f'fontColor={VERDE};' if 'NUEVO' in m else ''
             cel(f'{rid}k', texto_llave(c), base + 'fontStyle=1;align=center;fontColor=#1F4E79;', 0, 0, W_K, FILA, padre=rid)
             cel(f'{rid}n', c[0], base + 'align=left;spacingLeft=4;' + estilo_n + color, W_K, 0, W_N, FILA, padre=rid)
-            cel(f'{rid}t', texto_tipo(c), base + 'align=left;spacingLeft=4;fontColor=#555555;', W_K + W_N, 0, W_T, FILA,
+            cel(f'{rid}t', texto_tipo(c, marcas_r[c[0]]), base + 'align=left;spacingLeft=4;fontColor=#555555;', W_K + W_N, 0, W_T, FILA,
                 padre=rid)
     out += ['      </root>', '    </mxGraphModel>', '  </diagram>']
     out += pagina_reglas()

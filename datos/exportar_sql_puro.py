@@ -6,9 +6,9 @@ que ejecute un script SQL. Lo normal es construir la base con construir.py y sol
 Se construyen a partir de sql/00-14, 20, 21, 22, 30, 31, 32 y de los CSV; no requiere el zip ni PostgreSQL.
 Datos ficticios, las dos cargas:
   · Básica (datos/csv_basica, 5,000 derechohabientes): como INSERT en archivos de unos 10 MB
-    (3_carga_basica_01.sql, _02…), cada uno con su propia transacción. Supertipo y subtipos van siempre en el
-    mismo archivo: las reglas de participación total se revisan al confirmar cada uno. El último archivo exige
-    todas las reglas (public.fn_exigir_reglas).
+    (3_carga_basica_01.sql, _02…), cada uno con su propia transacción. Los ingresos y sus egresos van en el mismo
+    archivo: la regla de un solo ingreso abierto se revisa al confirmarlo. El último archivo exige todas las reglas
+    (fn_exigir_reglas).
   · Masiva (datos/csv_masiva, un millón, varios GB; solo si ya se generó): como INSERT sería inmanejable. Se escribe
     3_carga_masiva_psql.sql, sql/22 con rutas absolutas, que necesita el cliente psql; o se construye con
     construir.py --carga masiva.
@@ -27,22 +27,20 @@ FILAS_POR_INSERT = 500
 LIMITE = 10_000_000                     # bytes por archivo de datos, aproximado
 
 # Bloques de sql/21 (carga básica) en orden de carga: (tablas, columna para partir el bloque si es grande, o None).
-# Todas las tablas de un bloque que se parte tienen esa columna; así cada parte lleva sus subtipos.
+# Todas las tablas de un bloque que se parte tienen esa columna; así cada parte lleva sus filas dependientes.
 BLOQUES = [
-    (['organizacion.consultorio', 'personal.empleado'], None),
-    (['derechohabiencia.derechohabiente', 'derechohabiencia.asegurado', 'derechohabiencia.beneficiario'], 'derechohabiente_id'),
-    (['derechohabiencia.adscripcion', 'afiliacion.afiliacion', 'derechohabiencia.registro_beneficiario'], None),
-    (['consulta.cita'], 'cita_id'),
-    (['consulta.urgencia', 'consulta.triage'], 'cita_id'),
-    (['farmacia.farmacia', 'farmacia.almacena'], 'farmacia_id'),
-    (['farmacia.receta', 'farmacia.detalle_receta'], 'receta_id'),
-    (['laboratorio.solicitud_estudio', 'laboratorio.detalle_solicitud', 'laboratorio.detalle_laboratorio',
-      'laboratorio.detalle_gabinete', 'laboratorio.resultado'], None),
-    (['hospitalizacion.cama', 'hospitalizacion.ingreso', 'hospitalizacion.asigna', 'hospitalizacion.medico_trata',
-      'hospitalizacion.egreso'], None),
-    (['expediente.expediente', 'expediente.alergia_expediente', 'expediente.padecimiento_expediente'], 'expediente_id'),
-    (['expediente.nota_medica', 'expediente.nota_consulta', 'expediente.nota_urgencia'], 'nota_medica_id'),
-    (['incapacidad.incapacidad', 'incapacidad.cubre_empleo'], 'incapacidad_id'),
+    (['consultorio', 'empleado'], None),
+    (['derechohabiente'], 'derechohabiente_id'),
+    (['beneficiario', 'adscripcion', 'afiliacion'], None),
+    (['cita'], 'cita_id'),
+    (['urgencia', 'triage'], 'cita_id'),
+    (['receta', 'detalle_receta'], 'receta_id'),
+    (['solicitud_estudio', 'detalle_solicitud', 'resultado'], None),
+    (['cama', 'ingreso', 'asigna', 'medico_trata', 'egreso'], None),
+    (['expediente'], 'expediente_id'),
+    (['nota_medica'], 'nota_medica_id'),
+    (['signos_vitales'], 'signos_vitales_id'),
+    (['incapacidad'], 'incapacidad_id'),
 ]
 
 
@@ -122,7 +120,8 @@ def carga_partida(nombre):
         actual.append(p)
     archivos.append(actual)
     final = [x for x in resto if x.strip() and not x.startswith('SET client')]
-    textos = ['\n'.join(['BEGIN;'] + a + ['COMMIT;']) for a in archivos]
+    # modo carga: los disparadores validan cada fila, pero no crean las filas que los CSV ya traen
+    textos = ['\n'.join(['BEGIN;', "SET LOCAL imss.carga = 'on';"] + a + ['COMMIT;']) for a in archivos]
     textos[-1] += '\n' + '\n'.join(final)                      # setval, ANALYZE y la revisión de reglas al final
     return textos
 

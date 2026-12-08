@@ -2,25 +2,6 @@
 -- Reglas clínicas y de negocio que usa public.fn_revisar_clinica() (13_revision.sql). Son vistas de
 -- apoyo en public; no forman parte del modelo.
 
-CREATE VIEW public.regla_alergias AS
-SELECT n, alergia::text AS alergia, patron::text AS patron
-  FROM (VALUES
-    (1, 'Penicilina', 'amoxicilina|ampicilina|penicilina|dicloxacilina'),
-    (2, 'Cefalosporinas', '^cef'),
-    (3, 'Sulfonamidas', 'sulfametoxazol|sulfadiazina'),
-    (4, 'AINEs', 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib|metamizol|acetilsalicílico'),
-    (5, 'Ácido acetilsalicílico', 'ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|acetilsalicílico'),
-    (6, 'Metamizol', 'metamizol'),
-    (7, 'Paracetamol', 'paracetamol'),
-    (8, 'Macrólidos', 'azitromicina|claritromicina|eritromicina'),
-    (9, 'Quinolonas', 'floxacino'),
-    (10, 'Tetraciclinas', 'doxiciclina|tetraciclina'),
-    (11, 'Morfina', '^morfina'),
-    (12, 'Carbamazepina', 'carbamazepina'),
-    (13, 'Fenitoína', 'fenitoína'),
-    (14, 'Lidocaína', 'lidocaína')
-  ) AS t (n, alergia, patron);
-
 CREATE VIEW public.regla_areas AS
 SELECT n, area::text AS area, edad_min::numeric AS edad_min, edad_max::numeric AS edad_max, sexo::text AS sexo
   FROM (VALUES
@@ -240,8 +221,7 @@ CREATE VIEW public.regla_parametros AS
 SELECT n, nombre::text AS nombre, valor::numeric AS valor
   FROM (VALUES
     (1, 'intervalo_hermanos_dias', '270'),
-    (2, 'talla_adulto_max_cambio_m', '0.05'),
-    (3, 'imc_min_obesidad', '29')
+    (2, 'talla_adulto_max_cambio_m', '0.05')
   ) AS t (n, nombre, valor);
 
 CREATE VIEW public.regla_puestos AS
@@ -285,10 +265,10 @@ SELECT n, edad_min::numeric AS edad_min, edad_max::numeric AS edad_max, sistolic
   ) AS t (n, edad_min, edad_max, sistolica_min, sistolica_max, diastolica_min, diastolica_max, fc_min, fc_max);
 
 CREATE VIEW public.regla_textos AS
-SELECT n, texto::text AS texto, edad_max::numeric AS edad_max, requiere_dx::text AS requiere_dx, requiere_padecimiento::text AS requiere_padecimiento
+SELECT n, texto::text AS texto, edad_max::numeric AS edad_max, requiere_dx::text AS requiere_dx
   FROM (VALUES
-    (1, 'Lactancia materna|Ablactación', '1', NULL, NULL),
-    (2, 'Estimulación temprana', '5', NULL, NULL),
-    (3, 'DiabetIMSS|glucosa capilar|diabético|Revisión diaria de los pies', NULL, '^(E1[0-4]|O24|R73)', '^Diabetes'),
-    (4, 'presión arterial en casa', NULL, '^(I1[0-5]|O1)', '^Hipertensión')
-  ) AS t (n, texto, edad_max, requiere_dx, requiere_padecimiento);
+    (1, 'Lactancia materna|Ablactación', '1', NULL),
+    (2, 'Estimulación temprana', '5', NULL),
+    (3, 'DiabetIMSS|glucosa capilar|diabético|Revisión diaria de los pies', NULL, '^(E1[0-4]|O24|R73)'),
+    (4, 'presión arterial en casa', NULL, '^(I1[0-5]|O1)')
+  ) AS t (n, texto, edad_max, requiere_dx);

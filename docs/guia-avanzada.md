@@ -119,20 +119,19 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 | | Carga básica | Carga masiva |
 |---|---|---|
 | Derechohabientes | 5,000 | 1,000,000 |
-| Filas ficticias | 292,428 | 45,932,209 |
-| CSV | `datos/csv_basica/` (20 MB, **en git**) | `datos/csv_masiva/` (4 GB, se genera; necesita el zip). Se compara archivo por archivo con el millón de referencia (`datos/csv_masiva.sha256`) |
+| Filas ficticias | 206,506 | sin medir en v16 |
+| CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (4 GB, se genera; necesita el zip). Se compara archivo por archivo con el millón de referencia (`datos/csv_masiva.sha256`) |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
-| Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y disparadores (los de participación total, al COMMIT) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
+| Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
 | Antes del COMMIT | `fn_exigir_reglas()`: reglas de disparadores, cardinalidades del E-R y coherencia entre módulos | lo mismo, dentro de `fn_carga_masiva_fin()` |
-| `construir.py --temporal` | 15 segundos | 10 minutos |
+| `construir.py --temporal` | menos de un minuto | varios minutos |
 | Desde el editor de un cliente, sin `construir.py` | `INSERT` (`sql/sql_puro/3_carga_basica_*.sql`) | `3_carga_masiva_psql.sql`, solo con el cliente `psql` |
 
 En ninguna de las dos se confirma algo que viole una regla: si un dato rompe una llave, un UNIQUE, una cardinalidad
 o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla ficticia van de 1 al total, sin
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
-Con la masiva se necesitan unos 4 GB de disco para los CSV y 8 GB para la base. En una computadora de 8 núcleos
-`--temporal` tarda unos 10 minutos: generar, 1.2; cargar y exigir las reglas, 4; verificar, 2; probar, 1.2. El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+La masiva ocupa varios GB entre los CSV y la base (con v16 todavía no se ha generado ni medido). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.
@@ -147,10 +146,10 @@ detiene y deja el detalle en `construccion.log`.
 | 2 | Datos ficticios (2000–2026) → CSV, un proceso por estado: siempre la básica y, con la carga masiva, la masiva (que luego se compara con la de referencia; si difiere, avisa) | `datos/generar_datos_inventados.py`, su plantilla `datos/plantilla.py` y las reglas de `datos/reglas/` | una fila no tiene las columnas esperadas |
 | 3 | Scripts de SQL puro, para el editor de cualquier cliente | `datos/exportar_sql_puro.py` | un CSV no coincide con su carga |
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
-| 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v15.drawio` |
+| 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v16.drawio` |
 | 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
-| 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 105 comprobaciones no da 0 (26 de disparadores, 23 de llaves y cardinalidad, 33 de coherencia entre módulos, 21 clínicas y de contenido, y 2 más) |
-| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, o la carga masiva deja pasar un dato inválido (68 casos) |
+| 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 96 comprobaciones no da 0 (8 de disparadores, 19 de llaves y cardinalidad, 50 de coherencia y políticas, 18 clínicas y de contenido, y tablas vacías) |
+| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (90 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
 | 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |
 | 11 | Análisis de campo del zip | `datos/analizar_catalogos.py` → `docs/analisis-catalogos.md` | no se puede leer el zip |
@@ -175,9 +174,7 @@ Desde una terminal: `psql -h localhost -p 5432 -U USUARIO -d imss`.
 **Con Docker**: servidor `localhost`, puerto `5433`, base `imss`, usuario `imss`, contraseña
 `imss` (o los de tu `.env`); URL `postgresql://imss:imss@localhost:5433/imss`.
 
-Las tablas no están en `public`: cada módulo es un esquema (`organizacion`, `personal`, `derechohabiencia`,
-`afiliacion`, `consulta`, `farmacia`, `laboratorio`, `hospitalizacion`, `expediente`, `incapacidad`). En el árbol
-del cliente aparecen bajo la base `imss`, y en SQL se escriben con su esquema (`consulta.cita`). Las consultas de
+Todas las tablas están en el esquema `public`, así que en SQL se escriben sin prefijo (`cita`). Las consultas de
 ejemplo están en `sql/32_consultas.sql`: ábrelo en el editor del cliente y ejecuta cada consulta aparte.
 
 ## Cargar desde el editor de un cliente (sin `construir.py` ni `psql`)
@@ -188,24 +185,24 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 
 | Orden | Archivo | Qué esperar |
 |---|---|---|
-| 1 | `1_estructura.sql` | 10 esquemas, 53 tablas, reglas, vistas, funciones de revisión y de carga masiva |
+| 1 | `1_estructura.sql` | 38 tablas, reglas, vistas, funciones de revisión y de carga masiva |
 | 2 | `2_datos_zip.sql` | catálogos |
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |
 | | `3_carga_masiva_psql.sql` (solo si ya generaste la masiva) | usa `\copy`, así que solo corre con el cliente `psql`: `psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql` (algunos clientes gráficos lo invocan; en DBeaver, *Herramientas* → *Ejecutar script*). Sus rutas son absolutas: solo sirve en la computadora donde se generó |
-| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 105 comprobaciones en 0 (con la masiva tarda un minuto) |
-| 5 | `5_pruebas_reglas.sql` | 68 de 68 correctas; no deja cambios |
+| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 96 comprobaciones en 0 (con la masiva tarda un minuto) |
+| 5 | `5_pruebas_reglas.sql` | 90 de 90 correctas; no deja cambios |
 | 6 | `6_consultas.sql` | 25 consultas que cruzan módulos; conviene ejecutar cada una aparte |
 
 Son SQL puro, sin órdenes de `psql`. Cada archivo es una transacción. Si algo falla, corrige y ejecuta `ROLLBACK`
 antes de reintentar; para empezar de cero, borra la base y créala otra vez. Los archivos de `sql/sql_puro/` se
-generan: no se editan a mano. Se probaron con `psql` en una base vacía; en el editor de cada cliente gráfico, aún no.
+generan: no se editan a mano. En el editor de cada cliente gráfico aún no se han probado.
 
 ## Dónde cambiar cada cosa
 
 | Cambio | Archivo |
 |---|---|
-| Una tabla o columna | primero `modelo/IMSS_relacional_v15.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
+| Una tabla o columna | primero `modelo/IMSS_relacional_v16.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
 | Una regla | `CHECK` en `sql/01`–`10`, o disparador en `sql/11` (y su caso en `sql/31`) |
 | Cómo se adapta un dato del zip | `datos/preparar_datos_zip.py` |
 | Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v15*.zip` más reciente |
@@ -225,6 +222,5 @@ y después solo citas programadas (hasta mayo de 2027). Las verificaciones se ha
 base se puede construir en cualquier fecha.
 
 Las vistas, en cambio, calculan la vigencia con la fecha actual (`CURRENT_DATE`). Desde el 1 de agosto de 2027 vencen
-algunas vigencias, y `v_derechohabiente` mostrará sin derecho a personas cuyo estatus guardado, que es el del corte,
-dice `vigente`. Para moverlo, regenera los datos con otra fecha de corte (`HOY` en
+algunas vigencias, y `v_derechohabiente` mostrará sin derecho a personas que lo tenían a la fecha de corte. Para moverlo, regenera los datos con otra fecha de corte (`HOY` en
 `datos/generar_datos_inventados.py`).

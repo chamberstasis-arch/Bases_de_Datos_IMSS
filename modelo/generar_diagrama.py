@@ -19,7 +19,7 @@ DIAGRAMAS = os.path.join(DOCS, 'diagramas')
 
 CONSULTA = """
 SELECT json_agg(t) FROM (
- SELECT n.nspname AS esquema, c.relname AS tabla, obj_description(c.oid, 'pg_class') AS comentario,
+ SELECT c.relname AS tabla, obj_description(c.oid, 'pg_class') AS comentario,
   (SELECT json_agg(json_build_object('nombre', a.attname, 'tipo', format_type(a.atttypid, a.atttypmod),
                                      'notnull', a.attnotnull, 'gen', a.attgenerated <> '') ORDER BY a.attnum)
      FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped) AS columnas,
@@ -32,31 +32,25 @@ SELECT json_agg(t) FROM (
             ORDER BY k.conname)
      FROM pg_constraint k WHERE k.conrelid = c.oid AND k.contype IN ('p', 'u', 'f')) AS llaves
    FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-  WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema', 'public')
-  ORDER BY 1, 2) t;
+  WHERE c.relkind = 'r' AND n.nspname = 'public'
+  ORDER BY 1) t;
 """
 
+# Los módulos solo agrupan el diagrama: en la base todas las tablas están en public
 MODULOS = {
     'organizacion': ('Organización y unidades médicas', '#E1FBFC', [
-        ['organo_desconcentrado', 'ooad', 'umae'],
-        [130, 'subdelegacion', 'tipo_unidad_medica'],
-        ['unidad_medica'],
+        ['organo_desconcentrado'], [130, 'subdelegacion', 'tipo_unidad_medica'], ['unidad_medica'],
         ['area_medica', 'area_unidad', 'consultorio']]),
     'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
-        ['solicitud_estudio'], ['detalle_solicitud', 'detalle_laboratorio', 'detalle_gabinete'],
-        ['resultado', 'estudio'], ['detalle_estudio', 'parametro', 'bloque']]),
+        ['solicitud_estudio'], ['detalle_solicitud'], ['resultado', 'estudio'], ['detalle_estudio', 'parametro', 'bloque']]),
     'afiliacion': ('Afiliación', '#FFF2CC', [['patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
-    'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [
-        ['derechohabiente'], ['asegurado', 'beneficiario'],
-        ['registro_beneficiario', 'adscripcion']]),
+    'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [['derechohabiente'], ['beneficiario', 'adscripcion']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['urgencia', 'triage']]),
-    'farmacia': ('Farmacia', '#D5E8D4', [['farmacia', 'almacena', 'medicamento'], ['receta', 'detalle_receta']]),
+    'farmacia': ('Farmacia', '#D5E8D4', [['medicamento'], ['receta', 'detalle_receta']]),
     'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado']]),
-    'expediente': ('Expediente clínico', '#E8F0D8', [
-        ['expediente', 'alergia_expediente', 'padecimiento_expediente'], ['nota_medica', 'tipo_nota'],
-        ['nota_consulta', 'nota_urgencia']]),
+    'expediente': ('Expediente clínico', '#E8F0D8', [['expediente'], ['nota_medica', 'signos_vitales']]),
     'hospitalizacion': ('Hospitalización', '#FADBE7', [['ingreso', 'egreso'], ['asigna', 'medico_trata', 'cama']]),
-    'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad'], ['cubre_empleo', 'ramo_seguro', 'tipo_incapacidad']]),
+    'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad']]),
 }
 FILAS_COMPLETO = [['organizacion', 'laboratorio'],
                   ['afiliacion', 'derechohabiencia', 'consulta', 'farmacia', 'personal'],
@@ -78,13 +72,13 @@ def leer():
                             check=True, capture_output=True, text=True).stdout
     tablas = {}
     for t in json.loads(salida):
-        nombre = f"{t['esquema']}.{t['tabla']}"
+        nombre = t['tabla']
         llaves = t['llaves'] or []
         pk = next((k['cols'] for k in llaves if k['tipo'] == 'p'), [])
         unicas = [k['cols'] for k in llaves if k['tipo'] in 'pu']
         comentario = t['comentario'] or '[ENTIDAD]'
         clase = comentario[1:comentario.index(']')]
-        tablas[nombre] = dict(esquema=t['esquema'], tabla=t['tabla'], clase=clase, comentario=comentario,
+        tablas[nombre] = dict(tabla=nombre, clase=clase, comentario=comentario,
                               columnas=t['columnas'], pk=pk, unicas=unicas,
                               fks=[k for k in llaves if k['tipo'] == 'f'])
     return tablas
@@ -141,7 +135,7 @@ class Pagina:
                 if isinstance(nombre, int):          # separador vertical
                     cy += nombre
                     continue
-                n = self.tabla(f'{esquema}.{nombre}', f'{esquema}.{nombre}', cx, cy)
+                n = self.tabla(nombre, nombre, cx, cy)
                 cy += n['h'] + 34
                 ancho = max(ancho, n['w'])
             cx += ancho + 80
@@ -179,7 +173,7 @@ def pagina_completa(tablas):
     for clave in list(p.nodos):
         for fk in tablas[clave]['fks']:
             p.enlazar(clave, fk, fk['ref'])
-    p.textos.append((40, 36, f'IMSS — Modelo relacional v15 · {len(tablas)} tablas', 28))
+    p.textos.append((40, 36, f'IMSS — Modelo relacional v16 · {len(tablas)} tablas', 28))
     p.leyenda(40, 56)
     return p
 
@@ -187,7 +181,7 @@ def pagina_completa(tablas):
 def pagina_modulo(tablas, esquema):
     titulo, _, columnas = MODULOS[esquema]
     p = Pagina(titulo, tablas)
-    columna = {f'{esquema}.{n}': i for i, col in enumerate(columnas) for n in col if isinstance(n, str)}
+    columna = {n: i for i, col in enumerate(columnas) for n in col if isinstance(n, str)}
     usos = {}
     for origen, i in columna.items():
         for fk in tablas[origen]['fks']:
@@ -372,9 +366,9 @@ def a_markdown(tablas):
     out = ['# Esquema relacional (generado desde la base instalada)', '',
            'Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.', '']
     for esquema, (titulo, _, columnas) in MODULOS.items():
-        out += [f'## {titulo} — `{esquema}`', '']
+        out += [f'## {titulo}', '']
         for nombre in nombres(columnas):
-            t = tablas[f'{esquema}.{nombre}']
+            t = tablas[nombre]
             refs = {c: f['ref'] for f in t['fks'] for c in f['cols'][:1]}
             cols = []
             for c in t['columnas']:
@@ -393,7 +387,7 @@ def a_markdown(tablas):
 
 def main():
     tablas = leer()
-    en_layout = {f'{e}.{n}' for e, m in MODULOS.items() for n in nombres(m[2])}
+    en_layout = {n for m in MODULOS.values() for n in nombres(m[2])}
     if en_layout != set(tablas):
         raise SystemExit(f'El acomodo no coincide con la base. Faltan: {set(tablas) - en_layout}; sobran: {en_layout - set(tablas)}')
     os.makedirs(DIAGRAMAS, exist_ok=True)

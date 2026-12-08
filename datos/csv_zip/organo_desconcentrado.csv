@@ -1,0 +1,61 @@
+organo_id,tipo,nombre,nombre_director,telefono,estado,especialidad_principal
+1,OOAD,OOAD Aguascalientes,Dr. Óscar Arturo Martínez Rodríguez,4499752163,Aguascalientes,
+2,OOAD,OOAD Baja California,Dra. Desirée Sagarnaga Durante,8006232323,Baja California,
+3,OOAD,OOAD Baja California Sur,Dr. José Luis Ahuja Navarro,6121236700,Baja California Sur,
+4,OOAD,OOAD Campeche,Dr. Carlos Félix Medina Villegas,9818112809,Campeche,
+5,OOAD,OOAD Chiapas,Dr. Enrique Leobardo Ureña Bogarín,9626207762,Chiapas,
+6,OOAD,OOAD Chihuahua,Dr. Arturo Daniel Bonilla y Calderón,6144131941,Chihuahua,
+7,OOAD,OOAD Coahuila,Dr. Francisco Javier Padilla del Toro,8444155179,Coahuila de Zaragoza,
+8,OOAD,OOAD Colima,Dr. Edgar Javán Vargas Salazar,3123125870,Colima,
+9,OOAD,OOAD Ciudad de México Norte,Dr. José Antonio Zamudio González,5557545771,Ciudad de México,
+10,OOAD,OOAD Ciudad de México Sur,Dr. Juan José Evangelista Salazar,5556347219,Ciudad de México,
+11,OOAD,OOAD Durango,Enf. Julio Gutiérrez Méndez,6188117593,Durango,
+12,OOAD,OOAD Estado de México Oriente,Dr. Misael Ley Mejía,5553591276,Estado de México,
+13,OOAD,OOAD Estado de México Poniente,Dra. Miralda Aguilar Patraca,7222798900,Estado de México,
+14,OOAD,OOAD Guanajuato,Dr. Marco Antonio Hernández Carrillo,4777173735,Guanajuato,
+15,OOAD,OOAD Guerrero,Enf. Josefina Estrada Martínez,8006232323,Guerrero,
+16,OOAD,OOAD Hidalgo,Dra. Claudia Díaz Pérez,7717143278,Hidalgo,
+17,OOAD,OOAD Jalisco,Enf. Edith Bermúdez Alonzo,3336171007,Jalisco,
+18,OOAD,OOAD Michoacán,Enf. María Luisa Rodea Pimentel,4433122194,Michoacán de Ocampo,
+19,OOAD,OOAD Morelos,Dr. Francisco Monsebaiz Salinas,7773143813,Morelos,
+20,OOAD,OOAD Nayarit,Dr. Jorge Martínez Torres,3112131173,Nayarit,
+21,OOAD,OOAD Nuevo León,Dra. Karla Guadalupe López López,8183431156,Nuevo León,
+22,OOAD,OOAD Oaxaca,Dr. José David Orgaz Fernández,9515153475,Oaxaca,
+23,OOAD,OOAD Puebla,Dra. María Aurora Treviño García,2222463931,Puebla,
+24,OOAD,OOAD Querétaro,Enf. Martha Eloísa Sánchez Vázquez,4422162660,Querétaro,
+25,OOAD,OOAD Quintana Roo,Dra. Xóchitl Refugio Romero Guerrero,8006232323,Quintana Roo,
+26,OOAD,OOAD San Luis Potosí,Dra. María Guadalupe del Rosario Garrido Rojano,4448128848,San Luis Potosí,
+27,OOAD,OOAD Sinaloa,Dr. Luis Rafael López Ocaña,6677136192,Sinaloa,
+28,OOAD,OOAD Sonora,Dr. Edgar Jesús Zitle García,6444134330,Sonora,
+29,OOAD,OOAD Tabasco,Enf. Rosa Herlinda Madrigal Miramontes,9933522603,Tabasco,
+30,OOAD,OOAD Tamaulipas,Dra. Velia Patricia Silva Delfín,8343050665,Tamaulipas,
+31,OOAD,OOAD Tlaxcala,Dr. José Luis Aranza Aguilar,2464623100,Tlaxcala,
+32,OOAD,OOAD Veracruz Norte,Dra. María de Lourdes Carranza Bernal,2288185555,Veracruz de Ignacio de la Llave,
+33,OOAD,OOAD Veracruz Sur,Dra. Célida Duque Molina,2727257865,Veracruz de Ignacio de la Llave,
+34,OOAD,OOAD Yucatán,Dra. Miriam Victoria Sánchez Castro,9999225682,Yucatán,
+35,OOAD,OOAD Zacatecas,Dra. Saandra Durán Vázquez,4928991016,Zacatecas,
+36,UMAE,"UMAE Hospital de Especialidades ""Dr. Antonio Fraga Mouret"", CMN La Raza",,5557820129,,Especialidades Médico-Quirúrgicas
+37,UMAE,"UMAE Hospital General ""Dr. Gaudencio González Garza"", CMN La Raza",,5555833646,,Alta Especialidad General y Pediátrica
+38,UMAE,"UMAE Hospital de Gineco-Obstetricia No. 3 ""Dr. Víctor Manuel Espinosa de los Reyes Sánchez"", CMN La Raza",,5557245900,,Ginecología y Obstetricia
+39,UMAE,"UMAE Hospital de Traumatología, Ortopedia y Rehabilitación ""Dr. Victorio de la Fuente Narváez""",,5557546627,,"Traumatología, Ortopedia y Rehabilitación"
+40,UMAE,"UMAE Hospital de Especialidades ""Dr. Bernardo Sepúlveda Gutiérrez"", CMN Siglo XXI",,5556276900,,Especialidades Médico-Quirúrgicas
+41,UMAE,"UMAE Hospital de Cardiología, CMN Siglo XXI",,5557610969,,Cardiología y Cirugía Cardiovascular
+42,UMAE,"UMAE Hospital de Pediatría ""Dr. Silvestre Frenk Freund"", CMN Siglo XXI",,5556276900,,Pediatría de Alta Especialidad
+43,UMAE,"UMAE Hospital de Oncología, CMN Siglo XXI",,5557610525,,Oncología Médica y Quirúrgica
+44,UMAE,"UMAE Hospital de Gineco-Obstetricia No. 4 ""Luis Castelazo Ayala""",,5556162591,,Ginecología y Obstetricia
+45,UMAE,"UMAE Hospital de Traumatología y Ortopedia ""Lomas Verdes""",,5553738140,,Traumatología y Ortopedia
+46,UMAE,"UMAE Hospital de Especialidades, CMN de Occidente",,3336182760,,Especialidades Médico-Quirúrgicas
+47,UMAE,"UMAE Hospital de Pediatría, CMN de Occidente",,3336188318,,Pediatría de Alta Especialidad
+48,UMAE,"UMAE Hospital de Gineco-Obstetricia, CMN de Occidente",,3336171687,,Ginecología y Obstetricia
+49,UMAE,"UMAE Hospital de Especialidades No. 25, CMN del Noreste",,8183714100,,Especialidades Médico-Quirúrgicas
+50,UMAE,"UMAE Hospital de Cardiología No. 34 ""Dr. Alfonso J. Treviño Treviño"", CMN del Noreste",,8183814813,,Cardiología y Cirugía Cardiovascular
+51,UMAE,UMAE Hospital de Traumatología y Ortopedia No. 21,,8183424371,,Traumatología y Ortopedia
+52,UMAE,"UMAE Hospital de Gineco-Obstetricia No. 23 ""Dr. Ignacio Morones Prieto""",,8183441853,,Ginecología y Obstetricia
+53,UMAE,UMAE Hospital de Especialidades No. 71,,8717212893,,Especialidades Médico-Quirúrgicas
+54,UMAE,"UMAE Hospital de Especialidades, CMN ""Gral. de Div. Manuel Ávila Camacho""",,2222329029,,Especialidades Médico-Quirúrgicas
+55,UMAE,"UMAE Hospital de Traumatología y Ortopedia, CMN ""Gral. de Div. Manuel Ávila Camacho""",,2222318410,,Traumatología y Ortopedia
+56,UMAE,"UMAE Hospital de Especialidades No. 1, CMN del Bajío",,4777173004,,Especialidades Médico-Quirúrgicas
+57,UMAE,"UMAE Hospital de Gineco-Pediatría No. 48, CMN del Bajío",,4777175076,,"Ginecología, Obstetricia y Pediatría"
+58,UMAE,"UMAE Hospital de Especialidades No. 2 ""Lic. Luis Donaldo Colosio Murrieta"", CMN del Noroeste",,6444144246,,Especialidades Médico-Quirúrgicas
+59,UMAE,"UMAE Hospital de Especialidades No. 14, CMN ""Lic. Adolfo Ruiz Cortines""",,2299342031,,Especialidades Médico-Quirúrgicas
+60,UMAE,"UMAE Hospital de Especialidades No. 1, CMN ""Lic. Ignacio García Téllez""",,9999225606,,Especialidades Médico-Quirúrgicas

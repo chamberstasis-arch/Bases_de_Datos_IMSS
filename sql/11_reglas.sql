@@ -1,352 +1,726 @@
--- Reglas de la página «Constraints y checks» que necesitan disparadores.
--- Las reglas de participación total son disparadores DIFERIDOS: se comprueban al hacer COMMIT.
--- Limitación: se validan al escribir en la tabla que dispara; modificar después el registro
--- referido (por ejemplo, el puesto de un médico) no vuelve a validar.
+-- Disparadores. Lo que hace cada uno, por qué y cómo se usa al capturar a mano: docs/disparadores.md.
+--
+-- Dos clases:
+--   tg_validar    (BEFORE) rechaza la fila que rompe una regla del negocio o del modelo. Cada regla es la versión
+--                 fila por fila de una revisión en bloque de 13_revision.sql, así que la carga masiva (que apaga los
+--                 disparadores para copiar rápido) se revisa con las mismas reglas al final.
+--   tg_automatico (AFTER, o BEFORE cuando debe ocurrir antes de validar) hace por el usuario lo que el negocio
+--                 exige siempre: abrir el expediente, registrar la urgencia, crear la nota médica, cerrar la cama
+--                 anterior, recalcular el estatus de una solicitud…
+-- y una revisión diferida, tg_cierre de cita, que se hace al COMMIT: lo que una cita debe tener cuando termina la
+-- transacción (su nota, su registro de urgencia).
+--
+-- Modo carga: SET LOCAL imss.carga = 'on' (lo ponen sql/21 y los scripts de SQL puro). Los CSV ya traen las filas
+-- que los automáticos crearían (expedientes, notas, urgencias…), así que los automáticos y la revisión diferida se
+-- apagan; las validaciones siguen activas. Al final, fn_exigir_reglas revisa todo en bloque.
+-- Limitación: se valida al escribir en la tabla que dispara; cambiar después la fila referida (por ejemplo, el
+-- puesto de un empleado) no vuelve a validar las filas que ya la usan. Eso lo encuentra la revisión en bloque.
 
-CREATE FUNCTION public.fn_rechazar(mensaje text) RETURNS void LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_rechazar(mensaje text) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
     RAISE EXCEPTION '%', mensaje USING ERRCODE = 'check_violation';
 END $$;
 
-CREATE FUNCTION personal.fn_es_medico(id integer) RETURNS boolean LANGUAGE sql STABLE AS $$
-    SELECT EXISTS (SELECT 1 FROM personal.empleado WHERE empleado_id = id AND puesto = 'medico')
+CREATE FUNCTION fn_en_carga() RETURNS boolean LANGUAGE sql STABLE AS $$
+    SELECT coalesce(current_setting('imss.carga', true), '') = 'on'
 $$;
 
--- ---------------------------------------------------------------- Organización
-CREATE FUNCTION organizacion.fn_organo_disjunto() RETURNS trigger LANGUAGE plpgsql AS $$
+-- Texto de la nota que se crea sola al atender una cita: el médico la completa antes de dar la cita por atendida
+CREATE FUNCTION fn_diagnostico_pendiente() RETURNS text LANGUAGE sql IMMUTABLE AS $$
+    SELECT 'Pendiente de diagnóstico'::text
+$$;
+
+-- Derecho a servicio médico en un día: afiliación propia, o ser beneficiario de quien la tiene, con las ocho
+-- semanas de conservación de derechos (Ley del Seguro Social, art. 109)
+CREATE FUNCTION fn_tiene_derecho(paciente integer, dia date) RETURNS boolean LANGUAGE sql STABLE AS $$
+SELECT EXISTS (SELECT 1 FROM afiliacion a
+                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia
+                  AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
+                  AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
+    OR EXISTS (SELECT 1 FROM beneficiario r JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
+                WHERE r.familiar_id = paciente AND (r.fecha_baja IS NULL OR r.fecha_baja >= dia)
+                  AND a.fecha_alta <= dia
+                  AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
+                  AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
+$$;
+
+-- Unidad médica donde trabaja un empleado (NULL si no tiene área asignada)
+CREATE FUNCTION fn_unidad_empleado(empleado integer) RETURNS integer LANGUAGE sql STABLE AS $$
+    SELECT a.unidad_medica_id FROM empleado e JOIN area_unidad a USING (area_unidad_id) WHERE e.empleado_id = empleado
+$$;
+
+-- ======================================== Organización
+CREATE FUNCTION fn_subdelegacion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF TG_TABLE_NAME = 'ooad' AND EXISTS (SELECT 1 FROM organizacion.umae WHERE organo_id = NEW.organo_id)
-       OR TG_TABLE_NAME = 'umae' AND EXISTS (SELECT 1 FROM organizacion.ooad WHERE organo_id = NEW.organo_id) THEN
-        PERFORM public.fn_rechazar(format('El órgano %s no puede ser OOAD y UMAE a la vez', NEW.organo_id));
+    IF (SELECT tipo FROM organo_desconcentrado WHERE organo_id = NEW.ooad_id) <> 'OOAD' THEN
+        PERFORM fn_rechazar(format('La subdelegación depende de una delegación (OOAD); el órgano %s es una UMAE', NEW.ooad_id));
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_disjunto BEFORE INSERT OR UPDATE ON organizacion.ooad
-    FOR EACH ROW EXECUTE FUNCTION organizacion.fn_organo_disjunto();
-CREATE TRIGGER tg_disjunto BEFORE INSERT OR UPDATE ON organizacion.umae
-    FOR EACH ROW EXECUTE FUNCTION organizacion.fn_organo_disjunto();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON subdelegacion FOR EACH ROW EXECUTE FUNCTION fn_subdelegacion_validar();
 
--- ---------------------------------------------------------------- Derechohabiencia
--- Quien no está identificado (registro provisional de urgencias) no tiene que ser asegurado ni beneficiario
-CREATE FUNCTION derechohabiencia.fn_con_subtipo() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_cama_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM derechohabiencia.derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id AND identificado)
-       AND NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado WHERE derechohabiente_id = NEW.derechohabiente_id)
-       AND NOT EXISTS (SELECT 1 FROM derechohabiencia.beneficiario WHERE derechohabiente_id = NEW.derechohabiente_id) THEN
-        PERFORM public.fn_rechazar(format('El derechohabiente %s debe ser asegurado o beneficiario', NEW.derechohabiente_id));
-    END IF;
-    RETURN NULL;
-END $$;
-CREATE CONSTRAINT TRIGGER tg_total AFTER INSERT ON derechohabiencia.derechohabiente
-    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION derechohabiencia.fn_con_subtipo();
-
-CREATE FUNCTION derechohabiencia.fn_modalidad_permite() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE vigentes integer; permiten integer;
-BEGIN
-    SELECT count(*), count(*) FILTER (WHERE m.permite_beneficiarios) INTO vigentes, permiten
-      FROM afiliacion.afiliacion a JOIN afiliacion.modalidad m USING (modalidad_id)
-     WHERE a.asegurado_id = NEW.asegurado_id AND a.fecha_baja IS NULL;
-    IF vigentes > 0 AND permiten = 0 AND NEW.fecha_fin_vigencia IS NULL THEN
-        PERFORM public.fn_rechazar(format('La modalidad del asegurado %s no permite beneficiarios', NEW.asegurado_id));
+    IF NOT (SELECT m.admite_camas FROM area_unidad a JOIN area_medica m USING (area_medica_id)
+             WHERE a.area_unidad_id = NEW.area_unidad_id) THEN
+        PERFORM fn_rechazar(format('El área %s no admite camas', NEW.area_unidad_id));
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_modalidad BEFORE INSERT OR UPDATE ON derechohabiencia.registro_beneficiario
-    FOR EACH ROW EXECUTE FUNCTION derechohabiencia.fn_modalidad_permite();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON cama FOR EACH ROW EXECUTE FUNCTION fn_cama_validar();
 
--- ---------------------------------------------------------------- Consulta y urgencias
-CREATE FUNCTION consulta.fn_cita() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_estudio_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NEW.empleado_id IS NOT NULL AND NOT personal.fn_es_medico(NEW.empleado_id) THEN
-        PERFORM public.fn_rechazar('La cita solo la atiende un médico');
-    END IF;
-    IF NEW.consultorio_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM organizacion.consultorio
-            WHERE consultorio_id = NEW.consultorio_id AND area_unidad_id = NEW.area_unidad_id) THEN
-        PERFORM public.fn_rechazar('El consultorio no pertenece al área de la cita');
-    END IF;
-    IF NEW.tipo <> 'urgencia' AND EXISTS (SELECT 1 FROM consulta.urgencia WHERE cita_id = NEW.cita_id) THEN
-        PERFORM public.fn_rechazar('La cita tiene una urgencia registrada; no puede cambiar de tipo');
+    IF (SELECT categoria FROM area_medica WHERE area_medica_id = NEW.area_medica_id) NOT IN ('laboratorio', 'gabinete') THEN
+        PERFORM fn_rechazar(format('El estudio «%s» debe ser de un área de laboratorio o de gabinete', NEW.nombre));
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_valida BEFORE INSERT OR UPDATE ON consulta.cita
-    FOR EACH ROW EXECUTE FUNCTION consulta.fn_cita();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON estudio FOR EACH ROW EXECUTE FUNCTION fn_estudio_validar();
 
-CREATE FUNCTION consulta.fn_urgencia() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE c consulta.cita;
+-- ======================================== Derechohabiencia
+CREATE FUNCTION fn_derechohabiente_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    SELECT * INTO c FROM consulta.cita WHERE cita_id = NEW.cita_id;
-    IF c.tipo <> 'urgencia' THEN
-        PERFORM public.fn_rechazar(format('La cita %s no es de tipo urgencia', NEW.cita_id));
+    -- agregado médico: número, sexo (M/F), año de nacimiento y tipo de asegurado o parentesco
+    IF NEW.agregado_medico !~ '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO|CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'
+       OR substr(NEW.agregado_medico, 2, 1) <> (CASE NEW.sexo WHEN 'H' THEN 'M' ELSE 'F' END)
+       OR substr(NEW.agregado_medico, 3, 4) <> to_char(NEW.fecha_nacimiento, 'YYYY') THEN
+        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo o al año de nacimiento', NEW.agregado_medico));
     END IF;
-    IF NEW.fecha_hora_egreso < c.fecha_hora THEN
-        PERFORM public.fn_rechazar('El egreso de urgencias es anterior a la cita');
+    IF TG_OP = 'UPDATE' AND NEW.fecha_defuncion IS NOT NULL AND NEW.fecha_defuncion IS DISTINCT FROM OLD.fecha_defuncion THEN
+        IF EXISTS (SELECT 1 FROM cita c WHERE c.derechohabiente_id = NEW.derechohabiente_id
+                      AND c.estatus <> 'programada' AND c.fecha_hora::date > NEW.fecha_defuncion)
+           OR EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
+                       WHERE c.derechohabiente_id = NEW.derechohabiente_id AND i.fecha_inicio > NEW.fecha_defuncion) THEN
+            PERFORM fn_rechazar(format('La persona %s tiene atenciones o incapacidades posteriores al %s',
+                                       NEW.derechohabiente_id, NEW.fecha_defuncion));
+        END IF;
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_valida BEFORE INSERT OR UPDATE ON consulta.urgencia
-    FOR EACH ROW EXECUTE FUNCTION consulta.fn_urgencia();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON derechohabiente FOR EACH ROW EXECUTE FUNCTION fn_derechohabiente_validar();
 
--- ---------------------------------------------------------------- Farmacia
-CREATE FUNCTION farmacia.fn_surte_lo_que_almacena() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE r integer := NEW.receta_id;
+-- Alta: se abre su expediente (NOM-004: uno por persona). Defunción: se cierra lo que seguía abierto a su nombre.
+CREATE FUNCTION fn_derechohabiente_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE muerte date := NEW.fecha_defuncion;
 BEGIN
-    IF EXISTS (SELECT 1 FROM farmacia.receta x JOIN farmacia.detalle_receta d USING (receta_id)
-                WHERE x.receta_id = r AND x.farmacia_id IS NOT NULL
-                  AND NOT EXISTS (SELECT 1 FROM farmacia.almacena a
-                                   WHERE a.farmacia_id = x.farmacia_id AND a.medicamento_id = d.medicamento_id)) THEN
-        PERFORM public.fn_rechazar(format('La farmacia no almacena todos los medicamentos de la receta %s', r));
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_almacena AFTER INSERT OR UPDATE ON farmacia.receta
-    FOR EACH ROW EXECUTE FUNCTION farmacia.fn_surte_lo_que_almacena();
-CREATE TRIGGER tg_almacena AFTER INSERT OR UPDATE ON farmacia.detalle_receta
-    FOR EACH ROW EXECUTE FUNCTION farmacia.fn_surte_lo_que_almacena();
-
--- ---------------------------------------------------------------- Laboratorio y gabinete
-CREATE FUNCTION laboratorio.fn_estudio_area() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF (SELECT categoria FROM organizacion.area_medica WHERE area_medica_id = NEW.area_medica_id) <> NEW.tipo THEN
-        PERFORM public.fn_rechazar(format('El tipo del estudio %s no coincide con la categoría de su área', NEW.nombre));
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_area BEFORE INSERT OR UPDATE ON laboratorio.estudio
-    FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_estudio_area();
-
-CREATE FUNCTION laboratorio.fn_solicitud_area() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF (SELECT m.categoria FROM organizacion.area_unidad a JOIN organizacion.area_medica m USING (area_medica_id)
-         WHERE a.area_unidad_id = NEW.area_unidad_id) <> NEW.tipo_solicitud THEN
-        PERFORM public.fn_rechazar('El área que recibe no es de la categoría de la solicitud');
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_area BEFORE INSERT OR UPDATE ON laboratorio.solicitud_estudio
-    FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_solicitud_area();
-
-CREATE FUNCTION laboratorio.fn_detalle_solicitud() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE e laboratorio.estudio; tipo_s text; destino organizacion.area_unidad; unidad_recibe integer;
-BEGIN
-    SELECT * INTO e FROM laboratorio.estudio WHERE estudio_id = NEW.estudio_id;
-    SELECT s.tipo_solicitud, a.unidad_medica_id INTO tipo_s, unidad_recibe
-      FROM laboratorio.solicitud_estudio s JOIN organizacion.area_unidad a USING (area_unidad_id)
-     WHERE s.solicitud_estudio_id = NEW.solicitud_estudio_id;
-    SELECT * INTO destino FROM organizacion.area_unidad WHERE area_unidad_id = NEW.area_unidad_id;
-    IF e.tipo <> tipo_s THEN
-        PERFORM public.fn_rechazar('El tipo del estudio no coincide con el de la solicitud');
-    END IF;
-    IF destino.area_medica_id <> e.area_medica_id THEN
-        PERFORM public.fn_rechazar('El área que procesa no realiza ese estudio');
-    END IF;
-    IF destino.unidad_medica_id <> unidad_recibe THEN
-        PERFORM public.fn_rechazar('El área que procesa debe ser de la unidad que recibió la solicitud');
-    END IF;
-    IF NEW.empleado_libera_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM personal.empleado
-            WHERE empleado_id = NEW.empleado_libera_id AND puesto IN ('laboratorista', 'tecnico_radiologo', 'quimico')) THEN
-        PERFORM public.fn_rechazar('Libera un laboratorista, técnico radiólogo o químico');
-    END IF;
-    IF NEW.empleado_realiza_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM personal.empleado
-            WHERE empleado_id = NEW.empleado_realiza_id AND puesto IN ('laboratorista', 'tecnico_radiologo', 'quimico')) THEN
-        PERFORM public.fn_rechazar('Realiza el estudio un laboratorista, técnico radiólogo o químico');
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_valida BEFORE INSERT OR UPDATE ON laboratorio.detalle_solicitud
-    FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_detalle_solicitud();
-
-CREATE FUNCTION laboratorio.fn_detalle_subtipo() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE esperado text := CASE TG_TABLE_NAME WHEN 'detalle_laboratorio' THEN 'laboratorio' ELSE 'gabinete' END;
-BEGIN
-    IF (SELECT e.tipo FROM laboratorio.detalle_solicitud d JOIN laboratorio.estudio e USING (estudio_id)
-         WHERE d.detalle_solicitud_id = NEW.detalle_solicitud_id) <> esperado THEN
-        PERFORM public.fn_rechazar(format('El detalle %s no corresponde a un estudio de %s', NEW.detalle_solicitud_id, esperado));
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_subtipo BEFORE INSERT OR UPDATE ON laboratorio.detalle_laboratorio
-    FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_detalle_subtipo();
-CREATE TRIGGER tg_subtipo BEFORE INSERT OR UPDATE ON laboratorio.detalle_gabinete
-    FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_detalle_subtipo();
-
-CREATE FUNCTION laboratorio.fn_detalle_total() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF EXISTS (SELECT 1 FROM laboratorio.detalle_solicitud WHERE detalle_solicitud_id = NEW.detalle_solicitud_id)
-       AND NOT EXISTS (SELECT 1 FROM laboratorio.detalle_laboratorio WHERE detalle_solicitud_id = NEW.detalle_solicitud_id)
-       AND NOT EXISTS (SELECT 1 FROM laboratorio.detalle_gabinete WHERE detalle_solicitud_id = NEW.detalle_solicitud_id) THEN
-        PERFORM public.fn_rechazar(format('El detalle %s no tiene subtipo', NEW.detalle_solicitud_id));
-    END IF;
-    RETURN NULL;
-END $$;
-CREATE CONSTRAINT TRIGGER tg_total AFTER INSERT ON laboratorio.detalle_solicitud
-    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_detalle_total();
-
-CREATE FUNCTION laboratorio.fn_resultado_estudio() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF (SELECT estudio_id FROM laboratorio.detalle_solicitud WHERE detalle_solicitud_id = NEW.detalle_solicitud_id)
-       <> (SELECT estudio_id FROM laboratorio.detalle_estudio WHERE detalle_estudio_id = NEW.detalle_estudio_id) THEN
-        PERFORM public.fn_rechazar('El parámetro del resultado no pertenece al estudio solicitado');
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_estudio BEFORE INSERT OR UPDATE ON laboratorio.resultado
-    FOR EACH ROW EXECUTE FUNCTION laboratorio.fn_resultado_estudio();
-
--- ---------------------------------------------------------------- Hospitalización
-CREATE FUNCTION hospitalizacion.fn_ingreso_total() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE paciente integer;
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM hospitalizacion.ingreso WHERE ingreso_id = NEW.ingreso_id) THEN
+    IF fn_en_carga() THEN
         RETURN NULL;
     END IF;
-    SELECT derechohabiente_id INTO paciente FROM consulta.cita WHERE cita_id = NEW.cita_id;
-    IF (SELECT count(*) FROM consulta.cita c JOIN hospitalizacion.ingreso i USING (cita_id)
-         WHERE c.derechohabiente_id = paciente
-           AND NOT EXISTS (SELECT 1 FROM hospitalizacion.egreso e WHERE e.ingreso_id = i.ingreso_id)) > 1 THEN
-        PERFORM public.fn_rechazar(format('El derechohabiente %s ya tiene un ingreso sin egreso', paciente));
-    END IF;
-    IF NOT EXISTS (SELECT 1 FROM hospitalizacion.asigna WHERE ingreso_id = NEW.ingreso_id) THEN
-        PERFORM public.fn_rechazar(format('El ingreso %s no tiene cama asignada', NEW.ingreso_id));
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO expediente (derechohabiente_id, fecha_apertura)
+        VALUES (NEW.derechohabiente_id, LEAST(NEW.fecha_alta, CURRENT_DATE));
+    ELSIF muerte IS NOT NULL AND muerte IS DISTINCT FROM OLD.fecha_defuncion THEN
+        DELETE FROM cita
+         WHERE derechohabiente_id = NEW.derechohabiente_id AND estatus = 'programada' AND fecha_hora::date > muerte;
+        UPDATE afiliacion SET fecha_baja = muerte
+         WHERE derechohabiente_id = NEW.derechohabiente_id AND coalesce(fecha_baja, 'infinity') > muerte;
+        UPDATE beneficiario SET fecha_baja = muerte
+         WHERE NEW.derechohabiente_id IN (titular_id, familiar_id) AND coalesce(fecha_baja, 'infinity') > muerte;
+        UPDATE adscripcion SET fecha_fin = muerte
+         WHERE derechohabiente_id = NEW.derechohabiente_id AND coalesce(fecha_fin, 'infinity') > muerte;
     END IF;
     RETURN NULL;
 END $$;
-CREATE CONSTRAINT TRIGGER tg_total AFTER INSERT OR UPDATE ON hospitalizacion.ingreso
-    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION hospitalizacion.fn_ingreso_total();
+CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF fecha_defuncion ON derechohabiente
+    FOR EACH ROW EXECUTE FUNCTION fn_derechohabiente_automatico();
 
-CREATE FUNCTION hospitalizacion.fn_egreso_fecha() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_beneficiario_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE b derechohabiente; t derechohabiente; baja date := coalesce(NEW.fecha_baja, 'infinity');
 BEGIN
-    IF NEW.fecha_hora < (SELECT fecha_hora_ingreso FROM hospitalizacion.ingreso WHERE ingreso_id = NEW.ingreso_id) THEN
-        PERFORM public.fn_rechazar('El egreso es anterior al ingreso');
+    SELECT * INTO b FROM derechohabiente WHERE derechohabiente_id = NEW.familiar_id;
+    SELECT * INTO t FROM derechohabiente WHERE derechohabiente_id = NEW.titular_id;
+    -- parentesco: hijos al menos 12 años menores; HIJO hasta los 16, HEST de 16 a 25; padres 12 años mayores y del
+    -- sexo que dice el parentesco; parejas mayores de edad
+    IF (NEW.parentesco IN ('HIJO', 'HEST', 'HINC') AND b.fecha_nacimiento < t.fecha_nacimiento + INTERVAL '12 years')
+       OR (NEW.parentesco = 'HIJO' AND baja >= b.fecha_nacimiento + INTERVAL '16 years')
+       OR (NEW.parentesco = 'HEST' AND (baja < b.fecha_nacimiento + INTERVAL '16 years'
+                                        OR baja > b.fecha_nacimiento + INTERVAL '25 years'))
+       OR (NEW.parentesco IN ('PADR', 'MADR') AND (b.fecha_nacimiento > t.fecha_nacimiento - INTERVAL '12 years'
+                                                   OR b.sexo <> CASE NEW.parentesco WHEN 'PADR' THEN 'H' ELSE 'M' END))
+       OR (NEW.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > CURRENT_DATE - INTERVAL '18 years') THEN
+        PERFORM fn_rechazar(format('El parentesco %s no corresponde a la edad o al sexo del beneficiario %s',
+                                   NEW.parentesco, NEW.familiar_id));
+    END IF;
+    IF NEW.fecha_baja IS NULL
+       AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = NEW.titular_id AND a.fecha_baja IS NULL)
+       AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
+                        WHERE a.derechohabiente_id = NEW.titular_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios) THEN
+        PERFORM fn_rechazar(format('La modalidad del titular %s no admite beneficiarios', NEW.titular_id));
+    END IF;
+    IF baja > LEAST(b.fecha_defuncion, t.fecha_defuncion) THEN
+        PERFORM fn_rechazar('El beneficiario sigue vigente después de la defunción del titular o del familiar');
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_fecha BEFORE INSERT OR UPDATE ON hospitalizacion.egreso
-    FOR EACH ROW EXECUTE FUNCTION hospitalizacion.fn_egreso_fecha();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON beneficiario FOR EACH ROW EXECUTE FUNCTION fn_beneficiario_validar();
 
-CREATE FUNCTION hospitalizacion.fn_cama_area() RETURNS trigger LANGUAGE plpgsql AS $$
+-- Cambio de consultorio: la adscripción nueva cierra la vigente el día anterior
+CREATE FUNCTION fn_adscripcion_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NOT (SELECT m.admite_camas FROM organizacion.area_unidad a JOIN organizacion.area_medica m USING (area_medica_id)
-             WHERE a.area_unidad_id = NEW.area_unidad_id) THEN
-        PERFORM public.fn_rechazar(format('El área %s no admite camas', NEW.area_unidad_id));
+    IF NOT fn_en_carga() AND NEW.fecha_fin IS NULL THEN
+        UPDATE adscripcion SET fecha_fin = NEW.fecha_inicio - 1
+         WHERE derechohabiente_id = NEW.derechohabiente_id AND fecha_fin IS NULL AND fecha_inicio < NEW.fecha_inicio;
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_area BEFORE INSERT OR UPDATE ON hospitalizacion.cama
-    FOR EACH ROW EXECUTE FUNCTION hospitalizacion.fn_cama_area();
+CREATE TRIGGER tg_automatico BEFORE INSERT ON adscripcion FOR EACH ROW EXECUTE FUNCTION fn_adscripcion_automatico();
 
-CREATE FUNCTION hospitalizacion.fn_asigna_censable() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_adscripcion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NOT (SELECT censable FROM hospitalizacion.cama WHERE cama_id = NEW.cama_id) THEN
-        PERFORM public.fn_rechazar(format('La cama %s no es censable', NEW.cama_id));
+    IF EXISTS (SELECT 1 FROM adscripcion a
+                WHERE a.derechohabiente_id = NEW.derechohabiente_id AND a.adscripcion_id <> NEW.adscripcion_id
+                  AND a.fecha_inicio <= coalesce(NEW.fecha_fin, 'infinity')
+                  AND NEW.fecha_inicio <= coalesce(a.fecha_fin, 'infinity')) THEN
+        PERFORM fn_rechazar(format('El derechohabiente %s ya tiene una adscripción en ese periodo', NEW.derechohabiente_id));
+    END IF;
+    IF coalesce(NEW.fecha_fin, 'infinity') > (SELECT fecha_defuncion FROM derechohabiente
+                                               WHERE derechohabiente_id = NEW.derechohabiente_id) THEN
+        PERFORM fn_rechazar('La adscripción sigue vigente después de la defunción');
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_censable BEFORE INSERT OR UPDATE ON hospitalizacion.asigna
-    FOR EACH ROW EXECUTE FUNCTION hospitalizacion.fn_asigna_censable();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON adscripcion FOR EACH ROW EXECUTE FUNCTION fn_adscripcion_validar();
 
-CREATE FUNCTION hospitalizacion.fn_trata_medico() RETURNS trigger LANGUAGE plpgsql AS $$
+-- ======================================== Afiliación
+CREATE FUNCTION fn_registro_patronal_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NOT personal.fn_es_medico(NEW.empleado_id) THEN
-        PERFORM public.fn_rechazar('Solo un médico puede tratar un ingreso');
+    IF NEW.estatus <> 'vigente'
+       AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.registro_patronal_id = NEW.registro_patronal_id AND a.fecha_baja IS NULL) THEN
+        PERFORM fn_rechazar(format('El registro patronal %s tiene afiliaciones vigentes: primero se dan de baja', NEW.numero_registro));
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_medico BEFORE INSERT OR UPDATE ON hospitalizacion.medico_trata
-    FOR EACH ROW EXECUTE FUNCTION hospitalizacion.fn_trata_medico();
+CREATE TRIGGER tg_validar BEFORE UPDATE OF estatus ON registro_patronal FOR EACH ROW EXECUTE FUNCTION fn_registro_patronal_validar();
 
--- ---------------------------------------------------------------- Expediente clínico
-CREATE FUNCTION expediente.fn_nota_medico() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_afiliacion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p derechohabiente;
 BEGIN
-    IF NOT personal.fn_es_medico(NEW.empleado_id) THEN
-        PERFORM public.fn_rechazar('La nota médica la redacta un médico');
+    SELECT * INTO p FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id;
+    IF NEW.fecha_alta < p.fecha_nacimiento + INTERVAL '15 years' THEN
+        PERFORM fn_rechazar('Afiliación antes de los 15 años del asegurado');
+    END IF;
+    IF NEW.fecha_baja IS NULL
+       AND (SELECT estatus FROM registro_patronal WHERE registro_patronal_id = NEW.registro_patronal_id) <> 'vigente' THEN
+        PERFORM fn_rechazar(format('El registro patronal %s no está vigente', NEW.registro_patronal_id));
+    END IF;
+    IF coalesce(NEW.fecha_baja, 'infinity') > p.fecha_defuncion THEN
+        PERFORM fn_rechazar('La afiliación sigue vigente después de la defunción');
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_medico BEFORE INSERT OR UPDATE ON expediente.nota_medica
-    FOR EACH ROW EXECUTE FUNCTION expediente.fn_nota_medico();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON afiliacion FOR EACH ROW EXECUTE FUNCTION fn_afiliacion_validar();
 
-CREATE FUNCTION expediente.fn_nota_subtipo() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE esperado text; ctx text; paciente integer; otra boolean;
+-- ======================================== Consulta y urgencias
+CREATE FUNCTION fn_cita_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE p derechohabiente; unidad integer; puesto text;
 BEGIN
-    IF TG_TABLE_NAME = 'nota_consulta' THEN
-        esperado := 'consulta';
-        otra := EXISTS (SELECT 1 FROM expediente.nota_urgencia WHERE nota_medica_id = NEW.nota_medica_id);
+    SELECT * INTO p FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id;
+    SELECT unidad_medica_id INTO unidad FROM area_unidad WHERE area_unidad_id = NEW.area_unidad_id;
+    -- ciclo de vida: programada → en_atencion → atendida; programada → cancelada | no_asistio
+    IF TG_OP = 'UPDATE' AND NEW.estatus <> OLD.estatus
+       AND NOT ((OLD.estatus = 'programada' AND NEW.estatus IN ('en_atencion', 'atendida', 'cancelada', 'no_asistio'))
+                OR (OLD.estatus = 'en_atencion' AND NEW.estatus = 'atendida')) THEN
+        PERFORM fn_rechazar(format('Una cita %s no puede pasar a %s', OLD.estatus, NEW.estatus));
+    END IF;
+    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_id IS NULL THEN
+        PERFORM fn_rechazar('Una cita en atención o atendida necesita al médico que la atiende');
+    END IF;
+    IF NEW.estatus IN ('en_atencion', 'atendida', 'no_asistio') AND NEW.fecha_hora > LOCALTIMESTAMP THEN
+        PERFORM fn_rechazar('Una cita futura no puede estar en atención, atendida ni con inasistencia');
+    END IF;
+    IF NEW.empleado_id IS NOT NULL THEN
+        SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
+        IF puesto <> 'medico' THEN
+            PERFORM fn_rechazar(format('La cita la atiende un médico: el empleado %s es %s', NEW.empleado_id, puesto));
+        END IF;
+        IF fn_unidad_empleado(NEW.empleado_id) <> unidad THEN
+            PERFORM fn_rechazar(format('El médico %s trabaja en otra unidad médica', NEW.empleado_id));
+        END IF;
+    END IF;
+    IF NEW.fecha_hora::date < p.fecha_nacimiento OR NEW.fecha_hora::date > p.fecha_defuncion THEN
+        PERFORM fn_rechazar('La cita es anterior al nacimiento o posterior a la defunción del paciente');
+    END IF;
+    IF TG_OP = 'INSERT' OR NEW.fecha_hora <> OLD.fecha_hora OR NEW.derechohabiente_id <> OLD.derechohabiente_id
+       OR NEW.empleado_id IS DISTINCT FROM OLD.empleado_id THEN
+        IF NOT fn_tiene_derecho(NEW.derechohabiente_id, NEW.fecha_hora::date) THEN
+            PERFORM fn_rechazar(format('El derechohabiente %s no tiene derecho a servicio médico el %s',
+                                       NEW.derechohabiente_id, NEW.fecha_hora::date));
+        END IF;
+        IF EXISTS (SELECT 1 FROM cita c WHERE c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora
+                      AND (c.derechohabiente_id = NEW.derechohabiente_id OR c.empleado_id = NEW.empleado_id)) THEN
+            PERFORM fn_rechazar(format('El paciente o el médico ya tiene otra cita el %s', NEW.fecha_hora));
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON cita FOR EACH ROW EXECUTE FUNCTION fn_cita_validar();
+
+-- Una cita de urgencias trae su registro de urgencia; una cita que empieza a atenderse trae su nota médica
+CREATE FUNCTION fn_cita_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE categoria text;
+BEGIN
+    IF fn_en_carga() THEN
+        RETURN NULL;
+    END IF;
+    SELECT m.categoria INTO categoria
+      FROM area_unidad a JOIN area_medica m USING (area_medica_id) WHERE a.area_unidad_id = NEW.area_unidad_id;
+    IF TG_OP = 'INSERT' AND categoria = 'urgencias' THEN
+        INSERT INTO urgencia (cita_id) VALUES (NEW.cita_id);
+    END IF;
+    IF NEW.estatus IN ('en_atencion', 'atendida')
+       AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = NEW.cita_id) THEN
+        INSERT INTO nota_medica (cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
+        VALUES (NEW.cita_id, NEW.empleado_id,
+                CASE WHEN categoria = 'urgencias' THEN 'inicial'
+                     WHEN NOT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c USING (cita_id)
+                                       WHERE c.derechohabiente_id = NEW.derechohabiente_id) THEN 'historia_clinica'
+                     ELSE 'evolucion' END,
+                NEW.fecha_hora, NEW.motivo, fn_diagnostico_pendiente());
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF estatus ON cita FOR EACH ROW EXECUTE FUNCTION fn_cita_automatico();
+
+-- Diferido (al COMMIT): lo que una cita debe tener cuando termina la transacción
+CREATE FUNCTION fn_cita_cierre() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE c record; u urgencia;
+BEGIN
+    IF fn_en_carga() THEN
+        RETURN NULL;
+    END IF;
+    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    IF NOT FOUND THEN
+        RETURN NULL;                                                    -- se borró en la misma transacción
+    END IF;
+    IF c.estatus IN ('en_atencion', 'atendida') AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id) THEN
+        PERFORM fn_rechazar(format('La cita %s está %s y no tiene nota médica', c.cita_id, c.estatus));
+    END IF;
+    IF c.estatus = 'atendida'
+       AND EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id AND n.diagnostico = fn_diagnostico_pendiente()) THEN
+        PERFORM fn_rechazar(format('La cita %s quedó atendida con su nota médica sin diagnóstico', c.cita_id));
+    END IF;
+    IF c.tipo = 'urgencia' THEN
+        SELECT * INTO u FROM urgencia WHERE cita_id = c.cita_id;
+        IF NOT FOUND THEN
+            PERFORM fn_rechazar(format('La cita de urgencias %s no tiene su registro de urgencia', c.cita_id));
+        END IF;
+        IF (u.fecha_hora_egreso IS NULL) <> (c.estatus = 'en_atencion') THEN
+            PERFORM fn_rechazar(format('Urgencia %s: sigue en atención mientras no tenga egreso, y queda atendida al tenerlo',
+                                       c.cita_id));
+        END IF;
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE CONSTRAINT TRIGGER tg_cierre AFTER INSERT OR UPDATE ON cita
+    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fn_cita_cierre();
+
+CREATE FUNCTION fn_urgencia_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE c record; muerte date;
+BEGIN
+    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    IF c.tipo <> 'urgencia' THEN
+        PERFORM fn_rechazar(format('La cita %s no es de un área de urgencias', NEW.cita_id));
+    END IF;
+    IF NEW.fecha_hora_egreso < c.fecha_hora THEN
+        PERFORM fn_rechazar('El egreso de urgencias es anterior a la cita');
+    END IF;
+    IF (NEW.fecha_hora_egreso IS NULL) <> (NEW.destino IS NULL) THEN
+        PERFORM fn_rechazar('El egreso de urgencias y su destino se registran juntos');
+    END IF;
+    SELECT fecha_defuncion INTO muerte FROM derechohabiente WHERE derechohabiente_id = c.derechohabiente_id;
+    IF NEW.destino = 'defuncion' AND muerte <> NEW.fecha_hora_egreso::date THEN
+        PERFORM fn_rechazar(format('La persona ya tiene registrada otra fecha de defunción (%s)', muerte));
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON urgencia FOR EACH ROW EXECUTE FUNCTION fn_urgencia_validar();
+
+-- Al registrar el egreso de urgencias la cita queda atendida; si el destino es defunción, se registra en la persona
+CREATE FUNCTION fn_urgencia_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF fn_en_carga() THEN
+        RETURN NULL;
+    END IF;
+    IF NEW.fecha_hora_egreso IS NOT NULL AND OLD.fecha_hora_egreso IS NULL THEN
+        UPDATE cita SET estatus = 'atendida' WHERE cita_id = NEW.cita_id AND estatus = 'en_atencion';
+    END IF;
+    IF NEW.destino = 'defuncion' THEN
+        UPDATE derechohabiente SET fecha_defuncion = NEW.fecha_hora_egreso::date
+         WHERE derechohabiente_id = (SELECT derechohabiente_id FROM cita WHERE cita_id = NEW.cita_id)
+           AND fecha_defuncion IS NULL;
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE TRIGGER tg_automatico AFTER UPDATE ON urgencia FOR EACH ROW EXECUTE FUNCTION fn_urgencia_automatico();
+
+CREATE FUNCTION fn_triage_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.fecha_hora_inicio < (SELECT fecha_hora FROM cita WHERE cita_id = NEW.cita_id)
+       OR NEW.fecha_hora_inicio > (SELECT fecha_hora_egreso FROM urgencia WHERE cita_id = NEW.cita_id) THEN
+        PERFORM fn_rechazar('El triage queda fuera del periodo de la urgencia');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON triage FOR EACH ROW EXECUTE FUNCTION fn_triage_validar();
+
+-- ======================================== Expediente clínico
+CREATE FUNCTION fn_expediente_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        PERFORM fn_rechazar('El expediente clínico no se borra (NOM-004: se conserva al menos cinco años)');
+    END IF;
+    IF NEW.fecha_apertura < (SELECT fecha_nacimiento FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id) THEN
+        PERFORM fn_rechazar('El expediente no puede abrirse antes del nacimiento');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE OR DELETE ON expediente FOR EACH ROW EXECUTE FUNCTION fn_expediente_validar();
+
+CREATE FUNCTION fn_nota_medica_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE c record; puesto text;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        PERFORM fn_rechazar('Una nota médica no se borra: se corrige con otra nota (NOM-004)');
+    END IF;
+    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
+    IF puesto <> 'medico' THEN
+        PERFORM fn_rechazar(format('La nota médica la firma un médico: el empleado %s es %s', NEW.empleado_id, puesto));
+    END IF;
+    IF c.estatus NOT IN ('en_atencion', 'atendida') THEN
+        PERFORM fn_rechazar(format('La cita %s está %s: solo una cita en atención o atendida lleva nota', c.cita_id, c.estatus));
+    END IF;
+    IF NEW.fecha_hora < c.fecha_hora THEN
+        PERFORM fn_rechazar('La nota médica es anterior a su cita');
+    END IF;
+    IF c.tipo <> 'urgencia' THEN
+        IF NEW.fecha_hora::date <> c.fecha_hora::date THEN
+            PERFORM fn_rechazar('La nota de consulta se escribe el día de la cita');
+        END IF;
+        IF NEW.empleado_id IS DISTINCT FROM c.empleado_id THEN
+            PERFORM fn_rechazar('La nota de consulta la firma el médico que atendió la cita');
+        END IF;
+        IF NEW.tipo IN ('choque_reanimacion', 'observacion', 'egreso') THEN
+            PERFORM fn_rechazar(format('El tipo de nota %s es solo de urgencias', NEW.tipo));
+        END IF;
     ELSE
-        esperado := 'urgencias';
-        otra := EXISTS (SELECT 1 FROM expediente.nota_consulta WHERE nota_medica_id = NEW.nota_medica_id);
+        IF fn_unidad_empleado(NEW.empleado_id) <> c.unidad_medica_id THEN
+            PERFORM fn_rechazar('La nota de urgencias la firma un médico de la misma unidad');
+        END IF;
+        IF NEW.tipo NOT IN ('inicial', 'evolucion', 'referencia_traslado', 'choque_reanimacion', 'observacion', 'egreso') THEN
+            PERFORM fn_rechazar(format('El tipo de nota %s no es de urgencias', NEW.tipo));
+        END IF;
+        IF NEW.fecha_hora > (SELECT fecha_hora_egreso FROM urgencia WHERE cita_id = NEW.cita_id) THEN
+            PERFORM fn_rechazar('La nota de urgencias es posterior al egreso de urgencias');
+        END IF;
     END IF;
-    SELECT t.contexto, e.derechohabiente_id INTO ctx, paciente
-      FROM expediente.nota_medica n JOIN expediente.tipo_nota t USING (tipo_nota_id)
-      JOIN expediente.expediente e USING (expediente_id)
-     WHERE n.nota_medica_id = NEW.nota_medica_id;
-    IF otra THEN
-        PERFORM public.fn_rechazar(format('La nota %s ya tiene otro subtipo', NEW.nota_medica_id));
-    END IF;
-    IF ctx <> esperado THEN
-        PERFORM public.fn_rechazar(format('El tipo de nota es de contexto %s', ctx));
-    END IF;
-    IF (SELECT derechohabiente_id FROM consulta.cita WHERE cita_id = NEW.cita_id) <> paciente THEN
-        PERFORM public.fn_rechazar('El expediente de la nota no es del paciente de la cita');
+    IF TG_OP = 'UPDATE' AND NEW.diagnostico = fn_diagnostico_pendiente() AND c.estatus = 'atendida' THEN
+        PERFORM fn_rechazar('La nota de una cita atendida necesita diagnóstico');
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_subtipo BEFORE INSERT OR UPDATE ON expediente.nota_consulta
-    FOR EACH ROW EXECUTE FUNCTION expediente.fn_nota_subtipo();
-CREATE TRIGGER tg_subtipo BEFORE INSERT OR UPDATE ON expediente.nota_urgencia
-    FOR EACH ROW EXECUTE FUNCTION expediente.fn_nota_subtipo();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE OR DELETE ON nota_medica FOR EACH ROW EXECUTE FUNCTION fn_nota_medica_validar();
 
-CREATE FUNCTION expediente.fn_nota_total() RETURNS trigger LANGUAGE plpgsql AS $$
+-- Si la nota es anterior a la apertura del expediente, el expediente se abrió ese día
+CREATE FUNCTION fn_nota_medica_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM expediente.nota_medica WHERE nota_medica_id = NEW.nota_medica_id)
-       AND NOT EXISTS (SELECT 1 FROM expediente.nota_consulta WHERE nota_medica_id = NEW.nota_medica_id)
-       AND NOT EXISTS (SELECT 1 FROM expediente.nota_urgencia WHERE nota_medica_id = NEW.nota_medica_id) THEN
-        PERFORM public.fn_rechazar(format('La nota %s no es de consulta ni de urgencias', NEW.nota_medica_id));
+    IF NOT fn_en_carga() THEN
+        UPDATE expediente SET fecha_apertura = NEW.fecha_hora::date
+         WHERE derechohabiente_id = (SELECT derechohabiente_id FROM cita WHERE cita_id = NEW.cita_id)
+           AND fecha_apertura > NEW.fecha_hora::date;
     END IF;
     RETURN NULL;
 END $$;
-CREATE CONSTRAINT TRIGGER tg_total AFTER INSERT ON expediente.nota_medica
-    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION expediente.fn_nota_total();
+CREATE TRIGGER tg_automatico AFTER INSERT ON nota_medica FOR EACH ROW EXECUTE FUNCTION fn_nota_medica_automatico();
 
--- ---------------------------------------------------------------- Incapacidades
-CREATE FUNCTION incapacidad.fn_incapacidad() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_signos_vitales_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM consulta.cita c JOIN derechohabiencia.asegurado a USING (derechohabiente_id)
-                    WHERE c.cita_id = NEW.cita_id) THEN
-        PERFORM public.fn_rechazar('Solo se expide incapacidad a un asegurado');
-    END IF;
-    IF NEW.empleado_autoriza_id IS NOT NULL AND NOT personal.fn_es_medico(NEW.empleado_autoriza_id) THEN
-        PERFORM public.fn_rechazar('La incapacidad la autoriza un médico');
+    IF NEW.fecha_hora < (SELECT fecha_hora FROM cita WHERE cita_id = NEW.cita_id) THEN
+        PERFORM fn_rechazar('La toma de signos vitales es anterior a su cita');
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_valida BEFORE INSERT OR UPDATE ON incapacidad.incapacidad
-    FOR EACH ROW EXECUTE FUNCTION incapacidad.fn_incapacidad();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON signos_vitales FOR EACH ROW EXECUTE FUNCTION fn_signos_vitales_validar();
 
-CREATE FUNCTION incapacidad.fn_cubre_empleo() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE paciente integer; inicio date; a afiliacion.afiliacion;
+-- ======================================== Documentos de una cita: receta, solicitud de estudios, ingreso, incapacidad
+-- Se emiten en una cita en atención o atendida, y no antes de ella
+CREATE FUNCTION fn_documento_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE c cita; cuando timestamp;
 BEGIN
-    SELECT c.derechohabiente_id, i.fecha_inicio INTO paciente, inicio
-      FROM incapacidad.incapacidad i JOIN consulta.cita c USING (cita_id) WHERE i.incapacidad_id = NEW.incapacidad_id;
-    SELECT * INTO a FROM afiliacion.afiliacion WHERE afiliacion_id = NEW.afiliacion_id;
-    IF a.asegurado_id <> paciente THEN
-        PERFORM public.fn_rechazar('La afiliación no es del asegurado incapacitado');
+    SELECT * INTO c FROM cita WHERE cita_id = NEW.cita_id;
+    cuando := CASE TG_TABLE_NAME
+                  WHEN 'receta' THEN (to_jsonb(NEW) ->> 'fecha_expedicion')::timestamp
+                  WHEN 'solicitud_estudio' THEN (to_jsonb(NEW) ->> 'fecha_orden')::date + INTERVAL '1 day' - INTERVAL '1 second'
+                  WHEN 'ingreso' THEN (to_jsonb(NEW) ->> 'fecha_hora_ingreso')::timestamp
+                  ELSE (to_jsonb(NEW) ->> 'fecha_expedicion')::date + INTERVAL '1 day' - INTERVAL '1 second' END;
+    IF c.estatus NOT IN ('en_atencion', 'atendida') THEN
+        PERFORM fn_rechazar(format('La cita %s está %s: no puede emitir %s', c.cita_id, c.estatus, TG_TABLE_NAME));
     END IF;
-    IF inicio < a.fecha_inicio_vigencia OR inicio > a.fecha_baja OR inicio > a.fecha_fin_vigencia THEN
-        PERFORM public.fn_rechazar('La afiliación no está vigente al iniciar la incapacidad');
+    IF cuando < c.fecha_hora THEN
+        PERFORM fn_rechazar(format('%s anterior a su cita', initcap(replace(TG_TABLE_NAME, '_', ' '))));
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_propia BEFORE INSERT OR UPDATE ON incapacidad.cubre_empleo
-    FOR EACH ROW EXECUTE FUNCTION incapacidad.fn_cubre_empleo();
+CREATE TRIGGER tg_documento BEFORE INSERT OR UPDATE ON receta FOR EACH ROW EXECUTE FUNCTION fn_documento_validar();
+CREATE TRIGGER tg_documento BEFORE INSERT OR UPDATE ON solicitud_estudio FOR EACH ROW EXECUTE FUNCTION fn_documento_validar();
+CREATE TRIGGER tg_documento BEFORE INSERT OR UPDATE ON ingreso FOR EACH ROW EXECUTE FUNCTION fn_documento_validar();
+CREATE TRIGGER tg_documento BEFORE INSERT OR UPDATE ON incapacidad FOR EACH ROW EXECUTE FUNCTION fn_documento_validar();
 
-CREATE FUNCTION incapacidad.fn_incapacidad_total() RETURNS trigger LANGUAGE plpgsql AS $$
+-- ======================================== Farmacia
+-- Al entregar piezas, la receta queda surtida en ese momento
+CREATE FUNCTION fn_detalle_receta_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM incapacidad.incapacidad WHERE incapacidad_id = NEW.incapacidad_id)
-       AND NOT EXISTS (SELECT 1 FROM incapacidad.cubre_empleo WHERE incapacidad_id = NEW.incapacidad_id) THEN
-        PERFORM public.fn_rechazar(format('La incapacidad %s no cubre ningún empleo', NEW.incapacidad_id));
+    IF NOT fn_en_carga() AND NEW.cantidad_surtida > 0 THEN
+        UPDATE receta SET fecha_surtido = GREATEST(LOCALTIMESTAMP(0), fecha_expedicion)
+         WHERE receta_id = NEW.receta_id AND fecha_surtido IS NULL;
     END IF;
     RETURN NULL;
 END $$;
-CREATE CONSTRAINT TRIGGER tg_total AFTER INSERT ON incapacidad.incapacidad
-    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION incapacidad.fn_incapacidad_total();
+CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF cantidad_surtida ON detalle_receta
+    FOR EACH ROW EXECUTE FUNCTION fn_detalle_receta_automatico();
+
+-- ======================================== Laboratorio y gabinete
+-- El estatus de la solicitud sale de la admisión y del avance de sus estudios (salvo si se cancela)
+CREATE FUNCTION fn_solicitud_estudio_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE n bigint; realizados bigint; entregados bigint;
+BEGIN
+    SELECT count(*), count(fecha_hora_realizacion), count(fecha_hora_entrega) INTO n, realizados, entregados
+      FROM detalle_solicitud WHERE solicitud_estudio_id = NEW.solicitud_estudio_id;
+    IF NEW.estatus = 'cancelada' THEN
+        IF NEW.fecha_hora_admision IS NOT NULL OR realizados > 0 THEN
+            PERFORM fn_rechazar('Solo se cancela una solicitud que no se ha admitido');
+        END IF;
+    ELSIF NOT fn_en_carga() THEN
+        NEW.estatus := CASE WHEN NEW.fecha_hora_admision IS NULL THEN 'solicitada'
+                            WHEN realizados = 0 THEN 'recibida'
+                            WHEN entregados = n THEN 'completada'
+                            ELSE 'en_proceso' END;
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_automatico BEFORE INSERT OR UPDATE ON solicitud_estudio
+    FOR EACH ROW EXECUTE FUNCTION fn_solicitud_estudio_automatico();
+
+-- Realizar un estudio admite la solicitud si aún no lo estaba
+CREATE FUNCTION fn_detalle_solicitud_antes() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT fn_en_carga() AND NEW.fecha_hora_realizacion IS NOT NULL THEN
+        UPDATE solicitud_estudio SET fecha_hora_admision = NEW.fecha_hora_realizacion
+         WHERE solicitud_estudio_id = NEW.solicitud_estudio_id AND fecha_hora_admision IS NULL;
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_automatico BEFORE INSERT OR UPDATE ON detalle_solicitud
+    FOR EACH ROW EXECUTE FUNCTION fn_detalle_solicitud_antes();
+
+CREATE FUNCTION fn_detalle_solicitud_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE categoria text;
+BEGIN
+    IF (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_realiza_id) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico')
+       OR (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_libera_id) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico') THEN
+        PERFORM fn_rechazar('Un estudio lo realizan y liberan laboratoristas, técnicos radiólogos o químicos');
+    END IF;
+    IF fn_unidad_empleado(NEW.empleado_realiza_id) <> fn_unidad_empleado(NEW.empleado_libera_id) THEN
+        PERFORM fn_rechazar('Quien realiza y quien libera un estudio trabajan en la misma unidad');
+    END IF;
+    IF NEW.fecha_hora_realizacion < (SELECT fecha_hora_admision FROM solicitud_estudio
+                                      WHERE solicitud_estudio_id = NEW.solicitud_estudio_id) THEN
+        PERFORM fn_rechazar('El estudio se realizó antes de admitir la solicitud');
+    END IF;
+    SELECT m.categoria INTO categoria FROM estudio e JOIN area_medica m USING (area_medica_id) WHERE e.estudio_id = NEW.estudio_id;
+    IF (categoria = 'gabinete' AND (NEW.fecha_hora_liberacion IS NULL) <> (NEW.interpretacion IS NULL))
+       OR (categoria <> 'gabinete' AND (NEW.interpretacion IS NOT NULL OR NEW.archivo IS NOT NULL)) THEN
+        PERFORM fn_rechazar('Un estudio de gabinete se libera con su interpretación; uno de laboratorio no la lleva');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON detalle_solicitud FOR EACH ROW EXECUTE FUNCTION fn_detalle_solicitud_validar();
+
+CREATE FUNCTION fn_detalle_solicitud_despues() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT fn_en_carga() THEN
+        UPDATE solicitud_estudio SET estatus = estatus             -- vuelve a calcular el estatus
+         WHERE solicitud_estudio_id = coalesce(NEW.solicitud_estudio_id, OLD.solicitud_estudio_id);
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE TRIGGER tg_estatus AFTER INSERT OR UPDATE OR DELETE ON detalle_solicitud
+    FOR EACH ROW EXECUTE FUNCTION fn_detalle_solicitud_despues();
+
+CREATE FUNCTION fn_resultado_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM detalle_solicitud d JOIN detalle_estudio e ON e.estudio_id = d.estudio_id
+                    WHERE d.detalle_solicitud_id = NEW.detalle_solicitud_id AND e.parametro_id = NEW.parametro_id) THEN
+        PERFORM fn_rechazar('El parámetro del resultado no pertenece al estudio solicitado');
+    END IF;
+    IF NOT (SELECT fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
+              FROM parametro p, detalle_solicitud d
+              JOIN solicitud_estudio s USING (solicitud_estudio_id) JOIN cita c USING (cita_id)
+              JOIN derechohabiente h USING (derechohabiente_id)
+             WHERE p.parametro_id = NEW.parametro_id AND d.detalle_solicitud_id = NEW.detalle_solicitud_id) THEN
+        PERFORM fn_rechazar('El rango del parámetro no corresponde al sexo o a la edad del paciente');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON resultado FOR EACH ROW EXECUTE FUNCTION fn_resultado_validar();
+
+-- ======================================== Hospitalización
+-- Ingreso por urgencias: si la urgencia sigue abierta, se cierra con destino hospitalización
+CREATE FUNCTION fn_ingreso_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT fn_en_carga() AND NEW.via_procedencia = 'urgencias' THEN
+        UPDATE urgencia SET destino = 'hospitalizacion', fecha_hora_egreso = NEW.fecha_hora_ingreso
+         WHERE cita_id = NEW.cita_id AND fecha_hora_egreso IS NULL;
+    END IF;
+    IF (NEW.via_procedencia = 'urgencias')
+       <> EXISTS (SELECT 1 FROM urgencia u WHERE u.cita_id = NEW.cita_id AND u.destino = 'hospitalizacion') THEN
+        PERFORM fn_rechazar('Un ingreso por urgencias viene de una urgencia con destino hospitalización, y solo ese');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON ingreso FOR EACH ROW EXECUTE FUNCTION fn_ingreso_validar();
+
+-- Diferido: se comprueba al COMMIT, así en una transacción se puede registrar el ingreso y su egreso en cualquier orden
+CREATE FUNCTION fn_ingreso_unico_abierto() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE paciente integer;
+BEGIN
+    SELECT derechohabiente_id INTO paciente FROM cita WHERE cita_id = NEW.cita_id;
+    IF (SELECT count(*) FROM cita c JOIN ingreso i USING (cita_id)
+         WHERE c.derechohabiente_id = paciente
+           AND NOT EXISTS (SELECT 1 FROM egreso e WHERE e.ingreso_id = i.ingreso_id)) > 1 THEN
+        PERFORM fn_rechazar(format('El derechohabiente %s ya tiene un ingreso sin egreso', paciente));
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE CONSTRAINT TRIGGER tg_unico_abierto AFTER INSERT OR UPDATE ON ingreso
+    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION fn_ingreso_unico_abierto();
+
+-- Cambio de cama: la asignación nueva cierra la anterior a la misma hora
+CREATE FUNCTION fn_asigna_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT fn_en_carga() THEN
+        UPDATE asigna SET fecha_hora_fin = NEW.fecha_hora_inicio
+         WHERE ingreso_id = NEW.ingreso_id AND fecha_hora_fin IS NULL AND fecha_hora_inicio < NEW.fecha_hora_inicio;
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_automatico BEFORE INSERT ON asigna FOR EACH ROW EXECUTE FUNCTION fn_asigna_automatico();
+
+CREATE FUNCTION fn_asigna_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE k cama; i ingreso; salida timestamp;
+BEGIN
+    SELECT * INTO k FROM cama WHERE cama_id = NEW.cama_id;
+    SELECT * INTO i FROM ingreso WHERE ingreso_id = NEW.ingreso_id;
+    SELECT fecha_hora_egreso INTO salida FROM egreso WHERE ingreso_id = NEW.ingreso_id;
+    IF NOT k.censable THEN
+        PERFORM fn_rechazar(format('La cama %s no es censable: no se asigna a un internamiento', k.numero));
+    END IF;
+    IF NEW.fecha_hora_fin IS NULL AND k.estatus <> 'disponible' THEN
+        PERFORM fn_rechazar(format('La cama %s está en %s', k.numero, k.estatus));
+    END IF;
+    IF (SELECT unidad_medica_id FROM area_unidad WHERE area_unidad_id = k.area_unidad_id)
+       <> (SELECT a.unidad_medica_id FROM cita c JOIN area_unidad a USING (area_unidad_id) WHERE c.cita_id = i.cita_id) THEN
+        PERFORM fn_rechazar('La cama es de otra unidad que la del ingreso');
+    END IF;
+    IF NEW.fecha_hora_inicio < i.fecha_hora_ingreso THEN
+        PERFORM fn_rechazar('La cama se asignó antes del ingreso');
+    END IF;
+    IF salida IS NOT NULL AND (NEW.fecha_hora_fin IS NULL OR NEW.fecha_hora_fin > salida) THEN
+        PERFORM fn_rechazar('La asignación de cama sigue después del egreso');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON asigna FOR EACH ROW EXECUTE FUNCTION fn_asigna_validar();
+
+CREATE FUNCTION fn_medico_trata_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE i ingreso; salida timestamp;
+BEGIN
+    SELECT * INTO i FROM ingreso WHERE ingreso_id = NEW.ingreso_id;
+    SELECT fecha_hora_egreso INTO salida FROM egreso WHERE ingreso_id = NEW.ingreso_id;
+    IF (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_id) <> 'medico' THEN
+        PERFORM fn_rechazar(format('El empleado %s no es médico', NEW.empleado_id));
+    END IF;
+    IF fn_unidad_empleado(NEW.empleado_id)
+       <> (SELECT a.unidad_medica_id FROM cita c JOIN area_unidad a USING (area_unidad_id) WHERE c.cita_id = i.cita_id) THEN
+        PERFORM fn_rechazar('El médico tratante es de otra unidad que la del ingreso');
+    END IF;
+    IF NEW.fecha_hora_inicio < i.fecha_hora_ingreso
+       OR (salida IS NOT NULL AND (NEW.fecha_hora_fin IS NULL OR NEW.fecha_hora_fin > salida)) THEN
+        PERFORM fn_rechazar('El médico tratante queda fuera del periodo de la estancia');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON medico_trata FOR EACH ROW EXECUTE FUNCTION fn_medico_trata_validar();
+
+CREATE FUNCTION fn_egreso_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE muerte date;
+BEGIN
+    IF NEW.fecha_hora_egreso < (SELECT fecha_hora_ingreso FROM ingreso WHERE ingreso_id = NEW.ingreso_id) THEN
+        PERFORM fn_rechazar('El egreso es anterior al ingreso');
+    END IF;
+    SELECT d.fecha_defuncion INTO muerte
+      FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
+     WHERE i.ingreso_id = NEW.ingreso_id;
+    IF NEW.tipo_egreso = 'defuncion' AND muerte <> NEW.fecha_hora_egreso::date THEN
+        PERFORM fn_rechazar(format('La persona ya tiene registrada otra fecha de defunción (%s)', muerte));
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON egreso FOR EACH ROW EXECUTE FUNCTION fn_egreso_validar();
+
+-- Al egresar se liberan la cama y los médicos; si fue defunción, se registra en la persona
+CREATE FUNCTION fn_egreso_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF fn_en_carga() THEN
+        RETURN NULL;
+    END IF;
+    UPDATE asigna SET fecha_hora_fin = NEW.fecha_hora_egreso WHERE ingreso_id = NEW.ingreso_id AND fecha_hora_fin IS NULL;
+    UPDATE medico_trata SET fecha_hora_fin = NEW.fecha_hora_egreso WHERE ingreso_id = NEW.ingreso_id AND fecha_hora_fin IS NULL;
+    IF NEW.tipo_egreso = 'defuncion' THEN
+        UPDATE derechohabiente SET fecha_defuncion = NEW.fecha_hora_egreso::date
+         WHERE derechohabiente_id = (SELECT c.derechohabiente_id FROM ingreso i JOIN cita c USING (cita_id)
+                                      WHERE i.ingreso_id = NEW.ingreso_id)
+           AND fecha_defuncion IS NULL;
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE TRIGGER tg_automatico AFTER INSERT ON egreso FOR EACH ROW EXECUTE FUNCTION fn_egreso_automatico();
+
+-- ======================================== Incapacidades
+CREATE FUNCTION fn_incapacidad_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE paciente integer; muerte date; fin date := NEW.fecha_inicio + NEW.dias_autorizados - 1;
+BEGIN
+    SELECT c.derechohabiente_id, d.fecha_defuncion INTO paciente, muerte
+      FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.cita_id = NEW.cita_id;
+    IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m USING (modalidad_id)
+                    WHERE a.derechohabiente_id = paciente AND m.clave <> 'PE' AND a.fecha_alta <= NEW.fecha_inicio
+                      AND (a.fecha_baja IS NULL OR a.fecha_baja > NEW.fecha_inicio)
+                      AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= NEW.fecha_inicio)) THEN
+        PERFORM fn_rechazar('Solo un asegurado con empleo vigente al iniciar recibe incapacidad');
+    END IF;
+    IF NEW.fecha_inicio > muerte THEN
+        PERFORM fn_rechazar('La incapacidad empieza después de la defunción');
+    END IF;
+    IF EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
+                WHERE c.derechohabiente_id = paciente AND i.incapacidad_id <> NEW.incapacidad_id
+                  AND i.fecha_inicio <= fin AND NEW.fecha_inicio <= i.fecha_fin) THEN
+        PERFORM fn_rechazar('La incapacidad se traslapa con otra de la misma persona');
+    END IF;
+    IF NEW.tipo = 'SUB' AND NOT EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
+                                         WHERE c.derechohabiente_id = paciente AND i.ramo_seguro = NEW.ramo_seguro
+                                           AND i.fecha_fin = NEW.fecha_inicio - 1 AND i.incapacidad_id <> NEW.incapacidad_id) THEN
+        PERFORM fn_rechazar('Una subsecuente empieza al día siguiente de que termina otra incapacidad de su ramo');
+    END IF;
+    IF NEW.tipo = 'REC' AND NOT EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
+                                         WHERE c.derechohabiente_id = paciente AND i.ramo_seguro = NEW.ramo_seguro
+                                           AND i.fecha_fin < NEW.fecha_inicio AND i.incapacidad_id <> NEW.incapacidad_id) THEN
+        PERFORM fn_rechazar('Una recaída necesita una incapacidad anterior de su ramo');
+    END IF;
+    IF EXISTS (SELECT 1 FROM incapacidad i WHERE i.cita_id = NEW.cita_id AND i.incapacidad_id <> NEW.incapacidad_id)
+       AND NOT EXISTS (SELECT 1 FROM ingreso h WHERE h.cita_id = NEW.cita_id) THEN
+        PERFORM fn_rechazar('Una cita sin hospitalización expide una sola incapacidad');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON incapacidad FOR EACH ROW EXECUTE FUNCTION fn_incapacidad_validar();

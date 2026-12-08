@@ -11,7 +11,7 @@
 --      encender los disparadores y llama a fn_exigir_reglas (13_revision.sql): las reglas de los disparadores, las
 --      cardinalidades del E-R y la coherencia entre módulos, en bloque. Si algo falla, la transacción no guarda nada.
 
-CREATE FUNCTION public.fn_carga_masiva_inicio(tablas regclass[]) RETURNS void LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_carga_masiva_inicio(tablas regclass[]) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE r record;
 BEGIN
     CREATE TEMP TABLE carga_masiva (orden serial, clase text, tabla regclass, esquema name, nombre name, definicion text)
@@ -38,10 +38,10 @@ BEGIN
         EXECUTE format('ALTER TABLE %s DISABLE TRIGGER USER', r.tabla);
     END LOOP;
 END $$;
-COMMENT ON FUNCTION public.fn_carga_masiva_inicio(regclass[]) IS
+COMMENT ON FUNCTION fn_carga_masiva_inicio(regclass[]) IS
     'Quita llaves foráneas e índices secundarios y apaga disparadores de las tablas, para cargarlas con \copy';
 
-CREATE FUNCTION public.fn_carga_masiva_fin() RETURNS void LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_carga_masiva_fin() RETURNS void LANGUAGE plpgsql AS $$
 DECLARE r record; quitadas integer; repuestas integer;
 BEGIN
     FOR r IN SELECT * FROM carga_masiva WHERE clase = 'indice' ORDER BY orden LOOP
@@ -67,7 +67,7 @@ BEGIN
         RAISE EXCEPTION 'Se quitaron % llaves foráneas e índices y solo se repusieron %', quitadas, repuestas;
     END IF;
     DROP TABLE carga_masiva;
-    PERFORM public.fn_exigir_reglas();
+    PERFORM fn_exigir_reglas();
 END $$;
-COMMENT ON FUNCTION public.fn_carga_masiva_fin() IS
+COMMENT ON FUNCTION fn_carga_masiva_fin() IS
     'Repone índices y llaves foráneas (validándolas), enciende disparadores y exige todas las reglas del modelo';

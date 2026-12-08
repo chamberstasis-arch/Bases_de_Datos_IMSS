@@ -6,7 +6,6 @@ un criterio se edita el CSV, no el código.
 
 | Archivo | Qué decide |
 |---|---|
-| `alergias.csv` | medicamentos que no se recetan según la alergia |
 | `medicamentos.csv` | edad mínima, frecuencia, diagnóstico que lo justifica y familia que no se combina |
 | `padecimientos.csv` | padecimientos crónicos: sus claves CIE-10, edades y qué tan comunes son |
 | `diagnosticos_edad.csv` | edades en que se admite un diagnóstico |

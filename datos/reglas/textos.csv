@@ -1,5 +1,5 @@
-texto,edad_max,requiere_dx,requiere_padecimiento
-Lactancia materna|Ablactación,1,,
-Estimulación temprana,5,,
-DiabetIMSS|glucosa capilar|diabético|Revisión diaria de los pies,,^(E1[0-4]|O24|R73),^Diabetes
-presión arterial en casa,,^(I1[0-5]|O1),^Hipertensión
+texto,edad_max,requiere_dx
+Lactancia materna|Ablactación,1,
+Estimulación temprana,5,
+DiabetIMSS|glucosa capilar|diabético|Revisión diaria de los pies,,^(E1[0-4]|O24|R73)
+presión arterial en casa,,^(I1[0-5]|O1)

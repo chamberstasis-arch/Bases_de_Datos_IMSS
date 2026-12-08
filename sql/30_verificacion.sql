@@ -4,7 +4,8 @@
 --    (huecos) y el siguiente valor que dará la secuencia (debe ser mayor que el último ID). En los datos ficticios los
 --    IDs van de 1 al total sin huecos; en los catálogos del zip se conservan los IDs del archivo.
 CREATE TEMP TABLE filas_por_tabla AS
-SELECT t.table_schema AS modulo, t.table_name AS tabla,
+SELECT substring(obj_description(format('%I.%I', t.table_schema, t.table_name)::regclass, 'pg_class') FROM '\{(\w+)\}') AS modulo,
+       t.table_name AS tabla,
        (xpath('/row/f/text()', x))[1]::text::bigint AS filas, k.llave,
        (xpath('/row/p/text()', x))[1]::text::bigint AS primer_id,
        (xpath('/row/u/text()', x))[1]::text::bigint AS ultimo_id,
@@ -24,31 +25,25 @@ SELECT t.table_schema AS modulo, t.table_name AS tabla,
          CASE WHEN k.llave IS NULL THEN ''
               ELSE format(', min(%1$I) AS p, max(%1$I) AS u, max(%1$I) - min(%1$I) + 1 - count(*) AS h', k.llave) END,
          t.table_schema, t.table_name), false, true, '') x
- WHERE t.table_type = 'BASE TABLE' AND t.table_schema NOT IN ('pg_catalog', 'information_schema', 'public');
+ WHERE t.table_type = 'BASE TABLE' AND t.table_schema = 'public';
 
 SELECT * FROM filas_por_tabla ORDER BY modulo, tabla;
 
 -- 2. Reglas sobre los datos cargados (todas deben dar 0). Con un millón de derechohabientes tarda un minuto.
---    Las funciones de 13_revision.sql son las que las cargas exigen antes del COMMIT; aquí se agregan las de
---    los catálogos del zip. Se guardan en una tabla temporal para calcularlas una sola vez (mostrarlas y decidir si
---    hay violaciones).
+--    Las funciones de 13_revision.sql son las que las cargas exigen antes del COMMIT. Se guardan en una tabla temporal
+--    para calcularlas una sola vez (mostrarlas y decidir si hay violaciones).
 CREATE TEMP TABLE verificacion AS
-SELECT 'Órgano sin subtipo' AS regla, count(*) AS violaciones
-  FROM organizacion.organo_desconcentrado o
- WHERE NOT EXISTS (SELECT 1 FROM organizacion.ooad x WHERE x.organo_id = o.organo_id)
-   AND NOT EXISTS (SELECT 1 FROM organizacion.umae x WHERE x.organo_id = o.organo_id)
-UNION ALL
 -- ---- Reglas de los disparadores (11_reglas.sql) sobre todas las filas
-SELECT regla, violaciones FROM public.fn_revisar_reglas()
+SELECT regla, violaciones FROM fn_revisar_reglas()
 UNION ALL
 -- ---- Llaves y cardinalidades del E-R: mínimos y máximos que una llave foránea o un UNIQUE no exigen
-SELECT regla, violaciones FROM public.fn_revisar_cardinalidad()
+SELECT regla, violaciones FROM fn_revisar_cardinalidad()
 UNION ALL
--- ---- Coherencia entre módulos: derecho a servicio, defunciones, bajas, misma unidad, orden de las fechas
-SELECT regla, violaciones FROM public.fn_revisar_coherencia()
+-- ---- Coherencia entre módulos y políticas: derecho a servicio, defunciones, misma unidad, orden de las fechas
+SELECT regla, violaciones FROM fn_revisar_coherencia()
 UNION ALL
 -- ---- Coherencia clínica y de contenido, con los criterios de datos/reglas
-SELECT regla, violaciones FROM public.fn_revisar_clinica()
+SELECT regla, violaciones FROM fn_revisar_clinica()
 UNION ALL
 SELECT 'Tabla vacía', count(*) FROM filas_por_tabla WHERE filas = 0;
 
@@ -64,10 +59,10 @@ END $$;
 
 -- 3. Muestras de atributos derivados
 SELECT 'con derecho a servicio médico' AS medida, count(*) FILTER (WHERE con_derecho_servicio_medico)::text AS valor
-  FROM derechohabiencia.v_derechohabiente
-UNION ALL SELECT 'afiliaciones vigentes', count(*)::text FROM afiliacion.v_afiliacion WHERE estado = 'vigente'
-UNION ALL SELECT 'resultados fuera de rango', count(*)::text FROM laboratorio.v_resultado WHERE fuera_de_rango
-UNION ALL SELECT 'estancia promedio (días)', round(avg(dias_estancia), 2)::text FROM hospitalizacion.v_ingreso
-UNION ALL SELECT 'máximo de días acumulados', max(dias_acumulados)::text FROM incapacidad.v_incapacidad;
+  FROM v_derechohabiente
+UNION ALL SELECT 'afiliaciones vigentes', count(*)::text FROM v_afiliacion WHERE situacion = 'vigente'
+UNION ALL SELECT 'resultados fuera de rango', count(*)::text FROM v_resultado WHERE fuera_de_rango
+UNION ALL SELECT 'estancia promedio (días)', round(avg(dias_estancia), 2)::text FROM v_ingreso
+UNION ALL SELECT 'camas ocupadas', count(*)::text FROM v_cama WHERE ocupada;
 
 DROP TABLE verificacion, filas_por_tabla;

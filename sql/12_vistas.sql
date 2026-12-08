@@ -1,87 +1,106 @@
--- Atributos derivados que dependen de la fecha actual o de otra tabla (no se guardan): las 7 vistas que declara la
--- página «Constraints y checks» del diagrama.
+-- Lo que se calcula y no se guarda (depende de la fecha actual o de otra tabla).
 
-CREATE VIEW afiliacion.v_afiliacion AS
+CREATE VIEW v_cita AS
+SELECT c.*,
+       CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                        ELSE 'especialidad' END AS tipo,
+       a.unidad_medica_id
+  FROM cita c
+  JOIN area_unidad a USING (area_unidad_id)
+  JOIN area_medica m USING (area_medica_id);
+
+CREATE VIEW v_afiliacion AS
 SELECT a.*,
        CASE WHEN a.fecha_baja IS NOT NULL THEN 'baja'
             WHEN a.fecha_fin_vigencia < CURRENT_DATE THEN 'vencida'
-            ELSE 'vigente' END AS estado
-  FROM afiliacion.afiliacion a;
+            ELSE 'vigente' END AS situacion
+  FROM afiliacion a;
 
-CREATE VIEW derechohabiencia.v_derechohabiente AS
+-- Derecho a servicio médico: sin fecha de defunción y con afiliación vigente propia o de su titular, o dentro de las
+-- ocho semanas de conservación de derechos posteriores a la baja (Ley del Seguro Social, art. 109).
+CREATE VIEW v_derechohabiente AS
+WITH cubre AS (SELECT DISTINCT derechohabiente_id FROM afiliacion
+                WHERE (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
+                  AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56))
 SELECT d.*,
-       date_part('year', age(d.fecha_nacimiento))::int AS edad,
-       d.estatus <> 'baja' AND (
-       EXISTS (SELECT 1 FROM afiliacion.v_afiliacion a
-                WHERE a.asegurado_id = d.derechohabiente_id AND a.estado = 'vigente')
-    OR EXISTS (SELECT 1 FROM derechohabiencia.registro_beneficiario r
-                 JOIN afiliacion.v_afiliacion a ON a.asegurado_id = r.asegurado_id AND a.estado = 'vigente'
-                WHERE r.beneficiario_id = d.derechohabiente_id
-                  AND (r.fecha_fin_vigencia IS NULL OR r.fecha_fin_vigencia >= CURRENT_DATE)))
+       date_part('year', age(coalesce(d.fecha_defuncion, CURRENT_DATE), d.fecha_nacimiento))::int AS edad,
+       d.fecha_defuncion IS NULL AND (
+           EXISTS (SELECT 1 FROM cubre x WHERE x.derechohabiente_id = d.derechohabiente_id)
+        OR EXISTS (SELECT 1 FROM beneficiario b JOIN cubre x ON x.derechohabiente_id = b.titular_id
+                    WHERE b.familiar_id = d.derechohabiente_id AND (b.fecha_baja IS NULL OR b.fecha_baja >= CURRENT_DATE)))
        AS con_derecho_servicio_medico
-  FROM derechohabiencia.derechohabiente d;
+  FROM derechohabiente d;
 
--- Agregado médico. FORMATO SUPUESTO, POR CONFIRMAR:
--- sexo (M masculino, F femenino) + año de nacimiento + régimen (O obligatorio, V voluntario) + clave: el tipo de
--- asegurado o el parentesco del beneficiario.
--- tipo_asegurado: sale de la modalidad de su afiliación vigente (si no tiene, la más reciente): 32 estudiante (ES),
--- 33 seguro de salud para la familia (FA), 35 a 44 incorporación o continuación voluntaria (VO), PE pensionado (PE),
--- cualquier otra ordinario (OR).
-CREATE VIEW derechohabiencia.v_asegurado AS
-SELECT a.derechohabiente_id, a.nss, r.tipo_asegurado,
-       CASE d.sexo WHEN 'H' THEN 'M' ELSE 'F' END || to_char(d.fecha_nacimiento, 'YYYY')
-       || coalesce(upper(left(r.regimen, 1)), 'X') || r.tipo_asegurado AS agregado_medico
-  FROM derechohabiencia.asegurado a
-  JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
-  LEFT JOIN LATERAL (SELECT m.regimen,
-                            CASE WHEN m.clave = '32' THEN 'ES' WHEN m.clave = '33' THEN 'FA' WHEN m.clave = 'PE' THEN 'PE'
-                                 WHEN m.clave IN ('35', '36', '38', '40', '42', '43', '44') THEN 'VO' ELSE 'OR' END AS tipo_asegurado
-                       FROM afiliacion.afiliacion f JOIN afiliacion.modalidad m USING (modalidad_id)
-                      WHERE f.asegurado_id = a.derechohabiente_id
-                      ORDER BY (f.fecha_baja IS NULL) DESC, f.fecha_inicio_vigencia DESC, f.afiliacion_id LIMIT 1) r ON true;
+CREATE VIEW v_triage AS
+SELECT t.*, t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora AS glasgow
+  FROM triage t;
 
-CREATE VIEW derechohabiencia.v_registro_beneficiario AS
-SELECT rb.*,
-       CASE d.sexo WHEN 'H' THEN 'M' ELSE 'F' END || to_char(d.fecha_nacimiento, 'YYYY')
-       || coalesce(upper(left(r.regimen, 1)), 'X') || rb.parentesco AS agregado_medico
-  FROM derechohabiencia.registro_beneficiario rb
-  JOIN derechohabiencia.derechohabiente d ON d.derechohabiente_id = rb.beneficiario_id
-  LEFT JOIN LATERAL (SELECT m.regimen FROM afiliacion.afiliacion f JOIN afiliacion.modalidad m USING (modalidad_id)
-                      WHERE f.asegurado_id = rb.asegurado_id
-                      ORDER BY (f.fecha_baja IS NULL) DESC, f.fecha_inicio_vigencia DESC, f.afiliacion_id LIMIT 1) r ON true;
+-- El plazo de 72 horas es una política: aquí es solo informativo
+CREATE VIEW v_receta AS
+SELECT r.*, r.fecha_expedicion + INTERVAL '72 hours' AS fecha_hora_limite
+  FROM receta r;
 
--- ¿El renglón de un parámetro corresponde a una persona de ese sexo, nacida ese día, en esa fecha? Sin fecha de
--- nacimiento (paciente sin identificar) solo corresponden los renglones que no dependen de la edad.
-CREATE FUNCTION laboratorio.fn_parametro_aplica(p_sexo char, p_edad_min smallint, p_edad_max smallint,
-                                                sexo char, nacimiento date, fecha date)
+CREATE VIEW v_estudio AS
+SELECT e.*, m.categoria AS tipo
+  FROM estudio e
+  JOIN area_medica m USING (area_medica_id);
+
+CREATE VIEW v_solicitud_estudio AS
+SELECT s.*, (SELECT string_agg(DISTINCT e.tipo, ', ') FROM detalle_solicitud d JOIN v_estudio e USING (estudio_id)
+              WHERE d.solicitud_estudio_id = s.solicitud_estudio_id) AS tipo_solicitud
+  FROM solicitud_estudio s;
+
+-- ¿El renglón de un parámetro corresponde a una persona de ese sexo, nacida ese día, en esa fecha?
+CREATE FUNCTION fn_parametro_aplica(p_sexo char, p_edad_min smallint, p_edad_max smallint,
+                                    sexo char, nacimiento date, fecha date)
 RETURNS boolean LANGUAGE sql IMMUTABLE AS $$
     SELECT p_sexo IN ('A', sexo)
-       AND CASE WHEN nacimiento IS NULL THEN p_edad_min = 0 AND p_edad_max IS NULL
-                ELSE date_part('year', age(fecha, nacimiento)) BETWEEN p_edad_min AND coalesce(p_edad_max, 32767) END
+       AND date_part('year', age(fecha, nacimiento)) BETWEEN p_edad_min AND coalesce(p_edad_max, 32767)
 $$;
 
 -- El resultado apunta al renglón del parámetro que corresponde al paciente: su rango ya es el de su sexo y edad
-CREATE VIEW laboratorio.v_resultado AS
+CREATE VIEW v_resultado AS
 SELECT r.resultado_id, r.detalle_solicitud_id, e.nombre AS estudio, p.nombre AS parametro,
        r.valor_numerico, r.valor_texto, p.unidad_medida, p.sexo, p.edad_min, p.edad_max,
        p.valor_ref_min, p.valor_ref_max, p.valor_ref_texto,
        r.valor_numerico < p.valor_ref_min OR r.valor_numerico > p.valor_ref_max AS fuera_de_rango
-  FROM laboratorio.resultado r
-  JOIN laboratorio.detalle_estudio de USING (detalle_estudio_id)
-  JOIN laboratorio.estudio e USING (estudio_id)
-  JOIN laboratorio.parametro p USING (parametro_id);
+  FROM resultado r
+  JOIN detalle_solicitud d USING (detalle_solicitud_id)
+  JOIN estudio e USING (estudio_id)
+  JOIN parametro p USING (parametro_id);
 
-CREATE VIEW hospitalizacion.v_ingreso AS
-SELECT i.*, e.fecha_hora AS fecha_hora_egreso,
-       greatest(coalesce(e.fecha_hora::date, CURRENT_DATE) - i.fecha_hora_ingreso::date, 0) AS dias_estancia
-  FROM hospitalizacion.ingreso i
-  LEFT JOIN hospitalizacion.egreso e USING (ingreso_id);
+CREATE VIEW v_ingreso AS
+SELECT i.*, e.fecha_hora_egreso,
+       greatest(coalesce(e.fecha_hora_egreso::date, CURRENT_DATE) - i.fecha_hora_ingreso::date, 0) AS dias_estancia
+  FROM ingreso i
+  LEFT JOIN egreso e USING (ingreso_id);
 
--- dias_acumulados: los de la serie hasta esta incapacidad. La serie es la inicial (INI) y las subsecuentes (SUB) y
--- recaídas (REC) que apuntan a ella.
-CREATE VIEW incapacidad.v_incapacidad AS
-SELECT i.*, c.derechohabiente_id,
-       sum(i.dias_autorizados) OVER (PARTITION BY coalesce(i.incapacidad_inicial_id, i.incapacidad_id)
-                                     ORDER BY i.fecha_inicio, i.incapacidad_id) AS dias_acumulados
-  FROM incapacidad.incapacidad i
-  JOIN consulta.cita c USING (cita_id);
+CREATE VIEW v_cama AS
+SELECT c.*, EXISTS (SELECT 1 FROM asigna a WHERE a.cama_id = c.cama_id AND a.fecha_hora_fin IS NULL) AS ocupada
+  FROM cama c;
+
+CREATE VIEW v_incapacidad AS
+SELECT i.*, c.derechohabiente_id, c.empleado_id AS empleado_autoriza_id
+  FROM incapacidad i
+  JOIN cita c USING (cita_id);
+
+-- Una pensión (modalidad PE) no es un empleo
+CREATE VIEW v_incapacidad_empleo AS
+SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_id
+  FROM incapacidad i
+  JOIN cita c USING (cita_id)
+  JOIN afiliacion a ON a.derechohabiente_id = c.derechohabiente_id
+  JOIN modalidad m ON m.modalidad_id = a.modalidad_id
+ WHERE m.clave <> 'PE'
+   AND a.fecha_alta <= i.fecha_inicio
+   AND (a.fecha_baja IS NULL OR a.fecha_baja > i.fecha_inicio)
+   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= i.fecha_inicio);
+
+-- Contenido del expediente: las notas y las tomas de signos de las citas de la persona
+CREATE VIEW v_expediente AS
+SELECT x.expediente_id, x.derechohabiente_id, c.cita_id, n.fecha_hora, 'nota' AS registro, n.nota_medica_id AS registro_id,
+       n.tipo, n.diagnostico
+  FROM expediente x JOIN cita c USING (derechohabiente_id) JOIN nota_medica n USING (cita_id)
+UNION ALL
+SELECT x.expediente_id, x.derechohabiente_id, c.cita_id, s.fecha_hora, 'signos_vitales', s.signos_vitales_id, NULL, NULL
+  FROM expediente x JOIN cita c USING (derechohabiente_id) JOIN signos_vitales s USING (cita_id);

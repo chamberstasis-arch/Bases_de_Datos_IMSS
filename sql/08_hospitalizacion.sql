@@ -1,50 +1,48 @@
 -- Módulo 8: Hospitalización
 
-CREATE TABLE hospitalizacion.ingreso (
+CREATE TABLE ingreso (
     ingreso_id          SERIAL CONSTRAINT pk_ingreso PRIMARY KEY,
-    cita_id             INTEGER     NOT NULL CONSTRAINT fk_ingreso_cita REFERENCES consulta.cita,
+    cita_id             INTEGER     NOT NULL CONSTRAINT fk_ingreso_cita REFERENCES cita,
     fecha_hora_ingreso  TIMESTAMP   NOT NULL,
     via_procedencia     VARCHAR(20) NOT NULL CONSTRAINT ck_ingreso_via CHECK (via_procedencia IN
                         ('urgencias', 'consulta_externa', 'traslado', 'programado')),
-    motivo_ingreso      TEXT        NOT NULL,
     diagnostico_ingreso TEXT        NOT NULL
 );
-COMMENT ON TABLE hospitalizacion.ingreso IS '[ENTIDAD]';
-CREATE INDEX ix_ingreso_cita_id ON hospitalizacion.ingreso (cita_id);
+COMMENT ON TABLE ingreso IS '[ENTIDAD] {hospitalizacion} Entrada de una persona a hospitalización';
+CREATE INDEX ix_ingreso_cita_id ON ingreso (cita_id);
 
-CREATE TABLE hospitalizacion.egreso (
+CREATE TABLE egreso (
     egreso_id          SERIAL CONSTRAINT pk_egreso PRIMARY KEY,
     ingreso_id         INTEGER     NOT NULL CONSTRAINT uq_egreso_ingreso UNIQUE
-                       CONSTRAINT fk_egreso_ingreso REFERENCES hospitalizacion.ingreso,
-    fecha_hora         TIMESTAMP   NOT NULL,
+                       CONSTRAINT fk_egreso_ingreso REFERENCES ingreso,
+    fecha_hora_egreso  TIMESTAMP   NOT NULL,
     tipo_egreso        VARCHAR(20) NOT NULL CONSTRAINT ck_egreso_tipo CHECK (tipo_egreso IN
                        ('curacion', 'mejoria', 'traslado', 'alta_voluntaria', 'fuga', 'defuncion')),
     diagnostico_egreso TEXT        NOT NULL,
-    condicion_clinica  VARCHAR(20) NOT NULL CONSTRAINT ck_egreso_condicion CHECK (condicion_clinica IN
-                       ('mejorado', 'estable', 'delicado', 'grave', 'fallecido')),
+    condicion_clinica  VARCHAR(20) CONSTRAINT ck_egreso_condicion CHECK (condicion_clinica IN
+                       ('mejorado', 'estable', 'delicado', 'grave')),
     indicaciones       TEXT,
     persona_recibe     VARCHAR(120),
-    CONSTRAINT ck_egreso_defuncion CHECK ((tipo_egreso = 'defuncion') = (condicion_clinica = 'fallecido'))
+    CONSTRAINT ck_egreso_defuncion CHECK ((tipo_egreso = 'defuncion') = (condicion_clinica IS NULL))
 );
-COMMENT ON TABLE hospitalizacion.egreso IS '[ENTIDAD] Concluye el ingreso (1 : 0..1)';
+COMMENT ON TABLE egreso IS '[ENTIDAD] {hospitalizacion} Salida de hospitalización';
 
-CREATE TABLE hospitalizacion.cama (
-    cama_id          SERIAL CONSTRAINT pk_cama PRIMARY KEY,
-    area_unidad_id   INTEGER     NOT NULL CONSTRAINT fk_cama_area_unidad REFERENCES organizacion.area_unidad,
-    numero           VARCHAR(10) NOT NULL,
-    ubicacion        VARCHAR(60),
-    censable         BOOLEAN     NOT NULL,
-    estado_operativo VARCHAR(15) NOT NULL CONSTRAINT ck_cama_estado CHECK (estado_operativo IN
-                     ('disponible', 'ocupada', 'mantenimiento', 'bloqueada')),
+-- Una cama está ocupada si tiene una asignación sin fecha_hora_fin (vista v_cama)
+CREATE TABLE cama (
+    cama_id        SERIAL CONSTRAINT pk_cama PRIMARY KEY,
+    area_unidad_id INTEGER     NOT NULL CONSTRAINT fk_cama_area_unidad REFERENCES area_unidad,
+    numero         VARCHAR(10) NOT NULL,
+    censable       BOOLEAN     NOT NULL,
+    estatus        VARCHAR(15) NOT NULL CONSTRAINT ck_cama_estatus CHECK (estatus IN ('disponible', 'mantenimiento', 'bloqueada')),
     CONSTRAINT uq_cama_area_numero UNIQUE (area_unidad_id, numero)
 );
-COMMENT ON TABLE hospitalizacion.cama IS '[ENTIDAD]';
-CREATE INDEX ix_cama_area_unidad_id ON hospitalizacion.cama (area_unidad_id);
+COMMENT ON TABLE cama IS '[ENTIDAD] {hospitalizacion} Cama de un servicio';
+CREATE INDEX ix_cama_area_unidad_id ON cama (area_unidad_id);
 
-CREATE TABLE hospitalizacion.asigna (
+CREATE TABLE asigna (
     asigna_id         SERIAL CONSTRAINT pk_asigna PRIMARY KEY,
-    ingreso_id        INTEGER   NOT NULL CONSTRAINT fk_asigna_ingreso REFERENCES hospitalizacion.ingreso,
-    cama_id           INTEGER   NOT NULL CONSTRAINT fk_asigna_cama REFERENCES hospitalizacion.cama,
+    ingreso_id        INTEGER   NOT NULL CONSTRAINT fk_asigna_ingreso REFERENCES ingreso,
+    cama_id           INTEGER   NOT NULL CONSTRAINT fk_asigna_cama REFERENCES cama,
     fecha_hora_inicio TIMESTAMP NOT NULL,
     fecha_hora_fin    TIMESTAMP,
     motivo_cambio     VARCHAR(120),
@@ -52,22 +50,21 @@ CREATE TABLE hospitalizacion.asigna (
     CONSTRAINT ex_asigna_cama_sin_traslape EXCLUDE USING gist
                (cama_id WITH =, tsrange(fecha_hora_inicio, fecha_hora_fin) WITH &&)
 );
-COMMENT ON TABLE hospitalizacion.asigna IS '[ASOCIATIVA] Ingreso N:M Cama, con historial';
-CREATE UNIQUE INDEX uq_asigna_cama_ocupada ON hospitalizacion.asigna (cama_id) WHERE fecha_hora_fin IS NULL;
-CREATE UNIQUE INDEX uq_asigna_ingreso_activo ON hospitalizacion.asigna (ingreso_id) WHERE fecha_hora_fin IS NULL;
-CREATE INDEX ix_asigna_ingreso_id ON hospitalizacion.asigna (ingreso_id);
-CREATE INDEX ix_asigna_cama_id ON hospitalizacion.asigna (cama_id);
+COMMENT ON TABLE asigna IS '[ASOCIATIVA] {hospitalizacion} Qué cama ocupó un ingreso y cuándo';
+CREATE UNIQUE INDEX uq_asigna_cama_ocupada ON asigna (cama_id) WHERE fecha_hora_fin IS NULL;
+CREATE UNIQUE INDEX uq_asigna_ingreso_activo ON asigna (ingreso_id) WHERE fecha_hora_fin IS NULL;
+CREATE INDEX ix_asigna_ingreso_id ON asigna (ingreso_id);
+CREATE INDEX ix_asigna_cama_id ON asigna (cama_id);
 
-CREATE TABLE hospitalizacion.medico_trata (
+CREATE TABLE medico_trata (
     medico_trata_id   SERIAL CONSTRAINT pk_medico_trata PRIMARY KEY,
-    -- rol: v15 dice VARCHAR(15), pero 'interconsultante' mide 16 (docs/arquitectura.md §5.1, desviación 2)
-    ingreso_id        INTEGER     NOT NULL CONSTRAINT fk_medico_trata_ingreso REFERENCES hospitalizacion.ingreso,
-    empleado_id       INTEGER     NOT NULL CONSTRAINT fk_medico_trata_empleado REFERENCES personal.empleado,
+    ingreso_id        INTEGER     NOT NULL CONSTRAINT fk_medico_trata_ingreso REFERENCES ingreso,
+    empleado_id       INTEGER     NOT NULL CONSTRAINT fk_medico_trata_empleado REFERENCES empleado,
     rol               VARCHAR(20) NOT NULL CONSTRAINT ck_medico_trata_rol CHECK (rol IN ('tratante', 'residente', 'interconsultante')),
     fecha_hora_inicio TIMESTAMP   NOT NULL,
     fecha_hora_fin    TIMESTAMP,
     CONSTRAINT ck_medico_trata_fechas CHECK (fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio)
 );
-COMMENT ON TABLE hospitalizacion.medico_trata IS '[ASOCIATIVA] Ingreso N:M Empleado (médico)';
-CREATE INDEX ix_medico_trata_ingreso_id ON hospitalizacion.medico_trata (ingreso_id);
-CREATE INDEX ix_medico_trata_empleado_id ON hospitalizacion.medico_trata (empleado_id);
+COMMENT ON TABLE medico_trata IS '[ASOCIATIVA] {hospitalizacion} Médicos que atienden un ingreso y en qué papel';
+CREATE INDEX ix_medico_trata_ingreso_id ON medico_trata (ingreso_id);
+CREATE INDEX ix_medico_trata_empleado_id ON medico_trata (empleado_id);

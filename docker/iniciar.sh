@@ -47,7 +47,7 @@ else
     # En segundo plano para que docker stop no tenga que esperar a que termine. sed quita los datos de conexión que
     # imprime construir.py: son los de dentro del contenedor.
     gosu postgres python3 /imss/construir.py "${opciones[@]}" \
-        > >(sed -u '/^Conéctate desde cualquier cliente/,/no en public\.$/d') &
+        > >(sed -u '/^Conéctate desde cualquier cliente/,/en el esquema public\.$/d') &
     construccion=$!
     if wait "$construccion"; then
         construccion=
@@ -76,7 +76,7 @@ Base «$BASE» lista. Conéctate desde cualquier cliente de PostgreSQL (DBeaver,
     servidor localhost · puerto ${IMSS_PUERTO:-5433} · base $BASE · usuario $POSTGRES_USER
     contraseña: la de IMSS_CONTRASENA en .env (por omisión, imss)
     URL: postgresql://$POSTGRES_USER@localhost:${IMSS_PUERTO:-5433}/$BASE  ·  JDBC: jdbc:postgresql://localhost:${IMSS_PUERTO:-5433}/$BASE
-    Las tablas están en un esquema por módulo (organizacion, personal, consulta…), no en public.
+    Todas las tablas están en el esquema public.
 FIN
 
 wait "$servidor"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construye la base del IMSS (modelo v15) de principio a fin con un solo comando.
+"""Construye la base del IMSS (modelo v16) de principio a fin con un solo comando.
 
     python3 construir.py --temporal     prueba todo en un servidor PostgreSQL desechable
     python3 construir.py                crea la base «imss» en tu servidor PostgreSQL y dice cómo conectarte a ella
@@ -19,7 +19,7 @@ Dos cargas de datos ficticios, con las mismas reglas (se combinan con cualquiera
     --derechohabientes N   otro volumen para la carga elegida.
 La masiva se compara con el millón de referencia (datos/csv_masiva.sha256, si existe); --actualizar-huella la
 reescribe cuando el generador cambia a propósito.
-Las dos exigen todas las reglas del modelo (public.fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
+Las dos exigen todas las reglas del modelo (fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
 guarda nada.
 
 Pasos: CSV (si está el zip de catálogos) → scripts de SQL puro → estructura → comparación con el .drawio →
@@ -127,7 +127,7 @@ def mostrar_conexion(base):
     print('\nConéctate desde cualquier cliente de PostgreSQL (DBeaver, pgAdmin, DataGrip, VS Code, psql…):\n'
           f'    servidor {servidor} · puerto {puerto} · base {base} · usuario {usuario}\n'
           f'    URL: postgresql://{usuario}@{servidor}:{puerto}/{base}  ·  JDBC: jdbc:postgresql://{servidor}:{puerto}/{base}\n'
-          '    Las tablas están en un esquema por módulo (organizacion, personal, consulta…), no en public.')
+          '    Todas las tablas están en el esquema public.')
 
 
 def construir_base(base, recrear, con_zip, carga):
@@ -138,7 +138,7 @@ def construir_base(base, recrear, con_zip, carga):
         paso(f'Borrar la base {base}', ['dropdb', base])
     paso(f'Crear la base {base}', ['createdb', '--encoding=UTF8', '--template=template0', base])
     paso('Estructura, reglas y vistas', psql('-1', '-f', 'sql/instalar_esquema.sql'))
-    paso('Comparar la base contra modelo/IMSS_relacional_v15.drawio', script('datos/verificar_modelo.py'), mostrar=True)
+    paso('Comparar la base contra modelo/IMSS_relacional_v16.drawio', script('datos/verificar_modelo.py'), mostrar=True)
     paso('Cargar datos del zip', psql('-f', 'sql/20_carga_datos_zip.sql'))
     if carga == 'basica':
         paso('Carga básica de datos ficticios (fila por fila, con todo activo)', psql('-f', 'sql/21_carga_basica.sql'))

@@ -1,5 +1,7 @@
 # Análisis de campo de los catálogos v15
 
+> **Corresponde a la versión 15 del modelo** (nombres con esquema). Se regenera al construir con el zip.
+>
 > Archivo generado por `datos/analizar_catalogos.py` a partir de `Catalogos_BD_IMSS_v15-20261204T065624Z-1-001.zip` y de la base cargada. No editar a mano.
 
 Cada tabla de `01_carga_directa_postgresql` se cargó en la base v15, con todas sus restricciones y

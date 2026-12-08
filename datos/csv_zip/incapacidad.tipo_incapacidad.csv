@@ -1,4 +1,0 @@
-tipo_incapacidad_id,clave,nombre,descripcion
-1,INI,Inicial,"Primer certificado de incapacidad expedido al asegurado por un nuevo padecimiento, accidente o embarazo."
-2,SUB,Subsecuente,Certificado posterior a una incapacidad inicial que continúa amparando al asegurado por el mismo padecimiento sin interrupción.
-3,REC,Recaída,Certificado expedido cuando el asegurado presenta reagudización o secuela de un riesgo de trabajo previamente dado de alta médica.

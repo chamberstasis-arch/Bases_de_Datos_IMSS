@@ -1,0 +1,237 @@
+# Disparadores
+
+Código: [`sql/11_reglas.sql`](../sql/11_reglas.sql). Pruebas: [`sql/31_pruebas_reglas.sql`](../sql/31_pruebas_reglas.sql).
+
+La base mantiene los datos consistentes con el modelo y con el negocio del IMSS, también al capturar a mano. Para
+eso, los disparadores hacen dos cosas:
+
+- **Validan.** Rechazan la fila que rompe una regla, con un mensaje que dice cuál (`ERROR: La cita 12 está
+  cancelada: no puede emitir receta`). Son 25 disparadores `tg_validar` y `tg_documento`, que corren antes de
+  escribir.
+- **Completan.** Hacen por el usuario lo que el negocio exige siempre: abrir el expediente, registrar la urgencia,
+  crear la nota médica, liberar la cama, recalcular un estatus… Son 11 disparadores `tg_automatico` y `tg_estatus`.
+
+Además, `tg_cierre` revisa cada cita al terminar la transacción (`COMMIT`), y `tg_unico_abierto` revisa los
+ingresos. Así, dentro de una transacción los pasos pueden ir en cualquier orden.
+
+Cada validación es la versión fila por fila de una regla de [`sql/13_revision.sql`](../sql/13_revision.sql). Esa
+revisión en bloque es la que exige la carga masiva, que apaga los disparadores para copiar rápido. Por eso las dos
+cargas cumplen exactamente las mismas reglas.
+
+## 1. Cómo se captura a mano
+
+Los ejemplos usan IDs ilustrativos. Cada `INSERT` o `UPDATE` suelto es su propia transacción.
+
+### Alta de una persona
+
+```sql
+INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, sexo, fecha_nacimiento, fecha_alta,
+                             calle, numero_exterior, colonia, codigo_postal, municipio, estado)
+VALUES ('12345678901', '1M1990OR', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'H', '1990-01-01', CURRENT_DATE,
+        'Reforma', '10', 'Centro', '06000', 'Cuauhtémoc', 'Ciudad de México');
+-- automático: se abre su expediente, con fecha de apertura igual a la de alta
+INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta) VALUES (…);
+INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio) VALUES (…, CURRENT_DATE);
+```
+
+Lo que se valida:
+
+- El agregado médico debe corresponder al sexo y al año de nacimiento.
+- La afiliación empieza a los 15 años o después, en un registro patronal vigente.
+- Una persona no tiene dos adscripciones al mismo tiempo.
+
+El orden importa: primero la afiliación del titular y después sus beneficiarios, porque se revisa que su modalidad
+los admita.
+
+### Consulta
+
+```sql
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
+VALUES (…, …, …, '2026-12-10 09:00', 'Tos y fiebre', 'programada');
+UPDATE cita SET estatus = 'en_atencion' WHERE cita_id = 900;
+-- automático: nota médica del médico de la cita, con los síntomas del motivo y diagnóstico «Pendiente de diagnóstico»
+UPDATE nota_medica SET diagnostico = 'J00 Rinofaringitis aguda', recomendaciones = '…' WHERE cita_id = 900;
+UPDATE cita SET estatus = 'atendida' WHERE cita_id = 900;
+INSERT INTO receta (cita_id, folio, fecha_expedicion) VALUES (900, 'R-000123', LOCALTIMESTAMP);
+INSERT INTO detalle_receta (…) VALUES (…);
+```
+
+Si la persona no tenía notas, la primera es `historia_clinica`; si ya tenía, es `evolucion`. Una cita no queda
+atendida mientras su nota diga «Pendiente de diagnóstico». También puede registrarse de una vez, dentro de una
+transacción:
+
+```sql
+BEGIN;
+INSERT INTO cita (…, estatus) VALUES (…, 'atendida');          -- crea la nota pendiente
+UPDATE nota_medica SET diagnostico = '…' WHERE cita_id = currval('cita_cita_id_seq');
+COMMIT;                                                         -- aquí se revisa la cita
+```
+
+### Urgencias
+
+```sql
+INSERT INTO cita (…, area_unidad_id, …, estatus) VALUES (…, <área de urgencias>, …, 'en_atencion');
+-- automático: su registro en urgencia (sin egreso) y su nota médica de tipo «inicial»
+INSERT INTO triage (cita_id, fecha_hora_inicio, color, …) VALUES (…);
+INSERT INTO signos_vitales (cita_id, fecha_hora, …) VALUES (…);
+UPDATE nota_medica SET diagnostico = '…' WHERE cita_id = 901;
+UPDATE urgencia SET fecha_hora_egreso = LOCALTIMESTAMP, destino = 'alta_domicilio' WHERE cita_id = 901;
+-- automático: la cita queda atendida
+```
+
+Una urgencia no se programa: mientras no tiene egreso, la cita está en atención, y al tenerlo queda atendida.
+
+### Hospitalización
+
+```sql
+INSERT INTO ingreso (cita_id, fecha_hora_ingreso, via_procedencia, diagnostico_ingreso) VALUES (901, …, 'urgencias', '…');
+-- automático: si la urgencia seguía abierta, se cierra con destino hospitalización a la hora del ingreso
+INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio) VALUES (…);
+INSERT INTO medico_trata (ingreso_id, empleado_id, rol, fecha_hora_inicio) VALUES (…, 'tratante', …);
+INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio, motivo_cambio) VALUES (…, 'Cambio de cama');
+-- automático: la cama anterior se libera a la hora del cambio
+INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egreso, condicion_clinica) VALUES (…);
+-- automático: se liberan la cama y los médicos a la hora del egreso
+```
+
+### Laboratorio y gabinete
+
+```sql
+INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo, estatus) VALUES (…, 'solicitada');
+INSERT INTO detalle_solicitud (solicitud_estudio_id, estudio_id) VALUES (…);
+UPDATE detalle_solicitud SET empleado_realiza_id = …, fecha_hora_realizacion = … WHERE …;
+-- automático: si la solicitud no estaba admitida, se admite a esa hora; el estatus pasa a «en_proceso»
+```
+
+El estatus de la solicitud siempre se calcula y no hace falta escribirlo:
+
+| Estatus | Cuándo |
+|---|---|
+| `solicitada` | no se ha admitido |
+| `recibida` | se admitió y no hay estudios realizados |
+| `en_proceso` | hay estudios realizados, pero no todos se han entregado |
+| `completada` | todos sus estudios se entregaron |
+
+La excepción es `cancelada`, que se escribe a mano y solo se admite antes de la admisión.
+
+### Farmacia
+
+Al poner `cantidad_surtida` mayor que cero en un renglón de la receta, la receta queda surtida en ese momento.
+
+### Cambio de consultorio
+
+Insertar la adscripción nueva basta: la vigente se cierra el día anterior.
+
+### Defunción
+
+Se registra de tres maneras:
+
+- un egreso hospitalario con `tipo_egreso = 'defuncion'`;
+- una urgencia con `destino = 'defuncion'`;
+- directamente en `derechohabiente.fecha_defuncion`.
+
+En los dos primeros casos se anota la fecha en la persona. En cualquiera de los tres:
+
+- se borran sus citas programadas posteriores;
+- se dan de baja sus afiliaciones y sus relaciones de beneficiario, como titular o como familiar;
+- se cierra su adscripción.
+
+Se rechaza si ya tenía atenciones o incapacidades posteriores a esa fecha.
+
+## 2. Por tabla
+
+**V** valida · **A** automático · **D** diferido. «Bloque» es la regla de `sql/13_revision.sql` que revisa lo mismo
+sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
+
+| Tabla | | Responsabilidad | Bloque |
+|---|---|---|---|
+| `subdelegacion` | V | depende de un órgano de tipo OOAD | Subdelegación que depende de un órgano que no es OOAD |
+| `cama` | V | solo en áreas que admiten camas | Cama en un área que no admite camas |
+| `estudio` | V | su área es de laboratorio o de gabinete | Estudio de un área que no es de laboratorio ni de gabinete |
+| `derechohabiente` | V | agregado médico acorde al sexo y al año de nacimiento; la defunción no es anterior a atenciones ya registradas | Agregado médico…; Persona fallecida con… posteriores |
+| | A | al darse de alta, abre su expediente; al registrarse su defunción, cierra lo que seguía abierto (ver §1) | Abre (1:1); Persona fallecida… |
+| `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción | Califica; Beneficiario sin baja de un titular cuya modalidad no admite… |
+| `adscripcion` | V | sin dos adscripciones en el mismo periodo; no sigue después de la defunción | Se adscribe: dos adscripciones… |
+| | A | la nueva cierra la vigente el día anterior | — |
+| `registro_patronal` | V | no se suspende ni se da de baja con afiliaciones vigentes | Afiliación vigente en un registro patronal no vigente |
+| `afiliacion` | V | desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción | Afiliación antes de los 15 años…; Afiliación vigente en un registro… |
+| `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad; entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas… |
+| | A | en urgencias, crea su registro de urgencia; al pasar a en atención o atendida, crea la nota médica pendiente | Cita ES urgencia; Genera / Describe |
+| | D | al COMMIT: si está en atención o atendida, tiene nota; si está atendida, la nota tiene diagnóstico; en urgencias, tiene su urgencia, sin egreso mientras está en atención y con egreso cuando está atendida | Genera / Describe; Cita atendida con una nota médica sin diagnóstico; Urgencia: egreso y destino… |
+| `urgencia` | V | solo en citas de urgencias; egreso no anterior a la cita; egreso y destino juntos; una defunción coincide con la fecha registrada | Urgencia registrada en una cita que no es de urgencias; Urgencia con egreso antes de la cita… |
+| | A | con el egreso, la cita queda atendida; con destino defunción, se registra en la persona | — |
+| `triage` | V | dentro del periodo de la urgencia | Triage o nota de urgencias fuera del periodo… |
+| `expediente` | V | no se borra (NOM-004); no se abre antes del nacimiento | Abre (1:1); Cita, o apertura del expediente, anterior al nacimiento |
+| `nota_medica` | V | no se borra; la firma un médico; su cita está en atención o atendida; no es anterior a la cita. En consulta: el mismo día, la firma el médico de la cita y el tipo no es de urgencias. En urgencias: médico de la misma unidad, tipo de urgencias y no después del egreso. La de una cita atendida no vuelve a quedar pendiente | Nota médica redactada por alguien que no es médico; Nota de consulta…; Tipo de nota que no corresponde… |
+| | A | si es anterior a la apertura del expediente, el expediente se abrió ese día | Expediente abierto después de su primera nota |
+| `signos_vitales` | V | no anteriores a su cita | Nota, signos… anterior a su cita |
+| `receta`, `solicitud_estudio`, `ingreso`, `incapacidad` | V (`tg_documento`) | se emiten en una cita en atención o atendida, y no antes de ella | Nota, receta… de una cita que no está en atención ni atendida; …anterior a su cita |
+| `detalle_receta` | A | al surtir piezas, la receta queda surtida | Receta surtida sin piezas… |
+| `solicitud_estudio` | A | el estatus se calcula de la admisión y del avance; `cancelada` solo antes de la admisión | Solicitud cuyo estatus no corresponde… |
+| `detalle_solicitud` | V | lo realizan y liberan laboratoristas, técnicos radiólogos o químicos de la misma unidad; no antes de la admisión; gabinete liberado con interpretación, laboratorio sin ella | Estudio realizado o liberado por quien no puede; …de distintas unidades; …antes de que se admitiera; Estudio de gabinete liberado sin interpretación… |
+| | A | realizar un estudio admite la solicitud; cada cambio recalcula el estatus de la solicitud | Solicitud cuyo estatus… |
+| `resultado` | V | el parámetro es del estudio pedido y su rango corresponde al sexo y a la edad del paciente | Resultado de un parámetro que no es del estudio; Resultado con un parámetro que no corresponde al sexo o a la edad… |
+| `ingreso` | V | por urgencias solo si viene de una urgencia con destino hospitalización | Deriva |
+| | A | si la urgencia seguía abierta, se cierra con destino hospitalización | Deriva |
+| | D | al COMMIT: nadie tiene dos ingresos sin egreso | Paciente con más de un ingreso sin egreso |
+| `asigna` | V | cama censable, disponible si se ocupa, de la unidad del ingreso; dentro de la estancia | Asignación de una cama no censable; Cama en mantenimiento o bloqueada ocupada; Cama o médico tratante de otra unidad…; Asigna: estancia con huecos… |
+| | A | una asignación nueva cierra la anterior a la misma hora | Asigna: estancia con huecos o traslapes de cama |
+| `medico_trata` | V | es médico, de la unidad del ingreso, dentro de la estancia | Médico tratante que no es médico; …fuera del periodo… |
+| `egreso` | V | no anterior al ingreso; una defunción coincide con la fecha registrada | Egreso anterior al ingreso; Defunción… distinta de la fecha de defunción |
+| | A | libera la cama y los médicos; con defunción, se registra en la persona | Asigna; Médico tratante fuera del periodo… |
+| `incapacidad` | V | solo para quien tiene empleo vigente al iniciar; no después de la defunción; sin traslapes; la subsecuente empieza al día siguiente de otra de su ramo y la recaída tiene una anterior; una por cita, salvo en hospitalización | Incapacidad sin un empleo vigente al iniciar; Incapacidades traslapadas…; Subsecuente…; Recaída…; Cita sin ingreso hospitalario con más de una incapacidad |
+
+## 3. Modo carga
+
+Los CSV de los datos ficticios ya traen las filas que los automáticos crearían: expedientes, notas, urgencias,
+fechas de surtido… Si los automáticos corrieran al cargar, esas filas se duplicarían. Por eso, `sql/21` y los scripts
+de SQL puro abren su transacción con esta línea:
+
+```sql
+SET LOCAL imss.carga = 'on';
+```
+
+| En modo carga | Corre |
+|---|---|
+| Validaciones (`tg_validar`, `tg_documento`) | sí: cada fila se revisa |
+| Automáticos (`tg_automatico`, `tg_estatus`) | no |
+| Revisión de la cita al COMMIT (`tg_cierre`) | no: la carga se parte en varias transacciones y las notas entran después de las citas. Lo revisa `fn_exigir_reglas()` al final |
+| `tg_unico_abierto` | sí |
+
+`SET LOCAL` dura hasta el fin de la transacción. Al capturar a mano no se usa.
+
+La carga masiva (`sql/22`) apaga todos los disparadores mientras copia (`fn_carga_masiva_inicio`). Al terminar,
+`fn_carga_masiva_fin` exige las mismas reglas en bloque.
+
+## 4. Lo que el disparador no ve
+
+- **Cambios en la fila referida.** Se valida al escribir en la tabla que dispara. Si después cambia el puesto de un
+  empleado, el estatus de una cama o la modalidad de una afiliación, las filas que ya los usan no se revalidan.
+- **Reglas que dependen del conjunto.** Por ejemplo, que la estancia esté cubierta por camas sin huecos, que todo
+  ingreso tenga médico tratante o que una receta tenga medicamentos.
+- **Coherencia clínica.** Edades por diagnóstico, dosis, signos esperados… Son criterios de los datos ficticios, en
+  [`datos/reglas/`](../datos/reglas/README.md).
+
+En los tres casos, la revisión en bloque los encuentra:
+
+```sql
+SELECT * FROM fn_revisar_reglas()      WHERE violaciones > 0;
+SELECT * FROM fn_revisar_cardinalidad() WHERE violaciones > 0;
+SELECT * FROM fn_revisar_coherencia()  WHERE violaciones > 0;
+SELECT * FROM fn_revisar_clinica()     WHERE violaciones > 0;
+```
+
+«Nada futuro en atención o atendido» depende de la fecha actual. Por eso no tiene revisión en bloque, que no debe
+cambiar con el paso del tiempo.
+
+## 5. Pruebas
+
+`sql/31_pruebas_reglas.sql` prueba cada disparador en cada construcción, sin dejar cambios:
+
+| Tipo | Casos | Qué comprueba |
+|---|---|---|
+| `debe_fallar` | 52 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_cumplir` | 7 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, urgencia, hospitalización con cambio de cama y defunción, cambio de consultorio, estatus de la solicitud, surtido) |
+| `debe_detectar` | 9 | lo que el disparador no ve lo encuentra la revisión en bloque |
+| `debe_detectar_clinica` | 18 | las reglas clínicas de `datos/reglas` |
+| `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

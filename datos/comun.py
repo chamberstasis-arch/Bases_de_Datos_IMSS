@@ -11,7 +11,7 @@ RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import lector_xlsx  # noqa: E402
 
-PATRON_ZIP = 'Catalogos_BD_IMSS_v15*.zip'           # catálogos oficiales para v15 (el más reciente si hay varios)
+PATRON_ZIP = 'Catalogos_BD_IMSS_v15*.zip'           # catálogos oficiales (el más reciente si hay varios)
 
 
 def ruta_zip():
@@ -75,7 +75,7 @@ def lista(v):
 
 
 class Ajustes:
-    """Registra cada dato del zip que hubo que cambiar para cumplir el modelo v15."""
+    """Registra cada dato del zip que hubo que cambiar para cumplir el modelo."""
 
     def __init__(self):
         self.filas = []
@@ -158,7 +158,7 @@ class Carga:
 
 # ---------------------------------------------------------------------------------------------- ajustes al modelo
 # Modalidad interna para pensionados: el catálogo oficial no la tiene y los pensionados compartían la 10 con los
-# trabajadores activos. De ella sale el tipo de asegurado PE (derechohabiencia.v_asegurado). No es clave oficial.
+# trabajadores activos. De ella sale el tipo de asegurado PE (parte del agregado médico). No es clave oficial.
 MODALIDAD_PENSIONADOS = dict(clave='PE', regimen='obligatorio', permite_beneficiarios=True,
                              descripcion='Pensionados por invalidez, vejez, cesantía o riesgo de trabajo '
                                          '(clave interna del proyecto, no oficial del IMSS)')

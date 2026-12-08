@@ -147,13 +147,6 @@ Gasolinero, Velador, Encargado de almacén, Jefe de turno, Gerente de recursos h
 """)
 
 # ------------------------------------------------------------------------------------------- expediente
-ALERGIAS = _unicos("""
-Penicilina, Sulfonamidas, AINEs, Ácido acetilsalicílico, Látex, Mariscos, Polen, Ácaros del polvo, Pelo de gato,
-Cefalosporinas, Metamizol, Yodo (medio de contraste), Huevo, Leche de vaca, Cacahuate, Nueces, Fresa, Picadura de
-abeja, Picadura de hormiga, Níquel, Tetraciclinas, Macrólidos, Quinolonas, Carbamazepina, Fenitoína, Codeína,
-Morfina, Lidocaína, Gluten, Soya, Pescado, Moho, Esparadrapo, Clorhexidina, Paracetamol
-""")
-
 TIPOS_SANGRE = (['O+', 'A+', 'B+', 'O-', 'A-', 'AB+', 'B-', 'AB-'], [59, 24, 9, 3, 2, 2, 0.6, 0.4])
 
 # ------------------------------------------------------------------------------------------- textos de las notas

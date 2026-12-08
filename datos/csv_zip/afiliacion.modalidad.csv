@@ -14,3 +14,4 @@ modalidad_id,clave,regimen,descripcion,permite_beneficiarios
 13,42,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de las administraciones públicas federal, estatales y municipales con esquema integral incluyendo Riesgos de Trabajo (Art. 13 frac. V LSS)",True
 14,43,voluntario,"Incorporación Voluntaria del Campo al Régimen Obligatorio: ejidatarios, comuneros, colonos y pequeños propietarios (Art. 13 frac. III LSS)",True
 15,44,voluntario,Incorporación Voluntaria al Régimen Obligatorio: trabajadores en industrias familiares e independientes no asalariados (Art. 13 frac. I LSS; vigente para afiliaciones previas a diciembre de 2023),True
+16,PE,obligatorio,"Pensionados por invalidez, vejez, cesantía o riesgo de trabajo (clave interna del proyecto, no oficial del IMSS)",True

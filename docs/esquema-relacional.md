@@ -23,7 +23,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 - **resultado** [ASOCIATIVA] (resultado_id `PK`, detalle_solicitud_id `FK→laboratorio.detalle_laboratorio`, detalle_estudio_id `FK→laboratorio.detalle_estudio`, valor_numerico ?, valor_texto ?)
 - **estudio** [ENTIDAD] (estudio_id `PK`, area_medica_id `FK→organizacion.area_medica`, nombre, tipo, indicaciones ?)
 - **detalle_estudio** [ASOCIATIVA] (detalle_estudio_id `PK`, estudio_id `FK→laboratorio.estudio`, parametro_id `FK→laboratorio.parametro`, bloque_id `FK→laboratorio.bloque` ?)
-- **parametro** [ENTIDAD] (parametro_id `PK`, nombre, unidad_medida ?, valor_ref_min ?, valor_ref_max ?, valor_ref_texto ?)
+- **parametro** [ENTIDAD] (parametro_id `PK`, nombre, unidad_medida ?, sexo, edad_min, edad_max ?, valor_ref_min ?, valor_ref_max ?, valor_ref_texto ?)
 - **bloque** [ENTIDAD] (bloque_id `PK`, nombre)
 
 ## Afiliación — `afiliacion`
@@ -35,16 +35,15 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Derechohabiencia — `derechohabiencia`
 
-- **derechohabiente** [ENTIDAD] (derechohabiente_id `PK`, curp, nombres, primer_apellido, segundo_apellido ?, sexo, fecha_nacimiento, lugar_nacimiento ?, estatus, calle, numero_exterior, numero_interior ?, colonia, codigo_postal, ciudad ?, municipio, estado, telefono ?, correo_electronico ?)
-- **asegurado** [SUBTIPO] (derechohabiente_id `PK` `FK→derechohabiencia.derechohabiente`, parentesco_id `FK→derechohabiencia.parentesco`, nss)
+- **derechohabiente** [ENTIDAD] (derechohabiente_id `PK`, identificado, curp ?, nombres ?, primer_apellido ?, segundo_apellido ?, sexo, fecha_nacimiento ?, lugar_nacimiento ?, estatus, calle ?, numero_exterior ?, numero_interior ?, colonia ?, codigo_postal ?, ciudad ?, municipio ?, estado ?, telefono ?, correo_electronico ?, senas_particulares ?)
+- **asegurado** [SUBTIPO] (derechohabiente_id `PK` `FK→derechohabiencia.derechohabiente`, nss)
 - **beneficiario** [SUBTIPO] (derechohabiente_id `PK` `FK→derechohabiencia.derechohabiente`)
-- **parentesco** [ENTIDAD] (parentesco_id `PK`, clave, parentesco)
-- **registro_beneficiario** [ASOCIATIVA] (registro_beneficiario_id `PK`, asegurado_id `FK→derechohabiencia.asegurado`, beneficiario_id `FK→derechohabiencia.beneficiario`, parentesco_id `FK→derechohabiencia.parentesco`, fecha_alta, fecha_fin_vigencia ?)
+- **registro_beneficiario** [ASOCIATIVA] (registro_beneficiario_id `PK`, asegurado_id `FK→derechohabiencia.asegurado`, beneficiario_id `FK→derechohabiencia.beneficiario`, parentesco, fecha_alta, fecha_fin_vigencia ?)
 - **adscripcion** [ASOCIATIVA] (adscripcion_id `PK`, derechohabiente_id `FK→derechohabiencia.derechohabiente`, consultorio_id `FK→organizacion.consultorio`, turno, fecha_inicio, fecha_fin ?)
 
 ## Consulta y urgencias — `consulta`
 
-- **cita** [ENTIDAD] (cita_id `PK`, derechohabiente_id `FK→derechohabiencia.derechohabiente`, area_unidad_id `FK→organizacion.area_unidad`, consultorio_id `FK→organizacion.consultorio` ?, empleado_id `FK→personal.empleado` ?, fecha_hora, tipo, motivo ?, estado)
+- **cita** [ENTIDAD] (cita_id `PK`, derechohabiente_id `FK→derechohabiencia.derechohabiente`, area_unidad_id `FK→organizacion.area_unidad`, consultorio_id `FK→organizacion.consultorio` ?, empleado_id `FK→personal.empleado` ?, cita_origen_id `FK→consulta.cita` ?, fecha_hora, tipo, motivo ?, estado)
 - **urgencia** [SUBTIPO] (cita_id `PK` `FK→consulta.cita`, fecha_hora_egreso ?, destino ?)
 - **triage** [ENTIDAD] (triage_id `PK`, cita_id `FK→consulta.urgencia`, fecha_hora_inicio, fecha_hora_fin ?, motivo_atencion, color, apertura_ocular ?, respuesta_verbal ?, respuesta_motora ?, peso ?, talla ?, presion_arterial ?, temperatura ?, frecuencia_cardiaca ?, glucosa ?, saturacion_oxigeno ?)
 
@@ -59,7 +58,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 ## Personal — `personal`
 
 - **especialidad** [ENTIDAD] (especialidad_id `PK`, nombre)
-- **empleado** [ENTIDAD] (empleado_id `PK`, area_unidad_id `FK→organizacion.area_unidad` ?, especialidad_id `FK→personal.especialidad` ?, matricula, curp, nombres, primer_apellido, segundo_apellido ?, puesto, tipo_contrato, cedula_profesional ?, cedula_especialidad ?, telefono ?, correo_electronico ?)
+- **empleado** [ENTIDAD] (empleado_id `PK`, area_unidad_id `FK→organizacion.area_unidad` ?, especialidad_id `FK→personal.especialidad` ?, consultorio_id `FK→organizacion.consultorio` ?, turno ?, matricula, curp, nombres, primer_apellido, segundo_apellido ?, puesto, tipo_contrato, cedula_profesional ?, cedula_especialidad ?, telefono ?, correo_electronico ?)
 
 ## Expediente clínico — `expediente`
 
@@ -81,7 +80,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Incapacidades — `incapacidad`
 
-- **incapacidad** [ENTIDAD] (incapacidad_id `PK`, cita_id `FK→consulta.cita`, empleado_autoriza_id `FK→personal.empleado`, ramo_seguro_id `FK→incapacidad.ramo_seguro`, tipo_incapacidad_id `FK→incapacidad.tipo_incapacidad`, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados, fecha_fin ?, documento_identificacion ?, numero_identificacion ?)
+- **incapacidad** [ENTIDAD] (incapacidad_id `PK`, cita_id `FK→consulta.cita`, empleado_autoriza_id `FK→personal.empleado`, ramo_seguro_id `FK→incapacidad.ramo_seguro`, tipo_incapacidad_id `FK→incapacidad.tipo_incapacidad`, incapacidad_inicial_id `FK→incapacidad.incapacidad` ?, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados, fecha_fin ?, documento_identificacion ?, numero_identificacion ?)
 - **cubre_empleo** [PUENTE] (incapacidad_id `PK` `FK→incapacidad.incapacidad`, afiliacion_id `PK` `FK→afiliacion.afiliacion`)
 - **ramo_seguro** [ENTIDAD] (ramo_seguro_id `PK`, clave, nombre, descripcion ?)
 - **tipo_incapacidad** [ENTIDAD] (tipo_incapacidad_id `PK`, clave, nombre, descripcion ?)

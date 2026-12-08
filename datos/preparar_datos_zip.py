@@ -8,7 +8,11 @@ El zip ya trae una hoja por tabla, con las columnas de v15. Aquí solo se:
   · toma un solo teléfono y un solo correo por fila: v15 los modela como columnas simples (el zip trae uno);
   · sustituye el número del registro patronal reservado (posible dato tomado de un documento real);
   · da patrón a los registros patronales que el zip deja sin él (pensiones e incorporación voluntaria): v15 lo exige,
-    y en el IMSS esos registros los administra el propio Instituto, que se agrega como patrón.
+    y en el IMSS esos registros los administra el propio Instituto, que se agrega como patrón;
+  · agrega la modalidad PE, para pensionados (clave interna, no oficial): de ella sale su tipo de asegurado;
+  · repite un parámetro por cada rango de referencia que su texto da por sexo o por edad (Hemoglobina para hombres y
+    para mujeres), y en detalle_estudio cada estudio lleva todos sus renglones;
+  · no carga el catálogo de parentescos: el parentesco es una clave con CHECK en registro_beneficiario.
 Cada dato que cambia (no los formatos de Excel) queda en datos/ajustes_zip.csv.
 
 Salida: datos/csv_zip/*.csv y sql/20_carga_datos_zip.sql
@@ -18,7 +22,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import Ajustes, Carga, cp, digitos, entero, hoja, lista, ruta_zip, texto  # noqa: E402
+from comun import (MODALIDAD_PENSIONADOS, Ajustes, Carga, cp, digitos, entero, hoja, lista,  # noqa: E402
+                   parametros_por_rango, ruta_zip, texto)
 
 # Registros patronales cuyo número se sustituye por uno ficticio (el zip trae uno que parece tomado de un documento real)
 REGISTROS_RESERVADOS = {1}
@@ -99,9 +104,6 @@ def main():
     # ---------------------------------------------------------------- personal, derechohabiencia, afiliación
     c.tabla('personal.especialidad', ['especialidad_id', 'nombre'],
             [(entero(r['especialidad_id']), texto(r['nombre'])) for r in h('10_especialidad.xlsx')])
-    c.tabla('derechohabiencia.parentesco', ['parentesco_id', 'clave', 'parentesco'],
-            [(entero(r['parentesco_id']), texto(r['clave']), a.recortar('parentesco.parentesco', entero(r['parentesco_id']), r['parentesco'], 40))
-             for r in h('08_parentesco.xlsx')])
     patrones = h('06_patron.xlsx')
 
     def correo(id_, valor):
@@ -139,9 +141,14 @@ def main():
     c.tabla('afiliacion.registro_patronal',
             ['registro_patronal_id', 'patron_id', 'subdelegacion_id', 'numero_registro', 'clase', 'fraccion', 'prima', 'estado'],
             [registro(r) for r in h('21_registro_patronal.xlsx')])
-    c.tabla('afiliacion.modalidad', ['modalidad_id', 'clave', 'regimen', 'descripcion', 'permite_beneficiarios'],
-            [(entero(r['modalidad_id']), texto(r['clave']), texto(r['regimen']).lower(), texto(r['descripcion']),
-              booleano(r['permite_beneficiarios'])) for r in h('07_modalidad.xlsx')])
+    modalidades = [(entero(r['modalidad_id']), texto(r['clave']), texto(r['regimen']).lower(), texto(r['descripcion']),
+                    booleano(r['permite_beneficiarios'])) for r in h('07_modalidad.xlsx')]
+    pe = MODALIDAD_PENSIONADOS
+    modalidades.append((max(m[0] for m in modalidades) + 1, pe['clave'], pe['regimen'], pe['descripcion'],
+                        pe['permite_beneficiarios']))
+    a.anotar('modalidad', modalidades[-1][0], '(no existe)', pe['clave'],
+             'modalidad interna para pensionados (no oficial): compartían la 10 con los trabajadores activos')
+    c.tabla('afiliacion.modalidad', ['modalidad_id', 'clave', 'regimen', 'descripcion', 'permite_beneficiarios'], modalidades)
 
     # ---------------------------------------------------------------- farmacia, laboratorio, expediente, incapacidad
     c.tabla('farmacia.medicamento', ['medicamento_id', 'nombre', 'presentacion', 'via_administracion'],
@@ -150,14 +157,28 @@ def main():
     c.tabla('laboratorio.estudio', ['estudio_id', 'area_medica_id', 'nombre', 'tipo', 'indicaciones'],
             [(entero(r['estudio_id']), entero(r['area_medica_id']), texto(r['nombre']), texto(r['tipo']), texto(r['indicaciones']))
              for r in h('17_estudio.xlsx')])
-    c.tabla('laboratorio.parametro', ['parametro_id', 'nombre', 'unidad_medida', 'valor_ref_min', 'valor_ref_max', 'valor_ref_texto'],
-            [(entero(r['parametro_id']), texto(r['nombre']), texto(r['unidad_medida']), decimal(r['valor_ref_min']),
-              decimal(r['valor_ref_max']), texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')])
+    parametros, detalles = parametros_por_rango(
+        [dict(parametro_id=entero(r['parametro_id']), nombre=texto(r['nombre']), unidad_medida=texto(r['unidad_medida']),
+              valor_ref_min=decimal(r['valor_ref_min']), valor_ref_max=decimal(r['valor_ref_max']),
+              valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
+        [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
+              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')])
+    por_nombre = {}
+    for p in parametros:
+        por_nombre.setdefault(p['nombre'], []).append(p)
+    for nombre, ps in por_nombre.items():
+        if len(ps) > 1:
+            a.anotar('parametro.sexo_edad', ps[0]['parametro_id'], f'{nombre}: un rango ({ps[0]["valor_ref_texto"][:40]}…)',
+                     ' · '.join(f"{p['parametro_id']} {p['sexo']} {p['edad_min']}-{'' if p['edad_max'] is None else p['edad_max']}"
+                                f" años: {p['valor_ref_min']}-{p['valor_ref_max']}" for p in ps),
+                     'un renglón por rango de sexo o edad, como dice su texto de referencia')
+    columnas = ['parametro_id', 'nombre', 'unidad_medida', 'sexo', 'edad_min', 'edad_max', 'valor_ref_min', 'valor_ref_max',
+                'valor_ref_texto']
+    c.tabla('laboratorio.parametro', columnas, [[p[k] for k in columnas] for p in parametros])
     c.tabla('laboratorio.bloque', ['bloque_id', 'nombre'],
             [(entero(r['bloque_id']), texto(r['nombre'])) for r in h('04_bloque.xlsx')])
-    c.tabla('laboratorio.detalle_estudio', ['detalle_estudio_id', 'estudio_id', 'parametro_id', 'bloque_id'],
-            [(entero(r['detalle_estudio_id']), entero(r['estudio_id']), entero(r['parametro_id']), entero(r['bloque_id']))
-             for r in h('20_detalle_estudio.xlsx')])
+    columnas = ['detalle_estudio_id', 'estudio_id', 'parametro_id', 'bloque_id']
+    c.tabla('laboratorio.detalle_estudio', columnas, [[d[k] for k in columnas] for d in detalles])
     c.tabla('expediente.tipo_nota', ['tipo_nota_id', 'nombre', 'contexto'],
             [(entero(r['tipo_nota_id']), texto(r['nombre']), texto(r['contexto'])) for r in h('11_tipo_nota.xlsx')])
     c.tabla('incapacidad.ramo_seguro', ['ramo_seguro_id', 'clave', 'nombre', 'descripcion'],
@@ -172,7 +193,7 @@ def main():
         ('organizacion.tipo_unidad_medica', 'tipo_unidad_medica_id'),
         ('organizacion.unidad_medica', 'unidad_medica_id'), ('organizacion.area_medica', 'area_medica_id'),
         ('organizacion.area_unidad', 'area_unidad_id'), ('personal.especialidad', 'especialidad_id'),
-        ('derechohabiencia.parentesco', 'parentesco_id'), ('afiliacion.patron', 'patron_id'),
+        ('afiliacion.patron', 'patron_id'),
         ('afiliacion.registro_patronal', 'registro_patronal_id'), ('afiliacion.modalidad', 'modalidad_id'),
         ('farmacia.medicamento', 'medicamento_id'), ('laboratorio.estudio', 'estudio_id'),
         ('laboratorio.parametro', 'parametro_id'), ('laboratorio.bloque', 'bloque_id'),

@@ -17,11 +17,11 @@ DO $$ BEGIN PERFORM public.fn_carga_masiva_inicio(ARRAY['organizacion.consultori
 \echo '  organizacion.consultorio'
 \copy organizacion.consultorio (consultorio_id, area_unidad_id, numero) FROM 'datos/csv_masiva/organizacion.consultorio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  personal.empleado'
-\copy personal.empleado (empleado_id, area_unidad_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_masiva/personal.empleado.csv' WITH (FORMAT csv, HEADER true)
+\copy personal.empleado (empleado_id, area_unidad_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, cedula_profesional, cedula_especialidad, telefono, correo_electronico, consultorio_id, turno) FROM 'datos/csv_masiva/personal.empleado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.derechohabiente'
 \copy derechohabiencia.derechohabiente (derechohabiente_id, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_masiva/derechohabiencia.derechohabiente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.asegurado'
-\copy derechohabiencia.asegurado (derechohabiente_id, parentesco_id, nss) FROM 'datos/csv_masiva/derechohabiencia.asegurado.csv' WITH (FORMAT csv, HEADER true)
+\copy derechohabiencia.asegurado (derechohabiente_id, nss) FROM 'datos/csv_masiva/derechohabiencia.asegurado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.beneficiario'
 \copy derechohabiencia.beneficiario (derechohabiente_id) FROM 'datos/csv_masiva/derechohabiencia.beneficiario.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.adscripcion'
@@ -29,9 +29,9 @@ DO $$ BEGIN PERFORM public.fn_carga_masiva_inicio(ARRAY['organizacion.consultori
 \echo '  afiliacion.afiliacion'
 \copy afiliacion.afiliacion (afiliacion_id, asegurado_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_inicio_vigencia, fecha_fin_vigencia, fecha_baja) FROM 'datos/csv_masiva/afiliacion.afiliacion.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiencia.registro_beneficiario'
-\copy derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta, fecha_fin_vigencia) FROM 'datos/csv_masiva/derechohabiencia.registro_beneficiario.csv' WITH (FORMAT csv, HEADER true)
+\copy derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco, fecha_alta, fecha_fin_vigencia) FROM 'datos/csv_masiva/derechohabiencia.registro_beneficiario.csv' WITH (FORMAT csv, HEADER true)
 \echo '  consulta.cita'
-\copy consulta.cita (cita_id, derechohabiente_id, area_unidad_id, consultorio_id, empleado_id, fecha_hora, tipo, motivo, estado) FROM 'datos/csv_masiva/consulta.cita.csv' WITH (FORMAT csv, HEADER true)
+\copy consulta.cita (cita_id, derechohabiente_id, area_unidad_id, consultorio_id, empleado_id, fecha_hora, tipo, motivo, estado, cita_origen_id) FROM 'datos/csv_masiva/consulta.cita.csv' WITH (FORMAT csv, HEADER true)
 \echo '  consulta.urgencia'
 \copy consulta.urgencia (cita_id, fecha_hora_egreso, destino) FROM 'datos/csv_masiva/consulta.urgencia.csv' WITH (FORMAT csv, HEADER true)
 \echo '  consulta.triage'
@@ -77,7 +77,7 @@ DO $$ BEGIN PERFORM public.fn_carga_masiva_inicio(ARRAY['organizacion.consultori
 \echo '  expediente.nota_urgencia'
 \copy expediente.nota_urgencia (nota_medica_id, cita_id) FROM 'datos/csv_masiva/expediente.nota_urgencia.csv' WITH (FORMAT csv, HEADER true)
 \echo '  incapacidad.incapacidad'
-\copy incapacidad.incapacidad (incapacidad_id, cita_id, empleado_autoriza_id, ramo_seguro_id, tipo_incapacidad_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados, documento_identificacion, numero_identificacion) FROM 'datos/csv_masiva/incapacidad.incapacidad.csv' WITH (FORMAT csv, HEADER true)
+\copy incapacidad.incapacidad (incapacidad_id, cita_id, empleado_autoriza_id, ramo_seguro_id, tipo_incapacidad_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados, documento_identificacion, numero_identificacion, incapacidad_inicial_id) FROM 'datos/csv_masiva/incapacidad.incapacidad.csv' WITH (FORMAT csv, HEADER true)
 \echo '  incapacidad.cubre_empleo'
 \copy incapacidad.cubre_empleo (incapacidad_id, afiliacion_id) FROM 'datos/csv_masiva/incapacidad.cubre_empleo.csv' WITH (FORMAT csv, HEADER true)
 

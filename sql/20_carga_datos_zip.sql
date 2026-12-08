@@ -14,13 +14,12 @@ BEGIN;
 \copy organizacion.unidad_medica (unidad_medica_id, tipo_unidad_medica_id, organo_id, numero_unidad, nombre, hora_apertura, hora_cierre, calle, numero, colonia, codigo_postal, ciudad, municipio, estado, telefono) FROM 'datos/csv_zip/organizacion.unidad_medica.csv' WITH (FORMAT csv, HEADER true)
 \copy organizacion.area_unidad (area_unidad_id, unidad_medica_id, area_medica_id, piso_ala, estatus) FROM 'datos/csv_zip/organizacion.area_unidad.csv' WITH (FORMAT csv, HEADER true)
 \copy personal.especialidad (especialidad_id, nombre) FROM 'datos/csv_zip/personal.especialidad.csv' WITH (FORMAT csv, HEADER true)
-\copy derechohabiencia.parentesco (parentesco_id, clave, parentesco) FROM 'datos/csv_zip/derechohabiencia.parentesco.csv' WITH (FORMAT csv, HEADER true)
 \copy afiliacion.patron (patron_id, rfc, razon_social, calle, numero, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_zip/afiliacion.patron.csv' WITH (FORMAT csv, HEADER true)
 \copy afiliacion.registro_patronal (registro_patronal_id, patron_id, subdelegacion_id, numero_registro, clase, fraccion, prima, estado) FROM 'datos/csv_zip/afiliacion.registro_patronal.csv' WITH (FORMAT csv, HEADER true)
 \copy afiliacion.modalidad (modalidad_id, clave, regimen, descripcion, permite_beneficiarios) FROM 'datos/csv_zip/afiliacion.modalidad.csv' WITH (FORMAT csv, HEADER true)
 \copy farmacia.medicamento (medicamento_id, nombre, presentacion, via_administracion) FROM 'datos/csv_zip/farmacia.medicamento.csv' WITH (FORMAT csv, HEADER true)
 \copy laboratorio.estudio (estudio_id, area_medica_id, nombre, tipo, indicaciones) FROM 'datos/csv_zip/laboratorio.estudio.csv' WITH (FORMAT csv, HEADER true)
-\copy laboratorio.parametro (parametro_id, nombre, unidad_medida, valor_ref_min, valor_ref_max, valor_ref_texto) FROM 'datos/csv_zip/laboratorio.parametro.csv' WITH (FORMAT csv, HEADER true)
+\copy laboratorio.parametro (parametro_id, nombre, unidad_medida, sexo, edad_min, edad_max, valor_ref_min, valor_ref_max, valor_ref_texto) FROM 'datos/csv_zip/laboratorio.parametro.csv' WITH (FORMAT csv, HEADER true)
 \copy laboratorio.bloque (bloque_id, nombre) FROM 'datos/csv_zip/laboratorio.bloque.csv' WITH (FORMAT csv, HEADER true)
 \copy laboratorio.detalle_estudio (detalle_estudio_id, estudio_id, parametro_id, bloque_id) FROM 'datos/csv_zip/laboratorio.detalle_estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy expediente.tipo_nota (tipo_nota_id, nombre, contexto) FROM 'datos/csv_zip/expediente.tipo_nota.csv' WITH (FORMAT csv, HEADER true)
@@ -35,7 +34,6 @@ SELECT setval(pg_get_serial_sequence('organizacion.unidad_medica', 'unidad_medic
 SELECT setval(pg_get_serial_sequence('organizacion.area_medica', 'area_medica_id'), (SELECT max(area_medica_id) FROM organizacion.area_medica)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('organizacion.area_unidad', 'area_unidad_id'), (SELECT max(area_unidad_id) FROM organizacion.area_unidad)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('personal.especialidad', 'especialidad_id'), (SELECT max(especialidad_id) FROM personal.especialidad)) \g /dev/null
-SELECT setval(pg_get_serial_sequence('derechohabiencia.parentesco', 'parentesco_id'), (SELECT max(parentesco_id) FROM derechohabiencia.parentesco)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('afiliacion.patron', 'patron_id'), (SELECT max(patron_id) FROM afiliacion.patron)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('afiliacion.registro_patronal', 'registro_patronal_id'), (SELECT max(registro_patronal_id) FROM afiliacion.registro_patronal)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('afiliacion.modalidad', 'modalidad_id'), (SELECT max(modalidad_id) FROM afiliacion.modalidad)) \g /dev/null

@@ -5,8 +5,9 @@ Los catálogos vienen de `Catalogos_BD_IMSS_v15-*.zip`. Para construir y ejecuta
 
 ## 1. Resumen
 
-La base es 1:1 con el relacional del 4 de diciembre de 2026: **54 tablas, 330 columnas, 75 llaves foráneas**, sin las
-tablas de atributos multivaluados de teléfono y contacto (§3). `datos/verificar_modelo.py` compara la base con el
+La base es 1:1 con el relacional del 4 de diciembre de 2026, con las correcciones de diseño de la propuesta 006
+(§3.1): **53 tablas, 335 columnas, 76 llaves foráneas**, sin las tablas de atributos multivaluados de teléfono y
+contacto (§3). `datos/verificar_modelo.py` compara la base con el
 diagrama en cada construcción.
 
 ## 2. Arquitectura
@@ -15,7 +16,7 @@ diagrama en cada construcción.
 
 | Capa | Contenido | Archivos |
 |---|---|---|
-| 1. Estructura | 10 esquemas, 54 tablas, PK, FK, índices en cada FK | `sql/00–10` |
+| 1. Estructura | 10 esquemas, 53 tablas, PK, FK, índices en cada FK | `sql/00–10` |
 | 2. Reglas | CHECK, UNIQUE, índices parciales, exclusión, disparadores | `sql/11` |
 | 3. Derivados | 3 columnas generadas y las 7 vistas de la página 2 | `sql/12` |
 | 4. Carga | catálogos del zip y datos ficticios | `sql/20`, `sql/21` |
@@ -31,7 +32,7 @@ menciona esquemas.
 |---|---|---|
 | `organizacion` | 9 | organo_desconcentrado, umae, ooad, subdelegacion, tipo_unidad_medica, unidad_medica, area_medica, area_unidad, consultorio |
 | `personal` | 2 | especialidad, empleado |
-| `derechohabiencia` | 6 | derechohabiente, asegurado, beneficiario, parentesco, registro_beneficiario, **adscripcion** |
+| `derechohabiencia` | 5 | derechohabiente, asegurado, beneficiario, registro_beneficiario, **adscripcion** |
 | `afiliacion` | 4 | patron, registro_patronal, modalidad, afiliacion |
 | `consulta` | 3 | cita, urgencia, triage |
 | `farmacia` | 5 | farmacia, medicamento, almacena, receta, detalle_receta |
@@ -67,7 +68,7 @@ flowchart LR
   AFI --> INC
 ```
 
-No hay ciclos de llaves foráneas entre módulos. El orden de instalación se comprobó contra las 75 llaves del
+No hay ciclos de llaves foráneas entre módulos. El orden de instalación se comprobó contra las 76 llaves del
 diagrama y es válido.
 
 ### 2.4 Ejes del modelo
@@ -109,6 +110,20 @@ ahora detecta columnas repetidas y flechas sueltas.
 Quedan desactualizadas, para que el equipo decida: la página 2 («Constraints y checks») todavía nombra
 `telefono_*`, `contacto_patron`, `consultorio.unidad_medica_id` y `solicitud_estudio.fecha_hora_entrega`, y el
 E-R (página 3) conserva `fecha_hora_entrega` en `Solicitud_estudio` además de en `Detalle_solicitud`.
+
+### 3.1 Correcciones de diseño (propuesta 006, 7 de diciembre de 2026)
+
+Sin disparadores nuevos: lo que no cabe en un `CHECK`, `UNIQUE` o llave foránea lo revisa `sql/13` (y las cargas no
+guardan nada si falla), y el generador lo valida antes de escribir los CSV (`validar_estado`, `validar_personal`).
+
+| Cambio | Antes | Ahora |
+|---|---|---|
+| Rangos de referencia | un renglón por parámetro; el rango de hombres y mujeres solo en `valor_ref_texto` | `parametro` tiene `sexo` (`H`, `M`, `A`), `edad_min` y `edad_max`: un renglón por rango (134 → 150 parámetros, 166 → 189 renglones de estudio), `UNIQUE (nombre, sexo, edad_min)`; cada resultado usa el renglón del sexo y la edad del paciente (revisión) |
+| Series de incapacidad | la subsecuente se ligaba a su inicial por fechas | `incapacidad.incapacidad_inicial_id` (FK a sí misma); la subsecuente empieza al día siguiente de que termina otra de su serie, en otra cita (una cita expide a lo más una incapacidad, salvo hospitalización); `v_incapacidad.dias_acumulados` suma por serie |
+| Médico de cada consultorio | no se sabía quién es el médico familiar de cada quien | `empleado.consultorio_id` y `turno` (mismo `CHECK` que `adscripcion.turno`), `UNIQUE (consultorio_id, turno)`, solo médicos; en medicina familiar hay un médico por turno |
+| Referencia entre citas | no existía | `cita.cita_origen_id` (FK a sí misma): la consulta de especialidad apunta a la que la originó |
+| Paciente sin identificar | todos los datos personales obligatorios | `derechohabiente.identificado` y `senas_particulares`; con un `CHECK`, quien no está identificado solo necesita sus señas; no necesita subtipo ni adscripción y solo tiene citas de urgencia |
+| Parentesco | tabla `parentesco` con claves de asegurado y de beneficiario, y `asegurado.parentesco_id` | `registro_beneficiario.parentesco` con `CHECK` de las 8 claves de beneficiario; el tipo de asegurado (OR, ES, PE, FA, VO) sale de la modalidad en `v_asegurado`; los pensionados tienen su modalidad `PE` (clave interna) y no se les expide incapacidad |
 
 ## 4. El zip de catálogos v15 (4 de diciembre de 2026)
 
@@ -155,9 +170,12 @@ Los catálogos se cargan tal como vienen. `datos/preparar_datos_zip.py` solo:
 - sustituye el número del registro patronal 1, sin guardar el valor original;
 - da patrón a los 35 registros patronales que el zip deja sin él (pensiones e incorporación voluntaria): el
   relacional exige `patron_id`, y esos registros los administra el propio IMSS, que se agrega como patrón 501
-  con sus datos públicos (RFC y domicilio de la oficina central; sin teléfono ni correo).
+  con sus datos públicos (RFC y domicilio de la oficina central; sin teléfono ni correo);
+- separa en renglones los parámetros cuyo `valor_ref_texto` trae un rango por sexo o por edad (el primero conserva
+  su ID y los demás van al final), y repite su renglón en cada estudio que los usa (propuesta 006);
+- agrega la modalidad `PE` de pensionados y deja de cargar la hoja de parentesco (propuesta 006).
 
-Esos 37 cambios quedan en `datos/ajustes_zip.csv`.
+Esos 54 cambios quedan en `datos/ajustes_zip.csv`.
 
 ### 5.3 Decisiones donde el diagrama no alcanza
 
@@ -166,14 +184,14 @@ Esos 37 cambios quedan en `datos/ajustes_zip.csv`.
 | Quién libera estudios | como dice la regla: laboratorista, técnico radiólogo o químico | si un médico radiólogo o patólogo debe poder |
 | Notas de hospitalización | no existen en v15 | confirmar que salieron del alcance |
 | Prioridad ordinaria/urgente | desapareció: `tipo_solicitud` es laboratorio/gabinete | si se necesita |
-| Días acumulados | se suman por derechohabiente y ramo dentro de la serie: cada incapacidad inicial abre una serie; subsecuentes y recaídas se suman a la abierta | si la recaída debe abrir serie propia |
+| Días acumulados | se suman por serie: la inicial y las que la nombran en `incapacidad_inicial_id` (subsecuentes y recaídas) | si la recaída debe abrir serie propia |
 | `expediente` | `UNIQUE` por derechohabiente (recomendado en la página 2) | |
 | `con_derecho_servicio_medico` | además de la regla, es falso si el estatus es `baja` | |
-| Agregado médico | sexo + año + régimen + parentesco | **formato supuesto** |
+| Agregado médico | sexo + año + régimen + tipo de asegurado (de la modalidad) o parentesco | **formato supuesto** |
 | `ingreso.cita_id` | sin `UNIQUE`, como el diagrama | si una cita puede originar varios ingresos |
-| `umae.nombre`, `ooad.nombre`, `asegurado.parentesco_id` | se conservan | si son redundantes |
+| `umae.nombre`, `ooad.nombre` | se conservan | si son redundantes |
 | Subdelegación–unidad médica | no existe en v15 | si es intencional |
-| Pensionados e incorporación voluntaria | modalidad 10 (pensionados) o la voluntaria, en un registro patronal a nombre del IMSS | si debe haber modalidad propia, o si el IMSS debe ser el patrón |
+| Pensionados e incorporación voluntaria | pensionados en la modalidad `PE` (clave interna del proyecto, se agrega al catálogo), voluntarios en la suya, en un registro patronal a nombre del IMSS | si el IMSS debe ser el patrón |
 | Quién realiza estudios | igual que quien libera: laboratorista, técnico radiólogo o químico de la misma unidad | si enfermería toma muestras |
 | Varios teléfonos | se guarda uno; en los datos ficticios, el primero que tenía cada derechohabiente | |
 | Modalidades 17 y 40 | no se usan en los datos ficticios: la 17 es subrogación de servicios médicos y la 40 no da servicio médico | |
@@ -185,7 +203,7 @@ Los datos van del **1 de enero de 2000 a la fecha de corte (2 de diciembre de 20
 hasta mayo de 2027. Así se puede consultar cualquier año, por ejemplo 2007. El objetivo es que toda consulta que
 cruce módulos dé resultados coherentes. `datos/generar_datos_inventados.py` cumple esto:
 
-- **Volumen:** dos cargas con las mismas reglas (§5.5): la básica, de 5,000 derechohabientes (291,194 filas,
+- **Volumen:** dos cargas con las mismas reglas (§5.5): la básica, de 5,000 derechohabientes (292,428 filas,
   versionada en git), y la masiva, de 1,000,000 (se cambia con `--derechohabientes`), con unas 5 citas por persona
   en promedio: 5.3 millones de citas y 45.9 millones de filas ficticias. La población de cada estado es proporcional a
   sus UMF en el catálogo (Veracruz, Jalisco y Estado de México son los más grandes), con una UMF por cada
@@ -219,7 +237,8 @@ cruce módulos dé resultados coherentes. `datos/generar_datos_inventados.py` cu
 - **Familia, empleo y domicilio:** entre hermanos que no son gemelos hay al menos nueve meses; las modalidades del
   campo y del hogar tienen sus propios puestos; el código postal es del estado.
 - **Personal por plazas:** cada consultorio, laboratorio o puesto tiene una sucesión de titulares a lo largo de
-  los años. Mientras la ocupan tienen entre 27 y 65 años, según su CURP, y cada consulta, estudio o nota lo firma
+  los años; los consultorios de medicina familiar tienen una plaza por turno, y el paciente consulta con la de su
+  turno. Los titulares actuales tienen su consultorio y turno en `empleado`. Mientras la ocupan tienen entre 27 y 65 años, según su CURP, y cada consulta, estudio o nota lo firma
   quien ocupaba la plaza ese día.
 - **Trayectorias:**
   - empleos con cambios y periodos sin trabajo, desde los 17–25 años;
@@ -248,6 +267,9 @@ cruce módulos dé resultados coherentes. `datos/generar_datos_inventados.py` cu
   - se planean por edad y nunca afectan a un titular con beneficiarios a su cargo;
   - cierran la afiliación, el registro y la adscripción;
   - algunas quedan registradas en urgencias o en el hospital; ninguna tiene citas posteriores.
+- **Citas de especialidad:** apuntan a la última cita atendida de medicina familiar o de la misma especialidad en
+  los 180 días previos, si la hay.
+- **Laboratorio:** cada resultado usa el renglón del parámetro que corresponde al sexo y a la edad del paciente.
 - **Agenda:** ni el médico ni el paciente tienen dos citas a la misma hora, y nadie tiene citas mientras está
   hospitalizado.
 - **Lo que cuelga de una cita:** nota, receta, estudio, ingreso o incapacidad son de una cita atendida y
@@ -257,8 +279,9 @@ cruce módulos dé resultados coherentes. `datos/generar_datos_inventados.py` cu
   - los signos vitales del triage caen en el rango de su color (`triage_niveles`);
   - los estudios de gabinete usan su plantilla (método e interpretación);
   - los diagnósticos son acordes a sexo y edad.
-- **Incapacidades:** forman series: inicial, subsecuentes (con cita de seguimiento al día siguiente del fin) y
-  recaída solo de riesgo de trabajo. No se traslapan, las autoriza el médico de la cita, y el riesgo de trabajo
+- **Incapacidades:** forman series: inicial, subsecuentes (cada una en su cita de seguimiento, desde el día
+  siguiente de que termina la anterior) y recaída solo de riesgo de trabajo; las subsecuentes y la recaída apuntan a
+  su inicial. No se traslapan, las autoriza el médico de la cita, y el riesgo de trabajo
   solo aplica al régimen obligatorio.
 - **Fecha de corte:** el estatus guardado es el de esa fecha, y así se verifica. Ninguna vigencia vence entre el
   corte y el 31 de julio de 2027, así que hasta entonces coincide además con el que calculan las vistas.
@@ -270,7 +293,7 @@ comprobar después.
 
 | | Básica (`sql/21_carga_basica.sql`) | Masiva (`sql/22_carga_masiva.sql`) |
 |---|---|---|
-| Volumen | 5,000 derechohabientes, 291,194 filas, CSV en git | 1,000,000, 45,932,209 filas, CSV generados (4 GB) y comparados con su huella |
+| Volumen | 5,000 derechohabientes, 292,428 filas, CSV en git | 1,000,000, 45,932,209 filas, CSV generados (4 GB) y comparados con su huella |
 | Inserción | `\copy` con todo activo: cada fila pasa por llaves primarias, `UNIQUE`, `CHECK`, llaves foráneas y disparadores | como `pg_restore` (`sql/14_carga_masiva.sql`): sin llaves foráneas, índices secundarios ni disparadores mientras copia; llaves primarias, `UNIQUE` y `CHECK` siguen activos |
 | Al terminar de copiar | ajusta secuencias, `ANALYZE`, `fn_exigir_reglas()` | repone índices (los únicos parciales revisan todas las filas), `ANALYZE`, repone llaves foráneas (PostgreSQL revisa cada una contra todas las filas), comprueba que se repuso exactamente lo que se quitó, enciende disparadores, `fn_exigir_reglas()` |
 | Si algo falla | no se guarda nada | no se guarda nada |
@@ -279,10 +302,11 @@ Revisar fila por fila con disparadores 45 millones de filas tomaría horas; por 
 Lo que se revisa es lo mismo: `fn_exigir_reglas()` (`sql/13_revision.sql`) lanza un error si cualquiera de estas
 funciones encuentra algo:
 
-- `fn_revisar_reglas()`: las 26 reglas de los disparadores de `sql/11`, sobre todas las filas.
-- `fn_revisar_cardinalidad()`: 23 reglas de llaves y de las cardinalidades del E-R que una llave foránea o un
+- `fn_revisar_reglas()`: las reglas de los disparadores de `sql/11` y las de la propuesta 006 que no caben en un
+  `CHECK` (29), sobre todas las filas.
+- `fn_revisar_cardinalidad()`: 22 reglas de llaves y de las cardinalidades del E-R que una llave foránea o un
   `UNIQUE` no alcanzan a exigir (los mínimos, sobre todo).
-- `fn_revisar_coherencia()`: 33 reglas de negocio entre módulos.
+- `fn_revisar_coherencia()`: 38 reglas de negocio entre módulos.
 - `fn_revisar_clinica()`: 21 reglas de coherencia clínica y de contenido, con los criterios de `datos/reglas/*.csv`
   (llegan a la base como las vistas `public.regla_*`, que no son parte del modelo).
 
@@ -296,7 +320,7 @@ Ninguna depende de la fecha actual: la de corte se toma de los datos (la última
 | ES: derechohabiente – asegurado / beneficiario | total, con traslape | disparador diferido; revisión en bloque |
 | Cotiza: asegurado – afiliación | 1 : 1..N | llave foránea; revisión: ningún asegurado sin afiliación |
 | Registra / Es inscrito: asegurado – beneficiario | N : M; cada beneficiario con al menos un registro | llave foránea; índice único parcial (un registro vigente por pareja); revisión: ninguno sin registro, sin dos registros traslapados de la misma pareja |
-| Tipifica / Califica: parentesco | 1 : N | llave foránea; revisión: clave de asegurado (OR, ES, PE, FA, VO) solo en asegurados y de beneficiario solo en registros; HIJO menor de 16, HEST de 16 a 25, hijos al menos 12 años menores, padres al menos 12 mayores y del sexo de su clave, cónyuge desde los 18 |
+| Califica: parentesco del registro | una clave por registro | `CHECK` de las 8 claves; revisión: HIJO menor de 16, HEST de 16 a 25, hijos al menos 12 años menores, padres al menos 12 mayores y del sexo de su clave, cónyuge desde los 18 |
 | Se adscribe: derechohabiente – adscripción | 1 : 1..N, una vigente | llave foránea; índice único parcial; revisión: nadie sin adscripción ni con dos en el mismo periodo |
 | Cita ES urgencia | 1 : 0..1, según `tipo` | PK = FK; disparador; revisión: toda cita de urgencia tiene su registro |
 | Clasificada: urgencia – triage | 1 : 1..N | llave foránea; revisión: ninguna urgencia sin triage |
@@ -312,7 +336,10 @@ Ninguna depende de la fecha actual: la de corte se toma de los datos (la última
 | Asigna: ingreso – cama | 1 : 1..N | disparador diferido; `EXCLUDE` (una cama, un paciente a la vez); índices únicos parciales; revisión: las camas cubren la estancia del ingreso al egreso sin huecos ni traslapes |
 | Es atendido por: ingreso – médico | 1 : 1..N | llave foránea; revisión: todo ingreso con médico tratante |
 | Deriva: cita – ingreso | urgencia con destino hospitalización ⇔ ingreso por urgencias | revisión |
-| Cubre empleo: incapacidad – afiliación | 1 : 1..N | disparador diferido; revisión en bloque |
+| Cubre empleo: incapacidad – afiliación | 1 : 1..N | disparador diferido; revisión en bloque; ninguna afiliación de pensionado |
+| Continúa: incapacidad – su inicial | 0..1 : N | llave foránea a sí misma; revisión: solo las iniciales sin ella, mismo paciente y ramo, subsecuente continua |
+| Origina: cita – cita | 0..1 : N | llave foránea a sí misma; revisión: mismo paciente, anterior y atendida |
+| Ocupa: médico – consultorio y turno | 0..1 : 0..2 | llave foránea; `UNIQUE (consultorio_id, turno)`; `CHECK`: solo médicos; revisión: consultorio de su área |
 | Cuenta: farmacia – unidad | 0..1 : 0..1 | `UNIQUE (unidad_medica_id)` |
 | Defunción (urgencias u hospital) | a lo más una por persona | revisión |
 
@@ -353,7 +380,8 @@ ID de su tabla. Una tercera, que el número de consultorio no se repita en la un
 - **Agenda e incapacidades:**
   - nadie tiene dos citas a la vez ni citas mientras está internado;
   - las incapacidades no se traslapan;
-  - las subsecuentes tienen una inicial previa.
+  - las subsecuentes y recaídas apuntan a una inicial previa del mismo paciente y ramo; la subsecuente empieza al
+    día siguiente de que termina otra de su serie; una cita sin ingreso expide a lo más una incapacidad.
 
 **Coherencia clínica y de contenido** (`fn_revisar_clinica`):
 
@@ -368,10 +396,12 @@ ID de su tabla. Una tercera, que el número de consultorio no se repita en la un
 
 `sql/31_pruebas_reglas.sql` comprueba que todo esto funciona:
 
-- 33 datos inválidos que la base rechaza, entre ellos un teléfono de 3 dígitos, un correo sin arroba, un registro
+- 46 datos inválidos que la base rechaza, entre ellos un turno «nocturno», un parentesco «HERM», dos médicos en el
+  mismo consultorio y turno, una incapacidad o una cita que se apuntan a sí mismas, un teléfono de 3 dígitos, un correo sin arroba, un registro
   patronal sin patrón, un estudio validado sin haberse realizado o entregado antes de validarse, y uno realizado
   por un médico;
-- 31 huecos que la revisión detecta, por ejemplo un derechohabiente sin expediente, una receta sin medicamentos,
+- 1 dato válido que la base acepta: un paciente sin identificar en urgencias;
+- 41 huecos que la revisión detecta, por ejemplo un derechohabiente sin expediente, una receta sin medicamentos,
   una estancia con un minuto sin cama, un número de consultorio repetido en la unidad o una solicitud cuyo estado
   no corresponde al avance de sus estudios;
 - 4 datos inválidos metidos durante una carga masiva, ya sin llaves foráneas: un segundo expediente para el mismo
@@ -386,16 +416,16 @@ Los 4 se rechazan, cada uno por su motivo: al copiar, al reponer índices y llav
 
 | | Básica | Masiva |
 |---|---|---|
-| Estructura contra el diagrama | 54 tablas, 330 columnas, 75 llaves foráneas: coincide | igual |
-| Filas cargadas | 31,255 del zip + 291,194 ficticias | 31,255 + 45,932,209 (generadas; ver nota) |
-| Carga, con las 103 reglas exigidas antes del COMMIT | 5 s | 4 min |
-| `sql/30`: 105 comprobaciones | todas en 0 | ver nota |
+| Estructura contra el diagrama | 53 tablas, 335 columnas, 76 llaves foráneas: coincide | igual |
+| Filas cargadas | 31,282 del zip + 292,428 ficticias | 31,255 + 45,932,209 (generadas; ver nota) |
+| Carga, con las 110 reglas exigidas antes del COMMIT | 5 s | 4 min |
+| `sql/30`: 112 comprobaciones | todas en 0 | ver nota |
 | IDs de las tablas con secuencia | de 1 al total, sin huecos; secuencia en el último + 1 | igual |
-| `sql/31`: datos inválidos rechazados o detectados | 68 de 68 | ver nota |
-| `sql/32`: 22 consultas | todas devuelven filas, salvo «hospitalizados ahora» (nadie internado al corte entre 5,000) | todas devuelven filas |
+| `sql/31`: datos inválidos rechazados o detectados | 92 de 92 | ver nota |
+| `sql/32`: 25 consultas | todas devuelven filas, salvo «hospitalizados ahora» (nadie internado al corte entre 5,000) | todas devuelven filas |
 | Total | 15 s | 9 min |
 
-**Nota sobre la masiva:** con las reglas actuales se probó con 100,000 derechohabientes (105 comprobaciones en 0 y
+**Nota sobre la masiva:** la propuesta 006 solo se comprobó con la básica. Con las reglas anteriores se probó con 100,000 derechohabientes (105 comprobaciones en 0 y
 68 de 68 pruebas) y el millón se generó completo, pero su carga no se ha terminado de comprobar. Sus tiempos son de
 la medición anterior.
 

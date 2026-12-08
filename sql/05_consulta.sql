@@ -6,18 +6,22 @@ CREATE TABLE consulta.cita (
     area_unidad_id     INTEGER     NOT NULL CONSTRAINT fk_cita_area_unidad REFERENCES organizacion.area_unidad,
     consultorio_id     INTEGER     CONSTRAINT fk_cita_consultorio REFERENCES organizacion.consultorio,
     empleado_id        INTEGER     CONSTRAINT fk_cita_empleado REFERENCES personal.empleado,
+    -- cita que la originó (referencia o seguimiento); vacía si no viene de otra, como la primera consulta o urgencias
+    cita_origen_id     INTEGER     CONSTRAINT fk_cita_cita_origen REFERENCES consulta.cita,
     fecha_hora         TIMESTAMP   NOT NULL,
     -- tipo: v15 dice VARCHAR(15), pero 'medicina_familiar' mide 17 (docs/arquitectura.md §5.1, desviación 1)
     tipo               VARCHAR(20) NOT NULL CONSTRAINT ck_cita_tipo CHECK (tipo IN ('medicina_familiar', 'especialidad', 'urgencia')),
     motivo             TEXT,
     estado             VARCHAR(12) NOT NULL CONSTRAINT ck_cita_estado CHECK (estado IN
-                       ('programada', 'en_atencion', 'atendida', 'cancelada', 'no_asistio'))
+                       ('programada', 'en_atencion', 'atendida', 'cancelada', 'no_asistio')),
+    CONSTRAINT ck_cita_origen_distinta CHECK (cita_origen_id <> cita_id)
 );
 COMMENT ON TABLE consulta.cita IS '[ENTIDAD] Origen de urgencia, receta, estudios, ingreso e incapacidad';
 CREATE INDEX ix_cita_derechohabiente_id ON consulta.cita (derechohabiente_id, fecha_hora);
 CREATE INDEX ix_cita_area_unidad_id ON consulta.cita (area_unidad_id, fecha_hora);
 CREATE INDEX ix_cita_consultorio_id ON consulta.cita (consultorio_id);
 CREATE INDEX ix_cita_empleado_id ON consulta.cita (empleado_id);
+CREATE INDEX ix_cita_cita_origen_id ON consulta.cita (cita_origen_id);
 
 CREATE TABLE consulta.urgencia (
     cita_id           INTEGER CONSTRAINT pk_urgencia PRIMARY KEY

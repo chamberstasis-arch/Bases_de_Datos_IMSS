@@ -86,11 +86,13 @@ SELECT 'empleo' AS que, p.razon_social AS detalle, rp.numero_registro AS clave, 
  WHERE a.asegurado_id = (SELECT asegurado_id FROM derechohabiencia.registro_beneficiario   -- ← cámbialo: el que tiene
                           WHERE asegurado_id <= 2000 GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1)   -- más beneficiarios
 UNION ALL
-SELECT 'beneficiario', b.nombres || ' ' || b.primer_apellido, pa.parentesco, NULL, r.fecha_alta,
-       CASE WHEN b.con_derecho_servicio_medico THEN 'con derecho' ELSE 'sin derecho' END
+SELECT 'beneficiario', b.nombres || ' ' || b.primer_apellido,
+       CASE r.parentesco WHEN 'CONY' THEN 'Cónyuge' WHEN 'CONC' THEN 'Concubina(o)' WHEN 'UCIV' THEN 'Unión civil'
+                         WHEN 'HIJO' THEN 'Hijo(a) menor de 16' WHEN 'HEST' THEN 'Hijo(a) estudiante'
+                         WHEN 'HINC' THEN 'Hijo(a) con incapacidad' WHEN 'PADR' THEN 'Padre' ELSE 'Madre' END,
+       NULL, r.fecha_alta, CASE WHEN b.con_derecho_servicio_medico THEN 'con derecho' ELSE 'sin derecho' END
   FROM derechohabiencia.registro_beneficiario r
   JOIN derechohabiencia.v_derechohabiente b ON b.derechohabiente_id = r.beneficiario_id
-  JOIN derechohabiencia.parentesco pa ON pa.parentesco_id = r.parentesco_id
  WHERE r.asegurado_id = (SELECT asegurado_id FROM derechohabiencia.registro_beneficiario   -- ← cámbialo (el mismo)
                           WHERE asegurado_id <= 2000 GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1)
  ORDER BY 1, 5;
@@ -300,3 +302,39 @@ SELECT k.consultorio_id, u.nombre AS unidad, m.matricula, m.nombres || ' ' || m.
                              GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 1)                 --   con más adscritos
  GROUP BY k.consultorio_id, u.nombre, m.empleado_id
  ORDER BY desde;
+
+-- 23. ¿Quién es mi médico familiar? El que tiene hoy el consultorio y el turno de mi adscripción vigente.
+SELECT d.derechohabiente_id, d.nombres || ' ' || d.primer_apellido AS paciente, u.nombre AS unidad,
+       k.numero AS consultorio, a.turno, m.matricula, m.nombres || ' ' || m.primer_apellido AS medico_familiar
+  FROM derechohabiencia.adscripcion a
+  JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+  JOIN organizacion.consultorio k ON k.consultorio_id = a.consultorio_id
+  JOIN organizacion.area_unidad ak ON ak.area_unidad_id = k.area_unidad_id
+  JOIN organizacion.unidad_medica u ON u.unidad_medica_id = ak.unidad_medica_id
+  LEFT JOIN personal.empleado m ON m.consultorio_id = a.consultorio_id AND m.turno = a.turno
+ WHERE a.fecha_fin IS NULL
+ ORDER BY d.derechohabiente_id
+ LIMIT 20;
+
+-- 24. Consultas de especialidad y la cita que las originó (referencia del médico familiar o seguimiento).
+SELECT c.cita_id, c.fecha_hora::date AS fecha, am.nombre AS area, o.cita_id AS cita_origen, o.fecha_hora::date AS fecha_origen,
+       amo.nombre AS area_origen
+  FROM consulta.cita c
+  JOIN organizacion.area_unidad au ON au.area_unidad_id = c.area_unidad_id
+  JOIN organizacion.area_medica am ON am.area_medica_id = au.area_medica_id
+  LEFT JOIN consulta.cita o ON o.cita_id = c.cita_origen_id
+  LEFT JOIN organizacion.area_unidad auo ON auo.area_unidad_id = o.area_unidad_id
+  LEFT JOIN organizacion.area_medica amo ON amo.area_medica_id = auo.area_medica_id
+ WHERE c.tipo = 'especialidad'
+ ORDER BY c.cita_id
+ LIMIT 20;
+
+-- 25. Series de incapacidad: cada inicial con sus subsecuentes y recaídas, y los días acumulados.
+SELECT coalesce(vi.incapacidad_inicial_id, vi.incapacidad_id) AS serie, vi.incapacidad_id, t.clave AS tipo, rs.clave AS ramo,
+       vi.fecha_inicio, vi.fecha_fin, vi.dias_autorizados, vi.dias_acumulados
+  FROM incapacidad.v_incapacidad vi
+  JOIN incapacidad.tipo_incapacidad t USING (tipo_incapacidad_id)
+  JOIN incapacidad.ramo_seguro rs USING (ramo_seguro_id)
+ WHERE coalesce(vi.incapacidad_inicial_id, vi.incapacidad_id) IN
+       (SELECT incapacidad_inicial_id FROM incapacidad.incapacidad GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 3)
+ ORDER BY serie, vi.fecha_inicio;

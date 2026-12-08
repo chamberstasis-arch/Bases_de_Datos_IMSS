@@ -24,6 +24,8 @@ CREATE TABLE incapacidad.incapacidad (
     empleado_autoriza_id     INTEGER     NOT NULL CONSTRAINT fk_incapacidad_empleado REFERENCES personal.empleado,
     ramo_seguro_id           INTEGER     NOT NULL CONSTRAINT fk_incapacidad_ramo_seguro REFERENCES incapacidad.ramo_seguro,
     tipo_incapacidad_id      INTEGER     NOT NULL CONSTRAINT fk_incapacidad_tipo_incapacidad REFERENCES incapacidad.tipo_incapacidad,
+    -- la inicial (INI) de la serie: vacía en la inicial; las subsecuentes (SUB) y recaídas (REC) apuntan a ella
+    incapacidad_inicial_id   INTEGER     CONSTRAINT fk_incapacidad_inicial REFERENCES incapacidad.incapacidad,
     serie_folio              VARCHAR(20) NOT NULL CONSTRAINT uq_incapacidad_serie_folio UNIQUE,
     fecha_expedicion         DATE        NOT NULL CONSTRAINT ck_incapacidad_expedicion CHECK (fecha_expedicion <= CURRENT_DATE),
     fecha_inicio             DATE        NOT NULL,
@@ -32,13 +34,15 @@ CREATE TABLE incapacidad.incapacidad (
     documento_identificacion VARCHAR(30) CONSTRAINT ck_incapacidad_documento CHECK (documento_identificacion IN
                              ('INE', 'pasaporte', 'cedula_profesional', 'licencia')),
     numero_identificacion    VARCHAR(30),
-    CONSTRAINT ck_incapacidad_identificacion CHECK ((documento_identificacion IS NULL) = (numero_identificacion IS NULL))
+    CONSTRAINT ck_incapacidad_identificacion CHECK ((documento_identificacion IS NULL) = (numero_identificacion IS NULL)),
+    CONSTRAINT ck_incapacidad_inicial_distinta CHECK (incapacidad_inicial_id <> incapacidad_id)
 );
 COMMENT ON TABLE incapacidad.incapacidad IS '[ENTIDAD]';
 CREATE INDEX ix_incapacidad_cita_id ON incapacidad.incapacidad (cita_id);
 CREATE INDEX ix_incapacidad_empleado_autoriza_id ON incapacidad.incapacidad (empleado_autoriza_id);
 CREATE INDEX ix_incapacidad_ramo_seguro_id ON incapacidad.incapacidad (ramo_seguro_id);
 CREATE INDEX ix_incapacidad_tipo_incapacidad_id ON incapacidad.incapacidad (tipo_incapacidad_id);
+CREATE INDEX ix_incapacidad_incapacidad_inicial_id ON incapacidad.incapacidad (incapacidad_inicial_id);
 
 CREATE TABLE incapacidad.cubre_empleo (
     incapacidad_id INTEGER CONSTRAINT fk_cubre_empleo_incapacidad REFERENCES incapacidad.incapacidad,

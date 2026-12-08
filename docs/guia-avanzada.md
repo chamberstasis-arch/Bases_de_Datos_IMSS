@@ -119,7 +119,7 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 | | Carga básica | Carga masiva |
 |---|---|---|
 | Derechohabientes | 5,000 | 1,000,000 |
-| Filas ficticias | 291,194 | 45,932,209 |
+| Filas ficticias | 292,428 | 45,932,209 |
 | CSV | `datos/csv_basica/` (20 MB, **en git**) | `datos/csv_masiva/` (4 GB, se genera; necesita el zip). Se compara archivo por archivo con el millón de referencia (`datos/csv_masiva.sha256`) |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y disparadores (los de participación total, al COMMIT) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
@@ -188,14 +188,14 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 
 | Orden | Archivo | Qué esperar |
 |---|---|---|
-| 1 | `1_estructura.sql` | 10 esquemas, 54 tablas, reglas, vistas, funciones de revisión y de carga masiva |
+| 1 | `1_estructura.sql` | 10 esquemas, 53 tablas, reglas, vistas, funciones de revisión y de carga masiva |
 | 2 | `2_datos_zip.sql` | catálogos |
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |
 | | `3_carga_masiva_psql.sql` (solo si ya generaste la masiva) | usa `\copy`, así que solo corre con el cliente `psql`: `psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql` (algunos clientes gráficos lo invocan; en DBeaver, *Herramientas* → *Ejecutar script*). Sus rutas son absolutas: solo sirve en la computadora donde se generó |
 | 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 105 comprobaciones en 0 (con la masiva tarda un minuto) |
 | 5 | `5_pruebas_reglas.sql` | 68 de 68 correctas; no deja cambios |
-| 6 | `6_consultas.sql` | 22 consultas que cruzan módulos; conviene ejecutar cada una aparte |
+| 6 | `6_consultas.sql` | 25 consultas que cruzan módulos; conviene ejecutar cada una aparte |
 
 Son SQL puro, sin órdenes de `psql`. Cada archivo es una transacción. Si algo falla, corrige y ejecuta `ROLLBACK`
 antes de reintentar; para empezar de cero, borra la base y créala otra vez. Los archivos de `sql/sql_puro/` se

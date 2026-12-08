@@ -8,10 +8,10 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 
 | | |
 |---|---|
-| Modelo | 54 tablas en 10 esquemas (uno por módulo), 330 columnas y 75 llaves foráneas |
+| Modelo | 53 tablas en 10 esquemas (uno por módulo), 335 columnas y 76 llaves foráneas |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 291,194 filas ficticias y 31,255 de los catálogos oficiales |
-| Comprobaciones | 105 verificaciones de consistencia y 68 pruebas de rechazo de datos inválidos, en cada construcción |
+| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 292,428 filas ficticias y 31,282 de los catálogos oficiales |
+| Comprobaciones | 112 verificaciones de consistencia y 92 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -76,7 +76,7 @@ Cualquier cliente de PostgreSQL pide los mismos datos:
 - **Un lenguaje de programación:** usa la URL o los datos de la tabla con el controlador de PostgreSQL del lenguaje.
 
 Las tablas no están en `public`: cada módulo es un esquema (`consulta.cita`, `farmacia.receta`…). En el cliente
-aparecen bajo la base `imss`. Hay 22 consultas de ejemplo que cruzan módulos en [`sql/32_consultas.sql`](sql/32_consultas.sql).
+aparecen bajo la base `imss`. Hay 25 consultas de ejemplo que cruzan módulos en [`sql/32_consultas.sql`](sql/32_consultas.sql).
 
 Si el cliente corre en otro contenedor, o quieres abrir el servidor a tu red local, ve a la
 [guía avanzada](docs/guia-avanzada.md).

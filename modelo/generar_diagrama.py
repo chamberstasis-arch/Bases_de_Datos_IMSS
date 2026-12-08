@@ -47,7 +47,7 @@ MODULOS = {
         ['resultado', 'estudio'], ['detalle_estudio', 'parametro', 'bloque']]),
     'afiliacion': ('Afiliación', '#FFF2CC', [['patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
     'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [
-        ['derechohabiente'], ['asegurado', 'beneficiario', 'parentesco'],
+        ['derechohabiente'], ['asegurado', 'beneficiario'],
         ['registro_beneficiario', 'adscripcion']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['urgencia', 'triage']]),
     'farmacia': ('Farmacia', '#D5E8D4', [['farmacia', 'almacena', 'medicamento'], ['receta', 'detalle_receta']]),

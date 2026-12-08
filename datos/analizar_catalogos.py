@@ -22,7 +22,7 @@ SALIDA = os.path.join(RAIZ, 'docs', 'analisis-catalogos.md')
 CARPETA = '01_carga_directa_postgresql'
 ESQUEMA = {'organo_desconcentrado': 'organizacion', 'tipo_unidad_medica': 'organizacion', 'area_medica': 'organizacion',
            'bloque': 'laboratorio', 'parametro': 'laboratorio', 'patron': 'afiliacion', 'modalidad': 'afiliacion',
-           'parentesco': 'derechohabiencia', 'medicamento': 'farmacia', 'especialidad': 'personal', 'tipo_nota': 'expediente',
+           'medicamento': 'farmacia', 'especialidad': 'personal', 'tipo_nota': 'expediente',
            'ramo_seguro': 'incapacidad', 'tipo_incapacidad': 'incapacidad', 'umae': 'organizacion', 'ooad': 'organizacion',
            'unidad_medica': 'organizacion', 'estudio': 'laboratorio', 'subdelegacion': 'organizacion',
            'area_unidad': 'organizacion', 'detalle_estudio': 'laboratorio', 'registro_patronal': 'afiliacion'}

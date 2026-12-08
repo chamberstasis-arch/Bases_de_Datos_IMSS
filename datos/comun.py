@@ -154,3 +154,100 @@ class Carga:
         for nombre, _, filas in self.tablas:
             print(f'  {nombre:48} {len(filas):>7}')
         print(f'  {"TOTAL":48} {total:>7}')
+
+
+# ---------------------------------------------------------------------------------------------- ajustes al modelo
+# Modalidad interna para pensionados: el catálogo oficial no la tiene y los pensionados compartían la 10 con los
+# trabajadores activos. De ella sale el tipo de asegurado PE (derechohabiencia.v_asegurado). No es clave oficial.
+MODALIDAD_PENSIONADOS = dict(clave='PE', regimen='obligatorio', permite_beneficiarios=True,
+                             descripcion='Pensionados por invalidez, vejez, cesantía o riesgo de trabajo '
+                                         '(clave interna del proyecto, no oficial del IMSS)')
+
+_NUMERO = r'(\d+(?:\.\d+)?)'
+
+
+def _limites(segmento, minimo, maximo):
+    """(mínimo, máximo) de un texto como «13.5 - 17.5 g/dL», «>= 40 mg/dL» o «Menor a 125 pg/mL»."""
+    m = re.search(_NUMERO + r'\s*-\s*' + _NUMERO, segmento)
+    if m:
+        return m.group(1), m.group(2)
+    m = re.search(r'(?:>=|Mayor a)\s*' + _NUMERO, segmento)
+    if m:
+        return m.group(1), maximo
+    m = re.search(r'(?:<|Menor a)\s*' + _NUMERO, segmento)
+    if m:
+        return minimo, m.group(1)
+    return None
+
+
+def rangos_parametro(p):
+    """Rangos de referencia de un parámetro del zip: [(sexo, edad_min, edad_max, mínimo, máximo, texto)].
+    Si su texto los da por sexo («Hombres: 13.5 - 17.5 g/dL; Mujeres: 12.0 - 16.0 g/dL») o por edad
+    («Menor a 125 pg/mL (< 75 años); Menor a 450 pg/mL (>= 75 años)»), uno por cada uno; si no, uno para ambos sexos
+    (A) y todas las edades, con el rango y el texto del zip."""
+    unico = [('A', 0, None, p['valor_ref_min'], p['valor_ref_max'], p['valor_ref_texto'])]
+    segmentos = [s.strip() for s in (p['valor_ref_texto'] or '').split(';') if s.strip()]
+    if len(segmentos) < 2 or p['valor_ref_min'] is None or p['valor_ref_max'] is None:
+        return unico
+    rangos = []
+    for s in segmentos:
+        sexo = 'H' if s.startswith('Hombres') else 'M' if s.startswith('Mujeres') else 'A'
+        edad_min, edad_max, valor = 0, None, s.split(':', 1)[-1]
+        m = re.search(r'\((<|>=)\s*(\d+)\s*años\)', valor)
+        if m:
+            edad_min, edad_max = (0, int(m.group(2)) - 1) if m.group(1) == '<' else (int(m.group(2)), None)
+            valor = valor.replace(m.group(0), '')
+        limites = _limites(valor, p['valor_ref_min'], p['valor_ref_max'])
+        if (sexo == 'A' and not m) or limites is None:
+            return unico                                        # no es un rango por sexo o edad
+        rangos.append((sexo, edad_min, edad_max, *limites, s[:80]))
+    if len({(r[0], r[1]) for r in rangos}) < len(rangos):
+        return unico
+    return rangos
+
+
+def parametros_por_rango(parametros, detalles):
+    """Un renglón de parametro por cada rango de referencia (rangos_parametro) y, en detalle_estudio, uno por cada
+    renglón: cada estudio lleva todos. El primer rango conserva el ID del zip; los demás toman IDs nuevos, después del
+    último, en el orden del zip. Devuelve (parametros, detalles) en el orden del zip, con los renglones nuevos junto a
+    su original."""
+    sig_p = max(p['parametro_id'] for p in parametros) + 1
+    renglones, salida_p = {}, []
+    for p in sorted(parametros, key=lambda x: x['parametro_id']):
+        renglones[p['parametro_id']] = []
+        for k, (sexo, edad_min, edad_max, lo, hi, txt) in enumerate(rangos_parametro(p)):
+            pid = p['parametro_id'] if k == 0 else sig_p
+            sig_p += k > 0
+            salida_p.append(dict(p, parametro_id=pid, sexo=sexo, edad_min=edad_min, edad_max=edad_max,
+                                 valor_ref_min=lo, valor_ref_max=hi, valor_ref_texto=txt))
+            renglones[p['parametro_id']].append(pid)
+    sig_d = max(d['detalle_estudio_id'] for d in detalles) + 1
+    salida_d = []
+    for d in sorted(detalles, key=lambda x: x['detalle_estudio_id']):
+        for k, pid in enumerate(renglones[d['parametro_id']]):
+            did = d['detalle_estudio_id'] if k == 0 else sig_d
+            sig_d += k > 0
+            salida_d.append(dict(d, detalle_estudio_id=did, parametro_id=pid))
+    validar_parametros(salida_p)
+    return salida_p, salida_d
+
+
+def validar_parametros(parametros):
+    """Lo que exige la base (CHECK, UNIQUE y la revisión de traslapes), antes de escribir un solo CSV."""
+    vistos = {}
+    for p in parametros:
+        assert p['sexo'] in ('H', 'M', 'A') and p['edad_min'] >= 0, p
+        assert p['edad_max'] is None or p['edad_max'] >= p['edad_min'], p
+        if p['valor_ref_min'] is not None and p['valor_ref_max'] is not None:
+            assert float(p['valor_ref_min']) <= float(p['valor_ref_max']), p
+        for q in vistos.get(p['nombre'], []):
+            mismo_sexo = p['sexo'] == q['sexo'] or 'A' in (p['sexo'], q['sexo'])
+            se_cruzan = (p['edad_min'] <= (q['edad_max'] if q['edad_max'] is not None else 999)
+                         and q['edad_min'] <= (p['edad_max'] if p['edad_max'] is not None else 999))
+            assert not (mismo_sexo and se_cruzan), f'rangos traslapados de {p["nombre"]}'
+        vistos.setdefault(p['nombre'], []).append(p)
+
+
+def aplica_parametro(p, sexo, edad):
+    """¿El renglón p de un parámetro corresponde a una persona de ese sexo y esa edad? (como fn_parametro_aplica)"""
+    return p['sexo'] in ('A', sexo) and p['edad_min'] <= edad and (p['edad_max'] is None or edad <= p['edad_max'])

@@ -10,14 +10,22 @@ CREATE TABLE laboratorio.estudio (
 COMMENT ON TABLE laboratorio.estudio IS '[ENTIDAD] Catálogo';
 CREATE INDEX ix_estudio_area_medica_id ON laboratorio.estudio (area_medica_id);
 
+-- Un renglón por rango de referencia: si el rango cambia con el sexo o la edad, el parámetro se repite (Hemoglobina
+-- para hombres y para mujeres) y cada estudio lleva todos sus renglones; el resultado usa el que corresponde al
+-- paciente. sexo A: ambos. Edades en años cumplidos; edad_max vacía: sin tope.
 CREATE TABLE laboratorio.parametro (
     parametro_id    SERIAL CONSTRAINT pk_parametro PRIMARY KEY,
     nombre          VARCHAR(80) NOT NULL,
     unidad_medida   VARCHAR(20),
+    sexo            CHAR(1)     NOT NULL DEFAULT 'A' CONSTRAINT ck_parametro_sexo CHECK (sexo IN ('H', 'M', 'A')),
+    edad_min        SMALLINT    NOT NULL DEFAULT 0 CONSTRAINT ck_parametro_edad_min CHECK (edad_min >= 0),
+    edad_max        SMALLINT,
     valor_ref_min   NUMERIC(10, 3),
     valor_ref_max   NUMERIC(10, 3),
     valor_ref_texto VARCHAR(80),
-    CONSTRAINT ck_parametro_rango CHECK (valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max)
+    CONSTRAINT ck_parametro_rango CHECK (valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max),
+    CONSTRAINT ck_parametro_edades CHECK (edad_max IS NULL OR edad_max >= edad_min),
+    CONSTRAINT uq_parametro_nombre_sexo_edad UNIQUE (nombre, sexo, edad_min)
 );
 COMMENT ON TABLE laboratorio.parametro IS '[ENTIDAD] Catálogo';
 

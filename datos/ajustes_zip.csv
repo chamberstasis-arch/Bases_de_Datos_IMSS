@@ -36,3 +36,20 @@ registro_patronal.patron_id,700,(vacío),501,registro de pensiones o incorporaci
 registro_patronal.patron_id,701,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
 registro_patronal.patron_id,702,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
 registro_patronal.patron_id,703,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
+modalidad,16,(no existe),PE,modalidad interna para pensionados (no oficial): compartían la 10 con los trabajadores activos
+parametro.sexo_edad,1,Eritrocitos (Glóbulos Rojos): un rango (Hombres: 4.5 - 5.8 10^6/µL…),1 H 0- años: 4.5-5.8 · 135 M 0- años: 4.0-5.2,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,2,Hemoglobina: un rango (Hombres: 13.5 - 17.5 g/dL…),2 H 0- años: 13.5-17.5 · 136 M 0- años: 12.0-16.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,3,Hematocrito: un rango (Hombres: 41.0 - 52.0 %…),3 H 0- años: 41.0-52.0 · 137 M 0- años: 36.0-46.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,18,Velocidad de Sedimentación Globular (VSG): un rango (Hombres: 0 - 15 mm/h…),18 H 0- años: 0-15 · 138 M 0- años: 0-20,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,33,Creatinina Sérica: un rango (Hombres: 0.7 - 1.3 mg/dL…),33 H 0- años: 0.7-1.3 · 139 M 0- años: 0.6-1.1,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,34,Ácido Úrico Sérico: un rango (Hombres: 3.5 - 7.0 mg/dL…),34 H 0- años: 3.5-7.0 · 140 M 0- años: 2.5-6.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,38,Colesterol HDL: un rango (Hombres: >= 40 mg/dL…),38 H 0- años: 40-100 · 141 M 0- años: 50-100,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,45,Aspartato Aminotransferasa (AST / TGO): un rango (Hombres: 10 - 40 U/L…),45 H 0- años: 10-40 · 142 M 0- años: 10-35,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,46,Alanina Aminotransferasa (ALT / TGP): un rango (Hombres: 10 - 45 U/L…),46 H 0- años: 10-45 · 143 M 0- años: 7-35,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,48,Gamma Glutamil Transferasa (GGT): un rango (Hombres: 10 - 61 U/L…),48 H 0- años: 10-61 · 144 M 0- años: 8-38,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,62,Hierro Sérico: un rango (Hombres: 65 - 170 µg/dL…),62 H 0- años: 65-170 · 145 M 0- años: 50-150,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,63,Ferritina Sérica: un rango (Hombres: 30 - 300 ng/mL…),63 H 0- años: 30-300 · 146 M 0- años: 15-150,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,67,Creatinquinasa Total (CK): un rango (Hombres: 39 - 190 U/L…),67 H 0- años: 39-190 · 147 M 0- años: 26-140,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,69,Péptido Natriurético Tipo B (NT-proBNP): un rango (Menor a 125 pg/mL (< 75 años)…),69 A 0-74 años: 0-125 · 148 A 75- años: 0-450,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,83,Prolactina Sérica: un rango (Hombres: 2.0 - 18.0 ng/mL…),83 H 0- años: 2.0-18.0 · 149 M 0- años: 3.0-25.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"
+parametro.sexo_edad,104,Depuración de Creatinina en 24 Horas: un rango (Hombres: 95 - 135 mL/min…),104 H 0- años: 95-135 · 150 M 0- años: 85-125,"un renglón por rango de sexo o edad, como dice su texto de referencia"

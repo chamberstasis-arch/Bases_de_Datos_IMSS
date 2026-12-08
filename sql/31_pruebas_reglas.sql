@@ -1,7 +1,8 @@
 -- Cada caso intenta violar una regla y DEBE ser rechazado (o detectado). No deja cambios (ROLLBACK).
 -- SQL puro: funciona en psql y en el editor de cualquier cliente. Requiere los datos de 20_ y de una carga ficticia (21 o 22).
 --   debe_fallar:        la base rechaza la sentencia (NOT NULL, CHECK, UNIQUE, llave foránea o disparador).
---   debe_detectar:      la sentencia entra, pero fn_revisar_cardinalidad o fn_revisar_coherencia la señalan (y las
+--   debe_aceptar:       la base acepta la sentencia (un caso válido que antes no se podía registrar).
+--   debe_detectar:      la sentencia entra, pero fn_revisar_reglas, _cardinalidad o _coherencia la señalan (y las
 --                       cargas, que llaman a fn_exigir_reglas antes del COMMIT, no guardarían nada).
 --   debe_detectar_clinica: lo mismo para fn_revisar_clinica (las reglas de datos/reglas).
 --   carga_debe_fallar:  dentro de una carga masiva (sin llaves foráneas ni disparadores mientras se copia), el dato
@@ -31,6 +32,24 @@ BEGIN
     END;
 END $$;
 
+CREATE FUNCTION pg_temp.debe_aceptar(regla text, sentencia text) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint;
+BEGIN
+    BEGIN
+        EXECUTE sentencia;
+        GET DIAGNOSTICS afectadas = ROW_COUNT;
+        SET CONSTRAINTS ALL IMMEDIATE;          -- dispara las reglas diferidas
+        RAISE EXCEPTION '%', afectadas USING ERRCODE = 'P0096';                -- deshace la sentencia
+    EXCEPTION
+        WHEN SQLSTATE 'P0096' THEN
+            INSERT INTO prueba (regla, resultado, detalle)
+            VALUES (regla, CASE WHEN SQLERRM::bigint > 0 THEN 'OK' ELSE 'SIN CASO' END,
+                    CASE WHEN SQLERRM::bigint > 0 THEN 'aceptada' ELSE 'no hubo filas que probar' END);
+        WHEN OTHERS THEN
+            INSERT INTO prueba (regla, resultado, detalle) VALUES (regla, 'FALLA', 'rechazada: ' || left(SQLERRM, 80));
+    END;
+END $$;
+
 CREATE FUNCTION pg_temp.debe_detectar(regla text, sentencia text) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE afectadas bigint; detectadas bigint;
 BEGIN
@@ -38,7 +57,8 @@ BEGIN
         EXECUTE sentencia;
         GET DIAGNOSTICS afectadas = ROW_COUNT;
         SELECT coalesce(sum(x.violaciones), 0) INTO detectadas
-          FROM (SELECT * FROM public.fn_revisar_cardinalidad() UNION ALL SELECT * FROM public.fn_revisar_coherencia()) x
+          FROM (SELECT * FROM public.fn_revisar_reglas() UNION ALL SELECT * FROM public.fn_revisar_cardinalidad()
+                UNION ALL SELECT * FROM public.fn_revisar_coherencia()) x
          WHERE x.regla = debe_detectar.regla;
         RAISE EXCEPTION '%', detectadas USING ERRCODE = 'P0098';                -- deshace la sentencia
     EXCEPTION
@@ -115,25 +135,51 @@ PERFORM pg_temp.debe_fallar('Registro patronal sin patrón',
   $q$UPDATE afiliacion.registro_patronal SET patron_id = NULL WHERE registro_patronal_id = 1$q$);
 
 PERFORM pg_temp.debe_fallar('Derechohabiente sin subtipo (diferida)',
-  $q$INSERT INTO derechohabiencia.derechohabiente SELECT 2000000000, 'ZZZZ000101HXXZZZ09', nombres, primer_apellido, segundo_apellido, 'H', fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado FROM derechohabiencia.derechohabiente LIMIT 1$q$);
+  $q$INSERT INTO derechohabiencia.derechohabiente (derechohabiente_id, curp, nombres, primer_apellido, segundo_apellido, sexo,
+        fecha_nacimiento, lugar_nacimiento, estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado)
+    SELECT 2000000000, 'ZZZZ000101HXXZZZ09', nombres, primer_apellido, segundo_apellido, 'H', fecha_nacimiento, lugar_nacimiento,
+           estatus, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado
+      FROM derechohabiencia.derechohabiente LIMIT 1$q$);
+
+-- 006.6: registro provisional de quien llega a urgencias sin poder identificarse
+PERFORM pg_temp.debe_fallar('Derechohabiente identificado sin CURP',
+  $q$UPDATE derechohabiencia.derechohabiente SET curp = NULL WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Derechohabiente sin identificar y sin señas particulares',
+  $q$INSERT INTO derechohabiencia.derechohabiente (derechohabiente_id, identificado, sexo, estatus)
+    VALUES (2000000000, false, 'H', 'no_vigente')$q$);
+PERFORM pg_temp.debe_aceptar('Paciente sin identificar atendido en urgencias, sin ser asegurado ni beneficiario',
+  $q$WITH d AS (INSERT INTO derechohabiencia.derechohabiente (derechohabiente_id, identificado, sexo, estatus, senas_particulares)
+                VALUES (2000000000, false, 'H', 'no_vigente', 'Hombre de unos 40 años, tatuaje de un ancla en el antebrazo derecho')
+                RETURNING derechohabiente_id)
+    INSERT INTO consulta.cita (cita_id, derechohabiente_id, area_unidad_id, fecha_hora, tipo, estado)
+    SELECT 2000000000, d.derechohabiente_id, c.area_unidad_id, c.fecha_hora, 'urgencia', 'en_atencion'
+      FROM d, (SELECT area_unidad_id, fecha_hora FROM consulta.cita WHERE tipo = 'urgencia' ORDER BY cita_id LIMIT 1) c$q$);
+
+-- 006.7: el parentesco es una clave de cada registro
+PERFORM pg_temp.debe_fallar('Parentesco que no está en la lista',
+  $q$UPDATE derechohabiencia.registro_beneficiario SET parentesco = 'HERM' WHERE registro_beneficiario_id = 1$q$);
 
 PERFORM pg_temp.debe_fallar('Beneficiario de sí mismo',
-  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
-    SELECT 2000000000, derechohabiente_id, derechohabiente_id, 6, CURRENT_DATE
+  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco, fecha_alta)
+    SELECT 2000000000, derechohabiente_id, derechohabiente_id, 'CONY', CURRENT_DATE
       FROM derechohabiencia.asegurado JOIN derechohabiencia.beneficiario USING (derechohabiente_id) LIMIT 1$q$);
 
 PERFORM pg_temp.debe_fallar('Dos registros vigentes para la misma pareja',
-  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
-    SELECT 2000000000, asegurado_id, beneficiario_id, parentesco_id, fecha_alta
+  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco, fecha_alta)
+    SELECT 2000000000, asegurado_id, beneficiario_id, parentesco, fecha_alta
       FROM derechohabiencia.registro_beneficiario WHERE fecha_fin_vigencia IS NULL LIMIT 1$q$);
 
 PERFORM pg_temp.debe_fallar('Beneficiario con modalidad que no los permite',
-  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco_id, fecha_alta)
-    SELECT 2000000000, a.asegurado_id, b.derechohabiente_id, 9, CURRENT_DATE
+  $q$INSERT INTO derechohabiencia.registro_beneficiario (registro_beneficiario_id, asegurado_id, beneficiario_id, parentesco, fecha_alta)
+    SELECT 2000000000, a.asegurado_id, b.derechohabiente_id, 'HIJO', CURRENT_DATE
       FROM afiliacion.afiliacion a JOIN afiliacion.modalidad m USING (modalidad_id), derechohabiencia.beneficiario b
      WHERE NOT m.permite_beneficiarios AND a.fecha_baja IS NULL AND a.asegurado_id <> b.derechohabiente_id
        AND NOT EXISTS (SELECT 1 FROM afiliacion.afiliacion x JOIN afiliacion.modalidad y USING (modalidad_id)
                         WHERE x.asegurado_id = a.asegurado_id AND x.fecha_baja IS NULL AND y.permite_beneficiarios) LIMIT 1$q$);
+
+-- 006.4: el turno se valida igual en la adscripción del derechohabiente y en el consultorio del médico
+PERFORM pg_temp.debe_fallar('Turno de adscripción que no es matutino ni vespertino',
+  $q$UPDATE derechohabiencia.adscripcion SET turno = 'nocturno' WHERE adscripcion_id = 1$q$);
 
 PERFORM pg_temp.debe_fallar('Segunda adscripción vigente',
   $q$INSERT INTO derechohabiencia.adscripcion (adscripcion_id, derechohabiente_id, consultorio_id, turno, fecha_inicio)
@@ -237,6 +283,38 @@ PERFORM pg_temp.debe_fallar('Incapacidad que cubre el empleo de otra persona',
     SELECT i.incapacidad_id, a.afiliacion_id FROM incapacidad.incapacidad i JOIN consulta.cita c USING (cita_id)
       JOIN afiliacion.afiliacion a ON a.asegurado_id <> c.derechohabiente_id LIMIT 1$q$);
 
+-- 006.3: series de incapacidad
+PERFORM pg_temp.debe_fallar('Incapacidad que se continúa a sí misma',
+  $q$UPDATE incapacidad.incapacidad SET incapacidad_inicial_id = incapacidad_id WHERE incapacidad_id = 1$q$);
+
+-- 006.4: médico asignado a un consultorio y turno
+PERFORM pg_temp.debe_fallar('Turno del médico que no es matutino ni vespertino',
+  $q$UPDATE personal.empleado SET turno = 'nocturno' WHERE empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE consultorio_id IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Médico con consultorio y sin turno',
+  $q$UPDATE personal.empleado SET turno = NULL WHERE empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE consultorio_id IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Dos médicos en el mismo consultorio y turno',
+  $q$UPDATE personal.empleado SET (consultorio_id, turno) =
+        (SELECT consultorio_id, turno FROM personal.empleado WHERE consultorio_id IS NOT NULL ORDER BY empleado_id LIMIT 1)
+      WHERE empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE puesto = 'medico' AND consultorio_id IS NULL)$q$);
+PERFORM pg_temp.debe_fallar('Consultorio asignado a quien no es médico',
+  $q$UPDATE personal.empleado SET turno = 'vespertino', consultorio_id =
+        (SELECT min(k.consultorio_id) FROM organizacion.consultorio k
+          WHERE NOT EXISTS (SELECT 1 FROM personal.empleado e WHERE e.consultorio_id = k.consultorio_id AND e.turno = 'vespertino'))
+      WHERE empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE puesto <> 'medico')$q$);
+
+-- 006.5: cita de origen
+PERFORM pg_temp.debe_fallar('Cita que se origina a sí misma',
+  $q$UPDATE consulta.cita SET cita_origen_id = cita_id WHERE cita_id = 1$q$);
+
+-- 006.1: un renglón de parámetro por sexo y edad
+PERFORM pg_temp.debe_fallar('Parámetro con un sexo que no es H, M ni A (ambos)',
+  $q$UPDATE laboratorio.parametro SET sexo = 'X' WHERE parametro_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Parámetro repetido con el mismo sexo y la misma edad mínima',
+  $q$INSERT INTO laboratorio.parametro (parametro_id, nombre, unidad_medida, sexo, edad_min)
+    SELECT 2000000000, nombre, unidad_medida, sexo, edad_min FROM laboratorio.parametro ORDER BY parametro_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Parámetro con edad máxima menor que la mínima',
+  $q$UPDATE laboratorio.parametro SET edad_min = 10, edad_max = 5 WHERE parametro_id = 1$q$);
+
 PERFORM pg_temp.debe_fallar('Derechohabiente con dos expedientes',
   $q$INSERT INTO expediente.expediente SELECT 2000000000, derechohabiente_id, fecha_apertura, tipo_sangre FROM expediente.expediente LIMIT 1$q$);
 
@@ -253,9 +331,52 @@ PERFORM pg_temp.debe_detectar('Asigna: estancia con huecos o traslapes de cama (
   $q$UPDATE hospitalizacion.asigna SET fecha_hora_inicio = fecha_hora_inicio + INTERVAL '1 minute'
       WHERE asigna_id = (SELECT min(asigna_id) FROM hospitalizacion.asigna WHERE fecha_hora_fin > fecha_hora_inicio + INTERVAL '1 hour')$q$);
 PERFORM pg_temp.debe_detectar('Califica: parentesco que no corresponde a la edad o al sexo del beneficiario',
-  $q$UPDATE derechohabiencia.registro_beneficiario SET parentesco_id = (SELECT parentesco_id FROM derechohabiencia.parentesco WHERE clave = 'PADR')
-      WHERE registro_beneficiario_id = (SELECT min(r.registro_beneficiario_id) FROM derechohabiencia.registro_beneficiario r
-                                          JOIN derechohabiencia.parentesco p USING (parentesco_id) WHERE p.clave = 'HIJO')$q$);
+  $q$UPDATE derechohabiencia.registro_beneficiario SET parentesco = 'PADR'
+      WHERE registro_beneficiario_id = (SELECT min(registro_beneficiario_id) FROM derechohabiencia.registro_beneficiario
+                                         WHERE parentesco = 'HIJO')$q$);
+PERFORM pg_temp.debe_detectar('Parámetro con dos rangos de referencia para el mismo sexo y edad',
+  $q$UPDATE laboratorio.parametro SET sexo = 'A' WHERE parametro_id = (SELECT min(parametro_id) FROM laboratorio.parametro WHERE sexo = 'H')$q$);
+PERFORM pg_temp.debe_detectar('Resultado con un parámetro que no corresponde al sexo o a la edad del paciente',
+  $q$UPDATE laboratorio.resultado r SET detalle_estudio_id = otro.detalle_estudio_id
+      FROM (SELECT r2.resultado_id, de2.detalle_estudio_id
+              FROM laboratorio.resultado r2
+              JOIN laboratorio.detalle_estudio de ON de.detalle_estudio_id = r2.detalle_estudio_id
+              JOIN laboratorio.parametro p ON p.parametro_id = de.parametro_id
+              JOIN laboratorio.parametro q ON q.nombre = p.nombre AND q.sexo <> p.sexo
+              JOIN laboratorio.detalle_estudio de2 ON de2.estudio_id = de.estudio_id AND de2.parametro_id = q.parametro_id
+             ORDER BY r2.resultado_id LIMIT 1) otro
+     WHERE r.resultado_id = otro.resultado_id$q$);
+PERFORM pg_temp.debe_detectar('Arroja: estudio de laboratorio liberado al que le faltan resultados de sus parámetros',
+  $q$DELETE FROM laboratorio.resultado WHERE resultado_id = (SELECT min(resultado_id) FROM laboratorio.resultado)$q$);
+PERFORM pg_temp.debe_detectar('Médico asignado a un consultorio de otra área',
+  $q$UPDATE personal.empleado e SET area_unidad_id = (SELECT min(a.area_unidad_id) FROM organizacion.area_unidad a
+                                                      WHERE a.area_unidad_id <> e.area_unidad_id)
+      WHERE empleado_id = (SELECT min(empleado_id) FROM personal.empleado WHERE consultorio_id IS NOT NULL)$q$);
+PERFORM pg_temp.debe_detectar('Cita originada por una cita de otro paciente, no anterior o no atendida',
+  $q$UPDATE consulta.cita SET cita_origen_id = (SELECT max(cita_id) FROM consulta.cita)
+      WHERE cita_id = (SELECT min(cita_id) FROM consulta.cita)$q$);
+PERFORM pg_temp.debe_detectar('Incapacidad inicial que apunta a otra, o subsecuente o recaída sin su inicial',
+  $q$UPDATE incapacidad.incapacidad SET incapacidad_inicial_id = NULL
+      WHERE incapacidad_id = (SELECT min(incapacidad_id) FROM incapacidad.incapacidad WHERE incapacidad_inicial_id IS NOT NULL)$q$);
+PERFORM pg_temp.debe_detectar('Incapacidad que continúa una que no es inicial, de otra persona, de otro ramo o que no terminó antes',
+  $q$UPDATE incapacidad.incapacidad SET incapacidad_inicial_id = (SELECT max(incapacidad_id) FROM incapacidad.incapacidad)
+      WHERE incapacidad_id = (SELECT min(incapacidad_id) FROM incapacidad.incapacidad WHERE incapacidad_inicial_id IS NOT NULL)$q$);
+PERFORM pg_temp.debe_detectar('Subsecuente que no empieza al día siguiente de que termina otra incapacidad de su serie',
+  $q$UPDATE incapacidad.incapacidad SET fecha_inicio = fecha_inicio + 5
+      WHERE incapacidad_id = (SELECT min(i.incapacidad_id) FROM incapacidad.incapacidad i
+                                JOIN incapacidad.tipo_incapacidad t USING (tipo_incapacidad_id) WHERE t.clave = 'SUB')$q$);
+PERFORM pg_temp.debe_detectar('Cita sin ingreso hospitalario con más de una incapacidad',
+  $q$INSERT INTO incapacidad.incapacidad (incapacidad_id, cita_id, empleado_autoriza_id, ramo_seguro_id, tipo_incapacidad_id,
+        incapacidad_inicial_id, serie_folio, fecha_expedicion, fecha_inicio, dias_autorizados)
+    SELECT 2000000000, i.cita_id, i.empleado_autoriza_id, i.ramo_seguro_id,
+           (SELECT tipo_incapacidad_id FROM incapacidad.tipo_incapacidad WHERE clave = 'SUB'),
+           coalesce(i.incapacidad_inicial_id, i.incapacidad_id), 'PRUEBA-2', i.fecha_expedicion, i.fecha_fin + 1, 3
+      FROM incapacidad.incapacidad i
+     WHERE NOT EXISTS (SELECT 1 FROM hospitalizacion.ingreso h WHERE h.cita_id = i.cita_id)
+     ORDER BY i.incapacidad_id LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar('Incapacidad que ampara una afiliación de pensionado',
+  $q$UPDATE afiliacion.afiliacion SET modalidad_id = (SELECT modalidad_id FROM afiliacion.modalidad WHERE clave = 'PE')
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM incapacidad.cubre_empleo)$q$);
 PERFORM pg_temp.debe_detectar('Cita atendida por un médico de otra unidad',
   $q$UPDATE consulta.cita c SET empleado_id = (SELECT e.empleado_id FROM personal.empleado e JOIN organizacion.area_unidad a USING (area_unidad_id)
                                               WHERE e.puesto = 'medico' AND a.unidad_medica_id <>
@@ -380,8 +501,8 @@ PERFORM pg_temp.debe_detectar_clinica('Indicación impropia de la edad o de lo q
              WHERE n.fecha_hora >= d.fecha_nacimiento + INTERVAL '20 years')$q$);
 PERFORM pg_temp.debe_detectar_clinica('Hermanos nacidos con pocos meses de diferencia sin ser gemelos',
   $q$WITH hijo AS (SELECT r.asegurado_id, h.derechohabiente_id AS id, h.fecha_nacimiento AS f
-              FROM derechohabiencia.registro_beneficiario r JOIN derechohabiencia.parentesco p USING (parentesco_id)
-              JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = r.beneficiario_id WHERE p.clave = 'HIJO'),
+              FROM derechohabiencia.registro_beneficiario r
+              JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = r.beneficiario_id WHERE r.parentesco = 'HIJO'),
          par AS (SELECT a.f, b.id FROM hijo a JOIN hijo b ON b.asegurado_id = a.asegurado_id AND b.f > a.f
                   ORDER BY b.id LIMIT 1)
     UPDATE derechohabiencia.derechohabiente d SET fecha_nacimiento = par.f + 100 FROM par WHERE d.derechohabiente_id = par.id$q$);

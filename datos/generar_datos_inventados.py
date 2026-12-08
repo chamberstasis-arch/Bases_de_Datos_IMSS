@@ -34,7 +34,16 @@ Reglas (las cargas no confirman nada sin public.fn_exigir_reglas() y sql/30_veri
     repite principio activo; la talla de cada persona crece y luego se mantiene, y el peso concuerda con su obesidad.
     Edad, frecuencia y diagnóstico de cada medicamento, signos vitales por edad, diagnósticos crónicos en el
     expediente, causas de muerte, grupo sanguíneo y prueba de embarazo siguen datos/reglas.
-  · Incapacidades en series: inicial, subsecuentes y recaída (solo de riesgo de trabajo, como dice el catálogo).
+  · Incapacidades en series: inicial, subsecuentes y recaída (solo de riesgo de trabajo, como dice el catálogo). Cada
+    subsecuente y recaída apunta a su inicial; la subsecuente empieza al día siguiente de que termina la anterior, en
+    otra cita (una cita expide a lo más una incapacidad).
+  · Personal: el médico de cada consultorio de medicina familiar, uno por turno; el de los demás consultorios, en el
+    matutino. Solo los titulares actuales tienen consultorio y turno.
+  · Cita de origen: la consulta de especialidad apunta a la última cita atendida que la originó (medicina familiar, o
+    la misma especialidad si es seguimiento) en los 180 días previos.
+  · Parentesco: una clave en cada registro de beneficiario; el tipo de asegurado sale de la modalidad (pensionados: PE).
+  · Laboratorio: cada resultado usa el renglón del parámetro que corresponde al sexo y la edad del paciente.
+Antes de escribir los CSV, validar_estado() revisa en los datos de cada estado las reglas de la propuesta 006.
 
 Cada estado se genera en un proceso aparte con IDs locales; al final se renumeran en un solo juego de CSV, con IDs
 consecutivos desde 1 en cada tabla (sin huecos) y un expediente por derechohabiente (expediente_id = derechohabiente_id).
@@ -60,7 +69,8 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plantilla as P  # noqa: E402
 import reglas as RG  # noqa: E402
-from comun import RAIZ, cp, entero, hoja, texto  # noqa: E402
+from comun import (MODALIDAD_PENSIONADOS, RAIZ, aplica_parametro, cp, entero, hoja,  # noqa: E402
+                   parametros_por_rango, texto)
 
 SEMILLA = 20261204
 HOY = date(2026, 12, 2)                 # fecha de corte de los datos
@@ -115,18 +125,19 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False)
     ('organizacion.consultorio', 'consultorio_id area_unidad_id numero', False),
     ('personal.empleado', 'empleado_id area_unidad_id especialidad_id matricula curp nombres primer_apellido '
                           'segundo_apellido puesto tipo_contrato cedula_profesional cedula_especialidad '
-                          'telefono correo_electronico', False),
+                          'telefono correo_electronico consultorio_id turno', False),
     ('derechohabiencia.derechohabiente', 'derechohabiente_id curp nombres primer_apellido segundo_apellido sexo '
                                          'fecha_nacimiento lugar_nacimiento estatus ' + DOMICILIO +
                                          ' telefono correo_electronico', True),
-    ('derechohabiencia.asegurado', 'derechohabiente_id parentesco_id nss', True),
+    ('derechohabiencia.asegurado', 'derechohabiente_id nss', True),
     ('derechohabiencia.beneficiario', 'derechohabiente_id', True),
     ('derechohabiencia.adscripcion', 'adscripcion_id derechohabiente_id consultorio_id turno fecha_inicio fecha_fin', True),
     ('afiliacion.afiliacion', 'afiliacion_id asegurado_id registro_patronal_id modalidad_id puesto_trabajo '
                               'fecha_inicio_vigencia fecha_fin_vigencia fecha_baja', True),
-    ('derechohabiencia.registro_beneficiario', 'registro_beneficiario_id asegurado_id beneficiario_id parentesco_id '
+    ('derechohabiencia.registro_beneficiario', 'registro_beneficiario_id asegurado_id beneficiario_id parentesco '
                                                'fecha_alta fecha_fin_vigencia', True),
-    ('consulta.cita', 'cita_id derechohabiente_id area_unidad_id consultorio_id empleado_id fecha_hora tipo motivo estado', True),
+    ('consulta.cita', 'cita_id derechohabiente_id area_unidad_id consultorio_id empleado_id fecha_hora tipo motivo estado '
+                      'cita_origen_id', True),
     ('consulta.urgencia', 'cita_id fecha_hora_egreso destino', True),
     ('consulta.triage', 'triage_id cita_id fecha_hora_inicio fecha_hora_fin motivo_atencion color apertura_ocular '
                         'respuesta_verbal respuesta_motora ' + VITALES, True),
@@ -159,7 +170,7 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False)
     ('expediente.nota_urgencia', 'nota_medica_id cita_id', True),
     ('incapacidad.incapacidad', 'incapacidad_id cita_id empleado_autoriza_id ramo_seguro_id tipo_incapacidad_id '
                                 'serie_folio fecha_expedicion fecha_inicio dias_autorizados documento_identificacion '
-                                'numero_identificacion', True),
+                                'numero_identificacion incapacidad_inicial_id', True),
     ('incapacidad.cubre_empleo', 'incapacidad_id afiliacion_id', True),
 ]
 # Columnas con IDs generados por estado: al unir se les suma lo que ocupan los estados anteriores.
@@ -171,7 +182,7 @@ DESPLAZA = {
     'afiliacion.afiliacion': {'afiliacion_id': 'afiliacion', 'asegurado_id': 'P'},
     'derechohabiencia.registro_beneficiario': {'registro_beneficiario_id': 'registro_beneficiario',
                                                'asegurado_id': 'P', 'beneficiario_id': 'P'},
-    'consulta.cita': {'cita_id': 'cita', 'derechohabiente_id': 'P'},
+    'consulta.cita': {'cita_id': 'cita', 'derechohabiente_id': 'P', 'cita_origen_id': 'cita'},
     'consulta.urgencia': {'cita_id': 'cita'},
     'consulta.triage': {'triage_id': 'triage', 'cita_id': 'cita'},
     'farmacia.receta': {'receta_id': 'receta', 'cita_id': 'cita'},
@@ -193,7 +204,7 @@ DESPLAZA = {
     'expediente.nota_medica': {'nota_medica_id': 'nota_medica', 'expediente_id': 'P'},
     'expediente.nota_consulta': {'nota_medica_id': 'nota_medica', 'cita_id': 'cita'},
     'expediente.nota_urgencia': {'nota_medica_id': 'nota_medica', 'cita_id': 'cita'},
-    'incapacidad.incapacidad': {'incapacidad_id': 'incapacidad', 'cita_id': 'cita'},
+    'incapacidad.incapacidad': {'incapacidad_id': 'incapacidad', 'cita_id': 'cita', 'incapacidad_inicial_id': 'incapacidad'},
     'incapacidad.cubre_empleo': {'incapacidad_id': 'incapacidad', 'afiliacion_id': 'afiliacion'},
 }
 ENTIDADES = sorted({e for cols in DESPLAZA.values() for e in cols.values()} - {'P'})   # = nombre de su tabla
@@ -419,17 +430,25 @@ def preparar(n_total):
     G.med = {entero(r['medicamento_id']): (texto(r['nombre']), texto(r['presentacion']), texto(r['via_administracion']))
              for r in h('09_medicamento.xlsx')}
     G.estudios = {entero(r['estudio_id']): (entero(r['area_medica_id']), texto(r['tipo'])) for r in h('17_estudio.xlsx')}
-    parametros = {entero(r['parametro_id']): r for r in h('05_parametro.xlsx')}
+    # un renglón por rango de referencia (por sexo o edad), igual que preparar_datos_zip.py
+    parametros, detalles = parametros_por_rango(
+        [dict(parametro_id=entero(r['parametro_id']), nombre=texto(r['nombre']), unidad_medida=texto(r['unidad_medida']),
+              valor_ref_min=texto(r['valor_ref_min']), valor_ref_max=texto(r['valor_ref_max']),
+              valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
+        [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
+              parametro_id=entero(r['parametro_id']), bloque_id=entero(r['bloque_id'])) for r in h('20_detalle_estudio.xlsx')])
+    parametros = {x['parametro_id']: x for x in parametros}
     G.renglones = defaultdict(list)                             # estudio -> [(detalle_estudio_id, parametro)]
-    for r in h('20_detalle_estudio.xlsx'):
-        G.renglones[entero(r['estudio_id'])].append((entero(r['detalle_estudio_id']), parametros[entero(r['parametro_id'])]))
+    for r in detalles:
+        G.renglones[r['estudio_id']].append((r['detalle_estudio_id'], parametros[r['parametro_id']]))
     G.plantillas = {entero(r['estudio_id']): r for r in apoyo('estudios_gabinete_plantillas.xlsx')}
     G.tipo_nota = {texto(r['nombre']): entero(r['tipo_nota_id']) for r in h('11_tipo_nota.xlsx')}
     G.tipo_inc = {texto(r['clave']): entero(r['tipo_incapacidad_id']) for r in h('13_tipo_incapacidad.xlsx')}
     G.ramo_id = {texto(r['clave']): entero(r['ramo_seguro_id']) for r in h('12_ramo_seguro.xlsx')}
     G.modalidad = {texto(r['clave']): entero(r['modalidad_id']) for r in h('07_modalidad.xlsx')}
     G.obligatorias = {entero(r['modalidad_id']) for r in h('07_modalidad.xlsx') if texto(r['regimen']).lower() == 'obligatorio'}
-    G.parentesco = {texto(r['clave']): entero(r['parentesco_id']) for r in h('08_parentesco.xlsx')}
+    G.modalidad[MODALIDAD_PENSIONADOS['clave']] = max(G.modalidad.values()) + 1     # la agrega preparar_datos_zip.py
+    G.obligatorias.add(G.modalidad['PE'])
 
     # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
     G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)
@@ -574,6 +593,7 @@ def preparar(n_total):
             t = hasta + timedelta(days=1)
 
     G.consultorios = defaultdict(list)                          # (unidad, área) -> [(consultorio, plaza)]
+    G.vespertino = {}                                           # consultorio de medicina familiar -> plaza vespertina
     G.plazas_medico = defaultdict(list)                         # unidad -> [plaza de médico]
     G.liberadores = defaultdict(list)                           # (unidad, área) -> [plaza]
     G.capturista = {}
@@ -599,6 +619,9 @@ def preparar(n_total):
                 pl = plaza(u, area, 'medico', esp)
                 G.consultorios[(u, area)].append((cid, pl))
                 G.plazas_medico[u].append(pl)
+                if area == 1:                                   # medicina familiar: otro médico en el turno vespertino
+                    G.vespertino[cid] = plaza(u, area, 'medico', esp)
+                    G.plazas_medico[u].append(G.vespertino[cid])
         G.especialidades[u] = sorted({a for (x, a) in G.consultorios if x == u and a not in (1, 3, 9)})
         extra = 1 + int(pob // 60000)
         for area, (puesto, cuantos) in LIBERA.items():
@@ -616,6 +639,18 @@ def preparar(n_total):
         if not es_umf:
             plaza(u, 5 if 5 in G.areas[u] else base, 'trabajo_social', cedula=False)
             plaza(u, 56 if 56 in G.areas[u] else base, 'administrativo', cedula=False)
+
+    # consultorio y turno de hoy: los del titular actual de cada plaza de consultorio (los anteriores ya no lo ocupan)
+    asignado = {}
+    for lista_ in G.consultorios.values():
+        for cid, pl in lista_:
+            for turno, plaza_ in (('matutino', pl), ('vespertino', G.vespertino.get(cid))):
+                if plaza_:
+                    desde, hasta, eid = plaza_[-1]
+                    assert hasta is None and eid not in asignado
+                    asignado[eid] = (cid, turno)
+    filas['empleado'] = [(*f, *asignado.get(f[0], (None, None))) for f in filas['empleado']]
+    validar_personal(filas)
 
     # ------------------------------------------------------------------ farmacias (cuadro básico)
     G.farmacia_de, G.surtido = {}, {}
@@ -642,6 +677,20 @@ def preparar(n_total):
             if vigente:
                 G.reg_vigente[e].append(rid)
     return filas
+
+
+def validar_personal(filas):
+    """Lo que exigen la base y sql/13 del médico asignado a un consultorio (propuesta 006.4)."""
+    area_de = {c[0]: c[1] for c in filas['consultorio']}
+    vistos = set()
+    for f in filas['empleado']:
+        eid, area, puesto, cid, turno = f[0], f[1], f[8], f[14], f[15]
+        assert (cid is None) == (turno is None), f
+        if cid is None:
+            continue
+        assert puesto == 'medico' and turno in ('matutino', 'vespertino') and area_de[cid] == area, f
+        assert (cid, turno) not in vistos, f
+        vistos.add((cid, turno))
 
 
 def preparar_reglas(h, con_prefijo):
@@ -848,11 +897,11 @@ def generar_estado(k):
     # ------------------------------------------------------------------ hogares y personas
     personas = {}
     afil = defaultdict(list)                                    # asegurado -> [fila de afiliación]
-    calidad = {}                                                # asegurado -> clave de parentesco (OR, ES, PE, FA, VO)
+    calidad = {}                                                # asegurado -> tipo (OR, ES, PE, FA, VO): sale de la modalidad
     registros = []
     reg_de = defaultdict(list)                                  # beneficiario -> [fila]
     titulares = set()
-    modalidad, parentesco = G.modalidad, G.parentesco
+    modalidad = G.modalidad
 
     siguiente = [0]
 
@@ -911,7 +960,7 @@ def generar_estado(k):
         alta = max(alta, min(a[5] for a in afil[titular]))      # desde que el titular está afiliado
         if alta > HOY or (fin is not None and fin < alta):
             return False
-        fila = [0, titular, b, parentesco[clave_p], alta, fin]
+        fila = [0, titular, b, clave_p, alta, fin]
         registros.append(fila)
         reg_de[b].append(fila)
         titulares.add(titular)
@@ -954,7 +1003,7 @@ def generar_estado(k):
         elif calid == 'PE':
             retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
             trabajar(t, max(anios(nac, R.randint(17, 25)), date(1980, 1, 1)), retiro)
-            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['10'], retiro, puesto='Pensionado')
+            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['PE'], retiro, puesto='Pensionado')
         elif calid == 'ES':
             afiliar(t, R.choice(en_estado(G.reg_vigente, estado)), modalidad['32'],
                     fecha_entre(max(anios(nac, 15), date(2010, 1, 1)), HOY - timedelta(days=60)), fin=date(2027, 7, 31),
@@ -1122,11 +1171,10 @@ def generar_estado(k):
             adscripciones[p].append([0, p, cons, turno, ini, fin])
 
     def adscrito(p, d):
-        """UMF, consultorio (plaza) de p ese día."""
-        for u, cons, _, cambio in reversed(personas[p]['hogar']['periodos']):
-            if cambio is None or d >= cambio:
-                return u, cons
-        return personas[p]['hogar']['periodos'][0][0], personas[p]['hogar']['periodos'][0][1]
+        """UMF y (consultorio, plaza del médico de su turno) de p ese día."""
+        periodos = personas[p]['hogar']['periodos']
+        u, (cid, pl), turno, _ = next((x for x in reversed(periodos) if x[3] is None or d >= x[3]), periodos[0])
+        return u, (cid, G.vespertino[cid] if turno == 'vespertino' else pl)
 
     # ------------------------------------------------------------------ citas
     citas, agenda = [], set()
@@ -1219,7 +1267,10 @@ def generar_estado(k):
         elif ramo == 'MAT' and G.dx_prenatal:
             c.update(con_sintomas(R.choice(G.dx_prenatal), personas[p], d, 'consulta', 'prenatal'))
         c['incap'] = (tipo, ramo, d, dias)
-        episodio = [d, d + timedelta(days=dias - 1), ramo]
+        inicial = previo[3] if recaida else c                   # la recaída continúa la serie de su riesgo de trabajo
+        if recaida:
+            c['inicial'] = inicial
+        episodio = [d, d + timedelta(days=dias - 1), ramo, inicial]
         episodios[p].append(episodio)
         while ramo != 'MAT' and R.random() < 0.3:               # subsecuente: seguimiento al día siguiente del fin
             dia = episodio[1] + timedelta(days=1)
@@ -1238,6 +1289,7 @@ def generar_estado(k):
             clin = {k2: clin[k2] for k2 in ('dx', 'cat', 'motivo', 'sint', 'plan', 'grav')}
             s = nueva_cita(p, u, 1, cid, medico, fh, 'medicina_familiar', 'atendida', clin)
             s['incap'] = ('SUB', ramo, dia, dias)
+            s['inicial'] = inicial
             episodio[1] = dia + timedelta(days=dias - 1)
 
     def causa_de_muerte(info, d):
@@ -1515,9 +1567,19 @@ def generar_estado(k):
     for fila in filas['cama']:
         fila[5] = 'ocupada' if fila[0] in ocupadas else R.choices(['disponible', 'mantenimiento', 'bloqueada'], [94, 4, 2])[0]
 
+    # cita de origen de las consultas de especialidad: la última atendida de medicina familiar (referencia) o de la
+    # misma especialidad (seguimiento), en los 180 días previos. No usa R: el resto de los datos no cambia.
+    for p, lista_ in citas_de.items():
+        for i, c in enumerate(lista_):
+            if c['tipo'] != 'especialidad':
+                continue
+            c['origen'] = next((x['id'] for x in reversed(lista_[:i])
+                                if x['estado'] == 'atendida' and x['fh'] < c['fh'] and (c['fh'] - x['fh']).days <= 180
+                                and (x['tipo'] == 'medicina_familiar' or (x['tipo'] == 'especialidad' and x['area'] == c['area']))),
+                               None)
     for c in citas:                                             # ya con su estado y destino definitivos
         filas['cita'].append((c['id'], c['p'], areas[c['u']][c['area']], c['cons'], c['medico'], c['fh'], c['tipo'],
-                              c['motivo'], c['estado']))
+                              c['motivo'], c['estado'], c.get('origen')))
         if c['tipo'] == 'urgencia':
             filas['urgencia'].append((c['id'], c['egreso_urg'], c['destino']))
 
@@ -1706,7 +1768,10 @@ def generar_estado(k):
             filas['detalle_laboratorio'].append((did,))
             if not listo:
                 continue
+            e_orden = edad(personas[p]['nac'], orden.date())
             for de, par in G.renglones[i]:
+                if not aplica_parametro(par, personas[p]['sexo'], e_orden):
+                    continue                                    # el renglón de otro sexo o edad
                 numero = palabra = None
                 regla, patron = G.resultado_regla.get(texto(par['nombre']), (None, None))
                 referencia = rango_referencia(par)
@@ -1805,13 +1870,16 @@ def generar_estado(k):
         r[0] = i
 
     # ------------------------------------------------------------------ incapacidades
+    iid_de = {}                                                 # cita -> su incapacidad
     for c in citas:                                             # en orden: cada serie empieza con su inicial
         if 'incap' not in c or c['estado'] != 'atendida':
             continue
         tipo, ramo, inicio, dias = c['incap']
         iid = len(filas['incapacidad']) + 1
+        iid_de[c['id']] = iid
+        inicial = iid_de[c['inicial']['id']] if 'inicial' in c else None
         filas['incapacidad'].append((iid, c['id'], c['medico'], G.ramo_id[ramo], G.tipo_inc[tipo], '', c['fh'].date(),
-                                     inicio, dias, R.choice(['INE', 'pasaporte', 'licencia']), ''))
+                                     inicio, dias, R.choice(['INE', 'pasaporte', 'licencia']), '', inicial))
         filas['cubre_empleo'] += [(iid, a[0]) for a in vigentes(c['p'], inicio)]
 
     # ------------------------------------------------------------------ estatus y cierre de adscripciones
@@ -1858,9 +1926,11 @@ def generar_estado(k):
     for p, c in sorted(calidad.items()):                       # el NSS se completa al unir (es único nacional)
         if afil.get(p):
             alta = min(a[5] for a in afil[p])
-            filas['asegurado'].append((p, parentesco[c], f'{alta:%y}{personas[p]["nac"]:%y}'))
+            filas['asegurado'].append((p, f'{alta:%y}{personas[p]["nac"]:%y}'))
     filas['beneficiario'] = [(p,) for p in sorted(reg_de) if reg_de[p]]
     filas['registro_beneficiario'] = registros
+
+    validar_estado(filas, personas, calidad)
 
     # ------------------------------------------------------------------ escritura de las partes
     carpeta = os.path.join(PARTES, f'{k:02d}')
@@ -1877,6 +1947,58 @@ def generar_estado(k):
     conteo = {'P': len(personas)}
     conteo.update({e: len(filas[e]) for e in ENTIDADES})
     return k, conteo
+
+
+def validar_estado(filas, personas, calidad):
+    """Las reglas de la propuesta 006 sobre los datos de un estado, antes de escribirlos: las mismas que revisa
+    sql/13 (fn_exigir_reglas) al cargar. Si algo no cumple, el generador se detiene."""
+    # 006.7: parentesco con clave válida; el tipo de asegurado coincide con la modalidad de su afiliación más reciente
+    claves = {'CONY', 'CONC', 'UCIV', 'HIJO', 'HEST', 'HINC', 'PADR', 'MADR'}
+    assert all(r[3] in claves for r in filas['registro_beneficiario'])
+    clave_de = {v: c for c, v in G.modalidad.items()}
+    ultima = {}
+    for a in filas['afiliacion']:
+        if a[1] not in ultima or (a[7] is None, a[5], -a[0]) > (ultima[a[1]][7] is None, ultima[a[1]][5], -ultima[a[1]][0]):
+            ultima[a[1]] = a
+    for p, a in ultima.items():
+        m = clave_de[a[3]]
+        tipo = ('ES' if m == '32' else 'FA' if m == '33' else 'PE' if m == 'PE'
+                else 'VO' if m in ('35', '36', '38', '40', '42', '43', '44') else 'OR')
+        assert tipo == calidad[p], (p, tipo, calidad[p])
+    # 006.5: la cita de origen es del mismo paciente, anterior y atendida
+    cita = {c[0]: c for c in filas['cita']}
+    for c in filas['cita']:
+        if c[9] is not None:
+            o = cita[c[9]]
+            assert o[1] == c[1] and o[5] < c[5] and o[8] == 'atendida', (c, o)
+    # 006.3: series de incapacidad
+    tipo_de = {v: t for t, v in G.tipo_inc.items()}
+    inc = {i[0]: i for i in filas['incapacidad']}
+    fin = {i[0]: i[7] + timedelta(days=i[8] - 1) for i in filas['incapacidad']}
+    por_cita = defaultdict(int)
+    con_ingreso = {i[1] for i in filas['ingreso']}
+    for i in filas['incapacidad']:
+        t, ini = tipo_de[i[4]], i[11]
+        por_cita[i[1]] += 1
+        assert (t == 'INI') == (ini is None), i
+        if ini is None:
+            continue
+        x = inc[ini]
+        assert tipo_de[x[4]] == 'INI' and cita[x[1]][1] == cita[i[1]][1] and x[3] == i[3] and fin[ini] < i[7], (i, x)
+        if t == 'SUB':
+            serie = [j for j in inc if j == ini or inc[j][11] == ini]
+            assert any(fin[j] == i[7] - timedelta(days=1) for j in serie), i
+    assert all(n == 1 or c in con_ingreso for c, n in por_cita.items())
+    pensiones = {a[0] for a in filas['afiliacion'] if a[3] == G.modalidad['PE']}
+    assert not any(a in pensiones for _, a in filas['cubre_empleo'])
+    # 006.1: cada resultado, del renglón que corresponde al sexo y a la edad del paciente el día de la orden
+    renglon = {de: par for rs in G.renglones.values() for de, par in rs}
+    solicitud = {s[0]: s for s in filas['solicitud_estudio']}
+    detalle = {d[0]: d for d in filas['detalle_solicitud']}
+    for r in filas['resultado']:
+        s = solicitud[detalle[r[1]][1]]
+        persona = personas[cita[s[1]][1]]
+        assert aplica_parametro(renglon[r[2]], persona['sexo'], edad(persona['nac'], s[5])), r
 
 
 def columnas_de(tabla):
@@ -1910,7 +2032,7 @@ def unir_tabla(args):
                     if i_curp is not None:
                         fila[i_curp] = curp_completa(fila[i_curp], int(fila[i_nac][:4]), usados, rnd)
                     elif tabla == 'derechohabiencia.asegurado':
-                        fila[2] = nss(fila[2], consecutivo)
+                        fila[1] = nss(fila[1], consecutivo)
                     elif tabla == 'farmacia.receta':
                         fila[3] = f'FIC-R{int(fila[0]):08d}'
                     elif tabla == 'laboratorio.solicitud_estudio':

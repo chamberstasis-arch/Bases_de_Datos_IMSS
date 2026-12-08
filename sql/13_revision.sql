@@ -16,9 +16,10 @@ CREATE FUNCTION public.fn_revisar_reglas() RETURNS TABLE (regla text, violacione
 SELECT 'Órgano OOAD y UMAE a la vez', count(*)
   FROM organizacion.ooad o JOIN organizacion.umae u USING (organo_id)
 UNION ALL
-SELECT 'Derechohabiente sin subtipo', count(*)
+SELECT 'Derechohabiente identificado sin subtipo', count(*)
   FROM derechohabiencia.derechohabiente d
- WHERE NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado x WHERE x.derechohabiente_id = d.derechohabiente_id)
+ WHERE d.identificado
+   AND NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado x WHERE x.derechohabiente_id = d.derechohabiente_id)
    AND NOT EXISTS (SELECT 1 FROM derechohabiencia.beneficiario x WHERE x.derechohabiente_id = d.derechohabiente_id)
 UNION ALL
 SELECT 'Beneficiario vigente de un asegurado cuya modalidad no admite beneficiarios', count(*)
@@ -35,6 +36,10 @@ UNION ALL
 SELECT 'Cita en un consultorio de otra área', count(*)
   FROM consulta.cita c JOIN organizacion.consultorio k ON k.consultorio_id = c.consultorio_id
  WHERE k.area_unidad_id <> c.area_unidad_id
+UNION ALL
+SELECT 'Médico asignado a un consultorio de otra área', count(*)
+  FROM personal.empleado e JOIN organizacion.consultorio k ON k.consultorio_id = e.consultorio_id
+ WHERE k.area_unidad_id IS DISTINCT FROM e.area_unidad_id
 UNION ALL
 SELECT 'Urgencia de una cita que no es de urgencia, o con egreso antes de la cita', count(*)
   FROM consulta.urgencia u JOIN consulta.cita c ON c.cita_id = u.cita_id
@@ -77,6 +82,22 @@ SELECT 'Detalle de solicitud sin subtipo', count(*)
   FROM laboratorio.detalle_solicitud d
  WHERE NOT EXISTS (SELECT 1 FROM laboratorio.detalle_laboratorio x WHERE x.detalle_solicitud_id = d.detalle_solicitud_id)
    AND NOT EXISTS (SELECT 1 FROM laboratorio.detalle_gabinete x WHERE x.detalle_solicitud_id = d.detalle_solicitud_id)
+UNION ALL
+SELECT 'Parámetro con dos rangos de referencia para el mismo sexo y edad', count(*)
+  FROM laboratorio.parametro a
+  JOIN laboratorio.parametro b ON b.nombre = a.nombre AND b.parametro_id > a.parametro_id
+ WHERE (a.sexo = b.sexo OR 'A' IN (a.sexo, b.sexo))
+   AND a.edad_min <= coalesce(b.edad_max, 32767) AND b.edad_min <= coalesce(a.edad_max, 32767)
+UNION ALL
+SELECT 'Resultado con un parámetro que no corresponde al sexo o a la edad del paciente', count(*)
+  FROM laboratorio.resultado r
+  JOIN laboratorio.detalle_estudio de ON de.detalle_estudio_id = r.detalle_estudio_id
+  JOIN laboratorio.parametro p ON p.parametro_id = de.parametro_id
+  JOIN laboratorio.detalle_solicitud d ON d.detalle_solicitud_id = r.detalle_solicitud_id
+  JOIN laboratorio.solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
+  JOIN consulta.cita c ON c.cita_id = s.cita_id
+  JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = c.derechohabiente_id
+ WHERE NOT laboratorio.fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
 UNION ALL
 SELECT 'Resultado de un parámetro que no es del estudio', count(*)
   FROM laboratorio.resultado r JOIN laboratorio.detalle_solicitud d ON d.detalle_solicitud_id = r.detalle_solicitud_id
@@ -195,29 +216,23 @@ SELECT 'Registra: el mismo beneficiario registrado dos veces a la vez con el mis
    AND b.registro_beneficiario_id > a.registro_beneficiario_id
  WHERE a.fecha_alta <= coalesce(b.fecha_fin_vigencia, 'infinity') AND b.fecha_alta <= coalesce(a.fecha_fin_vigencia, 'infinity')
 UNION ALL
-SELECT 'Tipifica / Califica: asegurado con clave de beneficiario, o registro con clave de asegurado', count(*)
-  FROM (SELECT parentesco_id, true AS asegurado FROM derechohabiencia.asegurado
-        UNION ALL SELECT parentesco_id, false FROM derechohabiencia.registro_beneficiario) x
-  JOIN derechohabiencia.parentesco p USING (parentesco_id)
- WHERE (p.clave IN ('OR', 'ES', 'PE', 'FA', 'VO')) <> x.asegurado
-UNION ALL
 SELECT 'Califica: parentesco que no corresponde a la edad o al sexo del beneficiario', count(*)
   FROM derechohabiencia.registro_beneficiario r
-  JOIN derechohabiencia.parentesco p USING (parentesco_id)
   JOIN derechohabiencia.derechohabiente b ON b.derechohabiente_id = r.beneficiario_id
   JOIN derechohabiencia.derechohabiente t ON t.derechohabiente_id = r.asegurado_id
  WHERE r.fecha_alta < b.fecha_nacimiento
-    OR (p.clave IN ('HIJO', 'HEST', 'HINC') AND b.fecha_nacimiento < t.fecha_nacimiento + INTERVAL '12 years')
-    OR (p.clave = 'HIJO' AND coalesce(r.fecha_fin_vigencia, 'infinity') >= b.fecha_nacimiento + INTERVAL '16 years')
-    OR (p.clave = 'HEST' AND (r.fecha_alta < b.fecha_nacimiento + INTERVAL '16 years'
-                              OR coalesce(r.fecha_fin_vigencia, 'infinity') > b.fecha_nacimiento + INTERVAL '25 years'))
-    OR (p.clave IN ('PADR', 'MADR') AND (b.fecha_nacimiento > t.fecha_nacimiento - INTERVAL '12 years'
-                                         OR b.sexo <> CASE p.clave WHEN 'PADR' THEN 'H' ELSE 'M' END))
-    OR (p.clave IN ('CONY', 'CONC', 'UCIV') AND r.fecha_alta < b.fecha_nacimiento + INTERVAL '18 years')
+    OR (r.parentesco IN ('HIJO', 'HEST', 'HINC') AND b.fecha_nacimiento < t.fecha_nacimiento + INTERVAL '12 years')
+    OR (r.parentesco = 'HIJO' AND coalesce(r.fecha_fin_vigencia, 'infinity') >= b.fecha_nacimiento + INTERVAL '16 years')
+    OR (r.parentesco = 'HEST' AND (r.fecha_alta < b.fecha_nacimiento + INTERVAL '16 years'
+                                   OR coalesce(r.fecha_fin_vigencia, 'infinity') > b.fecha_nacimiento + INTERVAL '25 years'))
+    OR (r.parentesco IN ('PADR', 'MADR') AND (b.fecha_nacimiento > t.fecha_nacimiento - INTERVAL '12 years'
+                                              OR b.sexo <> CASE r.parentesco WHEN 'PADR' THEN 'H' ELSE 'M' END))
+    OR (r.parentesco IN ('CONY', 'CONC', 'UCIV') AND r.fecha_alta < b.fecha_nacimiento + INTERVAL '18 years')
 UNION ALL
-SELECT 'Se adscribe (1:N): derechohabiente sin adscripción', count(*)
+SELECT 'Se adscribe (1:N): derechohabiente identificado sin adscripción', count(*)
   FROM derechohabiencia.derechohabiente d
- WHERE NOT EXISTS (SELECT 1 FROM derechohabiencia.adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id)
+ WHERE d.identificado
+   AND NOT EXISTS (SELECT 1 FROM derechohabiencia.adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id)
 UNION ALL
 SELECT 'Se adscribe: dos adscripciones del mismo derechohabiente en el mismo periodo', count(*)
   FROM derechohabiencia.adscripcion a
@@ -248,13 +263,19 @@ SELECT 'Desglosa (1:N): solicitud de estudios sin estudios', count(*)
   FROM laboratorio.solicitud_estudio s
  WHERE NOT EXISTS (SELECT 1 FROM laboratorio.detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id)
 UNION ALL
-SELECT 'Arroja: estudio de laboratorio liberado al que le faltan resultados de sus parámetros', count(*)
+-- de cada parámetro, el renglón que corresponde al sexo y a la edad del paciente el día de la orden
+SELECT 'Arroja: estudio de laboratorio liberado al que le faltan resultados de sus parámetros', count(DISTINCT d.detalle_solicitud_id)
   FROM laboratorio.detalle_laboratorio l
-  JOIN laboratorio.detalle_solicitud d USING (detalle_solicitud_id)
-  JOIN (SELECT estudio_id, count(*) AS n FROM laboratorio.detalle_estudio GROUP BY estudio_id) e USING (estudio_id)
-  LEFT JOIN (SELECT detalle_solicitud_id, count(*) AS n FROM laboratorio.resultado GROUP BY detalle_solicitud_id) r
-       USING (detalle_solicitud_id)
- WHERE d.fecha_hora_validacion IS NOT NULL AND coalesce(r.n, 0) < e.n
+  JOIN laboratorio.detalle_solicitud d ON d.detalle_solicitud_id = l.detalle_solicitud_id
+  JOIN laboratorio.solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
+  JOIN consulta.cita c ON c.cita_id = s.cita_id
+  JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = c.derechohabiente_id
+  JOIN laboratorio.detalle_estudio de ON de.estudio_id = d.estudio_id
+  JOIN laboratorio.parametro p ON p.parametro_id = de.parametro_id
+ WHERE d.fecha_hora_validacion IS NOT NULL
+   AND laboratorio.fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
+   AND NOT EXISTS (SELECT 1 FROM laboratorio.resultado r
+                    WHERE r.detalle_solicitud_id = d.detalle_solicitud_id AND r.detalle_estudio_id = de.detalle_estudio_id)
 UNION ALL
 SELECT 'Arroja: resultado de un estudio que no se ha liberado', count(*)
   FROM laboratorio.detalle_solicitud d
@@ -330,9 +351,9 @@ SELECT 'Derechohabiente dado de baja con afiliación, registro de beneficiario o
      OR EXISTS (SELECT 1 FROM derechohabiencia.registro_beneficiario r WHERE r.asegurado_id = d.derechohabiente_id
                    AND coalesce(r.fecha_fin_vigencia, 'infinity') > corte.t::date))
 UNION ALL
-SELECT 'Derechohabiente no dado de baja sin adscripción vigente', count(*)
+SELECT 'Derechohabiente identificado, no dado de baja, sin adscripción vigente', count(*)
   FROM derechohabiencia.derechohabiente d
- WHERE d.estatus <> 'baja'
+ WHERE d.estatus <> 'baja' AND d.identificado
    AND NOT EXISTS (SELECT 1 FROM derechohabiencia.adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_fin IS NULL)
 UNION ALL
 SELECT 'Afiliación vigente en un registro patronal no vigente', count(*)
@@ -384,9 +405,11 @@ SELECT 'Cita en una unidad de otro estado que el domicilio del paciente', count(
   JOIN organizacion.area_unidad au USING (area_unidad_id) JOIN organizacion.unidad_medica u USING (unidad_medica_id)
  WHERE u.estado <> d.estado
 UNION ALL
-SELECT 'Cita en una fecha sin derecho a servicio médico', count(*)
-  FROM consulta.cita c
- WHERE NOT EXISTS (SELECT 1 FROM afiliacion.afiliacion a                       -- afiliación propia vigente ese día
+-- a quien no está identificado se le atiende solo en urgencias, sin revisar derecho
+SELECT 'Cita en una fecha sin derecho a servicio médico (o de alguien sin identificar fuera de urgencias)', count(*)
+  FROM consulta.cita c JOIN derechohabiencia.derechohabiente d USING (derechohabiente_id)
+ WHERE NOT (NOT d.identificado AND c.tipo = 'urgencia')
+   AND NOT EXISTS (SELECT 1 FROM afiliacion.afiliacion a                       -- afiliación propia vigente ese día
                     WHERE a.asegurado_id = c.derechohabiente_id AND a.fecha_inicio_vigencia <= c.fecha_hora::date
                       AND (a.fecha_baja IS NULL OR a.fecha_baja > c.fecha_hora::date)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.fecha_hora::date))
@@ -396,6 +419,10 @@ SELECT 'Cita en una fecha sin derecho a servicio médico', count(*)
                       AND r.fecha_alta <= c.fecha_hora::date AND (r.fecha_fin_vigencia IS NULL OR r.fecha_fin_vigencia >= c.fecha_hora::date)
                       AND a.fecha_inicio_vigencia <= c.fecha_hora::date AND (a.fecha_baja IS NULL OR a.fecha_baja > c.fecha_hora::date)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.fecha_hora::date))
+UNION ALL
+SELECT 'Cita originada por una cita de otro paciente, no anterior o no atendida', count(*)
+  FROM consulta.cita c JOIN consulta.cita o ON o.cita_id = c.cita_origen_id
+ WHERE o.derechohabiente_id <> c.derechohabiente_id OR o.fecha_hora >= c.fecha_hora OR o.estado <> 'atendida'
 UNION ALL
 SELECT 'Médico o paciente con dos citas a la misma hora', count(*)
   FROM (SELECT empleado_id FROM consulta.cita GROUP BY empleado_id, fecha_hora HAVING count(*) > 1
@@ -529,12 +556,35 @@ SELECT 'Solicitud capturada, o estudio realizado o liberado, por personal de otr
  WHERE ae.unidad_medica_id <> ar.unidad_medica_id
 -- ---- Incapacidades
 UNION ALL
-SELECT 'Incapacidad subsecuente o recaída sin una inicial previa', count(*)
-  FROM incapacidad.incapacidad i JOIN incapacidad.tipo_incapacidad t USING (tipo_incapacidad_id) JOIN consulta.cita c USING (cita_id)
- WHERE t.clave <> 'INI'
-   AND NOT EXISTS (SELECT 1 FROM incapacidad.incapacidad x JOIN incapacidad.tipo_incapacidad tx USING (tipo_incapacidad_id)
-                     JOIN consulta.cita cx USING (cita_id)
-                    WHERE tx.clave = 'INI' AND cx.derechohabiente_id = c.derechohabiente_id AND x.fecha_fin < i.fecha_inicio)
+-- Cada serie empieza con una inicial (INI); sus subsecuentes (SUB) y recaídas (REC) apuntan a ella
+SELECT 'Incapacidad inicial que apunta a otra, o subsecuente o recaída sin su inicial', count(*)
+  FROM incapacidad.incapacidad i JOIN incapacidad.tipo_incapacidad t USING (tipo_incapacidad_id)
+ WHERE (t.clave = 'INI') <> (i.incapacidad_inicial_id IS NULL)
+UNION ALL
+SELECT 'Incapacidad que continúa una que no es inicial, de otra persona, de otro ramo o que no terminó antes', count(*)
+  FROM incapacidad.incapacidad i JOIN consulta.cita c ON c.cita_id = i.cita_id
+  JOIN incapacidad.incapacidad x ON x.incapacidad_id = i.incapacidad_inicial_id
+  JOIN incapacidad.tipo_incapacidad tx ON tx.tipo_incapacidad_id = x.tipo_incapacidad_id
+  JOIN consulta.cita cx ON cx.cita_id = x.cita_id
+ WHERE tx.clave <> 'INI' OR cx.derechohabiente_id <> c.derechohabiente_id OR x.ramo_seguro_id <> i.ramo_seguro_id
+    OR x.fecha_fin >= i.fecha_inicio
+UNION ALL
+-- sin interrupción: si pasan días sin cubrir, la siguiente ya es una inicial
+SELECT 'Subsecuente que no empieza al día siguiente de que termina otra incapacidad de su serie', count(*)
+  FROM incapacidad.incapacidad i JOIN incapacidad.tipo_incapacidad t USING (tipo_incapacidad_id)
+ WHERE t.clave = 'SUB'
+   AND NOT EXISTS (SELECT 1 FROM incapacidad.incapacidad x
+                    WHERE (x.incapacidad_id = i.incapacidad_inicial_id OR x.incapacidad_inicial_id = i.incapacidad_inicial_id)
+                      AND x.fecha_fin = i.fecha_inicio - 1)
+UNION ALL
+-- una incapacidad no se alarga sola: otra exige otra cita, salvo durante una hospitalización
+SELECT 'Cita sin ingreso hospitalario con más de una incapacidad', count(*)
+  FROM (SELECT cita_id FROM incapacidad.incapacidad GROUP BY cita_id HAVING count(*) > 1) x
+ WHERE NOT EXISTS (SELECT 1 FROM hospitalizacion.ingreso h WHERE h.cita_id = x.cita_id)
+UNION ALL
+SELECT 'Incapacidad que ampara una afiliación de pensionado', count(*)
+  FROM incapacidad.cubre_empleo e JOIN afiliacion.afiliacion a USING (afiliacion_id) JOIN afiliacion.modalidad m USING (modalidad_id)
+ WHERE m.clave = 'PE'
 UNION ALL
 SELECT 'Incapacidades traslapadas de la misma persona', count(*)
   FROM incapacidad.incapacidad a JOIN consulta.cita ca USING (cita_id)
@@ -598,11 +648,11 @@ indicacion AS (SELECT n.expediente_id, n.recomendaciones AS texto, n.diagnostico
 indicacion_distinta AS (SELECT DISTINCT texto FROM indicacion),
 indicacion_regla AS (SELECT t.texto, x.edad_max, x.requiere_dx, x.requiere_padecimiento
                        FROM indicacion_distinta t JOIN public.regla_textos x ON t.texto ~ x.texto),
--- hijos de cada asegurado: el único lugar de esta función que depende de cómo se guarda el parentesco
+-- hijos de cada asegurado
 hijo AS (SELECT DISTINCT r.asegurado_id, h.derechohabiente_id, h.fecha_nacimiento
-           FROM derechohabiencia.registro_beneficiario r JOIN derechohabiencia.parentesco p USING (parentesco_id)
+           FROM derechohabiencia.registro_beneficiario r
            JOIN derechohabiencia.derechohabiente h ON h.derechohabiente_id = r.beneficiario_id
-          WHERE p.clave IN ('HIJO', 'HEST', 'HINC'))
+          WHERE r.parentesco IN ('HIJO', 'HEST', 'HINC'))
 -- ---- Recetas
 SELECT 'Receta con un medicamento al que el paciente es alérgico', count(*)
   FROM public.regla_alergias f

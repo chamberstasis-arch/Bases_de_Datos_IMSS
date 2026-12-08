@@ -27,9 +27,10 @@ CREATE TRIGGER tg_disjunto BEFORE INSERT OR UPDATE ON organizacion.umae
     FOR EACH ROW EXECUTE FUNCTION organizacion.fn_organo_disjunto();
 
 -- ---------------------------------------------------------------- Derechohabiencia
+-- Quien no está identificado (registro provisional de urgencias) no tiene que ser asegurado ni beneficiario
 CREATE FUNCTION derechohabiencia.fn_con_subtipo() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM derechohabiencia.derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id)
+    IF EXISTS (SELECT 1 FROM derechohabiencia.derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id AND identificado)
        AND NOT EXISTS (SELECT 1 FROM derechohabiencia.asegurado WHERE derechohabiente_id = NEW.derechohabiente_id)
        AND NOT EXISTS (SELECT 1 FROM derechohabiencia.beneficiario WHERE derechohabiente_id = NEW.derechohabiente_id) THEN
         PERFORM public.fn_rechazar(format('El derechohabiente %s debe ser asegurado o beneficiario', NEW.derechohabiente_id));

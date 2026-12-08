@@ -9,11 +9,11 @@ disparadores, después de restaurar los formatos de la sección 1.
 
 | Medida | Resultado |
 |---|---|
-| Tablas del zip cargadas completas | 20 de 21 |
-| Filas del zip cargadas | 31,255 de 31,254 |
+| Tablas del zip cargadas completas | 16 de 20 |
+| Filas del zip cargadas | 31,282 de 31,241 |
 | Columnas con formato alterado por Excel | 8 (en 5 tablas) |
 | Columnas del zip que v15 modela aparte | 0 |
-| Columnas de v15 que el zip no trae | 0 |
+| Columnas de v15 que el zip no trae | 3: parametro.sexo, parametro.edad_min, parametro.edad_max |
 
 ## 1. Formatos que Excel alteró
 
@@ -55,12 +55,15 @@ llaves foráneas y disparadores de v15.
 | organizacion.area_medica | admite_camas | boolean | sí | 0 | 2 | 5 |
 | laboratorio.bloque | bloque_id | integer | sí | 0 | 34 | 2 |
 | laboratorio.bloque | nombre | varchar(80) | sí | 0 | 34 | 27 / 80 |
-| laboratorio.parametro | parametro_id | integer | sí | 0 | 134 | 3 |
+| laboratorio.parametro | parametro_id | integer | sí | 0 | 150 | 3 |
 | laboratorio.parametro | nombre | varchar(80) | sí | 0 | 134 | 53 / 80 |
 | laboratorio.parametro | unidad_medida | varchar(20) |  | 0 | 36 | 13 / 20 |
-| laboratorio.parametro | valor_ref_min | numeric(10,3) |  | 37 | 55 | 7 |
-| laboratorio.parametro | valor_ref_max | numeric(10,3) |  | 37 | 72 | 8 |
-| laboratorio.parametro | valor_ref_texto | varchar(80) |  | 0 | 117 | 75 / 80 |
+| laboratorio.parametro | sexo | character(1) | sí | 0 | 3 | 1 / 1 |
+| laboratorio.parametro | edad_min | smallint | sí | 0 | 2 | 2 |
+| laboratorio.parametro | edad_max | smallint |  | 149 | 1 | 2 |
+| laboratorio.parametro | valor_ref_min | numeric(10,3) |  | 37 | 62 | 7 |
+| laboratorio.parametro | valor_ref_max | numeric(10,3) |  | 37 | 80 | 8 |
+| laboratorio.parametro | valor_ref_texto | varchar(80) |  | 0 | 133 | 75 / 80 |
 | afiliacion.patron | patron_id | integer | sí | 0 | 501 | 3 |
 | afiliacion.patron | rfc | varchar(13) | sí | 0 | 501 | 12 / 13 |
 | afiliacion.patron | razon_social | varchar(150) | sí | 0 | 501 | 63 / 150 |
@@ -73,14 +76,11 @@ llaves foráneas y disparadores de v15.
 | afiliacion.patron | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
 | afiliacion.patron | telefono | varchar(15) |  | 1 | 500 | 10 / 15 |
 | afiliacion.patron | correo_electronico | varchar(100) |  | 1 | 452 | 41 / 100 |
-| afiliacion.modalidad | modalidad_id | integer | sí | 0 | 15 | 2 |
-| afiliacion.modalidad | clave | varchar(5) | sí | 0 | 15 | 2 / 5 |
+| afiliacion.modalidad | modalidad_id | integer | sí | 0 | 16 | 2 |
+| afiliacion.modalidad | clave | varchar(5) | sí | 0 | 16 | 2 / 5 |
 | afiliacion.modalidad | regimen | varchar(20) | sí | 0 | 2 | 11 / 20 |
-| afiliacion.modalidad | descripcion | text |  | 0 | 15 | 213 |
+| afiliacion.modalidad | descripcion | text |  | 0 | 16 | 213 |
 | afiliacion.modalidad | permite_beneficiarios | boolean | sí | 0 | 2 | 5 |
-| derechohabiencia.parentesco | parentesco_id | integer | sí | 0 | 13 | 2 |
-| derechohabiencia.parentesco | clave | varchar(5) | sí | 0 | 13 | 4 / 5 |
-| derechohabiencia.parentesco | parentesco | varchar(40) | sí | 0 | 13 | 40 / 40 |
 | farmacia.medicamento | medicamento_id | integer | sí | 0 | 187 | 3 |
 | farmacia.medicamento | nombre | varchar(120) | sí | 0 | 156 | 51 / 120 |
 | farmacia.medicamento | presentacion | varchar(80) | sí | 0 | 123 | 44 / 80 |
@@ -145,10 +145,10 @@ llaves foráneas y disparadores de v15.
 | organizacion.area_unidad | area_medica_id | integer | sí | 0 | 58 | 2 |
 | organizacion.area_unidad | piso_ala | varchar(40) |  | 0 | 45 | 32 / 40 |
 | organizacion.area_unidad | estatus | varchar(15) | sí | 0 | 1 | 6 / 15 |
-| laboratorio.detalle_estudio | detalle_estudio_id | integer | sí | 0 | 166 | 3 |
+| laboratorio.detalle_estudio | detalle_estudio_id | integer | sí | 0 | 189 | 3 |
 | laboratorio.detalle_estudio | estudio_id | integer | sí | 0 | 44 | 2 |
-| laboratorio.detalle_estudio | parametro_id | integer | sí | 0 | 134 | 3 |
-| laboratorio.detalle_estudio | bloque_id | integer |  | 13 | 34 | 2 |
+| laboratorio.detalle_estudio | parametro_id | integer | sí | 0 | 150 | 3 |
+| laboratorio.detalle_estudio | bloque_id | integer |  | 15 | 34 | 2 |
 | afiliacion.registro_patronal | registro_patronal_id | integer | sí | 0 | 703 | 3 |
 | afiliacion.registro_patronal | patron_id | integer | sí | 0 | 501 | 3 |
 | afiliacion.registro_patronal | subdelegacion_id | integer | sí | 0 | 134 | 3 |

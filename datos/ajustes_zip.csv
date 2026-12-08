@@ -1,41 +1,41 @@
 columna,id,original,cargado,motivo
-patron,501,(no existe),Instituto Mexicano del Seguro Social,se agrega como patrón de los registros de pensiones e incorporación voluntaria (v15 exige patrón)
+patron,501,(no existe),Instituto Mexicano del Seguro Social,se agrega como patrón de los registros de pensiones e incorporación voluntaria (el modelo exige patrón)
 registro_patronal.numero_registro,1,(reservado),00000000001,se sustituye por uno ficticio: parece tomado de un documento real
-registro_patronal.patron_id,669,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,670,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,671,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,672,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,673,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,674,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,675,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,676,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,677,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,678,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,679,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,680,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,681,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,682,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,683,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,684,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,685,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,686,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,687,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,688,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,689,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,690,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,691,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,692,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,693,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,694,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,695,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,696,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,697,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,698,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,699,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,700,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,701,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,702,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
-registro_patronal.patron_id,703,(vacío),501,registro de pensiones o incorporación voluntaria: v15 exige patrón; lo administra el IMSS
+registro_patronal.patron_id,669,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,670,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,671,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,672,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,673,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,674,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,675,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,676,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,677,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,678,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,679,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,680,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,681,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,682,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,683,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,684,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,685,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,686,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,687,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,688,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,689,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,690,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,691,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,692,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,693,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,694,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,695,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,696,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,697,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,698,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,699,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,700,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,701,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,702,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
+registro_patronal.patron_id,703,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
 modalidad,16,(no existe),PE,modalidad interna para pensionados (no oficial): compartían la 10 con los trabajadores activos
 parametro.sexo_edad,1,Eritrocitos (Glóbulos Rojos): un rango (Hombres: 4.5 - 5.8 10^6/µL…),1 H 0- años: 4.5-5.8 · 135 M 0- años: 4.0-5.2,"un renglón por rango de sexo o edad, como dice su texto de referencia"
 parametro.sexo_edad,2,Hemoglobina: un rango (Hombres: 13.5 - 17.5 g/dL…),2 H 0- años: 13.5-17.5 · 136 M 0- años: 12.0-16.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"

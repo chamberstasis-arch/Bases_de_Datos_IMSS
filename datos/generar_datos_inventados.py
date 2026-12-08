@@ -2,8 +2,8 @@
 """Genera datos FICTICIOS para las tablas que el zip de catálogos no cubre: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
-  · básica:  5,000 derechohabientes (unas 294 mil filas). Se versiona en git y se carga fila por fila con todo activo.
-  · masiva:  1,000,000 (unos 45 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
+  · básica:  5,000 derechohabientes (unas 205 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · masiva:  1,000,000 (unos 40 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
   CURP con entidad 'XX' (no existe) · NSS de la subdelegación '00' · matrícula 'F…' · folios 'FIC-…'
@@ -1360,7 +1360,7 @@ def generar_estado(k):
         e = edad(personas[p]['nac'], cuando)
         s = signos_de(e)
         if s and e < 12:                                        # los rangos del triage son de adulto: se escalan
-            pas = round(pas * (s['sistolica_min'] + s['sistolica_max']) / 240)
+            pas = max(50, round(pas * (s['sistolica_min'] + s['sistolica_max']) / 240))   # 50: el mínimo de la base
             fc = min(250, round(fc * (s['fc_min'] + s['fc_max']) / 160))
             pad = round(pas * R.uniform(0.55, 0.7))
         return dict(peso=peso, talla=talla, pas=pas, pad=pad, temp=rango(v['temp'], 1), fc=fc,
@@ -1907,7 +1907,7 @@ def validar_estado(filas, personas, calidad):
     for r in filas['resultado']:
         s = solicitud[detalle[r[1]][1]]
         persona = personas[cita[s[1]][1]]
-        assert aplica_parametro(renglon[r[2]], persona['sexo'], edad(persona['nac'], s[5])), r
+        assert aplica_parametro(renglon[r[2]], persona['sexo'], edad(persona['nac'], s[3])), r   # s[3]: fecha_orden
 
 
 def columnas_de(tabla):

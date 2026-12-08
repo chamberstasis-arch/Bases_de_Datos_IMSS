@@ -10,7 +10,7 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 |---|---|
 | Modelo | 38 tablas en el esquema `public`, 270 columnas y 48 llaves foráneas |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 206,506 filas ficticias y 31,200 de los catálogos oficiales |
+| Datos | 5,000 derechohabientes ficticios, de 2000 a 2026: 204,732 filas ficticias y 31,200 de los catálogos oficiales |
 | Comprobaciones | 96 verificaciones de consistencia y 90 pruebas de reglas, en cada construcción |
 
 ## Requisitos

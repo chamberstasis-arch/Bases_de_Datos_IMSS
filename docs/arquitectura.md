@@ -87,22 +87,20 @@ patrón de los registros sin patrón, y restaura los formatos que alteró Excel.
 `datos/ajustes_zip.csv`. Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con `CHECK`, no
 tablas.
 
-### 5.2 Los CSV de v16 se convirtieron de los de v15
+### 5.2 Datos de v16
 
-El zip de catálogos no estaba disponible al pasar a v16, así que los CSV de `datos/csv_zip` y `datos/csv_basica` se
-convirtieron de los anteriores. El generador se actualizó, pero solo se probó con un zip simulado: **al regenerar
-con el zip real los datos cambiarán**. En la conversión:
+`datos/csv_zip` y `datos/csv_basica` se generan con el zip de catálogos real
+(`Catalogos_BD_IMSS_v15-20261204T065624Z-1-001.zip`, en la rama `proyecto-completo`), con las mismas reglas que la
+carga masiva. Lo que cambió respecto a v15:
 
 | Dato | Regla |
 |---|---|
 | `nss` | el propio si cotiza; si no, el de su titular |
-| `agregado_medico` | número (1, o 2 si se repite) + sexo (`M`/`F`) + año de nacimiento + tipo de asegurado (OR, ES, PE, FA, VO) o parentesco. Ya no lleva la letra del régimen. **Formato supuesto** |
-| `fecha_alta` | la primera afiliación o registro de beneficiario |
+| `agregado_medico` | número + sexo (`M`/`F`) + año de nacimiento + tipo de asegurado (OR, ES, PE, FA, VO) o parentesco. **Formato supuesto** |
 | `fecha_defuncion` | la de la defunción en urgencias o en el egreso |
 | `tipo_sangre` | pasa del expediente a la persona |
-| `beneficiario` | una fila por titular y familiar, la más reciente |
-| `signos_vitales` | una toma por nota de consulta y por triage; la frecuencia respiratoria queda vacía |
-| Alergias y padecimientos | no están en v16; las indicaciones que exigían un padecimiento que ninguna nota registra se quitaron |
+| `signos_vitales` | una toma por consulta y por triage, con frecuencia respiratoria |
+| Alergias y padecimientos | no están en v16 |
 
 ### 5.3 Reglas de los datos ficticios
 

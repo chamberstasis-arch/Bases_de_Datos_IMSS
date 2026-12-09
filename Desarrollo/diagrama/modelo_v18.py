@@ -1053,6 +1053,22 @@ def pagina_reglas():
             'físicos con CHECK. Las reglas entre filas y tablas (políticas del IMSS) las cuidan disparadores al capturar '
             '(docs/disparadores.md) y una revisión en bloque al cargar (sql/13_revision.sql).')
     cajas.append(('#FFFFFF', conv, 12))
+    afil = ('<b><font style="font-size:20px">Reglas de afiliación (disparadores, catálogos v18)</font></b><br><br>'
+            '• Modalidad del registro patronal: posiciones 9 y 10 de numero_registro (letra y 2 dígitos del municipio, '
+            '5 del consecutivo, 2 de la modalidad y el verificador). La afiliación lleva esa modalidad; los registros '
+            'del IMSS (33) admiten también 40 y PE.<br>'
+            '• Patrón y modalidad: instituciones educativas solo 32 (seguro facultativo de sus estudiantes), el IMSS '
+            '33, gobiernos 38, empresas las demás. Se reconoce por razón social o RFC (datos/reglas/registros.csv).<br>'
+            '• Puesto de trabajo: el de la modalidad (Estudiante, Pensionado, ninguno) o, en un empleo, uno general o '
+            'del giro del patrón: inicio de la fracción, Catálogo de Actividades del RACERF art. 196 '
+            '(datos/reglas/puestos.csv).<br>'
+            '• Seguro facultativo: con fin de vigencia y sin otra afiliación propia a la vez.<br>'
+            '• Continuación voluntaria (40): tras una baja con 52 semanas cotizadas en los 5 años previos (LSS art. '
+            '218), sin empleo ni pensión a la vez.<br>'
+            '• Registro patronal: la fracción (3 dígitos) fija la clase de riesgo; un prefijo de municipio es de una '
+            'sola subdelegación.<br>'
+            '• Domicilios: el código postal es del estado (derechohabiente, patrón, unidad médica).')
+    cajas.append(('#FFFFFF', afil, 10))
     der = ('<b><font style="font-size:20px">Se calcula, no se guarda</font></b><br><br>'
            '<b>Columnas generadas (misma fila):</b><br>• signos_vitales.imc · incapacidad.fecha_fin<br>'
            '<b>Vistas:</b><br>• tipo de cita: urgencias → urgencia; medicina_familiar → medicina_familiar; otra → '

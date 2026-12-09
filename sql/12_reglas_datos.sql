@@ -147,6 +147,26 @@ SELECT n, clave::text AS clave, texto::text AS texto, edad_min::numeric AS edad_
     (74, 'Z95.1', NULL, '30', '120')
   ) AS t (n, clave, texto, edad_min, edad_max);
 
+CREATE VIEW public.regla_estudios AS
+SELECT n, estudio::text AS estudio, sexo::text AS sexo, edad_min::numeric AS edad_min, edad_max::numeric AS edad_max
+  FROM (VALUES
+    (1, 'Antígeno Prostático Específico (APE Total y Libre)', 'H', '40', '120'),
+    (2, 'Citología Cervical (Papanicolaou)', 'M', '21', '120'),
+    (3, 'Mastografía Bilateral', 'M', '40', '120'),
+    (4, 'Ultrasonido Mamario Bilateral', 'M', '15', '120'),
+    (5, 'Ultrasonido Pélvico / Ginecológico', 'M', '12', '120'),
+    (6, 'Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG)', NULL, '12', '120'),
+    (7, 'Prueba Inmunológica de Embarazo en Orina (PIE)', 'M', '12', '55'),
+    (8, 'Perfil Prenatal Básico IMSS', 'M', '15', '45'),
+    (9, 'Ultrasonido Obstétrico', 'M', '15', '45'),
+    (10, 'Densitometría Ósea (Columna Lumbar y Cadera DEXA)', NULL, '45', '120'),
+    (11, 'Prolactina Sérica', NULL, '12', '120'),
+    (12, 'Curva de Tolerancia a la Glucosa Oral (CTGO 75 g)', NULL, '12', '120'),
+    (13, 'Prueba de Esfuerzo en Banda sin Fin (Ergometría)', NULL, '18', '120'),
+    (14, 'Espirometría Basal y Postbroncodilatador', NULL, '6', '120'),
+    (15, 'Insulina Basal e Índice HOMA-IR', NULL, '12', '120')
+  ) AS t (n, estudio, sexo, edad_min, edad_max);
+
 CREATE VIEW public.regla_excluyentes AS
 SELECT n, clave_a::text AS clave_a, clave_b::text AS clave_b
   FROM (VALUES
@@ -177,6 +197,27 @@ SELECT n, patron::text AS patron, presentacion::text AS presentacion, edad_min::
     (9, 'insulina', NULL, NULL, NULL, '^(E1[0-4]|O24)', NULL),
     (10, '.', 'tableta|cápsula|comprimido|gragea', '6', NULL, NULL, NULL)
   ) AS t (n, patron, presentacion, edad_min, frecuencias, requiere_dx, familia);
+
+CREATE VIEW public.regla_modalidad_registro AS
+SELECT n, modalidad::text AS modalidad, registro::text AS registro
+  FROM (VALUES
+    (1, '10', '10'),
+    (2, '13', '13'),
+    (3, '14', '14'),
+    (4, '17', '17'),
+    (5, '30', '30'),
+    (6, '32', '32'),
+    (7, '33', '33'),
+    (8, '34', '34'),
+    (9, '35', '35'),
+    (10, '36', '36'),
+    (11, '38', '38'),
+    (12, '40', '33'),
+    (13, '42', '42'),
+    (14, '43', '43'),
+    (15, '44', '44'),
+    (16, 'PE', '33')
+  ) AS t (n, modalidad, registro);
 
 CREATE VIEW public.regla_obesidad AS
 SELECT n, grado::text AS grado, imc_min::numeric AS imc_min, imc_max::numeric AS imc_max, peso::numeric AS peso
@@ -221,29 +262,169 @@ CREATE VIEW public.regla_parametros AS
 SELECT n, nombre::text AS nombre, valor::numeric AS valor
   FROM (VALUES
     (1, 'intervalo_hermanos_dias', '270'),
-    (2, 'talla_adulto_max_cambio_m', '0.05')
+    (2, 'talla_adulto_max_cambio_m', '0.05'),
+    (3, 'continuacion_semanas_minimas', '52'),
+    (4, 'continuacion_anios', '5')
   ) AS t (n, nombre, valor);
 
 CREATE VIEW public.regla_puestos AS
-SELECT n, modalidad::text AS modalidad, puesto::text AS puesto
+SELECT n, modalidad::text AS modalidad, actividad::text AS actividad, puesto::text AS puesto
   FROM (VALUES
-    (1, '13', 'Jornalero agrícola'),
-    (2, '13', 'Ordeñador'),
-    (3, '13', 'Avicultor'),
-    (4, '13', 'Agrónomo'),
-    (5, '13', 'Pescador'),
-    (6, '13', 'Operador de maquinaria agrícola'),
-    (7, '14', 'Cortador de caña'),
-    (8, '14', 'Jornalero agrícola'),
-    (9, '14', 'Operador de alzadora de caña'),
-    (10, '14', 'Operador de maquinaria agrícola'),
-    (11, '34', 'Trabajador del hogar'),
-    (12, '34', 'Cocinero'),
-    (13, '34', 'Jardinero'),
-    (14, '34', 'Chofer'),
-    (15, '34', 'Niñera'),
-    (16, '34', 'Cuidador de adulto mayor')
-  ) AS t (n, modalidad, puesto);
+    (1, '32', NULL, 'Estudiante'),
+    (2, 'PE', NULL, 'Pensionado'),
+    (3, '33', NULL, NULL),
+    (4, '40', NULL, NULL),
+    (5, NULL, NULL, 'Auxiliar administrativo'),
+    (6, NULL, NULL, 'Contador'),
+    (7, NULL, NULL, 'Auxiliar contable'),
+    (8, NULL, NULL, 'Chofer'),
+    (9, NULL, NULL, 'Recepcionista'),
+    (10, NULL, NULL, 'Intendente'),
+    (11, NULL, NULL, 'Velador'),
+    (12, NULL, NULL, 'Secretaria'),
+    (13, NULL, NULL, 'Asistente de dirección'),
+    (14, NULL, NULL, 'Archivista'),
+    (15, NULL, NULL, 'Capturista de datos'),
+    (16, NULL, NULL, 'Analista'),
+    (17, NULL, NULL, 'Supervisor'),
+    (18, NULL, NULL, 'Almacenista'),
+    (19, NULL, NULL, 'Encargado de almacén'),
+    (20, NULL, NULL, 'Gerente de recursos humanos'),
+    (21, NULL, NULL, 'Reclutador'),
+    (22, NULL, NULL, 'Capacitador'),
+    (23, NULL, NULL, 'Abogado'),
+    (24, NULL, NULL, 'Auditor'),
+    (25, NULL, NULL, 'Comprador'),
+    (26, NULL, NULL, 'Gestor de cobranza'),
+    (27, NULL, NULL, 'Mensajero'),
+    (28, NULL, NULL, 'Programador'),
+    (29, NULL, NULL, 'Soporte técnico'),
+    (30, NULL, NULL, 'Técnico de mantenimiento'),
+    (31, NULL, NULL, 'Electricista'),
+    (32, NULL, NULL, 'Ayudante general'),
+    (33, NULL, NULL, 'Jefe de turno'),
+    (34, NULL, '0', 'Jornalero agrícola'),
+    (35, NULL, '0', 'Ordeñador'),
+    (36, NULL, '0', 'Avicultor'),
+    (37, NULL, '0', 'Agrónomo'),
+    (38, NULL, '0', 'Pescador'),
+    (39, NULL, '0', 'Operador de maquinaria agrícola'),
+    (40, NULL, '0', 'Empacador'),
+    (41, NULL, '1', 'Operador de planta'),
+    (42, NULL, '1', 'Soldador'),
+    (43, NULL, '1', 'Operador de maquinaria'),
+    (44, NULL, '1', 'Operador de grúa'),
+    (45, NULL, '1', 'Ingeniero de procesos'),
+    (46, NULL, '1', 'Laboratorista industrial'),
+    (47, NULL, '1', 'Topógrafo'),
+    (48, NULL, '2', 'Operador de producción'),
+    (49, NULL, '2', 'Empacador'),
+    (50, NULL, '2', 'Inspector de calidad'),
+    (51, NULL, '2', 'Jefe de producción'),
+    (52, NULL, '2', 'Operador de maquinaria'),
+    (53, NULL, '2', 'Montacarguista'),
+    (54, NULL, '20', 'Panadero'),
+    (55, NULL, '20', 'Carnicero'),
+    (56, NULL, '23', 'Costurera'),
+    (57, NULL, '23', 'Cortador'),
+    (58, NULL, '26', 'Carpintero'),
+    (59, NULL, '26', 'Pintor'),
+    (60, NULL, '28', 'Diseñador gráfico'),
+    (61, NULL, '3', 'Operador de producción'),
+    (62, NULL, '3', 'Empacador'),
+    (63, NULL, '3', 'Inspector de calidad'),
+    (64, NULL, '3', 'Jefe de producción'),
+    (65, NULL, '3', 'Operador de maquinaria'),
+    (66, NULL, '3', 'Montacarguista'),
+    (67, NULL, '3', 'Operador de montacargas'),
+    (68, NULL, '3', 'Ingeniero de procesos'),
+    (69, NULL, '3', 'Ingeniero de calidad'),
+    (70, NULL, '30', 'Químico de laboratorio'),
+    (71, NULL, '30', 'Laboratorista industrial'),
+    (72, NULL, '35', 'Soldador'),
+    (73, NULL, '35', 'Tornero'),
+    (74, NULL, '35', 'Fresador'),
+    (75, NULL, '36', 'Soldador'),
+    (76, NULL, '36', 'Tornero'),
+    (77, NULL, '36', 'Técnico electrónico'),
+    (78, NULL, '38', 'Soldador'),
+    (79, NULL, '38', 'Técnico electrónico'),
+    (80, NULL, '4', 'Albañil'),
+    (81, NULL, '4', 'Plomero'),
+    (82, NULL, '4', 'Pintor'),
+    (83, NULL, '4', 'Carpintero'),
+    (84, NULL, '4', 'Supervisor de obra'),
+    (85, NULL, '4', 'Arquitecto'),
+    (86, NULL, '4', 'Ingeniero civil'),
+    (87, NULL, '4', 'Topógrafo'),
+    (88, NULL, '4', 'Operador de grúa'),
+    (89, NULL, '4', 'Soldador'),
+    (90, NULL, '5', 'Operador de planta'),
+    (91, NULL, '5', 'Técnico electrónico'),
+    (92, NULL, '5', 'Ingeniero de procesos'),
+    (93, NULL, '5', 'Instalador de redes'),
+    (94, NULL, '5', 'Técnico en refrigeración'),
+    (95, NULL, '6', 'Vendedor'),
+    (96, NULL, '6', 'Cajero'),
+    (97, NULL, '6', 'Ejecutivo de ventas'),
+    (98, NULL, '6', 'Gerente de tienda'),
+    (99, NULL, '6', 'Promotor'),
+    (100, NULL, '6', 'Despachador'),
+    (101, NULL, '6', 'Repartidor'),
+    (102, NULL, '6', 'Empacador'),
+    (103, NULL, '6', 'Estibador'),
+    (104, NULL, '64', 'Dependiente de farmacia'),
+    (105, NULL, '64', 'Farmacéutico'),
+    (106, NULL, '7', 'Operador de transporte'),
+    (107, NULL, '7', 'Coordinador de logística'),
+    (108, NULL, '7', 'Repartidor'),
+    (109, NULL, '7', 'Estibador'),
+    (110, NULL, '7', 'Mecánico automotriz'),
+    (111, NULL, '7', 'Despachador'),
+    (112, NULL, '7', 'Montacarguista'),
+    (113, NULL, '7', 'Operador de grúa'),
+    (114, NULL, '83', 'Asesor inmobiliario'),
+    (115, NULL, '83', 'Ejecutivo de ventas'),
+    (116, NULL, '83', 'Arquitecto'),
+    (117, NULL, '841', 'Asesor financiero'),
+    (118, NULL, '841', 'Agente de call center'),
+    (119, NULL, '841', 'Diseñador gráfico'),
+    (120, NULL, '841', 'Instalador de redes'),
+    (121, NULL, '842', 'Jardinero'),
+    (122, NULL, '842', 'Técnico en refrigeración'),
+    (123, NULL, '842', 'Instalador de redes'),
+    (124, NULL, '842', 'Agente de call center'),
+    (125, NULL, '845', 'Guardia de seguridad'),
+    (126, NULL, '87', 'Recamarista'),
+    (127, NULL, '87', 'Camarista'),
+    (128, NULL, '87', 'Botones'),
+    (129, NULL, '87', 'Hostess'),
+    (130, NULL, '87', 'Barista'),
+    (131, NULL, '87', 'Cocinero'),
+    (132, NULL, '87', 'Mesero'),
+    (133, NULL, '87', 'Lavaplatos'),
+    (134, NULL, '921', 'Docente'),
+    (135, NULL, '921', 'Educadora'),
+    (136, NULL, '921', 'Profesor de educación física'),
+    (137, NULL, '921', 'Bibliotecario'),
+    (138, NULL, '921', 'Psicólogo'),
+    (139, NULL, '921', 'Trabajador social'),
+    (140, NULL, '922', 'Enfermero'),
+    (141, NULL, '922', 'Auxiliar de enfermería'),
+    (142, NULL, '922', 'Químico de laboratorio'),
+    (143, NULL, '922', 'Nutriólogo'),
+    (144, NULL, '922', 'Farmacéutico'),
+    (145, NULL, '922', 'Psicólogo'),
+    (146, NULL, '922', 'Trabajador social')
+  ) AS t (n, modalidad, actividad, puesto);
+
+CREATE VIEW public.regla_registros AS
+SELECT n, registro::text AS registro, grupo::text AS grupo, razon_social::text AS razon_social, rfc::text AS rfc
+  FROM (VALUES
+    (1, '32', 'Institución educativa pública (seguro facultativo de sus estudiantes)', '^(Universidad|Benemérita Universidad|Instituto Politécnico Nacional|Tecnológico Nacional de México|Colegio de Bachilleres)', NULL),
+    (2, '33', 'Instituto Mexicano del Seguro Social (pensionados, Seguro de Salud para la Familia y continuación voluntaria)', NULL, 'IMS421231I45'),
+    (3, '38', 'Administración pública federal, estatal o municipal', '^(Secretaría|Gobierno|H\. Ayuntamiento|Ayuntamiento|Municipio)', NULL)
+  ) AS t (n, registro, grupo, razon_social, rfc);
 
 CREATE VIEW public.regla_resultados AS
 SELECT n, parametro::text AS parametro, regla::text AS regla, patron::text AS patron

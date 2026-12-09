@@ -1,151 +1,180 @@
 parametro_id,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref_max,valor_ref_texto
-1,Eritrocitos (Glóbulos Rojos),10^6/µL,H,0,,4.5,5.8,Hombres: 4.5 - 5.8 10^6/µL
-135,Eritrocitos (Glóbulos Rojos),10^6/µL,M,0,,4.0,5.2,Mujeres: 4.0 - 5.2 10^6/µL
-2,Hemoglobina,g/dL,H,0,,13.5,17.5,Hombres: 13.5 - 17.5 g/dL
-136,Hemoglobina,g/dL,M,0,,12.0,16.0,Mujeres: 12.0 - 16.0 g/dL
-3,Hematocrito,%,H,0,,41.0,52.0,Hombres: 41.0 - 52.0 %
-137,Hematocrito,%,M,0,,36.0,46.0,Mujeres: 36.0 - 46.0 %
-4,Volumen Corpuscular Medio (VCM),fL,A,0,,80,100,80.0 - 100.0 fL
-5,Hemoglobina Corpuscular Media (HCM),pg,A,0,,27,33,27.0 - 33.0 pg
-6,Concentración Media de Hemoglobina Corpuscular (CMHC),g/dL,A,0,,32,36,32.0 - 36.0 g/dL
-7,Amplitud de Distribución Eritrocitaria (RDW-CV),%,A,0,,11.5,14.5,11.5 - 14.5 %
-8,Leucocitos Totales,10^3/µL,A,0,,4.5,10.5,4.5 - 10.5 10^3/µL
-9,Neutrófilos Segmentados (%),%,A,0,,40,70,40.0 - 70.0 %
-10,Linfocitos (%),%,A,0,,20,45,20.0 - 45.0 %
-11,Monocitos (%),%,A,0,,2,10,2.0 - 10.0 %
-12,Eosinófilos (%),%,A,0,,0,5,0.0 - 5.0 %
-13,Basófilos (%),%,A,0,,0,1.5,0.0 - 1.5 %
-14,Neutrófilos Absolutos,10^3/µL,A,0,,1.8,7.5,1.8 - 7.5 10^3/µL
-15,Linfocitos Absolutos,10^3/µL,A,0,,1,4,1.0 - 4.0 10^3/µL
-16,Plaquetas,10^3/µL,A,0,,150,450,150 - 450 10^3/µL
-17,Volumen Plaquetario Medio (VPM),fL,A,0,,7.5,11.5,7.5 - 11.5 fL
-18,Velocidad de Sedimentación Globular (VSG),mm/h,H,0,,0,15,Hombres: 0 - 15 mm/h
-138,Velocidad de Sedimentación Globular (VSG),mm/h,M,0,,0,20,Mujeres: 0 - 20 mm/h
-19,Reticulocitos (%),%,A,0,,0.5,2,0.5 - 2.0 %
-20,Grupo Sanguíneo ABO,N/A,A,0,,,,"A, B, AB u O"
-21,Factor Rh (Antígeno D),N/A,A,0,,,,Positivo o Negativo
-22,Tiempo de Protrombina (TP),seg,A,0,,11,14.5,11.0 - 14.5 segundos
-23,INR (Índice Internacional Normalizado),Razón,A,0,,0.8,1.2,Sin anticoagulación: 0.8 - 1.2; Anticoagulado: 2.0 - 3.0
-24,Tiempo de Tromboplastina Parcial Activada (TTPa),seg,A,0,,25,38,25.0 - 38.0 segundos
-25,Dímero D,ng/mL FEU,A,0,,0,500,Menor a 500 ng/mL FEU (Negativo)
-26,Fibrinógeno,mg/dL,A,0,,200,400,200 - 400 mg/dL
-27,Glucosa Sérica en Ayunas,mg/dL,A,0,,70,99,Normal: 70 - 99 mg/dL; Prediabetes: 100 - 125 mg/dL; Diabetes: >= 126 mg/dL
-28,Hemoglobina Glucosilada (HbA1c),%,A,0,,4,5.6,Normal: < 5.7%; Prediabetes: 5.7 - 6.4%; Meta en diabetes: < 7.0%
-29,Glucosa Postcarga 1 Hora (CTGO),mg/dL,A,0,,70,179,Menor a 180 mg/dL
-30,Glucosa Postcarga 2 Horas (CTGO),mg/dL,A,0,,70,139,Normal: < 140 mg/dL; Intolerancia: 140 - 199 mg/dL; Diabetes: >= 200 mg/dL
-31,Urea Sérica,mg/dL,A,0,,15,45,15.0 - 45.0 mg/dL
-32,Nitrógeno Ureico en Sangre (BUN),mg/dL,A,0,,7,21,7.0 - 21.0 mg/dL
-33,Creatinina Sérica,mg/dL,H,0,,0.7,1.3,Hombres: 0.7 - 1.3 mg/dL
-139,Creatinina Sérica,mg/dL,M,0,,0.6,1.1,Mujeres: 0.6 - 1.1 mg/dL
-34,Ácido Úrico Sérico,mg/dL,H,0,,3.5,7.0,Hombres: 3.5 - 7.0 mg/dL
-140,Ácido Úrico Sérico,mg/dL,M,0,,2.5,6.0,Mujeres: 2.5 - 6.0 mg/dL
-35,Tasa de Filtración Glomerular Estimada (TFGe CKD-EPI),mL/min/1.73m²,A,0,,90,140,Normal: >= 90 mL/min/1.73m²
-36,Colesterol Total,mg/dL,A,0,,0,199,Deseable: < 200 mg/dL; Límite alto: 200 - 239 mg/dL; Alto: >= 240 mg/dL
-37,Triglicéridos,mg/dL,A,0,,0,149,Normal: < 150 mg/dL; Límite alto: 150 - 199 mg/dL; Alto: >= 200 mg/dL
-38,Colesterol HDL,mg/dL,H,0,,40,100,Hombres: >= 40 mg/dL
-141,Colesterol HDL,mg/dL,M,0,,50,100,Mujeres: >= 50 mg/dL (Protector: >= 60 mg/dL)
-39,Colesterol LDL,mg/dL,A,0,,0,129,Óptimo: < 100 mg/dL; Cercano al óptimo: 100 - 129 mg/dL
-40,Colesterol VLDL,mg/dL,A,0,,5,30,5.0 - 30.0 mg/dL
-41,Índice Aterogénico (Colesterol Total / HDL),Razón,A,0,,0,4.5,Riesgo bajo: < 4.5
-42,Bilirrubina Total,mg/dL,A,0,,0.2,1.2,0.2 - 1.2 mg/dL
-43,Bilirrubina Directa (Conjugada),mg/dL,A,0,,0,0.3,0.0 - 0.3 mg/dL
-44,Bilirrubina Indirecta (No Conjugada),mg/dL,A,0,,0.1,0.9,0.1 - 0.9 mg/dL
-45,Aspartato Aminotransferasa (AST / TGO),U/L,H,0,,10,40,Hombres: 10 - 40 U/L
-142,Aspartato Aminotransferasa (AST / TGO),U/L,M,0,,10,35,Mujeres: 10 - 35 U/L
-46,Alanina Aminotransferasa (ALT / TGP),U/L,H,0,,10,45,Hombres: 10 - 45 U/L
-143,Alanina Aminotransferasa (ALT / TGP),U/L,M,0,,7,35,Mujeres: 7 - 35 U/L
-47,Fosfatasa Alcalina (FA),U/L,A,0,,40,130,40 - 130 U/L (Adultos)
-48,Gamma Glutamil Transferasa (GGT),U/L,H,0,,10,61,Hombres: 10 - 61 U/L
-144,Gamma Glutamil Transferasa (GGT),U/L,M,0,,8,38,Mujeres: 8 - 38 U/L
-49,Deshidrogenasa Láctica (DHL),U/L,A,0,,135,225,135 - 225 U/L
-50,Proteínas Totales,g/dL,A,0,,6.4,8.3,6.4 - 8.3 g/dL
-51,Albúmina Sérica,g/dL,A,0,,3.5,5.2,3.5 - 5.2 g/dL
-52,Globulinas Séricas,g/dL,A,0,,2,3.5,2.0 - 3.5 g/dL
-53,Relación Albúmina / Globulina (A/G),Razón,A,0,,1.1,2.5,1.1 - 2.5
-54,Sodio Sérico (Na+),mEq/L,A,0,,135,145,135 - 145 mEq/L
-55,Potasio Sérico (K+),mEq/L,A,0,,3.5,5.1,3.5 - 5.1 mEq/L
-56,Cloro Sérico (Cl-),mEq/L,A,0,,98,107,98 - 107 mEq/L
-57,Calcio Sérico Total (Ca),mg/dL,A,0,,8.6,10.3,8.6 - 10.3 mg/dL
-58,Fósforo Sérico (P),mg/dL,A,0,,2.5,4.5,2.5 - 4.5 mg/dL
-59,Magnesio Sérico (Mg),mg/dL,A,0,,1.7,2.4,1.7 - 2.4 mg/dL
-60,Amilasa Sérica,U/L,A,0,,28,100,28 - 100 U/L
-61,Lipasa Sérica,U/L,A,0,,13,60,13 - 60 U/L
-62,Hierro Sérico,µg/dL,H,0,,65,170,Hombres: 65 - 170 µg/dL
-145,Hierro Sérico,µg/dL,M,0,,50,150,Mujeres: 50 - 150 µg/dL
-63,Ferritina Sérica,ng/mL,H,0,,30,300,Hombres: 30 - 300 ng/mL
-146,Ferritina Sérica,ng/mL,M,0,,15,150,Mujeres: 15 - 150 ng/mL
-64,Capacidad Total de Fijación de Hierro (CTFH),µg/dL,A,0,,250,425,250 - 425 µg/dL
-65,Porcentaje de Saturación de Transferrina,%,A,0,,20,50,20 - 50 %
-66,Troponina I de Alta Sensibilidad,ng/L,A,0,,0,19,Normal: < 19 ng/L (Negativo para lesión miocárdica aguda)
-67,Creatinquinasa Total (CK),U/L,H,0,,39,190,Hombres: 39 - 190 U/L
-147,Creatinquinasa Total (CK),U/L,M,0,,26,140,Mujeres: 26 - 140 U/L
-68,Creatinquinasa Fracción MB (CK-MB),U/L,A,0,,0,25,0 - 25 U/L
-69,Péptido Natriurético Tipo B (NT-proBNP),pg/mL,A,0,74,0,125,Menor a 125 pg/mL (< 75 años)
-148,Péptido Natriurético Tipo B (NT-proBNP),pg/mL,A,75,,0,450,Menor a 450 pg/mL (>= 75 años)
-70,pH Arterial,Unidades pH,A,0,,7.35,7.45,7.35 - 7.45
-71,Presión Parcial de CO2 (PaCO2),mmHg,A,0,,35,45,35 - 45 mmHg (a nivel del mar; CDMX: 30 - 36 mmHg)
-72,Presión Parcial de Oxígeno (PaO2),mmHg,A,0,,80,100,80 - 100 mmHg (CDMX: 65 - 75 mmHg)
-73,Bicarbonato Arterial (HCO3-),mEq/L,A,0,,22,26,22 - 26 mEq/L
-74,Exceso de Base (EB),mEq/L,A,0,,-2.0,2,-2.0 a +2.0 mEq/L
-75,Saturación Arterial de Oxígeno (SaO2),%,A,0,,95,100,95 - 100 % (CDMX: >= 92 %)
-76,Lactato Arterial,mmol/L,A,0,,0.5,2,0.5 - 2.0 mmol/L
-77,Hormona Estimulante de Tiroides (TSH),mUI/L,A,0,,0.4,4.5,0.40 - 4.50 mUI/L
-78,Tiroxina Total (T4 Total),µg/dL,A,0,,4.5,12,4.5 - 12.0 µg/dL
-79,Tiroxina Libre (T4 Libre),ng/dL,A,0,,0.8,1.8,0.80 - 1.80 ng/dL
-80,Triyodotironina Total (T3 Total),ng/dL,A,0,,80,200,80 - 200 ng/dL
-81,Triyodotironina Libre (T3 Libre),pg/mL,A,0,,2,4.4,2.0 - 4.4 pg/mL
-82,Fracción Beta-hCG Cuantitativa,mUI/mL,A,0,,0,5,No embarazada: < 5.0 mUI/mL; Positivo: >= 25.0 mUI/mL
-83,Prolactina Sérica,ng/mL,H,0,,2.0,18.0,Hombres: 2.0 - 18.0 ng/mL
-149,Prolactina Sérica,ng/mL,M,0,,3.0,25.0,Mujeres no embarazadas: 3.0 - 25.0 ng/mL
-84,Cortisol Sérico Matutino,µg/dL,A,0,,6.2,19.4,Mañana (07:00 - 09:00 h): 6.2 - 19.4 µg/dL
-85,Insulina Basal,µUI/mL,A,0,,2.6,24.9,2.6 - 24.9 µUI/mL
-86,Índice HOMA-IR,Índice,A,0,,0,2.5,Normal: < 2.5; Resistencia a la insulina: >= 2.5
-87,Color de Orina,N/A,A,0,,,,Amarillo claro a ámbar
-88,Aspecto de Orina,N/A,A,0,,,,Límpido / Transparente
-89,Densidad Urinaria,g/mL,A,0,,1.005,1.03,1.005 - 1.030 g/mL
-90,pH Urinario,Unidades pH,A,0,,5,7.5,5.0 - 7.5
-91,Proteínas en Orina,mg/dL,A,0,,,,Negativo
-92,Glucosa en Orina,mg/dL,A,0,,,,Negativo
-93,Cuerpos Cetónicos en Orina,mg/dL,A,0,,,,Negativo
-94,Bilirrubina en Orina,N/A,A,0,,,,Negativo
-95,Hemoglobina / Sangre en Orina,N/A,A,0,,,,Negativo
-96,Nitritos en Orina,N/A,A,0,,,,Negativo
-97,Esterasa Leucocitaria en Orina,N/A,A,0,,,,Negativo
-98,Leucocitos en Sedimento Urinario,Células/campo,A,0,,0,5,0 - 5 por campo de alto poder
-99,Eritrocitos en Sedimento Urinario,Células/campo,A,0,,0,2,0 - 2 por campo de alto poder
-100,Bacterias en Sedimento Urinario,N/A,A,0,,,,Ausentes o escasas
-101,Cristales y Cilindros en Sedimento,N/A,A,0,,,,Ausentes
-102,Microalbuminuria en Orina,mg/L,A,0,,0,20,Normal: < 20 mg/L
-103,Relación Albúmina / Creatinina Urinaria (RAC),mg/g,A,0,,0,30,Normal: < 30 mg/g; Microalbuminuria: 30 - 300 mg/g
-104,Depuración de Creatinina en 24 Horas,mL/min,H,0,,95,135,Hombres: 95 - 135 mL/min
-150,Depuración de Creatinina en 24 Horas,mL/min,M,0,,85,125,Mujeres: 85 - 125 mL/min
-105,Volumen Urinario de 24 Horas,mL/24h,A,0,,800,2000,"800 - 2,000 mL/24h"
-106,Coproparasitoscópico Muestra 1,N/A,A,0,,,,"Negativo (No se observan quistes, trofozoítos ni huevecillos)"
-107,Coproparasitoscópico Muestra 2,N/A,A,0,,,,"Negativo (No se observan quistes, trofozoítos ni huevecillos)"
-108,Coproparasitoscópico Muestra 3,N/A,A,0,,,,"Negativo (No se observan quistes, trofozoítos ni huevecillos)"
-109,Consistencia y Color de Heces,N/A,A,0,,,,"Café, consistencia formada"
-110,Moco y Leucocitos Fecales,N/A,A,0,,,,Negativo / Ausentes
-111,Sangre Oculta en Heces (Guayaco / Inmunológico),N/A,A,0,,,,Negativo
-112,Antígeno Tífico O,Dilución,A,0,,,,Negativo (< 1:80)
-113,Antígeno Tífico H,Dilución,A,0,,,,Negativo (< 1:80)
-114,Antígeno Paratífico A,Dilución,A,0,,,,Negativo (< 1:80)
-115,Antígeno Paratífico B,Dilución,A,0,,,,Negativo (< 1:80)
-116,Antígeno Brucella abortus,Dilución,A,0,,,,Negativo (< 1:80)
-117,Antígeno Proteus OX-19,Dilución,A,0,,,,Negativo (< 1:80)
-118,VDRL (Anticuerpos Reagínicos),N/A,A,0,,,,No reactivo
-119,Anticuerpos Anti-VIH 1 y 2 / Antígeno p24,N/A,A,0,,,,No reactivo
-120,Antígeno de Superficie Hepatitis B (HBsAg),N/A,A,0,,,,No reactivo
-121,Anticuerpos Totales Anti-Hepatitis C (Anti-VHC),N/A,A,0,,,,No reactivo
-122,Proteína C Reactiva (PCR) Cuantitativa,mg/L,A,0,,0,5,Normal: < 5.0 mg/L
-123,Factor Reumatoide (FR) Cuantitativo,UI/mL,A,0,,0,14,Negativo: < 14.0 UI/mL
-124,Antiestreptolisina O (ASLO),UI/mL,A,0,,0,200,Normal: < 200 UI/mL
-125,Antígeno Prostático Específico Total (APE),ng/mL,A,0,,0,4,Normal: 0.0 - 4.0 ng/mL (ajustar por edad)
-126,Fracción Libre de APE (%),%,A,0,,25,100,Bajo riesgo: >= 25 %
-127,Prueba Inmunológica de Embarazo en Orina,N/A,A,0,,,,Negativo / Positivo
-128,Desarrollo Bacteriano en Urocultivo,UFC/mL,A,0,,,,"Negativo (< 10,000 UFC/mL sin desarrollo patógeno)"
-129,Sensibilidad Antimicrobiana (Antibiograma),N/A,A,0,,,,No aplica si cultivo negativo; reportar Sensible/Intermedio/Resistente
-130,Desarrollo Microbiano en Exudado Faríngeo,N/A,A,0,,,,Flora habitual respiratoria alta (Negativo a Streptococcus grupo A)
-131,Desarrollo Enteropatógeno en Coprocultivo,N/A,A,0,,,,"Negativo a Salmonella spp., Shigella spp. y Campylobacter spp."
-132,Tinción de Ziehl-Neelsen (BAAR),N/A,A,0,,,,Negativo (No se observan bacilos ácido-alcohol resistentes en 100 campos)
-133,Clasificación Citológica Bethesda,N/A,A,0,,,,Negativo para lesión intraepitelial o malignidad (NILM)
-134,Calidad de la Muestra Citológica,N/A,A,0,,,,Satisfactoria para evaluación
+1,Eritrocitos (Glóbulos Rojos),10^6/µL,A,0,11,3.8,5.5,Niños (0-11 años): 3.8 - 5.5 10^6/µL
+2,Eritrocitos (Glóbulos Rojos),10^6/µL,H,12,,4.5,5.8,Hombres (>= 12 años): 4.5 - 5.8 10^6/µL
+3,Eritrocitos (Glóbulos Rojos),10^6/µL,M,12,,4.0,5.2,Mujeres (>= 12 años): 4.0 - 5.2 10^6/µL
+4,Hemoglobina,g/dL,A,0,4,11.0,14.0,Menores de 5 años: 11.0 - 14.0 g/dL
+5,Hemoglobina,g/dL,A,5,11,11.5,14.5,Escolares (5-11 años): 11.5 - 14.5 g/dL
+6,Hemoglobina,g/dL,H,12,,13.5,17.5,Hombres (>= 12 años): 13.5 - 17.5 g/dL
+7,Hemoglobina,g/dL,M,12,,12.0,16.0,Mujeres (>= 12 años): 12.0 - 16.0 g/dL
+8,Hematocrito,%,A,0,11,33.0,43.0,Niños (0-11 años): 33.0 - 43.0 %
+9,Hematocrito,%,H,12,,41.0,52.0,Hombres (>= 12 años): 41.0 - 52.0 %
+10,Hematocrito,%,M,12,,36.0,46.0,Mujeres (>= 12 años): 36.0 - 46.0 %
+11,Volumen Corpuscular Medio (VCM),fL,A,0,,80.0,100.0,80.0 - 100.0 fL
+12,Hemoglobina Corpuscular Media (HCM),pg,A,0,,27.0,33.0,27.0 - 33.0 pg
+13,Concentración Media de Hemoglobina Corpuscular (CMHC),g/dL,A,0,,32.0,36.0,32.0 - 36.0 g/dL
+14,Amplitud de Distribución Eritrocitaria (RDW-CV),%,A,0,,11.5,14.5,11.5 - 14.5 %
+15,Leucocitos Totales,10^3/µL,A,0,5,5.0,15.0,Menores de 6 años: 5.0 - 15.0 10^3/µL
+16,Leucocitos Totales,10^3/µL,A,6,14,4.5,13.5,Escolares (6-14 años): 4.5 - 13.5 10^3/µL
+17,Leucocitos Totales,10^3/µL,A,15,,4.5,10.5,Adolescentes y adultos (>= 15 años): 4.5 - 10.5 10^3/µL
+18,Neutrófilos Segmentados (%),%,A,0,,40.0,70.0,40.0 - 70.0 %
+19,Linfocitos (%),%,A,0,,20.0,45.0,20.0 - 45.0 %
+20,Monocitos (%),%,A,0,,2.0,10.0,2.0 - 10.0 %
+21,Eosinófilos (%),%,A,0,,0.0,5.0,0.0 - 5.0 %
+22,Basófilos (%),%,A,0,,0.0,1.5,0.0 - 1.5 %
+23,Neutrófilos Absolutos,10^3/µL,A,0,,1.8,7.5,1.8 - 7.5 10^3/µL
+24,Linfocitos Absolutos,10^3/µL,A,0,,1.0,4.0,1.0 - 4.0 10^3/µL
+25,Plaquetas,10^3/µL,A,0,,150.0,450.0,150 - 450 10^3/µL
+26,Volumen Plaquetario Medio (VPM),fL,A,0,,7.5,11.5,7.5 - 11.5 fL
+27,Velocidad de Sedimentación Globular (VSG),mm/h,A,0,15,0.0,10.0,Pediátrico (0-15 años): 0 - 10 mm/h
+28,Velocidad de Sedimentación Globular (VSG),mm/h,H,16,49,0.0,15.0,Hombres (16-49 años): 0 - 15 mm/h
+29,Velocidad de Sedimentación Globular (VSG),mm/h,H,50,,0.0,20.0,Hombres (>= 50 años): 0 - 20 mm/h
+30,Velocidad de Sedimentación Globular (VSG),mm/h,M,16,49,0.0,20.0,Mujeres (16-49 años): 0 - 20 mm/h
+31,Velocidad de Sedimentación Globular (VSG),mm/h,M,50,,0.0,30.0,Mujeres (>= 50 años): 0 - 30 mm/h
+32,Reticulocitos (%),%,A,0,,0.5,2.0,0.5 - 2.0 %
+33,Grupo Sanguíneo ABO,,A,0,,,,"A, B, AB u O"
+34,Factor Rh (Antígeno D),,A,0,,,,Positivo o Negativo
+35,Tiempo de Protrombina (TP),seg,A,0,,11.0,14.5,11.0 - 14.5 segundos
+36,INR (Índice Internacional Normalizado),Razón,A,0,,0.8,1.2,Sin anticoagulación: 0.8 - 1.2; Anticoagulado: 2.0 - 3.0
+37,Tiempo de Tromboplastina Parcial Activada (TTPa),seg,A,0,,25.0,38.0,25.0 - 38.0 segundos
+38,Dímero D,ng/mL FEU,A,0,,0.0,500.0,Menor a 500 ng/mL FEU (Negativo)
+39,Fibrinógeno,mg/dL,A,0,,200.0,400.0,200 - 400 mg/dL
+40,Glucosa Sérica en Ayunas,mg/dL,A,0,,70.0,99.0,Normal: 70 - 99 mg/dL; Prediabetes: 100 - 125 mg/dL; Diabetes: >= 126 mg/dL
+41,Hemoglobina Glucosilada (HbA1c),%,A,0,,4.0,5.6,Normal: < 5.7%; Prediabetes: 5.7 - 6.4%; Meta en diabetes: < 7.0%
+42,Glucosa Postcarga 1 Hora (CTGO),mg/dL,A,0,,70.0,179.0,Menor a 180 mg/dL
+43,Glucosa Postcarga 2 Horas (CTGO),mg/dL,A,0,,70.0,139.0,Normal: < 140 mg/dL; Intolerancia: 140 - 199 mg/dL; Diabetes: >= 200 mg/dL
+44,Urea Sérica,mg/dL,A,0,,15.0,45.0,15.0 - 45.0 mg/dL
+45,Nitrógeno Ureico en Sangre (BUN),mg/dL,A,0,,7.0,21.0,7.0 - 21.0 mg/dL
+46,Creatinina Sérica,mg/dL,A,0,11,0.3,0.7,Niños (0-11 años): 0.3 - 0.7 mg/dL
+47,Creatinina Sérica,mg/dL,A,12,17,0.5,1.0,Adolescentes (12-17 años): 0.5 - 1.0 mg/dL
+48,Creatinina Sérica,mg/dL,H,18,,0.7,1.3,Hombres (>= 18 años): 0.7 - 1.3 mg/dL
+49,Creatinina Sérica,mg/dL,M,18,,0.6,1.1,Mujeres (>= 18 años): 0.6 - 1.1 mg/dL
+50,Ácido Úrico Sérico,mg/dL,A,0,14,2.0,5.5,Pediátrico (0-14 años): 2.0 - 5.5 mg/dL
+51,Ácido Úrico Sérico,mg/dL,H,15,,3.5,7.0,Hombres (>= 15 años): 3.5 - 7.0 mg/dL
+52,Ácido Úrico Sérico,mg/dL,M,15,,2.5,6.0,Mujeres (>= 15 años): 2.5 - 6.0 mg/dL
+53,Tasa de Filtración Glomerular Estimada (TFGe CKD-EPI),mL/min/1.73m²,A,0,,90.0,140.0,Normal: >= 90 mL/min/1.73m²
+54,Colesterol Total,mg/dL,A,0,17,0.0,169.0,Pediátrico (< 18 años): Deseable < 170 mg/dL
+55,Colesterol Total,mg/dL,A,18,,0.0,199.0,Adultos (>= 18 años): Deseable < 200 mg/dL; Alto >= 240 mg/dL
+56,Triglicéridos,mg/dL,A,0,9,0.0,99.0,Niños (0-9 años): Deseable < 100 mg/dL
+57,Triglicéridos,mg/dL,A,10,17,0.0,129.0,Adolescentes (10-17 años): Deseable < 130 mg/dL
+58,Triglicéridos,mg/dL,A,18,,0.0,149.0,Adultos (>= 18 años): Normal < 150 mg/dL; Alto >= 200 mg/dL
+59,Colesterol HDL,mg/dL,A,0,17,45.0,100.0,Pediátrico (< 18 años): >= 45 mg/dL
+60,Colesterol HDL,mg/dL,H,18,,40.0,100.0,Hombres (>= 18 años): >= 40 mg/dL (Protector: >= 60 mg/dL)
+61,Colesterol HDL,mg/dL,M,18,,50.0,100.0,Mujeres (>= 18 años): >= 50 mg/dL (Protector: >= 60 mg/dL)
+62,Colesterol LDL,mg/dL,A,0,17,0.0,109.0,Pediátrico (< 18 años): Deseable < 110 mg/dL
+63,Colesterol LDL,mg/dL,A,18,,0.0,129.0,Adultos (>= 18 años): Óptimo < 100 mg/dL; Cercano: 100 - 129 mg/dL
+64,Colesterol VLDL,mg/dL,A,0,,5.0,30.0,5.0 - 30.0 mg/dL
+65,Índice Aterogénico (Colesterol Total / HDL),Razón,A,0,,0.0,4.5,Riesgo bajo: < 4.5
+66,Bilirrubina Total,mg/dL,A,0,,0.2,1.2,0.2 - 1.2 mg/dL
+67,Bilirrubina Directa (Conjugada),mg/dL,A,0,,0.0,0.3,0.0 - 0.3 mg/dL
+68,Bilirrubina Indirecta (No Conjugada),mg/dL,A,0,,0.1,0.9,0.1 - 0.9 mg/dL
+69,Aspartato Aminotransferasa (AST / TGO),U/L,A,0,14,10.0,50.0,Pediátrico (0-14 años): 10 - 50 U/L
+70,Aspartato Aminotransferasa (AST / TGO),U/L,H,15,,10.0,40.0,Hombres (>= 15 años): 10 - 40 U/L
+71,Aspartato Aminotransferasa (AST / TGO),U/L,M,15,,10.0,35.0,Mujeres (>= 15 años): 10 - 35 U/L
+72,Alanina Aminotransferasa (ALT / TGP),U/L,A,0,14,7.0,40.0,Pediátrico (0-14 años): 7 - 40 U/L
+73,Alanina Aminotransferasa (ALT / TGP),U/L,H,15,,10.0,45.0,Hombres (>= 15 años): 10 - 45 U/L
+74,Alanina Aminotransferasa (ALT / TGP),U/L,M,15,,7.0,35.0,Mujeres (>= 15 años): 7 - 35 U/L
+75,Fosfatasa Alcalina (FA),U/L,A,0,11,100.0,350.0,Niños (0-11 años): 100 - 350 U/L (crecimiento óseo)
+76,Fosfatasa Alcalina (FA),U/L,A,12,17,60.0,390.0,Adolescentes (12-17 años): 60 - 390 U/L (pico puberal)
+77,Fosfatasa Alcalina (FA),U/L,A,18,,40.0,130.0,Adultos (>= 18 años): 40 - 130 U/L
+78,Gamma Glutamil Transferasa (GGT),U/L,A,0,17,5.0,32.0,Pediátrico (0-17 años): 5 - 32 U/L
+79,Gamma Glutamil Transferasa (GGT),U/L,H,18,,10.0,61.0,Hombres (>= 18 años): 10 - 61 U/L
+80,Gamma Glutamil Transferasa (GGT),U/L,M,18,,8.0,38.0,Mujeres (>= 18 años): 8 - 38 U/L
+81,Deshidrogenasa Láctica (DHL),U/L,A,0,,135.0,225.0,135 - 225 U/L
+82,Proteínas Totales,g/dL,A,0,,6.4,8.3,6.4 - 8.3 g/dL
+83,Albúmina Sérica,g/dL,A,0,,3.5,5.2,3.5 - 5.2 g/dL
+84,Globulinas Séricas,g/dL,A,0,,2.0,3.5,2.0 - 3.5 g/dL
+85,Relación Albúmina / Globulina (A/G),Razón,A,0,,1.1,2.5,1.1 - 2.5
+86,Sodio Sérico (Na+),mEq/L,A,0,,135.0,145.0,135 - 145 mEq/L
+87,Potasio Sérico (K+),mEq/L,A,0,,3.5,5.1,3.5 - 5.1 mEq/L
+88,Cloro Sérico (Cl-),mEq/L,A,0,,98.0,107.0,98 - 107 mEq/L
+89,Calcio Sérico Total (Ca),mg/dL,A,0,,8.6,10.3,8.6 - 10.3 mg/dL
+90,Fósforo Sérico (P),mg/dL,A,0,14,3.5,6.0,Pediátrico (0-14 años): 3.5 - 6.0 mg/dL
+91,Fósforo Sérico (P),mg/dL,A,15,,2.5,4.5,Adolescentes y adultos (>= 15 años): 2.5 - 4.5 mg/dL
+92,Magnesio Sérico (Mg),mg/dL,A,0,,1.7,2.4,1.7 - 2.4 mg/dL
+93,Amilasa Sérica,U/L,A,0,,28.0,100.0,28 - 100 U/L
+94,Lipasa Sérica,U/L,A,0,,13.0,60.0,13 - 60 U/L
+95,Hierro Sérico,µg/dL,A,0,14,40.0,120.0,Pediátrico (0-14 años): 40 - 120 µg/dL
+96,Hierro Sérico,µg/dL,H,15,,65.0,170.0,Hombres (>= 15 años): 65 - 170 µg/dL
+97,Hierro Sérico,µg/dL,M,15,,50.0,150.0,Mujeres (>= 15 años): 50 - 150 µg/dL
+98,Ferritina Sérica,ng/mL,A,0,14,12.0,140.0,Pediátrico (0-14 años): 12 - 140 ng/mL
+99,Ferritina Sérica,ng/mL,H,15,,30.0,300.0,Hombres (>= 15 años): 30 - 300 ng/mL
+100,Ferritina Sérica,ng/mL,M,15,,15.0,150.0,Mujeres (>= 15 años): 15 - 150 ng/mL
+101,Capacidad Total de Fijación de Hierro (CTFH),µg/dL,A,0,,250.0,425.0,250 - 425 µg/dL
+102,Porcentaje de Saturación de Transferrina,%,A,0,,20.0,50.0,20 - 50 %
+103,Troponina I de Alta Sensibilidad,ng/L,A,0,,0.0,19.0,Normal: < 19 ng/L (Negativo para lesión miocárdica aguda)
+104,Creatinquinasa Total (CK),U/L,H,0,,39.0,190.0,Hombres: 39 - 190 U/L
+105,Creatinquinasa Total (CK),U/L,M,0,,26.0,140.0,Mujeres: 26 - 140 U/L
+106,Creatinquinasa Fracción MB (CK-MB),U/L,A,0,,0.0,25.0,0 - 25 U/L
+107,Péptido Natriurético Tipo B (NT-proBNP),pg/mL,A,0,74,0.0,125.0,Menores de 75 años: < 125 pg/mL
+108,Péptido Natriurético Tipo B (NT-proBNP),pg/mL,A,75,,0.0,450.0,Adultos >= 75 años: < 450 pg/mL
+109,pH Arterial,Unidades pH,A,0,,7.35,7.45,7.35 - 7.45
+110,Presión Parcial de CO2 (PaCO2),mmHg,A,0,,35.0,45.0,35 - 45 mmHg (a nivel del mar; CDMX: 30 - 36 mmHg)
+111,Presión Parcial de Oxígeno (PaO2),mmHg,A,0,,80.0,100.0,80 - 100 mmHg (CDMX: 65 - 75 mmHg)
+112,Bicarbonato Arterial (HCO3-),mEq/L,A,0,,22.0,26.0,22 - 26 mEq/L
+113,Exceso de Base (EB),mEq/L,A,0,,-2.0,2.0,-2.0 a +2.0 mEq/L
+114,Saturación Arterial de Oxígeno (SaO2),%,A,0,,95.0,100.0,95 - 100 % (CDMX: >= 92 %)
+115,Lactato Arterial,mmol/L,A,0,,0.5,2.0,0.5 - 2.0 mmol/L
+116,Hormona Estimulante de Tiroides (TSH),mUI/L,A,0,,0.4,4.5,0.40 - 4.50 mUI/L
+117,Tiroxina Total (T4 Total),µg/dL,A,0,,4.5,12.0,4.5 - 12.0 µg/dL
+118,Tiroxina Libre (T4 Libre),ng/dL,A,0,,0.8,1.8,0.80 - 1.80 ng/dL
+119,Triyodotironina Total (T3 Total),ng/dL,A,0,,80.0,200.0,80 - 200 ng/dL
+120,Triyodotironina Libre (T3 Libre),pg/mL,A,0,,2.0,4.4,2.0 - 4.4 pg/mL
+121,Fracción Beta-hCG Cuantitativa,mUI/mL,M,0,,0.0,5.0,Mujeres no embarazadas: < 5.0 mUI/mL; Positivo: >= 25.0 mUI/mL
+122,Fracción Beta-hCG Cuantitativa,mUI/mL,H,0,,0.0,2.0,Hombres: < 2.0 mUI/mL (marcador tumoral)
+123,Prolactina Sérica,ng/mL,H,0,,2.0,18.0,Hombres: 2.0 - 18.0 ng/mL
+124,Prolactina Sérica,ng/mL,M,0,,3.0,25.0,Mujeres no embarazadas: 3.0 - 25.0 ng/mL
+125,Cortisol Sérico Matutino,µg/dL,A,0,,6.2,19.4,Mañana (07:00 - 09:00 h): 6.2 - 19.4 µg/dL
+126,Insulina Basal,µUI/mL,A,0,,2.6,24.9,2.6 - 24.9 µUI/mL
+127,Índice HOMA-IR,Índice,A,0,,0.0,2.5,Normal: < 2.5; Resistencia a la insulina: >= 2.5
+128,Color de Orina,,A,0,,,,Amarillo claro a ámbar
+129,Aspecto de Orina,,A,0,,,,Límpido / Transparente
+130,Densidad Urinaria,g/mL,A,0,,1.005,1.030,1.005 - 1.030 g/mL
+131,pH Urinario,Unidades pH,A,0,,5.0,7.5,5.0 - 7.5
+132,Proteínas en Orina,mg/dL,A,0,,,,Negativo
+133,Glucosa en Orina,mg/dL,A,0,,,,Negativo
+134,Cuerpos Cetónicos en Orina,mg/dL,A,0,,,,Negativo
+135,Bilirrubina en Orina,,A,0,,,,Negativo
+136,Hemoglobina / Sangre en Orina,,A,0,,,,Negativo
+137,Nitritos en Orina,,A,0,,,,Negativo
+138,Esterasa Leucocitaria en Orina,,A,0,,,,Negativo
+139,Leucocitos en Sedimento Urinario,Células/campo,A,0,,0.0,5.0,0 - 5 por campo de alto poder
+140,Eritrocitos en Sedimento Urinario,Células/campo,A,0,,0.0,2.0,0 - 2 por campo de alto poder
+141,Bacterias en Sedimento Urinario,,A,0,,,,Ausentes o escasas
+142,Cristales y Cilindros en Sedimento,,A,0,,,,Ausentes
+143,Microalbuminuria en Orina,mg/L,A,0,,0.0,20.0,Normal: < 20 mg/L
+144,Relación Albúmina / Creatinina Urinaria (RAC),mg/g,A,0,,0.0,30.0,Normal: < 30 mg/g; Microalbuminuria: 30 - 300 mg/g
+145,Depuración de Creatinina en 24 Horas,mL/min,H,0,,95.0,135.0,Hombres: 95 - 135 mL/min
+146,Depuración de Creatinina en 24 Horas,mL/min,M,0,,85.0,125.0,Mujeres: 85 - 125 mL/min
+147,Volumen Urinario de 24 Horas,mL/24h,A,0,,800.0,2000.0,"800 - 2,000 mL/24h"
+148,Coproparasitoscópico Muestra 1,,A,0,,,,"Negativo (No se observan quistes, trofozoítos ni huevecillos)"
+149,Coproparasitoscópico Muestra 2,,A,0,,,,"Negativo (No se observan quistes, trofozoítos ni huevecillos)"
+150,Coproparasitoscópico Muestra 3,,A,0,,,,"Negativo (No se observan quistes, trofozoítos ni huevecillos)"
+151,Consistencia y Color de Heces,,A,0,,,,"Café, consistencia formada"
+152,Moco y Leucocitos Fecales,,A,0,,,,Negativo / Ausentes
+153,Sangre Oculta en Heces (Guayaco / Inmunológico),,A,0,,,,Negativo
+154,Antígeno Tífico O,Dilución,A,0,,,,Negativo (< 1:80)
+155,Antígeno Tífico H,Dilución,A,0,,,,Negativo (< 1:80)
+156,Antígeno Paratífico A,Dilución,A,0,,,,Negativo (< 1:80)
+157,Antígeno Paratífico B,Dilución,A,0,,,,Negativo (< 1:80)
+158,Antígeno Brucella abortus,Dilución,A,0,,,,Negativo (< 1:80)
+159,Antígeno Proteus OX-19,Dilución,A,0,,,,Negativo (< 1:80)
+160,VDRL (Anticuerpos Reagínicos),,A,0,,,,No reactivo
+161,Anticuerpos Anti-VIH 1 y 2 / Antígeno p24,,A,0,,,,No reactivo
+162,Antígeno de Superficie Hepatitis B (HBsAg),,A,0,,,,No reactivo
+163,Anticuerpos Totales Anti-Hepatitis C (Anti-VHC),,A,0,,,,No reactivo
+164,Proteína C Reactiva (PCR) Cuantitativa,mg/L,A,0,,0.0,5.0,Normal: < 5.0 mg/L
+165,Factor Reumatoide (FR) Cuantitativo,UI/mL,A,0,,0.0,14.0,Negativo: < 14.0 UI/mL
+166,Antiestreptolisina O (ASLO),UI/mL,A,0,,0.0,200.0,Normal: < 200 UI/mL
+167,Antígeno Prostático Específico Total (APE),ng/mL,H,0,49,0.0,2.5,Hombres (< 50 años): 0.0 - 2.5 ng/mL
+168,Antígeno Prostático Específico Total (APE),ng/mL,H,50,59,0.0,3.5,Hombres (50-59 años): 0.0 - 3.5 ng/mL
+169,Antígeno Prostático Específico Total (APE),ng/mL,H,60,69,0.0,4.5,Hombres (60-69 años): 0.0 - 4.5 ng/mL
+170,Antígeno Prostático Específico Total (APE),ng/mL,H,70,,0.0,6.5,Hombres (>= 70 años): 0.0 - 6.5 ng/mL
+171,Fracción Libre de APE (%),%,H,0,,25.0,100.0,Hombres: >= 25 % (bajo riesgo)
+172,Prueba Inmunológica de Embarazo en Orina,,M,0,,,,Negativo / Positivo
+173,Desarrollo Bacteriano en Urocultivo,UFC/mL,A,0,,,,"Negativo (< 10,000 UFC/mL sin desarrollo patógeno)"
+174,Sensibilidad Antimicrobiana (Antibiograma),,A,0,,,,No aplica si cultivo negativo; reportar Sensible/Intermedio/Resistente
+175,Desarrollo Microbiano en Exudado Faríngeo,,A,0,,,,Flora habitual respiratoria alta (Negativo a Streptococcus grupo A)
+176,Desarrollo Enteropatógeno en Coprocultivo,,A,0,,,,"Negativo a Salmonella spp., Shigella spp. y Campylobacter spp."
+177,Tinción de Ziehl-Neelsen (BAAR),,A,0,,,,Negativo (No se observan bacilos ácido-alcohol resistentes en 100 campos)
+178,Clasificación Citológica Bethesda,,M,0,,,,Negativo para lesión intraepitelial o malignidad (NILM)
+179,Calidad de la Muestra Citológica,,M,0,,,,Satisfactoria para evaluación

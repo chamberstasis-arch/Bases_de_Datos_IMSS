@@ -1,3 +1,5 @@
 nombre,valor
 intervalo_hermanos_dias,270
 talla_adulto_max_cambio_m,0.05
+continuacion_semanas_minimas,52
+continuacion_anios,5

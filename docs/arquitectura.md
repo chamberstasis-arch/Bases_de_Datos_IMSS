@@ -6,7 +6,7 @@ en `Desarrollo/06_guia_relacional_v18.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**36 tablas, 260 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 262 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -90,7 +90,13 @@ La base cuida:
   juntos, y una solicitud admitida no se cancela), las llaves y la unicidad;
 - que dos pacientes no ocupen la misma cama;
 - con disparadores, las reglas del negocio que cruzan filas o tablas: quién puede atender, firmar o liberar, el
-  derecho a servicio, el ciclo de vida de la cita, el orden de las fechas y las defunciones.
+  derecho a servicio, el ciclo de vida de la cita, el orden de las fechas y las defunciones;
+- con disparadores, la afiliación según el IMSS: la modalidad es la de su registro patronal (posiciones 9 y 10 del
+  número), el patrón corresponde a esa modalidad (una universidad solo tiene registros de seguro facultativo), el
+  puesto es el de la modalidad o el del giro del patrón, el facultativo no convive con otra afiliación y la
+  continuación voluntaria exige 52 semanas en los cinco años previos a la baja (LSS art. 218). También el código
+  postal de cada domicilio y la clase de riesgo de cada fracción. Ver
+  [disparadores § Afiliación y registro patronal](disparadores.md#afiliación-y-registro-patronal).
 
 Los disparadores también completan lo que el negocio exige siempre. Al dar de alta a una persona se abre su
 expediente. Una cita que empieza a atenderse trae su nota médica, y una de urgencias queda atendida al registrar su
@@ -122,17 +128,29 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 
 ### 5.1 Catálogos del zip
 
-`datos/preparar_datos_zip.py` junta OOAD y UMAE en `organo_desconcentrado`, da a Medicina Familiar la categoría
-`medicina_familiar`, separa los parámetros por rango de sexo o edad, agrega la modalidad interna `PE` y al IMSS como
-patrón de los registros sin patrón, y restaura los formatos que alteró Excel. Los cambios de dato quedan en
-`datos/ajustes_zip.csv`. Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con `CHECK`, no
-tablas.
+Fuente única: `Catalogos_BD_IMSS_v18-*.zip`, en la raíz y versionado. Trae un CSV por tabla con las columnas del
+modelo v18 (`01_carga_directa_postgresql`, 14 tablas, 31,124 filas) y cuatro catálogos de apoyo para el generador
+(`02_catalogos_apoyo_poblado`: direcciones, diagnósticos, síntomas y niveles de triage).
+
+`datos/preparar_datos_zip.py` no cambia datos: comprueba que cada CSV traiga exactamente las columnas de su tabla y
+que los rangos de los parámetros no se traslapen, lo copia sin BOM a `datos/csv_zip` y escribe `sql/20`. Solo
+restaura un formato: la fracción del registro patronal es de tres dígitos y 20 registros perdieron el cero inicial
+(`11` → `011`). Las reglas de cada fila las revisan los disparadores al cargar; el resultado está en
+[análisis de catálogos](analisis-catalogos.md).
+
+El zip v18 ya trae lo que antes se ajustaba a mano: OOAD y UMAE juntos, Medicina Familiar con su categoría, un
+parámetro por rango de sexo o edad, la modalidad interna `PE` y el IMSS como patrón de sus registros. Las plantillas
+de los estudios de gabinete (método e interpretación), que el v18 ya no trae, se conservan en
+`datos/plantillas_gabinete.csv`. Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con
+`CHECK`, no tablas.
+
+Las modalidades 13, 14, 17, 30, 34, 35, 36, 42, 43 y 44 no tienen ningún registro patronal en el zip: con la regla
+de modalidad y registro no se pueden usar, y la cobertura de la carga completa no las cuenta.
 
 ### 5.2 Datos desde v16
 
-`datos/csv_zip` y `datos/csv_basica` se generan con el zip de catálogos real
-(`Catalogos_BD_IMSS_v15-20261204T065624Z-1-001.zip`, en la rama `proyecto-completo`), con las mismas reglas que la
-carga masiva. Lo que cambió respecto a v15:
+`datos/csv_basica` y `datos/csv_masiva` se generan con el zip de catálogos, con las mismas reglas en las dos cargas.
+Lo que cambió respecto a v15:
 
 | Dato | Regla |
 |---|---|
@@ -142,8 +160,9 @@ carga masiva. Lo que cambió respecto a v15:
 | `tipo_sangre` | pasa del expediente a la persona |
 | `signos_vitales` | una toma por consulta y por triage, con frecuencia respiratoria |
 | Alergias y padecimientos | no están en v16 |
-| Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan un tiempo después de su último empleo |
-| Cobertura (carga completa) | cada dato de los catálogos se usa al menos una vez: todo servicio de toda unidad tiene personal; las 75 especialidades, las 16 modalidades, los 187 medicamentos (los inyectables, en urgencias), los 74 estudios y sus parámetros aparecen en los datos. Lo exige `sql/33_cobertura.sql` |
+| Afiliación (catálogos v18) | cada afiliación en un registro de su modalidad: los empleos (10) en registros de empresas, con un puesto general o del giro del patrón; los estudiantes (32, seguro facultativo) en el de una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (PE), Seguro de Salud para la Familia (33) y continuación voluntaria (40) en un registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad (Veracruz) |
+| Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan un tiempo después de su último empleo, si tienen 52 semanas cotizadas en los cinco años previos |
+| Cobertura (carga completa) | cada dato de los catálogos se usa al menos una vez: todo servicio de toda unidad tiene personal; las 75 especialidades, las modalidades que tienen registro patronal, los 703 registros, los 187 medicamentos (los inyectables, en urgencias), los 74 estudios y sus parámetros aparecen en los datos. Lo exige `sql/33_cobertura.sql`, que no cuenta lo que el catálogo hace imposible: los tipos de unidad sin unidades (CAPRE, UM_COVID) y los 7 renglones del Perfil Prenatal con rangos de hombres o de niños (`datos/reglas/estudios.csv`) |
 | Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos |
 
 ### 5.3 Reglas de los datos ficticios
@@ -160,14 +179,15 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|---|
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 18 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 53 |
-| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 18 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 62 |
+| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 19 |
 
-`sql/31_pruebas_reglas.sql` tiene 103 casos:
+`sql/31_pruebas_reglas.sql` tiene 140 casos:
 
-- 63 datos que la base rechaza;
-- 9 flujos de captura a mano que los automáticos completan;
-- 27 que la revisión en bloque detecta, 18 de ellos clínicos;
+- 89 datos que la base rechaza y 2 casos válidos que acepta;
+- 10 flujos de captura a mano que los automáticos completan;
+- 24 que la revisión en bloque detecta, 16 de ellos clínicos;
+- 11 que la revisión en bloque detecta con los disparadores apagados, como en la carga masiva;
 - 4 durante una carga masiva.
 
 ## 7. Pendiente de confirmar

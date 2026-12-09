@@ -5,6 +5,13 @@
 --   unidad y servicio (area_unidad): personal en uno de sus consultorios o cuartos de trabajo, citas o camas ocupadas
 --   área médica, tipo de unidad, órgano desconcentrado: los de un servicio o una unidad usados
 --   especialidad: algún empleado · modalidad, registro patronal, patrón, subdelegación: alguna afiliación
+-- No cuentan los datos que el propio catálogo hace imposibles de usar:
+--   tipos de unidad sin ninguna unidad (CAPRE y UM_COVID: el zip v18 depuró sus unidades temporales);
+--   renglones de estudio cuyo rango de sexo o edad no cabe en el del estudio (regla_estudios: el Perfil Prenatal trae
+--   los rangos de hombres y de niños de la hemoglobina, el hematocrito y los leucocitos), y los parámetros que solo
+--   están en renglones así.
+-- Las modalidades sin ningún registro patronal que las admita (regla_modalidad_registro: 13, 14, 17, 30, 34, 35, 36,
+-- 42, 43 y 44 en el catálogo v18) no pueden usarse sin romper la regla de modalidad y registro: no cuentan.
 --   medicamento: alguna receta · estudio: alguna solicitud · parámetro y renglón de estudio: algún resultado
 
 CREATE TEMP VIEW cobertura AS
@@ -15,7 +22,14 @@ WITH servicio_usado AS (
      unidad_usada AS (SELECT DISTINCT a.unidad_medica_id FROM area_unidad a JOIN servicio_usado USING (area_unidad_id)),
      renglon_usado AS (SELECT DISTINCT d.estudio_id, r.parametro_id
                          FROM resultado r JOIN detalle_solicitud d USING (detalle_solicitud_id)),
-     registro_usado AS (SELECT DISTINCT registro_patronal_id FROM afiliacion)
+     registro_usado AS (SELECT DISTINCT registro_patronal_id FROM afiliacion),
+     -- renglones que algún paciente admitido para el estudio puede usar (sexo y edad del parámetro dentro de los del estudio)
+     renglon_posible AS (SELECT d.estudio_id, d.parametro_id
+                           FROM detalle_estudio d JOIN estudio e USING (estudio_id) JOIN parametro p USING (parametro_id)
+                           LEFT JOIN regla_estudios x ON x.estudio = e.nombre
+                          WHERE x.estudio IS NULL
+                             OR ((x.sexo IS NULL OR p.sexo IN ('A', x.sexo))
+                                 AND p.edad_min <= x.edad_max AND coalesce(p.edad_max, 999) >= x.edad_min))
 SELECT 'unidad_medica' AS catalogo, count(*) AS filas,
        count(*) FILTER (WHERE unidad_medica_id NOT IN (SELECT unidad_medica_id FROM unidad_usada)) AS sin_uso
   FROM unidad_medica
@@ -27,9 +41,9 @@ SELECT 'area_medica', count(*),
        count(*) FILTER (WHERE area_medica_id NOT IN (SELECT a.area_medica_id FROM area_unidad a JOIN servicio_usado USING (area_unidad_id)))
   FROM area_medica
 UNION ALL
-SELECT 'tipo_unidad_medica', count(*),
+SELECT 'tipo_unidad_medica (con unidades)', count(*),
        count(*) FILTER (WHERE clave NOT IN (SELECT u.tipo_unidad_medica_clave FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)))
-  FROM tipo_unidad_medica
+  FROM tipo_unidad_medica t WHERE EXISTS (SELECT 1 FROM unidad_medica u WHERE u.tipo_unidad_medica_clave = t.clave)
 UNION ALL
 SELECT 'organo_desconcentrado', count(*),
        count(*) FILTER (WHERE organo_id NOT IN (SELECT u.organo_id FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)
@@ -44,8 +58,10 @@ UNION ALL
 SELECT 'especialidad', count(*), count(*) FILTER (WHERE especialidad_id NOT IN (SELECT especialidad_id FROM empleado WHERE especialidad_id IS NOT NULL))
   FROM especialidad
 UNION ALL
-SELECT 'modalidad', count(*), count(*) FILTER (WHERE clave NOT IN (SELECT modalidad_clave FROM afiliacion))
-  FROM modalidad
+SELECT 'modalidad (con registro patronal)', count(*), count(*) FILTER (WHERE clave NOT IN (SELECT modalidad_clave FROM afiliacion))
+  FROM modalidad m
+ WHERE EXISTS (SELECT 1 FROM regla_modalidad_registro x JOIN registro_patronal r ON fn_modalidad_registro(r.numero_registro) = x.registro
+                WHERE x.modalidad = m.clave)
 UNION ALL
 SELECT 'registro_patronal', count(*), count(*) FILTER (WHERE registro_patronal_id NOT IN (SELECT registro_patronal_id FROM registro_usado))
   FROM registro_patronal
@@ -60,12 +76,12 @@ UNION ALL
 SELECT 'estudio', count(*), count(*) FILTER (WHERE estudio_id NOT IN (SELECT estudio_id FROM detalle_solicitud))
   FROM estudio
 UNION ALL
-SELECT 'parametro', count(*), count(*) FILTER (WHERE parametro_id NOT IN (SELECT parametro_id FROM resultado))
-  FROM parametro
+SELECT 'parametro (aplicable)', count(*), count(*) FILTER (WHERE parametro_id NOT IN (SELECT parametro_id FROM resultado))
+  FROM parametro WHERE parametro_id IN (SELECT parametro_id FROM renglon_posible)
 UNION ALL
-SELECT 'detalle_estudio', count(*),
+SELECT 'detalle_estudio (aplicable)', count(*),
        count(*) FILTER (WHERE (estudio_id, parametro_id) NOT IN (SELECT estudio_id, parametro_id FROM renglon_usado))
-  FROM detalle_estudio;
+  FROM detalle_estudio WHERE (estudio_id, parametro_id) IN (SELECT estudio_id, parametro_id FROM renglon_posible);
 
 SELECT * FROM cobertura;
 

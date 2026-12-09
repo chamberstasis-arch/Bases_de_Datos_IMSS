@@ -26,22 +26,22 @@ subdelegacion_id,ooad_id,nombre,municipio,telefono
 25,7,Subdelegación Saltillo,Saltillo,8444391864
 26,7,Subdelegación Torreón,Torreón,8717127485
 27,8,Subdelegación Colima,Colima,3123124580
-28,8,Subdelegación Manzanillo,Manzanillo,3143320189
+28,8,Subdelegación Manzanillo,Manzanillo,3143323428
 29,8,Subdelegación Tecomán,Tecomán,3133241106
 30,9,Subdelegación 1 Magdalena de las Salinas,Gustavo A. Madero,5557473500
-31,9,Subdelegación 2 Santa María la Ribera,Cuauhtémoc,5555413230
+31,9,Subdelegación 2 Santa María la Ribera,Cuauhtémoc,5555413980
 32,9,Subdelegación 3 Polanco,Cuauhtémoc,5556290200
-33,9,Subdelegación 4 Guerrero,Cuauhtémoc,5555225414
-34,9,Subdelegación 5 Centro,Cuauhtémoc,5555225414
-35,10,Subdelegación 6 Piedad Narvarte,Cuauhtémoc,5556398871
+33,9,Subdelegación 4 Guerrero,Cuauhtémoc,5555290265
+34,9,Subdelegación 5 Centro,Cuauhtémoc,5555211168
+35,10,Subdelegación 6 Piedad Narvarte,Cuauhtémoc,5555430479
 36,10,Subdelegación 7 Del Valle,Benito Juárez,5555243900
-37,10,Subdelegación 8 San Ángel,Álvaro Obregón,5555504990
-38,10,Subdelegación 9 Santa Anita,Iztapalapa,5556347176
+37,10,Subdelegación 8 San Ángel,Álvaro Obregón,5554811890
+38,10,Subdelegación 9 Santa Anita,Iztapalapa,5556347184
 39,10,Subdelegación 10 Churubusco,Iztapalapa,5556704011
 40,11,Subdelegación Durango,Durango,6188371849
 41,11,Subdelegación Gómez Palacio,Gómez Palacio,8717153730
-42,12,Subdelegación Ecatepec,Ecatepec de Morelos,5557759566
-43,12,Subdelegación Los Reyes La Paz,La Paz,5558554688
+42,12,Subdelegación Ecatepec,Ecatepec de Morelos,5557749388
+43,12,Subdelegación Los Reyes La Paz,La Paz,5558554629
 44,12,Subdelegación Tlalnepantla,Tlalnepantla de Baz,5555652820
 45,13,Subdelegación Naucalpan,Naucalpan de Juárez,5553275446
 46,13,Subdelegación Toluca,Toluca,7222145077
@@ -68,17 +68,17 @@ subdelegacion_id,ooad_id,nombre,municipio,telefono
 67,18,Subdelegación Lázaro Cárdenas,Lázaro Cárdenas,7535320437
 68,18,Subdelegación Morelia,Morelia,4433241116
 69,18,Subdelegación Uruapan,Uruapan,4525243715
-70,18,Subdelegación Zamora,Zamora,8006232323
+70,18,Subdelegación Zamora,Zamora,3515154450
 71,18,Subdelegación Zitácuaro,Zitácuaro,7151531239
 72,19,Subdelegación Cuautla,Cuautla,7353521483
 73,19,Subdelegación Cuernavaca,Cuernavaca,7773224475
 74,19,Subdelegación Zacatepec,Zacatepec,7343430418
-75,20,Subdelegación Bahía de Banderas,Bahía de Banderas,8006232323
+75,20,Subdelegación Bahía de Banderas,Bahía de Banderas,
 76,20,Subdelegación Tepic,Tepic,3112134126
 77,21,Subdelegación 1 Noroeste,Monterrey,8183100026
-78,21,Subdelegación 2 Noreste,Monterrey,8183515194
+78,21,Subdelegación 2 Noreste,San Nicolás de los Garza,8183515194
 79,21,Subdelegación 3 Suroeste,Monterrey,8180476130
-80,21,Subdelegación 4 Sureste,Guadalupe,8181906926
+80,21,Subdelegación 4 Sureste,Monterrey,8181906926
 81,21,Subdelegación Apodaca,Apodaca,8183862003
 82,21,Subdelegación Montemorelos,Montemorelos,8262632105
 83,22,Subdelegación Oaxaca,Oaxaca de Juárez,9515012173
@@ -94,7 +94,7 @@ subdelegacion_id,ooad_id,nombre,municipio,telefono
 93,24,Subdelegación San Juan del Río,San Juan del Río,4272642017
 94,25,Subdelegación Cancún,Benito Juárez,9988845754
 95,25,Subdelegación Chetumal,Othón P. Blanco,9838328147
-96,25,Subdelegación Playa del Carmen,Solidaridad,9848431510
+96,25,Subdelegación Playa del Carmen,Playa del Carmen,9848030252
 97,26,Subdelegación Ciudad Valles,Ciudad Valles,4813823255
 98,26,Subdelegación Matehuala,Matehuala,4888823172
 99,26,Subdelegación San Luis Potosí Oriente,San Luis Potosí,4448183254
@@ -104,21 +104,21 @@ subdelegacion_id,ooad_id,nombre,municipio,telefono
 103,27,Subdelegación Los Mochis,Ahome,6688158174
 104,27,Subdelegación Mazatlán,Mazatlán,6699812829
 105,28,Subdelegación Agua Prieta,Agua Prieta,6333380565
-106,28,Subdelegación Caborca,Caborca,6373722878
+106,28,Subdelegación Caborca,Caborca,6373720160
 107,28,Subdelegación Ciudad Obregón,Cajeme,6444148217
 108,28,Subdelegación Guaymas,Guaymas,6222222402
-109,28,Subdelegación Hermosillo,Hermosillo,6622141415
+109,28,Subdelegación Hermosillo,Hermosillo,6622141940
 110,28,Subdelegación Nacozari de García,Nacozari de García,6343420181
 111,28,Subdelegación Navojoa,Navojoa,6424226704
 112,28,Subdelegación Nogales,Nogales,6313141013
-113,29,Subdelegación Cárdenas,Cárdenas,9373721792
+113,29,Subdelegación Cárdenas,Cárdenas,9373722318
 114,29,Subdelegación Villahermosa,Centro,9933156303
 115,30,Subdelegación Ciudad Mante,El Mante,8312320466
 116,30,Subdelegación Ciudad Victoria,Victoria,8343164848
 117,30,Subdelegación Matamoros,Matamoros,8688160057
 118,30,Subdelegación Nuevo Laredo,Nuevo Laredo,8677121184
 119,30,Subdelegación Reynosa,Reynosa,8999248384
-120,30,Subdelegación Tampico,Tampico,8332170772
+120,30,Subdelegación Tampico,Tampico,8332286135
 121,31,Subdelegación Tlaxcala,Tlaxcala,2464623113
 122,32,Subdelegación Lerdo de Tejada,San Andrés Tuxtla,2949427797
 123,32,Subdelegación Martínez de la Torre,Martínez de la Torre,2323243903

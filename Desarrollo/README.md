@@ -12,6 +12,7 @@ equipo**.
 | [05_guia_relacional_v17.md](05_guia_relacional_v17.md) | **Guía del modelo v17**: cambios respecto a v16 (empleado en un consultorio con turno, urgencia dentro de la cita, estatus calculado de la solicitud), tablas, orden y conteos. Vale sobre la `04` en lo que cambia |
 | [06_guia_relacional_v18.md](06_guia_relacional_v18.md) | **Guía del modelo v18**: seis tablas usan su código como llave primaria. Vale sobre la `05` en lo que cambia |
 | [07_reporte_llaves_primarias_v18.md](07_reporte_llaves_primarias_v18.md) | **Reporte** del cambio a v18: qué códigos pueden ser llave, hallazgos, comprobaciones y pendientes |
+| [08_catalogos_v18_y_reglas_de_afiliacion.md](08_catalogos_v18_y_reglas_de_afiliacion.md) | **Catálogos v18** (zip CSV como única fuente) y **reglas de afiliación del IMSS**: modalidad del registro patronal, giro del patrón, puesto, seguro facultativo y continuación voluntaria |
 | [diagrama/IMSS_relacional_v18.drawio](diagrama/IMSS_relacional_v18.drawio) | Relacional v18 vigente (página 1) y restricciones, cálculos y circuitos (página 2). Se copia a `modelo/` |
 | [diagrama/modelo_v18.py](diagrama/modelo_v18.py) | Fuente del diagrama v18 y de las tablas de su guía |
 | [diagrama/IMSS_relacional_v17.drawio](diagrama/IMSS_relacional_v17.drawio) | Relacional v17 (página 1) y restricciones, cálculos y circuitos (página 2). Se copia a `modelo/` |

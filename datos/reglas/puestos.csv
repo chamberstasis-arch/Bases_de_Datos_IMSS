@@ -1,17 +1,147 @@
-modalidad,puesto
-13,Jornalero agrícola
-13,Ordeñador
-13,Avicultor
-13,Agrónomo
-13,Pescador
-13,Operador de maquinaria agrícola
-14,Cortador de caña
-14,Jornalero agrícola
-14,Operador de alzadora de caña
-14,Operador de maquinaria agrícola
-34,Trabajador del hogar
-34,Cocinero
-34,Jardinero
-34,Chofer
-34,Niñera
-34,Cuidador de adulto mayor
+modalidad,actividad,puesto
+32,,Estudiante
+PE,,Pensionado
+33,,
+40,,
+,,Auxiliar administrativo
+,,Contador
+,,Auxiliar contable
+,,Chofer
+,,Recepcionista
+,,Intendente
+,,Velador
+,,Secretaria
+,,Asistente de dirección
+,,Archivista
+,,Capturista de datos
+,,Analista
+,,Supervisor
+,,Almacenista
+,,Encargado de almacén
+,,Gerente de recursos humanos
+,,Reclutador
+,,Capacitador
+,,Abogado
+,,Auditor
+,,Comprador
+,,Gestor de cobranza
+,,Mensajero
+,,Programador
+,,Soporte técnico
+,,Técnico de mantenimiento
+,,Electricista
+,,Ayudante general
+,,Jefe de turno
+,0,Jornalero agrícola
+,0,Ordeñador
+,0,Avicultor
+,0,Agrónomo
+,0,Pescador
+,0,Operador de maquinaria agrícola
+,0,Empacador
+,1,Operador de planta
+,1,Soldador
+,1,Operador de maquinaria
+,1,Operador de grúa
+,1,Ingeniero de procesos
+,1,Laboratorista industrial
+,1,Topógrafo
+,2,Operador de producción
+,2,Empacador
+,2,Inspector de calidad
+,2,Jefe de producción
+,2,Operador de maquinaria
+,2,Montacarguista
+,20,Panadero
+,20,Carnicero
+,23,Costurera
+,23,Cortador
+,26,Carpintero
+,26,Pintor
+,28,Diseñador gráfico
+,3,Operador de producción
+,3,Empacador
+,3,Inspector de calidad
+,3,Jefe de producción
+,3,Operador de maquinaria
+,3,Montacarguista
+,3,Operador de montacargas
+,3,Ingeniero de procesos
+,3,Ingeniero de calidad
+,30,Químico de laboratorio
+,30,Laboratorista industrial
+,35,Soldador
+,35,Tornero
+,35,Fresador
+,36,Soldador
+,36,Tornero
+,36,Técnico electrónico
+,38,Soldador
+,38,Técnico electrónico
+,4,Albañil
+,4,Plomero
+,4,Pintor
+,4,Carpintero
+,4,Supervisor de obra
+,4,Arquitecto
+,4,Ingeniero civil
+,4,Topógrafo
+,4,Operador de grúa
+,4,Soldador
+,5,Operador de planta
+,5,Técnico electrónico
+,5,Ingeniero de procesos
+,5,Instalador de redes
+,5,Técnico en refrigeración
+,6,Vendedor
+,6,Cajero
+,6,Ejecutivo de ventas
+,6,Gerente de tienda
+,6,Promotor
+,6,Despachador
+,6,Repartidor
+,6,Empacador
+,6,Estibador
+,64,Dependiente de farmacia
+,64,Farmacéutico
+,7,Operador de transporte
+,7,Coordinador de logística
+,7,Repartidor
+,7,Estibador
+,7,Mecánico automotriz
+,7,Despachador
+,7,Montacarguista
+,7,Operador de grúa
+,83,Asesor inmobiliario
+,83,Ejecutivo de ventas
+,83,Arquitecto
+,841,Asesor financiero
+,841,Agente de call center
+,841,Diseñador gráfico
+,841,Instalador de redes
+,842,Jardinero
+,842,Técnico en refrigeración
+,842,Instalador de redes
+,842,Agente de call center
+,845,Guardia de seguridad
+,87,Recamarista
+,87,Camarista
+,87,Botones
+,87,Hostess
+,87,Barista
+,87,Cocinero
+,87,Mesero
+,87,Lavaplatos
+,921,Docente
+,921,Educadora
+,921,Profesor de educación física
+,921,Bibliotecario
+,921,Psicólogo
+,921,Trabajador social
+,922,Enfermero
+,922,Auxiliar de enfermería
+,922,Químico de laboratorio
+,922,Nutriólogo
+,922,Farmacéutico
+,922,Psicólogo
+,922,Trabajador social

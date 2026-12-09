@@ -109,7 +109,7 @@ contenedor `localhost` es él mismo. Tienes dos opciones:
 
 - Python 3 (solo biblioteca estándar).
 - PostgreSQL 15 o posterior con la extensión `btree_gist` (paquetes *contrib*). Probado en 18.
-- Para la carga masiva: el zip de catálogos `Catalogos_BD_IMSS_v15-*.zip` en la raíz. Viene en el repositorio.
+- Para la carga masiva: el zip de catálogos `Catalogos_BD_IMSS_v18-*.zip` en la raíz. Viene en el repositorio.
 - Opcional: `rsvg-convert` (para las imágenes).
 
 ## Un solo comando (desde la carpeta raíz)
@@ -148,7 +148,7 @@ En ninguna de las dos se confirma algo que viole una regla: si un dato rompe una
 o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla ficticia van de 1 al total, sin
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
-La masiva ocupa unos 4 GB de CSV y unos 8 GB de base. Con v17 se genera en unos 100 s, se carga en 4.3 minutos y se verifica, prueba y revisa su cobertura en otros 9 (20 hilos). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+La masiva ocupa unos 4 GB de CSV y unos 8 GB de base. Con v18 y los catálogos del zip v18 se genera en unos 100 s, se carga en 5 minutos y se verifica, prueba y revisa su cobertura en otros 11 (20 hilos). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.
@@ -159,7 +159,7 @@ detiene y deja el detalle en `construccion.log`.
 
 | # | Paso | Script | Falla si… |
 |---|---|---|---|
-| 1 | Catálogos del zip → CSV | `datos/preparar_datos_zip.py` | falta una hoja del zip o un valor no se puede restaurar |
+| 1 | Catálogos del zip → CSV | `datos/preparar_datos_zip.py` | falta un CSV del zip o no trae las columnas del modelo v18 |
 | 2 | Datos ficticios (2000–2026) → CSV, un proceso por estado: siempre la básica y, con la carga masiva, la masiva (que luego se compara con la de referencia; si difiere, avisa) | `datos/generar_datos_inventados.py`, su plantilla `datos/plantilla.py` y las reglas de `datos/reglas/` | una fila no tiene las columnas esperadas |
 | 3 | Scripts de SQL puro, para el editor de cualquier cliente | `datos/exportar_sql_puro.py` | un CSV no coincide con su carga |
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
@@ -208,7 +208,7 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |
 | | `3_carga_masiva_psql.sql` (solo si ya generaste la masiva) | usa `\copy`, así que solo corre con el cliente `psql`: `psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql` (algunos clientes gráficos lo invocan; en DBeaver, *Herramientas* → *Ejecutar script*). Sus rutas son absolutas: solo sirve en la computadora donde se generó |
-| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 97 comprobaciones en 0 (con la masiva tarda un minuto) |
+| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 106 comprobaciones en 0 (con la masiva tarda un minuto) |
 | 5 | `5_pruebas_reglas.sql` | 103 de 103 correctas; no deja cambios |
 | 6 | `6_consultas.sql` | 25 consultas que cruzan módulos; conviene ejecutar cada una aparte |
 
@@ -222,8 +222,8 @@ generan: no se editan a mano. En el editor de cada cliente gráfico aún no se h
 |---|---|
 | Una tabla o columna | primero `modelo/IMSS_relacional_v18.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
 | Una regla | `CHECK` en `sql/01`–`10`, o disparador en `sql/11` (y su caso en `sql/31`) |
-| Cómo se adapta un dato del zip | `datos/preparar_datos_zip.py` |
-| Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v15*.zip` más reciente |
+| Cómo se pasa el zip a CSV de carga (y qué formato se restaura) | `datos/preparar_datos_zip.py` |
+| Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v18*.zip` más reciente |
 | Cantidad, años o forma de los datos ficticios | `datos/generar_datos_inventados.py` (constantes al inicio: `CARGAS`, `ESCALA_CITAS`, `PERSONAS_POR_UMF`, `INICIO`, `HOY`, `NAC_MIN`, `NAC_MAX`) |
 | Una regla de cardinalidad o de coherencia que las cargas exigen | `sql/13_revision.sql` (y su caso en `sql/31`) |
 | Nombres, apellidos, puestos, textos clínicos y reglas por sexo | `datos/plantilla.py` |

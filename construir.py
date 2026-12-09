@@ -181,7 +181,7 @@ def main():
     if os.path.exists(REGISTRO):
         os.remove(REGISTRO)
     paso('Pasar las reglas de datos/reglas a SQL', script('datos/reglas.py'), mostrar=True)
-    con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v15*.zip')))
+    con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v18*.zip')))
     a.carga = a.carga or 'basica'
     generador = script('datos/generar_datos_inventados.py')
     volumen = ['--derechohabientes', str(a.derechohabientes)] if a.derechohabientes else []

@@ -8,10 +8,10 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 
 | | |
 |---|---|
-| Modelo | 36 tablas en el esquema `public`, 260 columnas y 47 llaves foráneas (relacional v18) |
+| Modelo | 36 tablas en el esquema `public`, 262 columnas y 47 llaves foráneas (relacional v18) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 201,841 filas ficticias y 31,164 de los catálogos oficiales. Con `python3 montar_completa.py`, un millón (39.3 millones de filas), con todos los datos de los catálogos en uso |
-| Comprobaciones | 97 verificaciones de consistencia y 103 pruebas de reglas, en cada construcción |
+| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 206,378 filas ficticias y 31,124 de los catálogos oficiales (zip v18). Con `python3 montar_completa.py`, un millón (39.6 millones de filas), con todos los datos de los catálogos en uso |
+| Comprobaciones | 106 verificaciones de consistencia y 140 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -169,7 +169,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | servidor en Docker |
 | `construir.py` | construcción y verificación automáticas de la base (por omisión, la pequeña) |
 | `montar_completa.py` | monta la base completa, con el millón de derechohabientes |
-| `Catalogos_BD_IMSS_v15-*.zip` | catálogos oficiales con los que se generan los datos |
+| `Catalogos_BD_IMSS_v18-*.zip` | catálogos oficiales (CSV) que se cargan y con los que se generan los datos |
 | `modelo/` | modelo relacional vigente (`IMSS_relacional_v18.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
@@ -182,7 +182,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | [Guía avanzada](docs/guia-avanzada.md) | configuración, cargas de datos, otros clientes y detalles de Docker |
 | [Arquitectura](docs/arquitectura.md) | capas, reglas, derivados y datos |
 | [Guía de inserción con SQL](docs/insertar-datos.md) | cómo insertar con SQL un paciente, sus citas, recetas, estudios, urgencias, hospitalizaciones e incapacidades, paso a paso |
-| [Disparadores](docs/disparadores.md) | qué valida y qué completa la base sola, y cómo capturar a mano (alta, consulta, urgencia, hospitalización…) |
+| [Disparadores](docs/disparadores.md) | qué valida y qué completa la base sola (incluidas las reglas del IMSS de afiliación: modalidad del registro patronal, giro del patrón, puesto, seguro facultativo y continuación voluntaria), y cómo capturar a mano (alta, consulta, urgencia, hospitalización…) |
 | [Esquema relacional](docs/esquema-relacional.md) | tablas, llaves y columnas en texto |
 | [Diagramas](docs/diagramas/00_completo.png) | diagrama completo y uno por módulo |
 | [Análisis de catálogos](docs/analisis-catalogos.md) | revisión campo por campo de los catálogos oficiales |

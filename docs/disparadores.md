@@ -6,7 +6,7 @@ La base mantiene los datos consistentes con el modelo y con el negocio del IMSS,
 eso, los disparadores hacen dos cosas:
 
 - **Validan.** Rechazan la fila que rompe una regla, con un mensaje que dice cuál (`ERROR: La cita 12 está
-  cancelada: no puede emitir receta`). Son 24 disparadores `tg_validar` y `tg_documento`, que corren antes de
+  cancelada: no puede emitir receta`). Son 26 disparadores `tg_validar` y `tg_documento`, que corren antes de
   escribir.
 - **Completan.** Hacen por el usuario lo que el negocio exige siempre: abrir el expediente, crear la nota médica,
   dar por atendida la urgencia al registrar su egreso, liberar la cama, admitir la solicitud de estudios… Son 9
@@ -42,11 +42,37 @@ INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio
 Lo que se valida:
 
 - El agregado médico debe corresponder al sexo y al año de nacimiento.
+- El código postal es del estado del domicilio.
 - La afiliación empieza a los 15 años o después, en un registro patronal vigente.
+- La afiliación lleva la modalidad de su registro patronal y un puesto que corresponde a ella o al giro del patrón
+  (ver «Afiliación y registro patronal»).
 - Una persona no tiene dos adscripciones al mismo tiempo.
 
 El orden importa: primero la afiliación del titular y después sus beneficiarios, porque se revisa que su modalidad
 los admita.
+
+### Afiliación y registro patronal
+
+El número de registro patronal tiene 11 posiciones: una letra y dos dígitos del municipio, cinco del consecutivo de
+la subdelegación, dos de la **modalidad** (posiciones 9 y 10) y el dígito verificador. De ahí salen las reglas:
+
+| Regla | Qué exige | Fuente de la regla |
+|---|---|---|
+| Modalidad de la afiliación | la del registro: `10` en el registro de una empresa, `32` en el de una institución educativa, `38` en el de un gobierno. Los registros del IMSS (`33`) admiten `33` (Seguro de Salud para la Familia), `40` (continuación voluntaria) y `PE` (pensionados), que administra el propio Instituto | `datos/reglas/modalidad_registro.csv` |
+| Patrón del registro | la razón social o el RFC del patrón corresponden a la modalidad del registro: universidades, tecnológicos, el IPN y colegios de bachilleres solo tienen registros `32`; el IMSS (RFC `IMS421231I45`), `33`; las secretarías y gobiernos, `38`; las empresas, ninguna de esas | `datos/reglas/registros.csv` |
+| Puesto de trabajo | el propio de la modalidad (`Estudiante` en el 32, `Pensionado` en PE, ninguno en 33 y 40) o, en un empleo, uno general (auxiliar administrativo, contador…) o uno de la actividad del patrón: la regla da el inicio de la fracción (división, grupo o fracción del Catálogo de Actividades, RACERF art. 196). Un docente en una constructora se rechaza | `datos/reglas/puestos.csv` |
+| Seguro facultativo (32) | lleva fecha de fin de vigencia (ciclo escolar) y no se traslapa con otra afiliación propia de la persona, salvo la continuación voluntaria: es para estudiantes sin otra seguridad social | `fn_afiliacion_validar` |
+| Continuación voluntaria (40) | después de una baja del régimen obligatorio con al menos 52 semanas cotizadas en los cinco años previos (LSS art. 218), sin traslaparse con un empleo ni con una pensión. Los días con dos empleos cuentan una vez | `fn_continuacion_permitida`; umbrales en `datos/reglas/parametros.csv` |
+| Registro patronal | número con el formato del IMSS y una modalidad del catálogo en las posiciones 9 y 10; fracción de tres dígitos; la misma fracción siempre con la misma clase de riesgo; un prefijo de municipio pertenece a una sola subdelegación | `fn_registro_patronal_validar` |
+| Domicilios | el código postal de un derechohabiente, un patrón o una unidad médica es de su estado (primeros dos dígitos, SEPOMEX) | `datos/reglas/cp_estados.csv` |
+
+La razón social y el puesto son texto libre: la base no tiene una tabla de giros ni de puestos. Por eso las reglas
+los agrupan con expresiones regulares y listas que se editan en `datos/reglas/`, sin tocar el SQL. Para capturar un
+patrón de un grupo nuevo (por ejemplo, otra universidad), su razón social debe empezar como las del grupo; si no, se
+trata como empresa y solo puede tener registros de las modalidades de empresa.
+
+Las modalidades 13, 14, 17, 30, 34, 35, 36, 42, 43 y 44 siguen en el catálogo, pero ningún registro patronal del zip
+v18 es de ellas: no se pueden usar hasta que se capture un registro de esa modalidad.
 
 ### Consulta
 
@@ -159,16 +185,18 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | Tabla | | Responsabilidad | Bloque |
 |---|---|---|---|
 | `subdelegacion` | V | depende de un órgano de tipo OOAD | Subdelegación que depende de un órgano que no es OOAD |
+| `unidad_medica` | V | código postal de su estado | Código postal que no corresponde al estado del domicilio… |
+| `patron` | V | código postal de su estado; un cambio de razón social o RFC no deja registros de una modalidad que el patrón ya no puede tener | Código postal que no corresponde…; Registro patronal de una modalidad que no corresponde a su patrón… |
 | `cama` | V | solo en áreas que admiten camas | Cama en un área que no admite camas |
 | `estudio` | V | su área es de laboratorio o de gabinete | Estudio de un área que no es de laboratorio ni de gabinete |
-| `derechohabiente` | V | agregado médico acorde al sexo, al año de nacimiento y al tipo de registro (tipo de asegurado o parentesco); el tipo de registro no cambia; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros, uno de cada tipo: lo exige `uq_derechohabiente_curp_tipo_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
+| `derechohabiente` | V | código postal de su estado; agregado médico acorde al sexo, al año de nacimiento y al tipo de registro (tipo de asegurado o parentesco); el tipo de registro no cambia; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros, uno de cada tipo: lo exige `uq_derechohabiente_curp_tipo_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
 | | A | al darse de alta, abre su expediente (uno por registro); al registrarse su defunción, cierra lo que seguía abierto (ver §1); un cambio de nombre, sexo, nacimiento, tipo de sangre o defunción se copia al otro registro de la persona | Abre (1:1); Persona fallecida…; Registros de la misma persona… |
 | `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción; el titular es un registro de asegurado | Califica; Beneficiario sin baja de un titular cuya modalidad no admite…; Titular que no es un registro de asegurado |
 | | A | un registro nuevo (o un cambio de titular, parentesco o fecha de alta) recalcula el NSS y el agregado médico del registro de beneficiario del familiar con su registro más reciente; los anteriores quedan como historial | Registro de beneficiario sin el NSS del titular o el parentesco de su registro más reciente |
 | `adscripcion` | V | sin dos adscripciones en el mismo periodo; no sigue después de la defunción | Se adscribe: dos adscripciones… |
 | | A | la nueva cierra la vigente el día anterior | — |
-| `registro_patronal` | V | no se suspende ni se da de baja con afiliaciones vigentes | Afiliación vigente en un registro patronal no vigente |
-| `afiliacion` | V | solo en un registro de asegurado; desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción | Afiliación de un registro de beneficiario; Afiliación antes de los 15 años…; Afiliación vigente en un registro… |
+| `registro_patronal` | V | número con el formato del IMSS y modalidad del catálogo en las posiciones 9 y 10; fracción de tres dígitos con la misma clase que sus demás registros; prefijo de municipio de una sola subdelegación; modalidad que corresponde al patrón; no se suspende ni se da de baja con afiliaciones vigentes; un cambio de número o fracción no deja afiliaciones de otra modalidad o con puestos de otra actividad | Registro patronal con un número que no es del formato…; Fracción con registros patronales de distinta clase…; Prefijo de registro patronal…; Registro patronal de una modalidad que no corresponde a su patrón…; Afiliación vigente en un registro patronal no vigente |
+| `afiliacion` | V | solo en un registro de asegurado; desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción; modalidad del registro patronal (los del IMSS admiten 33, 40 y PE); puesto de la modalidad o de la actividad del patrón; facultativo con fin de vigencia y sin otra afiliación a la vez; continuación voluntaria tras 52 semanas en cinco años y sin empleo ni pensión a la vez | Afiliación de un registro de beneficiario; Afiliación antes de los 15 años…; Afiliación vigente en un registro…; Afiliación con una modalidad que no corresponde…; Puesto de trabajo que no corresponde… (clínica); Seguro facultativo sin fin de vigencia…; Continuación voluntaria (40) sin 52 semanas… |
 | `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad (la de su consultorio); entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora; con notas ya registradas no cambia de paciente. Egreso y destino de urgencias solo en citas de urgencias, no antes de sus triages ni de sus notas; una defunción coincide con la fecha registrada (que vayan juntos, no antes de la cita y solo en una atendida lo exigen los `CHECK`) | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas…; Egreso o destino de urgencias en una cita que no es de urgencias; Triage o nota de urgencias fuera del periodo… |
 | | A (`tg_egreso_urgencias`, antes de escribir) | al registrar el egreso de urgencias, la cita en atención queda atendida | Cita de urgencias: sin egreso solo mientras sigue en atención |
 | | A | al pasar a en atención o atendida, crea la nota médica pendiente; con destino de urgencias defunción, la registra en la persona | Genera / Describe; Defunción en urgencias o en el egreso distinta… |
@@ -219,6 +247,8 @@ La carga masiva (`sql/22`) apaga todos los disparadores mientras copia (`fn_carg
 
 - **Cambios en la fila referida.** Se valida al escribir en la tabla que dispara. Si después cambia el puesto de un
   empleado, el estatus de una cama o la modalidad de una afiliación, las filas que ya los usan no se revalidan.
+  Excepciones: el patrón y el registro patronal sí revisan sus registros y afiliaciones al cambiar razón social,
+  RFC, número o fracción.
 - **Reglas que dependen del conjunto.** Por ejemplo, que la estancia esté cubierta por camas sin huecos, que todo
   ingreso tenga médico tratante o que una receta tenga medicamentos.
 - **Coherencia clínica.** Edades por diagnóstico, dosis, signos esperados… Son criterios de los datos ficticios, en
@@ -242,8 +272,10 @@ cambiar con el paso del tiempo.
 
 | Tipo | Casos | Qué comprueba |
 |---|---|---|
-| `debe_fallar` | 61 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
-| `debe_cumplir` | 8 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
-| `debe_detectar` | 9 | lo que el disparador no ve lo encuentra la revisión en bloque |
-| `debe_detectar_clinica` | 18 | las reglas clínicas de `datos/reglas` |
+| `debe_fallar` | 89 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_aceptar` | 2 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa) |
+| `debe_cumplir` | 10 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
+| `debe_detectar` | 8 | lo que el disparador no ve lo encuentra la revisión en bloque |
+| `debe_detectar_clinica` | 16 | las reglas clínicas de `datos/reglas` |
+| `revision_detecta` | 11 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

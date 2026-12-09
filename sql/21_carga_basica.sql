@@ -34,7 +34,7 @@ SET LOCAL imss.carga = 'on';
 \echo '  solicitud_estudio'
 \copy solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_basica/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_solicitud'
-\copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_folio, estudio_id, empleado_realiza_matricula, empleado_libera_matricula, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_basica/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
+\copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_folio, estudio_id, cita_id, empleado_realiza_matricula, empleado_libera_matricula, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_basica/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
 \echo '  resultado'
 \copy resultado (resultado_id, detalle_solicitud_id, parametro_id, valor_numerico, valor_texto) FROM 'datos/csv_basica/resultado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  cama'

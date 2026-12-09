@@ -53,10 +53,14 @@ CREATE INDEX ix_solicitud_estudio_cita_id ON solicitud_estudio (cita_id);
 
 -- Cada estudio se realiza, se libera y se entrega, en ese orden; cada paso exige el anterior. interpretacion y archivo
 -- son del informe de gabinete.
+-- Dos citas con papeles distintos: la que pide el estudio (solicitud_estudio.cita_id) y la que lo realiza
+-- (cita_id, vacía mientras no se agenda). En una cita de laboratorio o gabinete se hacen varios estudios; en urgencias
+-- se realizan en la misma cita que los pide. cita.fecha_hora es la hora agendada; fecha_hora_realizacion, la real.
 CREATE TABLE detalle_solicitud (
     detalle_solicitud_id   SERIAL CONSTRAINT pk_detalle_solicitud PRIMARY KEY,
     solicitud_estudio_folio VARCHAR(20) NOT NULL CONSTRAINT fk_detalle_solicitud_solicitud_estudio REFERENCES solicitud_estudio,
     estudio_id             INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_estudio REFERENCES estudio,
+    cita_id                INTEGER CONSTRAINT fk_detalle_solicitud_cita REFERENCES cita,
     empleado_realiza_matricula VARCHAR(12) CONSTRAINT fk_detalle_solicitud_empleado_realiza REFERENCES empleado,
     empleado_libera_matricula  VARCHAR(12) CONSTRAINT fk_detalle_solicitud_empleado_libera REFERENCES empleado,
     metodo                 VARCHAR(80),
@@ -66,15 +70,17 @@ CREATE TABLE detalle_solicitud (
     interpretacion         TEXT,
     archivo                VARCHAR(255),
     CONSTRAINT uq_detalle_solicitud_solicitud_estudio UNIQUE (solicitud_estudio_folio, estudio_id),
+    CONSTRAINT ck_detalle_solicitud_cita CHECK (fecha_hora_realizacion IS NULL OR cita_id IS NOT NULL),
     CONSTRAINT ck_detalle_solicitud_realiza CHECK ((empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)),
     CONSTRAINT ck_detalle_solicitud_libera CHECK ((empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)),
     CONSTRAINT ck_detalle_solicitud_fechas CHECK (
         (fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= fecha_hora_realizacion))
         AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_liberacion)))
 );
-COMMENT ON TABLE detalle_solicitud IS '[ASOCIATIVA] {laboratorio} Un estudio pedido, quién lo hizo y su avance';
+COMMENT ON TABLE detalle_solicitud IS '[ASOCIATIVA] {laboratorio} Un estudio pedido, la cita en que se realiza, quién lo hizo y su avance';
 CREATE INDEX ix_detalle_solicitud_solicitud_estudio_folio ON detalle_solicitud (solicitud_estudio_folio);
 CREATE INDEX ix_detalle_solicitud_estudio_id ON detalle_solicitud (estudio_id);
+CREATE INDEX ix_detalle_solicitud_cita_id ON detalle_solicitud (cita_id);
 CREATE INDEX ix_detalle_solicitud_empleado_realiza_matricula ON detalle_solicitud (empleado_realiza_matricula);
 CREATE INDEX ix_detalle_solicitud_empleado_libera_matricula ON detalle_solicitud (empleado_libera_matricula);
 

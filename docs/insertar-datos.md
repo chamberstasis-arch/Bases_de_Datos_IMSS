@@ -312,13 +312,35 @@ VALUES ('S-000123', 10);                                                        
 COMMIT;
 ```
 
+**Agendar.** Con la solicitud se da una cita en el área de laboratorio (o de gabinete) de la unidad. Esa cita no lleva
+médico ni nota médica, y en ella se pueden hacer varios estudios de la misma solicitud. Cada estudio apunta a su cita
+con `detalle_solicitud.cita_id`; la cita no guarda qué estudios lleva. En urgencias, los estudios se pueden realizar
+en la misma urgencia que los pidió (`cita_id` = la cita de la solicitud).
+
+```sql
+BEGIN;
+INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus)
+SELECT d.derechohabiente_id, 1234, CURRENT_DATE + 3 + TIME '07:30', 'Toma de muestras', 'programada'   -- ← área de laboratorio de §1
+  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
+UPDATE detalle_solicitud SET cita_id = (SELECT max(cita_id) FROM cita WHERE motivo = 'Toma de muestras')
+ WHERE solicitud_estudio_folio = 'S-000123';
+COMMIT;
+-- el día de la cita, al llegar el paciente:
+UPDATE cita SET estatus = 'atendida' WHERE cita_id = (SELECT max(cita_id) FROM cita WHERE motivo = 'Toma de muestras');
+```
+
+La cita de realización es del mismo paciente, no anterior a la orden, y del tipo del estudio (un estudio de gabinete no
+se agenda en el laboratorio). Mientras todos los estudios tienen cita y la solicitud no se admite, su estatus es
+`agendada`.
+
 **Proceso del estudio.** Cada estudio avanza en tres pasos, y cada paso exige el anterior:
 - se **realiza**: con quién y a qué hora;
 - se **libera**: quién valida el resultado y a qué hora;
 - se **entrega**.
 
 Lo realizan y liberan un laboratorista, un técnico radiólogo o un químico, los dos de la unidad de la cita (ver
-§1, personal por puesto).
+§1, personal por puesto). Se realiza en su cita, ya en atención o atendida, y no antes de la hora de esa cita: la
+hora real puede ser posterior a la agendada.
 
 ```sql
 -- Realizar. Automático: si la solicitud no estaba admitida, se admite a esa hora
@@ -332,7 +354,7 @@ INSERT INTO resultado (detalle_solicitud_id, parametro_id, valor_numerico)
 SELECT ds.detalle_solicitud_id, p.parametro_id, 14.2                               -- ← valor
   FROM detalle_solicitud ds
   JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
-  JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)
+  JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente h USING (derechohabiente_id)
   JOIN detalle_estudio de ON de.estudio_id = ds.estudio_id
   JOIN parametro p ON p.parametro_id = de.parametro_id
  WHERE s.folio = 'S-000123' AND p.nombre = 'Hemoglobina'                           -- ← parámetro
@@ -350,7 +372,7 @@ UPDATE detalle_solicitud SET empleado_libera_matricula = 'F0000790', fecha_hora_
   ```sql
   SELECT p.parametro_id, p.nombre, p.unidad_medida
     FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
-    JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)
+    JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente h USING (derechohabiente_id)
     JOIN detalle_estudio de ON de.estudio_id = ds.estudio_id JOIN parametro p ON p.parametro_id = de.parametro_id
    WHERE s.folio = 'S-000123'
      AND fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden);

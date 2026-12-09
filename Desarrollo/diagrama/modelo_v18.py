@@ -452,6 +452,7 @@ tabla('detalle_solicitud', 'laboratorio', 'Un estudio pedido, quién lo hizo y s
     ('detalle_solicitud_id', 'SERIAL', 'PK', ''),
     ('solicitud_estudio_folio', 'VARCHAR(20)', 'FK:solicitud_estudio NN NUEVO', 'antes solicitud_estudio_id'),
     ('estudio_id', 'INTEGER', 'FK:estudio NN', ''),
+    ('cita_id', 'INTEGER', 'FK:cita NUEVO', 'cita en que se realiza (vacía mientras no se agenda)'),
     ('empleado_realiza_matricula', 'VARCHAR(12)', 'FK:empleado NUEVO', 'antes empleado_realiza_id'),
     ('empleado_libera_matricula', 'VARCHAR(12)', 'FK:empleado NUEVO', 'antes empleado_libera_id'),
     ('metodo', 'VARCHAR(80)', '', ''),
@@ -461,6 +462,7 @@ tabla('detalle_solicitud', 'laboratorio', 'Un estudio pedido, quién lo hizo y s
     ('interpretacion', 'TEXT', 'NUEVO', 'informe de gabinete; lo escribe quien libera'),
     ('archivo', 'VARCHAR(255)', 'NUEVO', 'ruta de la imagen (DICOM) o del informe (PDF)'),
 ], ['UNIQUE (solicitud_estudio_folio, estudio_id)',
+    'fecha_hora_realizacion IS NULL OR cita_id IS NOT NULL  (un estudio realizado tiene cita)',
     '(empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)',
     '(empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)',
     '(fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= '
@@ -572,8 +574,10 @@ CAMBIAN_V18 = {
     'nota_medica': ({'empleado_matricula'}, 'Referencia al médico por su matrícula.'),
     'medico_trata': ({'empleado_matricula'}, 'Referencia al médico por su matrícula.'),
     'detalle_receta': ({'receta_folio'}, 'Referencia a la receta por su folio.'),
-    'detalle_solicitud': ({'solicitud_estudio_folio', 'empleado_realiza_matricula', 'empleado_libera_matricula'},
-                          'Referencia a la solicitud por su folio y al personal por su matrícula.'),
+    'detalle_solicitud': ({'solicitud_estudio_folio', 'empleado_realiza_matricula', 'empleado_libera_matricula', 'cita_id'},
+                          'Referencia a la solicitud por su folio y al personal por su matrícula. Nueva `cita_id` '
+                          '(reunión del 8 de diciembre): la cita de laboratorio o gabinete en que se realiza el '
+                          'estudio, o la misma urgencia que lo pidió.'),
     'derechohabiente': ({'tipo_registro'}, '`tipo_registro` (asegurado o beneficiario) dice de qué tipo es cada '
                         'registro y reemplaza el índice sobre el final del agregado médico: UNIQUE (curp, '
                         'tipo_registro). El agregado médico vive solo aquí: en un registro de beneficiario, el NSS y el '
@@ -1025,6 +1029,9 @@ CIRCUITOS_JUSTIFICADOS = [  # (tablas del circuito, por qué se conserva)
      'Medición contra catálogo: el estudio ya no se guarda dos veces.'),
     ('detalle_solicitud → empleado ← cita ← solicitud_estudio',
      'Personal de laboratorio contra el médico que ordenó.'),
+    ('detalle_solicitud → cita ← solicitud_estudio ← detalle_solicitud',
+     'Dos papeles: la cita que pide el estudio y la que lo realiza (de laboratorio o gabinete). Ninguna se deduce de '
+     'la otra; en urgencias pueden ser la misma.'),
     ('medico_trata → empleado ← cita ← ingreso', 'Médicos del internamiento contra el de la cita (distintos en 637 de 704).'),
     ('asigna → cama → area_unidad ← cita ← ingreso', 'Dónde está la cama contra dónde se originó el ingreso.'),
     ('adscripcion → consultorio → area_unidad ← cita → derechohabiente', 'Consultorio asignado contra dónde se atendió.'),

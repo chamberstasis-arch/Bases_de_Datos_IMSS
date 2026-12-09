@@ -39,7 +39,7 @@ SELECT e.nombre AS estudio, e.tipo, count(*) AS veces,
   JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
   JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
-  JOIN cita c USING (cita_id)
+  JOIN cita c ON c.cita_id = s.cita_id
  WHERE u.estado = 'Veracruz de Ignacio de la Llave'                       -- ← cámbialo
  GROUP BY e.nombre, e.tipo
  ORDER BY veces DESC, e.nombre;
@@ -235,11 +235,11 @@ SELECT d.derechohabiente_id, d.nombres || ' ' || d.primer_apellido AS paciente, 
  ORDER BY ult.glucosa DESC
  LIMIT 50;
 
--- 18. Consultas por año y tipo, de 2000 a hoy.
+-- 18. Citas por año y tipo (consulta, urgencia o estudios de laboratorio y gabinete), de 2000 a hoy.
 SELECT extract(year FROM fecha_hora)::int AS anio, count(*) AS citas,
        count(*) FILTER (WHERE tipo = 'medicina_familiar') AS medicina_familiar,
        count(*) FILTER (WHERE tipo = 'especialidad') AS especialidad, count(*) FILTER (WHERE tipo = 'urgencia') AS urgencias,
-       count(DISTINCT derechohabiente_id) AS pacientes
+       count(*) FILTER (WHERE tipo = 'estudio') AS estudios, count(DISTINCT derechohabiente_id) AS pacientes
   FROM v_cita
  WHERE estatus <> 'programada'
  GROUP BY 1

@@ -315,7 +315,12 @@ BEGIN
                 OR (OLD.estatus = 'en_atencion' AND NEW.estatus = 'atendida')) THEN
         PERFORM fn_rechazar(format('Una cita %s no puede pasar a %s', OLD.estatus, NEW.estatus));
     END IF;
-    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_matricula IS NULL THEN
+    -- cita de laboratorio o gabinete: no la atiende un médico; quién realiza cada estudio queda en detalle_solicitud
+    IF categoria IN ('laboratorio', 'gabinete') AND NEW.empleado_matricula IS NOT NULL THEN
+        PERFORM fn_rechazar('Una cita de laboratorio o gabinete no lleva médico: quién realiza cada estudio va en detalle_solicitud');
+    END IF;
+    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_matricula IS NULL
+       AND categoria NOT IN ('laboratorio', 'gabinete') THEN
         PERFORM fn_rechazar('Una cita en atención o atendida necesita al médico que la atiende');
     END IF;
     IF NEW.estatus IN ('en_atencion', 'atendida', 'no_asistio') AND NEW.fecha_hora > LOCALTIMESTAMP THEN
@@ -354,7 +359,7 @@ BEGIN
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON cita FOR EACH ROW EXECUTE FUNCTION fn_cita_validar();
 
--- Una cita que empieza a atenderse trae su nota médica; una urgencia que termina en defunción la registra en la persona
+-- Una cita que empieza a atenderse trae su nota médica (salvo la de laboratorio o gabinete); una urgencia que termina en defunción la registra en la persona
 CREATE FUNCTION fn_cita_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE categoria text; expediente integer;
 BEGIN
@@ -363,7 +368,7 @@ BEGIN
     END IF;
     SELECT m.categoria INTO categoria
       FROM area_unidad a JOIN area_medica m USING (area_medica_id) WHERE a.area_unidad_id = NEW.area_unidad_id;
-    IF NEW.estatus IN ('en_atencion', 'atendida')
+    IF NEW.estatus IN ('en_atencion', 'atendida') AND categoria NOT IN ('laboratorio', 'gabinete')
        AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = NEW.cita_id) THEN
         SELECT x.expediente_id INTO expediente FROM expediente x WHERE x.derechohabiente_id = NEW.derechohabiente_id;
         INSERT INTO nota_medica (expediente_id, cita_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico)
@@ -393,7 +398,8 @@ BEGIN
     IF NOT FOUND THEN
         RETURN NULL;                                                    -- se borró en la misma transacción
     END IF;
-    IF c.estatus IN ('en_atencion', 'atendida') AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id) THEN
+    IF c.estatus IN ('en_atencion', 'atendida') AND c.tipo <> 'estudio'
+       AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id) THEN
         PERFORM fn_rechazar(format('La cita %s está %s y no tiene nota médica', c.cita_id, c.estatus));
     END IF;
     IF c.estatus = 'atendida'
@@ -460,6 +466,9 @@ BEGIN
     IF c.estatus NOT IN ('en_atencion', 'atendida') THEN
         PERFORM fn_rechazar(format('La cita %s está %s: solo una cita en atención o atendida lleva nota', c.cita_id, c.estatus));
     END IF;
+    IF c.tipo = 'estudio' THEN
+        PERFORM fn_rechazar(format('La cita %s es de laboratorio o gabinete: no lleva nota médica', c.cita_id));
+    END IF;
     IF NEW.fecha_hora < c.fecha_hora THEN
         PERFORM fn_rechazar('La nota médica es anterior a su cita');
     END IF;
@@ -512,11 +521,11 @@ END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON signos_vitales FOR EACH ROW EXECUTE FUNCTION fn_signos_vitales_validar();
 
 -- ======================================== Documentos de una cita: receta, solicitud de estudios, ingreso, incapacidad
--- Se emiten en una cita en atención o atendida, y no antes de ella
+-- Se emiten en una cita en atención o atendida (no en una de laboratorio o gabinete), y no antes de ella
 CREATE FUNCTION fn_documento_validar() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE c cita; cuando timestamp;
+DECLARE c record; cuando timestamp;
 BEGIN
-    SELECT * INTO c FROM cita WHERE cita_id = NEW.cita_id;
+    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
     cuando := CASE TG_TABLE_NAME
                   WHEN 'receta' THEN (to_jsonb(NEW) ->> 'fecha_expedicion')::timestamp
                   WHEN 'solicitud_estudio' THEN (to_jsonb(NEW) ->> 'fecha_orden')::date + INTERVAL '1 day' - INTERVAL '1 second'
@@ -524,6 +533,9 @@ BEGIN
                   ELSE (to_jsonb(NEW) ->> 'fecha_expedicion')::date + INTERVAL '1 day' - INTERVAL '1 second' END;
     IF c.estatus NOT IN ('en_atencion', 'atendida') THEN
         PERFORM fn_rechazar(format('La cita %s está %s: no puede emitir %s', c.cita_id, c.estatus, TG_TABLE_NAME));
+    END IF;
+    IF c.tipo = 'estudio' THEN
+        PERFORM fn_rechazar(format('La cita %s es de laboratorio o gabinete: no emite %s', c.cita_id, TG_TABLE_NAME));
     END IF;
     IF cuando < c.fecha_hora THEN
         PERFORM fn_rechazar(format('%s anterior a su cita', initcap(replace(TG_TABLE_NAME, '_', ' '))));
@@ -561,8 +573,12 @@ END $$;
 CREATE TRIGGER tg_automatico BEFORE INSERT OR UPDATE ON detalle_solicitud
     FOR EACH ROW EXECUTE FUNCTION fn_detalle_solicitud_antes();
 
+-- La cita en que se realiza (cita_id) es de la misma persona que la que lo pidió, no anterior a la orden, y es una
+-- cita de laboratorio o gabinete del tipo del estudio, o la misma cita que lo pidió (estudios en urgencias). Un estudio
+-- realizado tiene cita (CHECK), en atención o atendida, no se realiza antes de su hora agendada y lo realiza personal
+-- de la unidad de esa cita.
 CREATE FUNCTION fn_detalle_solicitud_validar() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE categoria text;
+DECLARE categoria text; s record; r record;
 BEGIN
     IF (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_realiza_matricula) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico')
        OR (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_libera_matricula) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico') THEN
@@ -584,6 +600,34 @@ BEGIN
        OR (categoria <> 'gabinete' AND (NEW.interpretacion IS NOT NULL OR NEW.archivo IS NOT NULL)) THEN
         PERFORM fn_rechazar('Un estudio de gabinete se libera con su interpretación; uno de laboratorio no la lleva');
     END IF;
+    IF NEW.cita_id IS NOT NULL THEN
+        SELECT x.cita_id, x.fecha_orden, c.derechohabiente_id INTO s
+          FROM solicitud_estudio x JOIN cita c USING (cita_id) WHERE x.folio = NEW.solicitud_estudio_folio;
+        SELECT * INTO r FROM v_cita WHERE cita_id = NEW.cita_id;
+        IF r.derechohabiente_id <> s.derechohabiente_id THEN
+            PERFORM fn_rechazar(format('La cita %s es de otro paciente que la solicitud %s', NEW.cita_id, NEW.solicitud_estudio_folio));
+        END IF;
+        IF r.cita_id <> s.cita_id AND (SELECT m.categoria FROM area_unidad a JOIN area_medica m USING (area_medica_id)
+                                        WHERE a.area_unidad_id = r.area_unidad_id) IS DISTINCT FROM categoria THEN
+            PERFORM fn_rechazar(format('El estudio de %s se realiza en una cita de %s (o en la misma cita que lo pidió)',
+                                       categoria, categoria));
+        END IF;
+        IF r.cita_id <> s.cita_id AND r.fecha_hora::date < s.fecha_orden THEN
+            PERFORM fn_rechazar('La cita para realizar el estudio es anterior a la orden');
+        END IF;
+        IF NEW.fecha_hora_realizacion IS NOT NULL THEN
+            IF r.estatus NOT IN ('en_atencion', 'atendida') THEN
+                PERFORM fn_rechazar(format('El estudio se realiza en una cita en atención o atendida; la %s está %s',
+                                           r.cita_id, r.estatus));
+            END IF;
+            IF NEW.fecha_hora_realizacion < r.fecha_hora THEN
+                PERFORM fn_rechazar('El estudio se realizó antes de la hora de su cita');
+            END IF;
+            IF fn_unidad_empleado(NEW.empleado_realiza_matricula) <> r.unidad_medica_id THEN
+                PERFORM fn_rechazar('Quien realiza el estudio trabaja en otra unidad que la de su cita');
+            END IF;
+        END IF;
+    END IF;
     RETURN NEW;
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON detalle_solicitud FOR EACH ROW EXECUTE FUNCTION fn_detalle_solicitud_validar();
@@ -596,7 +640,7 @@ BEGIN
     END IF;
     IF NOT (SELECT fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
               FROM parametro p, detalle_solicitud d
-              JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita c USING (cita_id)
+              JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita c ON c.cita_id = s.cita_id
               JOIN derechohabiente h USING (derechohabiente_id)
              WHERE p.parametro_id = NEW.parametro_id AND d.detalle_solicitud_id = NEW.detalle_solicitud_id) THEN
         PERFORM fn_rechazar('El rango del parámetro no corresponde al sexo o a la edad del paciente');

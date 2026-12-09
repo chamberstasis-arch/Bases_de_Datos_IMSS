@@ -26,8 +26,8 @@ UNION ALL
 SELECT 'Egreso anterior al ingreso', count(*)
   FROM egreso e JOIN ingreso i USING (ingreso_id) WHERE e.fecha_hora_egreso < i.fecha_hora_ingreso
 UNION ALL
-SELECT 'Cita en atención o atendida sin médico', count(*)
-  FROM cita WHERE estatus IN ('en_atencion', 'atendida') AND empleado_matricula IS NULL
+SELECT 'Cita en atención o atendida sin médico (salvo las de laboratorio o gabinete)', count(*)
+  FROM v_cita WHERE estatus IN ('en_atencion', 'atendida') AND empleado_matricula IS NULL AND tipo <> 'estudio'
 UNION ALL
 SELECT 'Cita posterior a la fecha de defunción del paciente', count(*)
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.fecha_hora::date > d.fecha_defuncion
@@ -102,9 +102,14 @@ SELECT 'Clasificada (1:N): cita de urgencias sin triage', count(*)
  WHERE c.tipo = 'urgencia' AND NOT EXISTS (SELECT 1 FROM triage t WHERE t.cita_id = c.cita_id)
 UNION ALL
 SELECT 'Genera / Describe: cita atendida (o en atención) sin nota médica', count(*)
-  FROM cita c
- WHERE c.estatus IN ('atendida', 'en_atencion')
+  FROM v_cita c
+ WHERE c.estatus IN ('atendida', 'en_atencion') AND c.tipo <> 'estudio'
    AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id)
+UNION ALL
+-- una cita de laboratorio o gabinete existe para realizar estudios: los que se agendaron en ella
+SELECT 'Realiza (1:N): cita de laboratorio o gabinete sin estudios agendados', count(*)
+  FROM v_cita c
+ WHERE c.tipo = 'estudio' AND NOT EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.cita_id = c.cita_id)
 -- ---- Farmacia y laboratorio
 UNION ALL
 SELECT 'Detalla (1:N): receta sin medicamentos', count(*)
@@ -395,6 +400,46 @@ UNION ALL
 SELECT 'Estudio realizado en una solicitud cancelada', count(*)
   FROM detalle_solicitud d JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
  WHERE d.fecha_hora_realizacion IS NOT NULL AND s.fecha_hora_cancelacion IS NOT NULL
+-- ---- La cita en que se realiza un estudio (detalle_solicitud.cita_id)
+UNION ALL
+SELECT 'Estudio agendado en una cita de otro paciente que el de su solicitud', count(*)
+  FROM detalle_solicitud d
+  JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita o ON o.cita_id = s.cita_id
+  JOIN cita r ON r.cita_id = d.cita_id
+ WHERE r.derechohabiente_id <> o.derechohabiente_id
+UNION ALL
+SELECT 'Estudio agendado en una cita que no es de su tipo (laboratorio o gabinete) ni la que lo pidió', count(*)
+  FROM detalle_solicitud d
+  JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+  JOIN v_estudio e ON e.estudio_id = d.estudio_id
+  JOIN cita r ON r.cita_id = d.cita_id
+  JOIN area_unidad a ON a.area_unidad_id = r.area_unidad_id JOIN area_medica m ON m.area_medica_id = a.area_medica_id
+ WHERE r.cita_id <> s.cita_id AND m.categoria <> e.tipo
+UNION ALL
+SELECT 'Estudio agendado en otra cita anterior a su orden', count(*)
+  FROM detalle_solicitud d
+  JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita r ON r.cita_id = d.cita_id
+ WHERE r.cita_id <> s.cita_id AND r.fecha_hora::date < s.fecha_orden
+UNION ALL
+SELECT 'Estudio realizado antes de su cita, o en una cita que no está en atención ni atendida', count(*)
+  FROM detalle_solicitud d JOIN cita r ON r.cita_id = d.cita_id
+ WHERE d.fecha_hora_realizacion IS NOT NULL
+   AND (d.fecha_hora_realizacion < r.fecha_hora OR r.estatus NOT IN ('en_atencion', 'atendida'))
+UNION ALL
+SELECT 'Estudio realizado por personal de otra unidad que la de su cita', count(*)
+  FROM detalle_solicitud d JOIN v_cita r ON r.cita_id = d.cita_id
+  JOIN v_empleado x ON x.matricula = d.empleado_realiza_matricula
+ WHERE x.unidad_medica_id <> r.unidad_medica_id
+UNION ALL
+SELECT 'Cita de laboratorio o gabinete con médico, nota, receta, solicitud, ingreso o incapacidad', count(*)
+  FROM v_cita c
+ WHERE c.tipo = 'estudio'
+   AND (c.empleado_matricula IS NOT NULL
+        OR EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id)
+        OR EXISTS (SELECT 1 FROM receta x WHERE x.cita_id = c.cita_id)
+        OR EXISTS (SELECT 1 FROM solicitud_estudio x WHERE x.cita_id = c.cita_id)
+        OR EXISTS (SELECT 1 FROM ingreso x WHERE x.cita_id = c.cita_id)
+        OR EXISTS (SELECT 1 FROM incapacidad x WHERE x.cita_id = c.cita_id))
 UNION ALL
 SELECT 'Parámetro con dos rangos de referencia para el mismo sexo y edad', count(*)
   FROM parametro a
@@ -407,7 +452,7 @@ SELECT 'Resultado con un parámetro que no corresponde al sexo o a la edad del p
   JOIN parametro p USING (parametro_id)
   JOIN detalle_solicitud d USING (detalle_solicitud_id)
   JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
-  JOIN cita c USING (cita_id)
+  JOIN cita c ON c.cita_id = s.cita_id
   JOIN derechohabiente h USING (derechohabiente_id)
  WHERE NOT fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
 -- ---- Hospitalización
@@ -529,7 +574,7 @@ grave AS (SELECT (SELECT patron FROM regla_gravedad WHERE regla = 'causa_muerte'
 medido AS (SELECT s.cita_id, c.derechohabiente_id, p.nombre, r.valor_texto, r.valor_numerico, s.diagnostico_presuntivo AS dx
              FROM resultado r JOIN parametro p USING (parametro_id)
              JOIN detalle_solicitud ds USING (detalle_solicitud_id)
-             JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio JOIN cita c USING (cita_id)
+             JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio JOIN cita c ON c.cita_id = s.cita_id
             WHERE p.nombre IN (SELECT parametro FROM regla_resultados)),
 indicacion AS (SELECT c.derechohabiente_id, n.recomendaciones AS texto, n.diagnostico AS dx, n.fecha_hora
                  FROM nota_medica n JOIN cita c USING (cita_id)

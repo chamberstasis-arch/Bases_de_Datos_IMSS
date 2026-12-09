@@ -110,16 +110,28 @@ INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egre
 ```sql
 INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo) VALUES (…);
 INSERT INTO detalle_solicitud (solicitud_estudio_folio, estudio_id) VALUES (…);
+-- se agenda: una cita en el área de laboratorio o gabinete, sin médico; en ella pueden ir varios estudios
+INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus) VALUES (…, 'programada');
+UPDATE detalle_solicitud SET cita_id = … WHERE …;
+-- el día de la cita: se atiende (sin médico ni nota médica) y se realiza cada estudio en ella
+UPDATE cita SET estatus = 'atendida' WHERE cita_id = …;
 UPDATE detalle_solicitud SET empleado_realiza_matricula = …, fecha_hora_realizacion = … WHERE …;
 -- automático: si la solicitud no estaba admitida, se admite a esa hora
 ```
+
+Cada estudio guarda dos citas con papeles distintos: la que lo **pide** (`solicitud_estudio.cita_id`) y la que lo
+**realiza** (`detalle_solicitud.cita_id`). La de realización es del mismo paciente, no anterior a la orden y del área
+del tipo del estudio (laboratorio o gabinete); en urgencias puede ser la misma urgencia que lo pidió. `cita.fecha_hora`
+es la hora agendada; `fecha_hora_realizacion`, la real (no antes de la cita). Un estudio realizado tiene cita
+(`CHECK`). Una cita de laboratorio o gabinete no lleva médico, nota médica, receta, solicitud, ingreso ni incapacidad.
 
 El estatus de la solicitud no se guarda: lo calcula la vista `v_solicitud_estudio`.
 
 | Estatus | Cuándo |
 |---|---|
 | `cancelada` | tiene `fecha_hora_cancelacion` |
-| `solicitada` | no se ha admitido |
+| `solicitada` | no se ha admitido y algún estudio no tiene cita |
+| `agendada` | no se ha admitido y todos sus estudios tienen cita |
 | `recibida` | se admitió y no hay estudios realizados |
 | `en_proceso` | hay estudios realizados, pero no todos se han entregado |
 | `completada` | todos sus estudios se entregaron |
@@ -169,18 +181,18 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | | A | la nueva cierra la vigente el día anterior | — |
 | `registro_patronal` | V | no se suspende ni se da de baja con afiliaciones vigentes | Afiliación vigente en un registro patronal no vigente |
 | `afiliacion` | V | solo en un registro de asegurado; desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción | Afiliación de un registro de beneficiario; Afiliación antes de los 15 años…; Afiliación vigente en un registro… |
-| `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad (la de su consultorio); entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora; con notas ya registradas no cambia de paciente. Egreso y destino de urgencias solo en citas de urgencias, no antes de sus triages ni de sus notas; una defunción coincide con la fecha registrada (que vayan juntos, no antes de la cita y solo en una atendida lo exigen los `CHECK`) | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas…; Egreso o destino de urgencias en una cita que no es de urgencias; Triage o nota de urgencias fuera del periodo… |
+| `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico, salvo las de laboratorio o gabinete, que no llevan médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad (la de su consultorio); entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora; con notas ya registradas no cambia de paciente. Egreso y destino de urgencias solo en citas de urgencias, no antes de sus triages ni de sus notas; una defunción coincide con la fecha registrada (que vayan juntos, no antes de la cita y solo en una atendida lo exigen los `CHECK`) | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas…; Egreso o destino de urgencias en una cita que no es de urgencias; Triage o nota de urgencias fuera del periodo… |
 | | A (`tg_egreso_urgencias`, antes de escribir) | al registrar el egreso de urgencias, la cita en atención queda atendida | Cita de urgencias: sin egreso solo mientras sigue en atención |
-| | A | al pasar a en atención o atendida, crea la nota médica pendiente; con destino de urgencias defunción, la registra en la persona | Genera / Describe; Defunción en urgencias o en el egreso distinta… |
-| | D | al COMMIT: si está en atención o atendida, tiene nota; si está atendida, la nota tiene diagnóstico; en urgencias, sin egreso mientras está en atención y con egreso cuando está atendida | Genera / Describe; Cita atendida con una nota médica sin diagnóstico; Cita de urgencias: sin egreso solo mientras sigue en atención |
+| | A | al pasar a en atención o atendida, crea la nota médica pendiente (no en las de laboratorio o gabinete); con destino de urgencias defunción, la registra en la persona | Genera / Describe; Defunción en urgencias o en el egreso distinta… |
+| | D | al COMMIT: si está en atención o atendida, tiene nota (salvo las de laboratorio o gabinete); si está atendida, la nota tiene diagnóstico; en urgencias, sin egreso mientras está en atención y con egreso cuando está atendida | Genera / Describe; Cita atendida con una nota médica sin diagnóstico; Cita de urgencias: sin egreso solo mientras sigue en atención |
 | `triage` | V | solo en citas de urgencias; dentro del periodo de la urgencia | Triage en una cita que no es de urgencias; Triage o nota de urgencias fuera del periodo… |
 | `expediente` | V | no se borra (NOM-004); no cambia de derechohabiente; no se abre antes del nacimiento | Abre (1:1); Cita, o apertura del expediente, anterior al nacimiento |
-| `nota_medica` | V | no se borra; sin `expediente_id`, toma el del paciente de su cita; su expediente es el del paciente de su cita; la firma un médico; su cita está en atención o atendida; no es anterior a la cita. En consulta: el mismo día, la firma el médico de la cita y el tipo no es de urgencias. En urgencias: médico de la misma unidad, tipo de urgencias y no después del egreso. La de una cita atendida no vuelve a quedar pendiente | Nota médica en el expediente de otra persona que la de su cita; Nota médica redactada por alguien que no es médico; Nota de consulta…; Tipo de nota que no corresponde… |
+| `nota_medica` | V | no se borra; sin `expediente_id`, toma el del paciente de su cita; su expediente es el del paciente de su cita; la firma un médico; su cita está en atención o atendida y no es de laboratorio o gabinete; no es anterior a la cita. En consulta: el mismo día, la firma el médico de la cita y el tipo no es de urgencias. En urgencias: médico de la misma unidad, tipo de urgencias y no después del egreso. La de una cita atendida no vuelve a quedar pendiente | Nota médica en el expediente de otra persona que la de su cita; Nota médica redactada por alguien que no es médico; Nota de consulta…; Tipo de nota que no corresponde… |
 | | A | si es anterior a la apertura del expediente, el expediente se abrió ese día | Expediente abierto después de su primera nota |
 | `signos_vitales` | V | no anteriores a su cita | Nota, signos… anterior a su cita |
-| `receta`, `solicitud_estudio`, `ingreso`, `incapacidad` | V (`tg_documento`) | se emiten en una cita en atención o atendida, y no antes de ella | Nota, receta… de una cita que no está en atención ni atendida; …anterior a su cita |
+| `receta`, `solicitud_estudio`, `ingreso`, `incapacidad` | V (`tg_documento`) | se emiten en una cita en atención o atendida, que no es de laboratorio o gabinete, y no antes de ella | Nota, receta… de una cita que no está en atención ni atendida; …anterior a su cita |
 | `detalle_receta` | A | al surtir piezas, la receta queda surtida | Receta surtida sin piezas… |
-| `detalle_solicitud` | V | lo realizan y liberan laboratoristas, técnicos radiólogos o químicos de la misma unidad (la de su consultorio); no antes de la admisión ni en una solicitud cancelada; gabinete liberado con interpretación, laboratorio sin ella | Estudio realizado o liberado por quien no puede; …de distintas unidades; …antes de que se admitiera; Estudio realizado en una solicitud cancelada; Estudio de gabinete liberado sin interpretación… |
+| `detalle_solicitud` | V | lo realizan y liberan laboratoristas, técnicos radiólogos o químicos de la misma unidad (la de su consultorio); no antes de la admisión ni en una solicitud cancelada; gabinete liberado con interpretación, laboratorio sin ella. Su cita de realización: del mismo paciente, de laboratorio o gabinete según el estudio (o la misma que lo pidió), no anterior a la orden; para realizarlo, la cita está en atención o atendida, no se realiza antes de su hora y lo realiza personal de la unidad de la cita | Estudio realizado o liberado por quien no puede; …de distintas unidades; …antes de que se admitiera; Estudio realizado en una solicitud cancelada; Estudio de gabinete liberado sin interpretación…; Estudio agendado en una cita de otro paciente…; …que no es de su tipo…; …en otra cita anterior a su orden; Estudio realizado antes de su cita…; …por personal de otra unidad que la de su cita; Realiza (1:N) |
 | | A | realizar un estudio admite la solicitud | Estudio realizado antes de que se admitiera su solicitud |
 | `resultado` | V | el parámetro es del estudio pedido y su rango corresponde al sexo y a la edad del paciente | Resultado de un parámetro que no es del estudio; Resultado con un parámetro que no corresponde al sexo o a la edad… |
 | `ingreso` | V | por urgencias solo si viene de una cita de urgencias con destino hospitalización | Deriva |
@@ -242,8 +254,9 @@ cambiar con el paso del tiempo.
 
 | Tipo | Casos | Qué comprueba |
 |---|---|---|
-| `debe_fallar` | 61 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
-| `debe_cumplir` | 8 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
-| `debe_detectar` | 9 | lo que el disparador no ve lo encuentra la revisión en bloque |
+| `debe_fallar` | 77 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_aceptar` | 1 | un caso válido entra (una cita de laboratorio o gabinete atendida sin médico ni nota) |
+| `debe_cumplir` | 11 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
+| `debe_detectar` | 11 | lo que el disparador no ve lo encuentra la revisión en bloque |
 | `debe_detectar_clinica` | 18 | las reglas clínicas de `datos/reglas` |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

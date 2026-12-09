@@ -580,6 +580,63 @@ PERFORM pg_temp.debe_detectar('Incapacidad sin un empleo vigente al iniciar',
   $q$UPDATE afiliacion SET modalidad_clave = 'PE'
       WHERE derechohabiente_id = (SELECT derechohabiente_id FROM v_incapacidad ORDER BY serie_folio LIMIT 1)$q$);
 
+-- ---- La cita en que se realiza un estudio (detalle_solicitud.cita_id; reunión del 8 de diciembre)
+PERFORM pg_temp.debe_aceptar('Cita de laboratorio o gabinete atendida sin médico (y sin nota médica)',
+  $q$INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus)
+    SELECT derechohabiente_id, area_unidad_id, fecha_hora + INTERVAL '2 minutes', 'PRUEBA toma de muestras', 'atendida'
+      FROM v_cita WHERE tipo = 'estudio' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Cita de consulta atendida sin médico',
+  $q$UPDATE cita SET empleado_matricula = NULL
+      WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE tipo = 'medicina_familiar' AND estatus = 'atendida')$q$);
+PERFORM pg_temp.debe_fallar('Cita de laboratorio o gabinete con médico',
+  $q$UPDATE cita SET empleado_matricula = (SELECT min(matricula) FROM empleado WHERE puesto = 'medico')
+      WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE tipo = 'estudio')$q$);
+PERFORM pg_temp.debe_fallar('Nota médica en una cita de laboratorio o gabinete',
+  $q$INSERT INTO nota_medica (cita_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico)
+    SELECT cita_id, (SELECT min(matricula) FROM empleado WHERE puesto = 'medico'), 'evolucion', fecha_hora, 'PRUEBA',
+           'J00 Rinofaringitis aguda [resfriado común]'
+      FROM v_cita WHERE tipo = 'estudio' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Receta en una cita de laboratorio o gabinete',
+  $q$INSERT INTO receta (folio, cita_id, fecha_expedicion)
+    SELECT 'PRUEBA-R', cita_id, fecha_hora FROM v_cita WHERE tipo = 'estudio' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Estudio realizado sin la cita en que se realizó',
+  $q$UPDATE detalle_solicitud SET cita_id = NULL
+      WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_realizacion IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Estudio agendado en una cita de otro paciente',
+  $q$UPDATE detalle_solicitud d
+        SET cita_id = (SELECT min(x.cita_id) FROM v_cita x, solicitud_estudio s JOIN cita o ON o.cita_id = s.cita_id
+                        WHERE s.folio = d.solicitud_estudio_folio AND x.tipo = 'estudio'
+                          AND x.derechohabiente_id <> o.derechohabiente_id)
+      WHERE d.detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE cita_id IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Estudio agendado en una consulta que no es de laboratorio o gabinete ni la que lo pidió',
+  $q$WITH x AS (SELECT d.detalle_solicitud_id, min(c2.cita_id) AS otra
+                 FROM detalle_solicitud d JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+                 JOIN cita o ON o.cita_id = s.cita_id
+                 JOIN v_cita c2 ON c2.derechohabiente_id = o.derechohabiente_id AND c2.cita_id <> o.cita_id
+                               AND c2.tipo = 'medicina_familiar'
+                GROUP BY d.detalle_solicitud_id ORDER BY 1 LIMIT 1)
+    UPDATE detalle_solicitud d SET cita_id = x.otra FROM x WHERE d.detalle_solicitud_id = x.detalle_solicitud_id$q$);
+PERFORM pg_temp.debe_fallar('Estudio realizado en una cita que todavía está programada',
+  $q$UPDATE detalle_solicitud d
+        SET empleado_realiza_matricula = (SELECT min(matricula) FROM empleado WHERE puesto = 'laboratorista'),
+            fecha_hora_realizacion = (SELECT fecha_hora FROM cita WHERE cita_id = d.cita_id)
+      WHERE d.detalle_solicitud_id = (SELECT min(x.detalle_solicitud_id) FROM detalle_solicitud x JOIN cita c ON c.cita_id = x.cita_id
+                                       WHERE c.estatus = 'programada')$q$);
+PERFORM pg_temp.debe_detectar('Estudio realizado antes de su cita, o en una cita que no está en atención ni atendida',
+  $q$UPDATE cita SET fecha_hora = fecha_hora + INTERVAL '1 day'
+      WHERE cita_id = (SELECT min(d.cita_id) FROM detalle_solicitud d JOIN v_cita c ON c.cita_id = d.cita_id
+                        WHERE c.tipo = 'estudio' AND d.fecha_hora_realizacion IS NOT NULL)$q$);
+PERFORM pg_temp.debe_detectar('Realiza (1:N): cita de laboratorio o gabinete sin estudios agendados',
+  $q$UPDATE detalle_solicitud SET cita_id = NULL
+      WHERE cita_id = (SELECT min(c.cita_id) FROM v_cita c WHERE c.tipo = 'estudio' AND c.estatus = 'programada')$q$);
+PERFORM pg_temp.debe_cumplir('Solicitud de estudios: con todos sus estudios en una cita queda agendada; si uno pierde su cita, vuelve a solicitada',
+  $q$UPDATE detalle_solicitud SET cita_id = NULL
+      WHERE detalle_solicitud_id = (SELECT min(d.detalle_solicitud_id) FROM detalle_solicitud d
+                                      JOIN v_solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+                                     WHERE s.estatus = 'agendada')$q$,
+  $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'solicitada')
+            AND EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'agendada')$q$);
+
 -- ---- Coherencia clínica y de contenido (datos/reglas)
 PERFORM pg_temp.debe_detectar_clinica('Receta que repite un principio activo o junta dos antiinflamatorios',
   $q$INSERT INTO detalle_receta

@@ -6,7 +6,7 @@ en `Desarrollo/06_guia_relacional_v18.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**36 tablas, 260 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 263 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 

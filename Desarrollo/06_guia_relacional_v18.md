@@ -35,8 +35,8 @@ código como llave primaria**. Se eligieron los códigos que no dependen de otro
 <!-- CONTEO -->
 | | Tablas | Columnas | Llaves foráneas | Circuitos |
 |---|---|---|---|---|
-| v17 | 36 | 266 | 47 | 12 |
-| **v18** | **36** | **262** | **47** | **12** |
+| v17 | 36 | 266 | 48 | 13 |
+| **v18** | **36** | **263** | **48** | **13** |
 <!-- /CONTEO -->
 
 ## Tablas
@@ -581,6 +581,7 @@ Cambios: `folio` es la llave primaria; se quita `solicitud_estudio_id`.
 | `detalle_solicitud_id` | SERIAL | PK | no |  |
 | **`solicitud_estudio_folio`** | VARCHAR(20) | FK → `solicitud_estudio` | no | antes solicitud_estudio_id |
 | `estudio_id` | INTEGER | FK → `estudio` | no |  |
+| **`cita_id`** | INTEGER | FK → `cita` | sí | cita en que se realiza (vacía mientras no se agenda) |
 | **`empleado_realiza_matricula`** | VARCHAR(12) | FK → `empleado` | sí | antes empleado_realiza_id |
 | **`empleado_libera_matricula`** | VARCHAR(12) | FK → `empleado` | sí | antes empleado_libera_id |
 | `metodo` | VARCHAR(80) |  | sí |  |
@@ -590,9 +591,9 @@ Cambios: `folio` es la llave primaria; se quita `solicitud_estudio_id`.
 | `interpretacion` | TEXT |  | sí | informe de gabinete; lo escribe quien libera |
 | `archivo` | VARCHAR(255) |  | sí | ruta de la imagen (DICOM) o del informe (PDF) |
 
-Restricciones: `UNIQUE (solicitud_estudio_folio, estudio_id)` · `(empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)` · `(empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)` · `(fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= fecha_hora_realizacion)) AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_liberacion))`
+Restricciones: `UNIQUE (solicitud_estudio_folio, estudio_id)` · `fecha_hora_realizacion IS NULL OR cita_id IS NOT NULL  (un estudio realizado tiene cita)` · `(empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)` · `(empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)` · `(fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= fecha_hora_realizacion)) AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_liberacion))`
 
-Cambios: Referencia a la solicitud por su folio y al personal por su matrícula.
+Cambios: Referencia a la solicitud por su folio y al personal por su matrícula. Nueva `cita_id` (reunión del 8 de diciembre): la cita de laboratorio o gabinete en que se realiza el estudio, o la misma urgencia que lo pidió.
 
 #### `resultado`
 

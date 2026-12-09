@@ -136,7 +136,7 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
                        'cantidad_surtida', True),
     ('solicitud_estudio', 'solicitud_estudio_id cita_id folio fecha_orden diagnostico_presuntivo fecha_hora_admision '
                           'fecha_hora_cancelacion', True),
-    ('detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id empleado_realiza_id empleado_libera_id '
+    ('detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id cita_id empleado_realiza_id empleado_libera_id '
                           'metodo fecha_hora_realizacion fecha_hora_liberacion fecha_hora_entrega interpretacion '
                           'archivo', True),
     ('resultado', 'resultado_id detalle_solicitud_id parametro_id valor_numerico valor_texto', True),
@@ -193,7 +193,8 @@ DESPLAZA = {
     'receta': {'receta_id': 'receta', 'cita_id': 'cita'},
     'detalle_receta': {'detalle_receta_id': 'detalle_receta', 'receta_id': 'receta'},
     'solicitud_estudio': {'solicitud_estudio_id': 'solicitud_estudio', 'cita_id': 'cita'},
-    'detalle_solicitud': {'detalle_solicitud_id': 'detalle_solicitud', 'solicitud_estudio_id': 'solicitud_estudio'},
+    'detalle_solicitud': {'detalle_solicitud_id': 'detalle_solicitud', 'solicitud_estudio_id': 'solicitud_estudio',
+                          'cita_id': 'cita'},
     'resultado': {'resultado_id': 'resultado', 'detalle_solicitud_id': 'detalle_solicitud'},
     'cama': {'cama_id': 'cama'},
     'ingreso': {'ingreso_id': 'ingreso', 'cita_id': 'cita'},
@@ -1728,6 +1729,29 @@ def generar_estado(k):
             cache_est[clave] = r
         return r
 
+    # La cita en que se realiza cada estudio: en urgencias, la misma urgencia; si no, una cita de laboratorio o gabinete
+    # por cada área que hace estudios de la solicitud, sin médico ni nota. Va fuera de `citas` (que lleva lo clínico).
+    ocupado = {(c['p'], c['fh']) for c in citas}                # una persona no tiene dos citas a la misma hora
+    egreso_de = {e[1]: e[2] for e in filas['egreso']}
+    paciente_de = {c['id']: c['p'] for c in citas}
+    internado = defaultdict(list)                               # persona -> [(ingreso, egreso)]
+    for x in filas['ingreso']:
+        internado[paciente_de[x[1]]].append((x[2], egreso_de.get(x[0], datetime.max)))
+
+    def puede_ir(p, cuando):
+        """Con derecho ese día y sin estar hospitalizado en la hora que dura la cita."""
+        return cubierto(p, cuando.date()) and not any(a <= cuando + timedelta(hours=1) and cuando <= b
+                                                      for a, b in internado[p])
+
+    def cita_estudios(p, u, area_e, cuando, estado_c, clase_):
+        while (p, cuando) in ocupado:
+            cuando += timedelta(minutes=5)
+        ocupado.add((p, cuando))
+        cid = len(filas['cita']) + 1
+        filas['cita'].append((cid, p, areas[u][area_e], None, cuando, f'Realización de estudios de {clase_}', estado_c,
+                              None, None))
+        return cid, cuando
+
     for c in citas:
         if c['estado'] != 'atendida' or c.get('destino') == 'defuncion' or R.random() > (0.28 if c['tipo'] == 'urgencia' else 0.16):
             continue
@@ -1757,11 +1781,22 @@ def generar_estado(k):
             estado_s, entrega = R.choice(['recibida', 'en_proceso']), None
         else:
             estado_s, admision, entrega = 'solicitada', None, None
+        if not urgente and estado_s != 'cancelada' and not puede_ir(p, cita_lab):
+            estado_s, admision, entrega = 'cancelada', None, None
+        if estado_s == 'recibida' and not urgente and cita_lab < AHORA - timedelta(days=1):
+            estado_s = 'en_proceso'                             # una cita de estudios no sigue abierta días después
         cancelacion = orden + timedelta(hours=1) if estado_s == 'cancelada' else None    # el estatus se calcula
         filas['solicitud_estudio'].append((sid, c['id'], '', orden.date(), c['dx'], admision, cancelacion))
+        cita_area = {}                                          # área -> (cita, hora agendada)
+        if estado_s != 'cancelada':
+            estado_c = {'completada': 'atendida', 'en_proceso': 'atendida', 'recibida': 'en_atencion'}.get(estado_s, 'programada')
+            for k3, area_e in enumerate(dict.fromkeys(G.estudios[i][0] for i in elegidos)):
+                cita_area[area_e] = ((c['id'], c['fh']) if urgente
+                                     else cita_estudios(p, u, area_e, cita_lab + timedelta(minutes=5 * k3), estado_c, clase_))
         for i in elegidos:
             did = len(filas['detalle_solicitud']) + 1
             area_e = G.estudios[i][0]
+            cid_e, fh_e = cita_area.get(area_e, (None, None))
             listo = estado_s == 'completada'
             # cada estudio: se realiza poco después de la admisión, se valida (libera) antes de entregarse y se
             # entrega cuando la solicitud se completa; en proceso, ya se realizó pero no se ha validado
@@ -1770,6 +1805,7 @@ def generar_estado(k):
                 realizacion = admision + timedelta(minutes=R2.randrange(5, 31) if clase_ == 'laboratorio' else R2.randrange(10, 91))
                 if realizacion > AHORA:
                     realizacion = admision
+                realizacion = max(realizacion, fh_e)            # no antes de la hora de su cita
                 realiza = quien(R2.choice(G.liberadores[(u, area_e)]), realizacion.date())
             if listo:
                 validacion = max(realizacion + timedelta(minutes=5), entrega - timedelta(minutes=R2.randrange(5, 61)))
@@ -1782,10 +1818,10 @@ def generar_estado(k):
                 interp = (texto(pl['interpretacion_hallazgo_ejemplo' if hallazgo else 'interpretacion_normal']) if pl
                           else 'Sin alteraciones aparentes') if listo else None
                 ext = (texto(pl['archivo_ejemplo']) or '.dcm').rsplit('.', 1)[-1] if pl else 'dcm'
-                filas['detalle_solicitud'].append((did, sid, i, realiza, libera, metodo, *fechas,
+                filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, metodo, *fechas,
                                                    interp, ext if listo else None))
                 continue
-            filas['detalle_solicitud'].append((did, sid, i, realiza, libera, R.choice(P.METODOS_LABORATORIO), *fechas,
+            filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, R.choice(P.METODOS_LABORATORIO), *fechas,
                                                None, None))
             if not listo:
                 continue
@@ -2060,8 +2096,8 @@ def unir_tabla(args):
                         fila[2] = f'FIC-S{int(fila[0]):08d}'
                     elif tabla == 'incapacidad':
                         fila[2] = f'FIC-I{int(fila[0]):08d}'
-                    elif tabla == 'detalle_solicitud' and fila[10]:
-                        fila[10] = f'ficticio/gabinete/{int(fila[0]):08d}.{fila[10]}'
+                    elif tabla == 'detalle_solicitud' and fila[11]:
+                        fila[11] = f'ficticio/gabinete/{int(fila[0]):08d}.{fila[11]}'
                     w.writerow(convertir(fila))
                     filas += 1
     return tabla, filas

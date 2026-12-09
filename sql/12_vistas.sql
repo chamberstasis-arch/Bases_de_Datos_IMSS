@@ -1,8 +1,11 @@
 -- Lo que se calcula y no se guarda (depende de la fecha actual o de otra tabla).
 
+-- tipo estudio: cita de laboratorio o gabinete, donde se realizan estudios ya solicitados (detalle_solicitud.cita_id);
+-- no lleva médico ni nota médica
 CREATE VIEW v_cita AS
 SELECT c.*,
        CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                        WHEN 'laboratorio' THEN 'estudio' WHEN 'gabinete' THEN 'estudio'
                         ELSE 'especialidad' END AS tipo,
        a.unidad_medica_id
   FROM cita c
@@ -59,18 +62,21 @@ SELECT e.*, m.categoria AS tipo
   FROM estudio e
   JOIN area_medica m USING (area_medica_id);
 
--- Estatus: cancelada si tiene fecha de cancelación; si no, solicitada (sin admitir), recibida (admitida, ningún estudio
--- realizado), completada (todos sus estudios entregados) o en_proceso (lo demás)
+-- Estatus: cancelada si tiene fecha de cancelación; si no, solicitada (sin admitir y con algún estudio sin cita),
+-- agendada (sin admitir, todos sus estudios con cita), recibida (admitida, ningún estudio realizado), completada
+-- (todos sus estudios entregados) o en_proceso (lo demás)
 CREATE VIEW v_solicitud_estudio AS
 SELECT s.*, d.tipo_solicitud,
        CASE WHEN s.fecha_hora_cancelacion IS NOT NULL THEN 'cancelada'
+            WHEN s.fecha_hora_admision IS NULL AND d.agendados = d.n THEN 'agendada'
             WHEN s.fecha_hora_admision IS NULL THEN 'solicitada'
             WHEN d.realizados = 0 THEN 'recibida'
             WHEN d.entregados = d.n THEN 'completada'
             ELSE 'en_proceso' END AS estatus
   FROM solicitud_estudio s
   CROSS JOIN LATERAL (SELECT string_agg(DISTINCT e.tipo, ', ') AS tipo_solicitud, count(*) AS n,
-                             count(x.fecha_hora_realizacion) AS realizados, count(x.fecha_hora_entrega) AS entregados
+                             count(x.cita_id) AS agendados, count(x.fecha_hora_realizacion) AS realizados,
+                             count(x.fecha_hora_entrega) AS entregados
                         FROM detalle_solicitud x JOIN v_estudio e USING (estudio_id)
                        WHERE x.solicitud_estudio_folio = s.folio) d;
 

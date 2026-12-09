@@ -165,8 +165,8 @@ detiene y deja el detalle en `construccion.log`.
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
 | 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v18.drawio`: tablas, columnas, tipos, NN, PK, FK, UQ, CK, UNIQUE de varias columnas (U1…), UNIQUE parciales (UQ*) o exclusiones (EX) |
 | 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
-| 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 97 comprobaciones no da 0 (7 de disparadores, 18 de llaves y cardinalidad, 53 de coherencia y políticas, 18 clínicas y de contenido, y tablas vacías) |
-| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (103 casos) |
+| 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 104 comprobaciones no da 0 (7 de disparadores, 19 de llaves y cardinalidad, 59 de coherencia y políticas, 18 clínicas y de contenido, y tablas vacías) |
+| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (122 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
 | 9b | Cobertura de catálogos (solo la completa) | `sql/33_cobertura.sql` | algún dato de catálogo quedó sin usar |
 | 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |
@@ -208,7 +208,7 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |
 | | `3_carga_masiva_psql.sql` (solo si ya generaste la masiva) | usa `\copy`, así que solo corre con el cliente `psql`: `psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql` (algunos clientes gráficos lo invocan; en DBeaver, *Herramientas* → *Ejecutar script*). Sus rutas son absolutas: solo sirve en la computadora donde se generó |
-| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 97 comprobaciones en 0 (con la masiva tarda un minuto) |
+| 4 | `4_verificacion.sql` | filas por tabla con su rango de IDs (sin huecos) y las 104 comprobaciones en 0 (con la masiva tarda un minuto) |
 | 5 | `5_pruebas_reglas.sql` | 103 de 103 correctas; no deja cambios |
 | 6 | `6_consultas.sql` | 25 consultas que cruzan módulos; conviene ejecutar cada una aparte |
 

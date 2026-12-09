@@ -155,14 +155,6 @@ BEGIN
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON cama FOR EACH ROW EXECUTE FUNCTION fn_cama_validar();
 
-CREATE FUNCTION fn_estudio_validar() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    IF (SELECT categoria FROM area_medica WHERE area_medica_id = NEW.area_medica_id) NOT IN ('laboratorio', 'gabinete') THEN
-        PERFORM fn_rechazar(format('El estudio «%s» debe ser de un área de laboratorio o de gabinete', NEW.nombre));
-    END IF;
-    RETURN NEW;
-END $$;
-CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON estudio FOR EACH ROW EXECUTE FUNCTION fn_estudio_validar();
 
 -- ======================================== Derechohabiencia
 CREATE FUNCTION fn_derechohabiente_validar() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -776,7 +768,7 @@ BEGIN
        AND (SELECT fecha_hora_cancelacion FROM solicitud_estudio WHERE folio = NEW.solicitud_estudio_folio) IS NOT NULL THEN
         PERFORM fn_rechazar('No se realiza un estudio de una solicitud cancelada');
     END IF;
-    SELECT m.categoria INTO categoria FROM estudio e JOIN area_medica m USING (area_medica_id) WHERE e.estudio_id = NEW.estudio_id;
+    SELECT tipo INTO categoria FROM estudio WHERE estudio_id = NEW.estudio_id;
     IF (categoria = 'gabinete' AND (NEW.fecha_hora_liberacion IS NULL) <> (NEW.interpretacion IS NULL))
        OR (categoria <> 'gabinete' AND (NEW.interpretacion IS NOT NULL OR NEW.archivo IS NOT NULL)) THEN
         PERFORM fn_rechazar('Un estudio de gabinete se libera con su interpretación; uno de laboratorio no la lleva');

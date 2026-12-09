@@ -5,7 +5,9 @@ script de carga del modelo modelo/IMSS_relacional_v18.drawio.
 El zip ya trae un CSV por tabla con las columnas del modelo v18 (UTF-8 con BOM, vacío = NULL), así que aquí no se
 cambia ningún dato salvo un formato: la fracción del registro patronal es de tres dígitos (Catálogo de Actividades del
 RACERF, art. 196) y algunas perdieron el cero inicial ('11' -> '011'), como advierte el README del zip que pasa al
-abrirlo en Excel. Se comprueba que cada archivo tenga exactamente las columnas de su tabla y que los rangos de
+abrirlo en Excel. El estudio llega con su área (area_medica_id) y en el modelo solo guarda su tipo (laboratorio o
+gabinete): se toma de la categoría de esa área. El área que pide un estudio y la que lo realiza salen de sus citas
+(reunión del 8 de diciembre). Se comprueba que cada archivo tenga exactamente las columnas de su tabla y que los rangos de
 referencia de los parámetros no se traslapen, y se copia sin BOM a datos/csv_zip. Las reglas de negocio de cada fila
 (modalidad del registro patronal, código postal del estado, clase de la fracción…) las revisan los disparadores al
 cargar (sql/11_reglas.sql) y fn_exigir_reglas() al final.
@@ -20,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import Carga, catalogo, encabezado, entero, ruta_zip, validar_parametros  # noqa: E402
 
 DOMICILIO = ['calle', 'numero_exterior', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
-# Tablas en orden de carga (llaves foráneas) con las columnas del modelo v18
+# Tablas en orden de carga (llaves foráneas) con las columnas que trae el zip
 TABLAS = [
     ('organo_desconcentrado', ['organo_id', 'tipo', 'nombre', 'nombre_director', 'telefono', 'estado', 'especialidad_principal']),
     ('tipo_unidad_medica', ['clave', 'nombre', 'nivel_atencion']),
@@ -42,9 +44,14 @@ TABLAS = [
 ]
 
 
+# Columnas del modelo que cambian respecto al zip: el estudio guarda su tipo en vez del área
+MODELO = {'estudio': ['estudio_id', 'tipo', 'nombre', 'preparacion']}
+
+
 def main():
     print(f'  zip: {os.path.basename(ruta_zip())}')
     c = Carga('csv_zip')
+    categoria = {}
     for tabla, columnas in TABLAS:
         recibidas = encabezado(tabla)
         if recibidas != columnas:
@@ -57,6 +64,14 @@ def main():
                 f['fraccion'] = f['fraccion'].zfill(3)
             if sin_cero:
                 print(f'  fracción con el cero inicial restaurado: {len(sin_cero)} registros patronales')
+        if tabla == 'area_medica':
+            categoria = {f['area_medica_id']: f['categoria'] for f in filas}
+        if tabla == 'estudio':
+            for f in filas:
+                f['tipo'] = categoria.get(f['area_medica_id'])
+                if f['tipo'] not in ('laboratorio', 'gabinete'):
+                    raise SystemExit(f"✗ el estudio «{f['nombre']}» es de un área que no es de laboratorio ni de gabinete")
+            columnas = MODELO['estudio']
         if tabla == 'parametro':
             validar_parametros([dict(p, edad_min=entero(p['edad_min']), edad_max=entero(p['edad_max'])) for p in filas])
         c.tabla(tabla, columnas, [[f[k] for k in columnas] for f in filas])

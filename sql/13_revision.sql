@@ -413,9 +413,6 @@ SELECT 'Receta surtida sin piezas entregadas, o no surtida con piezas', count(*)
   FROM receta r
  WHERE (r.fecha_surtido IS NOT NULL) <> EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_folio = r.folio AND d.cantidad_surtida > 0)
 UNION ALL
-SELECT 'Estudio de un área que no es de laboratorio ni de gabinete', count(*)
-  FROM v_estudio WHERE tipo NOT IN ('laboratorio', 'gabinete')
-UNION ALL
 SELECT 'Estudio realizado o liberado por quien no puede', count(*)
   FROM detalle_solicitud d
  WHERE d.empleado_realiza_matricula NOT IN (SELECT matricula FROM tecnico)

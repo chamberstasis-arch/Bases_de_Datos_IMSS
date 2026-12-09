@@ -161,3 +161,24 @@ también otros valores ficticios (correos, fechas), todos dentro de las reglas.
 Pendiente (la base del millón, que puede cambiar): `sql/22_carga_masiva.sql` y `datos/csv_masiva.sha256` siguen
 como venían de `main`, sin la columna `cita_id`. Mientras no se regeneren, `python3 montar_completa.py` falla; la
 base pequeña funciona. Se regeneran con `python3 construir.py --temporal --carga masiva --actualizar-huella`.
+
+### 2.4 El estudio guarda su tipo, no un área (rama `propuesta-cita-estudios`, sin commit)
+
+Respuesta a «este no va aquí» (§ 2.1). La conexión `estudio → area_medica` solo servía para saber si el estudio es de
+laboratorio o de gabinete; daba a entender que el estudio pertenece a un área, y no es así.
+
+| Dónde | Cambio |
+|---|---|
+| `sql/07_laboratorio.sql` | Se quita `estudio.area_medica_id` (y su índice); vuelve `estudio.tipo` con `CHECK (tipo IN ('laboratorio', 'gabinete'))` |
+| `sql/11_reglas.sql` | Se quita el disparador de `estudio` (lo cubre el `CHECK`); `detalle_solicitud` toma el tipo de la columna |
+| `sql/12_vistas.sql` | `v_estudio` ya no une con el área (se conserva para las consultas) |
+| `sql/13_revision.sql` | Se quita la regla «Estudio de un área que no es de laboratorio ni de gabinete»: 112 en total |
+| `datos/preparar_datos_zip.py` | El zip trae el área del estudio; al pasarlo a `datos/csv_zip/estudio.csv` se guarda la categoría de esa área como tipo |
+| `sql/31_pruebas_reglas.sql` | 4 pruebas: tipo inválido; el mismo estudio en otra área de laboratorio (Microbiología); gabinete en una cita de laboratorio; la revisión detecta un estudio agendado en una cita de otro tipo |
+| Diagrama | Sin la llave `estudio → area_medica` ni su circuito: 263 columnas, 47 llaves, 12 circuitos |
+
+El área que **pide** el estudio sale de la cita de la solicitud, y la que lo **realiza**, de su cita de realización.
+El generador sigue leyendo el área habitual de cada estudio del zip para agendar la cita, así que los datos ficticios
+no cambian. Construido en un servidor desechable con la base pequeña: coincide con el diagrama, la verificación da 0
+y pasan **156 de 156** pruebas. La base del millón no se toca: este cambio no altera sus datos (el catálogo se carga
+con `sql/20_carga_datos_zip.sql`, igual en las dos).

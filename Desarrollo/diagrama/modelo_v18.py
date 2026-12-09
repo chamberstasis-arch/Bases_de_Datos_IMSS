@@ -408,11 +408,13 @@ tabla('detalle_receta', 'farmacia', 'Un medicamento recetado y cuánto se surti�
 # ---- Laboratorio y gabinete
 tabla('estudio', 'laboratorio', 'Estudio de laboratorio o gabinete que se puede pedir', [
     ('estudio_id', 'SERIAL', 'PK', ''),
-    ('area_medica_id', 'INTEGER', 'FK:area_medica NN', 'laboratorio o gabinete'),
+    ('tipo', 'VARCHAR(12)', 'NN NUEVO', 'laboratorio o gabinete'),
     ('nombre', 'VARCHAR(120)', 'NN UQ', ''),
     ('preparacion', 'TEXT', 'NUEVO', 'qué hace el paciente antes (ayuno…); antes «indicaciones»'),
-], [], ['Se quita `tipo`: es la categoría de su área (74 de 74).',
-        '`indicaciones` se renombra `preparacion`: en `egreso` «indicaciones» son órdenes médicas.'])
+], ["tipo IN ('laboratorio', 'gabinete')"],
+   ['Vuelve `tipo` y se quita `area_medica_id` (reunión del 8 de diciembre): el estudio no es de un área. El área que '
+    'lo pide sale de la cita de la solicitud, y la que lo realiza, de su cita de realización.',
+    '`indicaciones` se renombra `preparacion`: en `egreso` «indicaciones» son órdenes médicas.'])
 
 tabla('parametro', 'laboratorio', 'Valor que se mide y su rango de referencia', [
     ('parametro_id', 'SERIAL', 'PK', ''),
@@ -578,6 +580,9 @@ CAMBIAN_V18 = {
                           'Referencia a la solicitud por su folio y al personal por su matrícula. Nueva `cita_id` '
                           '(reunión del 8 de diciembre): la cita de laboratorio o gabinete en que se realiza el '
                           'estudio, o la misma urgencia que lo pidió.'),
+    'estudio': ({'tipo'}, 'Vuelve `tipo` (laboratorio o gabinete) y se quita `area_medica_id` (reunión del 8 de '
+                'diciembre): el área que pide sale de la cita de la solicitud, y la que realiza, de la cita de '
+                'realización.'),
     'derechohabiente': ({'tipo_registro'}, '`tipo_registro` (asegurado o beneficiario) dice de qué tipo es cada '
                         'registro y reemplaza el índice sobre el final del agregado médico: UNIQUE (curp, '
                         'tipo_registro). El agregado médico vive solo aquí: en un registro de beneficiario, el NSS y el '
@@ -1035,8 +1040,6 @@ CIRCUITOS_JUSTIFICADOS = [  # (tablas del circuito, por qué se conserva)
     ('medico_trata → empleado ← cita ← ingreso', 'Médicos del internamiento contra el de la cita (distintos en 637 de 704).'),
     ('asigna → cama → area_unidad ← cita ← ingreso', 'Dónde está la cama contra dónde se originó el ingreso.'),
     ('adscripcion → consultorio → area_unidad ← cita → derechohabiente', 'Consultorio asignado contra dónde se atendió.'),
-    ('detalle_solicitud → estudio → area_medica ← area_unidad ← cita ← solicitud_estudio',
-     'Catálogo de estudios contra el lugar de la atención.'),
     ('afiliacion → registro_patronal → subdelegacion → organo_desconcentrado ← unidad_medica ← area_unidad ← cita '
      '→ derechohabiente', 'Trámite (dónde cotiza) contra atención (dónde se atiende).'),
 ]

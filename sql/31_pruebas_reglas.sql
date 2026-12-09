@@ -713,6 +713,34 @@ PERFORM pg_temp.revision_detecta('Continuación voluntaria (40) sin 52 semanas c
   $q$UPDATE afiliacion SET fecha_alta = fecha_alta - 4000
       WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '40')$q$);
 
+-- ---- El estudio guarda su tipo, no un área: el área que lo realiza sale de su cita (reunión del 8 de diciembre)
+PERFORM pg_temp.debe_fallar('Estudio con un tipo que no es laboratorio ni gabinete',
+  $q$UPDATE estudio SET tipo = 'farmacia' WHERE estudio_id = (SELECT min(estudio_id) FROM estudio)$q$);
+PERFORM pg_temp.debe_aceptar('El mismo estudio de laboratorio se realiza en otra área de laboratorio (Microbiología Clínica)',
+  $q$UPDATE cita c SET area_unidad_id = (SELECT x.area_unidad_id FROM area_unidad x JOIN area_medica m USING (area_medica_id)
+                                          WHERE x.unidad_medica_id = a.unidad_medica_id AND m.nombre = 'Microbiología Clínica')
+      FROM area_unidad a
+     WHERE a.area_unidad_id = c.area_unidad_id
+       AND c.cita_id = (SELECT min(r.cita_id) FROM cita r JOIN area_unidad y USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+                         WHERE m.nombre = 'Laboratorio Clínico'
+                           AND EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.cita_id = r.cita_id)
+                           AND EXISTS (SELECT 1 FROM area_unidad z JOIN area_medica w USING (area_medica_id)
+                                        WHERE z.unidad_medica_id = y.unidad_medica_id AND w.nombre = 'Microbiología Clínica'))$q$);
+PERFORM pg_temp.debe_fallar('Estudio de gabinete en una cita de laboratorio',
+  $q$UPDATE detalle_solicitud d
+        SET estudio_id = (SELECT min(estudio_id) FROM estudio WHERE tipo = 'gabinete'
+                           AND estudio_id NOT IN (SELECT x.estudio_id FROM detalle_solicitud x
+                                                   WHERE x.solicitud_estudio_folio = d.solicitud_estudio_folio)),
+            interpretacion = CASE WHEN d.fecha_hora_liberacion IS NULL THEN NULL ELSE 'PRUEBA' END
+      WHERE d.detalle_solicitud_id = (SELECT min(x.detalle_solicitud_id) FROM detalle_solicitud x JOIN v_cita c ON c.cita_id = x.cita_id
+                                       JOIN area_unidad a ON a.area_unidad_id = c.area_unidad_id
+                                       JOIN area_medica m ON m.area_medica_id = a.area_medica_id
+                                      WHERE m.nombre = 'Laboratorio Clínico')$q$);
+PERFORM pg_temp.debe_detectar('Estudio agendado en una cita que no es de su tipo (laboratorio o gabinete) ni la que lo pidió',
+  $q$UPDATE estudio SET tipo = 'gabinete'
+      WHERE estudio_id = (SELECT min(d.estudio_id) FROM detalle_solicitud d JOIN v_cita c ON c.cita_id = d.cita_id
+                           JOIN estudio e ON e.estudio_id = d.estudio_id WHERE c.tipo = 'estudio' AND e.tipo = 'laboratorio')$q$);
+
 -- ---- La cita en que se realiza un estudio (detalle_solicitud.cita_id; reunión del 8 de diciembre)
 PERFORM pg_temp.debe_aceptar('Cita de laboratorio o gabinete atendida sin médico (y sin nota médica)',
   $q$INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus)

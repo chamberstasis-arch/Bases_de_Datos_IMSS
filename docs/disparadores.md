@@ -200,7 +200,6 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `unidad_medica` | V | código postal de su estado | Código postal que no corresponde al estado del domicilio… |
 | `patron` | V | código postal de su estado; un cambio de razón social o RFC no deja registros de una modalidad que el patrón ya no puede tener | Código postal que no corresponde…; Registro patronal de una modalidad que no corresponde a su patrón… |
 | `cama` | V | solo en áreas que admiten camas | Cama en un área que no admite camas |
-| `estudio` | V | su área es de laboratorio o de gabinete | Estudio de un área que no es de laboratorio ni de gabinete |
 | `derechohabiente` | V | código postal de su estado; agregado médico acorde al sexo, al año de nacimiento y al tipo de registro (tipo de asegurado o parentesco); el tipo de registro no cambia; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros, uno de cada tipo: lo exige `uq_derechohabiente_curp_tipo_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
 | | A | al darse de alta, abre su expediente (uno por registro); al registrarse su defunción, cierra lo que seguía abierto (ver §1); un cambio de nombre, sexo, nacimiento, tipo de sangre o defunción se copia al otro registro de la persona | Abre (1:1); Persona fallecida…; Registros de la misma persona… |
 | `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción; el titular es un registro de asegurado | Califica; Beneficiario sin baja de un titular cuya modalidad no admite…; Titular que no es un registro de asegurado |
@@ -284,10 +283,10 @@ cambiar con el paso del tiempo.
 
 | Tipo | Casos | Qué comprueba |
 |---|---|---|
-| `debe_fallar` | 97 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
-| `debe_aceptar` | 3 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota) |
+| `debe_fallar` | 99 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_aceptar` | 4 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota; un estudio de laboratorio hecho en Microbiología Clínica) |
 | `debe_cumplir` | 11 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
-| `debe_detectar` | 10 | lo que el disparador no ve lo encuentra la revisión en bloque |
+| `debe_detectar` | 11 | lo que el disparador no ve lo encuentra la revisión en bloque |
 | `debe_detectar_clinica` | 16 | las reglas clínicas de `datos/reglas` |
 | `revision_detecta` | 11 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

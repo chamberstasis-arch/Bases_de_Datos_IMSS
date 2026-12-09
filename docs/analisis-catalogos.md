@@ -14,8 +14,8 @@ formatos de la sección 1.
 | Filas del zip cargadas | 31,124 de 31,124 |
 | Archivos CSV con BOM (UTF-8) | 14 de 14 |
 | Columnas con ceros iniciales perdidos | 1 (en 1 tablas) |
-| Columnas del zip que no se cargan en su tabla | 0 |
-| Columnas del modelo que el CSV no trae | 0 |
+| Columnas del zip que no se cargan en su tabla | 1 |
+| Columnas del modelo que el CSV no trae | 1: estudio.tipo |
 
 ## 1. Formatos que se restauran
 
@@ -28,7 +28,9 @@ sin BOM y solo completa los ceros iniciales que se perdieron (no cuentan como ca
 
 ## 2. Columnas del zip que no se cargan en su tabla
 
-Ninguna.
+| Tabla | Columna del zip |
+|---|---|
+| estudio | area_medica_id |
 
 ## 3. Perfil por columna (lo cargado)
 
@@ -99,7 +101,7 @@ llaves foráneas y disparadores.
 | unidad_medica | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
 | unidad_medica | telefono | varchar(15) |  | 68 | 1337 | 10 / 15 |
 | estudio | estudio_id | integer | sí | 0 | 74 | 2 |
-| estudio | area_medica_id | integer | sí | 0 | 8 | 2 |
+| estudio | tipo | varchar(12) | sí | 0 | 2 | 11 / 12 |
 | estudio | nombre | varchar(120) | sí | 0 | 74 | 62 / 120 |
 | estudio | preparacion | text |  | 0 | 74 | 211 |
 | subdelegacion | subdelegacion_id | integer | sí | 0 | 134 | 3 |

@@ -53,6 +53,25 @@ Debe responder `5000`.
 
 **4. Conéctate con tu cliente.** Usa los datos de la sección siguiente.
 
+**5. (Opcional) Monta la base completa, con el millón de derechohabientes.** Por omisión el servidor trae la base
+pequeña (5,000). Para la completa (unos 39.6 millones de filas), con Docker abierto:
+
+```
+python3 montar_completa.py
+```
+
+- Usa el zip de catálogos del repositorio (`Catalogos_BD_IMSS_v18-*.zip`, en la raíz): no hay que descargar nada más.
+- Tarda unos 20 minutos y necesita unos 15 GB libres. Para ver el avance, en otra terminal: `docker compose logs -f bd`.
+- No pregunta nada: **reemplaza la base actual**. Lo que hayas capturado a mano se pierde; respáldalo antes con
+  `pg_dump` (ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente)).
+- La carga cumple las mismas reglas que la pequeña. Antes de confirmar exige todas las validaciones (modalidad del
+  registro patronal, puesto, seguro facultativo, continuación voluntaria…). También comprueba que se use todo dato de
+  catálogo que se puede usar. Si algo no cumple, no guarda nada.
+
+Comprueba que quedó cargada: el mismo comando del paso 3 debe responder `1000000`. Sin Docker:
+`python3 montar_completa.py --sin-docker` (agrega `--host`, `--puerto` y `--usuario` si hace falta). Para volver a la
+pequeña: `docker compose down -v` y luego `docker compose up -d --build --wait`.
+
 ## Conectarse desde un cliente
 
 Cualquier cliente de PostgreSQL pide los mismos datos:

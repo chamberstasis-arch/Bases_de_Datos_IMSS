@@ -1,7 +1,7 @@
 # A la imagen solo entra lo que necesita construir.py: nada de .git, documentos, archivos privados ni .env.
 *
 !construir.py
-!modelo/IMSS_relacional_v17.drawio
+!modelo/IMSS_relacional_v18.drawio
 !Catalogos_BD_IMSS_v15*.zip
 !datos/
 !sql/

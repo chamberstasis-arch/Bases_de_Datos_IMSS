@@ -1,17 +1,32 @@
-# Arquitectura de la BD — relacional v17
+# Arquitectura de la BD — relacional v18
 
-Fuente que manda: [`modelo/IMSS_relacional_v17.drawio`](../modelo/IMSS_relacional_v17.drawio), páginas «Relacional
-v17» y «Constraints y checks v17». Lo genera `Desarrollo/diagrama/modelo_v17.py`, y los cambios respecto a v16 están
-en `Desarrollo/05_guia_relacional_v17.md`. Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
+Fuente que manda: [`modelo/IMSS_relacional_v18.drawio`](../modelo/IMSS_relacional_v18.drawio), páginas «Relacional
+v18» y «Constraints y checks v18». Lo genera `Desarrollo/diagrama/modelo_v18.py`, y los cambios respecto a v17 están
+en `Desarrollo/06_guia_relacional_v18.md`. Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
 
 ## 1. Resumen
 
-**36 tablas, 266 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 260 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
-El diagrama v17 no trae el E-R. El de v15 sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y no está
+El diagrama v18 no trae el E-R. El de v15 sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y no está
 actualizado.
+
+### Cambios de v18
+
+Seis tablas usan su propio código como llave primaria y ya no tienen ID numérico:
+
+| Tabla | Antes (v17) | Ahora | La referencian con |
+|---|---|---|---|
+| `tipo_unidad_medica` | `tipo_unidad_medica_id` | `clave` | `tipo_unidad_medica_clave` |
+| `modalidad` | `modalidad_id` | `clave` | `modalidad_clave` |
+| `empleado` | `empleado_id` | `matricula` | `empleado_matricula`, `empleado_realiza_matricula`, `empleado_libera_matricula` |
+| `receta` | `receta_id` | `folio` | `receta_folio` |
+| `solicitud_estudio` | `solicitud_estudio_id` | `folio` | `solicitud_estudio_folio` |
+| `incapacidad` | `incapacidad_id` | `serie_folio` | ninguna tabla |
+
+Sin `ON UPDATE CASCADE`: un código que ya se usa en otra tabla no se puede corregir.
 
 ### Cambios de v17
 
@@ -21,7 +36,7 @@ actualizado.
 | Turno del empleado | no estaba | `empleado.turno` con `CHECK` (matutino, vespertino, nocturno). El del derechohabiente sigue en `adscripcion.turno` (matutino, vespertino) |
 | Urgencia | tabla `urgencia` (subtipo de cita) | `cita.fecha_hora_egreso_urgencias` y `cita.destino_urgencias`, opcionales; `triage.cita_id` apunta a `cita` |
 | Estatus de la solicitud de estudios | `solicitud_estudio.estatus`, que recalculaba un disparador | `solicitud_estudio.fecha_hora_cancelacion`; el estatus se calcula en `v_solicitud_estudio` |
-| CURP | `UNIQUE`: una fila por persona | `NOT NULL` y `CHECK`, sin `UNIQUE`: una persona puede tener dos registros (asegurado y beneficiario), cada uno con su expediente; el índice `uq_derechohabiente_curp_registro` impide un tercero |
+| CURP | `UNIQUE`: una fila por persona | `NOT NULL` y `CHECK`, sin `UNIQUE`: una persona puede tener dos registros (asegurado y beneficiario), cada uno con su expediente; `UNIQUE (curp, tipo_registro)` impide un tercero |
 | Identificación en la incapacidad | `documento_identificacion`, `numero_identificacion` | se quitan: no son responsabilidad del certificado |
 | Restricciones en el diagrama | la página 1 solo mostraba NN y UQ | también CK, U1/U2… (UNIQUE de varias columnas), UQ* (parcial o con expresión) y EX; `verificar_modelo.py` las compara con la base |
 
@@ -163,4 +178,4 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 | Quién libera y realiza estudios | laboratorista, técnico radiólogo o químico |
 | Series de incapacidad | no se liga la subsecuente con su inicial: se reconocen por persona, ramo y fechas |
 | Urgencia dentro de `cita` (v17) | egreso y destino como columnas opcionales de `cita`; por confirmar con el profesor |
-| E-R | falta actualizarlo a v17 |
+| E-R | falta actualizarlo a v18 |

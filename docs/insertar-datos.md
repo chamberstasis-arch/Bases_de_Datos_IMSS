@@ -8,8 +8,10 @@ el [esquema relacional](esquema-relacional.md).
 
 ## 0. Antes de empezar
 
-- **No escribas los `*_id`.** Las llaves son `SERIAL`: la base pone el número. Para usar después la fila recién
-  creada, búscala por un dato propio, como la CURP o el folio. Así lo hacen todos los ejemplos.
+- **No escribas los `*_id`.** Esas llaves son `SERIAL`: la base pone el número. Para usar después la fila recién
+  creada, búscala por un dato propio, como la CURP. Así lo hacen todos los ejemplos.
+- **Seis llaves son un código que sí escribes tú:** `empleado.matricula`, `modalidad.clave`,
+  `tipo_unidad_medica.clave`, `receta.folio`, `solicitud_estudio.folio` e `incapacidad.serie_folio`.
 - **La base completa sola lo que el negocio exige siempre.** No lo insertes tú:
 
   | Al hacer… | La base crea o cambia… |
@@ -38,9 +40,9 @@ el [esquema relacional](esquema-relacional.md).
 Los ejemplos siguen a una persona inventada, con CURP `PELJ900101HDFRPN09`, que vive en la Ciudad de México.
 Ejecútalos en orden.
 
-## 1. Encontrar los IDs que piden las inserciones
+## 1. Encontrar las llaves que piden las inserciones
 
-Algunas columnas piden el ID de un catálogo. Estas consultas lo encuentran; cambia los valores marcados con
+Algunas columnas piden la llave de un catálogo o de un empleado. Estas consultas lo encuentran; cambia los valores marcados con
 `← cámbialo`.
 
 ```sql
@@ -54,13 +56,13 @@ SELECT k.consultorio_id, u.nombre AS unidad, k.numero
    AND EXISTS (SELECT 1 FROM empleado e WHERE e.consultorio_id = k.consultorio_id AND e.puesto = 'medico')
  ORDER BY 1;
 
--- Los médicos de un consultorio, con su turno (el de mayor ID es el titular más reciente de la plaza)
-SELECT empleado_id, nombres, primer_apellido, turno
-  FROM empleado WHERE consultorio_id = 25 AND puesto = 'medico' ORDER BY turno, empleado_id DESC;   -- ← cámbialo
+-- Los médicos de un consultorio, con su turno (el de mayor matrícula es el titular más reciente de la plaza)
+SELECT matricula, nombres, primer_apellido, turno
+  FROM empleado WHERE consultorio_id = 25 AND puesto = 'medico' ORDER BY turno, matricula DESC;   -- ← cámbialo
 
 -- Un registro patronal vigente y la modalidad 10 (trabajador permanente de la ciudad)
 SELECT registro_patronal_id, numero_registro FROM registro_patronal WHERE estatus = 'vigente' ORDER BY 1 LIMIT 5;
-SELECT modalidad_id, clave, descripcion FROM modalidad ORDER BY clave;
+SELECT clave, descripcion FROM modalidad ORDER BY clave;
 
 -- Áreas de una unidad (urgencias, especialidades, laboratorio…) y su categoría
 SELECT a.area_unidad_id, m.nombre, m.categoria
@@ -68,8 +70,8 @@ SELECT a.area_unidad_id, m.nombre, m.categoria
  WHERE a.unidad_medica_id = 186 ORDER BY m.categoria, m.nombre;                    -- ← cámbialo
 
 -- Personal de una unidad por puesto, con su consultorio, área y turno
-SELECT empleado_id, puesto, turno, consultorio_id, area_unidad_id
-  FROM v_empleado WHERE unidad_medica_id = 186 ORDER BY puesto, empleado_id;     -- ← cámbialo
+SELECT matricula, puesto, turno, consultorio_id, area_unidad_id
+  FROM v_empleado WHERE unidad_medica_id = 186 ORDER BY puesto, matricula;     -- ← cámbialo
 
 -- Medicamentos, estudios y camas libres
 SELECT medicamento_id, nombre, presentacion FROM medicamento WHERE nombre ILIKE '%paracetamol%';
@@ -89,18 +91,18 @@ Una persona nueva necesita tres cosas:
 ```sql
 BEGIN;
 
-INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo,
-                             fecha_nacimiento, lugar_nacimiento, fecha_alta, tipo_sangre,
+INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido,
+                             sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, tipo_sangre,
                              calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado,
                              telefono, correo_electronico)
-VALUES ('12345678901', '1M1990OR', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'López', 'H',
+VALUES ('12345678901', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'López', 'H',
         '1990-01-01', 'Ciudad de México', CURRENT_DATE, 'O+',
         'Av. Reforma', '10', 'Juárez', '06600', 'Ciudad de México', 'Cuauhtémoc', 'Ciudad de México',
         '5512345678', 'juan.perez@example.com');
 -- automático: se abre su expediente
 
-INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta)
-SELECT d.derechohabiente_id, 1, (SELECT modalidad_id FROM modalidad WHERE clave = '10'),   -- ← registro patronal
+INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta)
+SELECT d.derechohabiente_id, 1, '10',                                              -- ← registro patronal y modalidad
        'Auxiliar administrativo', CURRENT_DATE
   FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
 
@@ -117,7 +119,8 @@ Lo que debe cumplirse:
 |---|---|
 | `curp` | formato oficial. Una persona puede tener hasta dos registros, uno como asegurado y otro como beneficiario (ver §3) |
 | `nss` | 11 dígitos. Quien cotiza tiene el suyo; un beneficiario lleva el de su titular |
-| `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un beneficiario va su parentesco: `CONY`, `HIJO`… Ejemplo: `1M1990OR` |
+| `tipo_registro` | `asegurado` (quien cotiza, con su NSS) o `beneficiario` (familiar, con el NSS de su titular). No cambia después del alta |
+| `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un registro de beneficiario va su parentesco: `CONY`, `HIJO`…, y se recalcula solo (§3). Ejemplo: `1M1990OR` |
 | `sexo` | `H` o `M` |
 | `codigo_postal` | 5 dígitos, del estado del domicilio (la Ciudad de México va de 01 a 16) |
 | `telefono` | 10 dígitos |
@@ -132,16 +135,18 @@ El familiar también es un `derechohabiente`, con el NSS de su titular. Además 
 ```sql
 BEGIN;
 
-INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo,
-                             fecha_nacimiento, fecha_alta, calle, numero_exterior, colonia, codigo_postal,
+INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido,
+                             sexo, fecha_nacimiento, fecha_alta, calle, numero_exterior, colonia, codigo_postal,
                              municipio, estado)
-VALUES ('12345678901', '2F1992CONY', 'GAMA920315MDFRRN04', 'Ana', 'García', 'Martínez', 'M',
+VALUES ('12345678901', '2F1992CONY', 'beneficiario', 'GAMA920315MDFRRN04', 'Ana', 'García', 'Martínez', 'M',
         '1992-03-15', CURRENT_DATE, 'Av. Reforma', '10', 'Juárez', '06600', 'Cuauhtémoc', 'Ciudad de México');
 
-INSERT INTO beneficiario (titular_id, familiar_id, parentesco)
+INSERT INTO beneficiario (titular_id, familiar_id, parentesco)                     -- fecha_alta: hoy, si se omite
 SELECT t.derechohabiente_id, f.derechohabiente_id, 'CONY'
   FROM derechohabiente t, derechohabiente f
- WHERE t.curp = 'PELJ900101HDFRPN09' AND f.curp = 'GAMA920315MDFRRN04';
+ WHERE t.curp = 'PELJ900101HDFRPN09' AND t.tipo_registro = 'asegurado'
+   AND f.curp = 'GAMA920315MDFRRN04' AND f.tipo_registro = 'beneficiario';
+-- automático: el registro de beneficiario de Ana toma el NSS del titular y su agregado se recalcula
 
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
 SELECT derechohabiente_id, 25, 'matutino', CURRENT_DATE FROM derechohabiente WHERE curp = 'GAMA920315MDFRRN04';
@@ -159,13 +164,20 @@ COMMIT;
 Los hijos deben ser al menos 12 años menores que el titular. Primero va la afiliación del titular, porque se revisa
 que su modalidad admita beneficiarios.
 
+**Historial y agregado médico.** `beneficiario` guarda un registro por alta: al cambiar de titular o de parentesco
+(un `HIJO` que cumple 16 y pasa a `HEST`), se da de baja el registro vigente (`fecha_baja`) y se inserta uno nuevo.
+La misma pareja de titular y familiar puede repetirse, pero solo una vez sin baja. El agregado médico vive solo en
+`derechohabiente`: cada registro nuevo recalcula, en el registro de beneficiario del familiar, el NSS (el del
+titular) y el agregado (primer número libre en ese NSS, sexo, año de nacimiento y parentesco) con el registro de
+fecha de alta más reciente. El agregado anterior no se guarda: el historial es el de `beneficiario`.
+
 **Si el familiar ya es asegurado.** Una persona puede tener dos registros: el suyo como asegurado y otro como
 beneficiario, con el NSS de su titular y su parentesco en el agregado médico. Cada registro tiene su expediente.
 - El segundo registro lleva los mismos datos personales que el primero; si no, se rechaza.
 - Una corrección posterior en uno se copia sola al otro.
 - No se permite un tercer registro.
-- Con dos registros, la CURP ya no basta para encontrar uno: agrega el agregado médico, por ejemplo
-  `WHERE curp = '…' AND agregado_medico LIKE '%CONY'`.
+- Con dos registros, la CURP ya no basta para encontrar uno: agrega el tipo de registro, por ejemplo
+  `WHERE curp = '…' AND tipo_registro = 'beneficiario'`.
 
 ## 4. Cita de medicina familiar
 
@@ -174,11 +186,11 @@ beneficiario, con el NSS de su titular y su parentesco en el agregado médico. C
 El médico es el del consultorio y turno de la adscripción del paciente.
 
 ```sql
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
 SELECT a.derechohabiente_id, k.area_unidad_id,
-       (SELECT m.empleado_id FROM empleado m
+       (SELECT m.matricula FROM empleado m
          WHERE m.consultorio_id = a.consultorio_id AND m.turno = a.turno AND m.puesto = 'medico'
-         ORDER BY m.empleado_id DESC LIMIT 1),
+         ORDER BY m.matricula DESC LIMIT 1),
        TIMESTAMP '2026-12-15 09:00', 'Tos y fiebre', 'programada'                 -- ← cámbialo
   FROM adscripcion a
   JOIN consultorio k USING (consultorio_id)
@@ -241,8 +253,8 @@ UPDATE cita SET estatus = 'cancelada' WHERE cita_id = 123;                      
 ### Una nota adicional (por ejemplo, de interconsulta)
 
 ```sql
-INSERT INTO nota_medica (cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
-VALUES (123, 456, 'evolucion', LOCALTIMESTAMP(0), '…', 'J00 Rinofaringitis aguda');   -- ← cita y médico
+INSERT INTO nota_medica (cita_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico)
+VALUES (123, 'F0000456', 'evolucion', LOCALTIMESTAMP(0), '…', 'J00 Rinofaringitis aguda');   -- ← cita y médico
 -- expediente_id se toma solo del paciente de la cita
 ```
 
@@ -254,8 +266,8 @@ Es igual a la §4, pero en un área de especialidad de un hospital del estado de
 unidad.
 
 ```sql
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
-SELECT d.derechohabiente_id, 812, 4321, TIMESTAMP '2026-12-20 10:00', 'Dolor de rodilla', 'programada'
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
+SELECT d.derechohabiente_id, 812, 'F0004321', TIMESTAMP '2026-12-20 10:00', 'Dolor de rodilla', 'programada'
   FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';                   -- ← área y médico de §1
 ```
 
@@ -271,15 +283,14 @@ INSERT INTO receta (cita_id, folio, fecha_expedicion)
 SELECT max(c.cita_id), 'R-000123', LOCALTIMESTAMP(0)                               -- folio único
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
 
-INSERT INTO detalle_receta (receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
-SELECT r.receta_id, 1, '500 mg', 'cada 8 horas', 3, 1, 0                         -- ← medicamento de §1
-  FROM receta r WHERE r.folio = 'R-000123';
+INSERT INTO detalle_receta (receta_folio, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
+VALUES ('R-000123', 1, '500 mg', 'cada 8 horas', 3, 1, 0);                       -- ← medicamento de §1
 
 COMMIT;
 
 -- En farmacia: al surtir piezas, la receta queda surtida (automático)
 UPDATE detalle_receta SET cantidad_surtida = cantidad
- WHERE receta_id = (SELECT receta_id FROM receta WHERE folio = 'R-000123');
+ WHERE receta_folio = 'R-000123';
 ```
 
 `cantidad_surtida` va de 0 a `cantidad`, y un medicamento no se repite en la misma receta.
@@ -295,8 +306,8 @@ SELECT max(c.cita_id), 'S-000123', CURRENT_DATE, 'J00 Rinofaringitis aguda'
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
 
 -- Los estudios pedidos (al menos uno; ninguno se repite)
-INSERT INTO detalle_solicitud (solicitud_estudio_id, estudio_id)
-SELECT s.solicitud_estudio_id, 10 FROM solicitud_estudio s WHERE s.folio = 'S-000123';   -- ← estudio de §1
+INSERT INTO detalle_solicitud (solicitud_estudio_folio, estudio_id)
+VALUES ('S-000123', 10);                                                          -- ← estudio de §1
 
 COMMIT;
 ```
@@ -311,16 +322,16 @@ Lo realizan y liberan un laboratorista, un técnico radiólogo o un químico, lo
 
 ```sql
 -- Realizar. Automático: si la solicitud no estaba admitida, se admite a esa hora
-UPDATE detalle_solicitud SET empleado_realiza_id = 789, fecha_hora_realizacion = LOCALTIMESTAMP(0),   -- ← técnico
+UPDATE detalle_solicitud SET empleado_realiza_matricula = 'F0000789', fecha_hora_realizacion = LOCALTIMESTAMP(0),   -- ← técnico
                              metodo = 'Espectrofotometría'
- WHERE solicitud_estudio_id = (SELECT solicitud_estudio_id FROM solicitud_estudio WHERE folio = 'S-000123');
+ WHERE solicitud_estudio_folio = 'S-000123';
 
 -- Resultados de laboratorio: un renglón por cada parámetro del estudio que corresponda al sexo y a la edad del
 -- paciente (aquí solo la hemoglobina; repite con los demás parámetros antes de liberar)
 INSERT INTO resultado (detalle_solicitud_id, parametro_id, valor_numerico)
 SELECT ds.detalle_solicitud_id, p.parametro_id, 14.2                               -- ← valor
   FROM detalle_solicitud ds
-  JOIN solicitud_estudio s USING (solicitud_estudio_id)
+  JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
   JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)
   JOIN detalle_estudio de ON de.estudio_id = ds.estudio_id
   JOIN parametro p ON p.parametro_id = de.parametro_id
@@ -328,9 +339,9 @@ SELECT ds.detalle_solicitud_id, p.parametro_id, 14.2                            
    AND fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden);
 
 -- Liberar y entregar
-UPDATE detalle_solicitud SET empleado_libera_id = 790, fecha_hora_liberacion = LOCALTIMESTAMP(0),   -- ← técnico
+UPDATE detalle_solicitud SET empleado_libera_matricula = 'F0000790', fecha_hora_liberacion = LOCALTIMESTAMP(0),   -- ← técnico
                              fecha_hora_entrega = LOCALTIMESTAMP(0)
- WHERE solicitud_estudio_id = (SELECT solicitud_estudio_id FROM solicitud_estudio WHERE folio = 'S-000123');
+ WHERE solicitud_estudio_folio = 'S-000123';
 ```
 
 - **Resultados completos.** Antes de liberar un estudio de laboratorio, registra todos sus parámetros. Para ver
@@ -338,7 +349,7 @@ UPDATE detalle_solicitud SET empleado_libera_id = 790, fecha_hora_liberacion = L
 
   ```sql
   SELECT p.parametro_id, p.nombre, p.unidad_medida
-    FROM detalle_solicitud ds JOIN solicitud_estudio s USING (solicitud_estudio_id)
+    FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
     JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)
     JOIN detalle_estudio de ON de.estudio_id = ds.estudio_id JOIN parametro p ON p.parametro_id = de.parametro_id
    WHERE s.folio = 'S-000123'
@@ -365,8 +376,8 @@ Una urgencia es una cita en un área de urgencias de un hospital. No se programa
 
 ```sql
 -- Llega el paciente. Automático: nota médica de tipo «inicial»
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
-SELECT d.derechohabiente_id, 700, 5555, date_trunc('minute', LOCALTIMESTAMP) - INTERVAL '2 hours',   -- ← área y médico
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
+SELECT d.derechohabiente_id, 700, 'F0005555', date_trunc('minute', LOCALTIMESTAMP) - INTERVAL '2 hours',   -- ← área y médico
        'Dolor torácico', 'en_atencion'
   FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
 
@@ -411,8 +422,8 @@ INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio)
 SELECT max(i.ingreso_id), 300, max(i.fecha_hora_ingreso)                          -- ← cama de §1
   FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
  WHERE d.curp = 'PELJ900101HDFRPN09';
-INSERT INTO medico_trata (ingreso_id, empleado_id, rol, fecha_hora_inicio)
-SELECT max(i.ingreso_id), 5555, 'tratante', max(i.fecha_hora_ingreso)            -- ← médico
+INSERT INTO medico_trata (ingreso_id, empleado_matricula, rol, fecha_hora_inicio)
+SELECT max(i.ingreso_id), 'F0005555', 'tratante', max(i.fecha_hora_ingreso)            -- ← médico
   FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
  WHERE d.curp = 'PELJ900101HDFRPN09';
 
@@ -516,5 +527,5 @@ de 2026). Si capturas una cita atendida posterior, la fecha de corte avanza. Ent
 | `violates check constraint "ck_cita_egreso_con_destino"` | `fecha_hora_egreso_urgencias` y `destino_urgencias` van juntos |
 | `violates check constraint "ck_solicitud_estudio_cancelacion"` | una solicitud admitida ya no se cancela |
 | `El agregado médico … no corresponde` | revisar sexo (`M`/`F`) y año de nacimiento en el agregado |
-| `violates unique constraint` | folio, NSS con agregado o número ya usados; o un segundo registro del mismo tipo para la misma CURP (`uq_derechohabiente_curp_registro`) |
+| `violates unique constraint` | folio, NSS con agregado o número ya usados; o un segundo registro del mismo tipo para la misma CURP (`uq_derechohabiente_curp_tipo_registro`) |
 | `La CURP … ya está registrada con otros datos personales` | el segundo registro de una persona debe traer su mismo nombre, sexo, nacimiento y tipo de sangre |

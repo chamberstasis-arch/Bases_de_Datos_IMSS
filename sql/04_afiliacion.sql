@@ -32,8 +32,7 @@ CREATE INDEX ix_registro_patronal_patron_id ON registro_patronal (patron_id);
 CREATE INDEX ix_registro_patronal_subdelegacion_id ON registro_patronal (subdelegacion_id);
 
 CREATE TABLE modalidad (
-    modalidad_id          SERIAL CONSTRAINT pk_modalidad PRIMARY KEY,
-    clave                 VARCHAR(5)  NOT NULL CONSTRAINT uq_modalidad_clave UNIQUE,
+    clave                 VARCHAR(5)  CONSTRAINT pk_modalidad PRIMARY KEY,
     regimen               VARCHAR(20) NOT NULL CONSTRAINT ck_modalidad_regimen CHECK (regimen IN ('obligatorio', 'voluntario')),
     descripcion           TEXT,
     permite_beneficiarios BOOLEAN     NOT NULL
@@ -44,7 +43,7 @@ CREATE TABLE afiliacion (
     afiliacion_id        SERIAL CONSTRAINT pk_afiliacion PRIMARY KEY,
     derechohabiente_id   INTEGER NOT NULL CONSTRAINT fk_afiliacion_derechohabiente REFERENCES derechohabiente,
     registro_patronal_id INTEGER NOT NULL CONSTRAINT fk_afiliacion_registro_patronal REFERENCES registro_patronal,
-    modalidad_id         INTEGER NOT NULL CONSTRAINT fk_afiliacion_modalidad REFERENCES modalidad,
+    modalidad_clave      VARCHAR(5) NOT NULL CONSTRAINT fk_afiliacion_modalidad REFERENCES modalidad,
     puesto_trabajo       VARCHAR(80),
     fecha_alta           DATE    NOT NULL,
     fecha_fin_vigencia   DATE,
@@ -56,4 +55,4 @@ COMMENT ON TABLE afiliacion IS '[ASOCIATIVA] {afiliacion} Relación laboral (o v
 CREATE UNIQUE INDEX uq_afiliacion_vigente ON afiliacion (derechohabiente_id, registro_patronal_id) WHERE fecha_baja IS NULL;
 CREATE INDEX ix_afiliacion_derechohabiente_id ON afiliacion (derechohabiente_id);
 CREATE INDEX ix_afiliacion_registro_patronal_id ON afiliacion (registro_patronal_id);
-CREATE INDEX ix_afiliacion_modalidad_id ON afiliacion (modalidad_id);
+CREATE INDEX ix_afiliacion_modalidad_clave ON afiliacion (modalidad_clave);

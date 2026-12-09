@@ -31,7 +31,7 @@ SELECT a.*,
 CREATE VIEW v_derechohabiente AS
 WITH cubre AS NOT MATERIALIZED (
          SELECT derechohabiente_id FROM afiliacion a
-          WHERE a.modalidad_id NOT IN (SELECT modalidad_id FROM modalidad WHERE clave = '40')
+          WHERE a.modalidad_clave <> '40'
             AND (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
             AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56)),
      con_derecho AS (
@@ -72,7 +72,7 @@ SELECT s.*, d.tipo_solicitud,
   CROSS JOIN LATERAL (SELECT string_agg(DISTINCT e.tipo, ', ') AS tipo_solicitud, count(*) AS n,
                              count(x.fecha_hora_realizacion) AS realizados, count(x.fecha_hora_entrega) AS entregados
                         FROM detalle_solicitud x JOIN v_estudio e USING (estudio_id)
-                       WHERE x.solicitud_estudio_id = s.solicitud_estudio_id) d;
+                       WHERE x.solicitud_estudio_folio = s.folio) d;
 
 -- ¿El renglón de un parámetro corresponde a una persona de ese sexo, nacida ese día, en esa fecha?
 CREATE FUNCTION fn_parametro_aplica(p_sexo char, p_edad_min smallint, p_edad_max smallint,
@@ -104,17 +104,17 @@ SELECT c.*, EXISTS (SELECT 1 FROM asigna a WHERE a.cama_id = c.cama_id AND a.fec
   FROM cama c;
 
 CREATE VIEW v_incapacidad AS
-SELECT i.*, c.derechohabiente_id, c.empleado_id AS empleado_autoriza_id
+SELECT i.*, c.derechohabiente_id, c.empleado_matricula AS empleado_autoriza_matricula
   FROM incapacidad i
   JOIN cita c USING (cita_id);
 
 -- Una pensión (modalidad PE) no es un empleo, ni la continuación voluntaria (40)
 CREATE VIEW v_incapacidad_empleo AS
-SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_id
+SELECT i.serie_folio, a.afiliacion_id, a.registro_patronal_id, a.modalidad_clave
   FROM incapacidad i
   JOIN cita c USING (cita_id)
   JOIN afiliacion a ON a.derechohabiente_id = c.derechohabiente_id
-  JOIN modalidad m ON m.modalidad_id = a.modalidad_id
+  JOIN modalidad m ON m.clave = a.modalidad_clave
  WHERE m.clave NOT IN ('PE', '40')
    AND a.fecha_alta <= i.fecha_inicio
    AND (a.fecha_baja IS NULL OR a.fecha_baja > i.fecha_inicio)

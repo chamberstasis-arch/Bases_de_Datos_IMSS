@@ -1,17 +1,17 @@
-modalidad_id,clave,regimen,descripcion,permite_beneficiarios
-1,10,obligatorio,Trabajadores permanentes y eventuales de la ciudad (esquema general ordinario; integra también a Personas Trabajadoras del Hogar y Personas Trabajadoras Independientes en esquema integral),True
-2,13,obligatorio,Trabajadores permanentes y eventuales del campo,True
-3,14,obligatorio,Trabajadores eventuales del campo cañero,True
-4,17,obligatorio,Reversión de cuotas por subrogación de servicios médicos,True
-5,30,obligatorio,Productores de caña de azúcar (sin Seguro de Guarderías y Prestaciones Sociales),True
-6,34,obligatorio,Personas trabajadoras del hogar (antes trabajadores domésticos; clave histórica migrada al Régimen Obligatorio bajo Modalidad 10 desde noviembre de 2022),True
-7,32,voluntario,"Seguro Facultativo (estudiantes de instituciones públicas de nivel medio superior, superior y posgrado; becarios de Jóvenes Construyendo el Futuro; y familiares de trabajadores del IMSS y CFE; solo SEM en especie)",False
-8,33,voluntario,Seguro de Salud para la Familia (SSFAM; contratación voluntaria anual por integrante para prestaciones en especie del Seguro de Enfermedades y Maternidad),True
-9,35,voluntario,Incorporación Voluntaria al Régimen Obligatorio: patrones personas físicas con trabajadores asegurados a su servicio (Art. 13 frac. IV LSS),True
-10,36,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de gobiernos estatales, municipales y organismos descentralizados con convenio parcial (Art. 13 frac. V LSS; SRT y SEM en especie)",True
-11,38,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de las administraciones públicas federal, estatales y municipales con convenio ampliado sin Riesgos de Trabajo (Art. 13 frac. V LSS)",True
-12,40,voluntario,"Continuación Voluntaria en el Régimen Obligatorio (COVORO; Art. 218 LSS; solo seguros de Invalidez y Vida, y Retiro, Cesantía en Edad Avanzada y Vejez; sin servicio médico)",False
-13,42,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de las administraciones públicas federal, estatales y municipales con esquema integral incluyendo Riesgos de Trabajo (Art. 13 frac. V LSS)",True
-14,43,voluntario,"Incorporación Voluntaria del Campo al Régimen Obligatorio: ejidatarios, comuneros, colonos y pequeños propietarios (Art. 13 frac. III LSS)",True
-15,44,voluntario,Incorporación Voluntaria al Régimen Obligatorio: trabajadores en industrias familiares e independientes no asalariados (Art. 13 frac. I LSS; vigente para afiliaciones previas a diciembre de 2023),True
-16,PE,obligatorio,"Pensionados por invalidez, vejez, cesantía o riesgo de trabajo (clave interna del proyecto, no oficial del IMSS)",True
+clave,regimen,descripcion,permite_beneficiarios
+10,obligatorio,Trabajadores permanentes y eventuales de la ciudad (esquema general ordinario; integra también a Personas Trabajadoras del Hogar y Personas Trabajadoras Independientes en esquema integral),True
+13,obligatorio,Trabajadores permanentes y eventuales del campo,True
+14,obligatorio,Trabajadores eventuales del campo cañero,True
+17,obligatorio,Reversión de cuotas por subrogación de servicios médicos,True
+30,obligatorio,Productores de caña de azúcar (sin Seguro de Guarderías y Prestaciones Sociales),True
+34,obligatorio,Personas trabajadoras del hogar (antes trabajadores domésticos; clave histórica migrada al Régimen Obligatorio bajo Modalidad 10 desde noviembre de 2022),True
+32,voluntario,"Seguro Facultativo (estudiantes de instituciones públicas de nivel medio superior, superior y posgrado; becarios de Jóvenes Construyendo el Futuro; y familiares de trabajadores del IMSS y CFE; solo SEM en especie)",False
+33,voluntario,Seguro de Salud para la Familia (SSFAM; contratación voluntaria anual por integrante para prestaciones en especie del Seguro de Enfermedades y Maternidad),True
+35,voluntario,Incorporación Voluntaria al Régimen Obligatorio: patrones personas físicas con trabajadores asegurados a su servicio (Art. 13 frac. IV LSS),True
+36,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de gobiernos estatales, municipales y organismos descentralizados con convenio parcial (Art. 13 frac. V LSS; SRT y SEM en especie)",True
+38,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de las administraciones públicas federal, estatales y municipales con convenio ampliado sin Riesgos de Trabajo (Art. 13 frac. V LSS)",True
+40,voluntario,"Continuación Voluntaria en el Régimen Obligatorio (COVORO; Art. 218 LSS; solo seguros de Invalidez y Vida, y Retiro, Cesantía en Edad Avanzada y Vejez; sin servicio médico)",False
+42,voluntario,"Incorporación Voluntaria al Régimen Obligatorio: trabajadores al servicio de las administraciones públicas federal, estatales y municipales con esquema integral incluyendo Riesgos de Trabajo (Art. 13 frac. V LSS)",True
+43,voluntario,"Incorporación Voluntaria del Campo al Régimen Obligatorio: ejidatarios, comuneros, colonos y pequeños propietarios (Art. 13 frac. III LSS)",True
+44,voluntario,Incorporación Voluntaria al Régimen Obligatorio: trabajadores en industrias familiares e independientes no asalariados (Art. 13 frac. I LSS; vigente para afiliaciones previas a diciembre de 2023),True
+PE,obligatorio,"Pensionados por invalidez, vejez, cesantía o riesgo de trabajo (clave interna del proyecto, no oficial del IMSS)",True

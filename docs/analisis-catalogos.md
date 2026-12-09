@@ -9,10 +9,10 @@ disparadores, después de restaurar los formatos de la sección 1.
 
 | Medida | Resultado |
 |---|---|
-| Tablas del zip cargadas completas | 11 de 15 |
-| Filas del zip cargadas | 31,198 de 31,159 |
+| Tablas del zip cargadas completas | 10 de 14 |
+| Filas del zip cargadas | 31,164 de 31,125 |
 | Columnas con formato alterado por Excel | 5 (en 3 tablas) |
-| Columnas del zip que no se cargan en su tabla | 1 |
+| Columnas del zip que no se cargan en su tabla | 4 |
 | Columnas del modelo que la hoja no trae | 8: organo_desconcentrado.tipo, organo_desconcentrado.nombre_director, organo_desconcentrado.telefono, organo_desconcentrado.estado, organo_desconcentrado.especialidad_principal, parametro.sexo, parametro.edad_min, parametro.edad_max |
 
 ## 1. Formatos que Excel alteró
@@ -32,7 +32,10 @@ El README del zip dice CSV con UTF-8, pero las hojas son `.xlsx`: Excel convirti
 
 | Tabla | Columna del zip |
 |---|---|
+| detalle_estudio | bloque_id |
 | estudio | tipo |
+| modalidad | modalidad_id |
+| tipo_unidad_medica | tipo_unidad_medica_id |
 
 ## 3. Perfil por columna (lo cargado)
 
@@ -48,7 +51,6 @@ llaves foráneas y disparadores.
 | organo_desconcentrado | telefono | varchar(15) |  | 0 | 57 | 10 / 15 |
 | organo_desconcentrado | estado | varchar(40) |  | 25 | 32 | 31 / 40 |
 | organo_desconcentrado | especialidad_principal | varchar(80) |  | 35 | 9 | 41 / 80 |
-| tipo_unidad_medica | tipo_unidad_medica_id | integer | sí | 0 | 36 | 2 |
 | tipo_unidad_medica | clave | varchar(10) | sí | 0 | 36 | 8 / 10 |
 | tipo_unidad_medica | nombre | varchar(80) | sí | 0 | 36 | 69 / 80 |
 | tipo_unidad_medica | nivel_atencion | smallint | sí | 0 | 3 | 1 |
@@ -78,7 +80,6 @@ llaves foráneas y disparadores.
 | patron | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
 | patron | telefono | varchar(15) |  | 1 | 500 | 10 / 15 |
 | patron | correo_electronico | varchar(100) |  | 1 | 452 | 41 / 100 |
-| modalidad | modalidad_id | integer | sí | 0 | 16 | 2 |
 | modalidad | clave | varchar(5) | sí | 0 | 16 | 2 / 5 |
 | modalidad | regimen | varchar(20) | sí | 0 | 2 | 11 / 20 |
 | modalidad | descripcion | text |  | 0 | 16 | 213 |
@@ -90,7 +91,7 @@ llaves foráneas y disparadores.
 | especialidad | especialidad_id | integer | sí | 0 | 75 | 2 |
 | especialidad | nombre | varchar(80) | sí | 0 | 75 | 49 / 80 |
 | unidad_medica | unidad_medica_id | integer | sí | 0 | 1487 | 4 |
-| unidad_medica | tipo_unidad_medica_id | integer | sí | 0 | 36 | 2 |
+| unidad_medica | tipo_unidad_medica_clave | varchar(10) | sí | 0 | 36 | 8 / 10 |
 | unidad_medica | organo_id | integer | sí | 0 | 60 | 2 |
 | unidad_medica | numero_unidad | varchar(10) | sí | 0 | 1487 | 9 / 10 |
 | unidad_medica | nombre | varchar(120) | sí | 0 | 1485 | 80 / 120 |

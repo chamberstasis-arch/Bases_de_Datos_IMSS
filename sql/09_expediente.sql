@@ -16,7 +16,7 @@ CREATE TABLE nota_medica (
     nota_medica_id  SERIAL CONSTRAINT pk_nota_medica PRIMARY KEY,
     cita_id         INTEGER     NOT NULL CONSTRAINT fk_nota_medica_cita REFERENCES cita,
     expediente_id   INTEGER     NOT NULL CONSTRAINT fk_nota_medica_expediente REFERENCES expediente,
-    empleado_id     INTEGER     NOT NULL CONSTRAINT fk_nota_medica_empleado REFERENCES empleado,
+    empleado_matricula VARCHAR(12) NOT NULL CONSTRAINT fk_nota_medica_empleado REFERENCES empleado,
     tipo            VARCHAR(20) NOT NULL CONSTRAINT ck_nota_medica_tipo CHECK (tipo IN
                     ('historia_clinica', 'inicial', 'evolucion', 'interconsulta', 'referencia_traslado',
                      'contrarreferencia', 'control_prenatal', 'control_nino_sano', 'control_cronico', 'salud_trabajo',
@@ -30,7 +30,7 @@ CREATE TABLE nota_medica (
 COMMENT ON TABLE nota_medica IS '[ENTIDAD] {expediente} Lo que el médico escribe de una atención';
 CREATE INDEX ix_nota_medica_expediente_id ON nota_medica (expediente_id, fecha_hora);
 CREATE INDEX ix_nota_medica_cita_id ON nota_medica (cita_id);
-CREATE INDEX ix_nota_medica_empleado_id ON nota_medica (empleado_id);
+CREATE INDEX ix_nota_medica_empleado_matricula ON nota_medica (empleado_matricula);
 
 CREATE TABLE signos_vitales (
     signos_vitales_id       SERIAL CONSTRAINT pk_signos_vitales PRIMARY KEY,

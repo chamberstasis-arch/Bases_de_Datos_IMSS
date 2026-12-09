@@ -25,16 +25,15 @@ COMMENT ON TABLE subdelegacion IS '[ENTIDAD] {organizacion} Oficina de trámites
 CREATE INDEX ix_subdelegacion_ooad_id ON subdelegacion (ooad_id);
 
 CREATE TABLE tipo_unidad_medica (
-    tipo_unidad_medica_id SERIAL CONSTRAINT pk_tipo_unidad_medica PRIMARY KEY,
-    clave                 VARCHAR(10) NOT NULL CONSTRAINT uq_tipo_unidad_medica_clave UNIQUE,
-    nombre                VARCHAR(80) NOT NULL,
-    nivel_atencion        SMALLINT    NOT NULL CONSTRAINT ck_tipo_unidad_medica_nivel CHECK (nivel_atencion IN (1, 2, 3))
+    clave          VARCHAR(10) CONSTRAINT pk_tipo_unidad_medica PRIMARY KEY,
+    nombre         VARCHAR(80) NOT NULL,
+    nivel_atencion SMALLINT    NOT NULL CONSTRAINT ck_tipo_unidad_medica_nivel CHECK (nivel_atencion IN (1, 2, 3))
 );
 COMMENT ON TABLE tipo_unidad_medica IS '[ENTIDAD] {organizacion} Clase de unidad médica y su nivel de atención';
 
 CREATE TABLE unidad_medica (
     unidad_medica_id      SERIAL CONSTRAINT pk_unidad_medica PRIMARY KEY,
-    tipo_unidad_medica_id INTEGER      NOT NULL CONSTRAINT fk_unidad_medica_tipo_unidad_medica REFERENCES tipo_unidad_medica,
+    tipo_unidad_medica_clave VARCHAR(10) NOT NULL CONSTRAINT fk_unidad_medica_tipo_unidad_medica REFERENCES tipo_unidad_medica,
     organo_id             INTEGER      NOT NULL CONSTRAINT fk_unidad_medica_organo_desconcentrado REFERENCES organo_desconcentrado,
     numero_unidad         VARCHAR(10)  NOT NULL CONSTRAINT uq_unidad_medica_numero_unidad UNIQUE,
     nombre                VARCHAR(120) NOT NULL,
@@ -51,7 +50,7 @@ CREATE TABLE unidad_medica (
     CONSTRAINT ck_unidad_medica_horario CHECK (hora_cierre IS NULL OR hora_cierre > hora_apertura)
 );
 COMMENT ON TABLE unidad_medica IS '[ENTIDAD] {organizacion} Un lugar del IMSS que atiende pacientes';
-CREATE INDEX ix_unidad_medica_tipo_unidad_medica_id ON unidad_medica (tipo_unidad_medica_id);
+CREATE INDEX ix_unidad_medica_tipo_unidad_medica_clave ON unidad_medica (tipo_unidad_medica_clave);
 CREATE INDEX ix_unidad_medica_organo_id ON unidad_medica (organo_id);
 
 CREATE TABLE area_medica (

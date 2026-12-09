@@ -163,7 +163,7 @@ detiene y deja el detalle en `construccion.log`.
 | 2 | Datos ficticios (2000–2026) → CSV, un proceso por estado: siempre la básica y, con la carga masiva, la masiva (que luego se compara con la de referencia; si difiere, avisa) | `datos/generar_datos_inventados.py`, su plantilla `datos/plantilla.py` y las reglas de `datos/reglas/` | una fila no tiene las columnas esperadas |
 | 3 | Scripts de SQL puro, para el editor de cualquier cliente | `datos/exportar_sql_puro.py` | un CSV no coincide con su carga |
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
-| 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v17.drawio`: tablas, columnas, tipos, NN, PK, FK, UQ, CK, UNIQUE de varias columnas (U1…), UNIQUE parciales (UQ*) o exclusiones (EX) |
+| 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v18.drawio`: tablas, columnas, tipos, NN, PK, FK, UQ, CK, UNIQUE de varias columnas (U1…), UNIQUE parciales (UQ*) o exclusiones (EX) |
 | 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
 | 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 97 comprobaciones no da 0 (7 de disparadores, 18 de llaves y cardinalidad, 53 de coherencia y políticas, 18 clínicas y de contenido, y tablas vacías) |
 | 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (103 casos) |
@@ -220,7 +220,7 @@ generan: no se editan a mano. En el editor de cada cliente gráfico aún no se h
 
 | Cambio | Archivo |
 |---|---|
-| Una tabla o columna | primero `modelo/IMSS_relacional_v17.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
+| Una tabla o columna | primero `modelo/IMSS_relacional_v18.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
 | Una regla | `CHECK` en `sql/01`–`10`, o disparador en `sql/11` (y su caso en `sql/31`) |
 | Cómo se adapta un dato del zip | `datos/preparar_datos_zip.py` |
 | Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v15*.zip` más reciente |

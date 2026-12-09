@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compara la base instalada contra la página relacional de modelo/IMSS_relacional_v17.drawio.
+"""Compara la base instalada contra la página relacional de modelo/IMSS_relacional_v18.drawio.
 
 Revisa: tablas, columnas, tipos, NOT NULL, llave primaria, columnas generadas, UNIQUE de una columna, columnas con
 CHECK (CK), UNIQUE de varias columnas (U1, U2…), UNIQUE parciales o con expresión (UQ*), exclusiones (EX), llaves
@@ -17,7 +17,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIAGRAMA = os.path.join(RAIZ, 'modelo', 'IMSS_relacional_v17.drawio')
+DIAGRAMA = os.path.join(RAIZ, 'modelo', 'IMSS_relacional_v18.drawio')
 
 # Diferencias aceptadas a propósito (documentadas en docs/arquitectura.md)
 DESVIACIONES = {}
@@ -203,7 +203,7 @@ def main():
     if errores:
         print('DIFERENCIAS:\n  ' + '\n  '.join(errores))
         sys.exit(1)
-    print('La base coincide con el diagrama v17.')
+    print('La base coincide con el diagrama v18.')
 
 
 if __name__ == '__main__':

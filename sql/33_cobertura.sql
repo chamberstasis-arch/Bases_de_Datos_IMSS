@@ -28,7 +28,7 @@ SELECT 'area_medica', count(*),
   FROM area_medica
 UNION ALL
 SELECT 'tipo_unidad_medica', count(*),
-       count(*) FILTER (WHERE tipo_unidad_medica_id NOT IN (SELECT u.tipo_unidad_medica_id FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)))
+       count(*) FILTER (WHERE clave NOT IN (SELECT u.tipo_unidad_medica_clave FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)))
   FROM tipo_unidad_medica
 UNION ALL
 SELECT 'organo_desconcentrado', count(*),
@@ -44,7 +44,7 @@ UNION ALL
 SELECT 'especialidad', count(*), count(*) FILTER (WHERE especialidad_id NOT IN (SELECT especialidad_id FROM empleado WHERE especialidad_id IS NOT NULL))
   FROM especialidad
 UNION ALL
-SELECT 'modalidad', count(*), count(*) FILTER (WHERE modalidad_id NOT IN (SELECT modalidad_id FROM afiliacion))
+SELECT 'modalidad', count(*), count(*) FILTER (WHERE clave NOT IN (SELECT modalidad_clave FROM afiliacion))
   FROM modalidad
 UNION ALL
 SELECT 'registro_patronal', count(*), count(*) FILTER (WHERE registro_patronal_id NOT IN (SELECT registro_patronal_id FROM registro_usado))

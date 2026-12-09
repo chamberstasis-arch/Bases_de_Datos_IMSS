@@ -36,7 +36,7 @@ registro_patronal.patron_id,700,(vacío),501,registro de pensiones o incorporaci
 registro_patronal.patron_id,701,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
 registro_patronal.patron_id,702,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
 registro_patronal.patron_id,703,(vacío),501,registro de pensiones o incorporación voluntaria: el modelo exige patrón; lo administra el IMSS
-modalidad,16,(no existe),PE,modalidad interna para pensionados (no oficial): compartían la 10 con los trabajadores activos
+modalidad,PE,(no existe),PE,modalidad interna para pensionados (no oficial): compartían la 10 con los trabajadores activos
 parametro.sexo_edad,1,Eritrocitos (Glóbulos Rojos): un rango (Hombres: 4.5 - 5.8 10^6/µL…),1 H 0- años: 4.5-5.8 · 135 M 0- años: 4.0-5.2,"un renglón por rango de sexo o edad, como dice su texto de referencia"
 parametro.sexo_edad,2,Hemoglobina: un rango (Hombres: 13.5 - 17.5 g/dL…),2 H 0- años: 13.5-17.5 · 136 M 0- años: 12.0-16.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"
 parametro.sexo_edad,3,Hematocrito: un rango (Hombres: 41.0 - 52.0 %…),3 H 0- años: 41.0-52.0 · 137 M 0- años: 36.0-46.0,"un renglón por rango de sexo o edad, como dice su texto de referencia"

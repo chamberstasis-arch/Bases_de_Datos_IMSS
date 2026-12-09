@@ -10,7 +10,7 @@
 --   renglones de estudio cuyo rango de sexo o edad no cabe en el del estudio (regla_estudios: el Perfil Prenatal trae
 --   los rangos de hombres y de niños de la hemoglobina, el hematocrito y los leucocitos), y los parámetros que solo
 --   están en renglones así.
--- Las modalidades sin ningún registro patronal que las admita (regla_modalidad_registro: 13, 14, 17, 30, 34, 35, 36,
+-- Las modalidades sin ningún registro patronal que las admita (regla_modalidad_registro: 13, 14, 17, 30, 35, 36,
 -- 42, 43 y 44 en el catálogo v18) no pueden usarse sin romper la regla de modalidad y registro: no cuentan.
 --   medicamento: alguna receta · estudio: alguna solicitud · parámetro y renglón de estudio: algún resultado
 

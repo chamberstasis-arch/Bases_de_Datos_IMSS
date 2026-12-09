@@ -6,7 +6,8 @@ El zip ya trae un CSV por tabla con las columnas del modelo v18 (UTF-8 con BOM, 
 cambia ningún dato salvo un formato: la fracción del registro patronal es de tres dígitos (Catálogo de Actividades del
 RACERF, art. 196) y algunas perdieron el cero inicial ('11' -> '011'), como advierte el README del zip que pasa al
 abrirlo en Excel. El estudio llega con su área (area_medica_id) y en el modelo solo guarda su tipo (laboratorio o
-gabinete): se toma de la categoría de esa área. El área que pide un estudio y la que lo realiza salen de sus citas
+gabinete): se toma de la categoría de esa área. La modalidad 34 (personas trabajadoras del hogar) ya no existe: desde
+noviembre de 2022 esas personas se afilian en la modalidad 10, y no se carga. El área que pide un estudio y la que lo realiza salen de sus citas
 (reunión del 8 de diciembre). Se comprueba que cada archivo tenga exactamente las columnas de su tabla y que los rangos de
 referencia de los parámetros no se traslapen, y se copia sin BOM a datos/csv_zip. Las reglas de negocio de cada fila
 (modalidad del registro patronal, código postal del estado, clase de la fracción…) las revisan los disparadores al
@@ -46,6 +47,8 @@ TABLAS = [
 
 # Columnas del modelo que cambian respecto al zip: el estudio guarda su tipo en vez del área
 MODELO = {'estudio': ['estudio_id', 'tipo', 'nombre', 'preparacion']}
+# Modalidades del zip que ya no existen: no se cargan
+SIN_VIGENCIA = {'34': 'personas trabajadoras del hogar, en la modalidad 10 desde noviembre de 2022'}
 
 
 def main():
@@ -64,6 +67,11 @@ def main():
                 f['fraccion'] = f['fraccion'].zfill(3)
             if sin_cero:
                 print(f'  fracción con el cero inicial restaurado: {len(sin_cero)} registros patronales')
+        if tabla == 'modalidad':
+            for f in filas:
+                if f['clave'] in SIN_VIGENCIA:
+                    print(f"  modalidad {f['clave']} sin cargar: {SIN_VIGENCIA[f['clave']]}")
+            filas = [f for f in filas if f['clave'] not in SIN_VIGENCIA]
         if tabla == 'area_medica':
             categoria = {f['area_medica_id']: f['categoria'] for f in filas}
         if tabla == 'estudio':

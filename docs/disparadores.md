@@ -71,7 +71,7 @@ los agrupan con expresiones regulares y listas que se editan en `datos/reglas/`,
 patrón de un grupo nuevo (por ejemplo, otra universidad), su razón social debe empezar como las del grupo; si no, se
 trata como empresa y solo puede tener registros de las modalidades de empresa.
 
-Las modalidades 13, 14, 17, 30, 34, 35, 36, 42, 43 y 44 siguen en el catálogo, pero ningún registro patronal del zip
+Las modalidades 13, 14, 17, 30, 35, 36, 42, 43 y 44 siguen en el catálogo, pero ningún registro patronal del zip
 v18 es de ellas: no se pueden usar hasta que se capture un registro de esa modalidad.
 
 ### Consulta
@@ -283,7 +283,7 @@ cambiar con el paso del tiempo.
 
 | Tipo | Casos | Qué comprueba |
 |---|---|---|
-| `debe_fallar` | 99 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_fallar` | 100 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
 | `debe_aceptar` | 4 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota; un estudio de laboratorio hecho en Microbiología Clínica) |
 | `debe_cumplir` | 11 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
 | `debe_detectar` | 11 | lo que el disparador no ve lo encuentra la revisión en bloque |

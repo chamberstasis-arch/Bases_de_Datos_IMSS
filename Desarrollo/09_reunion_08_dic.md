@@ -182,3 +182,24 @@ El generador sigue leyendo el área habitual de cada estudio del zip para agenda
 no cambian. Construido en un servidor desechable con la base pequeña: coincide con el diagrama, la verificación da 0
 y pasan **156 de 156** pruebas. La base del millón no se toca: este cambio no altera sus datos (el catálogo se carga
 con `sql/20_carga_datos_zip.sql`, igual en las dos).
+
+### 2.5 Modalidad 34 (pendiente 6 de la reunión)
+
+La modalidad 34 (personas trabajadoras del hogar) ya no existe: desde noviembre de 2022 se afilian en la modalidad 10,
+como dice su propia descripción en el zip. `datos/preparar_datos_zip.py` no la carga y se quita de
+`datos/reglas/modalidad_registro.csv`. Ningún registro patronal ni afiliación la usaba. Prueba: una afiliación con la
+modalidad 34 se rechaza (llave foránea).
+
+### 2.6 Sustancias de los medicamentos contra el Cuadro Básico (CBM.pdf, IMSS 2019)
+
+Revisión del catálogo (187 presentaciones, 156 nombres) contra el `CBM.pdf` que trae el zip. No se cambió nada: el
+catálogo es del zip; queda para corregirlo ahí si el equipo lo decide.
+
+| Resultado | Medicamentos |
+|---|---|
+| Con el mismo nombre en el CBM | 142 de 156 nombres |
+| Con otro nombre en el CBM | Sales de rehidratación oral → **Electrolitos orales**; Heparina sódica → **Heparina**; Ketorolaco trometamina → **Ketorolaco**; Insulina humana acción rápida (regular) → **Insulina humana**; Bencilpenicilina benzatínica → **Benzatina bencilpenicilina** |
+| La sustancia no está en esta edición (2019) | Cefalexina, Glimepirida, Ivermectina, Dapagliflozina, Empagliflozina, Linagliptina, Sitagliptina, Eritropoyetina humana recombinante (el CBM trae darbepoetina alfa), Complejo B con tiamina y cianocobalamina (el CBM trae hidroxocobalamina). Algunas pueden haberse agregado en ediciones posteriores |
+| La presentación no está en el CBM | Ibuprofeno tableta 400 mg (el CBM solo trae suspensión oral 2 g/100 mL e inyectable); Metronidazol gel 0.75 %; Budesonida suspensión para nebulizar 0.5 mg/2 mL; Sales de rehidratación 20.5 g (el CBM: 27.9 g) |
+| Presentaciones revisadas y correctas | Bencilpenicilina 1 200 000 UI, Nistatina 100 000 UI, Hidróxido de aluminio 3.7 g, Lactulosa 66.7 g/100 mL, Cloruro de sodio 0.9 % 1 000 mL, entre otras |
+

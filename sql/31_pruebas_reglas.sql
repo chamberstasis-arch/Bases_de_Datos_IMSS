@@ -713,6 +713,9 @@ PERFORM pg_temp.revision_detecta('Continuación voluntaria (40) sin 52 semanas c
   $q$UPDATE afiliacion SET fecha_alta = fecha_alta - 4000
       WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '40')$q$);
 
+PERFORM pg_temp.debe_fallar('Afiliación en la modalidad 34, que ya no existe (trabajadoras del hogar: modalidad 10 desde 2022)',
+  $q$UPDATE afiliacion SET modalidad_clave = '34' WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion)$q$);
+
 -- ---- El estudio guarda su tipo, no un área: el área que lo realiza sale de su cita (reunión del 8 de diciembre)
 PERFORM pg_temp.debe_fallar('Estudio con un tipo que no es laboratorio ni gabinete',
   $q$UPDATE estudio SET tipo = 'farmacia' WHERE estudio_id = (SELECT min(estudio_id) FROM estudio)$q$);

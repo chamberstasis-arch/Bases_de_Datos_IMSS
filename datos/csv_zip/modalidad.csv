@@ -4,7 +4,6 @@ clave,regimen,descripcion,permite_beneficiarios
 14,obligatorio,Trabajadores eventuales del campo cañero,true
 17,obligatorio,Reversión de cuotas por subrogación de servicios médicos,true
 30,obligatorio,Productores de caña de azúcar (sin Seguro de Guarderías y Prestaciones Sociales),true
-34,obligatorio,Personas trabajadoras del hogar (antes trabajadores domésticos; clave histórica migrada al Régimen Obligatorio bajo Modalidad 10 desde noviembre de 2022),true
 32,voluntario,"Seguro Facultativo (estudiantes de instituciones públicas de nivel medio superior, superior y posgrado; becarios de Jóvenes Construyendo el Futuro; y familiares de trabajadores del IMSS y CFE; solo SEM en especie)",false
 33,voluntario,Seguro de Salud para la Familia (SSFAM; contratación voluntaria anual por integrante para prestaciones en especie del Seguro de Enfermedades y Maternidad),true
 35,voluntario,Incorporación Voluntaria al Régimen Obligatorio: patrones personas físicas con trabajadores asegurados a su servicio (Art. 13 frac. IV LSS),true

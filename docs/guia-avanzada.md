@@ -166,7 +166,7 @@ detiene y deja el detalle en `construccion.log`.
 | 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v18.drawio`: tablas, columnas, tipos, NN, PK, FK, UQ, CK, UNIQUE de varias columnas (U1…), UNIQUE parciales (UQ*) o exclusiones (EX) |
 | 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
 | 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 112 comprobaciones no da 0 (7 de disparadores, 19 de llaves y cardinalidad, 67 de coherencia y políticas, 19 clínicas y de contenido, y tablas vacías) |
-| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (156 casos) |
+| 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (157 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
 | 9b | Cobertura de catálogos (solo la completa) | `sql/33_cobertura.sql` | algún dato de catálogo quedó sin usar |
 | 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |

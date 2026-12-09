@@ -1,33 +1,30 @@
 #!/usr/bin/env python3
-"""Análisis de campo de los catálogos oficiales (Catalogos_BD_IMSS_v15-*.zip) contra el modelo.
+"""Análisis de campo de los catálogos oficiales (Catalogos_BD_IMSS_v18-*.zip) contra el modelo.
 
 Lee el zip tal como viene y la base ya cargada, y escribe docs/analisis-catalogos.md con:
-  1. formatos que Excel alteró en el zip (y que preparar_datos_zip.py restaura);
-  2. columnas del zip que el modelo no tiene en esa tabla;
+  1. archivos del zip: filas, codificación y formatos que preparar_datos_zip.py restaura;
+  2. columnas del zip que el modelo no tiene en esa tabla (y al revés);
   3. perfil de cada columna cargada: tipo, obligatoria, nulos, distintos y largo máximo contra su límite;
   4. coherencia entre catálogos (geografía, áreas por tipo de unidad, estudios, registros patronales…);
-  5. catálogos de apoyo (03_catalogos_apoyo_poblado) y cómo los usa el generador.
+  5. catálogos de apoyo (02_catalogos_apoyo_poblado) y cómo los usa el generador.
 Uso:  PGDATABASE=imss python3 datos/analizar_catalogos.py      (construir.py lo corre solo)
 """
+import csv
 import os
 import re
 import subprocess
 import sys
+import zipfile
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import RAIZ, hoja, ruta_zip, texto  # noqa: E402
+from comun import APOYO, DIRECTA, RAIZ, archivo_de, catalogo, encabezado, ruta_zip, texto  # noqa: E402
 
 SALIDA = os.path.join(RAIZ, 'docs', 'analisis-catalogos.md')
-CARPETA = '01_carga_directa_postgresql'
 TABLAS = ['organo_desconcentrado', 'tipo_unidad_medica', 'area_medica', 'parametro', 'patron', 'modalidad',
           'medicamento', 'especialidad', 'unidad_medica', 'estudio', 'subdelegacion', 'area_unidad', 'detalle_estudio',
           'registro_patronal']
-# columnas que en la base se llaman distinto que en el zip: (tabla, columna del zip) -> columna de la base
-NOMBRES = {('unidad_medica', 'numero'): 'numero_exterior', ('patron', 'numero'): 'numero_exterior',
-           ('unidad_medica', 'tipo_unidad_medica_id'): 'tipo_unidad_medica_clave',
-           ('registro_patronal', 'estado'): 'estatus', ('estudio', 'indicaciones'): 'preparacion'}
-IMSS = "(SELECT patron_id FROM patron WHERE rfc = 'IMS421231I45')"   # patrón agregado (preparar_datos_zip.py)
+IMSS = "(SELECT patron_id FROM patron WHERE rfc = 'IMS421231I45')"
 
 
 def consulta(sql):
@@ -48,29 +45,25 @@ def tabla_md(encabezado, filas):
 
 def main():
     zip_ = os.path.basename(ruta_zip())
-    archivos = {}
-    for nombre in sorted(TABLAS):
-        n = next(f'{k:02d}_{nombre}.xlsx' for k in range(1, 30) if _existe(f'{k:02d}_{nombre}.xlsx'))
-        archivos[nombre] = (n, hoja(n, carpeta=CARPETA))
+    archivos = {t: (archivo_de(t, DIRECTA).rsplit('/', 1)[-1], catalogo(t)) for t in sorted(TABLAS)}
+    with zipfile.ZipFile(ruta_zip()) as z:
+        con_bom = sum(1 for t in TABLAS if z.read(archivo_de(t, DIRECTA))[:3] == b'\xef\xbb\xbf')
 
-    # 1. formatos alterados por Excel
+    # 1. formatos que se restauran (el README del zip advierte que Excel quita ceros iniciales)
     formatos = []
     for t, (n, filas) in archivos.items():
         for col in filas[0]:
             valores = [texto(r[col]) for r in filas if texto(r[col])]
-            cp_ = sum(1 for v in valores if col == 'codigo_postal' and re.fullmatch(r'\d{1,4}', v))
-            cien = sum(1 for v in valores if re.fullmatch(r'\d+(\.\d+)?[eE]\+?\d+', v))
-            if cp_:
-                formatos.append((t, col, cp_, len(filas), 'código postal sin el cero inicial (Excel lo guardó como número)'))
-            if cien:
-                formatos.append((t, col, cien, len(filas), 'número en notación científica (p. ej. 4.499139022E9)'))
+            corto = {'codigo_postal': 5, 'fraccion': 3}.get(col)
+            sin_cero = sum(1 for v in valores if corto and v.isdigit() and len(v) < corto)
+            if sin_cero:
+                formatos.append((t, col, sin_cero, len(filas), f'perdió el cero inicial (menos de {corto} dígitos); se completa'))
 
-    # 2. columnas del zip que el modelo no tiene en esa tabla
+    # 2. columnas del zip que el modelo no tiene en esa tabla, y al revés
     columnas = {t: [c for c, in consulta("SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' "
                                          f"AND table_name = '{t}' ORDER BY ordinal_position")] for t in TABLAS}
-    extra = [(t, c) for t, (_, filas) in archivos.items() for c in filas[0] if NOMBRES.get((t, c), c) not in columnas[t]]
-    faltan = [(t, c) for t, (_, filas) in archivos.items()
-              for c in columnas[t] if c not in {NOMBRES.get((t, z), z) for z in filas[0]}]
+    extra = [(t, c) for t in TABLAS for c in encabezado(t) if c not in columnas[t]]
+    faltan = [(t, c) for t in TABLAS for c in columnas[t] if c not in encabezado(t)]
 
     # 3. perfil por columna, sobre lo cargado
     perfil = []
@@ -93,9 +86,16 @@ def main():
 
     # 4. coherencia entre catálogos
     q = {
-        'Unidades en un estado distinto al de su OOAD': "SELECT count(*) FROM unidad_medica u JOIN organo_desconcentrado o USING (organo_id) WHERE o.tipo = 'OOAD' AND u.estado <> o.estado",
         'Patrones en un estado distinto al de la OOAD de su registro patronal': "SELECT count(*) FROM registro_patronal r JOIN patron p USING (patron_id) JOIN subdelegacion s USING (subdelegacion_id) JOIN organo_desconcentrado o ON o.organo_id = s.ooad_id WHERE p.estado <> o.estado AND p.patron_id <> " + IMSS,
-        'Registros patronales sin patrón en el zip (pensiones, incorporación voluntaria), a nombre del IMSS': "SELECT count(*) FROM registro_patronal WHERE patron_id = " + IMSS,
+        'Unidades de una OOAD de otro estado (casos reales: Isla de Cedros, San Luis Río Colorado)': "SELECT coalesce(string_agg(u.nombre || ' (' || u.estado || ', ' || o.nombre || ')', '; '), '0') FROM unidad_medica u JOIN organo_desconcentrado o USING (organo_id) WHERE o.tipo = 'OOAD' AND u.estado <> o.estado",
+        'Registros patronales del IMSS (pensionados, Seguro de Salud para la Familia, continuación voluntaria)': "SELECT count(*) FROM registro_patronal WHERE patron_id = " + IMSS,
+        'Registros patronales por modalidad (posiciones 9 y 10 del número)': "SELECT string_agg(m || ': ' || n, ', ' ORDER BY m) FROM (SELECT fn_modalidad_registro(numero_registro) m, count(*) n FROM registro_patronal GROUP BY 1) x",
+        'Patrones por grupo (regla_registros: razón social o RFC)': "SELECT string_agg(g || ': ' || n, ', ' ORDER BY g) FROM (SELECT coalesce(fn_grupo_patron(rfc, razon_social), 'empresa') g, count(*) n FROM patron GROUP BY 1) x",
+        'Registros patronales de una modalidad que no corresponde a su patrón': "SELECT count(*) FROM registro_patronal r JOIN patron p USING (patron_id) WHERE NOT fn_registro_del_grupo(fn_grupo_patron(p.rfc, p.razon_social), fn_modalidad_registro(r.numero_registro))",
+        'Modalidades sin ningún registro patronal que las admita (no se pueden usar)': "SELECT coalesce(string_agg(clave, ', ' ORDER BY clave), 'ninguna') FROM modalidad m WHERE NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x JOIN registro_patronal r ON fn_modalidad_registro(r.numero_registro) = x.registro WHERE x.modalidad = m.clave)",
+        'Fracciones con más de una clase de riesgo': "SELECT count(*) FROM (SELECT fraccion FROM registro_patronal GROUP BY 1 HAVING count(DISTINCT clase) > 1) x",
+        'Prefijos de registro (municipio) en más de una subdelegación': "SELECT count(*) FROM (SELECT left(numero_registro, 3) FROM registro_patronal GROUP BY 1 HAVING count(DISTINCT subdelegacion_id) > 1) x",
+        'Códigos postales de otro estado (patrón y unidad médica)': "SELECT count(*) FROM (SELECT codigo_postal, estado FROM patron UNION ALL SELECT codigo_postal, estado FROM unidad_medica) d WHERE NOT fn_cp_del_estado(d.codigo_postal, d.estado)",
         '`numero_unidad` repetidos': "SELECT count(*) - count(DISTINCT numero_unidad) FROM unidad_medica",
         'Unidades sin ninguna área': "SELECT count(*) FROM unidad_medica u WHERE NOT EXISTS (SELECT 1 FROM area_unidad a WHERE a.unidad_medica_id = u.unidad_medica_id)",
         'Unidades de primer nivel sin Medicina Familiar': "SELECT coalesce(string_agg(clave || ': ' || n, ', '), '0') FROM (SELECT t.clave, count(*) n FROM unidad_medica u JOIN tipo_unidad_medica t ON t.clave = u.tipo_unidad_medica_clave WHERE t.nivel_atencion = 1 AND NOT EXISTS (SELECT 1 FROM area_unidad a WHERE a.unidad_medica_id = u.unidad_medica_id AND a.area_medica_id = 1) GROUP BY 1 ORDER BY 2 DESC) x",
@@ -109,37 +109,35 @@ def main():
         'Prima por clase de riesgo (mín–máx)': "SELECT string_agg('clase ' || clase || ': ' || min || '–' || max, ', ' ORDER BY clase) FROM (SELECT clase, min(prima), max(prima) FROM registro_patronal GROUP BY 1) x",
         'Modalidades que no permiten beneficiarios': "SELECT string_agg(clave, ', ' ORDER BY clave) FROM modalidad WHERE NOT permite_beneficiarios",
         'Medicamentos por vía de administración': "SELECT string_agg(via_administracion || ': ' || n, ', ') FROM (SELECT via_administracion, count(*) n FROM medicamento GROUP BY 1 ORDER BY 2 DESC) x",
-        'Número del registro patronal reservado': "SELECT CASE WHEN numero_registro = lpad(registro_patronal_id::text, 11, '0') THEN 'sustituido por uno ficticio' ELSE 'SIN SUSTITUIR' END FROM registro_patronal WHERE registro_patronal_id = 1",
     }
     coherencia = [(k, uno(v)) for k, v in q.items()]
 
     # 5. catálogos de apoyo
     apoyo = []
-    dirs = hoja('direcciones.xlsx', carpeta='03_catalogos_apoyo_poblado')
-    sin_cero = sum(1 for r in dirs if re.fullmatch(r'\d{1,4}', texto(r['codigo_postal']) or ''))
-    relleno = sum(1 for r in dirs if (texto(r['codigo_postal']) or '') in ('99999', '00000'))
+    dirs = catalogo('direcciones', APOYO)
     estados_dir = Counter(texto(r['estado']) for r in dirs)
     largos = {'calle': 120, 'numero_exterior': 10, 'numero_interior': 10, 'colonia': 80, 'ciudad': 80, 'municipio': 80, 'estado': 40}
     no_caben = sum(1 for r in dirs if any(len(texto(r[k]) or '') > n for k, n in largos.items()))
+    sin_cero = sum(1 for r in dirs if len(texto(r['codigo_postal']) or '') < 5)
     apoyo.append(('direcciones', len(dirs), f'{len(estados_dir)} estados (de {min(estados_dir.values())} a {max(estados_dir.values())} por estado); '
-                  f'{no_caben} no caben en el modelo; {sin_cero} códigos postales sin el cero inicial; {relleno} con el código de relleno 99999',
+                  f'{no_caben} no caben en el modelo; {sin_cero} códigos postales de menos de 5 dígitos',
                   'calle, colonia, CP y municipio del domicilio (del municipio de su UMF cuando hay); el número se sortea; '
-                  'se descartan los de CP 99999'))
-    diag = hoja('diagnostico.xlsx', carpeta='03_catalogos_apoyo_poblado')
+                  'se descartan los que no caben o cuyo CP no es del estado'))
+    diag = catalogo('diagnostico', APOYO)
     apoyo.append(('diagnostico', len(diag), f'{len({texto(r["categoria"]) for r in diag})} categorías CIE-10',
                   'diagnóstico de cada cita, acorde a sexo y edad (reglas en datos/plantilla.py); de él salen la especialidad, '
                   'la receta y los estudios'))
-    sint = hoja('sintoma.xlsx', carpeta='03_catalogos_apoyo_poblado')
+    sint = catalogo('sintoma', APOYO)
     apoyo.append(('sintoma', len(sint), ', '.join(f'{k}: {v}' for k, v in Counter(texto(r['gravedad_tipica']) for r in sint).most_common()),
                   'motivo y síntomas del mismo sistema que el diagnóstico: leves y moderados en consulta, moderados y graves en urgencias'))
-    tri = hoja('triage_niveles.xlsx', carpeta='03_catalogos_apoyo_poblado')
-    apoyo.append(('triage_niveles', len(tri), ', '.join(texto(r['color']) for r in tri), 'rangos de signos vitales y Glasgow de cada color del triage'))
-    gla = hoja('escala_glasgow.xlsx', carpeta='03_catalogos_apoyo_poblado')
-    apoyo.append(('escala_glasgow', len(gla), 'ocular 1–4, verbal 1–5, motora 1–6', 'valida los rangos de los CHECK del triage'))
-    pla = hoja('estudios_gabinete_plantillas.xlsx', carpeta='03_catalogos_apoyo_poblado')
-    gab = {int(x) for x, in consulta("SELECT estudio_id FROM v_estudio WHERE tipo = 'gabinete'")}
-    cubiertos = {int(float(r['estudio_id'])) for r in pla} & gab
-    apoyo.append(('estudios_gabinete_plantillas', len(pla), f'cubren {len(cubiertos)} de {len(gab)} estudios de gabinete',
+    tri = catalogo('triage_niveles', APOYO)
+    apoyo.append(('triage_niveles', len(tri), ', '.join(f"{texto(r['color'])} (Glasgow {r['glasgow_min']}–{r['glasgow_max']})" for r in tri),
+                  'rangos de signos vitales y Glasgow de cada color del triage'))
+    with open(os.path.join(RAIZ, 'datos', 'plantillas_gabinete.csv'), newline='', encoding='utf-8') as f:
+        pla = list(csv.DictReader(f))
+    gab = {x for x, in consulta("SELECT nombre FROM v_estudio WHERE tipo = 'gabinete'")}
+    apoyo.append(('plantillas_gabinete (datos/, no viene en el zip v18)', len(pla),
+                  f'cubren {len({r["estudio"] for r in pla} & gab)} de {len(gab)} estudios de gabinete',
                   'método, interpretación (normal o con hallazgo) y tipo de archivo de cada estudio de gabinete'))
 
     md = ['# Análisis de campo de los catálogos',
@@ -147,22 +145,24 @@ def main():
           f'> Archivo generado por `datos/analizar_catalogos.py` a partir de `{zip_}` y de la base cargada. No editar a mano.',
           '',
           'Cada tabla de `01_carga_directa_postgresql` se cargó en la base, con todas sus restricciones y',
-          'disparadores, después de restaurar los formatos de la sección 1.',
+          'disparadores (incluidas las reglas de registro patronal, patrón y código postal), después de restaurar los',
+          'formatos de la sección 1.',
           '',
           '## 0. Resumen',
           '',
           tabla_md(['Medida', 'Resultado'], [
               ['Tablas del zip cargadas completas', f"{sum(1 for t in TABLAS if filas_zip[t] == filas_bd[t])} de {len(TABLAS)}"],
               ['Filas del zip cargadas', f"{sum(filas_bd.values()):,} de {sum(filas_zip.values()):,}"],
-              ['Columnas con formato alterado por Excel', f'{len(formatos)} (en {len({f[0] for f in formatos})} tablas)'],
+              ['Archivos CSV con BOM (UTF-8)', f'{con_bom} de {len(TABLAS)}'],
+              ['Columnas con ceros iniciales perdidos', f'{len(formatos)} (en {len({f[0] for f in formatos})} tablas)'],
               ['Columnas del zip que no se cargan en su tabla', str(len(extra))],
-              ['Columnas del modelo que la hoja no trae', str(len(faltan)) + (': ' + ', '.join(f'{t}.{c}' for t, c in faltan) if faltan else '')],
+              ['Columnas del modelo que el CSV no trae', str(len(faltan)) + (': ' + ', '.join(f'{t}.{c}' for t, c in faltan) if faltan else '')],
           ]),
           '',
-          '## 1. Formatos que Excel alteró',
+          '## 1. Formatos que se restauran',
           '',
-          'El README del zip dice CSV con UTF-8, pero las hojas son `.xlsx`: Excel convirtió algunos textos en números.',
-          '`preparar_datos_zip.py` los restaura (no cuentan como cambio de dato).',
+          'Los CSV vienen en UTF-8 con BOM, separados por comas y con vacío = NULL. `preparar_datos_zip.py` los copia',
+          'sin BOM y solo completa los ceros iniciales que se perdieron (no cuentan como cambio de dato).',
           '',
           tabla_md(['Tabla', 'Columna', 'Celdas', 'De', 'Qué pasó'], formatos) if formatos else 'Ninguno.',
           '',
@@ -181,7 +181,7 @@ def main():
           '',
           tabla_md(['Revisión', 'Resultado'], coherencia),
           '',
-          '## 5. Catálogos de apoyo (`03_catalogos_apoyo_poblado`)',
+          '## 5. Catálogos de apoyo (`02_catalogos_apoyo_poblado`)',
           '',
           'No se cargan como tablas; el generador de datos ficticios los usa.',
           '',
@@ -190,14 +190,8 @@ def main():
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     with open(SALIDA, 'w', encoding='utf-8') as f:
         f.write('\n'.join(md))
-    print(f'  {os.path.basename(SALIDA)}: {len(formatos)} columnas con formato de Excel, {len(extra)} columnas sin cargar, '
+    print(f'  {os.path.basename(SALIDA)}: {len(formatos)} columnas con ceros restaurados, {len(extra)} columnas sin cargar, '
           f'{sum(filas_bd.values()):,} filas de catálogo')
-
-
-def _existe(nombre):
-    import zipfile
-    with zipfile.ZipFile(ruta_zip()) as z:
-        return any(n.endswith('/' + nombre) for n in z.namelist())
 
 
 if __name__ == '__main__':

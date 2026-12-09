@@ -240,6 +240,45 @@ UNION ALL
 SELECT 'Afiliación antes de los 15 años del asegurado', count(*)
   FROM afiliacion a JOIN derechohabiente d USING (derechohabiente_id)
  WHERE a.fecha_alta < d.fecha_nacimiento + INTERVAL '15 years'
+UNION ALL
+SELECT 'Registro patronal con un número que no es del formato del IMSS o una fracción que no es de tres dígitos', count(*)
+  FROM registro_patronal r
+ WHERE r.numero_registro !~ '^[A-Z][0-9]{10}$' OR r.fraccion !~ '^[0-9]{3}$'
+    OR fn_modalidad_registro(r.numero_registro) NOT IN (SELECT clave FROM modalidad)
+UNION ALL
+SELECT 'Fracción con registros patronales de distinta clase de riesgo', count(*)
+  FROM (SELECT fraccion FROM registro_patronal GROUP BY fraccion HAVING count(DISTINCT clase) > 1) x
+UNION ALL
+SELECT 'Prefijo de registro patronal (municipio) en más de una subdelegación', count(*)
+  FROM (SELECT left(numero_registro, 3) FROM registro_patronal GROUP BY 1 HAVING count(DISTINCT subdelegacion_id) > 1) x
+UNION ALL
+SELECT 'Registro patronal de una modalidad que no corresponde a su patrón (institución educativa, IMSS, gobierno o empresa)', count(*)
+  FROM registro_patronal r JOIN patron p USING (patron_id)
+ WHERE NOT fn_registro_del_grupo(fn_grupo_patron(p.rfc, p.razon_social), fn_modalidad_registro(r.numero_registro))
+UNION ALL
+SELECT 'Afiliación con una modalidad que no corresponde a su registro patronal', count(*)
+  FROM afiliacion a JOIN registro_patronal r USING (registro_patronal_id)
+ WHERE NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x
+                    WHERE x.modalidad = a.modalidad_clave AND x.registro = fn_modalidad_registro(r.numero_registro))
+UNION ALL
+SELECT 'Seguro facultativo sin fin de vigencia, o a la vez que otra afiliación de la persona', count(*)
+  FROM afiliacion a
+ WHERE a.modalidad_clave = '32'
+   AND (a.fecha_fin_vigencia IS NULL
+        OR EXISTS (SELECT 1 FROM afiliacion b
+                    WHERE b.derechohabiente_id = a.derechohabiente_id AND b.afiliacion_id <> a.afiliacion_id
+                      AND b.modalidad_clave <> '40'
+                      AND b.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)
+                      AND a.fecha_alta < fn_fin_afiliacion(b.fecha_baja, b.fecha_fin_vigencia)))
+UNION ALL
+SELECT 'Continuación voluntaria (40) sin 52 semanas cotizadas en los 5 años previos a la baja, o junto con un empleo o pensión', count(*)
+  FROM afiliacion a
+ WHERE a.modalidad_clave = '40'
+   AND (NOT fn_continuacion_permitida(a.derechohabiente_id, a.fecha_alta)
+        OR EXISTS (SELECT 1 FROM afiliacion b JOIN modalidad m ON m.clave = b.modalidad_clave
+                    WHERE b.derechohabiente_id = a.derechohabiente_id AND m.regimen = 'obligatorio'
+                      AND b.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)
+                      AND a.fecha_alta < fn_fin_afiliacion(b.fecha_baja, b.fecha_fin_vigencia)))
 -- ---- Defunciones
 UNION ALL
 SELECT 'Defunción en urgencias o en el egreso distinta de la fecha de defunción de la persona', count(*)
@@ -640,6 +679,16 @@ SELECT 'Consulta de especialidad en un área que no corresponde a la edad o al s
  WHERE c.tipo = 'especialidad'
    AND (date_part('year', age(c.fecha_hora, d.fecha_nacimiento)) NOT BETWEEN x.edad_min AND x.edad_max OR d.sexo <> x.sexo)
 UNION ALL
+SELECT 'Estudio pedido para un paciente fuera del sexo o la edad del estudio', count(*)
+  FROM detalle_solicitud ds
+  JOIN estudio e USING (estudio_id)
+  JOIN regla_estudios x ON x.estudio = e.nombre
+  JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+  JOIN cita c ON c.cita_id = s.cita_id
+  JOIN derechohabiente d USING (derechohabiente_id)
+ WHERE date_part('year', age(s.fecha_orden, d.fecha_nacimiento)) NOT BETWEEN x.edad_min AND x.edad_max
+    OR d.sexo <> x.sexo
+UNION ALL
 -- claves distintas: no conviven. La misma clave dos veces: ocurre una sola vez (más de 60 días es otro episodio)
 SELECT 'Persona con diagnósticos que se excluyen o repetidos cuando ocurren una sola vez', count(*)
   FROM (SELECT derechohabiente_id FROM diagnosticado GROUP BY derechohabiente_id, clave_a, clave_b
@@ -688,14 +737,21 @@ SELECT 'Hermanos nacidos con pocos meses de diferencia sin ser gemelos', count(*
  WHERE abs(a.fecha_nacimiento - b.fecha_nacimiento) > 1
    AND abs(a.fecha_nacimiento - b.fecha_nacimiento) < (SELECT valor FROM umbral WHERE nombre = 'intervalo_hermanos_dias')
 UNION ALL
-SELECT 'Puesto de trabajo que no corresponde a la modalidad', count(*)
-  FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
- WHERE m.clave IN (SELECT modalidad FROM regla_puestos)
-   AND a.puesto_trabajo NOT IN (SELECT puesto FROM regla_puestos p WHERE p.modalidad = m.clave)
+SELECT 'Puesto de trabajo que no corresponde a la modalidad o a la actividad del patrón', count(*)
+  FROM afiliacion a JOIN registro_patronal r USING (registro_patronal_id)
+  JOIN (SELECT x.modalidad_clave, x.fraccion, x.puesto_trabajo
+          FROM (SELECT DISTINCT a2.modalidad_clave, r2.fraccion, a2.puesto_trabajo
+                  FROM afiliacion a2 JOIN registro_patronal r2 USING (registro_patronal_id)) x
+         WHERE NOT fn_puesto_valido(x.modalidad_clave, x.fraccion, x.puesto_trabajo)) malo
+    ON malo.modalidad_clave = a.modalidad_clave AND malo.fraccion = r.fraccion
+   AND malo.puesto_trabajo IS NOT DISTINCT FROM a.puesto_trabajo
 UNION ALL
-SELECT 'Código postal que no corresponde al estado del domicilio', count(*)
-  FROM derechohabiente d JOIN regla_cp_estados x USING (estado)
- WHERE left(d.codigo_postal, 2)::int NOT BETWEEN x.cp_min AND x.cp_max
+SELECT 'Código postal que no corresponde al estado del domicilio (derechohabiente, patrón o unidad médica)', count(*)
+  FROM (SELECT codigo_postal, estado FROM derechohabiente
+        UNION ALL SELECT codigo_postal, estado FROM patron
+        UNION ALL SELECT codigo_postal, estado FROM unidad_medica) d
+  LEFT JOIN regla_cp_estados x USING (estado)
+ WHERE x.estado IS NULL OR left(d.codigo_postal, 2)::int NOT BETWEEN x.cp_min AND x.cp_max
 $$;
 COMMENT ON FUNCTION fn_revisar_clinica() IS
     'Coherencia clínica y de contenido según las reglas de datos/reglas (todas deben dar 0)';

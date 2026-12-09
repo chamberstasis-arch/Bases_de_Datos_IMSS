@@ -52,6 +52,80 @@ CREATE FUNCTION fn_unidad_empleado(empleado varchar) RETURNS integer LANGUAGE sq
      WHERE e.matricula = empleado
 $$;
 
+-- Modalidad de un registro patronal: sus posiciones 9 y 10. El número tiene 11: letra y dos dígitos del municipio,
+-- cinco del consecutivo de la subdelegación, dos de la modalidad y el dígito verificador.
+CREATE FUNCTION fn_modalidad_registro(numero text) RETURNS text LANGUAGE sql IMMUTABLE AS $$
+    SELECT substr(numero, 9, 2)
+$$;
+
+-- ¿El código postal es del estado? Sus dos primeros dígitos (SEPOMEX) están en el rango del estado (regla_cp_estados).
+-- Un estado que no está en la regla (nombre no oficial) no se admite.
+CREATE FUNCTION fn_cp_del_estado(cp text, entidad text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+BEGIN
+    RETURN coalesce((SELECT left(cp, 2)::int BETWEEN x.cp_min AND x.cp_max FROM regla_cp_estados x WHERE x.estado = entidad),
+                    false);
+END $$;
+
+-- Grupo de un patrón por su razón social o su RFC (regla_registros): la modalidad de los registros que puede tener
+-- (32 una institución educativa, 33 el IMSS, 38 un gobierno). NULL: una empresa, que no pertenece a ningún grupo.
+CREATE FUNCTION fn_grupo_patron(rfc_ text, razon_social_ text) RETURNS text LANGUAGE plpgsql STABLE AS $$
+BEGIN
+    RETURN (SELECT x.registro FROM regla_registros x
+             WHERE x.rfc = rfc_ OR razon_social_ ~ x.razon_social ORDER BY x.n LIMIT 1);
+END $$;
+
+-- ¿Un patrón de ese grupo puede tener un registro de esa modalidad? Las empresas, solo de las modalidades que no son
+-- de ningún grupo.
+CREATE FUNCTION fn_registro_del_grupo(grupo text, modalidad text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+BEGIN
+    RETURN CASE WHEN grupo IS NOT NULL THEN grupo = modalidad
+                ELSE NOT EXISTS (SELECT 1 FROM regla_registros x WHERE x.registro = modalidad) END;
+END $$;
+
+-- Fin del periodo en que una afiliación da cobertura: la baja o, si es antes, el fin de vigencia (cuotas pagadas o
+-- ciclo escolar). Sin ninguna de las dos, sigue abierta.
+CREATE FUNCTION fn_fin_afiliacion(baja date, fin_vigencia date) RETURNS date LANGUAGE sql IMMUTABLE AS $$
+    SELECT LEAST(coalesce(baja, 'infinity'), coalesce(fin_vigencia, 'infinity'))
+$$;
+
+-- ¿El puesto de trabajo corresponde a la afiliación? (regla_puestos) Si la modalidad tiene puestos propios, uno de
+-- ellos (vacío = sin puesto: Seguro de Salud para la Familia y continuación voluntaria); si es un empleo, uno general
+-- o uno de la actividad del patrón: la regla da el inicio de la fracción del registro (Catálogo de Actividades del
+-- RACERF, art. 196: un dígito es la división económica, dos el grupo, tres la fracción).
+CREATE FUNCTION fn_puesto_valido(modalidad text, fraccion text, puesto text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM regla_puestos x WHERE x.modalidad = fn_puesto_valido.modalidad) THEN
+        RETURN EXISTS (SELECT 1 FROM regla_puestos x
+                        WHERE x.modalidad = fn_puesto_valido.modalidad AND x.puesto IS NOT DISTINCT FROM fn_puesto_valido.puesto);
+    END IF;
+    RETURN EXISTS (SELECT 1 FROM regla_puestos x
+                    WHERE x.modalidad IS NULL AND (x.actividad IS NULL OR fraccion LIKE x.actividad || '%')
+                      AND x.puesto = fn_puesto_valido.puesto);
+END $$;
+
+-- Continuación voluntaria (modalidad 40, LSS art. 218): al ser dado de baja del régimen obligatorio, con al menos 52
+-- cotizaciones semanales en los cinco años anteriores a la baja. Se cuentan los días con alguna afiliación propia de
+-- régimen obligatorio (sin la de pensionado) en esos cinco años, sin contar dos veces los días con dos empleos.
+CREATE FUNCTION fn_continuacion_permitida(persona integer, alta date) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+DECLARE baja date; semanas numeric; anios numeric;
+BEGIN
+    SELECT valor INTO semanas FROM regla_parametros WHERE nombre = 'continuacion_semanas_minimas';
+    SELECT valor INTO anios FROM regla_parametros WHERE nombre = 'continuacion_anios';
+    SELECT max(a.fecha_baja) INTO baja
+      FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
+     WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_clave <> 'PE'
+       AND a.fecha_baja <= alta;
+    IF baja IS NULL THEN
+        RETURN false;
+    END IF;
+    RETURN (SELECT count(DISTINCT d)
+              FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave,
+                   generate_series(GREATEST(a.fecha_alta, (baja - make_interval(years => anios::int))::date),
+                                   LEAST(a.fecha_baja, baja) - 1, INTERVAL '1 day') d
+             WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_clave <> 'PE'
+               AND a.fecha_alta < baja) >= semanas * 7;
+END $$;
+
 -- ======================================== Organización
 CREATE FUNCTION fn_subdelegacion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -61,6 +135,15 @@ BEGIN
     RETURN NEW;
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON subdelegacion FOR EACH ROW EXECUTE FUNCTION fn_subdelegacion_validar();
+
+CREATE FUNCTION fn_unidad_medica_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NOT fn_cp_del_estado(NEW.codigo_postal, NEW.estado) THEN
+        PERFORM fn_rechazar(format('El código postal %s de la unidad «%s» no es del estado %s', NEW.codigo_postal, NEW.nombre, NEW.estado));
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON unidad_medica FOR EACH ROW EXECUTE FUNCTION fn_unidad_medica_validar();
 
 CREATE FUNCTION fn_cama_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -92,6 +175,9 @@ BEGIN
        OR substr(NEW.agregado_medico, 3, 4) <> to_char(NEW.fecha_nacimiento, 'YYYY') THEN
         PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo, al año de nacimiento o al registro de %s',
                                    NEW.agregado_medico, NEW.tipo_registro));
+    END IF;
+    IF NOT fn_cp_del_estado(NEW.codigo_postal, NEW.estado) THEN
+        PERFORM fn_rechazar(format('El código postal %s no es del estado %s', NEW.codigo_postal, NEW.estado));
     END IF;
     IF TG_OP = 'UPDATE' AND NEW.tipo_registro <> OLD.tipo_registro THEN
         PERFORM fn_rechazar('El tipo de registro no cambia: la persona puede tener otro registro del otro tipo');
@@ -248,20 +334,80 @@ END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON adscripcion FOR EACH ROW EXECUTE FUNCTION fn_adscripcion_validar();
 
 -- ======================================== Afiliación
-CREATE FUNCTION fn_registro_patronal_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION fn_patron_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NEW.estatus <> 'vigente'
-       AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.registro_patronal_id = NEW.registro_patronal_id AND a.fecha_baja IS NULL) THEN
-        PERFORM fn_rechazar(format('El registro patronal %s tiene afiliaciones vigentes: primero se dan de baja', NEW.numero_registro));
+    IF NOT fn_cp_del_estado(NEW.codigo_postal, NEW.estado) THEN
+        PERFORM fn_rechazar(format('El código postal %s del patrón %s no es del estado %s', NEW.codigo_postal, NEW.rfc, NEW.estado));
+    END IF;
+    -- cambiar la razón social o el RFC no puede dejar registros de una modalidad que el patrón ya no puede tener
+    IF TG_OP = 'UPDATE' AND EXISTS (
+           SELECT 1 FROM registro_patronal r
+            WHERE r.patron_id = NEW.patron_id
+              AND NOT fn_registro_del_grupo(fn_grupo_patron(NEW.rfc, NEW.razon_social), fn_modalidad_registro(r.numero_registro))) THEN
+        PERFORM fn_rechazar(format('El patrón %s tiene registros patronales de una modalidad que no corresponde a «%s»',
+                                   NEW.rfc, NEW.razon_social));
     END IF;
     RETURN NEW;
 END $$;
-CREATE TRIGGER tg_validar BEFORE UPDATE OF estatus ON registro_patronal FOR EACH ROW EXECUTE FUNCTION fn_registro_patronal_validar();
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON patron FOR EACH ROW EXECUTE FUNCTION fn_patron_validar();
+
+CREATE FUNCTION fn_registro_patronal_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE pat patron; otra smallint; sub integer;
+BEGIN
+    -- número: letra y dos dígitos del municipio, consecutivo de cinco, modalidad de dos y dígito verificador
+    IF NEW.numero_registro !~ '^[A-Z][0-9]{10}$'
+       OR NOT EXISTS (SELECT 1 FROM modalidad WHERE clave = fn_modalidad_registro(NEW.numero_registro)) THEN
+        PERFORM fn_rechazar(format('El registro patronal %s no tiene el formato del IMSS (letra, 10 dígitos y, en las '
+                                   'posiciones 9 y 10, una modalidad del catálogo)', NEW.numero_registro));
+    END IF;
+    -- la fracción es de tres dígitos y determina la clase de riesgo (Catálogo de Actividades, RACERF art. 196)
+    IF NEW.fraccion !~ '^[0-9]{3}$' THEN
+        PERFORM fn_rechazar(format('La fracción %s no es de tres dígitos', NEW.fraccion));
+    END IF;
+    SELECT r.clase INTO otra FROM registro_patronal r
+     WHERE r.fraccion = NEW.fraccion AND r.clase <> NEW.clase AND r.registro_patronal_id <> NEW.registro_patronal_id LIMIT 1;
+    IF FOUND THEN
+        PERFORM fn_rechazar(format('La fracción %s es de clase %s; el registro %s dice clase %s', NEW.fraccion, otra,
+                                   NEW.numero_registro, NEW.clase));
+    END IF;
+    -- el prefijo (municipio) pertenece a una sola subdelegación
+    SELECT r.subdelegacion_id INTO sub FROM registro_patronal r
+     WHERE left(r.numero_registro, 3) = left(NEW.numero_registro, 3) AND r.subdelegacion_id <> NEW.subdelegacion_id
+       AND r.registro_patronal_id <> NEW.registro_patronal_id LIMIT 1;
+    IF FOUND THEN
+        PERFORM fn_rechazar(format('El prefijo %s del registro %s es de la subdelegación %s, no de la %s',
+                                   left(NEW.numero_registro, 3), NEW.numero_registro, sub, NEW.subdelegacion_id));
+    END IF;
+    -- la modalidad del registro corresponde al patrón: estudiantes en instituciones educativas (32), el IMSS (33),
+    -- gobiernos (38) y empresas (las demás)
+    SELECT * INTO pat FROM patron WHERE patron_id = NEW.patron_id;
+    IF NOT fn_registro_del_grupo(fn_grupo_patron(pat.rfc, pat.razon_social), fn_modalidad_registro(NEW.numero_registro)) THEN
+        PERFORM fn_rechazar(format('El registro %s es de la modalidad %s, que no corresponde al patrón «%s»',
+                                   NEW.numero_registro, fn_modalidad_registro(NEW.numero_registro), pat.razon_social));
+    END IF;
+    IF TG_OP = 'UPDATE' AND NEW.estatus <> 'vigente'
+       AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.registro_patronal_id = NEW.registro_patronal_id AND a.fecha_baja IS NULL) THEN
+        PERFORM fn_rechazar(format('El registro patronal %s tiene afiliaciones vigentes: primero se dan de baja', NEW.numero_registro));
+    END IF;
+    -- cambiar el número (su modalidad) o la fracción no puede dejar afiliaciones que ya no le corresponden
+    IF TG_OP = 'UPDATE' AND (NEW.numero_registro, NEW.fraccion) IS DISTINCT FROM (OLD.numero_registro, OLD.fraccion)
+       AND EXISTS (SELECT 1 FROM afiliacion a
+                    WHERE a.registro_patronal_id = NEW.registro_patronal_id
+                      AND (NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x
+                                        WHERE x.modalidad = a.modalidad_clave AND x.registro = fn_modalidad_registro(NEW.numero_registro))
+                           OR NOT fn_puesto_valido(a.modalidad_clave, NEW.fraccion, a.puesto_trabajo))) THEN
+        PERFORM fn_rechazar(format('El registro %s tiene afiliaciones de otra modalidad o con puestos de otra actividad',
+                                   NEW.numero_registro));
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON registro_patronal FOR EACH ROW EXECUTE FUNCTION fn_registro_patronal_validar();
 
 CREATE FUNCTION fn_afiliacion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE p derechohabiente;
+DECLARE p derechohabiente; reg registro_patronal; fin date := fn_fin_afiliacion(NEW.fecha_baja, NEW.fecha_fin_vigencia);
 BEGIN
     SELECT * INTO p FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id;
+    SELECT * INTO reg FROM registro_patronal WHERE registro_patronal_id = NEW.registro_patronal_id;
     IF p.tipo_registro <> 'asegurado' THEN
         PERFORM fn_rechazar(format('El derechohabiente %s es un registro de beneficiario: la afiliación va en su registro de asegurado',
                                    NEW.derechohabiente_id));
@@ -269,12 +415,47 @@ BEGIN
     IF NEW.fecha_alta < p.fecha_nacimiento + INTERVAL '15 years' THEN
         PERFORM fn_rechazar('Afiliación antes de los 15 años del asegurado');
     END IF;
-    IF NEW.fecha_baja IS NULL
-       AND (SELECT estatus FROM registro_patronal WHERE registro_patronal_id = NEW.registro_patronal_id) <> 'vigente' THEN
+    IF NEW.fecha_baja IS NULL AND reg.estatus <> 'vigente' THEN
         PERFORM fn_rechazar(format('El registro patronal %s no está vigente', NEW.registro_patronal_id));
     END IF;
     IF coalesce(NEW.fecha_baja, 'infinity') > p.fecha_defuncion THEN
         PERFORM fn_rechazar('La afiliación sigue vigente después de la defunción');
+    END IF;
+    -- la modalidad es la del registro patronal (posiciones 9 y 10 de su número); los registros del IMSS (33) también
+    -- admiten pensionados (PE) y continuación voluntaria (40)
+    IF NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x
+                    WHERE x.modalidad = NEW.modalidad_clave AND x.registro = fn_modalidad_registro(reg.numero_registro)) THEN
+        PERFORM fn_rechazar(format('La modalidad %s no corresponde al registro patronal %s, que es de la modalidad %s',
+                                   NEW.modalidad_clave, reg.numero_registro, fn_modalidad_registro(reg.numero_registro)));
+    END IF;
+    IF NOT fn_puesto_valido(NEW.modalidad_clave, reg.fraccion, NEW.puesto_trabajo) THEN
+        PERFORM fn_rechazar(format('El puesto «%s» no corresponde a la modalidad %s ni a la actividad del patrón (fracción %s)',
+                                   coalesce(NEW.puesto_trabajo, '(sin puesto)'), NEW.modalidad_clave, reg.fraccion));
+    END IF;
+    -- seguro facultativo: vence con el ciclo escolar y es para quien no tiene otra seguridad social propia
+    IF NEW.modalidad_clave = '32' AND NEW.fecha_fin_vigencia IS NULL THEN
+        PERFORM fn_rechazar('El seguro facultativo vence con el ciclo escolar: falta la fecha de fin de vigencia');
+    END IF;
+    IF NEW.modalidad_clave <> '40' AND EXISTS (
+           SELECT 1 FROM afiliacion a
+            WHERE a.derechohabiente_id = NEW.derechohabiente_id AND a.afiliacion_id <> NEW.afiliacion_id
+              AND a.modalidad_clave <> '40' AND '32' IN (a.modalidad_clave, NEW.modalidad_clave)
+              AND a.fecha_alta < fin AND NEW.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)) THEN
+        PERFORM fn_rechazar(format('El seguro facultativo es para quien no tiene otra seguridad social: el asegurado %s '
+                                   'tendría el facultativo y otra afiliación a la vez', NEW.derechohabiente_id));
+    END IF;
+    -- continuación voluntaria (LSS art. 218): después de la baja del régimen obligatorio, sin traslaparse con él
+    IF NEW.modalidad_clave = '40' AND NOT fn_continuacion_permitida(NEW.derechohabiente_id, NEW.fecha_alta) THEN
+        PERFORM fn_rechazar(format('Continuación voluntaria sin 52 semanas en el régimen obligatorio en los cinco años '
+                                   'anteriores a la baja (asegurado %s)', NEW.derechohabiente_id));
+    END IF;
+    IF EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
+                WHERE a.derechohabiente_id = NEW.derechohabiente_id AND a.afiliacion_id <> NEW.afiliacion_id
+                  AND ((NEW.modalidad_clave = '40' AND m.regimen = 'obligatorio')
+                       OR (a.modalidad_clave = '40' AND (SELECT regimen FROM modalidad WHERE clave = NEW.modalidad_clave) = 'obligatorio'))
+                  AND a.fecha_alta < fin AND NEW.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)) THEN
+        PERFORM fn_rechazar(format('La continuación voluntaria es para quien dejó el régimen obligatorio: el asegurado %s '
+                                   'la tendría junto con un empleo o una pensión', NEW.derechohabiente_id));
     END IF;
     RETURN NEW;
 END $$;

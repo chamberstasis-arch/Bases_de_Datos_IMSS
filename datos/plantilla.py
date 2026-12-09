@@ -127,24 +127,7 @@ def pesos_por_rango(lista, s=0.7, desfase=6):
 
 
 # ------------------------------------------------------------------------------------------- empleo
-PUESTOS = _unicos("""
-Auxiliar administrativo, Operador de producción, Vendedor, Docente, Chofer, Contador, Técnico de mantenimiento,
-Analista, Almacenista, Supervisor, Cajero, Recepcionista, Guardia de seguridad, Cocinero, Mesero, Ayudante general,
-Soldador, Electricista, Mecánico automotriz, Montacarguista, Capturista de datos, Ejecutivo de ventas,
-Agente de call center, Enfermero, Auxiliar de enfermería, Químico de laboratorio, Ingeniero de procesos,
-Ingeniero de calidad, Inspector de calidad, Programador, Soporte técnico, Diseñador gráfico, Gerente de tienda,
-Jefe de producción, Coordinador de logística, Repartidor, Operador de transporte, Carpintero, Albañil,
-Plomero, Pintor, Jardinero, Intendente, Lavaplatos, Panadero, Carnicero, Costurera, Cortador, Empacador,
-Estibador, Promotor, Asesor financiero, Auxiliar contable, Abogado, Asistente de dirección, Secretaria,
-Archivista, Bibliotecario, Educadora, Profesor de educación física, Trabajador social, Psicólogo, Nutriólogo,
-Farmacéutico, Dependiente de farmacia, Óptico, Fotógrafo, Operador de maquinaria, Tornero, Fresador,
-Técnico electrónico, Técnico en refrigeración, Instalador de redes, Operador de grúa, Supervisor de obra,
-Arquitecto, Ingeniero civil, Topógrafo, Agrónomo, Jornalero agrícola, Ordeñador, Avicultor, Pescador,
-Operador de planta, Laboratorista industrial, Comprador, Gestor de cobranza, Analista de crédito,
-Ejecutivo bancario, Cajero bancario, Auditor, Agente de seguros, Asesor inmobiliario, Hostess, Barista,
-Recamarista, Camarista, Botones, Conductor de plataforma, Mensajero, Operador de montacargas, Despachador,
-Gasolinero, Velador, Encargado de almacén, Jefe de turno, Gerente de recursos humanos, Reclutador, Capacitador
-""")
+# Los puestos de trabajo están en datos/reglas/puestos.csv (por modalidad y por división económica del patrón).
 
 # ------------------------------------------------------------------------------------------- expediente
 TIPOS_SANGRE = (['O+', 'A+', 'B+', 'O-', 'A-', 'AB+', 'B-', 'AB-'], [59, 24, 9, 3, 2, 2, 0.6, 0.4])
@@ -216,7 +199,7 @@ METODOS_LABORATORIO = ['Fotometría automatizada', 'Citometría de flujo', 'Inmu
                        'Aglutinación', 'Cultivo e identificación automatizada', 'Tira reactiva y microscopía']
 
 # ------------------------------------------------------------------------------------------- reglas clínicas
-# Categoría del diagnóstico (inicio del nombre en diagnostico.xlsx) -> sistemas de sintoma.xlsx que la explican.
+# Categoría del diagnóstico (inicio del nombre en diagnostico.csv) -> sistemas de sintoma.csv que la explican.
 SISTEMAS_POR_CATEGORIA = {
     'Enfermedades infecciosas': ['General y Constitucional', 'Gastrointestinal', 'Respiratorio', 'Dermatológico'],
     'Neoplasias': ['General y Constitucional', 'Hematológico', 'Gastrointestinal'],
@@ -274,7 +257,7 @@ PESOS_CATEGORIA = {
                   'Neoplasias': 4},
     },
 }
-# Medicamentos (id de 09_medicamento.xlsx) para cada categoría de diagnóstico.
+# Medicamentos (id de medicamento.csv) para cada categoría de diagnóstico.
 MEDICAMENTOS_POR_CATEGORIA = {
     'Enfermedades infecciosas': [21, 22, 23, 24, 29, 31, 36, 42, 43, 47, 52, 56, 57, 58, 63, 64, 65, 1, 2, 3, 129, 125],
     'Neoplasias': [1, 17, 108, 120, 115, 162, 164, 185],
@@ -322,7 +305,7 @@ ESTUDIOS_POR_CLAVE = {
     'J44': [45, 55, 21], 'K21': [74], 'K29': [74, 1], 'N40': [37, 59, 27], 'I20': [20, 54, 68, 69, 13],
     'I25': [54, 68, 69, 70, 13], 'I48': [54, 70, 68, 5], 'I50': [54, 68, 45, 10], 'M17': [47], 'M16': [47],
     'M05': [36, 2, 1], 'M06': [36, 2, 1], 'G40': [72, 65], 'Z34': [39, 49, 27, 1, 23, 33, 34, 35], 'Z35': [39, 49, 27, 1, 8, 23, 33, 34],
-    'Z00': [], 'C50': [51, 60, 1], 'C61': [37, 59], 'C53': [44, 50], 'N30': [27, 40], 'N39': [27, 40], 'N10': [27, 40, 1],
+    'Z00': [], 'C50': [51, 60, 1], 'C61': [37, 59], 'C62': [23, 1], 'C53': [44, 50], 'N30': [27, 40], 'N39': [27, 40], 'N10': [27, 40, 1],
     'A09': [30, 31, 42], 'J18': [45, 1], 'J02': [41], 'J03': [41], 'D50': [1, 18], 'K80': [48, 14], 'K35': [1, 48],
     'S': [47, 56, 57, 63, 65], 'M54': [57, 56, 53], 'O': [49, 1, 27, 38, 23, 7], 'Z12.3': [51], 'Z12.4': [44], 'Z12.5': [37],
 }
@@ -353,7 +336,7 @@ URGENCIAS_INYECTABLES = {
     'Trastornos mentales': [157, 158],
     'Neoplasias': [122, 20, 110],
 }
-# Estudios (id de 17_estudio.xlsx) que se piden para cada categoría.
+# Estudios (id de estudio.csv) que se piden para cada categoría.
 ESTUDIOS_POR_CATEGORIA = {
     'Enfermedades infecciosas': [1, 2, 27, 30, 31, 32, 40, 41, 42, 43, 45, 33, 34, 35],
     'Neoplasias': [1, 10, 14, 19, 48, 52, 66],
@@ -377,11 +360,7 @@ ESTUDIOS_POR_CATEGORIA = {
 }
 
 
-# Estudios que solo aplican a un sexo o a partir de cierta edad: id -> (sexo, edad mínima, edad máxima)
-ESTUDIO_SEXO_EDAD = {37: ('H', 40, 120), 44: ('M', 21, 120), 51: ('M', 40, 120), 60: ('M', 15, 120),
-                     50: ('M', 12, 120), 23: ('M', 12, 55), 38: ('M', 12, 55), 39: ('M', 15, 45), 49: ('M', 15, 45),
-                     64: (None, 45, 120), 24: (None, 12, 120), 12: (None, 12, 120), 69: (None, 18, 120),
-                     55: (None, 6, 120), 26: (None, 12, 120)}
+# Los estudios que solo aplican a un sexo o a ciertas edades están en datos/reglas/estudios.csv.
 
 # Especialidad (área médica) que atiende cada categoría en consulta externa y en hospitalización.
 AREA_ESPECIALIDAD = {

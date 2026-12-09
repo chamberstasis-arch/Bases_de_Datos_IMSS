@@ -140,7 +140,7 @@ La transcripción se corta a los 30 minutos: lo que se dijo después no está.
 ### 2.3 Lo implementado (rama `propuesta-cita-estudios`)
 
 Probado con `python3 construir.py --temporal` (carga básica): la base coincide con el diagrama v18, la carga entra
-fila por fila con los disparadores activos, la verificación da 0 y pasan **122 de 122** pruebas (110 de antes y 12
+fila por fila con los disparadores activos, la verificación da 0 y pasan **152 de 152** pruebas (140 de `main` y 12
 nuevas).
 
 | Dónde | Cambio |
@@ -148,16 +148,16 @@ nuevas).
 | `sql/07_laboratorio.sql` | `detalle_solicitud.cita_id` (FK a `cita`, nula mientras no se agenda), índice y `CHECK`: un estudio realizado tiene cita |
 | `sql/11_reglas.sql` | Cita de laboratorio o gabinete: sin médico (se rechaza si lo lleva), sin nota automática ni exigida, sin receta, solicitud, ingreso ni incapacidad, y no admite notas. `detalle_solicitud`: la cita de realización es del mismo paciente, del tipo del estudio (o la misma que lo pidió, en urgencias), no anterior a la orden; para realizarlo, la cita está en atención o atendida, no antes de su hora y con personal de su unidad |
 | `sql/12_vistas.sql` | `v_cita.tipo` = `estudio` en laboratorio y gabinete; `v_solicitud_estudio` agrega el estatus `agendada` |
-| `sql/13_revision.sql` | Las mismas reglas en bloque (7 nuevas), para la carga masiva |
+| `sql/13_revision.sql` | Las mismas reglas en bloque (7 nuevas: 113 en total), para la carga masiva |
 | `sql/31_pruebas_reglas.sql` | 12 pruebas nuevas (1 aceptar, 8 fallar, 2 detectar, 1 flujo) |
 | `datos/generar_datos_inventados.py` | Una cita de estudios por área de la solicitud, en la hora que ya calculaba; en urgencias, la misma urgencia. Se cancela la solicitud si ese día no hay derecho o el paciente está hospitalizado |
 | `modelo/` y `Desarrollo/diagrama/modelo_v18.py` | Columna nueva y circuito justificado: 263 columnas, 48 llaves, 13 circuitos |
 | Documentación | `docs/disparadores.md`, `docs/insertar-datos.md`, conteos del README y de la guía avanzada |
 
-Datos de la carga básica: 2,929 citas de laboratorio y gabinete (866 con dos estudios y 320 con tres); 1,602
+Datos de la carga básica: 2,922 citas de laboratorio y gabinete (926 con dos estudios y 304 con tres); 1,791
 estudios de urgencias se realizan en la misma urgencia. Como el generador comparte su secuencia aleatoria, cambian
 también otros valores ficticios (correos, fechas), todos dentro de las reglas.
 
-Pendiente: `sql/22_carga_masiva.sql` y `datos/csv_masiva.sha256` se regeneran al construir la masiva
-(`python3 montar_completa.py`, o `construir.py --carga masiva --actualizar-huella`); no se probó con el millón.
-
+Pendiente (la base del millón, que puede cambiar): `sql/22_carga_masiva.sql` y `datos/csv_masiva.sha256` siguen
+como venían de `main`, sin la columna `cita_id`. Mientras no se regeneren, `python3 montar_completa.py` falla; la
+base pequeña funciona. Se regeneran con `python3 construir.py --temporal --carga masiva --actualizar-huella`.

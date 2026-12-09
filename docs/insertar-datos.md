@@ -60,9 +60,17 @@ SELECT k.consultorio_id, u.nombre AS unidad, k.numero
 SELECT matricula, nombres, primer_apellido, turno
   FROM empleado WHERE consultorio_id = 25 AND puesto = 'medico' ORDER BY turno, matricula DESC;   -- ← cámbialo
 
--- Un registro patronal vigente y la modalidad 10 (trabajador permanente de la ciudad)
-SELECT registro_patronal_id, numero_registro FROM registro_patronal WHERE estatus = 'vigente' ORDER BY 1 LIMIT 5;
-SELECT clave, descripcion FROM modalidad ORDER BY clave;
+-- Registros patronales vigentes con su modalidad (posiciones 9 y 10 del número) y el giro del patrón (fracción).
+-- La afiliación lleva la modalidad de su registro: 10 en una empresa, 32 (estudiantes) en una institución
+-- educativa, 38 en un gobierno; los del IMSS (33) admiten 33, 40 y PE.
+SELECT r.registro_patronal_id, r.numero_registro, fn_modalidad_registro(r.numero_registro) AS modalidad, r.fraccion,
+       p.razon_social
+  FROM registro_patronal r JOIN patron p USING (patron_id)
+ WHERE r.estatus = 'vigente' ORDER BY 1 LIMIT 20;
+SELECT modalidad, registro FROM regla_modalidad_registro ORDER BY 1;      -- qué registro admite cada modalidad
+-- Puestos admitidos: los de la modalidad (32 Estudiante, PE Pensionado, 33 y 40 sin puesto) o, en un empleo,
+-- los generales (actividad vacía) y los de la actividad del patrón (inicio de su fracción)
+SELECT modalidad, actividad, puesto FROM regla_puestos ORDER BY 1, 2, 3;
 
 -- Áreas de una unidad (urgencias, especialidades, laboratorio…) y su categoría
 SELECT a.area_unidad_id, m.nombre, m.categoria
@@ -102,9 +110,12 @@ VALUES ('12345678901', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN09', 'Juan', 'P
 -- automático: se abre su expediente
 
 INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta)
-SELECT d.derechohabiente_id, 1, '10',                                              -- ← registro patronal y modalidad
-       'Auxiliar administrativo', CURRENT_DATE
-  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
+SELECT d.derechohabiente_id, r.registro_patronal_id, '10',                         -- ← registro de una empresa y modalidad
+       'Auxiliar administrativo', CURRENT_DATE                                     -- ← puesto general o de su actividad
+  FROM derechohabiente d,
+       (SELECT min(registro_patronal_id) AS registro_patronal_id FROM registro_patronal
+         WHERE estatus = 'vigente' AND fn_modalidad_registro(numero_registro) = '10') r
+ WHERE d.curp = 'PELJ900101HDFRPN09';
 
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
 SELECT d.derechohabiente_id, 25, 'matutino', CURRENT_DATE                          -- ← consultorio de §1
@@ -122,9 +133,9 @@ Lo que debe cumplirse:
 | `tipo_registro` | `asegurado` (quien cotiza, con su NSS) o `beneficiario` (familiar, con el NSS de su titular). No cambia después del alta |
 | `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un registro de beneficiario va su parentesco: `CONY`, `HIJO`…, y se recalcula solo (§3). Ejemplo: `1M1990OR` |
 | `sexo` | `H` o `M` |
-| `codigo_postal` | 5 dígitos, del estado del domicilio (la Ciudad de México va de 01 a 16) |
+| `codigo_postal` | 5 dígitos, del estado del domicilio (la Ciudad de México va de 01 a 16): lo exige un disparador |
 | `telefono` | 10 dígitos |
-| afiliación | desde los 15 años, en un registro patronal vigente |
+| afiliación | desde los 15 años, en un registro patronal vigente, con la modalidad de su registro y un puesto admitido (ver §1). El seguro facultativo (32) lleva fin de vigencia y no se traslapa con otra afiliación propia; la continuación voluntaria (40) va después de una baja con 52 semanas cotizadas en los cinco años previos y no junto con un empleo (LSS art. 218) |
 | adscripción | un consultorio de medicina familiar de su estado. Turno `matutino` o `vespertino`; una sola vigente |
 
 ## 3. Beneficiario de un titular

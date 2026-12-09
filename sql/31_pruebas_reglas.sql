@@ -109,6 +109,31 @@ BEGIN
     END;
 END $$;
 
+-- revision_detecta: con los disparadores de esas tablas apagados (como en la carga masiva), la sentencia entra y
+-- la revisión en bloque la señala: la regla en bloque equivale al disparador.
+CREATE FUNCTION pg_temp.revision_detecta(regla text, tablas regclass[], sentencia text) RETURNS void LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint; detectadas bigint; t regclass;
+BEGIN
+    BEGIN
+        FOREACH t IN ARRAY tablas LOOP
+            EXECUTE format('ALTER TABLE %s DISABLE TRIGGER USER', t);
+        END LOOP;
+        EXECUTE sentencia;
+        GET DIAGNOSTICS afectadas = ROW_COUNT;
+        SELECT coalesce(sum(x.violaciones), 0) INTO detectadas
+          FROM (SELECT * FROM fn_revisar_reglas() UNION ALL SELECT * FROM fn_revisar_cardinalidad()
+                UNION ALL SELECT * FROM fn_revisar_coherencia() UNION ALL SELECT * FROM fn_revisar_clinica()) x
+         WHERE x.regla = revision_detecta.regla;
+        RAISE EXCEPTION '%', detectadas USING ERRCODE = 'P0098';                -- deshace la sentencia y el ALTER
+    EXCEPTION
+        WHEN SQLSTATE 'P0098' THEN
+            INSERT INTO prueba (regla, resultado, detalle)
+            VALUES ('Sin disparador: ' || regla, CASE WHEN SQLERRM::bigint > 0 THEN 'OK' WHEN afectadas = 0 THEN 'SIN CASO' ELSE 'FALLA' END,
+                    CASE WHEN SQLERRM::bigint > 0 THEN 'detectada por la revisión (' || SQLERRM || ')'
+                         WHEN afectadas = 0 THEN 'no hubo filas que probar' ELSE 'la revisión no la detectó' END);
+    END;
+END $$;
+
 CREATE FUNCTION pg_temp.carga_debe_fallar(regla text, tabla regclass, sentencia text, motivo text) RETURNS void
 LANGUAGE plpgsql AS $$
 DECLARE afectadas bigint;
@@ -576,9 +601,117 @@ PERFORM pg_temp.debe_detectar('Llaves: número de consultorio repetido en la mis
     SELECT 2000000000, a2.area_unidad_id, k.numero FROM consultorio k JOIN area_unidad a USING (area_unidad_id)
       JOIN area_unidad a2 ON a2.unidad_medica_id = a.unidad_medica_id AND a2.area_unidad_id <> a.area_unidad_id
      ORDER BY k.consultorio_id, a2.area_unidad_id LIMIT 1$q$);
-PERFORM pg_temp.debe_detectar('Incapacidad sin un empleo vigente al iniciar',
+PERFORM pg_temp.revision_detecta('Incapacidad sin un empleo vigente al iniciar', ARRAY['afiliacion'::regclass],
   $q$UPDATE afiliacion SET modalidad_clave = 'PE'
       WHERE derechohabiente_id = (SELECT derechohabiente_id FROM v_incapacidad ORDER BY serie_folio LIMIT 1)$q$);
+
+-- ---- Afiliación y registro patronal (modalidad del registro, giro del patrón, puesto, facultativo y continuación)
+PERFORM pg_temp.debe_fallar('Registro patronal que no tiene el formato del IMSS (letra y 10 dígitos)',
+  $q$UPDATE registro_patronal SET numero_registro = 'X123' WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal)$q$);
+PERFORM pg_temp.debe_fallar('Registro patronal con una modalidad que no está en el catálogo (posiciones 9 y 10)',
+  $q$UPDATE registro_patronal SET numero_registro = left(numero_registro, 8) || '99' || right(numero_registro, 1)
+      WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal)$q$);
+PERFORM pg_temp.debe_fallar('Fracción con otra clase de riesgo que la de sus demás registros',
+  $q$UPDATE registro_patronal SET clase = CASE clase WHEN 1 THEN 2 ELSE 1 END
+      WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+              WHERE fraccion IN (SELECT fraccion FROM registro_patronal GROUP BY 1 HAVING count(*) > 1))$q$);
+PERFORM pg_temp.debe_fallar('Prefijo de municipio que ya es de otra subdelegación',
+  $q$UPDATE registro_patronal SET subdelegacion_id = (SELECT min(subdelegacion_id) FROM subdelegacion
+                                                     WHERE subdelegacion_id <> registro_patronal.subdelegacion_id)
+      WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+              WHERE left(numero_registro, 3) IN (SELECT left(numero_registro, 3) FROM registro_patronal GROUP BY 1 HAVING count(*) > 1))$q$);
+PERFORM pg_temp.debe_fallar('Universidad con un registro de empresa (modalidad 10)',
+  $q$INSERT INTO registro_patronal (patron_id, subdelegacion_id, numero_registro, clase, fraccion, prima, estatus)
+    SELECT patron_id, 1, 'Z9999999109', 1, '921', 0.00544, 'vigente' FROM patron WHERE razon_social LIKE 'Universidad%' LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Empresa con un registro de seguro facultativo (modalidad 32)',
+  $q$INSERT INTO registro_patronal (patron_id, subdelegacion_id, numero_registro, clase, fraccion, prima, estatus)
+    SELECT patron_id, 1, 'Z9899999329', 1, '841', 0.00544, 'vigente' FROM patron
+     WHERE fn_grupo_patron(rfc, razon_social) IS NULL ORDER BY patron_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Patrón que deja de ser institución educativa y conserva registros de facultativo',
+  $q$UPDATE patron SET razon_social = 'Comercializadora de Prueba, S.A. de C.V.'
+      WHERE patron_id = (SELECT min(r.patron_id) FROM registro_patronal r WHERE fn_modalidad_registro(r.numero_registro) = '32')$q$);
+PERFORM pg_temp.debe_fallar('Patrón con un código postal de otro estado',
+  $q$UPDATE patron SET codigo_postal = '01000' WHERE patron_id = (SELECT min(patron_id) FROM patron WHERE estado <> 'Ciudad de México')$q$);
+PERFORM pg_temp.debe_fallar('Unidad médica con un código postal de otro estado',
+  $q$UPDATE unidad_medica SET codigo_postal = '01000'
+      WHERE unidad_medica_id = (SELECT min(unidad_medica_id) FROM unidad_medica WHERE estado <> 'Ciudad de México')$q$);
+PERFORM pg_temp.debe_fallar('Derechohabiente con un código postal de otro estado',
+  $q$UPDATE derechohabiente SET codigo_postal = '01000'
+      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente WHERE estado <> 'Ciudad de México')$q$);
+PERFORM pg_temp.debe_fallar('Empleo (modalidad 10) en el registro de una universidad',
+  $q$UPDATE afiliacion SET registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+                                                  WHERE fn_modalidad_registro(numero_registro) = '32')
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '10' AND fecha_baja IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Seguro facultativo (32) en el registro de una empresa',
+  $q$UPDATE afiliacion SET registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+                                                  WHERE fn_modalidad_registro(numero_registro) = '10' AND estatus = 'vigente')
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '32')$q$);
+PERFORM pg_temp.debe_fallar('Pensionado (PE) en un registro que no es del IMSS',
+  $q$UPDATE afiliacion SET registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+                                                  WHERE fn_modalidad_registro(numero_registro) = '10' AND estatus = 'vigente')
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = 'PE')$q$);
+PERFORM pg_temp.debe_fallar('Puesto que no es de la actividad del patrón (docente en una constructora)',
+  $q$UPDATE afiliacion SET puesto_trabajo = 'Docente'
+      WHERE afiliacion_id = (SELECT min(a.afiliacion_id) FROM afiliacion a JOIN registro_patronal r USING (registro_patronal_id)
+                              WHERE a.modalidad_clave = '10' AND r.fraccion LIKE '4%')$q$);
+PERFORM pg_temp.debe_fallar('Seguro facultativo con un puesto que no es «Estudiante»',
+  $q$UPDATE afiliacion SET puesto_trabajo = 'Chofer' WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '32')$q$);
+PERFORM pg_temp.debe_fallar('Seguro de Salud para la Familia (33) con puesto de trabajo',
+  $q$UPDATE afiliacion SET puesto_trabajo = 'Chofer' WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '33')$q$);
+PERFORM pg_temp.debe_fallar('Seguro facultativo sin fin de vigencia (ciclo escolar)',
+  $q$UPDATE afiliacion SET fecha_fin_vigencia = NULL WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '32')$q$);
+PERFORM pg_temp.debe_fallar('Seguro facultativo a la vez que un empleo',
+  $q$INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta)
+    SELECT a.derechohabiente_id, (SELECT min(registro_patronal_id) FROM registro_patronal
+                                   WHERE fn_modalidad_registro(numero_registro) = '10' AND estatus = 'vigente'),
+           '10', 'Chofer', a.fecha_alta + 30
+      FROM afiliacion a WHERE a.modalidad_clave = '32' AND a.fecha_baja IS NULL ORDER BY a.afiliacion_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Continuación voluntaria (40) sin 52 semanas en el régimen obligatorio (LSS art. 218)',
+  $q$INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, fecha_alta, fecha_baja)
+    SELECT a.derechohabiente_id, a.registro_patronal_id, '40', a.fecha_alta, a.fecha_alta + 30
+      FROM afiliacion a WHERE a.modalidad_clave = '33'
+       AND NOT EXISTS (SELECT 1 FROM afiliacion b WHERE b.derechohabiente_id = a.derechohabiente_id AND b.modalidad_clave <> '33')
+     ORDER BY a.afiliacion_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Empleo durante una continuación voluntaria (40)',
+  $q$INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta, fecha_baja)
+    SELECT a.derechohabiente_id, (SELECT min(registro_patronal_id) FROM registro_patronal
+                                   WHERE fn_modalidad_registro(numero_registro) = '10' AND estatus = 'vigente'),
+           '10', 'Chofer', a.fecha_alta + 10, a.fecha_alta + 20
+      FROM afiliacion a WHERE a.modalidad_clave = '40' ORDER BY a.afiliacion_id LIMIT 1$q$);
+PERFORM pg_temp.debe_aceptar('Continuación voluntaria (40) después de una baja con 52 semanas cotizadas',
+  $q$UPDATE afiliacion SET fecha_baja = fecha_baja - 1
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '40')$q$);
+PERFORM pg_temp.debe_aceptar('Empleo en una empresa con un puesto general (auxiliar administrativo)',
+  $q$UPDATE afiliacion SET puesto_trabajo = 'Auxiliar administrativo'
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '10')$q$);
+-- la misma regla, en bloque (carga masiva, sin disparadores)
+PERFORM pg_temp.revision_detecta('Registro patronal con un número que no es del formato del IMSS o una fracción que no es de tres dígitos',
+  ARRAY['registro_patronal'::regclass],
+  $q$UPDATE registro_patronal SET fraccion = '11' WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal)$q$);
+PERFORM pg_temp.revision_detecta('Fracción con registros patronales de distinta clase de riesgo', ARRAY['registro_patronal'::regclass],
+  $q$UPDATE registro_patronal SET clase = CASE clase WHEN 1 THEN 2 ELSE 1 END
+      WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+              WHERE fraccion IN (SELECT fraccion FROM registro_patronal GROUP BY 1 HAVING count(*) > 1))$q$);
+PERFORM pg_temp.revision_detecta('Prefijo de registro patronal (municipio) en más de una subdelegación', ARRAY['registro_patronal'::regclass],
+  $q$UPDATE registro_patronal SET subdelegacion_id = (SELECT min(subdelegacion_id) FROM subdelegacion
+                                                     WHERE subdelegacion_id <> registro_patronal.subdelegacion_id)
+      WHERE registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+              WHERE left(numero_registro, 3) IN (SELECT left(numero_registro, 3) FROM registro_patronal GROUP BY 1 HAVING count(*) > 1))$q$);
+PERFORM pg_temp.revision_detecta('Registro patronal de una modalidad que no corresponde a su patrón (institución educativa, IMSS, gobierno o empresa)',
+  ARRAY['patron'::regclass],
+  $q$UPDATE patron SET razon_social = 'Comercializadora de Prueba, S.A. de C.V.'
+      WHERE patron_id = (SELECT min(r.patron_id) FROM registro_patronal r WHERE fn_modalidad_registro(r.numero_registro) = '32')$q$);
+PERFORM pg_temp.revision_detecta('Afiliación con una modalidad que no corresponde a su registro patronal', ARRAY['afiliacion'::regclass],
+  $q$UPDATE afiliacion SET registro_patronal_id = (SELECT min(registro_patronal_id) FROM registro_patronal
+                                                  WHERE fn_modalidad_registro(numero_registro) = '10' AND estatus = 'vigente')
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = 'PE')$q$);
+PERFORM pg_temp.revision_detecta('Seguro facultativo sin fin de vigencia, o a la vez que otra afiliación de la persona',
+  ARRAY['afiliacion'::regclass],
+  $q$UPDATE afiliacion SET fecha_fin_vigencia = NULL WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '32')$q$);
+PERFORM pg_temp.revision_detecta('Continuación voluntaria (40) sin 52 semanas cotizadas en los 5 años previos a la baja, o junto con un empleo o pensión',
+  ARRAY['afiliacion'::regclass],
+  $q$UPDATE afiliacion SET fecha_alta = fecha_alta - 4000
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '40')$q$);
 
 -- ---- La cita en que se realiza un estudio (detalle_solicitud.cita_id; reunión del 8 de diciembre)
 PERFORM pg_temp.debe_aceptar('Cita de laboratorio o gabinete atendida sin médico (y sin nota médica)',
@@ -634,8 +767,8 @@ PERFORM pg_temp.debe_cumplir('Solicitud de estudios: con todos sus estudios en u
       WHERE detalle_solicitud_id = (SELECT min(d.detalle_solicitud_id) FROM detalle_solicitud d
                                       JOIN v_solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
                                      WHERE s.estatus = 'agendada')$q$,
-  $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'solicitada')
-            AND EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'agendada')$q$);
+  $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio s JOIN detalle_solicitud d ON d.solicitud_estudio_folio = s.folio
+                    WHERE d.cita_id IS NULL AND s.estatus = 'solicitada')$q$);
 
 -- ---- Coherencia clínica y de contenido (datos/reglas)
 PERFORM pg_temp.debe_detectar_clinica('Receta que repite un principio activo o junta dos antiinflamatorios',
@@ -725,11 +858,19 @@ PERFORM pg_temp.debe_detectar_clinica('Hermanos nacidos con pocos meses de difer
     UPDATE derechohabiente d SET fecha_nacimiento = par.f + 100,
            agregado_medico = '9' || substr(d.agregado_medico, 2, 1) || to_char(par.f + 100, 'YYYY') || substr(d.agregado_medico, 7)
       FROM par WHERE d.derechohabiente_id = par.id$q$);
-PERFORM pg_temp.debe_detectar_clinica('Puesto de trabajo que no corresponde a la modalidad',
+PERFORM pg_temp.revision_detecta('Puesto de trabajo que no corresponde a la modalidad o a la actividad del patrón',
+  ARRAY['afiliacion'::regclass],
   $q$UPDATE afiliacion SET puesto_trabajo = 'Abogado'
-      WHERE afiliacion_id = (SELECT min(a.afiliacion_id) FROM afiliacion a
-              JOIN modalidad m ON m.clave = a.modalidad_clave WHERE m.clave = '13')$q$);
-PERFORM pg_temp.debe_detectar_clinica('Código postal que no corresponde al estado del domicilio',
+      WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '32')$q$);
+PERFORM pg_temp.revision_detecta('Estudio pedido para un paciente fuera del sexo o la edad del estudio',
+  ARRAY['detalle_solicitud'::regclass],
+  $q$UPDATE detalle_solicitud SET estudio_id = (SELECT estudio_id FROM estudio WHERE nombre = 'Perfil Prenatal Básico IMSS')
+      WHERE detalle_solicitud_id = (SELECT min(ds.detalle_solicitud_id)
+                                      FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+                                      JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente d USING (derechohabiente_id)
+                                     WHERE d.sexo = 'H')$q$);
+PERFORM pg_temp.revision_detecta('Código postal que no corresponde al estado del domicilio (derechohabiente, patrón o unidad médica)',
+  ARRAY['derechohabiente'::regclass],
   $q$UPDATE derechohabiente SET codigo_postal = '01000'
       WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente
               WHERE estado <> 'Ciudad de México')$q$);

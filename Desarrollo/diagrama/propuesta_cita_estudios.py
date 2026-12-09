@@ -104,7 +104,7 @@ def arista(id_, t, col, d, dcol, sx, tx, puntos, etiqueta='', nuevo=False, nulo=
 
 cel('titulo', 'Propuesta: la cita en que se realizan los estudios',
     'text;html=1;fontSize=32;fontStyle=1;align=left;verticalAlign=middle;', 0, -110, 1600, 50)
-cel('sub', 'Reunión del 8 de diciembre de 2026 · Desarrollo/08_reunion_08_dic.md § 2.2 · '
+cel('sub', 'Reunión del 8 de diciembre de 2026 · Desarrollo/09_reunion_08_dic.md § 2.2 · '
     f'<font color="{VERDE}"><b>verde</b></font> = nuevo',
     'text;html=1;fontSize=16;align=left;verticalAlign=middle;fontColor=#555555;', 0, -60, 1600, 30)
 

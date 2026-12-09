@@ -10,7 +10,8 @@ Todo es reproducible (semilla fija por estado) y reconocible como inventado:
   teléfonos que inician con '000' (10 dígitos) · correos con los dominios reservados example.com/.net/.org
 Las reglas clínicas y de negocio están en datos/reglas/*.csv (ver datos/reglas.py); los valores, en la plantilla
 datos/plantilla.py (nombres por generación, apellidos, puestos, padecimientos, textos
-clínicos) y de los catálogos de apoyo del zip (direcciones, síntomas, diagnósticos, triage, gabinete).
+clínicos), de los catálogos de apoyo del zip (direcciones, síntomas, diagnósticos, triage) y de
+datos/plantillas_gabinete.csv (método e interpretación de cada estudio de gabinete).
 
 Reglas (las cargas no confirman nada sin fn_exigir_reglas() y sql/30_verificacion.sql las vuelve a revisar):
   · Edad de 1 a 99 años: todos nacieron entre 1928 y un año antes del corte.
@@ -20,6 +21,11 @@ Reglas (las cargas no confirman nada sin fn_exigir_reglas() y sql/30_verificacio
   · Trayectorias: empleos con cambios y huecos, jubilación (pensión), hijos que nacen, a los 16 pasan a estudiantes
     y a veces se vuelven asegurados; parejas que se registran y a veces se separan. Cada parentesco en su rango:
     HIJO hasta la víspera de los 16, HEST de los 16 a los 25 (nunca dos registros vigentes a la vez).
+  · Afiliación según el registro patronal (posiciones 9 y 10 de su número): empleos (10) en registros de empresas,
+    con un puesto general o del giro del patrón (datos/reglas/puestos.csv); estudiantes (32, seguro facultativo) en
+    una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (PE), Seguro de
+    Salud para la Familia (33) y continuación voluntaria (40, con 52 semanas en los 5 años previos a la baja) en un
+    registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad.
   · Derecho a servicio: solo hay citas en días con afiliación vigente, propia o como beneficiario de un asegurado
     vigente; ni médico ni paciente tienen dos citas a la vez.
   · Defunciones planeadas (no de titulares con beneficiarios a su cargo): cierran afiliación, registro y
@@ -65,8 +71,7 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plantilla as P  # noqa: E402
 import reglas as RG  # noqa: E402
-from comun import (MODALIDAD_PENSIONADOS, RAIZ, aplica_parametro, cp, entero, hoja,  # noqa: E402
-                   parametros_por_rango, texto)
+from comun import APOYO, RAIZ, aplica_parametro, catalogo, cp, entero, texto  # noqa: E402
 
 SEMILLA = 20261204
 HOY = date(2026, 12, 2)                 # fecha de corte de los datos
@@ -101,7 +106,7 @@ AREAS_HOSPITAL = (12, 13, 14, 16, 17, 18)
 LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: ('quimico', 1),
           46: ('tecnico_radiologo', 2), 50: ('tecnico_radiologo', 1), 52: ('tecnico_radiologo', 1),
           53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1)}
-# valor determinante de cada color según 03_catalogos_apoyo_poblado/triage_niveles.xlsx
+# valor determinante de cada color según 02_catalogos_apoyo_poblado/triage_niveles.csv
 TRIAGE = {
     'rojo': dict(glasgow=(3, 8), sat=[(75, 85)], fc=[(30, 39), (141, 170)], pas=[(60, 79), (220, 240)],
                  temp=[(33.5, 34.9), (41.0, 41.8)], glu=[(30, 49), (450, 600)]),
@@ -395,54 +400,58 @@ def preparar(n_total, cobertura=False):
     Con cobertura (la carga masiva), todo servicio de toda unidad tiene su cuarto de trabajo y su personal, y entre
     todos cubren las especialidades del catálogo: ningún dato de catálogo queda sin usar (sql/33_cobertura.sql)."""
     def h(n):
-        return hoja(n, carpeta='01_carga_directa_postgresql')
+        return catalogo(n)
 
     def apoyo(n):
-        return hoja(n, carpeta='03_catalogos_apoyo_poblado')
+        return catalogo(n, APOYO)
 
     G.n_h_trad = (P.HOMBRES_TRADICIONALES, acumular(P.pesos_por_rango(P.HOMBRES_TRADICIONALES)))
     G.n_h_act = (P.HOMBRES_ACTUALES, acumular(P.pesos_por_rango(P.HOMBRES_ACTUALES, s=0.5)))
     G.n_m_trad = (P.MUJERES_TRADICIONALES, acumular(P.pesos_por_rango(P.MUJERES_TRADICIONALES)))
     G.n_m_act = (P.MUJERES_ACTUALES, acumular(P.pesos_por_rango(P.MUJERES_ACTUALES, s=0.5)))
     G.ap_acum = acumular(P.pesos_por_rango(P.APELLIDOS, s=1.0, desfase=6))
-    G.puestos_acum = acumular(P.pesos_por_rango(P.PUESTOS, s=0.7))
 
-    G.tipos = {entero(r['tipo_unidad_medica_id']): (texto(r['clave']), entero(r['nivel_atencion'])) for r in h('02_tipo_unidad_medica.xlsx')}
-    G.unidades = {entero(r['unidad_medica_id']): r for r in h('16_unidad_medica.xlsx')}
+    G.tipos = {texto(r['clave']): entero(r['nivel_atencion']) for r in h('tipo_unidad_medica')}
+    G.unidades = {entero(r['unidad_medica_id']): r for r in h('unidad_medica')}
     G.areas = defaultdict(dict)                                 # unidad -> {area_medica: area_unidad}
-    for r in h('19_area_unidad.xlsx'):
+    for r in h('area_unidad'):
         G.areas[entero(r['unidad_medica_id'])][entero(r['area_medica_id'])] = entero(r['area_unidad_id'])
-    umaes = {entero(r['organo_id']) for r in h('14_umae.xlsx')}
-    G.estado_ooad = {entero(r['organo_id']): texto(r['estado_ubicacion']) for r in h('15_ooad.xlsx')}
-    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in h('18_subdelegacion.xlsx')}
-    G.especialidad = {texto(r['nombre']): entero(r['especialidad_id']) for r in h('10_especialidad.xlsx')}
+    organos = h('organo_desconcentrado')
+    umaes = {entero(r['organo_id']) for r in organos if r['tipo'] == 'UMAE'}
+    G.estado_ooad = {entero(r['organo_id']): texto(r['estado']) for r in organos if r['tipo'] == 'OOAD'}
+    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in h('subdelegacion')}
+    G.especialidad = {texto(r['nombre']): entero(r['especialidad_id']) for r in h('especialidad')}
     G.med = {entero(r['medicamento_id']): (texto(r['nombre']), texto(r['presentacion']), texto(r['via_administracion']))
-             for r in h('09_medicamento.xlsx')}
-    G.estudios = {entero(r['estudio_id']): (entero(r['area_medica_id']), texto(r['tipo'])) for r in h('17_estudio.xlsx')}
-    # un renglón por rango de referencia (por sexo o edad), igual que preparar_datos_zip.py
-    parametros, detalles = parametros_por_rango(
-        [dict(parametro_id=entero(r['parametro_id']), nombre=texto(r['nombre']), unidad_medida=texto(r['unidad_medida']),
-              valor_ref_min=texto(r['valor_ref_min']), valor_ref_max=texto(r['valor_ref_max']),
-              valor_ref_texto=texto(r['valor_ref_texto'])) for r in h('05_parametro.xlsx')],
-        [dict(detalle_estudio_id=entero(r['detalle_estudio_id']), estudio_id=entero(r['estudio_id']),
-              parametro_id=entero(r['parametro_id'])) for r in h('20_detalle_estudio.xlsx')],
-        {i: s for i, (s, _, _) in P.ESTUDIO_SEXO_EDAD.items() if s})
-    parametros = {x['parametro_id']: x for x in parametros}
+             for r in h('medicamento')}
+    G.area_info = {entero(r['area_medica_id']): (texto(r['nombre']), texto(r['categoria']).lower())
+                   for r in h('area_medica')}
+    # tipo de estudio (laboratorio o gabinete): la categoría de su área
+    G.estudios = {entero(r['estudio_id']): (entero(r['area_medica_id']), G.area_info[entero(r['area_medica_id'])][1])
+                  for r in h('estudio')}
+    # el catálogo ya trae un renglón por rango de referencia (por sexo o edad)
+    parametros = {entero(r['parametro_id']): dict(r, parametro_id=entero(r['parametro_id']), edad_min=entero(r['edad_min']),
+                                                   edad_max=entero(r['edad_max']))
+                  for r in h('parametro')}
     G.renglones = defaultdict(list)                             # estudio -> [(detalle_estudio_id, parametro)]
-    for r in detalles:
-        G.renglones[r['estudio_id']].append((r['detalle_estudio_id'], parametros[r['parametro_id']]))
-    G.plantillas = {entero(r['estudio_id']): r for r in apoyo('estudios_gabinete_plantillas.xlsx')}
-    G.modalidad = {texto(r['clave']): entero(r['modalidad_id']) for r in h('07_modalidad.xlsx')}
-    G.obligatorias = {entero(r['modalidad_id']) for r in h('07_modalidad.xlsx') if texto(r['regimen']).lower() == 'obligatorio'}
-    G.modalidad[MODALIDAD_PENSIONADOS['clave']] = max(G.modalidad.values()) + 1     # la agrega preparar_datos_zip.py
-    G.obligatorias.add(G.modalidad['PE'])
+    for r in sorted(h('detalle_estudio'), key=lambda x: entero(x['detalle_estudio_id'])):
+        G.renglones[entero(r['estudio_id'])].append((entero(r['detalle_estudio_id']), parametros[entero(r['parametro_id'])]))
+    # textos de cada estudio de gabinete (datos/plantillas_gabinete.csv, por nombre del estudio)
+    estudio_id = {texto(r['nombre']): entero(r['estudio_id']) for r in h('estudio')}
+    with open(os.path.join(RAIZ, 'datos', 'plantillas_gabinete.csv'), newline='', encoding='utf-8') as f:
+        G.plantillas = {estudio_id[r['estudio']]: r for r in csv.DictReader(f)}
+    # estudios de un solo sexo o de ciertas edades (datos/reglas/estudios.csv): id -> (sexo o None, edad mín., máx.)
+    G.estudio_regla = {estudio_id[x['estudio']]: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')}
+    # la modalidad se lleva por dentro con un consecutivo; publicar() escribe su clave
+    modalidades = h('modalidad')
+    G.modalidad = {texto(r['clave']): k for k, r in enumerate(modalidades, 1)}
+    G.obligatorias = {G.modalidad[texto(r['clave'])] for r in modalidades if texto(r['regimen']) == 'obligatorio'}
     G.sin_servicio = {G.modalidad['40']}                        # continuación voluntaria: sin servicio médico
 
     # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
     G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)
     vistos = set()
     rango_cp = {x['estado']: (x['cp_min'], x['cp_max']) for x in RG.leer('cp_estados')}
-    for r in apoyo('direcciones.xlsx'):
+    for r in apoyo('direcciones'):
         valores = {k: (cp(r[k]) if k == 'codigo_postal' else texto(r[k])) for k, _, _ in VALIDAR_DOMICILIO}
         if any(len(valores[k] or '') > n or (obligatorio and not valores[k]) for k, n, obligatorio in VALIDAR_DOMICILIO):
             continue
@@ -461,14 +470,14 @@ def preparar(n_total, cobertura=False):
     # síntomas y diagnósticos con sus reglas de sexo y edad
     G.sint = []                                                 # (descripción, sistema, gravedad, sexo, lo, hi)
     G.sint_idx = defaultdict(list)                              # (sistema, gravedad) -> [i]
-    for s in apoyo('sintoma.xlsx'):
+    for s in apoyo('sintoma'):
         desc, sis, grav = texto(s['descripcion']), texto(s['sistema_organo']), texto(s['gravedad_tipica'])
         sexo, (lo, hi) = P.regla_sintoma(desc, sis)
         G.sint_idx[(sis, grav)].append(len(G.sint))
         G.sint.append((desc, sis, grav, sexo, lo, hi))
     G.dx = []                                                   # (texto, categoría corta, clave, sexo, lo, hi)
     G.dx_cat = defaultdict(list)
-    for d in apoyo('diagnostico.xlsx'):
+    for d in apoyo('diagnostico'):
         clave, desc, cat = texto(d['clave_cie10']), texto(d['descripcion']), P.categoria_corta(texto(d['categoria']))
         if cat is None:
             raise SystemExit(f'Categoría de diagnóstico sin regla en plantilla.py: {d["categoria"]}')
@@ -502,16 +511,14 @@ def preparar(n_total, cobertura=False):
     G.med_cat = {c: [m for m in ids if m in G.med] for c, ids in P.MEDICAMENTOS_POR_CATEGORIA.items()}
     G.med_urg = [m for m in P.URGENCIAS_MEDICAMENTOS if m in G.med and G.med[m][2] != 'intravenosa']
     G.med_iny = {c: [m for m in ids if m in G.med] for c, ids in P.URGENCIAS_INYECTABLES.items()}
-    G.area_info = {entero(r['area_medica_id']): (texto(r['nombre']), texto(r['categoria']).lower())
-                   for r in h('03_area_medica.xlsx')}
     G.est_cat = {c: [i for i in ids if i in G.estudios] for c, ids in P.ESTUDIOS_POR_CATEGORIA.items()}
 
     # ------------------------------------------------------------------ unidades y población por estado
     def nivel(u):
-        return G.tipos[entero(G.unidades[u]['tipo_unidad_medica_id'])][1]
+        return G.tipos[G.unidades[u]['tipo_unidad_medica_clave']]
 
     def clave_u(u):
-        return G.tipos[entero(G.unidades[u]['tipo_unidad_medica_id'])][0]
+        return G.unidades[u]['tipo_unidad_medica_clave']
 
     G.nivel = {u: nivel(u) for u in G.unidades}
     G.estado_u = {u: texto(G.unidades[u]['estado']) for u in G.unidades}
@@ -666,17 +673,20 @@ def preparar(n_total, cobertura=False):
         G.surtido[fid] = set(m for m in base if R.random() > (0.04 if G.nivel[u] >= 2 else 0.08))
 
     # ------------------------------------------------------------------ registros patronales por estado
-    G.reg_vigente, G.reg_todos, G.reg_sin_patron = defaultdict(list), defaultdict(list), defaultdict(list)
-    for r in h('21_registro_patronal.xlsx'):
+    # La modalidad de un registro está en las posiciones 9 y 10 de su número: 10 empresas, 32 instituciones educativas
+    # (sus estudiantes), 33 el IMSS (pensionados, Seguro de Salud para la Familia, continuación voluntaria), 38 gobierno.
+    # reg_vigente[modalidad del registro][estado] -> registros vigentes; reg_todos, cualquiera (empleos ya terminados)
+    G.reg_vigente, G.reg_todos = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
+    G.fraccion, G.reg_clave = {}, {}                            # registro -> fracción y modalidad de su número
+    for r in h('registro_patronal'):
         e = G.estado_ooad[ooad_de_sub[entero(r['subdelegacion_id'])]]
-        rid, vigente = entero(r['registro_patronal_id']), texto(r['estado']) == 'vigente'
-        if entero(r['patron_id']) is None:
-            if vigente:
-                G.reg_sin_patron[e].append(rid)
-        else:
-            G.reg_todos[e].append(rid)
-            if vigente:
-                G.reg_vigente[e].append(rid)
+        rid, mod_reg = entero(r['registro_patronal_id']), texto(r['numero_registro'])[8:10]
+        G.fraccion[rid] = texto(r['fraccion']).zfill(3)
+        G.reg_clave[rid] = mod_reg
+        G.reg_todos[mod_reg][e].append(rid)
+        if texto(r['estatus']) == 'vigente':
+            G.reg_vigente[mod_reg][e].append(rid)
+    G.mod_registro = {(G.modalidad[x['modalidad']], x['registro']) for x in RG.leer('modalidad_registro')}
 
     # ------------------------------------------------------------------ cobertura: todo servicio con personal
     if cobertura:
@@ -754,10 +764,17 @@ def preparar_reglas(h, con_prefijo):
     G.signos = RG.leer('signos_vitales')
     G.resultado_regla = {x['parametro']: (x['regla'], x['patron']) for x in RG.leer('resultados')}
     G.textos = RG.leer('textos')
-    G.puestos_mod = defaultdict(list)                           # modalidad -> puestos propios
+    # puestos: los propios de una modalidad (None = sin puesto) o, en un empleo, generales y de la actividad del patrón
+    # (inicio de la fracción de su registro)
+    G.puestos_mod, G.puestos_act, G.puestos_gen = defaultdict(list), [], []
     for x in RG.leer('puestos'):
-        G.puestos_mod[G.modalidad[x['modalidad']]].append(x['puesto'])
-    area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('03_area_medica.xlsx')}
+        if x['modalidad']:
+            G.puestos_mod[G.modalidad[x['modalidad']]].append(x['puesto'])
+        elif x['actividad']:
+            G.puestos_act.append((x['actividad'], x['puesto']))
+        else:
+            G.puestos_gen.append(x['puesto'])
+    area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('area_medica')}
     G.area_regla = {area_id[x['area']]: (x['edad_min'], x['edad_max'], x['sexo']) for x in RG.leer('areas')}
     G.intervalo_hermanos = RG.parametro('intervalo_hermanos_dias') + 30
 
@@ -936,43 +953,60 @@ def generar_estado(k):
                              rol=rol, muerte=None, cronicos=[], claves=set())
         return pid
 
-    def afiliar(p, registro, mod, inicio, fin=None, baja=None, puesto=None):
+    def afiliar(p, registro, mod, inicio, fin=None, baja=None):
+        """Afiliación con la modalidad que admite su registro (regla_modalidad_registro) y el puesto que le corresponde:
+        el propio de la modalidad o, en un empleo, uno de la actividad del patrón o uno general."""
+        assert (mod, G.reg_clave[registro]) in G.mod_registro, (mod, registro)
         propios = G.puestos_mod.get(mod)
-        if propios and puesto and puesto not in propios:
+        if propios:
             puesto = R.choice(propios)
-        if mod == modalidad['34'] and (baja is None or baja > date(2022, 11, 1)) and inicio < date(2022, 11, 1):
-            # trabajadoras del hogar: la clave 34 migró a la modalidad 10 en noviembre de 2022
-            afiliar(p, registro, mod, inicio, baja=date(2022, 11, 1), puesto=puesto)
-            mod, inicio = modalidad['10'], date(2022, 11, 1)
-        fila = [0, p, registro, mod, puesto, inicio, fin, baja]
-        afil[p].append(fila)
+        else:
+            propios_act = [x for pre, x in G.puestos_act if G.fraccion[registro].startswith(pre)]
+            puesto = R.choice(propios_act if propios_act and R.random() < 0.65 else G.puestos_gen)
+        afil[p].append([0, p, registro, mod, puesto, inicio, fin, baja])
 
-    def puesto():
-        return elegir(P.PUESTOS, G.puestos_acum)
+    def del_registro(clave, vigentes=True):
+        """Registros patronales de una modalidad (posiciones 9 y 10 del número) en el estado, o en todo el país si el
+        estado no tiene."""
+        return en_estado((G.reg_vigente if vigentes else G.reg_todos)[clave], estado)
+
+    def semanas_cotizadas(p, baja):
+        """Semanas con alguna afiliación propia de régimen obligatorio (sin la de pensionado) en los cinco años antes
+        de la baja (LSS art. 218, continuación voluntaria); los días con dos empleos cuentan una vez."""
+        desde = anios(baja, -RG.parametro('continuacion_anios'))
+        tramos = sorted([max(a[5], desde), min(a[7] or baja, baja)] for a in afil[p]
+                        if a[3] in G.obligatorias and a[3] != modalidad['PE'])
+        dias, hasta = 0, desde
+        for a, b in tramos:
+            a = max(a, hasta)
+            if b > a:
+                dias += (b - a).days
+                hasta = b
+        return dias // 7
 
     def trabajar(p, desde, hasta=None):
-        """Historial de empleos de desde a hasta (o al corte): cambios, huecos y a veces sin empleo al final."""
-        e = estado
+        """Historial de empleos (modalidad 10, en registros de empresas) de desde a hasta (o al corte): cambios, huecos y
+        a veces sin empleo al final."""
         t, abiertos = desde, set()
+        diez = modalidad['10']
         while t < (hasta or HOY):
             fin = t + timedelta(days=int(R.expovariate(1 / 2600)) + 180)
             if hasta and fin >= hasta:
                 fin = hasta
-            mod = R.choices([modalidad[x] for x in ('10', '13', '14', '34', '17', '30')], [88, 5, 3, 4, 0.3, 0.3])[0]
             if fin >= HOY and R.random() < 0.93:                # empleo vigente: registro vigente, sin repetir
-                r = R.choice([x for x in en_estado(G.reg_vigente, e) if x not in abiertos] or en_estado(G.reg_vigente, e))
+                r = R.choice([x for x in del_registro('10') if x not in abiertos] or del_registro('10'))
                 abiertos.add(r)
-                afiliar(p, r, mod, t, puesto=puesto())
-                otros = [x for x in en_estado(G.reg_vigente, e) if x not in abiertos]
+                afiliar(p, r, diez, t)
+                otros = [x for x in del_registro('10') if x not in abiertos]
                 if otros and R.random() < 0.05:                 # dos empleos a la vez
                     r2 = R.choice(otros)
                     abiertos.add(r2)
-                    afiliar(p, r2, modalidad['10'], fecha_entre(t, HOY - timedelta(days=30)), puesto=puesto())
+                    afiliar(p, r2, diez, fecha_entre(t, HOY - timedelta(days=30)))
                 return
             fin = min(fin, HOY - timedelta(days=R.randrange(30, 400)))
             if fin <= t:
                 return
-            afiliar(p, R.choice(en_estado(G.reg_todos, e)), mod, t, baja=fin, puesto=puesto())
+            afiliar(p, R.choice(del_registro('10', vigentes=False)), diez, t, baja=fin)
             if hasta and fin >= hasta:
                 return
             t = fin + timedelta(days=0 if R.random() < 0.55 else R.randrange(30, 720))
@@ -1011,7 +1045,9 @@ def generar_estado(k):
             hogar['periodos'][0][3] = fecha_entre(date(2003, 1, 1), date(2024, 12, 31))
             hogar['periodos'].insert(0, [u2, R.choice(G.consultorios[(u2, 1)]), R.choice(['matutino', 'vespertino']), None])
         calid = R.choices(['OR', 'ES', 'PE', 'FA', 'VO'], [66, 8, 18, 4, 4])[0]
-        lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 70)}[calid]
+        if calid == 'VO' and not G.reg_vigente['38'].get(estado):
+            calid = 'OR'                                        # incorporación voluntaria: solo donde hay registros 38
+        lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 64)}[calid]
         sexo, nac = R.choice('HM'), nacimiento_con_edad(lo, hi)
         ap1, ap2 = apellido(), apellido()
         t = persona(sexo, nac, ap1, ap2, hogar, 'titular')
@@ -1020,31 +1056,34 @@ def generar_estado(k):
             inicio = min(max(anios(nac, R.randint(17, 25)), date(1985, 1, 1)), HOY - timedelta(days=R.randrange(60, 400)))
             trabajar(t, inicio)
             if not afil[t]:                                     # recién contratado: su primer empleo sigue vigente
-                afiliar(t, R.choice(en_estado(G.reg_vigente, estado)), modalidad['10'], inicio, puesto=puesto())
+                afiliar(t, R.choice(del_registro('10')), modalidad['10'], inicio)
             ultima = max(a[7] or HOY for a in afil[t])
-            if ultima < HOY - timedelta(days=400) and R.random() < 0.15:
-                # sin empleo: continuación voluntaria (modalidad 40) por un tiempo; cotiza para la pensión pero no da
-                # servicio médico ni admite beneficiarios, así que termina antes del corte
+            if (ultima < HOY - timedelta(days=400) and R.random() < 0.15
+                    and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
+                # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
+                # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
+                # beneficiarios, así que termina antes del corte
                 inicio_40 = ultima + timedelta(days=1)
                 baja_40 = min(inicio_40 + timedelta(days=R.randrange(180, 2200)), HOY - timedelta(days=30))
-                afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['40'], inicio_40, baja=baja_40)
+                afiliar(t, R.choice(del_registro('33')), modalidad['40'], inicio_40, baja=baja_40)
                 calidad[t] = 'VO'
         elif calid == 'PE':
             retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
             trabajar(t, max(anios(nac, R.randint(17, 25)), date(1980, 1, 1)), retiro)
-            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['PE'], retiro, puesto='Pensionado')
+            afiliar(t, R.choice(del_registro('33')), modalidad['PE'], retiro)
         elif calid == 'ES':
-            afiliar(t, R.choice(en_estado(G.reg_vigente, estado)), modalidad['32'],
-                    fecha_entre(max(anios(nac, 15), date(2010, 1, 1)), HOY - timedelta(days=60)), fin=date(2027, 7, 31),
-                    puesto='Estudiante')
+            # seguro facultativo: en el registro de una institución educativa pública de su estado, hasta el fin del
+            # ciclo escolar y sin otra afiliación propia
+            afiliar(t, R.choice(del_registro('32')), modalidad['32'],
+                    fecha_entre(max(anios(nac, 15), date(2010, 1, 1)), HOY - timedelta(days=60)), fin=date(2027, 7, 31))
             continue                                            # el seguro facultativo no admite beneficiarios
         elif calid == 'FA':
-            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad['33'],
+            afiliar(t, R.choice(del_registro('33')), modalidad['33'],
                     fecha_entre(max(anios(nac, 18), date(2001, 1, 1)), date(2025, 6, 30)))
         else:
-            inicio = fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2025, 6, 30))
-            mod = R.choice(['35', '36', '38', '42', '43'] + (['44'] if inicio < date(2023, 12, 1) else []))
-            afiliar(t, R.choice(en_estado(G.reg_sin_patron, estado)), modalidad[mod], inicio)
+            # incorporación voluntaria de trabajadores del gobierno (38), en el registro de la dependencia
+            afiliar(t, R.choice(del_registro('38')), modalidad['38'],
+                    fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2025, 6, 30)))
         if not afil[t]:
             borrar(t)
             continue
@@ -1445,7 +1484,7 @@ def generar_estado(k):
                                         v['pad'], v['temp'], v['fc'], v['fr'], v['glu'], v['sat']))
 
     def vitales_triage(p, cuando, color):
-        """Uno o dos signos en el rango que define el color (triage_niveles.xlsx); el resto, normales."""
+        """Uno o dos signos en el rango que define el color (triage_niveles.csv); el resto, normales."""
         normal, propio = TRIAGE['azul'], TRIAGE[color]
         clave_ = R.sample(['sat', 'fc', 'pas', 'temp', 'glu'], 1 if color in ('azul', 'verde') else 2)
         v = {k3: (propio if k3 in clave_ else normal)[k3] for k3 in ('sat', 'fc', 'pas', 'temp', 'glu')}
@@ -1719,7 +1758,7 @@ def generar_estado(k):
         r = cache_est.get(clave)
         if r is None:
             def apto(i):
-                regla = P.ESTUDIO_SEXO_EDAD.get(i)
+                regla = G.estudio_regla.get(i)
                 area = G.estudios[i][0]
                 return (area in areas[u] and (u, area) in G.liberadores
                         and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
@@ -1815,9 +1854,9 @@ def generar_estado(k):
                 pl = G.plantillas.get(i)
                 metodo = texto(pl['metodo'])[:80] if pl else 'Estudio de gabinete'
                 hallazgo = R.random() < 0.18
-                interp = (texto(pl['interpretacion_hallazgo_ejemplo' if hallazgo else 'interpretacion_normal']) if pl
+                interp = (texto(pl['interpretacion_hallazgo' if hallazgo else 'interpretacion_normal']) if pl
                           else 'Sin alteraciones aparentes') if listo else None
-                ext = (texto(pl['archivo_ejemplo']) or '.dcm').rsplit('.', 1)[-1] if pl else 'dcm'
+                ext = texto(pl['extension']) or 'dcm' if pl else 'dcm'
                 filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, metodo, *fechas,
                                                    interp, ext if listo else None))
                 continue
@@ -2019,6 +2058,17 @@ def validar_estado(filas, personas, calidad):
         tipo = ('ES' if m == '32' else 'FA' if m == '33' else 'PE' if m == 'PE'
                 else 'VO' if m in ('35', '36', '38', '40', '42', '43', '44') else 'OR')
         assert tipo == calidad[p], (p, tipo, calidad[p])
+    # seguro facultativo: con fin de vigencia y sin otra afiliación propia a la vez (salvo la continuación voluntaria)
+    por_persona = defaultdict(list)
+    for a in filas['afiliacion']:
+        por_persona[a[1]].append(a)
+    termina = (lambda a: min(a[7] or date.max, a[6] or date.max))
+    for p, lista in por_persona.items():
+        for a in lista:
+            if clave_de[a[3]] == '32':
+                assert a[6] is not None, a
+                assert not any(b is not a and clave_de[b[3]] != '40' and b[5] < termina(a) and a[5] < termina(b)
+                               for b in lista), p
     # incapacidades: la subsecuente continúa sin hueco una del mismo ramo y cada cita expide a lo más una
     cita = {c[0]: c for c in filas['cita']}
     con_ingreso = {i[1] for i in filas['ingreso']}

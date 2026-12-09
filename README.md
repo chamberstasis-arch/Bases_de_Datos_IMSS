@@ -10,8 +10,8 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 |---|---|
 | Modelo | 36 tablas en el esquema `public`, 263 columnas y 48 llaves foráneas (relacional v18) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 201,841 filas ficticias y 31,164 de los catálogos oficiales. Con `python3 montar_completa.py`, un millón (39.3 millones de filas), con todos los datos de los catálogos en uso |
-| Comprobaciones | 104 verificaciones de consistencia y 122 pruebas de reglas, en cada construcción |
+| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 208,331 filas ficticias y 31,124 de los catálogos oficiales (zip v18). Con `python3 montar_completa.py`, un millón (39.6 millones de filas), con todos los datos de los catálogos en uso |
+| Comprobaciones | 113 verificaciones de consistencia y 152 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -52,6 +52,25 @@ docker compose exec bd psql -U imss -d imss -c "SELECT count(*) FROM derechohabi
 Debe responder `5000`.
 
 **4. Conéctate con tu cliente.** Usa los datos de la sección siguiente.
+
+**5. (Opcional) Monta la base completa, con el millón de derechohabientes.** Por omisión el servidor trae la base
+pequeña (5,000). Para la completa (unos 39.6 millones de filas), con Docker abierto:
+
+```
+python3 montar_completa.py
+```
+
+- Usa el zip de catálogos del repositorio (`Catalogos_BD_IMSS_v18-*.zip`, en la raíz): no hay que descargar nada más.
+- Tarda unos 20 minutos y necesita unos 15 GB libres. Para ver el avance, en otra terminal: `docker compose logs -f bd`.
+- No pregunta nada: **reemplaza la base actual**. Lo que hayas capturado a mano se pierde; respáldalo antes con
+  `pg_dump` (ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente)).
+- La carga cumple las mismas reglas que la pequeña. Antes de confirmar exige todas las validaciones (modalidad del
+  registro patronal, puesto, seguro facultativo, continuación voluntaria…). También comprueba que se use todo dato de
+  catálogo que se puede usar. Si algo no cumple, no guarda nada.
+
+Comprueba que quedó cargada: el mismo comando del paso 3 debe responder `1000000`. Sin Docker:
+`python3 montar_completa.py --sin-docker` (agrega `--host`, `--puerto` y `--usuario` si hace falta). Para volver a la
+pequeña: `docker compose down -v` y luego `docker compose up -d --build --wait`.
 
 ## Conectarse desde un cliente
 
@@ -169,7 +188,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | servidor en Docker |
 | `construir.py` | construcción y verificación automáticas de la base (por omisión, la pequeña) |
 | `montar_completa.py` | monta la base completa, con el millón de derechohabientes |
-| `Catalogos_BD_IMSS_v15-*.zip` | catálogos oficiales con los que se generan los datos |
+| `Catalogos_BD_IMSS_v18-*.zip` | catálogos oficiales (CSV) que se cargan y con los que se generan los datos |
 | `modelo/` | modelo relacional vigente (`IMSS_relacional_v18.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
@@ -182,7 +201,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | [Guía avanzada](docs/guia-avanzada.md) | configuración, cargas de datos, otros clientes y detalles de Docker |
 | [Arquitectura](docs/arquitectura.md) | capas, reglas, derivados y datos |
 | [Guía de inserción con SQL](docs/insertar-datos.md) | cómo insertar con SQL un paciente, sus citas, recetas, estudios, urgencias, hospitalizaciones e incapacidades, paso a paso |
-| [Disparadores](docs/disparadores.md) | qué valida y qué completa la base sola, y cómo capturar a mano (alta, consulta, urgencia, hospitalización…) |
+| [Disparadores](docs/disparadores.md) | qué valida y qué completa la base sola (incluidas las reglas del IMSS de afiliación: modalidad del registro patronal, giro del patrón, puesto, seguro facultativo y continuación voluntaria), y cómo capturar a mano (alta, consulta, urgencia, hospitalización…) |
 | [Esquema relacional](docs/esquema-relacional.md) | tablas, llaves y columnas en texto |
 | [Diagramas](docs/diagramas/00_completo.png) | diagrama completo y uno por módulo |
 | [Análisis de catálogos](docs/analisis-catalogos.md) | revisión campo por campo de los catálogos oficiales |

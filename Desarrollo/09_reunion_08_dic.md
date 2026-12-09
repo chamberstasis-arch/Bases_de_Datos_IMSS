@@ -158,9 +158,9 @@ Datos de la carga básica: 2,922 citas de laboratorio y gabinete (926 con dos es
 estudios de urgencias se realizan en la misma urgencia. Como el generador comparte su secuencia aleatoria, cambian
 también otros valores ficticios (correos, fechas), todos dentro de las reglas.
 
-Pendiente (la base del millón, que puede cambiar): `sql/22_carga_masiva.sql` y `datos/csv_masiva.sha256` siguen
-como venían de `main`, sin la columna `cita_id`. Mientras no se regeneren, `python3 montar_completa.py` falla; la
-base pequeña funciona. Se regeneran con `python3 construir.py --temporal --carga masiva --actualizar-huella`.
+Base del millón (9 de diciembre): regenerada y probada en un servidor desechable. 40,200,297 filas; carga masiva en
+10 minutos; las 112 verificaciones en 0; 157 de 157 pruebas; cobertura completa (ningún dato de catálogo sin usar).
+`sql/22_carga_masiva.sql` ya trae `cita_id` y `datos/csv_masiva.sha256` tiene la huella nueva.
 
 ### 2.4 El estudio guarda su tipo, no un área (rama `propuesta-cita-estudios`, sin commit)
 

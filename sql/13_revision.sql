@@ -351,6 +351,21 @@ UNION ALL
 SELECT 'Cita atendida por alguien que no es médico', count(*)
   FROM cita c JOIN empleado e ON e.matricula = c.empleado_matricula WHERE e.puesto <> 'medico'
 UNION ALL
+-- horas de cada turno en datos/reglas/turnos.csv; la hospitalización no entra (su cita es el ingreso, no una consulta)
+SELECT 'Cita de consulta o de urgencias fuera del turno de su médico', count(*)
+  FROM cita c JOIN empleado e ON e.matricula = c.empleado_matricula
+  JOIN area_unidad au USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+  JOIN regla_turnos t ON t.turno = e.turno
+ WHERE m.categoria IN ('medicina_familiar', 'consulta_externa', 'urgencias')
+   AND NOT (CASE WHEN t.hora_inicio < t.hora_fin
+                 THEN extract(hour FROM c.fecha_hora) >= t.hora_inicio AND extract(hour FROM c.fecha_hora) < t.hora_fin
+                 ELSE extract(hour FROM c.fecha_hora) >= t.hora_inicio OR extract(hour FROM c.fecha_hora) < t.hora_fin END)
+UNION ALL
+SELECT 'Consulta de medicina familiar o de especialidad en sábado o domingo', count(*)
+  FROM cita c JOIN area_unidad au USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+ WHERE m.categoria IN ('medicina_familiar', 'consulta_externa')
+   AND extract(isodow FROM c.fecha_hora) > (SELECT valor FROM regla_parametros WHERE nombre = 'consulta_ultimo_dia_semana')
+UNION ALL
 SELECT 'Otra cita del paciente durante su hospitalización', count(*)
   FROM ingreso i JOIN cita o USING (cita_id)
   LEFT JOIN egreso e USING (ingreso_id)

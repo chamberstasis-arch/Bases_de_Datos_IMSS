@@ -3,7 +3,8 @@
 
 Revisa: tablas, columnas, tipos, NOT NULL, llave primaria, columnas generadas, UNIQUE de una columna, columnas con
 CHECK (CK), UNIQUE de varias columnas (U1, U2…), UNIQUE parciales o con expresión (UQ*), exclusiones (EX), llaves
-foráneas (tabla origen -> tabla destino) y que toda llave foránea tenga índice.
+foráneas (tabla origen -> tabla destino), la cardinalidad de cada flecha (sus marcadores y su texto «padre : hija»
+según la FK sea o no NOT NULL y única) y que toda llave foránea tenga índice.
 También señala errores del dibujo: una columna repetida en una tabla o una flecha suelta (sin tabla en un extremo).
 Uso:  PGDATABASE=imss python3 datos/verificar_modelo.py
 Sale con código 1 si hay alguna diferencia no declarada en DESVIACIONES.
@@ -35,7 +36,7 @@ def leer_diagrama():
         g = c.find('mxGeometry')
         celdas[e.get('id')] = dict(
             v=limpio(e.get('value') if e.tag == 'mxCell' else e.get('label')), padre=c.get('parent'),
-            origen=c.get('source'), destino=c.get('target'), arista=c.get('edge') == '1',
+            origen=c.get('source'), destino=c.get('target'), arista=c.get('edge') == '1', estilo=c.get('style') or '',
             x=float(g.get('x') or 0) if g is not None else 0, y=float(g.get('y') or 0) if g is not None else 0)
     hijos = collections.defaultdict(list)
     for i, c in celdas.items():
@@ -76,14 +77,16 @@ def leer_diagrama():
             i = celdas[i]['padre']
         return nombre_de.get(i)
 
-    llaves = collections.Counter()
+    llaves, cardinal = collections.Counter(), collections.Counter()
     for i, c in celdas.items():
         if c['arista']:
             if tabla(c['origen']) and tabla(c['destino']):
                 llaves[(tabla(c['origen']), tabla(c['destino']))] += 1
+                estilo = dict(x.split('=', 1) for x in c['estilo'].split(';') if '=' in x)
+                cardinal[(tabla(c['origen']), tabla(c['destino']), estilo.get('startArrow'), estilo.get('endArrow'), c['v'])] += 1
             else:
                 errores.append(f'dibujo: flecha {i} sin tabla en un extremo (no está pegada)')
-    return tablas, llaves, errores
+    return tablas, llaves, cardinal, errores
 
 
 def consulta(sql):
@@ -110,6 +113,19 @@ def leer_base():
     llaves = collections.Counter((a, b) for a, b in consulta(f"""
         SELECT c.relname, r.relname FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid
           JOIN pg_class r ON r.oid = k.confrelid JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE k.contype = 'f' AND {ESQUEMAS}"""))
+    # cardinalidad de cada FK como la dibuja el diagrama: en la tabla padre, 1 si la columna es NOT NULL y 0..1 si no;
+    # en la hija, 0..1 si la columna es única y 0..N si no
+    cardinal = collections.Counter((a, b, 'ERzeroToOne' if uni == 't' else 'ERzeroToMany',
+                                    'ERmandOne' if nn == 't' else 'ERzeroToOne',
+                                    ('1' if nn == 't' else '0..1') + ' : ' + ('0..1' if uni == 't' else '0..N'))
+                                   for a, b, nn, uni in consulta(f"""
+        SELECT c.relname, r.relname,
+               (SELECT bool_and(a.attnotnull) FROM pg_attribute a WHERE a.attrelid = k.conrelid AND a.attnum = ANY (k.conkey)),
+               EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = k.conrelid AND i.indisunique AND i.indpred IS NULL
+                          AND i.indnatts = cardinality(k.conkey) AND i.indkey::int2[] <@ k.conkey)
+          FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid JOIN pg_class r ON r.oid = k.confrelid
+          JOIN pg_namespace n ON n.oid = c.relnamespace
          WHERE k.contype = 'f' AND {ESQUEMAS}"""))
     sin_indice = consulta(f"""
         SELECT c.relname, k.conname FROM pg_constraint k JOIN pg_class c ON c.oid = k.conrelid
@@ -143,7 +159,7 @@ def leer_base():
           JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0
          WHERE k.contype = 'x' AND {ESQUEMAS} AND pg_get_constraintdef(k.oid) ~ ('\\m' || a.attname || '\\M')"""):
         tablas[tabla][col]['ex'] = True
-    return tablas, llaves, sin_indice, compuestos
+    return tablas, llaves, cardinal, sin_indice, compuestos
 
 
 def tipo_base(t):
@@ -155,8 +171,8 @@ def tipo_base(t):
 
 
 def main():
-    modelo, fk_modelo, errores = leer_diagrama()
-    base, fk_base, sin_indice, compuestos = leer_base()
+    modelo, fk_modelo, card_modelo, errores = leer_diagrama()
+    base, fk_base, card_base, sin_indice, compuestos = leer_base()
     errores += [f'falta la tabla {t}' for t in sorted(set(modelo) - set(base))]
     errores += [f'tabla que no está en el diagrama: {t}' for t in sorted(set(base) - set(modelo))]
     aceptadas = []
@@ -194,6 +210,10 @@ def main():
     for par in sorted(set(fk_modelo) | set(fk_base)):
         if fk_modelo[par] != fk_base[par]:
             errores.append(f'llaves {par[0]} -> {par[1]}: hay {fk_base[par]}, el diagrama dibuja {fk_modelo[par]}')
+    for par in sorted({c[:2] for c in set(card_modelo) | set(card_base)}):
+        if fk_modelo[par] == fk_base[par] and (any(card_modelo[c] != card_base[c] for c in set(card_modelo) | set(card_base) if c[:2] == par)):
+            errores.append(f'cardinalidad {par[0]} -> {par[1]}: la base da {sorted(x[2:] for x in card_base.elements() if x[:2] == par)}, '
+                           f'el diagrama dibuja {sorted(x[2:] for x in card_modelo.elements() if x[:2] == par)}')
     errores += [f'{t}: la llave {k} no tiene índice' for t, k in sin_indice]
 
     print(f'Diagrama: {len(modelo)} tablas, {sum(map(len, modelo.values()))} columnas, {sum(fk_modelo.values())} llaves foráneas')

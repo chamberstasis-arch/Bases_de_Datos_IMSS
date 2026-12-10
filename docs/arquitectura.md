@@ -19,7 +19,7 @@ Una columna por otra en `estudio`: se quita `area_medica_id` y vuelve `tipo` (`l
 (observación del profesor, «este no va aquí»: el estudio no pertenece a un área). El área que lo pide sale de la cita de
 la solicitud, y la que lo realiza, de su cita de realización. Se va una llave foránea (47) y dos circuitos (12), y el
 disparador de `estudio`, que cubre el `CHECK`. El diagrama se dibuja con líneas pegadas a las filas, ortogonales y con su
-cardinalidad, sin puntos fijos (ver la guía).
+cardinalidad, con el acomodo del v19 y puntos fijos solo en 10 de las 47 líneas (ver la guía).
 Detalle y lo que sigue abierto: [`Desarrollo/12_guia_relacional_v20.md`](../Desarrollo/12_guia_relacional_v20.md).
 
 ### Cambios de v19
@@ -180,7 +180,7 @@ Lo que cambió respecto a v15:
 | Afiliación (catálogos v18) | cada afiliación en un registro de su modalidad: los empleos (10) en registros de empresas, con un puesto general o del giro del patrón; los estudiantes (32, seguro facultativo) en el de una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (PE), Seguro de Salud para la Familia (33) y continuación voluntaria (40) en un registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad (Veracruz) |
 | Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan un tiempo después de su último empleo, si tienen 52 semanas cotizadas en los cinco años previos |
 | Cobertura (carga completa) | cada dato de los catálogos se usa al menos una vez: todo servicio de toda unidad tiene personal; las 75 especialidades, las modalidades que tienen registro patronal, los 703 registros, los 187 medicamentos (los inyectables, en urgencias), los 74 estudios y sus parámetros aparecen en los datos. Lo exige `sql/33_cobertura.sql`, que no cuenta lo que el catálogo hace imposible: los tipos de unidad sin unidades (CAPRE, UM_COVID) y los 7 renglones del Perfil Prenatal con rangos de hombres o de niños (`datos/reglas/estudios.csv`) |
-| Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos |
+| Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos. Cada consulta y cada urgencia cae en las horas del turno de su médico (`datos/reglas/turnos.csv`) y la consulta, de lunes a viernes; la revisión los exige |
 
 ### 5.3 Reglas de los datos ficticios
 
@@ -196,14 +196,14 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|---|
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 19 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 67 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 69 |
 | `fn_revisar_clinica()` | coherencia clínica según `datos/reglas`, y que cada regla apunte a algo del catálogo | 25 |
 
-`sql/31_pruebas_reglas.sql` tiene 164 casos:
+`sql/31_pruebas_reglas.sql` tiene 166 casos:
 
 - 100 datos que la base rechaza y 4 casos válidos que acepta;
 - 12 flujos de captura a mano que los automáticos completan;
-- 33 que la revisión en bloque detecta, 22 de ellos clínicos;
+- 35 que la revisión en bloque detecta, 22 de ellos clínicos;
 - 11 que la revisión en bloque detecta con los disparadores apagados, como en la carga masiva;
 - 4 durante una carga masiva.
 

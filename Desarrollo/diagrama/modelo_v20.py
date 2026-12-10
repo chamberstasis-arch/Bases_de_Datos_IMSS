@@ -23,24 +23,24 @@ GUIA = os.path.join(os.path.dirname(AQUI), '12_guia_relacional_v20.md')
 
 # --------------------------------------------------------------------------------------------- módulos
 MODULOS = {  # clave: (título, color de v15, columnas de tablas dentro del recuadro)
-    # dentro de cada módulo, las tablas que se referencian van a la izquierda y las que las referencian, a la derecha:
-    # así cada llave sale por un lado y llega por el otro, sin tapar a nadie
     'afiliacion': ('Afiliación', '#FFF2CC', [['patron', 'modalidad'], ['registro_patronal', 'afiliacion']]),
-    'organizacion': ('Organización y unidades médicas', '#E1FBFC', [['organo_desconcentrado', 'subdelegacion'], ['area_medica', 'unidad_medica'], ['area_unidad', 'consultorio', 'tipo_unidad_medica']]),
-    'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado']]),
-    'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [['adscripcion', 'beneficiario', 'derechohabiente']]),
+    'organizacion': ('Organización y unidades médicas', '#E1FBFC', [
+        ['subdelegacion', 'organo_desconcentrado'], ['unidad_medica', 'tipo_unidad_medica'],
+        ['area_unidad', 'area_medica'], ['consultorio']]),
+    'personal': ('Personal', '#D4F1F0', [['empleado', 'especialidad']]),
+    'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [['beneficiario', 'adscripcion'], ['derechohabiente']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita', 'triage']]),
-    'expediente': ('Expediente clínico', '#E8F0D8', [['signos_vitales', 'nota_medica', 'expediente']]),
-    'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [['detalle_solicitud', 'estudio'], ['resultado', 'solicitud_estudio', 'detalle_estudio'], ['parametro']]),
-    'farmacia': ('Farmacia', '#D5E8D4', [['receta', 'detalle_receta', 'medicamento']]),
+    'expediente': ('Expediente clínico', '#E8F0D8', [['expediente'], ['nota_medica', 'signos_vitales']]),
+    'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
+        ['solicitud_estudio', 'detalle_solicitud'], ['estudio', 'resultado'], ['detalle_estudio', 'parametro']]),
+    'farmacia': ('Farmacia', '#D5E8D4', [['medicamento'], ['receta', 'detalle_receta']]),
     'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad']]),
-    'hospitalizacion': ('Hospitalización', '#FADBE7', [['asigna', 'egreso'], ['cama', 'medico_trata', 'ingreso']]),
+    'hospitalizacion': ('Hospitalización', '#FADBE7', [['ingreso', 'egreso'], ['medico_trata', 'asigna', 'cama']]),
 }
-# Filas de módulos, ordenadas para que las llaves sean cortas: la cita (consulta) al centro, con el paciente, el
-# expediente y el lugar de atención alrededor, y abajo lo que se genera de la atención
-FILAS = [['hospitalizacion', 'personal', 'laboratorio'],
-         ['organizacion', 'consulta', 'incapacidad'],
-         ['afiliacion', 'derechohabiencia', 'expediente', 'farmacia']]
+# Mismo acomodo que v19 (módulos y tablas en el mismo lugar), para no reaprender el dibujo
+FILAS = [['afiliacion', 'organizacion'],
+         ['derechohabiencia', 'consulta', 'personal', 'laboratorio'],
+         ['expediente', 'farmacia', 'incapacidad', 'hospitalizacion']]
 
 TEL = "telefono ~ '^[0-9]{10}$'"
 CORREO = "correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+$'"
@@ -700,7 +700,7 @@ def texto_llave(c):
     return ' '.join(x for x in ('PK', 'FK') if x in m or (x == 'FK' and any(y.startswith('FK:') for y in m)))
 
 
-ENTRE_COLUMNAS, ENTRE_MODULOS, ENTRE_FILAS, MARGEN = 150, 110, 200, 60
+ENTRE_COLUMNAS, ENTRE_MODULOS, ENTRE_FILAS, MARGEN = 150, 170, 260, 60
 # Color de cada línea: el del módulo de la tabla que lleva la llave foránea (más oscuro que el fondo del módulo)
 COLOR_LINEA = {'afiliacion': '#B58900', 'organizacion': '#00838F', 'personal': '#1565C0', 'derechohabiencia': '#6A1B9A',
                'consulta': '#C62828', 'expediente': '#827717', 'laboratorio': '#E65100', 'farmacia': '#2E7D32',
@@ -730,8 +730,8 @@ class Lienzo:
             for t in col:
                 h = TITULO + FILA * len(T[t]['cols'])
                 self.pos[t] = (x, y, ANCHO, h)
-                y += h + 50
-            alto = max(alto, y - y0)
+                y += h + 60
+            alto = max(alto, y - y0 + 10)
             x += ANCHO + ENTRE_COLUMNAS
         w = x - ENTRE_COLUMNAS - x0 + MARGEN
         self.celdas.append(('modulo', m, x0, y0, w, alto, titulo, color))
@@ -767,10 +767,106 @@ def tablas_cruzadas(L, pts):
     return n
 
 
+def celdas(p, q):
+    """Tramo recto en celdas de 10 px, para saber si otra línea ya pasó por ahí."""
+    if p[1] == q[1]:
+        return {('h', round(p[1]), k) for k in range(int(min(p[0], q[0])) // 10, int(max(p[0], q[0])) // 10)}
+    return {('v', round(p[0]), k) for k in range(int(min(p[1], q[1])) // 10, int(max(p[1], q[1])) // 10)}
+
+
+def ruta_libre(L, t, d, i, j, ls, lt, usados):
+    """Camino ortogonal de la fila i de t (lado ls) a la fila j de d (lado lt) que no pasa sobre ninguna tabla, para las
+    líneas que sin puntos de ayuda sí lo harían. Busca el camino más corto y con pocas vueltas sobre una rejilla de
+    pasillos (junto a cada tabla y entre filas de módulos); lo que ya usó otra línea pesa, para no encimarse.
+    Devuelve (puntos intermedios para <Array as="points">, costo), o None si no hay camino."""
+    import heapq
+    M = 7                                                    # holgura alrededor de cada tabla
+    cajas = [(x - M, y - M, x + w + M, y + h + M) for x, y, w, h in L.pos.values()]
+    (ax, ay, aw, _), (bx, by, bw, _) = L.pos[t], L.pos[d]
+    ya, yb = ay + TITULO + FILA * i + FILA / 2, by + TITULO + FILA * j + FILA / 2
+    xs, xt = ax + aw if ls else ax, bx + bw if lt else bx
+    x1, x2 = xs + (28 if ls else -28), xt + (28 if lt else -28)
+    X, Y = {x1, x2}, {ya, yb}
+    for x, y, w, h in L.pos.values():
+        X |= {x - 28, x - 56, x + w + 28, x + w + 56}
+        Y |= {y - 26, y + h + 26}
+    filas = [(min(L.cajas[m][1] for m in f), max(L.cajas[m][1] + L.cajas[m][3] for m in f)) for f in FILAS]
+    for (_, fin), (ini, _) in zip(filas, filas[1:]):         # pasillos entre filas de módulos
+        Y |= {(fin + ini) / 2 + k for k in (-60, -30, 0, 30, 60)}
+    Y |= {filas[0][0] - 40, filas[-1][1] + 40}
+    X, Y = sorted(X), sorted(Y)
+
+    def libre(x, y):
+        return not any(a < x < c and b < y < e for a, b, c, e in cajas)
+
+    def corta(horizontal, fijo, lo, hi):                     # ¿el tramo pasa sobre alguna tabla?
+        if horizontal:
+            return any(b < fijo < e and lo < c and hi > a for a, b, c, e in cajas)
+        return any(a < fijo < c and lo < e and hi > b for a, b, c, e in cajas)
+
+    marcos = [(x, y, x + w, y + h) for x, y, w, h in L.cajas.values()]
+
+    def sobre_borde(horizontal, fijo, lo, hi):               # ¿el tramo corre pegado al borde de un recuadro de módulo?
+        if horizontal:
+            return any(lo < c and hi > a and (abs(fijo - b) < 22 or abs(fijo - e) < 22) for a, b, c, e in marcos)
+        return any(lo < e and hi > b and (abs(fijo - a) < 22 or abs(fijo - c) < 22) for a, b, c, e in marcos)
+
+    inicio, meta = (x1, ya), (x2, yb)
+    if not (libre(*inicio) and libre(*meta)):
+        return None
+    mejor, previo, cola, n = {(inicio, None): 0}, {}, [(0, 0, inicio, None)], 0
+    final = None
+    while cola:
+        c, _, nodo, dire = heapq.heappop(cola)
+        if c > mejor.get((nodo, dire), 1e18):
+            continue
+        if nodo == meta:
+            final = (nodo, dire)
+            break
+        ix, iy = X.index(nodo[0]), Y.index(nodo[1])
+        for dx, dy, nd in ((1, 0, 'h'), (-1, 0, 'h'), (0, 1, 'v'), (0, -1, 'v')):
+            jx, jy = ix + dx, iy + dy
+            if not (0 <= jx < len(X) and 0 <= jy < len(Y)):
+                continue
+            nuevo = (X[jx], Y[jy])
+            if not libre(*nuevo):
+                continue
+            if nd == 'h' and corta(True, nodo[1], min(nodo[0], nuevo[0]), max(nodo[0], nuevo[0])):
+                continue
+            if nd == 'v' and corta(False, nodo[0], min(nodo[1], nuevo[1]), max(nodo[1], nuevo[1])):
+                continue
+            borde = sobre_borde(nd == 'h', nodo[1] if nd == 'h' else nodo[0],
+                                min(nodo[nd == 'v'], nuevo[nd == 'v']), max(nodo[nd == 'v'], nuevo[nd == 'v']))
+            cc = c + abs(nuevo[0] - nodo[0]) + abs(nuevo[1] - nodo[1]) + (90 if dire not in (None, nd) else 0) \
+                + 25 * len(celdas(nodo, nuevo) & usados) + (500 if borde else 0)
+            if cc < mejor.get((nuevo, nd), 1e18):
+                mejor[(nuevo, nd)] = cc
+                previo[(nuevo, nd)] = (nodo, dire)
+                n += 1
+                heapq.heappush(cola, (cc, n, nuevo, nd))
+    if final is None:
+        return None
+    camino, k = [], final
+    while k is not None:
+        camino.append(k[0])
+        k = previo.get(k)
+    camino.reverse()
+    pts = [(xs, ya)] + camino + [(xt, yb)]                  # sale horizontal de su fila y llega horizontal a la suya
+    sin = [pts[0]]
+    for k in range(1, len(pts) - 1):                        # sin puntos en línea recta
+        (a, b), (c, e), (f, g) = sin[-1], pts[k], pts[k + 1]
+        if not ((a == c == f) or (b == e == g)):
+            sin.append(pts[k])
+    sin.append(pts[-1])
+    largo = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(sin, sin[1:]))
+    return [(round(x), round(y)) for x, y in sin[1:-1]], largo + 90 * (len(sin) - 2), sin
+
+
 def aristas(L):
     """Una línea por llave foránea: sale de la fila de la FK de la tabla que la lleva y llega a la fila de la llave
     primaria de la tabla que referencia. De los lados posibles se toma el que no atraviesa tablas y es más corto.
-    Sin puntos fijos: el camino lo traza draw.io y sigue a las tablas cuando se mueven."""
+    Casi todas van sin puntos fijos: el camino lo traza draw.io y sigue a las tablas cuando se mueven. Si ningún lado
+    evita las tablas (draw.io no esquiva solo), la línea lleva los puntos mínimos para rodearlas (`puntos`)."""
     salida = []
     for t in T:
         for col, d in fks(t):
@@ -781,15 +877,30 @@ def aristas(L):
                 r = trazo(L, t, d, i, j, ls, lt)
                 if r is None:
                     continue
-                costo = tablas_cruzadas(L, r) * 3000 + sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(r, r[1:]))
+                cruza = tablas_cruzadas(L, r)
+                costo = cruza * 3000 + sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(r, r[1:]))
                 if mejor is None or costo < mejor[0]:
-                    mejor = (costo, ls, lt)
-            _, ls, lt = mejor
+                    mejor = (costo, ls, lt, cruza)
+            _, ls, lt, cruza = mejor
             m = marcas(T[t]['cols'][i])
             unica = 'UQ' in m or ('PK' in m and sum('PK' in marcas(c) for c in T[t]['cols']) == 1)
             obligatoria = 'NN' in m or 'PK' in m
             salida.append(dict(t=t, col=col, d=d, i=i, j=j, ls=ls, lt=lt, unica=unica, obligatoria=obligatoria,
+                               cruza=cruza, puntos=None,
                                rotulo=f"{'1' if obligatoria else '0..1'} : {'0..1' if unica else '0..N'}"))
+    usados = set()
+    for e in sorted((e for e in salida if e['cruza']), key=lambda e: (e['t'], e['col'])):
+        mejor = None
+        for ls, lt in ((1, 0), (0, 1), (1, 1), (0, 0)):
+            r = ruta_libre(L, e['t'], e['d'], e['i'], e['j'], ls, lt, usados)
+            if r is not None and (mejor is None or r[1] < mejor[1][1]):
+                mejor = ((ls, lt), r)
+        if mejor is None:
+            print(f"AVISO: sin camino libre para {e['t']}.{e['col']} -> {e['d']}")
+            continue
+        (e['ls'], e['lt']), (e['puntos'], _, completo) = mejor
+        for p, q in zip(completo, completo[1:]):
+            usados |= celdas(p, q)
     return salida
 
 
@@ -817,6 +928,8 @@ def a_drawio():
     L.colocar()
     n_col = sum(len(t['cols']) for t in T.values())
     n_fk, n_circ, _, _ = circuitos()
+    lineas = aristas(L)
+    n_lineas, con_puntos = len(lineas), sum(1 for e in lineas if e['puntos'])
     out = ['<mxfile host="app.diagrams.net" pages="2">',
            '  <diagram name="1. Relacional v20 (módulos)" id="rel-imss-v20">',
            '    <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" '
@@ -840,9 +953,10 @@ def a_drawio():
            'U1, U2… = forma parte de un UNIQUE de varias columnas (mismo número, mismo UNIQUE) · UQ* = UNIQUE '
            'parcial o con expresión (índice) · EX = exclusión (sin traslapes). El detalle de cada una, en la página 2<br>'
            '<b>Líneas</b>: una por llave foránea. Sale de la fila de la FK y llega a la fila de la llave primaria que '
-           'referencia; están pegadas a esas filas, así que al mover una tabla la línea la sigue. Son ortogonales y no '
-           'llevan puntos fijos: para cambiar su camino se arrastra el segmento. Su color es el del módulo de la tabla '
-           'que lleva la FK.<br>'
+           'referencia; están pegadas a esas filas, así que al mover una tabla la línea la sigue. Son ortogonales; '
+           f'{n_lineas - con_puntos} no llevan puntos fijos (para cambiar su camino se arrastra el segmento) y {con_puntos} '
+           'llevan unos pocos, los justos para rodear las tablas que draw.io atravesaría. Su color es el del módulo de '
+           'la tabla que lleva la FK.<br>'
            '<b>Cardinalidad</b> (texto sobre la línea, «tabla referenciada : tabla con la FK»): 1 = exactamente una '
            '(FK NOT NULL) · 0..1 = a lo más una · 0..N = cero o muchas. En los extremos, pata de gallo: ‖ = exactamente '
            'uno · o| = cero o uno · o&lt; = cero o muchos. Una PK que es FK, o una FK UNIQUE, es 1:1 (0..1 en la hija)<br><br>'
@@ -856,7 +970,7 @@ def a_drawio():
         'verticalAlign=top;spacingLeft=16;spacingTop=12;fontSize=16;', 0, -370, 2000, 300)
 
     # líneas: debajo de las tablas (se escriben antes), pegadas a las filas de las tablas
-    for e in aristas(L):
+    for e in lineas:
         t, col, d = e['t'], e['col'], e['d']
         ini = 'ERzeroToOne' if e['unica'] else 'ERzeroToMany'
         fin = 'ERmandOne' if e['obligatoria'] else 'ERzeroToOne'
@@ -867,7 +981,9 @@ def a_drawio():
                   'labelBackgroundColor=#FFFFFF;')
         out.append(f'        <mxCell id="fk_{t}__{col}" edge="1" parent="1" source="r_{t}_{e["i"]}" '
                    f'target="r_{d}_{e["j"]}" style="{estilo}" value="{e["rotulo"]}">'
-                   '<mxGeometry relative="1" as="geometry" /></mxCell>')
+                   + ('<mxGeometry relative="1" as="geometry"><Array as="points">'
+                      + ''.join(f'<mxPoint x="{x}" y="{y}" />' for x, y in e['puntos']) + '</Array></mxGeometry>'
+                      if e['puntos'] else '<mxGeometry relative="1" as="geometry" />') + '</mxCell>')
 
     for t, info in T.items():
         x, y, w, h = L.pos[t]

@@ -28,6 +28,8 @@ Reglas (las cargas no confirman nada sin fn_exigir_reglas() y sql/30_verificacio
     registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad.
   · Derecho a servicio: solo hay citas en días con afiliación vigente, propia o como beneficiario de un asegurado
     vigente; ni médico ni paciente tienen dos citas a la vez.
+  · Horario: cada consulta o urgencia cae en las horas del turno de su médico (datos/reglas/turnos.csv) y la consulta
+    de medicina familiar y de especialidad, de lunes a viernes; las urgencias atienden todos los días.
   · Defunciones planeadas (no de titulares con beneficiarios a su cargo): cierran afiliación, registro y
     adscripción; algunas ocurren en urgencias o en el hospital; nunca hay citas posteriores. La baja por pérdida
     del derecho también cierra adscripción y registros (como beneficiario y como titular).
@@ -87,6 +89,11 @@ CARGAS = {
     'basica': dict(derechohabientes=5_000, carpeta='csv_basica', script='21_carga_basica.sql'),
     'masiva': dict(derechohabientes=1_000_000, carpeta='csv_masiva', script='22_carga_masiva.sql'),
 }
+# Horas del día en que atiende cada turno (datos/reglas/turnos.csv; el nocturno cruza la medianoche) y el último día de
+# la semana con consulta de medicina familiar y de especialidad (5 = viernes; las urgencias atienden todos los días)
+HORAS_TURNO = {x['turno']: [h % 24 for h in range(x['hora_inicio'], x['hora_fin'] + (24 if x['hora_fin'] <= x['hora_inicio'] else 0))]
+               for x in RG.leer('turnos')}
+ULTIMO_DIA_CONSULTA = RG.parametro('consulta_ultimo_dia_semana')
 PERSONAS_POR_UMF = 6_000               # derechohabientes (de toda la historia) por unidad de medicina familiar
 PERSONAS_POR_CONSULTORIO = 1_500
 PERSONAS_POR_HOSPITAL = 14_000
@@ -564,6 +571,7 @@ def preparar(n_total, cobertura=False):
     # ------------------------------------------------------------------ personal por plazas
     filas = defaultdict(list)
     curps_empleado = set()
+    G.turno_de = {}                                             # empleado -> su turno
 
     def empleado(u, area, puesto, esp, cedula, nac, cons, turno):
         eid = len(filas['empleado']) + 1
@@ -577,6 +585,7 @@ def preparar(n_total, cobertura=False):
         if turno is None:                                       # sin R: el resto de los datos no cambia
             turno = (('matutino', 'vespertino', 'nocturno')[eid % 3] if u not in G.cons_mf and puesto == 'enfermeria'
                      else ('matutino', 'vespertino')[eid % 2] if puesto == 'enfermeria' else 'matutino')
+        G.turno_de[eid] = turno
         filas['empleado'].append((eid, cons, G.especialidad[esp] if esp else None, f'F{eid:07d}', curp,
                                   nom, a1, a2, puesto, contrato, turno, ced, ced_esp, tel,
                                   correo(nom, a1, eid, 'example.org')))
@@ -1254,11 +1263,12 @@ def generar_estado(k):
     episodios = defaultdict(list)                               # asegurado -> [[inicio, fin, ramo]]
 
     def agendar(p, medico, d, todo_el_dia=False, hora=None):
-        if hora is None:
-            hora = R.randrange(24) if todo_el_dia else R.randrange(8, 20)
+        """La primera hora libre de médico y paciente dentro del turno del médico (las consultas, de 8 a 20 h)."""
+        horas = [h for h in HORAS_TURNO[G.turno_de[medico]] if todo_el_dia or 8 <= h < 20]
+        if hora not in horas:
+            hora = R.choice(horas)
         t = datetime(d.year, d.month, d.day, hora, R.choice([0, 15, 30, 45]))
-        ultimo = datetime(d.year, d.month, d.day, 23 if todo_el_dia else 19, 45)
-        while t <= ultimo:
+        while t.date() == d and t.hour in horas:
             if (medico, t) not in agenda and (p, t) not in agenda:
                 agenda.add((medico, t))
                 agenda.add((p, t))
@@ -1271,11 +1281,24 @@ def generar_estado(k):
         citas.append(c)
         return c
 
-    def medico_de(u, area, d):
+    def medico_de(u, area, d, hora=None):
+        """Consultorio y médico que atiende ese día; con hora, uno de un turno que atienda a esa hora (si lo hay)."""
+        def del_turno(plazas, pl_de):
+            return [x for x in plazas if hora in HORAS_TURNO[G.turno_de[pl_de(x)[0][2]]]] if hora is not None else plazas
         if G.consultorios.get((u, area)):
-            cid, pl = R.choice(G.consultorios[(u, area)])
+            opciones = G.consultorios[(u, area)]
+            cid, pl = R.choice(del_turno(opciones, lambda x: x[1]) or opciones)
             return cid, quien(pl, d)
-        return None, quien(R.choice(G.plazas_medico[u]), d)
+        return None, quien(R.choice(del_turno(G.plazas_medico[u], lambda x: x) or G.plazas_medico[u]), d)
+
+    def dia_habil(d, ini, fin):
+        """d si es día de consulta (lunes a viernes); si no, otro día al azar de [ini, fin] (así los cinco días pesan lo
+        mismo: mover el fin de semana al viernes y al lunes los duplicaría); None si no lo encuentra."""
+        for _ in range(8):
+            if d.isoweekday() <= ULTIMO_DIA_CONSULTA:
+                return d
+            d = fecha_entre(ini, fin)
+        return None
 
     def permitida(area, sexo, e):
         regla = G.area_regla.get(area)
@@ -1299,7 +1322,9 @@ def generar_estado(k):
     def urgencia_en(p, d, todo_el_dia=True, hora=None, clin=None):
         u = R.choice(hospitales)
         area = 10 if edad(personas[p]['nac'], d) < 15 and 10 in areas[u] else 9
-        cid, medico = medico_de(u, area, d)
+        if hora is None and todo_el_dia:
+            hora = R.randrange(24)
+        cid, medico = medico_de(u, area, d, hora)
         fh = agendar(p, medico, d, todo_el_dia, hora)
         if fh:
             return nueva_cita(p, u, area, cid, medico, fh, 'urgencia', 'atendida', clin or clinica(personas[p], d, 'urgencia'))
@@ -1349,7 +1374,8 @@ def generar_estado(k):
             dia = episodio[1] + timedelta(days=1)
             dias = R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14])
             lo, hi = G.edad_dx[c['dx']]
-            if (dia >= HOY or not cubierto(p, dia) or not vigentes(p, dia) or choca(dia, dias, episodio)
+            if (dia >= HOY or dia.isoweekday() > ULTIMO_DIA_CONSULTA or not cubierto(p, dia) or not vigentes(p, dia)
+                    or choca(dia, dias, episodio)
                     or not lo <= edad(personas[p]['nac'], dia) <= hi
                     or (personas[p]['muerte'] and dia + timedelta(days=dias) >= personas[p]['muerte'] - timedelta(days=15))):
                 break
@@ -1399,6 +1425,9 @@ def generar_estado(k):
                     if R.random() < 0.15:
                         c = urgencia_en(p, d)
                     else:
+                        d = dia_habil(d, ini, fin)
+                        if d is None:
+                            continue
                         tipo, u, area, cid, medico, clin = consulta(p, d)
                         fh = agendar(p, medico, d)
                         c = fh and nueva_cita(p, u, area, cid, medico, fh, tipo,
@@ -1417,11 +1446,12 @@ def generar_estado(k):
             else:
                 del terminal[p]
         if not d_muerte and cubierto(p, HOY) and R.random() < 0.15:  # una cita programada a futuro
-            d = fecha_entre(HOY, HOY + timedelta(days=HORIZONTE))
-            tipo, u, area, cid, medico, clin = consulta(p, d)
-            fh = agendar(p, medico, d)
-            if fh:
-                nueva_cita(p, u, area, cid, medico, fh, tipo, 'programada', clin)
+            d = dia_habil(fecha_entre(HOY, HOY + timedelta(days=HORIZONTE)), HOY, HOY + timedelta(days=HORIZONTE))
+            if d is not None:
+                tipo, u, area, cid, medico, clin = consulta(p, d)
+                fh = agendar(p, medico, d)
+                if fh:
+                    nueva_cita(p, u, area, cid, medico, fh, tipo, 'programada', clin)
     agenda = None
 
     citas.sort(key=lambda c: (c['fh'], c['p']))
@@ -2075,6 +2105,8 @@ def validar_estado(filas, personas, calidad):
     # incapacidades: la subsecuente continúa sin hueco una del mismo ramo y cada cita expide a lo más una
     cita = {c[0]: c for c in filas['cita']}
     con_ingreso = {i[1] for i in filas['ingreso']}
+    # cada consulta o urgencia cae en el turno de su médico (la cita de un ingreso es la hospitalización, no una consulta)
+    assert all(c[4].hour in HORAS_TURNO[G.turno_de[c[3]]] for c in filas['cita'] if c[3] is not None and c[0] not in con_ingreso)
     por_cita, fines = defaultdict(int), defaultdict(set)
     for i in filas['incapacidad']:
         por_cita[i[1]] += 1

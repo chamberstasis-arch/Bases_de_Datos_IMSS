@@ -224,17 +224,19 @@ tipo y no un área. El **v20** es el v19 con ese cambio: 263 columnas, **47 llav
 `12_guia_relacional_v20.md`). En `main` el compañero editó el v18 en sitio con las dos cosas; por eso el v18 de `main` equivale
 en estructura al v20, sin el dibujo nuevo.
 
-**Dibujo del v20.** Líneas pegadas a la fila de la llave foránea y a la de la llave primaria (se mueven con las tablas), sin
-puntos fijos ni saltos en arco (el v19 tenía 110 puntos fijos), ortogonales, con la cardinalidad escrita sobre cada una y color por
-módulo; tablas y módulos ordenados por cercanía de sus llaves. Medido con el motor de draw.io: 47 de 47 líneas sin
-atravesar una tabla.
+**Dibujo del v20.** Líneas pegadas a la fila de la llave foránea y a la de la llave primaria (se mueven con las tablas),
+ortogonales, sin saltos en arco, con la cardinalidad escrita sobre cada una y color por módulo. Los módulos y las tablas
+están en el **mismo lugar que en el v19** (el primer dibujo del v20 los reordenaba para acortar las líneas, y se
+descartó: costaba reaprender el dibujo). Con ese acomodo 10 de las 47 líneas atravesarían una tabla, así que solo esas
+llevan puntos fijos (el v19 tenía 110); las otras 37 no. Medido con el motor de draw.io: 47 de 47 líneas sin atravesar
+una tabla.
 
 **Validaciones nuevas** (no extensivas): seis reglas de revisión (Glasgow por color de triage y cinco de reglas huérfanas) y siete
 pruebas; `sql/34_pendientes.sql` lista lo que falta por investigar, y `11_pendientes_y_entrada_de_datos.md` explica cómo
 entran los datos y dónde.
 
 **Probado:** base pequeña con todos los disparadores sobre la combinación con `main`: la base coincide con el diagrama v20,
-118 verificaciones en 0 y 164 de 164 pruebas. La carga masiva con 20,000 derechohabientes se probó con el v19 (antes de unir
+118 verificaciones en 0 y 164 de 164 pruebas (después, con las revisiones de turno y de día hábil, 120 y 166). La carga masiva con 20,000 derechohabientes se probó con el v19 (antes de unir
 `main`) y no se repitió después.
 
 **No probado:** el millón y su cobertura con el generador nuevo. `datos/csv_masiva.sha256` es el del millón de `main`, generado

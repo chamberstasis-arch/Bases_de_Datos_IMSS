@@ -739,6 +739,13 @@ PERFORM pg_temp.debe_fallar('Estudio de gabinete en una cita de laboratorio',
                                        JOIN area_unidad a ON a.area_unidad_id = c.area_unidad_id
                                        JOIN area_medica m ON m.area_medica_id = a.area_medica_id
                                       WHERE m.nombre = 'Laboratorio Clínico')$q$);
+PERFORM pg_temp.debe_detectar('Cita de consulta o de urgencias fuera del turno de su médico',
+  $q$UPDATE cita SET fecha_hora = fecha_hora::date + TIME '22:30'
+      WHERE cita_id = (SELECT min(c.cita_id) FROM v_cita c JOIN empleado e ON e.matricula = c.empleado_matricula
+                        WHERE c.tipo = 'medicina_familiar' AND e.turno = 'matutino')$q$);
+PERFORM pg_temp.debe_detectar('Consulta de medicina familiar o de especialidad en sábado o domingo',
+  $q$UPDATE cita SET fecha_hora = fecha_hora + (6 - extract(isodow FROM fecha_hora)::int) * INTERVAL '1 day'
+      WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE tipo = 'medicina_familiar' AND extract(isodow FROM fecha_hora) = 2)$q$);
 PERFORM pg_temp.debe_detectar('Estudio agendado en una cita que no es de su tipo (laboratorio o gabinete) ni la que lo pidió',
   $q$UPDATE estudio SET tipo = 'gabinete'
       WHERE estudio_id = (SELECT min(d.estudio_id) FROM detalle_solicitud d JOIN v_cita c ON c.cita_id = d.cita_id

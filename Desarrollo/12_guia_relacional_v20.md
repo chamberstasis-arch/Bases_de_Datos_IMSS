@@ -30,21 +30,23 @@ El v20 se dibuja con otras reglas que el v19 (y que el v15–v18), pensadas para
 
 - **Las líneas están pegadas a las filas.** Cada una sale de la fila de su llave foránea y llega a la fila de la llave
   primaria que referencia, así que al mover una tabla la línea la sigue. En el v19 las líneas eran poligonales, con 110
-  puntos fijos entre las 48, y se quedaban atrás al mover una tabla; en el v20 no hay ninguno.
+  puntos fijos entre las 48, y se quedaban atrás al mover una tabla; en el v20 solo 10 de las 47 llevan puntos (los justos
+  para rodear las tablas que draw.io atravesaría) y las otras 37 no llevan ninguno.
 - **Son ortogonales** (solo horizontales y verticales), sin los saltos en arco que el v19 dibujaba donde dos líneas se
   cruzaban. Para cambiar el camino de una se arrastra su segmento.
 - **Cada línea dice su cardinalidad**, «tabla referenciada : tabla con la llave foránea» (`1 : 0..N`, `0..1 : 0..N`,
   `1 : 0..1`), y trae la pata de gallo en los extremos.
 - **El color de la línea es el del módulo** de la tabla que lleva la llave foránea.
-- **Las tablas están ordenadas por cercanía de sus llaves.** Dentro de cada módulo, las que se referencian van a un lado y
-  las que las referencian, al otro; y los módulos están acomodados para que las líneas sean cortas (la cita, al centro).
-  Con ese acomodo ninguna línea atraviesa una tabla, sin necesidad de puntos fijos.
+- **El acomodo es el del v19**: los módulos y las tablas de cada módulo están en el mismo lugar que en el v19, para no tener
+  que reaprender el dibujo. Con ese acomodo, 10 líneas atravesarían una tabla si draw.io las trazara solo; esas llevan
+  puntos de ayuda y, medido con el motor de draw.io, ninguna de las 47 atraviesa una tabla.
 - **Se genera con `Desarrollo/diagrama/modelo_v20.py`**, que prevé el camino que dibuja draw.io para escoger el lado por
-  el que sale cada línea.
+  el que sale cada línea y, solo cuando ese camino atravesaría una tabla, calcula uno con puntos que la rodea.
 
 Lo que no se puede evitar: sin puntos fijos draw.io no esquiva las tablas, así que si se mueve una tabla de lugar una línea
-puede pasar por encima de otra; se arregla arrastrando su segmento. Varias líneas de una misma tabla que salen por el mismo
-lado comparten unos píxeles, y las que llegan a una misma llave (`cita_id`, `matricula`) se juntan en un tronco.
+puede pasar por encima de otra (y las 10 con puntos no siguen a su tabla); se arregla arrastrando su segmento o volviendo a
+generar el dibujo. Varias líneas de una misma tabla que salen por el mismo lado comparten unos píxeles, y las que llegan a
+una misma llave (`cita_id`, `matricula`) se juntan en un tronco.
 
 ## A tener en cuenta
 

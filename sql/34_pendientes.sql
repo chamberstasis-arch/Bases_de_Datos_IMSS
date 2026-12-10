@@ -90,10 +90,6 @@ UNION ALL
 SELECT 2, 'Unidades médicas sin teléfono', count(*), coalesce(min(nombre), ''), 'unidad_medica del zip'
   FROM unidad_medica WHERE telefono IS NULL
 UNION ALL
-SELECT 2, 'Unidades médicas de alta especialidad (UMAE) sin estado', count(*), coalesce(min(nombre), ''),
-       'organo_desconcentrado del zip'
-  FROM organo_desconcentrado WHERE tipo = 'UMAE' AND estado IS NULL
-UNION ALL
 SELECT 2, 'Delegaciones (OOAD) sin responsable', count(*), coalesce(min(nombre), ''),
        'organo_desconcentrado del zip (el más reciente, si el responsable fue suspendido)'
   FROM organo_desconcentrado WHERE tipo = 'OOAD' AND coalesce(nombre_director, '') = ''

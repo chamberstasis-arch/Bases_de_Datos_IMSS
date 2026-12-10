@@ -45,7 +45,6 @@ Cada renglón de `34_pendientes.sql` pasa de `pendiente` a `ok` cuando entra el 
 | Qué falta | Evidencia | Dónde entra |
 |---|---|---|
 | Tipos CAPRE y UM_COVID | no tienen ninguna unidad: quitarlos o dar unidades | `tipo_unidad_medica`, `unidad_medica` del zip |
-| Estado de las 25 UMAE | todas vacías | `organo_desconcentrado` del zip |
 | Teléfonos | 68 unidades sin teléfono | `unidad_medica` del zip |
 | Responsable de cada delegación | las 35 OOAD tienen uno; donde fue suspendido y no hay otro, va **el más reciente** (verificar cada uno) | `organo_desconcentrado.nombre_director` del zip |
 | Casos raros por confirmar | 17 unidades de primer nivel sin Medicina Familiar (UDDX, UMFR, CCSM, LRCE, UCMA); 14 de segundo o tercer nivel sin urgencias (UMAA, BS, CEXT); 102 de primer nivel con camas (UMFH, entre otras) | `area_unidad` del zip |
@@ -80,6 +79,9 @@ del medicamento o del estudio (hoy, hasta 187 y 74): si el zip renumera, se desc
 | Especialidad que atiende cada categoría | `AREA_ESPECIALIDAD`, `AREA_HOSPITAL` | `datos/plantilla.py` |
 | Triage: color según la gravedad | `COLOR_POR_GRAVEDAD` sin fuente | `datos/generar_datos_inventados.py` |
 | Niños y obesidad | presión y frecuencia por edad, talla por edad, grados de IMC | `datos/reglas/signos_vitales.csv`, `crecimiento.csv`, `obesidad.csv`; fuente: OMS |
+| Horas de cada turno y días de consulta | **Respaldado** (trámite IMSS-03-011 y Catálogo de servicios de UMF): consulta de medicina familiar de lunes a viernes en días hábiles, turno matutino 8:00 a 14:00 y vespertino 14:00 a 20:00; afiliación hasta las 19:30; «algunas UMF» atienden sábados y domingos (desde 2025, unas 400 «unidades de tiempo completo», de 7:00 a 23:00 según la unidad); Atención Médica Continua y urgencias, 24 horas todos los días. Ley Federal del Trabajo, arts. 60 y 61: jornada diurna de 6 a 20 h (máximo 8 h), nocturna de 20 a 6 h (7 h), mixta 7.5 h. **Sin fuente:** las horas de los turnos de un hospital (hoy matutino 7 a 14, vespertino 14 a 21, nocturno 21 a 7 en `turnos.csv`, que es inventado: lo respaldado es 8 a 14 y 14 a 20, y el nocturno de 10 h pasa las 7 h de la ley), las del laboratorio y las de gabinete (las citas de laboratorio caen de 7 a 10 h y 22 % de ellas antes de que abra su unidad), los días festivos (hoy se consulta también en los de descanso obligatorio, art. 74 de la ley) y el fin de semana de las unidades de tiempo completo | `datos/reglas/turnos.csv`, `parametros.csv` |
+| Referencia a especialidad | el generador manda a especialidad al 18 % de las consultas sin exigir una consulta previa de medicina familiar: en la básica, 36 de 145 pacientes con especialidad no la tienen antes | `consulta()` en `datos/generar_datos_inventados.py`; no es una regla de la revisión |
+| Unidad de `detalle_receta.cantidad` | el modelo no dice si son envases o piezas; el generador pone 1 a 3 y no se puede comparar con la frecuencia y los días | decisión del profesor |
 
 ## 5. Pendientes de la reunión del 8 de diciembre
 

@@ -263,7 +263,8 @@ SELECT n, nombre::text AS nombre, valor::numeric AS valor
     (1, 'intervalo_hermanos_dias', '270'),
     (2, 'talla_adulto_max_cambio_m', '0.05'),
     (3, 'continuacion_semanas_minimas', '52'),
-    (4, 'continuacion_anios', '5')
+    (4, 'continuacion_anios', '5'),
+    (5, 'consulta_ultimo_dia_semana', '5')
   ) AS t (n, nombre, valor);
 
 CREATE VIEW public.regla_puestos AS
@@ -462,3 +463,11 @@ SELECT n, color::text AS color, glasgow_min::numeric AS glasgow_min, glasgow_max
     (4, 'verde', '15', '15'),
     (5, 'azul', '15', '15')
   ) AS t (n, color, glasgow_min, glasgow_max);
+
+CREATE VIEW public.regla_turnos AS
+SELECT n, turno::text AS turno, hora_inicio::numeric AS hora_inicio, hora_fin::numeric AS hora_fin
+  FROM (VALUES
+    (1, 'matutino', '7', '14'),
+    (2, 'vespertino', '14', '21'),
+    (3, 'nocturno', '21', '7')
+  ) AS t (n, turno, hora_inicio, hora_fin);

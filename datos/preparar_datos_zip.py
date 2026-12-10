@@ -17,10 +17,12 @@ Salida: datos/csv_zip/*.csv y sql/20_carga_datos_zip.sql
 Uso:    python3 datos/preparar_datos_zip.py
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import Carga, catalogo, encabezado, entero, ruta_zip, validar_parametros  # noqa: E402
+from reglas import leer  # noqa: E402
 
 DOMICILIO = ['calle', 'numero_exterior', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
 # Tablas en orden de carga (llaves foráneas) con las columnas que trae el zip
@@ -46,7 +48,24 @@ TABLAS = [
 
 
 # Columnas del modelo que cambian respecto al zip: el estudio guarda su tipo en vez del área
-MODELO = {'estudio': ['estudio_id', 'tipo', 'nombre', 'preparacion']}
+MODELO = {'estudio': ['estudio_id', 'tipo', 'nombre', 'preparacion'],
+          'medicamento': ['medicamento_id', 'nombre', 'presentacion', 'via_administracion', 'dosis_maxima_dia', 'uso',
+                          'riesgo_embarazo']}
+# y el medicamento gana su dosis máxima, su uso y su riesgo en el embarazo, que el zip no trae: salen de
+# datos/reglas/medicamentos.csv (CNIS 2025), de la fila propia de cada presentación
+POSOLOGIA = ('dosis_maxima_dia', 'uso', 'riesgo_embarazo')
+
+
+def posologia(filas):
+    reglas = [x for x in leer('medicamentos') if x['dosis_maxima_dia']]
+    for f in filas:
+        nombre, pres = f['nombre'].lower(), f['presentacion'].lower()
+        propias = [x for x in reglas if re.search(x['patron'], nombre)
+                   and (x['presentacion'] is None or re.search(x['presentacion'], pres))]
+        if len(propias) != 1:
+            raise SystemExit(f"✗ el medicamento «{f['nombre']} {f['presentacion']}» tiene {len(propias)} filas con su "
+                             'posología en datos/reglas/medicamentos.csv (debe tener una)')
+        f.update({k: propias[0][k] for k in POSOLOGIA})
 # Modalidades del zip que ya no existen: no se cargan
 SIN_VIGENCIA = {'34': 'personas trabajadoras del hogar, en la modalidad 10 desde noviembre de 2022'}
 
@@ -80,6 +99,9 @@ def main():
                 if f['tipo'] not in ('laboratorio', 'gabinete'):
                     raise SystemExit(f"✗ el estudio «{f['nombre']}» es de un área que no es de laboratorio ni de gabinete")
             columnas = MODELO['estudio']
+        if tabla == 'medicamento':
+            posologia(filas)
+            columnas = MODELO['medicamento']
         if tabla == 'parametro':
             validar_parametros([dict(p, edad_min=entero(p['edad_min']), edad_max=entero(p['edad_max'])) for p in filas])
         c.tabla(tabla, columnas, [[f[k] for k in columnas] for f in filas])

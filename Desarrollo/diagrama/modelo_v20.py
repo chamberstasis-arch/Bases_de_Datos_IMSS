@@ -382,9 +382,16 @@ tabla('medicamento', 'farmacia', 'Medicamento del cuadro básico', [
     ('nombre', 'VARCHAR(120)', 'NN', ''),
     ('presentacion', 'VARCHAR(80)', 'NN', ''),
     ('via_administracion', 'VARCHAR(20)', 'NN', ''),
+    ('dosis_maxima_dia', 'VARCHAR(60)', 'NN NUEVO', 'dosis máxima al día según el CNIS 2025'),
+    ('uso', 'VARCHAR(12)', 'NN NUEVO', 'ambulatorio (se receta para casa) o urgencias (solo en la atención)'),
+    ('riesgo_embarazo', 'CHAR(1)', 'NN NUEVO', 'categoría de riesgo en el embarazo según el CNIS 2025'),
 ], ['UNIQUE (nombre, presentacion)',
     "via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', "
-    "'oftalmica', 'otica', 'rectal', 'sublingual')"], ['Sin cambios.'])
+    "'oftalmica', 'otica', 'rectal', 'sublingual')", "uso IN ('ambulatorio', 'urgencias')",
+    "riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')"],
+   ['Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): el zip no las trae y salen de la '
+    'posología del Cuadro Básico en `datos/reglas/medicamentos.csv`. Con `uso` se distingue lo que se receta de lo '
+    'que solo se aplica en urgencias (soluciones, anestésicos, inyectables intravenosos).'])
 
 tabla('receta', 'farmacia', 'Prescripción emitida en una atención', [
     ('folio', 'VARCHAR(20)', 'PK NUEVO', 'sustituye a receta_id'),

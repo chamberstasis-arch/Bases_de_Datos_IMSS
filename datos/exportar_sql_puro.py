@@ -128,7 +128,7 @@ def carga_partida(nombre):
 
 def main():
     shutil.rmtree(SALIDA, ignore_errors=True)
-    os.makedirs(SALIDA)
+    os.makedirs(SALIDA, exist_ok=True)
     estructura = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(SQL, '[01]*.sql')))]
     archivos = {
         '1_estructura.sql': '\n\n'.join(['BEGIN;'] + [f'-- >>> sql/{n}\n{leer(n)}' for n in estructura] + ['COMMIT;']),

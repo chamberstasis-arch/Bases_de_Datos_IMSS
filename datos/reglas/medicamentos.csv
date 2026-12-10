@@ -1,11 +1,192 @@
-patron,presentacion,edad_min,frecuencias,requiere_dx,familia
-ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib,,,,,AINE
-metotrexato,,,cada 7 días,,
-azitromicina,,,cada 24 horas,,
-levotiroxina,,,en ayunas;cada 24 horas,,
-floxacino,tableta|cápsula|comprimido|gragea|inyectable,18,,,
-tramadol,,12,,,
-doxiciclina,,8,,,
-acetilsalicílico,,12,,,
-insulina,,,,^(E1[0-4]|O24),
-.,tableta|cápsula|comprimido|gragea,6,,,
+patron,presentacion,edad_min,frecuencias,requiere_dx,excluye_dx,familia,dosis,dosis_nino,dias,uso,dosis_maxima_dia,riesgo_embarazo,fuente
+ibuprofeno|naproxeno|diclofenaco|ketorolaco|indometacina|celecoxib,,,,,^(I2[0-5]|I6[0-2]|A9[0-2]|K2[5-8]|K92|N18|O|Z3[2-6]),AINE,,,,,,,"Criterio clínico general: AINE contraindicado en infarto, EVC hemorrágico, dengue, úlcera o sangrado digestivo, enfermedad renal crónica y embarazo"
+floxacino,tableta|cápsula|comprimido|gragea|inyectable,18,,,,,,,,,,,CNIS 2025
+insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
+.,tableta|cápsula|comprimido|gragea,6,,,,,,,,,,,Criterio clínico general: formas sólidas desde los 6 años
+^paracetamol$,^tableta 500 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta,,3;5,ambulatorio,4 g,B,CNIS 2025
+^paracetamol$,^soluci[óÓ]n oral 100 mg/ml$,,cada 6 horas;cada 8 horas,,,,10 mL,,3;5,ambulatorio,4 g (niños 10-15 mg/kg/dosis),B,CNIS 2025
+^paracetamol$,^supositorio 300 mg$,6,cada 6 horas;cada 8 horas,,,,1 supositorio,1 supositorio,3,ambulatorio,1.2 g en niños de 6 a 12 años,B,CNIS 2025
+^ibuprofeno$,^tableta o c[áÁ]psula 400 mg$,12,cada 8 horas,,,,1 tableta,,3;5,ambulatorio,"1,200 mg",X,CNIS 2025
+^naproxeno$,^tableta 250 mg$,,cada 8 horas;cada 12 horas,,,,1 tableta;2 tabletas,,5;7,ambulatorio,"1,500 mg",B,CNIS 2025
+^naproxeno$,^tableta 500 mg$,,cada 12 horas,,,,1 tableta,,5;7,ambulatorio,"1,500 mg",B,CNIS 2025
+^diclofenaco$,^c[áÁ]psula o gragea 100 mg$,12,cada 24 horas,,,,1 cápsula,,5;7;10,ambulatorio,200 mg,C,CNIS 2025
+^diclofenaco$,^soluci[óÓ]n inyectable 75 mg/3 ml$,12,dosis única;cada 12 horas,,,,1 ampolleta,,1;2,urgencias,150 mg,C,CNIS 2025
+^ketorolaco trometamina$,^tableta 10 mg$,16,cada 6 horas;cada 8 horas,,,,1 tableta,,3;5,ambulatorio,40 mg; máximo 5 días,C,Criterio clínico general (la tableta no está en el CNIS 2025)
+^ketorolaco trometamina$,^soluci[óÓ]n inyectable 30 mg/1 ml$,,cada 6 horas;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,120 mg; máximo 4 días (niños 2),C,CNIS 2025
+^metamizol s[óÓ]dico$,^comprimido 500 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta;2 tabletas,,3;5,ambulatorio,4 g,B,CNIS 2025
+^metamizol s[óÓ]dico$,^soluci[óÓ]n inyectable 1 g/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,4 g,B,CNIS 2025
+^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 500 mg$,12,cada 6 horas;cada 8 horas,,^(I6[0-2]|A9[0-2]|B0[1-2]|K2[5-8]|K92|O|Z3[2-6]),,1 tableta,,3;5,ambulatorio,4 g,X,CNIS 2025
+^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 100 mg$,12,cada 24 horas,^(I2[0-5]|I6[3-9]|I7[0-3]|Z35|Z95|O1[0-4]),,,1 tableta,,30,ambulatorio,100-300 mg (antiagregante),X,CNIS 2025 + Criterio clínico general
+^indometacina$,^c[áÁ]psula 25 mg$,14,cada 8 horas;cada 12 horas,,,,1 cápsula,,5;7,ambulatorio,200 mg,D,CNIS 2025 (B hasta la semana 30 y D después: se toma la mayor)
+^celecoxib$,^c[áÁ]psula 200 mg$,18,cada 12 horas;cada 24 horas,,,,1 cápsula,,7;10;30,ambulatorio,400 mg,C,CNIS 2025
+^tramadol$,^c[áÁ]psula 50 mg$,14,cada 8 horas,,,,1 cápsula;2 cápsulas,,3;5,ambulatorio,400 mg,C,CNIS 2025
+^tramadol$,^soluci[óÓ]n inyectable 100 mg/2 ml$,14,dosis única;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,400 mg,C,CNIS 2025
+^buprenorfina$,^soluci[óÓ]n inyectable 0\.3 mg/1 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,0.9 mg,X,CNIS 2025
+^morfina$,^soluci[óÓ]n inyectable 10 mg/1 ml$,,dosis única;cada 4 horas,,,,1 ampolleta,,1,urgencias,según respuesta,B,CNIS 2025
+^amoxicilina$,^c[áÁ]psula 500 mg$,,cada 8 horas,,,,1 cápsula,,7;10,ambulatorio,4.5 g,B,CNIS 2025
+^amoxicilina$,^suspensi[óÓ]n oral 250 mg/5 ml$,,cada 8 horas,,,,10 mL,,7;10,ambulatorio,20-40 mg/kg/día en niños,B,CNIS 2025
+^amoxicilina / [áÁ]cido clavul[áÁ]nico$,^tableta 500 mg / 125 mg$,,cada 8 horas,,,,1 tableta,,7;10,ambulatorio,1.5 g de amoxicilina,B,CNIS 2025
+^amoxicilina / [áÁ]cido clavul[áÁ]nico$,^suspensi[óÓ]n oral 250 mg / 62\.5 mg / 5 ml$,,cada 8 horas,,,,10 mL,,7;10,ambulatorio,20-40 mg/kg/día en niños,B,CNIS 2025
+^ampicilina$,^c[áÁ]psula 500 mg$,,cada 6 horas,,,,1 cápsula,,7;10,ambulatorio,4 g,B,CNIS 2025
+^ampicilina$,^soluci[óÓ]n inyectable 500 mg$,,cada 6 horas,,,,1 ampolleta,,1;2,urgencias,4 g,B,CNIS 2025
+^bencilpenicilina benzat[íÍ]nica$,"^suspensi[óÓ]n inyectable 1,200,000 ui$",,dosis única,,,,1 ampolleta,1 ampolleta,1,ambulatorio,2.4 millones UI; no repetir antes de 21 días,B,CNIS 2025
+^bencilpenicilina proca[íÍ]nica con cristalina$,"^suspensi[óÓ]n inyectable 800,000 ui$",,cada 12 horas;cada 24 horas,,,,1 ampolleta,1 ampolleta,3;5;7,ambulatorio,"800,000 UI por dosis",B,CNIS 2025
+^dicloxacilina$,^c[áÁ]psula 500 mg$,,cada 6 horas,,,,1 cápsula,,7;10,ambulatorio,2 g,B,CNIS 2025
+^dicloxacilina$,^suspensi[óÓ]n oral 250 mg/5 ml$,,cada 6 horas,,,,10 mL,,7;10,ambulatorio,25-50 mg/kg/día en niños,B,CNIS 2025
+^cefalexina$,^tableta o c[áÁ]psula 500 mg$,,cada 6 horas,,,,1 tableta,,7;10,ambulatorio,4 g,B,CNIS 2025
+^cefuroxima$,^tableta 500 mg$,,cada 12 horas,,,,1 tableta,,7;10,ambulatorio,1 g,B,CNIS 2025 + Criterio clínico general
+^cefotaxima$,^soluci[óÓ]n inyectable 1 g$,,cada 8 horas,,,,1 ampolleta,,1;2,urgencias,12 g,B,CNIS 2025
+^ceftriaxona$,^soluci[óÓ]n inyectable 1 g$,,cada 12 horas;cada 24 horas,,,,1 ampolleta,,1;2,urgencias,4 g,B,CNIS 2025
+^ceftazidima$,^soluci[óÓ]n inyectable 1 g$,,cada 8 horas,,,,1 ampolleta,,1;2,urgencias,6 g,B,CNIS 2025
+^azitromicina$,^tableta 500 mg$,12,cada 24 horas,,,,1 tableta,,3;5,ambulatorio,500 mg,C,CNIS 2025
+^claritromicina$,^tableta 500 mg$,12,cada 12 horas,,,,1 tableta,,7;10,ambulatorio,1 g,C,CNIS 2025
+^eritromicina$,^c[áÁ]psula o tableta 500 mg$,,cada 6 horas,,,,1 tableta,,7;10,ambulatorio,4 g,B,CNIS 2025
+^ciprofloxacino$,^tableta 250 mg$,,cada 12 horas,,,,1 tableta;2 tabletas,,3;7;10,ambulatorio,1.5 g,C,CNIS 2025
+^ciprofloxacino$,^soluci[óÓ]n inyectable 200 mg/100 ml$,,cada 12 horas,,,,1 ampolleta,,1;2,urgencias,800 mg IV,C,CNIS 2025
+^levofloxacino$,^tableta 500 mg$,,cada 24 horas,,,,1 tableta,,7;10,ambulatorio,750 mg,C,CNIS 2025
+^trimetoprima / sulfametoxazol$,^comprimido o tableta 80 mg / 400 mg$,,cada 12 horas,,,,2 tabletas,,7;10,ambulatorio,"320/1,600 mg",C,CNIS 2025
+^trimetoprima / sulfametoxazol$,^suspensi[óÓ]n oral 40 mg / 200 mg / 5 ml$,,cada 12 horas,,,,20 mL,,7;10,ambulatorio,8 mg/kg/día de trimetoprima en niños,C,CNIS 2025
+^nitrofuranto[íÍ]na$,^c[áÁ]psula 100 mg$,12,cada 6 horas,,,,1 cápsula,,5;7,ambulatorio,400 mg,B,CNIS 2025
+^clindamicina$,^c[áÁ]psula 300 mg$,,cada 6 horas;cada 8 horas,,,,1 cápsula,,7;10,ambulatorio,1.8 g,B,CNIS 2025
+^clindamicina$,^soluci[óÓ]n inyectable 300 mg/2 ml$,,cada 8 horas,,,,1 ampolleta,,1;2,urgencias,2.7 g,B,CNIS 2025
+^metronidazol$,^tableta 500 mg$,,cada 8 horas,,,,1 tableta,,7;10,ambulatorio,2.25 g,B,CNIS 2025
+^metronidazol$,^gel t[óÓ]pico 0\.75% \(tubo 30 g\)$,,cada 12 horas,,,,Capa delgada en la zona afectada,Capa delgada en la zona afectada,14;30,ambulatorio,uso tópico,B,CNIS 2025
+^metronidazol$,^soluci[óÓ]n inyectable 500 mg/100 ml$,,cada 8 horas,,,,1 ampolleta,,1;2,urgencias,1.5 g,B,CNIS 2025
+^gentamicina$,^soluci[óÓ]n inyectable 80 mg/2 ml$,,cada 8 horas;cada 24 horas,,,,1 ampolleta,,1;2,urgencias,5 mg/kg,C,CNIS 2025
+^amikacina$,^soluci[óÓ]n inyectable 500 mg/2 ml$,,cada 8 horas;cada 12 horas,,,,1 ampolleta,,1;2,urgencias,15 mg/kg,C,CNIS 2025
+^doxiciclina$,^c[áÁ]psula o tableta 100 mg$,10,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,7;10,ambulatorio,200 mg,D,CNIS 2025
+^vancomicina$,^soluci[óÓ]n inyectable 500 mg$,,cada 12 horas,,,,1 ampolleta,,1;2,urgencias,15 mg/kg/día,C,CNIS 2025
+^meropenem$,^soluci[óÓ]n inyectable 1 g$,,cada 8 horas,,,,1 ampolleta,,1;2,urgencias,6 g,B,CNIS 2025
+^imipenem / cilastatina$,^soluci[óÓ]n inyectable 500 mg / 500 mg$,,cada 6 horas,,,,1 ampolleta,,1;2,urgencias,4 g,C,CNIS 2025
+^aciclovir$,^comprimido o tableta 400 mg$,,cada 8 horas,,,,1 tableta;2 tabletas,,5;7,ambulatorio,4 g,C,CNIS 2025
+^oseltamivir$,^c[áÁ]psula 75 mg$,12,cada 12 horas,,,,1 cápsula,,5,ambulatorio,150 mg,C,CNIS 2025
+^fluconazol$,^c[áÁ]psula 100 mg$,,cada 24 horas,,,,1 cápsula;2 cápsulas,,7;14,ambulatorio,400 mg,C,CNIS 2025
+^itraconazol$,^c[áÁ]psula 100 mg$,12,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1 cápsula;2 cápsulas,,7;15,ambulatorio,400 mg,D,CNIS 2025
+^nistatina$,"^suspensi[óÓ]n oral 100,000 ui/ml$",,cada 6 horas,,,,5 mL,1 mL,7;14,ambulatorio,"600,000 UI por dosis",C,CNIS 2025
+^ketoconazol$,^crema 2%$,,cada 12 horas;cada 24 horas,,,,Capa delgada en la zona afectada,Capa delgada en la zona afectada,14;30,ambulatorio,uso tópico,C,CNIS 2025
+^miconazol$,^crema 2%$,,cada 12 horas,,,,Capa delgada en la zona afectada,Capa delgada en la zona afectada,14;30;42,ambulatorio,uso tópico,B,CNIS 2025
+^albendazol$,^tableta 200 mg$,2,dosis única;cada 24 horas,,^(O|Z3[2-6]),,2 tabletas,2 tabletas,1;3,ambulatorio,400 mg,X,CNIS 2025
+^albendazol$,^suspensi[óÓ]n oral 400 mg/20 ml$,2,dosis única;cada 24 horas,,^(O|Z3[2-6]),,20 mL,20 mL,1;3,ambulatorio,400 mg,X,CNIS 2025
+^ivermectina$,^tableta 6 mg$,,dosis única,,^(O|Z3[2-6]),,2 tabletas;3 tabletas,1 tableta,1,ambulatorio,200 µg/kg dosis única,C,CNIS 2025 (no se recomienda en el embarazo)
+^losart[áÁ]n$,^gragea o comprimido 50 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,100 mg,D,CNIS 2025
+^telmisart[áÁ]n$,^tableta 40 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,80 mg,D,CNIS 2025
+^enalapril$,^tableta 10 mg$,,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,40 mg,D,CNIS 2025
+^captopril$,^tableta 25 mg$,,cada 8 horas;cada 12 horas,,^(O|Z3[2-6]),,1 tableta;2 tabletas,,30,ambulatorio,450 mg,D,CNIS 2025
+^amlodipino$,^tableta o c[áÁ]psula 5 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,10 mg,D,CNIS 2025
+^nifedipino$,^comprimido de liberaci[óÓ]n prolongada 30 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,60 mg (liberación prolongada),C,CNIS 2025
+^metoprolol$,^tableta 100 mg$,,cada 12 horas;cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,400 mg,B,CNIS 2025
+^propranolol$,^tableta 40 mg$,,cada 8 horas;cada 12 horas,,,,1 tableta,,30,ambulatorio,320 mg,C,CNIS 2025
+^hidroclorotiazida$,^tableta 25 mg$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,100 mg,D,CNIS 2025
+^clortalidona$,^tableta 50 mg$,,cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,100 mg,D,CNIS 2025
+^furosemida$,^tableta 40 mg$,,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,80 mg vía oral,X,CNIS 2025
+^furosemida$,^soluci[óÓ]n inyectable 20 mg/2 ml$,,dosis única;cada 12 horas,,,,1 ampolleta;2 ampolletas,,1,urgencias,6 mg/kg/día,X,CNIS 2025
+^espironolactona$,^tableta 25 mg$,,cada 12 horas;cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,200 mg,D,CNIS 2025
+^prazosina$,^c[áÁ]psula o comprimido 1 mg$,,cada 8 horas;cada 12 horas,,,,1 tableta,,30,ambulatorio,20 mg,C,CNIS 2025
+^hidralazina$,^tableta 10 mg$,,cada 6 horas;cada 12 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,150 mg,C,CNIS 2025
+^metildopa$,^tableta 250 mg$,,cada 8 horas;cada 12 horas,,,,1 tableta,,30,ambulatorio,1 g,B,CNIS 2025
+^atorvastatina$,^tableta 20 mg$,,cada 24 horas;por la noche,,^(O|Z3[2-6]),,1 tableta;2 tabletas,,30,ambulatorio,80 mg,X,CNIS 2025
+^pravastatina$,^tableta 10 mg$,,cada 24 horas;por la noche,,^(O|Z3[2-6]),,1 tableta;2 tabletas,,30,ambulatorio,40 mg,X,CNIS 2025
+^bezafibrato$,^tableta 200 mg$,,cada 12 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,600 mg,X,CNIS 2025
+^ezetimiba$,^tableta 10 mg$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,10 mg,C,CNIS 2025
+^clopidogrel$,^tableta 75 mg$,,cada 24 horas,^(I2[0-5]|I6[3-9]|I7[0-3]|Z95),,,1 tableta,,30,ambulatorio,75 mg,D,CNIS 2025
+^isosorbida$,^tableta 10 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,120 mg,C,CNIS 2025
+^isosorbida$,^tableta sublingual 5 mg$,,"en dolor torácico, máx. 3 dosis",^I2[0-5],,,1 tableta,,30,ambulatorio,3 dosis en 30 minutos,C,CNIS 2025
+^digoxina$,^tableta 0\.25 mg$,,cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,0.25 mg (mantenimiento),C,CNIS 2025 + Criterio clínico general
+^amiodarona$,^tableta 200 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,400 mg (sostén),D,CNIS 2025
+^heparina s[óÓ]dica$,"^soluci[óÓ]n inyectable 10,000 ui/10 ml$",,cada 8 horas;cada 12 horas,^(I2[0-6]|I4[78]|I63|I8[02]),,,1 ampolleta,,1;2,urgencias,según TTPa,C,CNIS 2025
+^enoxaparina s[óÓ]dica$,^soluci[óÓ]n inyectable 40 mg/0\.4 ml$,,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]),,,40 mg,,7;10,ambulatorio,1.5 mg/kg,C,CNIS 2025
+^acenocumarol$,^tableta 4 mg$,,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]|I05|I34|I35),^(O|Z3[2-6]),,1/2 tableta;1 tableta,,30,ambulatorio,8 mg (mantenimiento),D,CNIS 2025
+^warfarina$,^tableta 5 mg$,12,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]|I05|I34|I35),^(O|Z3[2-6]),,1/2 tableta;1 tableta,,30,ambulatorio,10 mg (mantenimiento),X,CNIS 2025
+^metformina$,^tableta 850 mg$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,"2,550 mg",D,CNIS 2025
+^glibenclamida$,^tableta 5 mg$,,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,20 mg,C,CNIS 2025
+^glimepirida$,^tableta 2 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1/2 tableta;1 tableta;2 tabletas,,30,ambulatorio,8 mg,C,CNIS 2025
+^sitagliptina$,^comprimido 100 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,100 mg,D,CNIS 2025
+^linagliptina$,^tableta 5 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,5 mg,C,CNIS 2025
+^dapagliflozina$,^tableta 10 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,10 mg,C,CNIS 2025
+^empagliflozina$,^tableta 10 mg$,,cada 24 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,25 mg,D,CNIS 2025
+^insulina humana is[óÓ]fana \(nph\)$,^suspensi[óÓ]n inyectable 100 ui/ml$,,cada 12 horas;cada 24 horas,,,,,,30,ambulatorio,individual,B,CNIS 2025
+^insulina humana acci[óÓ]n r[áÁ]pida \(regular\)$,^soluci[óÓ]n inyectable 100 ui/ml$,,cada 8 horas,,,,,,30,ambulatorio,individual,B,CNIS 2025
+^insulina glargina$,^soluci[óÓ]n inyectable 100 ui/ml$,,cada 24 horas;por la noche,,,,,,30,ambulatorio,"individual, una vez al día",C,CNIS 2025
+^insulina lispro$,^soluci[óÓ]n inyectable 100 ui/ml$,,cada 8 horas,,,,,,30,ambulatorio,"individual, con los alimentos",B,CNIS 2025
+^levotiroxina s[óÓ]dica$,^tableta 100 mcg$,,en ayunas;cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,200 µg,A,CNIS 2025
+^tiamazol$,^tableta 5 mg$,,cada 8 horas;cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,60 mg (inicio),D,CNIS 2025
+^prednisona$,^tableta 5 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,5;7;30,ambulatorio,60 mg,B,CNIS 2025
+^prednisona$,^tableta 50 mg$,,cada 24 horas,,,,1 tableta,,5;7;10,ambulatorio,60 mg,B,CNIS 2025
+^dexametasona$,^soluci[óÓ]n inyectable 8 mg/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,0.3 mg/kg/día en niños,C,CNIS 2025
+^hidrocortisona$,^soluci[óÓ]n inyectable 100 mg$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,según el caso,B,CNIS 2025
+^metilprednisolona$,^soluci[óÓ]n inyectable 500 mg$,,cada 24 horas,,,,1 ampolleta,,1;3,urgencias,1 g,C,CNIS 2025
+^alopurinol$,^tableta 300 mg$,,cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,800 mg,C,CNIS 2025
+^colchicina$,^tableta 1 mg$,,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1/2 tableta;1 tableta,,7;30,ambulatorio,2 mg (sostén),D,CNIS 2025 + Criterio clínico general
+^omeprazol$,^c[áÁ]psula 20 mg$,,cada 24 horas;en ayunas,,,,1 cápsula;2 cápsulas,,14;30,ambulatorio,40 mg,B,CNIS 2025
+^omeprazol$,^soluci[óÓ]n inyectable 40 mg$,,cada 12 horas;cada 24 horas,,,,1 ampolleta,,1;2,urgencias,80 mg,B,CNIS 2025
+^pantoprazol$,^tableta o gragea 40 mg$,,cada 24 horas;en ayunas,,,,1 tableta,,14;30,ambulatorio,40 mg,B,CNIS 2025
+^sucralfato$,^tableta 1 g$,,cada 6 horas,,,,1 tableta,,14;30,ambulatorio,4 g,B,CNIS 2025
+^hidr[óÓ]xido de aluminio y magnesio$,^suspensi[óÓ]n oral 3\.7 g / 4 g / 100 ml$,6,cada 8 horas,,,,10 mL;15 mL,5 mL,7;14,ambulatorio,6 cucharadas,B,CNIS 2025
+^metoclopramida$,^tableta 10 mg$,,cada 8 horas,,,,1 tableta,,3;5,ambulatorio,30 mg,B,CNIS 2025
+^metoclopramida$,^soluci[óÓ]n inyectable 10 mg/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,30 mg,B,CNIS 2025
+^ondansetr[óÓ]n$,^soluci[óÓ]n inyectable 8 mg/4 ml$,4,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,24 mg,B,CNIS 2025
+^butilhioscina$,^tableta o gragea 10 mg$,12,cada 6 horas;cada 8 horas,,,,1 tableta;2 tabletas,,3;5,ambulatorio,80 mg,C,CNIS 2025
+^butilhioscina$,^soluci[óÓ]n inyectable 20 mg/1 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,100 mg,C,CNIS 2025
+^loperamida$,^comprimido o tableta 2 mg$,8,después de cada evacuación,,^(A0[1-4]|A06|R50),,1 tableta,1 tableta,2;3,ambulatorio,16 mg (niños de 8 a 12: 8 mg),B,CNIS 2025
+^sen[óÓ]sidos a-b$,^tableta 187 mg$,,cada 24 horas;por la noche,,,,1 tableta;2 tabletas,,7;14,ambulatorio,3 tabletas,A,CNIS 2025
+^plantago psyllium$,^polvo 49\.7 g/100 g$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,1 sobre disuelto en agua,1 sobre disuelto en agua,14;30,ambulatorio,3 sobres,A,CNIS 2025
+^lactulosa$,^jarabe 66\.7 g/100 ml$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,15 mL;30 mL,,7;14;30,ambulatorio,180 mL,B,CNIS 2025
+^sales de rehidrataci[óÓ]n oral$,^polvo para soluci[óÓ]n oral 20\.5 g$,,después de cada evacuación,,,,1 sobre disuelto en agua,1 sobre disuelto en agua,3;5,ambulatorio,a libre demanda,A,CNIS 2025
+^mesalazina$,^gragea o tableta 500 mg$,,cada 8 horas,^K5[01],,,1 tableta;2 tabletas,,30,ambulatorio,4 g,B,CNIS 2025
+^salbutamol$,^suspensi[óÓ]n en aerosol 100 mcg/dosis$,,cada 6 horas;cada 8 horas,,,,2 disparos,1 disparo,7;14;30,ambulatorio,12 disparos,C,CNIS 2025
+^salbutamol$,^soluci[óÓ]n para nebulizar 5 mg/ml$,,cada 6 horas;cada 8 horas,,,,1 nebulización,1 nebulización,3;5;7,ambulatorio,4 nebulizaciones,C,CNIS 2025
+^bromuro de ipratropio$,^suspensi[óÓ]n en aerosol 20 mcg/dosis$,6,cada 6 horas;cada 8 horas,,,,2 disparos,1 disparo,30,ambulatorio,12 disparos,C,CNIS 2025
+^salbutamol / bromuro de ipratropio$,^soluci[óÓ]n para nebulizar 2\.5 mg / 0\.5 mg$,2,cada 6 horas;cada 8 horas,,,,1 nebulización,1 nebulización,3;5,ambulatorio,4 nebulizaciones,C,CNIS 2025
+^budesonida$,^suspensi[óÓ]n para nebulizar 0\.5 mg/2 ml$,,cada 12 horas,,,,1 nebulización,1 nebulización,7;14;30,ambulatorio,2 mg,C,Criterio clínico general
+^beclometasona$,^suspensi[óÓ]n en aerosol 250 mcg/dosis$,6,cada 8 horas;cada 12 horas,,,,1 disparo;2 disparos,1 disparo,30,ambulatorio,20 inhalaciones (niños 10),C,CNIS 2025
+^fluticasona / salmeterol$,^polvo para inhalaci[óÓ]n 250 mcg / 50 mcg$,4,cada 12 horas,,,,1 inhalación,1 inhalación,30,ambulatorio,2 inhalaciones,C,CNIS 2025
+^montelukast$,^tableta 10 mg$,15,cada 24 horas;por la noche,,,,1 tableta,,30,ambulatorio,10 mg (6 a 14 años: 5 mg),D,CNIS 2025
+^ambroxol$,^comprimido 30 mg$,12,cada 8 horas,,,,1 tableta,,5;7,ambulatorio,90 mg,D,CNIS 2025
+^ambroxol$,^soluci[óÓ]n oral 300 mg/100 ml$,,cada 8 horas;cada 12 horas,,,,10 mL,2.5 mL;5 mL,5;7,ambulatorio,90 mg,D,CNIS 2025
+^dextrometorfano$,^jarabe 300 mg/100 ml$,6,cada 6 horas;cada 8 horas,,,,10 mL;15 mL,5 mL,3;5;7,ambulatorio,120 mg (niños de 6 a 12: 60 mg),C,CNIS 2025
+^loratadina$,^tableta 10 mg$,,cada 24 horas,,,,1 tableta,,7;14;30,ambulatorio,10 mg,B,CNIS 2025
+^loratadina$,^jarabe 100 mg/100 ml$,2,cada 24 horas,,,,10 mL,5 mL,7;14;30,ambulatorio,10 mg (2 a 6 años: 5 mg),B,CNIS 2025
+^clorfenamina$,^tableta 4 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta,1/2 tableta,5;7,ambulatorio,24 mg (niños de 6 a 12: 12 mg),B,CNIS 2025
+^difenhidramina$,^soluci[óÓ]n inyectable 10 mg/1 ml$,3,dosis única;cada 8 horas,,,,1 ampolleta;2 ampolletas,,1,urgencias,400 mg,B,CNIS 2025
+^carbamazepina$,^tableta 200 mg$,,cada 8 horas;cada 12 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,1.2 g,C,CNIS 2025
+^valproato de magnesio$,^tableta 200 mg$,,cada 8 horas;cada 12 horas,,^(O|Z3[2-6]),,1 tableta;2 tabletas,,30,ambulatorio,60 mg/kg,X,CNIS 2025
+^fenito[íÍ]na s[óÓ]dica$,^tableta o c[áÁ]psula 100 mg$,,cada 8 horas,,^(O|Z3[2-6]),,1 tableta,,30,ambulatorio,300-400 mg,D,CNIS 2025
+^fenito[íÍ]na s[óÓ]dica$,^soluci[óÓ]n inyectable 250 mg/5 ml$,,dosis única,,,,1 ampolleta,,1,urgencias,5 mg/kg,D,CNIS 2025
+^levetiracetam$,^tableta 500 mg$,,cada 12 horas,,,,1 tableta;2 tabletas;3 tabletas,,30,ambulatorio,3 g,D,CNIS 2025
+^gabapentina$,^c[áÁ]psula 300 mg$,12,cada 8 horas,,,,1 cápsula;2 cápsulas,,30,ambulatorio,1.8 g,C,CNIS 2025
+^pregabalina$,^c[áÁ]psula 75 mg$,18,cada 12 horas,,^(O|Z3[2-6]),,1 cápsula;2 cápsulas,,30,ambulatorio,300 mg,X,CNIS 2025
+^fluoxetina$,^c[áÁ]psula o tableta 20 mg$,,cada 24 horas;en ayunas,,,,1 tableta;2 tabletas,,30,ambulatorio,80 mg,B,CNIS 2025
+^sertralina$,^c[áÁ]psula o tableta 50 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,200 mg,B,CNIS 2025
+^amitriptilina$,^tableta 25 mg$,12,por la noche;cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,150 mg,D,CNIS 2025
+^clonazepam$,^tableta 2 mg$,12,cada 12 horas;cada 24 horas;por la noche,,,,1/2 tableta;1 tableta,,14;30,ambulatorio,20 mg,C,CNIS 2025
+^diazepam$,^soluci[óÓ]n inyectable 10 mg/2 ml$,,dosis única,,,,1 ampolleta,,1,urgencias,0.3 mg/kg,D,CNIS 2025
+^midazolam$,^soluci[óÓ]n inyectable 15 mg/3 ml$,,dosis única,,,,1 ampolleta,,1,urgencias,según el procedimiento,D,CNIS 2025
+^haloperidol$,^tableta 5 mg$,12,cada 8 horas;cada 12 horas;cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,30 mg,C,CNIS 2025
+^risperidona$,^tableta 2 mg$,12,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1/2 tableta;1 tableta,,30,ambulatorio,6 mg,X,CNIS 2025
+^levodopa / carbidopa$,^tableta 250 mg / 25 mg$,,cada 8 horas,^G20,,,1/2 tableta;1 tableta,,30,ambulatorio,"2,000/200 mg",C,CNIS 2025
+^[áÁ]cido f[óÓ]lico$,^tableta 5 mg$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,5 mg,A,CNIS 2025
+^[áÁ]cido f[óÓ]lico$,^tableta 0\.4 mg$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,0.4 mg,A,CNIS 2025
+^sulfato ferroso$,^tableta 200 mg$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,600 mg,A,CNIS 2025
+"^complejo b \(tiamina, piridoxina, cianocobalamina\)$",^tableta$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,1 tableta,A,CNIS 2025
+^carbonato de calcio$,^comprimido 500 mg$,,cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,2 tabletas,A,CNIS 2025
+^calcitriol$,^c[áÁ]psula 0\.25 mcg$,,cada 24 horas,,,,1 cápsula,,30,ambulatorio,3 µg,C,CNIS 2025
+^eritropoyetina humana recombinante$,"^soluci[óÓ]n inyectable 4,000 ui/ml$",,tres veces por semana;una vez por semana,^(N18|D63),,,1 ampolleta,1 ampolleta,30,ambulatorio,300 UI/kg por semana,A,CNIS 2025
+^cloruro de sodio 0\.9%$,"^soluci[óÓ]n inyectable 1,000 ml$",,dosis única,,,,"1 bolsa de 1,000 mL","1 bolsa de 1,000 mL",1,urgencias,según el estado de hidratación,C,CNIS 2025
+^soluci[óÓ]n hartmann$,"^soluci[óÓ]n inyectable 1,000 ml$",,dosis única,,,,"1 bolsa de 1,000 mL","1 bolsa de 1,000 mL",1,urgencias,según el estado de hidratación,A,CNIS 2025
+^glucosa 5%$,^soluci[óÓ]n inyectable 500 ml$,,dosis única,,,,1 bolsa de 500 mL,1 bolsa de 500 mL,1,urgencias,según la glucemia,A,CNIS 2025
+^epinefrina$,^soluci[óÓ]n inyectable 1 mg/1 ml$,,dosis única,,,,1 ampolleta,1 ampolleta,1,urgencias,según el caso,C,CNIS 2025
+^atropina$,^soluci[óÓ]n inyectable 1 mg/1 ml$,,dosis única,,,,1 ampolleta,1 ampolleta,1,urgencias,2 mg,C,CNIS 2025
+^lidoca[íÍ]na 2%$,^soluci[óÓ]n inyectable 20 mg/ml$,,dosis única,,,,1 ampolleta,1 ampolleta,1,urgencias,4.5 mg/kg (infiltración),B,CNIS 2025
+^propofol$,^emulsi[óÓ]n inyectable 200 mg/20 ml$,,dosis única,,,,1 ampolleta,1 ampolleta,1,urgencias,según el procedimiento (sedación o inducción),B,CNIS 2025
+^oxitocina$,^soluci[óÓ]n inyectable 5 ui/1 ml$,,dosis única,^O,,,1 ampolleta,,1,urgencias,según respuesta,X,CNIS 2025
+^sulfato de magnesio$,^soluci[óÓ]n inyectable 1 g/10 ml$,,dosis única,^O1[1-5],,,1 ampolleta;4 ampolletas,,1,urgencias,esquema de Zuspan,B,CNIS 2025 + Criterio clínico general
+^cloranfenicol$,^soluci[óÓ]n oft[áÁ]lmica 5 mg/ml$,,cada 4 horas;cada 6 horas,,,,1 gota en cada ojo,1 gota en cada ojo,7,ambulatorio,uso oftálmico,C,CNIS 2025
+^hipromelosa 0\.5%$,^soluci[óÓ]n oft[áÁ]lmica 5 mg/ml$,,cada 6 horas;cada 8 horas,,,,1 gota en cada ojo,1 gota en cada ojo,30,ambulatorio,uso oftálmico,C,CNIS 2025
+^timolol$,^soluci[óÓ]n oft[áÁ]lmica 5 mg/ml$,12,cada 12 horas,^H40,,,1 gota en cada ojo,,30,ambulatorio,2 gotas por ojo,C,CNIS 2025
+^[óÓ]xido de zinc$,^pasta 25%$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,Capa delgada en la zona afectada,Capa delgada en la zona afectada,7;14,ambulatorio,uso tópico,A,CNIS 2025
+^sulfadiazina de plata$,^crema 1%$,,cada 12 horas;cada 24 horas,,,,Capa delgada en la zona afectada,Capa delgada en la zona afectada,7;14,ambulatorio,uso tópico,D,CNIS 2025
+^hidrocortisona$,^crema 1%$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,Capa delgada en la zona afectada,Capa delgada en la zona afectada,7;14,ambulatorio,uso tópico,B,CNIS 2025
+^tamsulosina$,^c[áÁ]psula de liberaci[óÓ]n prolongada 0\.4 mg$,18,cada 24 horas,^N40,,,1 cápsula,,30,ambulatorio,0.4 mg,D,CNIS 2025
+^metotrexato$,^tableta 2\.5 mg$,,cada 7 días,^(M05|M06|L40),^(O|Z3[2-6]),,3 tabletas;4 tabletas,,30,ambulatorio,25 mg por semana,D,CNIS 2025
+^ciprofloxacino$,^soluci[óÓ]n [óÓ]tica 3 mg/ml \(frasco gotero 10 ml\)$,1,cada 12 horas,,,,3 gotas en el oído afectado,3 gotas en el oído afectado,7,ambulatorio,uso ótico,C,CNIS 2025
+^fluocinolona / neomicina / polimixina b / lidoca[íÍ]na$,^soluci[óÓ]n [óÓ]tica \(frasco gotero 5 ml\)$,,cada 12 horas;cada 24 horas,,,,3 gotas en el oído afectado,3 gotas en el oído afectado,7,ambulatorio,uso ótico,B,CNIS 2025

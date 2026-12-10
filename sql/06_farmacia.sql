@@ -7,9 +7,16 @@ CREATE TABLE medicamento (
     via_administracion VARCHAR(20)  NOT NULL CONSTRAINT ck_medicamento_via CHECK (via_administracion IN
                        ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica',
                         'otica', 'rectal', 'sublingual')),
+    dosis_maxima_dia   VARCHAR(60)  NOT NULL,
+    uso                VARCHAR(12)  NOT NULL CONSTRAINT ck_medicamento_uso CHECK (uso IN ('ambulatorio', 'urgencias')),
+    riesgo_embarazo    CHAR(1)      NOT NULL CONSTRAINT ck_medicamento_riesgo_embarazo
+                                    CHECK (riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')),
     CONSTRAINT uq_medicamento_nombre_presentacion UNIQUE (nombre, presentacion)
 );
 COMMENT ON TABLE medicamento IS '[ENTIDAD] {farmacia} Medicamento del cuadro básico';
+COMMENT ON COLUMN medicamento.dosis_maxima_dia IS 'Dosis máxima al día según el Compendio Nacional de Insumos para la Salud 2025';
+COMMENT ON COLUMN medicamento.uso IS 'ambulatorio: se receta para casa; urgencias: solo se aplica durante la atención';
+COMMENT ON COLUMN medicamento.riesgo_embarazo IS 'Categoría de riesgo en el embarazo (A, B, C, D o X) según el CNIS 2025';
 
 CREATE TABLE receta (
     folio            VARCHAR(20) CONSTRAINT pk_receta PRIMARY KEY,

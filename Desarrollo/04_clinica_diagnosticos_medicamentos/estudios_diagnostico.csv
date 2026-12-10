@@ -1,0 +1,295 @@
+clave,categoria,estudio,fuente
+A09,,Coproparasitoscópico Seriado (3 Muestras),Lista original del generador (plantilla.py)
+A09,,Coprológico General y Sangre Oculta en Heces,Lista original del generador (plantilla.py)
+A09,,Coprocultivo con Antibiograma,Lista original del generador (plantilla.py)
+A15,,Baciloscopía en Expectoración (BAAR Seriada),Corregido o agregado en la revisión clínica
+A15,,Radiografía de Tórax (PA y Lateral),Corregido o agregado en la revisión clínica
+A15,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+A18,,Baciloscopía en Expectoración (BAAR Seriada),Corregido o agregado en la revisión clínica
+A18,,Radiografía de Tórax (PA y Lateral),Corregido o agregado en la revisión clínica
+A18,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+A51,,VDRL (Serología para Sífilis),Corregido o agregado en la revisión clínica
+A51,,Serología para VIH 1 y 2 (Tamizaje),Corregido o agregado en la revisión clínica
+A53,,VDRL (Serología para Sífilis),Corregido o agregado en la revisión clínica
+A53,,Serología para VIH 1 y 2 (Tamizaje),Corregido o agregado en la revisión clínica
+A90,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+A90,,Pruebas de Función Hepática (PFH),Corregido o agregado en la revisión clínica
+A91,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+A91,,Pruebas de Función Hepática (PFH),Corregido o agregado en la revisión clínica
+A91,,Electrolitos Séricos,Corregido o agregado en la revisión clínica
+C50,,Mastografía Bilateral,Lista original del generador (plantilla.py)
+C50,,Ultrasonido Mamario Bilateral,Lista original del generador (plantilla.py)
+C50,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+C53,,Citología Cervical (Papanicolaou),Lista original del generador (plantilla.py)
+C53,,Ultrasonido Pélvico / Ginecológico,Lista original del generador (plantilla.py)
+C61,,Antígeno Prostático Específico (APE Total y Libre),Lista original del generador (plantilla.py)
+C61,,Ultrasonido Renal y de Vías Urinarias,Lista original del generador (plantilla.py)
+C62,,Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),Lista original del generador (plantilla.py)
+C62,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+D50,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+D50,,Perfil de Hierro Completo,Lista original del generador (plantilla.py)
+E03,,Perfil Tiroideo Completo,Lista original del generador (plantilla.py)
+E03,,Ultrasonido de Tiroides y Cuello,Lista original del generador (plantilla.py)
+E05,,Perfil Tiroideo Completo,Lista original del generador (plantilla.py)
+E05,,Ultrasonido de Tiroides y Cuello,Lista original del generador (plantilla.py)
+E10,,Glucosa Sérica en Ayunas,Lista original del generador (plantilla.py)
+E10,,Hemoglobina Glucosilada (HbA1c),Lista original del generador (plantilla.py)
+E10,,Microalbuminuria y Relación Albúmina/Creatinina en Orina,Lista original del generador (plantilla.py)
+E10,,Electrolitos Séricos,Lista original del generador (plantilla.py)
+E11,,Glucosa Sérica en Ayunas,Lista original del generador (plantilla.py)
+E11,,Hemoglobina Glucosilada (HbA1c),Lista original del generador (plantilla.py)
+E11,,Perfil de Lípidos Completo,Lista original del generador (plantilla.py)
+E11,,Pruebas de Función Renal,Lista original del generador (plantilla.py)
+E11,,Microalbuminuria y Relación Albúmina/Creatinina en Orina,Lista original del generador (plantilla.py)
+E11,,Química Sanguínea de 3 Elementos,Lista original del generador (plantilla.py)
+E11,,Examen General de Orina (EGO),Lista original del generador (plantilla.py)
+E78,,Perfil de Lípidos Completo,Lista original del generador (plantilla.py)
+E78,,Pruebas de Función Hepática (PFH),Lista original del generador (plantilla.py)
+G40,,Electroencefalograma (EEG) Estándar,Lista original del generador (plantilla.py)
+G40,,Tomografía Axial Computarizada (TAC) de Cráneo Simple,Lista original del generador (plantilla.py)
+H36,,Glucosa Sérica en Ayunas,Corregido o agregado en la revisión clínica
+H36,,Hemoglobina Glucosilada (HbA1c),Corregido o agregado en la revisión clínica
+H40,,,Sin estudios
+I10,,Química Sanguínea de 6 Elementos,Lista original del generador (plantilla.py)
+I10,,Perfil de Lípidos Completo,Lista original del generador (plantilla.py)
+I10,,Electrolitos Séricos,Lista original del generador (plantilla.py)
+I10,,Examen General de Orina (EGO),Lista original del generador (plantilla.py)
+I10,,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Lista original del generador (plantilla.py)
+I10,,Monitoreo Ambulatorio de Presión Arterial (MAPA 24 Horas),Lista original del generador (plantilla.py)
+I11,,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Lista original del generador (plantilla.py)
+I11,,Ecocardiograma Transtorácico (Doppler Color),Lista original del generador (plantilla.py)
+I11,,Química Sanguínea de 6 Elementos,Lista original del generador (plantilla.py)
+I20,,Perfil de Enzimas Cardíacas y Biomarcadores,Lista original del generador (plantilla.py)
+I20,,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Lista original del generador (plantilla.py)
+I20,,Ecocardiograma Transtorácico (Doppler Color),Lista original del generador (plantilla.py)
+I20,,Prueba de Esfuerzo en Banda sin Fin (Ergometría),Lista original del generador (plantilla.py)
+I20,,Perfil de Lípidos Completo,Lista original del generador (plantilla.py)
+I25,,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Lista original del generador (plantilla.py)
+I25,,Ecocardiograma Transtorácico (Doppler Color),Lista original del generador (plantilla.py)
+I25,,Prueba de Esfuerzo en Banda sin Fin (Ergometría),Lista original del generador (plantilla.py)
+I25,,Monitoreo Electrocardiográfico Ambulatorio (Holter 24 Horas),Lista original del generador (plantilla.py)
+I25,,Perfil de Lípidos Completo,Lista original del generador (plantilla.py)
+I48,,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Lista original del generador (plantilla.py)
+I48,,Monitoreo Electrocardiográfico Ambulatorio (Holter 24 Horas),Lista original del generador (plantilla.py)
+I48,,Ecocardiograma Transtorácico (Doppler Color),Lista original del generador (plantilla.py)
+I48,,"Tiempos de Coagulación (TP, TTPa e INR)",Lista original del generador (plantilla.py)
+I50,,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Lista original del generador (plantilla.py)
+I50,,Ecocardiograma Transtorácico (Doppler Color),Lista original del generador (plantilla.py)
+I50,,Radiografía de Tórax (PA y Lateral),Lista original del generador (plantilla.py)
+I50,,Química Sanguínea de 6 Elementos,Lista original del generador (plantilla.py)
+J02,,Cultivo de Exudado Faríngeo con Antibiograma,Lista original del generador (plantilla.py)
+J03,,Cultivo de Exudado Faríngeo con Antibiograma,Lista original del generador (plantilla.py)
+J18,,Radiografía de Tórax (PA y Lateral),Lista original del generador (plantilla.py)
+J18,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+J44,,Radiografía de Tórax (PA y Lateral),Lista original del generador (plantilla.py)
+J44,,Espirometría Basal y Postbroncodilatador,Lista original del generador (plantilla.py)
+J44,,Gasometría Arterial,Lista original del generador (plantilla.py)
+J45,,Radiografía de Tórax (PA y Lateral),Lista original del generador (plantilla.py)
+J45,,Espirometría Basal y Postbroncodilatador,Lista original del generador (plantilla.py)
+J45,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+K21,,Endoscopía Digestiva Alta (Panendoscopía),Lista original del generador (plantilla.py)
+K29,,Endoscopía Digestiva Alta (Panendoscopía),Lista original del generador (plantilla.py)
+K29,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+K35,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+K35,,Ultrasonido Abdominal Total,Lista original del generador (plantilla.py)
+K80,,Ultrasonido Abdominal Total,Lista original del generador (plantilla.py)
+K80,,Pruebas de Función Hepática (PFH),Lista original del generador (plantilla.py)
+M05,,"Perfil Reumático e Inflamatorio (PCR, FR, ASLO)",Lista original del generador (plantilla.py)
+M05,,Velocidad de Sedimentación Globular (VSG),Lista original del generador (plantilla.py)
+M05,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+M06,,"Perfil Reumático e Inflamatorio (PCR, FR, ASLO)",Lista original del generador (plantilla.py)
+M06,,Velocidad de Sedimentación Globular (VSG),Lista original del generador (plantilla.py)
+M06,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+M16,,Radiografía Ósea / Extremidades (AP y Lateral),Lista original del generador (plantilla.py)
+M17,,Radiografía Ósea / Extremidades (AP y Lateral),Lista original del generador (plantilla.py)
+M54,,Radiografía de Columna Lumbosacra (AP y Lateral),Lista original del generador (plantilla.py)
+M54,,Radiografía de Columna Cervical (AP y Lateral),Lista original del generador (plantilla.py)
+M54,,Resonancia Magnética Nuclear (RMN),Lista original del generador (plantilla.py)
+N10,,Examen General de Orina (EGO),Lista original del generador (plantilla.py)
+N10,,Urocultivo con Antibiograma,Lista original del generador (plantilla.py)
+N10,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+N18,,Pruebas de Función Renal,Lista original del generador (plantilla.py)
+N18,,Electrolitos Séricos,Lista original del generador (plantilla.py)
+N18,,Microalbuminuria y Relación Albúmina/Creatinina en Orina,Lista original del generador (plantilla.py)
+N18,,Depuración de Creatinina en Orina de 24 Horas,Lista original del generador (plantilla.py)
+N18,,Biometría Hemática Completa (BHC),Lista original del generador (plantilla.py)
+N18,,Ultrasonido Renal y de Vías Urinarias,Lista original del generador (plantilla.py)
+N30,,Examen General de Orina (EGO),Lista original del generador (plantilla.py)
+N30,,Urocultivo con Antibiograma,Lista original del generador (plantilla.py)
+N39,,Examen General de Orina (EGO),Lista original del generador (plantilla.py)
+N39,,Urocultivo con Antibiograma,Lista original del generador (plantilla.py)
+N40,,Antígeno Prostático Específico (APE Total y Libre),Lista original del generador (plantilla.py)
+N40,,Ultrasonido Renal y de Vías Urinarias,Lista original del generador (plantilla.py)
+N40,,Examen General de Orina (EGO),Lista original del generador (plantilla.py)
+N91,,Prueba Inmunológica de Embarazo en Orina (PIE),Corregido o agregado en la revisión clínica
+N91,,Ultrasonido Pélvico / Ginecológico,Corregido o agregado en la revisión clínica
+N91,,Perfil Tiroideo Completo,Corregido o agregado en la revisión clínica
+N91,,Prolactina Sérica,Corregido o agregado en la revisión clínica
+N92,,Prueba Inmunológica de Embarazo en Orina (PIE),Corregido o agregado en la revisión clínica
+N92,,Ultrasonido Pélvico / Ginecológico,Corregido o agregado en la revisión clínica
+N92,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+O,,Ultrasonido Obstétrico,Corregido o agregado en la revisión clínica
+O,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+O,,Examen General de Orina (EGO),Corregido o agregado en la revisión clínica
+O,,Prueba Inmunológica de Embarazo en Orina (PIE),Corregido o agregado en la revisión clínica
+O,,Fibrinógeno Plasmático,Corregido o agregado en la revisión clínica
+S,,Radiografía Ósea / Extremidades (AP y Lateral),Lista original del generador (plantilla.py)
+S,,Radiografía de Columna Cervical (AP y Lateral),Lista original del generador (plantilla.py)
+S,,Radiografía de Columna Lumbosacra (AP y Lateral),Lista original del generador (plantilla.py)
+S,,Ultrasonido de Tejidos Blandos / Musculoesquelético,Lista original del generador (plantilla.py)
+S,,Tomografía Axial Computarizada (TAC) de Cráneo Simple,Lista original del generador (plantilla.py)
+Z00,,,Sin estudios
+Z12.3,,Mastografía Bilateral,Lista original del generador (plantilla.py)
+Z12.4,,Citología Cervical (Papanicolaou),Lista original del generador (plantilla.py)
+Z12.5,,Antígeno Prostático Específico (APE Total y Libre),Lista original del generador (plantilla.py)
+Z30,,Prueba Inmunológica de Embarazo en Orina (PIE),Corregido o agregado en la revisión clínica
+Z32,,Prueba Inmunológica de Embarazo en Orina (PIE),Corregido o agregado en la revisión clínica
+Z34,,Perfil Prenatal Básico IMSS,Corregido o agregado en la revisión clínica
+Z34,,Ultrasonido Obstétrico,Corregido o agregado en la revisión clínica
+Z34,,Examen General de Orina (EGO),Corregido o agregado en la revisión clínica
+Z34,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+Z34,,VDRL (Serología para Sífilis),Corregido o agregado en la revisión clínica
+Z34,,Serología para VIH 1 y 2 (Tamizaje),Corregido o agregado en la revisión clínica
+Z34,,Panel Viral de Hepatitis (VHB y VHC),Corregido o agregado en la revisión clínica
+Z35,,Perfil Prenatal Básico IMSS,Corregido o agregado en la revisión clínica
+Z35,,Ultrasonido Obstétrico,Corregido o agregado en la revisión clínica
+Z35,,Examen General de Orina (EGO),Corregido o agregado en la revisión clínica
+Z35,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clínica
+Z35,,Glucosa Sérica en Ayunas,Corregido o agregado en la revisión clínica
+Z35,,VDRL (Serología para Sífilis),Corregido o agregado en la revisión clínica
+Z35,,Serología para VIH 1 y 2 (Tamizaje),Corregido o agregado en la revisión clínica
+,Enfermedades infecciosas,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades infecciosas,Velocidad de Sedimentación Globular (VSG),Respaldo por categoría
+,Enfermedades infecciosas,Examen General de Orina (EGO),Respaldo por categoría
+,Enfermedades infecciosas,Coproparasitoscópico Seriado (3 Muestras),Respaldo por categoría
+,Enfermedades infecciosas,Coprológico General y Sangre Oculta en Heces,Respaldo por categoría
+,Enfermedades infecciosas,Reacciones Febriles,Respaldo por categoría
+,Enfermedades infecciosas,Urocultivo con Antibiograma,Respaldo por categoría
+,Enfermedades infecciosas,Cultivo de Exudado Faríngeo con Antibiograma,Respaldo por categoría
+,Enfermedades infecciosas,Coprocultivo con Antibiograma,Respaldo por categoría
+,Enfermedades infecciosas,Baciloscopía en Expectoración (BAAR Seriada),Respaldo por categoría
+,Enfermedades infecciosas,Radiografía de Tórax (PA y Lateral),Respaldo por categoría
+,Enfermedades infecciosas,VDRL (Serología para Sífilis),Respaldo por categoría
+,Enfermedades infecciosas,Serología para VIH 1 y 2 (Tamizaje),Respaldo por categoría
+,Enfermedades infecciosas,Panel Viral de Hepatitis (VHB y VHC),Respaldo por categoría
+,Neoplasias,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Neoplasias,Química Sanguínea de 6 Elementos,Respaldo por categoría
+,Neoplasias,Pruebas de Función Hepática (PFH),Respaldo por categoría
+,Neoplasias,Proteínas Totales y Relación Albúmina/Globulina,Respaldo por categoría
+,Neoplasias,Ultrasonido Abdominal Total,Respaldo por categoría
+,Neoplasias,Tomografía Axial Computarizada (TAC),Respaldo por categoría
+,Neoplasias,Tomografía Axial Computarizada (TAC) de Tórax,Respaldo por categoría
+,Enfermedades endocrinas,Glucosa Sérica en Ayunas,Respaldo por categoría
+,Enfermedades endocrinas,Química Sanguínea de 3 Elementos,Respaldo por categoría
+,Enfermedades endocrinas,Química Sanguínea de 6 Elementos,Respaldo por categoría
+,Enfermedades endocrinas,Hemoglobina Glucosilada (HbA1c),Respaldo por categoría
+,Enfermedades endocrinas,Curva de Tolerancia a la Glucosa Oral (CTGO 75 g),Respaldo por categoría
+,Enfermedades endocrinas,Perfil de Lípidos Completo,Respaldo por categoría
+,Enfermedades endocrinas,Perfil Tiroideo Completo,Respaldo por categoría
+,Enfermedades endocrinas,Insulina Basal e Índice HOMA-IR,Respaldo por categoría
+,Enfermedades endocrinas,Microalbuminuria y Relación Albúmina/Creatinina en Orina,Respaldo por categoría
+,Enfermedades endocrinas,Ultrasonido de Tiroides y Cuello,Respaldo por categoría
+,Enfermedades endocrinas,Prolactina Sérica,Respaldo por categoría
+,Enfermedades endocrinas,Cortisol Sérico Matutino,Respaldo por categoría
+,Enfermedades del sistema nervioso,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades del sistema nervioso,Química Sanguínea de 6 Elementos,Respaldo por categoría
+,Enfermedades del sistema nervioso,Electrolitos Séricos,Respaldo por categoría
+,Enfermedades del sistema nervioso,Tomografía Axial Computarizada (TAC) de Cráneo Simple,Respaldo por categoría
+,Enfermedades del sistema nervioso,Electroencefalograma (EEG) Estándar,Respaldo por categoría
+,Enfermedades del sistema nervioso,Electromiografía y Velocidades de Conducción Nerviosa (EMG),Respaldo por categoría
+,Enfermedades del sistema nervioso,Resonancia Magnética Nuclear (RMN),Respaldo por categoría
+,Enfermedades del ojo,,Sin estudios de respaldo
+,Enfermedades del sistema circulatorio,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades del sistema circulatorio,Química Sanguínea de 6 Elementos,Respaldo por categoría
+,Enfermedades del sistema circulatorio,Perfil de Lípidos Completo,Respaldo por categoría
+,Enfermedades del sistema circulatorio,Electrolitos Séricos,Respaldo por categoría
+,Enfermedades del sistema circulatorio,Perfil de Enzimas Cardíacas y Biomarcadores,Respaldo por categoría
+,Enfermedades del sistema circulatorio,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Respaldo por categoría
+,Enfermedades del sistema circulatorio,Ecocardiograma Transtorácico (Doppler Color),Respaldo por categoría
+,Enfermedades del sistema circulatorio,Prueba de Esfuerzo en Banda sin Fin (Ergometría),Respaldo por categoría
+,Enfermedades del sistema circulatorio,Monitoreo Electrocardiográfico Ambulatorio (Holter 24 Horas),Respaldo por categoría
+,Enfermedades del sistema circulatorio,Monitoreo Ambulatorio de Presión Arterial (MAPA 24 Horas),Respaldo por categoría
+,Enfermedades del sistema circulatorio,Ultrasonido Doppler Venoso de Miembros Inferiores,Respaldo por categoría
+,Enfermedades del sistema circulatorio,Dímero D Cuantitativo,Respaldo por categoría
+,Enfermedades del sistema circulatorio,Fibrinógeno Plasmático,Respaldo por categoría
+,Enfermedades del sistema respiratorio,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades del sistema respiratorio,Gasometría Arterial,Respaldo por categoría
+,Enfermedades del sistema respiratorio,Cultivo de Exudado Faríngeo con Antibiograma,Respaldo por categoría
+,Enfermedades del sistema respiratorio,Baciloscopía en Expectoración (BAAR Seriada),Respaldo por categoría
+,Enfermedades del sistema respiratorio,Radiografía de Tórax (PA y Lateral),Respaldo por categoría
+,Enfermedades del sistema respiratorio,Espirometría Basal y Postbroncodilatador,Respaldo por categoría
+,Enfermedades del sistema respiratorio,Radiografía de Senos Paranasales (Waters y Caldwell),Respaldo por categoría
+,Enfermedades del sistema respiratorio,Tomografía Axial Computarizada (TAC) de Tórax,Respaldo por categoría
+,Enfermedades de la piel,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades de la piel,"Perfil Reumático e Inflamatorio (PCR, FR, ASLO)",Respaldo por categoría
+,Enfermedades de la piel,Ultrasonido de Tejidos Blandos / Musculoesquelético,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Pruebas de Función Renal,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Examen General de Orina (EGO),Respaldo por categoría
+,Enfermedades del sistema genitourinario,Microalbuminuria y Relación Albúmina/Creatinina en Orina,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Depuración de Creatinina en Orina de 24 Horas,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Antígeno Prostático Específico (APE Total y Libre),Respaldo por categoría
+,Enfermedades del sistema genitourinario,Urocultivo con Antibiograma,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Citología Cervical (Papanicolaou),Respaldo por categoría
+,Enfermedades del sistema genitourinario,Ultrasonido Pélvico / Ginecológico,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Ultrasonido Renal y de Vías Urinarias,Respaldo por categoría
+,Enfermedades del sistema genitourinario,Prueba Inmunológica de Embarazo en Orina (PIE),Respaldo por categoría
+,Factores que influyen,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Factores que influyen,Química Sanguínea de 3 Elementos,Respaldo por categoría
+,Factores que influyen,Perfil de Lípidos Completo,Respaldo por categoría
+,Factores que influyen,Examen General de Orina (EGO),Respaldo por categoría
+,Enfermedades del sistema digestivo,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades del sistema digestivo,Pruebas de Función Hepática (PFH),Respaldo por categoría
+,Enfermedades del sistema digestivo,Enzimas Pancreáticas (Amilasa y Lipasa),Respaldo por categoría
+,Enfermedades del sistema digestivo,Coproparasitoscópico Seriado (3 Muestras),Respaldo por categoría
+,Enfermedades del sistema digestivo,Coprológico General y Sangre Oculta en Heces,Respaldo por categoría
+,Enfermedades del sistema digestivo,Coprocultivo con Antibiograma,Respaldo por categoría
+,Enfermedades del sistema digestivo,Radiografía Simple de Abdomen,Respaldo por categoría
+,Enfermedades del sistema digestivo,Ultrasonido Abdominal Total,Respaldo por categoría
+,Enfermedades del sistema digestivo,Endoscopía Digestiva Alta (Panendoscopía),Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Velocidad de Sedimentación Globular (VSG),Respaldo por categoría
+,Enfermedades del sistema osteomuscular,"Perfil Reumático e Inflamatorio (PCR, FR, ASLO)",Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Radiografía Ósea / Extremidades (AP y Lateral),Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Radiografía de Columna Cervical (AP y Lateral),Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Radiografía de Columna Lumbosacra (AP y Lateral),Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Ultrasonido de Tejidos Blandos / Musculoesquelético,Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Densitometría Ósea (Columna Lumbar y Cadera DEXA),Respaldo por categoría
+,Enfermedades del sistema osteomuscular,Resonancia Magnética Nuclear (RMN) de Columna / Articulaciones,Respaldo por categoría
+,Traumatismos,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Traumatismos,"Tiempos de Coagulación (TP, TTPa e INR)",Respaldo por categoría
+,Traumatismos,Radiografía Ósea / Extremidades (AP y Lateral),Respaldo por categoría
+,Traumatismos,Tomografía Axial Computarizada (TAC),Respaldo por categoría
+,Traumatismos,Radiografía de Columna Cervical (AP y Lateral),Respaldo por categoría
+,Traumatismos,Radiografía de Columna Lumbosacra (AP y Lateral),Respaldo por categoría
+,Traumatismos,Ultrasonido de Tejidos Blandos / Musculoesquelético,Respaldo por categoría
+,Traumatismos,Tomografía Axial Computarizada (TAC) de Cráneo Simple,Respaldo por categoría
+,Trastornos mentales,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Trastornos mentales,Química Sanguínea de 6 Elementos,Respaldo por categoría
+,Trastornos mentales,Perfil Tiroideo Completo,Respaldo por categoría
+,Enfermedades del oído,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades del oído,Radiografía de Senos Paranasales (Waters y Caldwell),Respaldo por categoría
+,Síntomas y signos,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Síntomas y signos,Química Sanguínea de 3 Elementos,Respaldo por categoría
+,Síntomas y signos,Electrolitos Séricos,Respaldo por categoría
+,Síntomas y signos,Examen General de Orina (EGO),Respaldo por categoría
+,Síntomas y signos,Radiografía de Tórax (PA y Lateral),Respaldo por categoría
+,Síntomas y signos,Ultrasonido Abdominal Total,Respaldo por categoría
+,Síntomas y signos,Electrocardiograma en Reposo de 12 Derivaciones (ECG),Respaldo por categoría
+,Embarazo,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Embarazo,Grupo Sanguíneo y Factor Rh,Respaldo por categoría
+,Embarazo,Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),Respaldo por categoría
+,Embarazo,Examen General de Orina (EGO),Respaldo por categoría
+,Embarazo,Prueba Inmunológica de Embarazo en Orina (PIE),Respaldo por categoría
+,Embarazo,Perfil Prenatal Básico IMSS,Respaldo por categoría
+,Embarazo,Ultrasonido Obstétrico,Respaldo por categoría
+,Embarazo,VDRL (Serología para Sífilis),Respaldo por categoría
+,Embarazo,Serología para VIH 1 y 2 (Tamizaje),Respaldo por categoría
+,Enfermedades de la sangre,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Enfermedades de la sangre,Recuento de Reticulocitos,Respaldo por categoría
+,Enfermedades de la sangre,"Tiempos de Coagulación (TP, TTPa e INR)",Respaldo por categoría
+,Enfermedades de la sangre,Perfil de Hierro Completo,Respaldo por categoría
+,Enfermedades de la sangre,Dímero D Cuantitativo,Respaldo por categoría
+,Enfermedades de la sangre,Fibrinógeno Plasmático,Respaldo por categoría
+,Afecciones perinatales,Biometría Hemática Completa (BHC),Respaldo por categoría
+,Afecciones perinatales,Grupo Sanguíneo y Factor Rh,Respaldo por categoría
+,Afecciones perinatales,Glucosa Sérica en Ayunas,Respaldo por categoría
+,Afecciones perinatales,Electrolitos Séricos,Respaldo por categoría

@@ -1,0 +1,80 @@
+categoria,medicamento,presentacion,fuente
+,Diclofenaco,Solución inyectable 75 mg/3 mL,Urgencias: cualquier diagnóstico
+,Ketorolaco trometamina,Solución inyectable 30 mg/1 mL,Urgencias: cualquier diagnóstico
+,Metamizol sódico,Solución inyectable 1 g/2 mL,Urgencias: cualquier diagnóstico
+,Tramadol,Solución inyectable 100 mg/2 mL,Urgencias: cualquier diagnóstico
+,Morfina,Solución inyectable 10 mg/1 mL,Urgencias: cualquier diagnóstico
+,Ceftriaxona,Solución inyectable 1 g,Urgencias: cualquier diagnóstico
+,Furosemida,Solución inyectable 20 mg/2 mL,Urgencias: cualquier diagnóstico
+,Dexametasona,Solución inyectable 8 mg/2 mL,Urgencias: cualquier diagnóstico
+,Omeprazol,Solución inyectable 40 mg,Urgencias: cualquier diagnóstico
+,Metoclopramida,Solución inyectable 10 mg/2 mL,Urgencias: cualquier diagnóstico
+,Ondansetrón,Solución inyectable 8 mg/4 mL,Urgencias: cualquier diagnóstico
+,Butilhioscina,Solución inyectable 20 mg/1 mL,Urgencias: cualquier diagnóstico
+,Salbutamol,Solución para nebulizar 5 mg/mL,Urgencias: cualquier diagnóstico
+,Salbutamol / Bromuro de ipratropio,Solución para nebulizar 2.5 mg / 0.5 mg,Urgencias: cualquier diagnóstico
+,Difenhidramina,Solución inyectable 10 mg/1 mL,Urgencias: cualquier diagnóstico
+,Diazepam,Solución inyectable 10 mg/2 mL,Urgencias: cualquier diagnóstico
+,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",Urgencias: cualquier diagnóstico
+,Solución Hartmann,"Solución inyectable 1,000 mL",Urgencias: cualquier diagnóstico
+,Glucosa 5%,Solución inyectable 500 mL,Urgencias: cualquier diagnóstico
+Enfermedades infecciosas,Ampicilina,Solución inyectable 500 mg,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Bencilpenicilina procaínica con cristalina,"Suspensión inyectable 800,000 UI",Urgencias: inyectables por categoría
+Enfermedades infecciosas,Cefotaxima,Solución inyectable 1 g,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Ceftriaxona,Solución inyectable 1 g,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Ceftazidima,Solución inyectable 1 g,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Ciprofloxacino,Solución inyectable 200 mg/100 mL,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Clindamicina,Solución inyectable 300 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Metronidazol,Solución inyectable 500 mg/100 mL,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Gentamicina,Solución inyectable 80 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Amikacina,Solución inyectable 500 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Vancomicina,Solución inyectable 500 mg,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Meropenem,Solución inyectable 1 g,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Imipenem / Cilastatina,Solución inyectable 500 mg / 500 mg,Urgencias: inyectables por categoría
+Enfermedades infecciosas,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",Urgencias: inyectables por categoría
+Enfermedades del sistema respiratorio,Ceftriaxona,Solución inyectable 1 g,Urgencias: inyectables por categoría
+Enfermedades del sistema respiratorio,Dexametasona,Solución inyectable 8 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema respiratorio,Hidrocortisona,Solución inyectable 100 mg,Urgencias: inyectables por categoría
+Enfermedades del sistema respiratorio,Metilprednisolona,Solución inyectable 500 mg,Urgencias: inyectables por categoría
+Enfermedades del sistema respiratorio,Epinefrina,Solución inyectable 1 mg/1 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Omeprazol,Solución inyectable 40 mg,Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Metoclopramida,Solución inyectable 10 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Ondansetrón,Solución inyectable 8 mg/4 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Metronidazol,Solución inyectable 500 mg/100 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Solución Hartmann,"Solución inyectable 1,000 mL",Urgencias: inyectables por categoría
+Enfermedades del sistema digestivo,Glucosa 5%,Solución inyectable 500 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema circulatorio,Morfina,Solución inyectable 10 mg/1 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema circulatorio,Furosemida,Solución inyectable 20 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema circulatorio,Heparina sódica,"Solución inyectable 10,000 UI/10 mL",Urgencias: inyectables por categoría
+Enfermedades del sistema circulatorio,Enoxaparina sódica,Solución inyectable 40 mg/0.4 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema circulatorio,Atropina,Solución inyectable 1 mg/1 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema circulatorio,Epinefrina,Solución inyectable 1 mg/1 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema nervioso,Fenitoína sódica,Solución inyectable 250 mg/5 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema nervioso,Diazepam,Solución inyectable 10 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema nervioso,Midazolam,Solución inyectable 15 mg/3 mL,Urgencias: inyectables por categoría
+Traumatismos,Buprenorfina,Solución inyectable 0.3 mg/1 mL,Urgencias: inyectables por categoría
+Traumatismos,Morfina,Solución inyectable 10 mg/1 mL,Urgencias: inyectables por categoría
+Traumatismos,Lidocaína 2%,Solución inyectable 20 mg/mL,Urgencias: inyectables por categoría
+Traumatismos,Propofol,Emulsión inyectable 200 mg/20 mL,Urgencias: inyectables por categoría
+Traumatismos,Midazolam,Solución inyectable 15 mg/3 mL,Urgencias: inyectables por categoría
+Traumatismos,Solución Hartmann,"Solución inyectable 1,000 mL",Urgencias: inyectables por categoría
+Embarazo,Sulfato de magnesio,Solución inyectable 1 g/10 mL,Urgencias: inyectables por categoría
+Embarazo,Glucosa 5%,Solución inyectable 500 mL,Urgencias: inyectables por categoría
+Enfermedades de la piel,Epinefrina,Solución inyectable 1 mg/1 mL,Urgencias: inyectables por categoría
+Enfermedades de la piel,Hidrocortisona,Solución inyectable 100 mg,Urgencias: inyectables por categoría
+Enfermedades del sistema genitourinario,Ceftriaxona,Solución inyectable 1 g,Urgencias: inyectables por categoría
+Enfermedades del sistema genitourinario,Ciprofloxacino,Solución inyectable 200 mg/100 mL,Urgencias: inyectables por categoría
+Enfermedades del sistema genitourinario,Gentamicina,Solución inyectable 80 mg/2 mL,Urgencias: inyectables por categoría
+Síntomas y signos,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",Urgencias: inyectables por categoría
+Síntomas y signos,Metoclopramida,Solución inyectable 10 mg/2 mL,Urgencias: inyectables por categoría
+Síntomas y signos,Ondansetrón,Solución inyectable 8 mg/4 mL,Urgencias: inyectables por categoría
+Síntomas y signos,Dexametasona,Solución inyectable 8 mg/2 mL,Urgencias: inyectables por categoría
+Enfermedades endocrinas,Glucosa 5%,Solución inyectable 500 mL,Urgencias: inyectables por categoría
+Enfermedades endocrinas,Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",Urgencias: inyectables por categoría
+Enfermedades endocrinas,Hidrocortisona,Solución inyectable 100 mg,Urgencias: inyectables por categoría
+Trastornos mentales,Diazepam,Solución inyectable 10 mg/2 mL,Urgencias: inyectables por categoría
+Trastornos mentales,Midazolam,Solución inyectable 15 mg/3 mL,Urgencias: inyectables por categoría
+Neoplasias,Ondansetrón,Solución inyectable 8 mg/4 mL,Urgencias: inyectables por categoría
+Neoplasias,Morfina,Solución inyectable 10 mg/1 mL,Urgencias: inyectables por categoría
+Neoplasias,Dexametasona,Solución inyectable 8 mg/2 mL,Urgencias: inyectables por categoría

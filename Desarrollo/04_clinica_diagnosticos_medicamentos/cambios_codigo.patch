@@ -1,0 +1,487 @@
+diff --git a/Desarrollo/diagrama/modelo_v20.py b/Desarrollo/diagrama/modelo_v20.py
+index 537f625..2b49ba3 100644
+--- a/Desarrollo/diagrama/modelo_v20.py
++++ b/Desarrollo/diagrama/modelo_v20.py
+@@ -382,9 +382,16 @@ tabla('medicamento', 'farmacia', 'Medicamento del cuadro básico', [
+     ('nombre', 'VARCHAR(120)', 'NN', ''),
+     ('presentacion', 'VARCHAR(80)', 'NN', ''),
+     ('via_administracion', 'VARCHAR(20)', 'NN', ''),
++    ('dosis_maxima_dia', 'VARCHAR(60)', 'NN NUEVO', 'dosis máxima al día según el CNIS 2025'),
++    ('uso', 'VARCHAR(12)', 'NN NUEVO', 'ambulatorio (se receta para casa) o urgencias (solo en la atención)'),
++    ('riesgo_embarazo', 'CHAR(1)', 'NN NUEVO', 'categoría de riesgo en el embarazo según el CNIS 2025'),
+ ], ['UNIQUE (nombre, presentacion)',
+     "via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', "
+-    "'oftalmica', 'otica', 'rectal', 'sublingual')"], ['Sin cambios.'])
++    "'oftalmica', 'otica', 'rectal', 'sublingual')", "uso IN ('ambulatorio', 'urgencias')",
++    "riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')"],
++   ['Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): el zip no las trae y salen de la '
++    'posología del Cuadro Básico en `datos/reglas/medicamentos.csv`. Con `uso` se distingue lo que se receta de lo '
++    'que solo se aplica en urgencias (soluciones, anestésicos, inyectables intravenosos).'])
+ 
+ tabla('receta', 'farmacia', 'Prescripción emitida en una atención', [
+     ('folio', 'VARCHAR(20)', 'PK NUEVO', 'sustituye a receta_id'),
+diff --git a/datos/generar_datos_inventados.py b/datos/generar_datos_inventados.py
+index 2cfa86e..19acbf7 100644
+--- a/datos/generar_datos_inventados.py
++++ b/datos/generar_datos_inventados.py
+@@ -518,10 +518,7 @@ def preparar(n_total, cobertura=False):
+     G.cat_pesos = {ctx: {g: (list(p), acumular(p.values())) for g, p in grupos.items()}
+                    for ctx, grupos in P.PESOS_CATEGORIA.items()}
+     preparar_reglas(h, con_prefijo)
+-    G.med_cat = {c: [m for m in ids if m in G.med] for c, ids in P.MEDICAMENTOS_POR_CATEGORIA.items()}
+-    G.med_urg = [m for m in P.URGENCIAS_MEDICAMENTOS if m in G.med and G.med[m][2] != 'intravenosa']
+-    G.med_iny = {c: [m for m in ids if m in G.med] for c, ids in P.URGENCIAS_INYECTABLES.items()}
+-    G.est_cat = {c: [i for i in ids if i in G.estudios] for c, ids in P.ESTUDIOS_POR_CATEGORIA.items()}
++    preparar_listas(h)
+ 
+     # ------------------------------------------------------------------ unidades y población por estado
+     def nivel(u):
+@@ -741,7 +738,8 @@ def preparar_reglas(h, con_prefijo):
+     nombres = {m: x[0].lower() for m, x in G.med.items()}
+     # principios activos de cada medicamento y su familia: en una receta no se repiten
+     G.activos = {m: set(n.split(' / ')) for m, n in nombres.items()}
+-    G.med_edad, G.med_frecuencia, G.med_dx = {}, {}, {}
++    G.med_edad, G.med_frecuencia, G.med_dx, G.med_excluye = {}, {}, {}, {}
++    G.med_dosis, G.med_dosis_nino, G.med_dias, G.med_urgencias = {}, {}, {}, set()
+     for x in RG.leer('medicamentos'):
+         for m, n in nombres.items():
+             if not re.search(x['patron'], n) or (x['presentacion'] and not re.search(x['presentacion'], G.med[m][1].lower())):
+@@ -754,6 +752,16 @@ def preparar_reglas(h, con_prefijo):
+                 G.med_frecuencia[m] = x['frecuencias'].split(';')
+             if x['requiere_dx']:
+                 G.med_dx[m] = x['requiere_dx']
++            if x['excluye_dx']:
++                G.med_excluye.setdefault(m, []).append(x['excluye_dx'])
++            if x['dosis']:
++                G.med_dosis[m] = x['dosis'].split(';')
++            if x['dosis_nino']:
++                G.med_dosis_nino[m] = x['dosis_nino'].split(';')
++            if x['dias']:
++                G.med_dias[m] = [int(d) for d in x['dias'].split(';')]
++            if x['uso'] == 'urgencias':
++                G.med_urgencias.add(m)
+ 
+     obesidad = {x['grado']: ((x['imc_min'], x['imc_max']), x['peso']) for x in RG.leer('obesidad')}
+     G.dx_obesidad = []                                          # (diagnóstico, rango de IMC, peso en el sorteo)
+@@ -791,6 +799,42 @@ def preparar_reglas(h, con_prefijo):
+     G.intervalo_hermanos = RG.parametro('intervalo_hermanos_dias') + 30
+ 
+ 
++def preparar_listas(h):
++    """Medicamentos, estudios y especialidad por diagnóstico (datos/reglas), de nombres a los IDs del catálogo."""
++    med_id = {(G.med[m][0], G.med[m][1]): m for m in G.med}
++    est_id = {texto(r['nombre']): entero(r['estudio_id']) for r in h('estudio')}
++    area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('area_medica')}
++
++    def buscar_en(ids, llave, archivo):
++        if llave not in ids:
++            raise SystemExit(f'datos/reglas/{archivo}.csv nombra algo que no está en el catálogo: {llave}')
++        return ids[llave]
++
++    def tabla(nombre, buscar, columna):
++        clave, cat = defaultdict(list), defaultdict(list)
++        for x in RG.leer(nombre):
++            destino = clave[x['clave']] if x['clave'] else cat[x['categoria']]
++            if x[columna]:
++                destino.append(buscar(x))
++        return dict(clave), dict(cat)
++
++    def med(x):
++        return buscar_en(med_id, (texto(x['medicamento']), texto(x['presentacion'])), 'medicamentos_diagnostico o urgencias')
++
++    G.med_clave, G.med_cat = tabla('medicamentos_diagnostico', med, 'medicamento')
++    G.est_clave, G.est_cat = tabla('estudios_diagnostico', lambda x: buscar_en(est_id, texto(x['estudio']), 'estudios_diagnostico'), 'estudio')
++    G.med_urg, G.med_iny = [], defaultdict(list)
++    for x in RG.leer('medicamentos_urgencias'):
++        m = med(x)
++        if x['categoria']:
++            G.med_iny[x['categoria']].append(m)
++        elif G.med[m][2] != 'intravenosa':
++            G.med_urg.append(m)
++    G.area_esp, G.area_hos = defaultdict(list), defaultdict(list)
++    for x in RG.leer('especialidad_diagnostico'):
++        (G.area_esp if x['ambito'] == 'consulta' else G.area_hos)[x['categoria']].append(buscar_en(area_id, x['area'], 'especialidad_diagnostico'))
++
++
+ def excluido(claves, nueva):
+     """¿La clave CIE-10 `nueva` choca con alguna de las que la persona ya tiene?"""
+     return any(nueva.startswith(a) and any(c.startswith(b) for c in claves)
+@@ -1313,7 +1357,7 @@ def generar_estado(k):
+             u2 = R.choice(altas) if altas and R.random() < 0.15 else R.choice(hospitales)
+             ops = [a for a in G.especialidades[u2] if permitida(a, info['sexo'], e)]
+             if ops:
+-                prefer = [a for a in ((14,) if e < 16 else P.AREA_ESPECIALIDAD.get(clin['cat'], (12,))) if a in ops]
++                prefer = [a for a in ((14,) if e < 16 else G.area_esp.get(clin['cat'], (12,))) if a in ops]
+                 area = prefer[0] if prefer and R.random() < 0.8 else R.choice(ops)
+                 return ('especialidad', u2, area, *medico_de(u2, area, d), clin)
+         u, (cid, pl) = adscrito(p, d)
+@@ -1640,7 +1684,7 @@ def generar_estado(k):
+                 continue
+         if not ops:
+             ops = [a for a in AREAS_HOSPITAL if a in areas[u]]
+-        prefer = [a for a in P.AREA_HOSPITAL.get(c['cat'], (12,)) if a in ops]
++        prefer = [a for a in G.area_hos.get(c['cat'], (12,)) if a in ops]
+         area_h = prefer[0] if prefer and R.random() < 0.8 else R.choice(ops)
+         ocupado_paciente[p].append((ingreso, fin))
+         iid = len(filas['ingreso']) + 1
+@@ -1696,11 +1740,12 @@ def generar_estado(k):
+         r = cache_med.get(clave)
+         if r is None:
+             surt = G.surtido[fid]
+-            propios = P.por_clave(P.MEDICAMENTOS_POR_CLAVE, cie)
++            propios = P.por_clave(G.med_clave, cie)
+             lista = list(dict.fromkeys((propios if propios is not None else G.med_cat.get(cat, []))
+                                        + (G.med_urg + G.med_iny.get(cat, []) if urgente else [])))
+             # los inyectables intravenosos solo se aplican en urgencias
+-            base = [m for m in lista if m in G.med and m in surt and (urgente or G.med[m][2] != 'intravenosa')]
++            base = [m for m in lista if m in G.med and m in surt
++                    and (urgente or (G.med[m][2] != 'intravenosa' and m not in G.med_urgencias))]
+             if e < 12:
+                 ped = [m for m in base if re.search(r'(?i)suspensi|soluci[oó]n oral|jarabe|supositorio|nebulizar|crema|ótica|oftálmica', G.med[m][1])]
+                 base = ped or base
+@@ -1708,6 +1753,10 @@ def generar_estado(k):
+         return r
+ 
+     def dosis(m, e):
++        if e < 12 and m in G.med_dosis_nino:                    # posología de datos/reglas/medicamentos.csv
++            return R.choice(G.med_dosis_nino[m])
++        if m in G.med_dosis:
++            return R.choice(G.med_dosis[m])
+         nombre, pres = G.med[m][0].lower(), G.med[m][1].lower()
+         if 'insulina' in nombre:
+             return f'{R.randrange(6, 41)} UI'
+@@ -1740,7 +1789,8 @@ def generar_estado(k):
+     def frecuencia_y_dias(m, cronico):
+         nombre = G.med[m][0].lower()
+         if m in G.med_frecuencia:
+-            return R.choice(G.med_frecuencia[m]), 30 if cronico else R.choice([7, 14, 30])
++            dias = G.med_dias.get(m, [7, 14, 30])
++            return R.choice(G.med_frecuencia[m]), (max(dias) if cronico else R.choice(dias))
+         if cronico:
+             return R.choice(['cada 24 horas', 'cada 12 horas', 'cada 24 horas', 'por la noche', 'en ayunas']), 30
+         if re.search(r'cilina|cef|micina|floxacino|metronidazol|sulfametoxazol|nitrofurant|doxiciclina|clindamicina', nombre):
+@@ -1764,8 +1814,9 @@ def generar_estado(k):
+         cronico = c['plan'] == 'cronico'
+         ops = medicamentos(c['dx'].split(' ', 1)[0], c['cat'], e, fid, c['tipo'] == 'urgencia')
+         cie = c['dx'].split(' ', 1)[0]
+-        ops = [m for m in ops                                   # nada fuera de su edad ni sin su diagnóstico
+-               if e >= G.med_edad.get(m, 0) and (m not in G.med_dx or re.match(G.med_dx[m], cie))]
++        ops = [m for m in ops                                   # nada fuera de su edad, sin su diagnóstico ni contraindicado
++               if e >= G.med_edad.get(m, 0) and (m not in G.med_dx or re.match(G.med_dx[m], cie))
++               and not any(re.match(x, cie) for x in G.med_excluye.get(m, ()))]
+         if not ops:                                             # control sin fármacos (p. ej. niño sano): sin receta
+             filas['receta'].pop()
+             continue
+@@ -1795,7 +1846,7 @@ def generar_estado(k):
+                 area = G.estudios[i][0]
+                 return (area in areas[u] and (u, area) in G.liberadores
+                         and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
+-            propios = P.por_clave(P.ESTUDIOS_POR_CLAVE, cie)
++            propios = P.por_clave(G.est_clave, cie)
+             r = ([i for i in (propios if propios is not None else G.est_cat.get(cat, [])) if i in G.estudios and apto(i)]
+                  or ([] if propios == [] else [i for i in (1, 9, 27) if i in G.estudios and apto(i)]))
+             cache_est[clave] = r
+diff --git a/datos/plantilla.py b/datos/plantilla.py
+index bf12d16..7a9ddf7 100644
+--- a/datos/plantilla.py
++++ b/datos/plantilla.py
+@@ -257,58 +257,9 @@ PESOS_CATEGORIA = {
+                   'Neoplasias': 4},
+     },
+ }
+-# Medicamentos (id de medicamento.csv) para cada categoría de diagnóstico.
+-MEDICAMENTOS_POR_CATEGORIA = {
+-    'Enfermedades infecciosas': [21, 22, 23, 24, 29, 31, 36, 42, 43, 47, 52, 56, 57, 58, 63, 64, 65, 1, 2, 3, 129, 125],
+-    'Neoplasias': [1, 17, 108, 120, 115, 162, 164, 185],
+-    'Enfermedades endocrinas': [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 106, 107, 82, 84, 85],
+-    'Enfermedades del sistema nervioso': [1, 5, 146, 147, 148, 150, 151, 152, 155, 161],
+-    'Enfermedades del ojo': [178, 179, 180],
+-    'Enfermedades del sistema circulatorio': [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 82, 86, 87, 14, 93, 94],
+-    'Enfermedades del sistema respiratorio': [1, 2, 4, 21, 22, 23, 36, 131, 133, 135, 136, 137, 138, 139, 140, 141,
+-                                              142, 143, 144],
+-    'Enfermedades de la piel': [61, 62, 48, 181, 182, 183, 142, 144, 45, 29],
+-    'Enfermedades del sistema genitourinario': [42, 44, 39, 31, 184, 1, 123, 58, 47],
+-    'Factores que influyen': [162, 163, 164, 165, 166, 1],
+-    'Enfermedades del sistema digestivo': [115, 117, 118, 119, 120, 123, 125, 126, 127, 128, 129, 130, 47],
+-    'Enfermedades del sistema osteomuscular': [1, 4, 5, 6, 7, 9, 11, 16, 17, 113, 114, 108, 166, 185],
+-    'Traumatismos': [1, 4, 6, 7, 9, 11, 17, 174, 182, 183],
+-    'Trastornos mentales': [153, 154, 155, 156, 159, 160],
+-    'Enfermedades del oído': [186, 187, 21, 1],
+-    'Síntomas y signos': [1, 3, 4, 11, 123, 142],
+-    'Embarazo': [162, 163, 164, 166, 1, 165],
+-    'Enfermedades de la sangre': [164, 162, 165, 168],
+-    'Afecciones perinatales': [2, 22, 143, 129, 60, 164],
+-}
+-# Tratamiento específico por clave CIE-10 (se usa antes que el de la categoría).
+-MEDICAMENTOS_POR_CLAVE = {
+-    'E11': [95, 96, 97, 98, 99, 100, 101, 102, 104], 'E10': [102, 103, 104, 105], 'I10': [66, 67, 68, 69, 70, 71, 72, 74, 75],
+-    'I11': [66, 68, 76, 78, 72], 'E78': [82, 83, 84, 85], 'E03': [106], 'E05': [107, 73], 'J45': [131, 136, 137, 138],
+-    'J44': [133, 134, 137, 131], 'N18': [76, 164, 166, 167, 168, 68], 'M05': [185, 108, 162, 7], 'M06': [185, 108, 162, 7],
+-    'M15': [1, 16, 7, 5], 'M16': [1, 16, 7, 5], 'M17': [1, 16, 7, 5], 'I20': [14, 86, 82, 87, 88, 72],
+-    'I25': [14, 86, 82, 72, 87], 'I50': [76, 78, 89, 68, 72], 'G40': [146, 147, 148, 150], 'F32': [153, 154, 155],
+-    'F33': [153, 154, 155], 'F41': [154, 153, 156], 'N40': [184], 'K21': [115, 117, 119, 120], 'K29': [115, 117, 118, 119],
+-    'G43': [1, 5, 4, 73], 'M10': [113, 114, 4], 'L40': [183, 185], 'I48': [72, 89, 90, 93, 94], 'K74': [78, 76, 128, 73],
+-    'J00': [1, 2, 141, 142, 144], 'J01': [23, 21, 1, 142], 'J02': [21, 22, 23, 27, 36, 1], 'J03': [21, 22, 23, 27, 36, 1],
+-    'J06': [1, 2, 141, 142, 144, 139], 'J20': [139, 140, 141, 1, 23], 'J18': [23, 36, 41, 1], 'J30': [142, 143, 144, 138],
+-    'N30': [44, 42, 39, 31], 'N39': [44, 42, 39, 31], 'N10': [39, 41, 31], 'A09': [129, 47, 125], 'A01': [39, 42],
+-    'B82': [63, 64, 47], 'K59': [126, 127, 128], 'M54': [7, 5, 9, 4, 1, 17], 'R51': [1, 4], 'H10': [178, 179],
+-    'H66': [21, 22, 23, 1, 186], 'H60': [186, 187], 'L01': [29, 30, 61], 'L20': [183, 142, 144], 'B35': [61, 62, 58],
+-    'B37': [58, 60, 62], 'O23': [44, 31, 162], 'Z34': [162, 163, 164], 'Z35': [162, 164, 14], 'O24': [102, 103, 162],
+-    'D50': [164, 162, 165], 'H40': [180], 'E66': [], 'H04': [179], 'K80': [123, 1, 11], 'K35': [9, 34], 'S': [1, 4, 6, 9, 11, 17],
+-    'T': [1, 4, 182, 183], 'Z00': [],
+-}
+-# Estudios específicos por clave CIE-10 (antes que los de la categoría).
+-ESTUDIOS_POR_CLAVE = {
+-    'E11': [8, 11, 13, 16, 28, 9, 27], 'E10': [8, 11, 28, 15], 'I10': [10, 13, 15, 27, 54, 71], 'I11': [54, 68, 10],
+-    'E78': [13, 14], 'N18': [16, 15, 28, 29, 1, 59], 'E03': [22, 61], 'E05': [22, 61], 'J45': [45, 55, 1],
+-    'J44': [45, 55, 21], 'K21': [74], 'K29': [74, 1], 'N40': [37, 59, 27], 'I20': [20, 54, 68, 69, 13],
+-    'I25': [54, 68, 69, 70, 13], 'I48': [54, 70, 68, 5], 'I50': [54, 68, 45, 10], 'M17': [47], 'M16': [47],
+-    'M05': [36, 2, 1], 'M06': [36, 2, 1], 'G40': [72, 65], 'Z34': [39, 49, 27, 1, 23, 33, 34, 35], 'Z35': [39, 49, 27, 1, 8, 23, 33, 34],
+-    'Z00': [], 'C50': [51, 60, 1], 'C61': [37, 59], 'C62': [23, 1], 'C53': [44, 50], 'N30': [27, 40], 'N39': [27, 40], 'N10': [27, 40, 1],
+-    'A09': [30, 31, 42], 'J18': [45, 1], 'J02': [41], 'J03': [41], 'D50': [1, 18], 'K80': [48, 14], 'K35': [1, 48],
+-    'S': [47, 56, 57, 63, 65], 'M54': [57, 56, 53], 'O': [49, 1, 27, 38, 23, 7], 'Z12.3': [51], 'Z12.4': [44], 'Z12.5': [37],
+-}
++# Medicamentos, estudios y especialidad de cada diagnóstico (por clave CIE-10 o, si no la hay, por categoría):
++# datos/reglas/medicamentos_diagnostico.csv, medicamentos_urgencias.csv, estudios_diagnostico.csv y
++# especialidad_diagnostico.csv, por nombre; el generador los traduce a IDs.
+ 
+ 
+ def por_clave(tabla, clave):
+@@ -319,73 +270,15 @@ def por_clave(tabla, clave):
+     return None
+ 
+ 
+-URGENCIAS_MEDICAMENTOS = [8, 10, 12, 18, 20, 34, 77, 110, 116, 121, 122, 124, 132, 134, 145, 157, 169, 170, 171]
+-# Inyectables que se aplican en urgencias, por categoría del diagnóstico (solo en citas de urgencias, en hospitales)
+-URGENCIAS_INYECTABLES = {
+-    'Enfermedades infecciosas': [26, 28, 33, 34, 35, 40, 46, 49, 50, 51, 53, 54, 55, 169],
+-    'Enfermedades del sistema respiratorio': [34, 110, 111, 112, 172],
+-    'Enfermedades del sistema digestivo': [116, 121, 122, 49, 169, 170, 171],
+-    'Enfermedades del sistema circulatorio': [20, 77, 91, 92, 173, 172],
+-    'Enfermedades del sistema nervioso': [149, 157, 158],
+-    'Traumatismos': [19, 20, 174, 175, 158, 170],
+-    'Embarazo': [176, 177, 171],
+-    'Enfermedades de la piel': [172, 111],
+-    'Enfermedades del sistema genitourinario': [34, 40, 50, 77],
+-    'Síntomas y signos': [169, 121, 122, 110],
+-    'Enfermedades endocrinas': [171, 169, 111],
+-    'Trastornos mentales': [157, 158],
+-    'Neoplasias': [122, 20, 110],
+-}
+-# Estudios (id de estudio.csv) que se piden para cada categoría.
+-ESTUDIOS_POR_CATEGORIA = {
+-    'Enfermedades infecciosas': [1, 2, 27, 30, 31, 32, 40, 41, 42, 43, 45, 33, 34, 35],
+-    'Neoplasias': [1, 10, 14, 19, 48, 52, 66],
+-    'Enfermedades endocrinas': [8, 9, 10, 11, 12, 13, 22, 26, 28, 61, 24, 25],
+-    'Enfermedades del sistema nervioso': [1, 10, 15, 65, 72, 73, 53],
+-    'Enfermedades del ojo': [8, 11],
+-    'Enfermedades del sistema circulatorio': [1, 10, 13, 15, 20, 54, 68, 69, 70, 71, 62, 6, 7],
+-    'Enfermedades del sistema respiratorio': [1, 21, 41, 43, 45, 55, 58, 66],
+-    'Enfermedades de la piel': [1, 36, 63],
+-    'Enfermedades del sistema genitourinario': [16, 27, 28, 29, 37, 40, 44, 50, 59],
+-    'Factores que influyen': [1, 9, 13, 27, 44, 51, 37, 38, 39, 49],
+-    'Enfermedades del sistema digestivo': [1, 14, 17, 30, 31, 42, 46, 48, 74],
+-    'Enfermedades del sistema osteomuscular': [2, 36, 47, 56, 57, 63, 64, 67],
+-    'Traumatismos': [1, 5, 47, 52, 56, 57, 63, 65],
+-    'Trastornos mentales': [1, 10, 22],
+-    'Enfermedades del oído': [1, 58],
+-    'Síntomas y signos': [1, 9, 15, 27, 45, 48, 54],
+-    'Embarazo': [1, 4, 23, 27, 38, 39, 49, 33, 34],
+-    'Enfermedades de la sangre': [1, 3, 5, 18, 6, 7],
+-    'Afecciones perinatales': [1, 4, 8, 15],
+-}
+-
+-
+-# Los estudios que solo aplican a un sexo o a ciertas edades están en datos/reglas/estudios.csv.
+-
+-# Especialidad (área médica) que atiende cada categoría en consulta externa y en hospitalización.
+-AREA_ESPECIALIDAD = {
+-    'Enfermedades del sistema circulatorio': (18, 12), 'Enfermedades del sistema respiratorio': (26, 12),
+-    'Enfermedades del sistema genitourinario': (25, 16, 12), 'Embarazo': (16,), 'Factores que influyen': (16, 12),
+-    'Enfermedades de la piel': (32,), 'Enfermedades del ojo': (33,), 'Enfermedades del sistema osteomuscular': (17, 12),
+-    'Traumatismos': (17,), 'Afecciones perinatales': (14,), 'Enfermedades endocrinas': (12,),
+-}
+-AREA_HOSPITAL = {
+-    'Traumatismos': (17, 13), 'Enfermedades del sistema osteomuscular': (17,), 'Embarazo': (16,),
+-    'Enfermedades del sistema circulatorio': (18, 12), 'Enfermedades del sistema digestivo': (13, 12),
+-    'Neoplasias': (13, 12), 'Afecciones perinatales': (14,),
+-}
+-
+-
+ def categoria_corta(categoria):
+     """La clave de las tablas de arriba que corresponde a una categoría del catálogo."""
+     return next((k for k in SISTEMAS_POR_CATEGORIA if categoria.startswith(k)), None)
+ 
+ 
+ # Reglas por sexo y edad (edad en años cumplidos al momento de la atención).
+-_SOLO_MUJER = re.compile(r'^(C5[0-8]|D0[6-7]|D2[4-8]|E28|F53|G43\.8|M81\.0|N6[01]|N[7-9]\d|O\d|Z01\.4|Z12\.[34]|Z3[0-9])')
+-_SOLO_HOMBRE = re.compile(r'^(C6[0-3]|N4[0-9]|N5[01]|Q5[3-5]|Z12\.5)')
+-_TEXTO_MUJER = re.compile(r'(?i)ces[aá]rea|histerectom|salpingoclasia|ovari|[uú]ter|vagin|vulv|menstru|embaraz|mama')
+-_TEXTO_HOMBRE = re.compile(r'(?i)pr[oó]stat|test[ií]c|escrot|glande|prepucio')
++# Diagnósticos de un solo sexo (datos/reglas/diagnosticos_sexo.csv): por el inicio de la clave o por el texto.
++_SEXO = [(x['sexo'], re.compile(f"^({x['clave']})") if x['clave'] else None,
++          re.compile(f"(?i){x['texto']}") if x['texto'] else None) for x in leer('diagnosticos_sexo')]
+ 
+ 
+ # Diagnósticos propios de cierta edad (datos/reglas/diagnosticos_edad.csv): mandan las reglas por texto, útiles
+@@ -440,12 +333,7 @@ def _rango_edad(clave, texto):
+ 
+ def regla_diagnostico(clave, texto):
+     """Sexo ('H', 'M' o None) y rango de edad en que se admite el diagnóstico."""
+-    if _SOLO_MUJER.match(clave) or _TEXTO_MUJER.search(texto):
+-        sexo = 'M'
+-    elif _SOLO_HOMBRE.match(clave) or _TEXTO_HOMBRE.search(texto):
+-        sexo = 'H'
+-    else:
+-        sexo = None
++    sexo = next((sx for sx, c, t in _SEXO if (c and c.match(clave)) or (t and t.search(texto))), None)
+     return sexo, _rango_edad(clave, texto)
+ 
+ 
+diff --git a/datos/preparar_datos_zip.py b/datos/preparar_datos_zip.py
+index 0e0b4ff..7e3ea81 100644
+--- a/datos/preparar_datos_zip.py
++++ b/datos/preparar_datos_zip.py
+@@ -17,10 +17,12 @@ Salida: datos/csv_zip/*.csv y sql/20_carga_datos_zip.sql
+ Uso:    python3 datos/preparar_datos_zip.py
+ """
+ import os
++import re
+ import sys
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ from comun import Carga, catalogo, encabezado, entero, ruta_zip, validar_parametros  # noqa: E402
++from reglas import leer  # noqa: E402
+ 
+ DOMICILIO = ['calle', 'numero_exterior', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
+ # Tablas en orden de carga (llaves foráneas) con las columnas que trae el zip
+@@ -46,7 +48,24 @@ TABLAS = [
+ 
+ 
+ # Columnas del modelo que cambian respecto al zip: el estudio guarda su tipo en vez del área
+-MODELO = {'estudio': ['estudio_id', 'tipo', 'nombre', 'preparacion']}
++MODELO = {'estudio': ['estudio_id', 'tipo', 'nombre', 'preparacion'],
++          'medicamento': ['medicamento_id', 'nombre', 'presentacion', 'via_administracion', 'dosis_maxima_dia', 'uso',
++                          'riesgo_embarazo']}
++# y el medicamento gana su dosis máxima, su uso y su riesgo en el embarazo, que el zip no trae: salen de
++# datos/reglas/medicamentos.csv (CNIS 2025), de la fila propia de cada presentación
++POSOLOGIA = ('dosis_maxima_dia', 'uso', 'riesgo_embarazo')
++
++
++def posologia(filas):
++    reglas = [x for x in leer('medicamentos') if x['dosis_maxima_dia']]
++    for f in filas:
++        nombre, pres = f['nombre'].lower(), f['presentacion'].lower()
++        propias = [x for x in reglas if re.search(x['patron'], nombre)
++                   and (x['presentacion'] is None or re.search(x['presentacion'], pres))]
++        if len(propias) != 1:
++            raise SystemExit(f"✗ el medicamento «{f['nombre']} {f['presentacion']}» tiene {len(propias)} filas con su "
++                             'posología en datos/reglas/medicamentos.csv (debe tener una)')
++        f.update({k: propias[0][k] for k in POSOLOGIA})
+ # Modalidades del zip que ya no existen: no se cargan
+ SIN_VIGENCIA = {'34': 'personas trabajadoras del hogar, en la modalidad 10 desde noviembre de 2022'}
+ 
+@@ -80,6 +99,9 @@ def main():
+                 if f['tipo'] not in ('laboratorio', 'gabinete'):
+                     raise SystemExit(f"✗ el estudio «{f['nombre']}» es de un área que no es de laboratorio ni de gabinete")
+             columnas = MODELO['estudio']
++        if tabla == 'medicamento':
++            posologia(filas)
++            columnas = MODELO['medicamento']
+         if tabla == 'parametro':
+             validar_parametros([dict(p, edad_min=entero(p['edad_min']), edad_max=entero(p['edad_max'])) for p in filas])
+         c.tabla(tabla, columnas, [[f[k] for k in columnas] for f in filas])
+diff --git a/datos/reglas/README.md b/datos/reglas/README.md
+index 33db7ca..02816a9 100644
+--- a/datos/reglas/README.md
++++ b/datos/reglas/README.md
+@@ -7,9 +7,14 @@ un criterio se edita el CSV, no el código.
+ 
+ | Archivo | Qué decide |
+ |---|---|
+-| `medicamentos.csv` | edad mínima, frecuencia, diagnóstico que lo justifica y familia que no se combina |
+-| `padecimientos.csv` | padecimientos crónicos: sus claves CIE-10, edades y qué tan comunes son |
++| `medicamentos.csv` | posología de cada presentación según el Cuadro Básico (CNIS 2025): dosis (adulto y niño), frecuencia, días, dosis máxima, uso (ambulatorio o solo en urgencias), riesgo en el embarazo, edad mínima, diagnóstico que lo justifica o lo contraindica y familia que no se combina. Las primeras filas son reglas generales (AINE, quinolonas, insulina, formas sólidas) que se suman a la de cada presentación. La dosis máxima, el uso y el riesgo en el embarazo también se guardan en la tabla `medicamento` |
++| `medicamentos_diagnostico.csv` | medicamentos de cada diagnóstico: por clave CIE-10 (manda el prefijo más largo: 5, 3 o 1 caracteres; sin medicamento = sin receta) o, si la clave no tiene lista, por categoría |
++| `medicamentos_urgencias.csv` | lo que se aplica en urgencias: para cualquier diagnóstico (sin categoría) o inyectables por categoría |
++| `estudios_diagnostico.csv` | estudios de cada diagnóstico, igual que los medicamentos: por clave o por categoría |
++| `especialidad_diagnostico.csv` | áreas de especialidad que atienden cada categoría, en consulta y en hospital (la primera es la preferida) |
++| `padecimientos.csv` | padecimientos crónicos: sus claves CIE-10, edades, qué tan comunes son y de dónde sale cada valor |
+ | `diagnosticos_edad.csv` | edades en que se admite un diagnóstico |
++| `diagnosticos_sexo.csv` | diagnósticos de un solo sexo, por el inicio de la clave o por el texto |
+ | `excluyentes.csv` | diagnósticos que no conviven; la misma clave dos veces significa «una sola vez» |
+ | `gravedad.csv` | qué puede causar la muerte, qué es ambulatorio y qué no incapacita |
+ | `signos_vitales.csv` | presión y frecuencia cardiaca normales de los menores |
+diff --git a/sql/06_farmacia.sql b/sql/06_farmacia.sql
+index 2d81719..3c48525 100644
+--- a/sql/06_farmacia.sql
++++ b/sql/06_farmacia.sql
+@@ -7,9 +7,16 @@ CREATE TABLE medicamento (
+     via_administracion VARCHAR(20)  NOT NULL CONSTRAINT ck_medicamento_via CHECK (via_administracion IN
+                        ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica',
+                         'otica', 'rectal', 'sublingual')),
++    dosis_maxima_dia   VARCHAR(60)  NOT NULL,
++    uso                VARCHAR(12)  NOT NULL CONSTRAINT ck_medicamento_uso CHECK (uso IN ('ambulatorio', 'urgencias')),
++    riesgo_embarazo    CHAR(1)      NOT NULL CONSTRAINT ck_medicamento_riesgo_embarazo
++                                    CHECK (riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')),
+     CONSTRAINT uq_medicamento_nombre_presentacion UNIQUE (nombre, presentacion)
+ );
+ COMMENT ON TABLE medicamento IS '[ENTIDAD] {farmacia} Medicamento del cuadro básico';
++COMMENT ON COLUMN medicamento.dosis_maxima_dia IS 'Dosis máxima al día según el Compendio Nacional de Insumos para la Salud 2025';
++COMMENT ON COLUMN medicamento.uso IS 'ambulatorio: se receta para casa; urgencias: solo se aplica durante la atención';
++COMMENT ON COLUMN medicamento.riesgo_embarazo IS 'Categoría de riesgo en el embarazo (A, B, C, D o X) según el CNIS 2025';
+ 
+ CREATE TABLE receta (
+     folio            VARCHAR(20) CONSTRAINT pk_receta PRIMARY KEY,
+diff --git a/sql/13_revision.sql b/sql/13_revision.sql
+index 9b5ee3f..dff6859 100644
+--- a/sql/13_revision.sql
++++ b/sql/13_revision.sql
+@@ -599,12 +599,14 @@ umbral AS (SELECT nombre, valor FROM regla_parametros),
+ -- diagnóstico de cada cita atendida o en atención (una fila por nota)
+ dx_cita AS (SELECT cita_id, diagnostico FROM nota_medica),
+ -- cada renglón recetado con la edad del paciente
+-recetado AS (SELECT d.detalle_receta_id, d.receta_folio, d.medicamento_id, d.frecuencia, r.cita_id, c.derechohabiente_id,
++recetado AS (SELECT d.detalle_receta_id, d.receta_folio, d.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias,
++                    r.cita_id, c.derechohabiente_id,
+                     date_part('year', age(r.fecha_expedicion, h.fecha_nacimiento)) AS edad
+                FROM detalle_receta d JOIN receta r ON r.folio = d.receta_folio
+                JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)),
+ -- las reglas de medicamentos.csv que le tocan a cada medicamento del catálogo
+-farmaco AS (SELECT m.medicamento_id, x.edad_min, x.frecuencias, x.requiere_dx, x.familia
++farmaco AS (SELECT m.medicamento_id, x.edad_min, x.frecuencias, x.requiere_dx, x.excluye_dx, x.familia, x.dosis,
++                   x.dosis_nino, x.dias
+               FROM medicamento m JOIN regla_medicamentos x
+                 ON lower(m.nombre) ~ x.patron AND (x.presentacion IS NULL OR lower(m.presentacion) ~ x.presentacion)),
+ activos AS (SELECT m.medicamento_id, string_to_array(lower(m.nombre), ' / ') ||
+@@ -658,6 +660,16 @@ SELECT 'Medicamento recetado sin el diagnóstico que lo justifica', count(*)
+   FROM recetado r JOIN farmaco f USING (medicamento_id)
+  WHERE f.requiere_dx IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM dx_cita d WHERE d.cita_id = r.cita_id AND d.diagnostico ~ f.requiere_dx)
++UNION ALL
++SELECT 'Medicamento recetado con un diagnóstico que lo contraindica', count(*)
++  FROM recetado r JOIN farmaco f USING (medicamento_id)
++ WHERE f.excluye_dx IS NOT NULL
++   AND EXISTS (SELECT 1 FROM dx_cita d WHERE d.cita_id = r.cita_id AND d.diagnostico ~ f.excluye_dx)
++UNION ALL
++SELECT 'Medicamento con una dosis o una duración fuera de su posología', count(*)
++  FROM recetado r JOIN farmaco f USING (medicamento_id)
++ WHERE (f.dosis IS NOT NULL AND r.dosis <> ALL (string_to_array(concat_ws(';', f.dosis, f.dosis_nino), ';')))
++    OR (f.dias IS NOT NULL AND r.duracion_dias::text <> ALL (string_to_array(f.dias, ';')))
+ -- ---- Mediciones
+ UNION ALL
+ SELECT 'Talla de un adulto que cambia más de lo admitido entre mediciones', count(*)
+@@ -684,6 +696,13 @@ SELECT 'Diagnóstico fuera de la edad en que se admite', count(*)
+  WHERE date_part('year', age(n.fecha_hora, d.fecha_nacimiento)) < x.edad_min
+     OR date_part('year', age(n.fecha_hora - INTERVAL '1 day', d.fecha_nacimiento)) > x.edad_max
+ UNION ALL
++SELECT 'Diagnóstico de un solo sexo en una persona del otro', count(*)
++  FROM nota_medica n JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
++  JOIN regla_diagnosticos_sexo x
++    ON (x.clave IS NOT NULL AND n.diagnostico ~ ('^(' || x.clave || ')'))
++    OR (x.texto IS NOT NULL AND n.diagnostico ~* x.texto)
++ WHERE d.sexo <> x.sexo
++UNION ALL
+ SELECT 'Consulta de especialidad en un área que no corresponde a la edad o al sexo', count(*)
+   FROM v_cita c
+   JOIN area_unidad a USING (area_unidad_id)

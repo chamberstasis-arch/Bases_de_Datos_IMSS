@@ -257,58 +257,9 @@ PESOS_CATEGORIA = {
                   'Neoplasias': 4},
     },
 }
-# Medicamentos (id de medicamento.csv) para cada categoría de diagnóstico.
-MEDICAMENTOS_POR_CATEGORIA = {
-    'Enfermedades infecciosas': [21, 22, 23, 24, 29, 31, 36, 42, 43, 47, 52, 56, 57, 58, 63, 64, 65, 1, 2, 3, 129, 125],
-    'Neoplasias': [1, 17, 108, 120, 115, 162, 164, 185],
-    'Enfermedades endocrinas': [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 106, 107, 82, 84, 85],
-    'Enfermedades del sistema nervioso': [1, 5, 146, 147, 148, 150, 151, 152, 155, 161],
-    'Enfermedades del ojo': [178, 179, 180],
-    'Enfermedades del sistema circulatorio': [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 82, 86, 87, 14, 93, 94],
-    'Enfermedades del sistema respiratorio': [1, 2, 4, 21, 22, 23, 36, 131, 133, 135, 136, 137, 138, 139, 140, 141,
-                                              142, 143, 144],
-    'Enfermedades de la piel': [61, 62, 48, 181, 182, 183, 142, 144, 45, 29],
-    'Enfermedades del sistema genitourinario': [42, 44, 39, 31, 184, 1, 123, 58, 47],
-    'Factores que influyen': [162, 163, 164, 165, 166, 1],
-    'Enfermedades del sistema digestivo': [115, 117, 118, 119, 120, 123, 125, 126, 127, 128, 129, 130, 47],
-    'Enfermedades del sistema osteomuscular': [1, 4, 5, 6, 7, 9, 11, 16, 17, 113, 114, 108, 166, 185],
-    'Traumatismos': [1, 4, 6, 7, 9, 11, 17, 174, 182, 183],
-    'Trastornos mentales': [153, 154, 155, 156, 159, 160],
-    'Enfermedades del oído': [186, 187, 21, 1],
-    'Síntomas y signos': [1, 3, 4, 11, 123, 142],
-    'Embarazo': [162, 163, 164, 166, 1, 165],
-    'Enfermedades de la sangre': [164, 162, 165, 168],
-    'Afecciones perinatales': [2, 22, 143, 129, 60, 164],
-}
-# Tratamiento específico por clave CIE-10 (se usa antes que el de la categoría).
-MEDICAMENTOS_POR_CLAVE = {
-    'E11': [95, 96, 97, 98, 99, 100, 101, 102, 104], 'E10': [102, 103, 104, 105], 'I10': [66, 67, 68, 69, 70, 71, 72, 74, 75],
-    'I11': [66, 68, 76, 78, 72], 'E78': [82, 83, 84, 85], 'E03': [106], 'E05': [107, 73], 'J45': [131, 136, 137, 138],
-    'J44': [133, 134, 137, 131], 'N18': [76, 164, 166, 167, 168, 68], 'M05': [185, 108, 162, 7], 'M06': [185, 108, 162, 7],
-    'M15': [1, 16, 7, 5], 'M16': [1, 16, 7, 5], 'M17': [1, 16, 7, 5], 'I20': [14, 86, 82, 87, 88, 72],
-    'I25': [14, 86, 82, 72, 87], 'I50': [76, 78, 89, 68, 72], 'G40': [146, 147, 148, 150], 'F32': [153, 154, 155],
-    'F33': [153, 154, 155], 'F41': [154, 153, 156], 'N40': [184], 'K21': [115, 117, 119, 120], 'K29': [115, 117, 118, 119],
-    'G43': [1, 5, 4, 73], 'M10': [113, 114, 4], 'L40': [183, 185], 'I48': [72, 89, 90, 93, 94], 'K74': [78, 76, 128, 73],
-    'J00': [1, 2, 141, 142, 144], 'J01': [23, 21, 1, 142], 'J02': [21, 22, 23, 27, 36, 1], 'J03': [21, 22, 23, 27, 36, 1],
-    'J06': [1, 2, 141, 142, 144, 139], 'J20': [139, 140, 141, 1, 23], 'J18': [23, 36, 41, 1], 'J30': [142, 143, 144, 138],
-    'N30': [44, 42, 39, 31], 'N39': [44, 42, 39, 31], 'N10': [39, 41, 31], 'A09': [129, 47, 125], 'A01': [39, 42],
-    'B82': [63, 64, 47], 'K59': [126, 127, 128], 'M54': [7, 5, 9, 4, 1, 17], 'R51': [1, 4], 'H10': [178, 179],
-    'H66': [21, 22, 23, 1, 186], 'H60': [186, 187], 'L01': [29, 30, 61], 'L20': [183, 142, 144], 'B35': [61, 62, 58],
-    'B37': [58, 60, 62], 'O23': [44, 31, 162], 'Z34': [162, 163, 164], 'Z35': [162, 164, 14], 'O24': [102, 103, 162],
-    'D50': [164, 162, 165], 'H40': [180], 'E66': [], 'H04': [179], 'K80': [123, 1, 11], 'K35': [9, 34], 'S': [1, 4, 6, 9, 11, 17],
-    'T': [1, 4, 182, 183], 'Z00': [],
-}
-# Estudios específicos por clave CIE-10 (antes que los de la categoría).
-ESTUDIOS_POR_CLAVE = {
-    'E11': [8, 11, 13, 16, 28, 9, 27], 'E10': [8, 11, 28, 15], 'I10': [10, 13, 15, 27, 54, 71], 'I11': [54, 68, 10],
-    'E78': [13, 14], 'N18': [16, 15, 28, 29, 1, 59], 'E03': [22, 61], 'E05': [22, 61], 'J45': [45, 55, 1],
-    'J44': [45, 55, 21], 'K21': [74], 'K29': [74, 1], 'N40': [37, 59, 27], 'I20': [20, 54, 68, 69, 13],
-    'I25': [54, 68, 69, 70, 13], 'I48': [54, 70, 68, 5], 'I50': [54, 68, 45, 10], 'M17': [47], 'M16': [47],
-    'M05': [36, 2, 1], 'M06': [36, 2, 1], 'G40': [72, 65], 'Z34': [39, 49, 27, 1, 23, 33, 34, 35], 'Z35': [39, 49, 27, 1, 8, 23, 33, 34],
-    'Z00': [], 'C50': [51, 60, 1], 'C61': [37, 59], 'C62': [23, 1], 'C53': [44, 50], 'N30': [27, 40], 'N39': [27, 40], 'N10': [27, 40, 1],
-    'A09': [30, 31, 42], 'J18': [45, 1], 'J02': [41], 'J03': [41], 'D50': [1, 18], 'K80': [48, 14], 'K35': [1, 48],
-    'S': [47, 56, 57, 63, 65], 'M54': [57, 56, 53], 'O': [49, 1, 27, 38, 23, 7], 'Z12.3': [51], 'Z12.4': [44], 'Z12.5': [37],
-}
+# Medicamentos, estudios y especialidad de cada diagnóstico (por clave CIE-10 o, si no la hay, por categoría):
+# datos/reglas/medicamentos_diagnostico.csv, medicamentos_urgencias.csv, estudios_diagnostico.csv y
+# especialidad_diagnostico.csv, por nombre; el generador los traduce a IDs.
 
 
 def por_clave(tabla, clave):
@@ -319,73 +270,15 @@ def por_clave(tabla, clave):
     return None
 
 
-URGENCIAS_MEDICAMENTOS = [8, 10, 12, 18, 20, 34, 77, 110, 116, 121, 122, 124, 132, 134, 145, 157, 169, 170, 171]
-# Inyectables que se aplican en urgencias, por categoría del diagnóstico (solo en citas de urgencias, en hospitales)
-URGENCIAS_INYECTABLES = {
-    'Enfermedades infecciosas': [26, 28, 33, 34, 35, 40, 46, 49, 50, 51, 53, 54, 55, 169],
-    'Enfermedades del sistema respiratorio': [34, 110, 111, 112, 172],
-    'Enfermedades del sistema digestivo': [116, 121, 122, 49, 169, 170, 171],
-    'Enfermedades del sistema circulatorio': [20, 77, 91, 92, 173, 172],
-    'Enfermedades del sistema nervioso': [149, 157, 158],
-    'Traumatismos': [19, 20, 174, 175, 158, 170],
-    'Embarazo': [176, 177, 171],
-    'Enfermedades de la piel': [172, 111],
-    'Enfermedades del sistema genitourinario': [34, 40, 50, 77],
-    'Síntomas y signos': [169, 121, 122, 110],
-    'Enfermedades endocrinas': [171, 169, 111],
-    'Trastornos mentales': [157, 158],
-    'Neoplasias': [122, 20, 110],
-}
-# Estudios (id de estudio.csv) que se piden para cada categoría.
-ESTUDIOS_POR_CATEGORIA = {
-    'Enfermedades infecciosas': [1, 2, 27, 30, 31, 32, 40, 41, 42, 43, 45, 33, 34, 35],
-    'Neoplasias': [1, 10, 14, 19, 48, 52, 66],
-    'Enfermedades endocrinas': [8, 9, 10, 11, 12, 13, 22, 26, 28, 61, 24, 25],
-    'Enfermedades del sistema nervioso': [1, 10, 15, 65, 72, 73, 53],
-    'Enfermedades del ojo': [8, 11],
-    'Enfermedades del sistema circulatorio': [1, 10, 13, 15, 20, 54, 68, 69, 70, 71, 62, 6, 7],
-    'Enfermedades del sistema respiratorio': [1, 21, 41, 43, 45, 55, 58, 66],
-    'Enfermedades de la piel': [1, 36, 63],
-    'Enfermedades del sistema genitourinario': [16, 27, 28, 29, 37, 40, 44, 50, 59],
-    'Factores que influyen': [1, 9, 13, 27, 44, 51, 37, 38, 39, 49],
-    'Enfermedades del sistema digestivo': [1, 14, 17, 30, 31, 42, 46, 48, 74],
-    'Enfermedades del sistema osteomuscular': [2, 36, 47, 56, 57, 63, 64, 67],
-    'Traumatismos': [1, 5, 47, 52, 56, 57, 63, 65],
-    'Trastornos mentales': [1, 10, 22],
-    'Enfermedades del oído': [1, 58],
-    'Síntomas y signos': [1, 9, 15, 27, 45, 48, 54],
-    'Embarazo': [1, 4, 23, 27, 38, 39, 49, 33, 34],
-    'Enfermedades de la sangre': [1, 3, 5, 18, 6, 7],
-    'Afecciones perinatales': [1, 4, 8, 15],
-}
-
-
-# Los estudios que solo aplican a un sexo o a ciertas edades están en datos/reglas/estudios.csv.
-
-# Especialidad (área médica) que atiende cada categoría en consulta externa y en hospitalización.
-AREA_ESPECIALIDAD = {
-    'Enfermedades del sistema circulatorio': (18, 12), 'Enfermedades del sistema respiratorio': (26, 12),
-    'Enfermedades del sistema genitourinario': (25, 16, 12), 'Embarazo': (16,), 'Factores que influyen': (16, 12),
-    'Enfermedades de la piel': (32,), 'Enfermedades del ojo': (33,), 'Enfermedades del sistema osteomuscular': (17, 12),
-    'Traumatismos': (17,), 'Afecciones perinatales': (14,), 'Enfermedades endocrinas': (12,),
-}
-AREA_HOSPITAL = {
-    'Traumatismos': (17, 13), 'Enfermedades del sistema osteomuscular': (17,), 'Embarazo': (16,),
-    'Enfermedades del sistema circulatorio': (18, 12), 'Enfermedades del sistema digestivo': (13, 12),
-    'Neoplasias': (13, 12), 'Afecciones perinatales': (14,),
-}
-
-
 def categoria_corta(categoria):
     """La clave de las tablas de arriba que corresponde a una categoría del catálogo."""
     return next((k for k in SISTEMAS_POR_CATEGORIA if categoria.startswith(k)), None)
 
 
 # Reglas por sexo y edad (edad en años cumplidos al momento de la atención).
-_SOLO_MUJER = re.compile(r'^(C5[0-8]|D0[6-7]|D2[4-8]|E28|F53|G43\.8|M81\.0|N6[01]|N[7-9]\d|O\d|Z01\.4|Z12\.[34]|Z3[0-9])')
-_SOLO_HOMBRE = re.compile(r'^(C6[0-3]|N4[0-9]|N5[01]|Q5[3-5]|Z12\.5)')
-_TEXTO_MUJER = re.compile(r'(?i)ces[aá]rea|histerectom|salpingoclasia|ovari|[uú]ter|vagin|vulv|menstru|embaraz|mama')
-_TEXTO_HOMBRE = re.compile(r'(?i)pr[oó]stat|test[ií]c|escrot|glande|prepucio')
+# Diagnósticos de un solo sexo (datos/reglas/diagnosticos_sexo.csv): por el inicio de la clave o por el texto.
+_SEXO = [(x['sexo'], re.compile(f"^({x['clave']})") if x['clave'] else None,
+          re.compile(f"(?i){x['texto']}") if x['texto'] else None) for x in leer('diagnosticos_sexo')]
 
 
 # Diagnósticos propios de cierta edad (datos/reglas/diagnosticos_edad.csv): mandan las reglas por texto, útiles
@@ -440,12 +333,7 @@ def _rango_edad(clave, texto):
 
 def regla_diagnostico(clave, texto):
     """Sexo ('H', 'M' o None) y rango de edad en que se admite el diagnóstico."""
-    if _SOLO_MUJER.match(clave) or _TEXTO_MUJER.search(texto):
-        sexo = 'M'
-    elif _SOLO_HOMBRE.match(clave) or _TEXTO_HOMBRE.search(texto):
-        sexo = 'H'
-    else:
-        sexo = None
+    sexo = next((sx for sx, c, t in _SEXO if (c and c.match(clave)) or (t and t.search(texto))), None)
     return sexo, _rango_edad(clave, texto)
 
 

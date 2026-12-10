@@ -15,7 +15,7 @@ formatos de la sección 1.
 | Archivos CSV con BOM (UTF-8) | 14 de 14 |
 | Columnas con ceros iniciales perdidos | 1 (en 1 tablas) |
 | Columnas del zip que no se cargan en su tabla | 1 |
-| Columnas del modelo que el CSV no trae | 1: estudio.tipo |
+| Columnas del modelo que el CSV no trae | 4: medicamento.dosis_maxima_dia, medicamento.uso, medicamento.riesgo_embarazo, estudio.tipo |
 
 ## 1. Formatos que se restauran
 
@@ -83,6 +83,9 @@ llaves foráneas y disparadores.
 | medicamento | nombre | varchar(120) | sí | 0 | 156 | 51 / 120 |
 | medicamento | presentacion | varchar(80) | sí | 0 | 123 | 44 / 80 |
 | medicamento | via_administracion | varchar(20) | sí | 0 | 10 | 13 / 20 |
+| medicamento | dosis_maxima_dia | varchar(60) | sí | 0 | 113 | 45 / 60 |
+| medicamento | uso | varchar(12) | sí | 0 | 2 | 11 / 12 |
+| medicamento | riesgo_embarazo | character(1) | sí | 0 | 5 | 1 / 1 |
 | especialidad | especialidad_id | integer | sí | 0 | 75 | 2 |
 | especialidad | nombre | varchar(80) | sí | 0 | 75 | 49 / 80 |
 | unidad_medica | unidad_medica_id | integer | sí | 0 | 1476 | 4 |

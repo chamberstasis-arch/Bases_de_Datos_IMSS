@@ -7,9 +7,14 @@ un criterio se edita el CSV, no el código.
 
 | Archivo | Qué decide |
 |---|---|
-| `medicamentos.csv` | edad mínima, frecuencia, diagnóstico que lo justifica y familia que no se combina |
-| `padecimientos.csv` | padecimientos crónicos: sus claves CIE-10, edades y qué tan comunes son |
+| `medicamentos.csv` | posología de cada presentación según el Cuadro Básico (CNIS 2025): dosis (adulto y niño), frecuencia, días, dosis máxima, uso (ambulatorio o solo en urgencias), riesgo en el embarazo, edad mínima, diagnóstico que lo justifica o lo contraindica y familia que no se combina. Las primeras filas son reglas generales (AINE, quinolonas, insulina, formas sólidas) que se suman a la de cada presentación. La dosis máxima, el uso y el riesgo en el embarazo también se guardan en la tabla `medicamento` |
+| `medicamentos_diagnostico.csv` | medicamentos de cada diagnóstico: por clave CIE-10 (manda el prefijo más largo: 5, 3 o 1 caracteres; sin medicamento = sin receta) o, si la clave no tiene lista, por categoría |
+| `medicamentos_urgencias.csv` | lo que se aplica en urgencias: para cualquier diagnóstico (sin categoría) o inyectables por categoría |
+| `estudios_diagnostico.csv` | estudios de cada diagnóstico, igual que los medicamentos: por clave o por categoría |
+| `especialidad_diagnostico.csv` | áreas de especialidad que atienden cada categoría, en consulta y en hospital (la primera es la preferida) |
+| `padecimientos.csv` | padecimientos crónicos: sus claves CIE-10, edades, qué tan comunes son y de dónde sale cada valor |
 | `diagnosticos_edad.csv` | edades en que se admite un diagnóstico |
+| `diagnosticos_sexo.csv` | diagnósticos de un solo sexo, por el inicio de la clave o por el texto |
 | `excluyentes.csv` | diagnósticos que no conviven; la misma clave dos veces significa «una sola vez» |
 | `gravedad.csv` | qué puede causar la muerte, qué es ambulatorio y qué no incapacita |
 | `signos_vitales.csv` | presión y frecuencia cardiaca normales de los menores |

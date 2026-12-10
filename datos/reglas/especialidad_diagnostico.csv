@@ -1,0 +1,58 @@
+categoria,ambito,area
+Enfermedades del sistema circulatorio,consulta,Cardiología
+Enfermedades del sistema circulatorio,consulta,Medicina Interna
+Enfermedades del sistema respiratorio,consulta,Neumología
+Enfermedades del sistema respiratorio,consulta,Medicina Interna
+Enfermedades del sistema genitourinario,consulta,Urología
+Enfermedades del sistema genitourinario,consulta,Nefrología
+Enfermedades del sistema genitourinario,consulta,Ginecología y Obstetricia
+Enfermedades del sistema genitourinario,consulta,Medicina Interna
+Embarazo,consulta,Ginecología y Obstetricia
+Factores que influyen,consulta,Ginecología y Obstetricia
+Factores que influyen,consulta,Medicina Interna
+Enfermedades de la piel,consulta,Dermatología
+Enfermedades del ojo,consulta,Oftalmología
+Enfermedades del sistema osteomuscular,consulta,Traumatología y Ortopedia
+Enfermedades del sistema osteomuscular,consulta,Reumatología
+Enfermedades del sistema osteomuscular,consulta,Medicina Interna
+Traumatismos,consulta,Traumatología y Ortopedia
+Afecciones perinatales,consulta,Pediatría Médica
+Enfermedades endocrinas,consulta,Endocrinología
+Enfermedades endocrinas,consulta,Medicina Interna
+Enfermedades del sistema nervioso,consulta,Neurología
+Enfermedades del sistema nervioso,consulta,Medicina Interna
+Trastornos mentales,consulta,Psiquiatría
+Trastornos mentales,consulta,Psicología Clínica
+Neoplasias,consulta,Oncología Médica
+Neoplasias,consulta,Oncología Quirúrgica
+Neoplasias,consulta,Cirugía General
+Enfermedades del sistema digestivo,consulta,Gastroenterología
+Enfermedades del sistema digestivo,consulta,Medicina Interna
+Enfermedades del oído,consulta,Otorrinolaringología
+Enfermedades infecciosas,consulta,Infectología
+Enfermedades infecciosas,consulta,Medicina Interna
+Enfermedades de la sangre,consulta,Hematología
+Enfermedades de la sangre,consulta,Medicina Interna
+Traumatismos,hospital,Traumatología y Ortopedia
+Traumatismos,hospital,Cirugía General
+Enfermedades del sistema osteomuscular,hospital,Traumatología y Ortopedia
+Embarazo,hospital,Ginecología y Obstetricia
+Enfermedades del sistema circulatorio,hospital,Cardiología
+Enfermedades del sistema circulatorio,hospital,Medicina Interna
+Enfermedades del sistema digestivo,hospital,Cirugía General
+Enfermedades del sistema digestivo,hospital,Medicina Interna
+Neoplasias,hospital,Oncología Médica
+Neoplasias,hospital,Oncología Quirúrgica
+Neoplasias,hospital,Cirugía General
+Neoplasias,hospital,Medicina Interna
+Afecciones perinatales,hospital,Pediatría Médica
+Enfermedades del sistema nervioso,hospital,Neurología
+Enfermedades del sistema nervioso,hospital,Neurocirugía
+Enfermedades del sistema nervioso,hospital,Medicina Interna
+Enfermedades del sistema genitourinario,hospital,Urología
+Enfermedades del sistema genitourinario,hospital,Nefrología
+Enfermedades del sistema genitourinario,hospital,Medicina Interna
+Enfermedades infecciosas,hospital,Infectología
+Enfermedades infecciosas,hospital,Medicina Interna
+Enfermedades del sistema respiratorio,hospital,Neumología
+Enfermedades del sistema respiratorio,hospital,Medicina Interna

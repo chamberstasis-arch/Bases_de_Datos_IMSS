@@ -1,0 +1,5 @@
+sexo,clave,texto,fuente
+M,C5[0-8]|D0[6-7]|D2[4-8]|E28|F53|G43\.8|M81\.0|N6[01]|N64\.4|N[7-9]\d|O\d|Z01\.4|Z12\.[34]|Z3[0-9],,plantilla.py + mastalgia cíclica (N64.4)
+M,,ces[aá]rea|histerectom|salpingoclasia|ovari|[uú]ter|vagin|vulv|menstru|embaraz|mama,plantilla.py
+H,C6[0-3]|D66|D67|N4[0-9]|N5[01]|Q5[3-5]|Z12\.5,,plantilla.py + hemofilias A y B (ligadas al X)
+H,,pr[oó]stat|test[ií]c|escrot|glande|prepucio,plantilla.py

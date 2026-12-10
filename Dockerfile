@@ -17,13 +17,12 @@ ENV POSTGRES_USER=imss \
 
 # Solo lo que necesita construir.py (ver .dockerignore)
 COPY --chown=postgres:postgres . /imss
-# sed: por si el clon viene de Windows (fin de línea CRLF). Los ajustes de docker/postgresql.conf se agregan a la
-# plantilla de la imagen oficial y quedan en el volumen al crearlo.
-RUN chown postgres:postgres /imss \
+RUN mkdir -p /imss/sql/sql_puro \
+ && chown -R postgres:postgres /imss \
+ && chmod -R 777 /imss \
  && sed -i 's/\r$//' /imss/docker/iniciar.sh /imss/docker/postgresql.conf \
  && chmod +x /imss/docker/iniciar.sh \
  && cat /imss/docker/postgresql.conf >> /usr/share/postgresql/postgresql.conf.sample
-WORKDIR /imss
 
 ENTRYPOINT ["/imss/docker/iniciar.sh"]
 CMD ["postgres"]

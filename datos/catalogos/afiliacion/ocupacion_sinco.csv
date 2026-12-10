@@ -1,38 +1,62 @@
 codigo,descripcion
+1111,Jefes de departamento en la administración pública
+1112,Coordinadores de área en la administración pública
 1211,"Directores y gerentes en administración, recursos humanos y mercadotecnia"
 1411,"Directores y gerentes de ventas, comercialización y alquiler"
 1614,Coordinadores y jefes de área en producción manufacturera
+1615,Jefes de turno en establecimientos de producción y servicios
+1616,Supervisores generales de área en establecimientos
+1622,"Coordinadores y jefes de área en transporte, logística y almacenamiento"
+1711,Propietarios y encargados de talleres y pequeños negocios
 2111,Administradores y profesionistas en recursos humanos y sistemas de gestión
+2112,Analistas administrativos y de negocios
+2114,Especialistas técnicos en la administración pública
 2121,Contadores y auditores
 2135,Abogados
 2142,Psicólogos
 2143,Profesionistas en trabajo social
 2144,"Profesionistas en archivonomía, biblioteconomía y museografía"
+2145,Promotores de desarrollo comunitario
+2175,"Diseñadores gráficos, industriales y de interiores"
 2231,Agrónomos
+2241,Químicos y químicos farmacéuticos biólogos
 2253,Ingenieros industriales
 2261,Ingenieros civiles y de la construcción
+2262,"Topógrafos, cartógrafos y agrimensores"
 2263,"Arquitectos, planificadores urbanos y del transporte"
 2271,Desarrolladores y analistas de software y multimedia
+2321,Profesores de enseñanza media superior y superior
 2335,Profesores de enseñanza preescolar
+2336,Profesores de educación física y deporte
+2411,Médicos generales y familiares
 2433,Nutriólogos
 2512,"Auxiliares en contabilidad, finanzas y agentes de bolsa"
 2621,Auxiliares y técnicos industriales y químicos
+2631,Técnicos en mantenimiento y reparación de maquinaria e instalaciones
 2632,Mecánicos en mantenimiento y reparación de vehículos de motor
 2637,"Técnicos en la instalación, reparación y mantenimiento de equipos de refrigeración, climas y aire acondicionado"
 2642,Electricistas y linieros
 2643,"Técnicos en instalación y reparación de equipos electrónicos, telecomunicaciones y electrodomésticos (excepto equipos informáticos)"
 2651,"Técnicos en la instalación y reparación de redes, equipos y en sistemas computacionales"
 2715,Instructores y capacitadores en oficios y para el trabajo
+2811,Enfermeras y enfermeros profesionales
 2821,Auxiliares en enfermería y paramédicos
+2822,Técnicos de laboratorio clínico
 3111,Secretarias
 3113,Capturistas de datos
 3115,Trabajadores de apoyo en actividades administrativas diversas
+3116,Técnicos de apoyo operativo en la administración pública
 3121,"Cajeros, taquilleros, receptores de apuestas y similares"
 3122,"Cobradores, pagadores y prestamistas"
 3131,Trabajadores en archivo y correspondencia
 3132,Trabajadores en control de almacén y bodega
+3141,Inspectores y verificadores en la administración pública
 3211,Recepcionistas y trabajadores que brindan información (de forma personal)
+3212,Operadores de centros de llamadas y telemercadeo
+4111,Comerciantes en establecimientos propios
 4211,"Empleados de ventas, despachadores y dependientes en comercios"
+4212,Agentes y ejecutivos de ventas
+4213,Compradores y agentes de compras
 4222,Agentes de seguros y servicios financieros (ejecutivos de cuenta)
 4223,Agentes de bienes raíces
 4231,Demostradores y promotores
@@ -40,8 +64,15 @@ codigo,descripcion
 5111,Cocineros
 5114,"Taqueros y preparadores de comida rápida, antojitos, pizzas, hot dogs, jugos, café, etc."
 5116,Meseros
+5199,Otros trabajadores en servicios personales no clasificados anteriormente
+5221,"Cuidadores de niños, personas con discapacidad y adultos mayores en casas particulares"
 5241,Jardineros en establecimientos
+5242,Jardineros en casas particulares
 5313,Vigilantes y guardias en establecimientos
+6101,Supervisores de trabajadores agrícolas
+6111,"Trabajadores en el cultivo de granos, hortalizas y otros cultivos"
+6112,Productores y trabajadores en el cultivo de caña de azúcar y otros cultivos industriales
+6114,"Productores agrícolas ejidatarios, comuneros y pequeños propietarios"
 6121,Trabajadores en la cría de ganado bovino
 6123,Trabajadores en la cría avícola
 6211,Trabajadores en actividades pesqueras
@@ -55,14 +86,27 @@ codigo,descripcion
 7212,Soldadores y oxicortadores
 7311,"Carpinteros, ebanistas y cepilladores en la elaboración de productos de madera"
 7341,"Sastres y modistos, costureras y confeccionadores de prendas y accesorios de vestir, de tela, cuero, piel y similares"
+7342,"Cortadores de tela, cuero, piel y similares"
+7399,Otros artesanos y trabajadores en la elaboración de productos no clasificados anteriormente
 7511,"Trabajadores en la elaboración de productos de carne, pescado y sus derivados"
 7513,"Trabajadores en la elaboración de pan, tortilla, repostería y otros productos de cereales y harinas"
 8101,Supervisores de operadores de maquinaria industrial
+8111,"Operadores de instalaciones de procesamiento, tratamiento y generación de energía"
 8199,"Otros operadores de instalaciones y maquinaria fija industrial, no clasificados anteriormente"
+8341,Conductores de camiones y vehículos de carga
+8343,"Conductores de autobuses, camionetas, taxis y automóviles de pasajeros"
+8344,Choferes en casas particulares
+8351,"Operadores de grúas, malacates y maquinaria pesada"
 8352,"Conductores de maquinaria móvil para el movimiento de mercancías en fábricas, puertos, comercios, etcétera"
 9111,Trabajadores de apoyo en actividades agrícolas
+9112,"Cortadores, cargadores y recolectores en la cosecha de caña y otros cultivos"
 9331,Cargadores
+9611,Trabajadores domésticos en casas particulares
 9621,Barrenderos y trabajadores de limpieza (excepto en hoteles y restaurantes)
 9622,Recamaristas y camaristas
 9623,Mozos de hotel y restaurante
 9711,"Trabajadores de paquetería, maleteros y botones de hotel"
+9712,Repartidores de mercancías
+9713,Mensajeros y trabajadores de reparto a pie o en bicicleta
+9721,Empacadores y etiquetadores manuales
+9899,Otros trabajadores de apoyo en actividades elementales no clasificados anteriormente

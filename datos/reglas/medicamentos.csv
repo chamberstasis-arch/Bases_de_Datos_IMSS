@@ -9,13 +9,13 @@ insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
 ^ibuprofeno$,^tableta o c[áÁ]psula 400 mg$,12,cada 8 horas,,,,1 tableta,,3;5,ambulatorio,"1,200 mg",X,CNIS 2025
 ^naproxeno$,^tableta 250 mg$,,cada 8 horas;cada 12 horas,,,,1 tableta;2 tabletas,,5;7,ambulatorio,"1,500 mg",B,CNIS 2025
 ^naproxeno$,^tableta 500 mg$,,cada 12 horas,,,,1 tableta,,5;7,ambulatorio,"1,500 mg",B,CNIS 2025
-^diclofenaco$,^c[áÁ]psula o gragea 100 mg$,12,cada 24 horas,,,,1 cápsula,,5;7;10,ambulatorio,200 mg,C,CNIS 2025
-^diclofenaco$,^soluci[óÓ]n inyectable 75 mg/3 ml$,12,dosis única;cada 12 horas,,,,1 ampolleta,,1;2,urgencias,150 mg,C,CNIS 2025
+^diclofenaco$,^c[áÁ]psula o gragea 100 mg$,12,cada 24 horas,,,,1 cápsula,,5;7;10,ambulatorio,200 mg,B,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
+^diclofenaco$,^soluci[óÓ]n inyectable 75 mg/3 ml$,12,dosis única;cada 12 horas,,,,1 ampolleta,,1;2,urgencias,150 mg,B,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^ketorolaco trometamina$,^tableta 10 mg$,16,cada 6 horas;cada 8 horas,,,,1 tableta,,3;5,ambulatorio,40 mg; máximo 5 días,C,Criterio clínico general (la tableta no está en el CNIS 2025)
 ^ketorolaco trometamina$,^soluci[óÓ]n inyectable 30 mg/1 ml$,,cada 6 horas;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,120 mg; máximo 4 días (niños 2),C,CNIS 2025
-^metamizol s[óÓ]dico$,^comprimido 500 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta;2 tabletas,,3;5,ambulatorio,4 g,B,CNIS 2025
-^metamizol s[óÓ]dico$,^soluci[óÓ]n inyectable 1 g/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,4 g,B,CNIS 2025
-^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 500 mg$,12,cada 6 horas;cada 8 horas,,^(I6[0-2]|A9[0-2]|B0[1-2]|K2[5-8]|K92|O|Z3[2-6]),,1 tableta,,3;5,ambulatorio,4 g,X,CNIS 2025
+^metamizol s[óÓ]dico$,^comprimido 500 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta;2 tabletas,,3;5,ambulatorio,4 g,X,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
+^metamizol s[óÓ]dico$,^soluci[óÓ]n inyectable 1 g/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,4 g,X,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
+^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 500 mg$,12,cada 6 horas;cada 8 horas,,^(I6[0-2]|A9[0-2]|B0[1-2]|K2[5-8]|K92|O|Z3[2-6]),,1 tableta,,3;5,ambulatorio,4 g,D,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 100 mg$,12,cada 24 horas,^(I2[0-5]|I6[3-9]|I7[0-3]|Z35|Z95|O1[0-4]),,,1 tableta,,30,ambulatorio,100-300 mg (antiagregante),X,CNIS 2025 + Criterio clínico general
 ^indometacina$,^c[áÁ]psula 25 mg$,14,cada 8 horas;cada 12 horas,,,,1 cápsula,,5;7,ambulatorio,200 mg,D,CNIS 2025 (B hasta la semana 30 y D después: se toma la mayor)
 ^celecoxib$,^c[áÁ]psula 200 mg$,18,cada 12 horas;cada 24 horas,,,,1 cápsula,,7;10;30,ambulatorio,400 mg,C,CNIS 2025
@@ -94,7 +94,7 @@ insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
 ^digoxina$,^tableta 0\.25 mg$,,cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,0.25 mg (mantenimiento),C,CNIS 2025 + Criterio clínico general
 ^amiodarona$,^tableta 200 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,30,ambulatorio,400 mg (sostén),D,CNIS 2025
 ^heparina s[óÓ]dica$,"^soluci[óÓ]n inyectable 10,000 ui/10 ml$",,cada 8 horas;cada 12 horas,^(I2[0-6]|I4[78]|I63|I8[02]),,,1 ampolleta,,1;2,urgencias,según TTPa,C,CNIS 2025
-^enoxaparina s[óÓ]dica$,^soluci[óÓ]n inyectable 40 mg/0\.4 ml$,,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]),,,40 mg,,7;10,ambulatorio,1.5 mg/kg,C,CNIS 2025
+^enoxaparina s[óÓ]dica$,^soluci[óÓ]n inyectable 40 mg/0\.4 ml$,,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]),,,40 mg,,7;10,ambulatorio,1.5 mg/kg,D,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^acenocumarol$,^tableta 4 mg$,,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]|I05|I34|I35),^(O|Z3[2-6]),,1/2 tableta;1 tableta,,30,ambulatorio,8 mg (mantenimiento),D,CNIS 2025
 ^warfarina$,^tableta 5 mg$,12,cada 24 horas,^(I2[0-6]|I4[78]|I63|I8[02]|I05|I34|I35),^(O|Z3[2-6]),,1/2 tableta;1 tableta,,30,ambulatorio,10 mg (mantenimiento),X,CNIS 2025
 ^metformina$,^tableta 850 mg$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,"2,550 mg",D,CNIS 2025
@@ -113,7 +113,7 @@ insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
 ^prednisona$,^tableta 5 mg$,,cada 24 horas,,,,1 tableta;2 tabletas,,5;7;30,ambulatorio,60 mg,B,CNIS 2025
 ^prednisona$,^tableta 50 mg$,,cada 24 horas,,,,1 tableta,,5;7;10,ambulatorio,60 mg,B,CNIS 2025
 ^dexametasona$,^soluci[óÓ]n inyectable 8 mg/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,0.3 mg/kg/día en niños,C,CNIS 2025
-^hidrocortisona$,^soluci[óÓ]n inyectable 100 mg$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,según el caso,B,CNIS 2025
+^hidrocortisona$,^soluci[óÓ]n inyectable 100 mg$,,dosis única;cada 8 horas,,,,1 ampolleta,,1,urgencias,según el caso,C,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^metilprednisolona$,^soluci[óÓ]n inyectable 500 mg$,,cada 24 horas,,,,1 ampolleta,,1;3,urgencias,1 g,C,CNIS 2025
 ^alopurinol$,^tableta 300 mg$,,cada 24 horas,,,,1/2 tableta;1 tableta,,30,ambulatorio,800 mg,C,CNIS 2025
 ^colchicina$,^tableta 1 mg$,,cada 12 horas;cada 24 horas,,^(O|Z3[2-6]),,1/2 tableta;1 tableta,,7;30,ambulatorio,2 mg (sostén),D,CNIS 2025 + Criterio clínico general
@@ -168,10 +168,10 @@ insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
 ^[áÁ]cido f[óÓ]lico$,^tableta 0\.4 mg$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,0.4 mg,A,CNIS 2025
 ^sulfato ferroso$,^tableta 200 mg$,,cada 8 horas;cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,600 mg,A,CNIS 2025
 "^complejo b \(tiamina, piridoxina, cianocobalamina\)$",^tableta$,,cada 24 horas,,,,1 tableta,,30,ambulatorio,1 tableta,A,CNIS 2025
-^carbonato de calcio$,^comprimido 500 mg$,,cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,2 tabletas,A,CNIS 2025
+^carbonato de calcio$,^comprimido 500 mg$,,cada 12 horas;cada 24 horas,,,,1 tableta,,30,ambulatorio,2 tabletas,C,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^calcitriol$,^c[áÁ]psula 0\.25 mcg$,,cada 24 horas,,,,1 cápsula,,30,ambulatorio,3 µg,C,CNIS 2025
 ^eritropoyetina humana recombinante$,"^soluci[óÓ]n inyectable 4,000 ui/ml$",,tres veces por semana;una vez por semana,^(N18|D63),,,1 ampolleta,1 ampolleta,30,ambulatorio,300 UI/kg por semana,A,CNIS 2025
-^cloruro de sodio 0\.9%$,"^soluci[óÓ]n inyectable 1,000 ml$",,dosis única,,,,"1 bolsa de 1,000 mL","1 bolsa de 1,000 mL",1,urgencias,según el estado de hidratación,C,CNIS 2025
+^cloruro de sodio 0\.9%$,"^soluci[óÓ]n inyectable 1,000 ml$",,dosis única,,,,"1 bolsa de 1,000 mL","1 bolsa de 1,000 mL",1,urgencias,según el estado de hidratación,A,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^soluci[óÓ]n hartmann$,"^soluci[óÓ]n inyectable 1,000 ml$",,dosis única,,,,"1 bolsa de 1,000 mL","1 bolsa de 1,000 mL",1,urgencias,según el estado de hidratación,A,CNIS 2025
 ^glucosa 5%$,^soluci[óÓ]n inyectable 500 ml$,,dosis única,,,,1 bolsa de 500 mL,1 bolsa de 500 mL,1,urgencias,según la glucemia,A,CNIS 2025
 ^epinefrina$,^soluci[óÓ]n inyectable 1 mg/1 ml$,,dosis única,,,,1 ampolleta,1 ampolleta,1,urgencias,según el caso,C,CNIS 2025

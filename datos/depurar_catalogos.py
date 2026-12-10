@@ -37,27 +37,82 @@ COMPLEMENTOS = FUENTES_DIR / 'complementos'        # lo que se escribe a mano
 SALIDA = AQUI / 'catalogos'                        # catálogos depurados: se regeneran completos
 MARCA = '.generado_por_depurar'          # solo se borra una carpeta de salida que tenga esta marca
 
-# Archivo de los zip (por su nombre, sin carpeta) → columnas que debe traer. Un cambio de formato detiene todo.
+# Cada archivo de los zip se identifica por su RUTA dentro del zip, no solo por su nombre: crecimiento.csv y obesidad.csv
+# existen con dos formatos y patron_*.csv con dos versiones. FUENTES: clave → (expresión regular de la ruta, columnas que
+# debe traer). Un cambio de formato detiene todo. Si una clave aparece en varias partes manda la de número mayor, y la
+# bitácora lo anota (regla precedencia_parte_mayor); dos archivos de la misma clave dentro de una parte es un error.
 FUENTES = {
-    'municipios': ('municipios.csv', 'clave_inegi,clave_estado,estado,clave_municipio,municipio'),
-    'codigos_postales': ('codigos_postales.csv', 'codigo_postal,clave_inegi,municipio,estado,municipios_del_cp'),
-    'patron': ('patron_*.csv', 'patron_id,rfc,razon_social,calle,numero_exterior,colonia,codigo_postal,ciudad,'
-                               'municipio,estado,telefono,correo_electronico'),
-    'registro_patronal': ('registro_patronal_*.csv', 'registro_patronal_id,patron_id,subdelegacion_id,numero_registro,'
-                                                     'clase,fraccion,prima,estatus'),
-    'afiliacion': ('afiliacion_*.csv', 'afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,'
-                                       'puesto_trabajo,fecha_alta,fecha_fin_vigencia,fecha_baja'),
-    'puestos': ('puestos.csv', 'fila_origen,modalidad,actividad_imss,puesto,codigo,descripcion,division,'
-                               'grupo_principal,subgrupo,nivel_codigo_sinco,alternativas_sinco'),
-    'area_medica': ('*area_medica.csv', 'area_medica_id,nombre,descripcion,categoria,admite_camas'),
-    'triage_colores': ('triage_colores.csv', 'color,signo,minimo,maximo'),
-    'triage_gravedad': ('triage_gravedad.csv', 'gravedad,rojo,naranja,amarillo,verde,azul'),
-    'signos_vitales': ('signos_vitales.csv', 'edad_min,edad_max,sistolica_min,sistolica_max,diastolica_min,'
-                                             'diastolica_max,fc_min,fc_max,fr_min,fr_max'),
-    'crecimiento': ('crecimiento.csv', 'sexo,edad,talla_cm'),
-    'imc_menores': ('imc_menores.csv', 'sexo,edad,imc_menos1de,imc_mediana,imc_mas1de,imc_mas2de,imc_mas3de'),
-    'obesidad': ('obesidad.csv', 'grado,imc_min,imc_max,peso'),
-    'triage_glasgow': ('01_triage.csv', 'color,valor_minimo,valor_maximo'),   # sustituido por triage_colores
+    'municipios': (r'(^|/)municipios\.csv$', 'clave_inegi,clave_estado,estado,clave_municipio,municipio'),
+    'codigos_postales': (r'(^|/)codigos_postales\.csv$', 'codigo_postal,clave_inegi,municipio,estado,municipios_del_cp'),
+    'patron': (r'(^|/)patron_\d[^/]*\.csv$', 'patron_id,rfc,razon_social,calle,numero_exterior,colonia,codigo_postal,ciudad,'
+                                              'municipio,estado,telefono,correo_electronico'),
+    'registro_patronal': (r'(^|/)registro_patronal_\d[^/]*\.csv$', 'registro_patronal_id,patron_id,subdelegacion_id,'
+                                                                   'numero_registro,clase,fraccion,prima,estatus'),
+    'afiliacion': (r'(^|/)afiliacion_\d[^/]*\.csv$', 'afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,'
+                                                     'puesto_trabajo,fecha_alta,fecha_fin_vigencia,fecha_baja'),
+    'puestos': (r'(^|/)puestos\.csv$', 'fila_origen,modalidad,actividad_imss,puesto,codigo,descripcion,division,'
+                                       'grupo_principal,subgrupo,nivel_codigo_sinco,alternativas_sinco'),
+    'racerf': (r'(^|/)catalogo_actividades_racerf\.csv$', 'fraccion,actividad,clase'),
+    'modalidad_regla': (r'(^|/)modulo_1/complementos/modalidad\.csv$', 'clave,regimen,registro,servicio_medico'),
+    'registro_grupo': (r'(^|/)modulo_1/complementos/registro_grupo\.csv$', 'orden,grupo,rfc,razon_social,modalidades'),
+    'pendiente_34_patron': (r'(^|/)pendiente_modalidad_34_patron\.csv$', 'patron_id,rfc,razon_social,calle,numero_exterior,'
+                                                                        'colonia,codigo_postal,ciudad,municipio,estado,telefono,correo_electronico'),
+    'pendiente_34_registro': (r'(^|/)pendiente_modalidad_34_registro_patronal\.csv$', 'registro_patronal_id,patron_id,'
+                                                                                        'subdelegacion_id,numero_registro,clase,fraccion,prima,estatus'),
+    'modalidad': (r'(^|/)06_modalidad\.csv$', 'clave,regimen,descripcion,permite_beneficiarios'),
+    'organo_desconcentrado': (r'(^|/)(01_)?organo_desconcentrado\.csv$', 'organo_id,tipo,nombre,nombre_director,telefono,'
+                                                                        'estado,especialidad_principal'),
+    'subdelegacion': (r'(^|/)(09_)?subdelegacion\.csv$', 'subdelegacion_id,ooad_id,nombre,municipio,telefono'),
+    'tipo_unidad_medica': (r'(^|/)(02_)?tipo_unidad_medica\.csv$', 'clave,nombre,nivel_atencion'),
+    'unidad_medica': (r'(^|/)(10_)?unidad_medica\.csv$', 'unidad_medica_id,tipo_unidad_medica_clave,organo_id,numero_unidad,'
+                                                       'nombre,hora_apertura,hora_cierre,calle,numero_exterior,colonia,'
+                                                       'codigo_postal,ciudad,municipio,estado,telefono'),
+    'area_unidad': (r'(^|/)(12_)?area_unidad\.csv$', 'area_unidad_id,unidad_medica_id,area_medica_id,piso_ala,estatus'),
+    'area_medica': (r'(^|/)(03_)?area_medica\.csv$', 'area_medica_id,nombre,descripcion,categoria,admite_camas'),
+    'estudio': (r'(^|/)(11_)?estudio\.csv$', 'estudio_id,area_medica_id,nombre,preparacion'),
+    'parametro': (r'(^|/)(05_)?parametro\.csv$', 'parametro_id,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,'
+                                                 'valor_ref_max,valor_ref_texto'),
+    'detalle_estudio': (r'(^|/)(13_)?detalle_estudio\.csv$', 'detalle_estudio_id,estudio_id,parametro_id'),
+    'metodos': (r'(^|/)03_laboratorio_y_gabinete/metodos\.csv$', 'estudio,metodo,fuente'),
+    'resultados': (r'(^|/)03_laboratorio_y_gabinete/resultados\.csv$', 'parametro,regla,patron,marcador'),
+    'especialidad': (r'(^|/)(04_)?especialidad\.csv$', 'especialidad_id,nombre'),
+    'medicamento_clave': (r'(^|/)medicamento_clave_final\.csv$', 'medicamento_id,nombre,presentacion,via_administracion,'
+                                                                 'clave_cbm_final,fuente_clave,estado,claves_variantes,'
+                                                                 'sustancia_cbm,riesgo_embarazo_cbm,nota'),
+    'cbm_claves': (r'(^|/)cbm_claves\.csv$', None),
+    'diagnostico': (r'(^|/)diagnostico\.csv$', 'diagnostico_id,clave_cie10,descripcion,categoria'),
+    'sintoma': (r'(^|/)sintoma\.csv$', 'sintoma_id,descripcion,sistema_organo,gravedad_tipica'),
+    'direcciones': (r'(^|/)direcciones\.csv$', 'direccion_id,calle,numero_exterior,numero_interior,colonia,codigo_postal,'
+                                               'ciudad,municipio,estado'),
+    'calendario_laboral': (r'(^|/)calendario_laboral\.csv$', 'fecha,anio,mes,dia_semana,es_descanso_semanal,festivo,'
+                                                            'descanso_obligatorio_lft,es_dia_habil'),
+    'dias_festivos': (r'(^|/)dias_festivos\.csv$', 'fecha,dia_semana,nombre,conmemora,fundamento,descanso_obligatorio_lft'),
+    'triage_colores': (r'(^|/)05_urgencias_signos_vitales/triage_colores\.csv$', 'color,signo,minimo,maximo'),
+    'triage_gravedad': (r'(^|/)05_urgencias_signos_vitales/triage_gravedad\.csv$', 'gravedad,rojo,naranja,amarillo,verde,azul'),
+    'signos_vitales': (r'(^|/)05_urgencias_signos_vitales/signos_vitales\.csv$',
+                       'edad_min,edad_max,sistolica_min,sistolica_max,diastolica_min,diastolica_max,fc_min,fc_max,fr_min,fr_max'),
+    'crecimiento': (r'(^|/)05_urgencias_signos_vitales/crecimiento\.csv$', 'sexo,edad,talla_cm'),
+    'imc_menores': (r'(^|/)05_urgencias_signos_vitales/imc_menores\.csv$',
+                    'sexo,edad,imc_menos1de,imc_mediana,imc_mas1de,imc_mas2de,imc_mas3de'),
+    'obesidad': (r'(^|/)05_urgencias_signos_vitales/obesidad\.csv$', 'grado,imc_min,imc_max,peso'),
+    'triage_glasgow': (r'(^|/)ReglasNegocio/01_triage\.csv$', 'color,valor_minimo,valor_maximo'),   # sustituido por triage_colores
+}
+
+# CSV que se leen y se validan solo en su formato, pero no producen ningún catálogo: clave → (ruta, motivo). El motivo
+# también va al manifiesto (uso «referencia»).
+REFERENCIA = {
+    'cambios_modulo_1': (r'(^|/)cambios_modulo_1\.csv$', 'los 1,464 cambios del equipo al módulo 1 (por qué cada fila es como es)'),
+    'area_unidad_quitadas': (r'(^|/)area_unidad_filas_quitadas\.csv$', 'las 27 áreas de hospital que el equipo quitó de UMF'),
+    'crecimiento_por_edad': (r'(^|/)ReglasNegocio/crecimiento\.csv$', 'peso, estatura e IMC por edad y sexo (M/F): formato distinto '
+                             'del crecimiento.csv de urgencias (H/M); se decide en la fase 5 cuál usa el generador'),
+    'obesidad_por_edad': (r'(^|/)ReglasNegocio/obesidad\.csv$', 'categorías de IMC por edad y sexo (M/F): cubre lo mismo que '
+                          'imc_menores.csv y obesidad.csv; se decide en la fase 5 cuál usa el generador'),
+    'triage_niveles': (r'(^|/)triage_niveles\.csv$', 'versión v18 del triage: la sustituye triage_colores.csv (Parte-1)'),
+    'metodos_documentados': (r'(^|/)03_metodos_documentados\.csv$', 'respaldo documental (URL y página) del método de cada estudio'),
+    'criterios_beta_hcg': (r'(^|/)03_criterios_beta_hcg\.csv$', 'criterios con fuente para la beta-hCG (embarazo u oncología)'),
+    'criterios_gabinete': (r'(^|/)03_criterios_formato_gabinete\.csv$', 'criterios con fuente del formato de los estudios de gabinete'),
+    'criterios_personal': (r'(^|/)03_criterios_personal\.csv$', 'criterios con fuente de quién realiza y firma cada estudio'),
+    'criterios_tamizaje': (r'(^|/)03_criterios_tamizaje\.csv$', 'criterios con fuente de edad y sexo del tamizaje'),
 }
 
 # Columnas de cada salida, en orden. La carpeta es la del archivo dentro de datos/catalogos/.
@@ -65,13 +120,27 @@ SALIDAS = {
     'geografia/estado': 'clave,nombre,clave_renapo',
     'geografia/municipio': 'clave,estado_clave,nombre',
     'geografia/codigo_postal': 'codigo_postal,municipio_clave',
+    'geografia/direccion': FUENTES['direcciones'][1],
     'organizacion/area_medica': 'area_medica_id,nombre,descripcion,categoria,admite_camas',
+    'organizacion/organo_desconcentrado': FUENTES['organo_desconcentrado'][1],
+    'organizacion/subdelegacion': FUENTES['subdelegacion'][1],
+    'organizacion/tipo_unidad_medica': FUENTES['tipo_unidad_medica'][1],
+    'organizacion/unidad_medica': FUENTES['unidad_medica'][1],
+    'organizacion/area_unidad': FUENTES['area_unidad'][1],
     'afiliacion/patron': FUENTES['patron'][1],
     'afiliacion/registro_patronal': FUENTES['registro_patronal'][1],
     'afiliacion/fraccion': 'fraccion,clase',
     'afiliacion/afiliacion': FUENTES['afiliacion'][1],
     'afiliacion/ocupacion_sinco': 'codigo,descripcion',
     'afiliacion/puesto': 'puesto,modalidad,actividad,codigo_sinco,alternativas_sinco,origen',
+    'afiliacion/modalidad': FUENTES['modalidad'][1],
+    'laboratorio/estudio': 'estudio_id,tipo,nombre,preparacion',
+    'laboratorio/parametro': FUENTES['parametro'][1],
+    'laboratorio/detalle_estudio': FUENTES['detalle_estudio'][1],
+    'clinica/especialidad': FUENTES['especialidad'][1],
+    'clinica/medicamento': 'medicamento_id,nombre,presentacion,via_administracion,dosis_maxima_dia,uso,riesgo_embarazo',
+    'clinica/diagnostico': FUENTES['diagnostico'][1],
+    'clinica/sintoma': FUENTES['sintoma'][1],
     'clinica/triage_color': 'color,prioridad,tiempo_maximo_min,fuente',
     'clinica/triage_signo': 'color,signo,minimo,maximo',
     'clinica/triage_gravedad': 'gravedad,color,porcentaje',
@@ -82,12 +151,33 @@ SALIDAS = {
     'reglas/modalidad': 'clave,regimen,registro,servicio_medico',
     'reglas/registro_grupo': 'orden,grupo,rfc,razon_social,modalidades',
     'reglas/parametros': 'nombre,valor,descripcion',
+    'reglas/metodos': FUENTES['metodos'][1],
+    'reglas/resultados': FUENTES['resultados'][1],
+    'reglas/calendario_laboral': FUENTES['calendario_laboral'][1],
+    'reglas/dias_festivos': FUENTES['dias_festivos'][1],
     'apartados/patron': 'motivo,' + FUENTES['patron'][1],
     'apartados/registro_patronal': 'motivo,' + FUENTES['registro_patronal'][1],
     'apartados/afiliacion': 'motivo,' + FUENTES['afiliacion'][1],
+    'apartados/direccion': 'motivo,' + FUENTES['direcciones'][1],
     'bitacora': 'archivo,llave,columna,antes,despues,regla',
     'observaciones': 'tipo,archivo,llave,detalle',
+    'manifiesto': 'archivo,uso,tabla,filas,origen,descripcion',
 }
+
+# Tablas del modelo v20 que se cargan desde datos/catalogos/ (sql/20): salida → tabla. El archivo trae exactamente las
+# columnas de su tabla y en ese orden; el validador lo comprueba contra COLUMNAS_TABLA.
+CARGA = {
+    'organizacion/organo_desconcentrado': 'organo_desconcentrado', 'organizacion/tipo_unidad_medica': 'tipo_unidad_medica',
+    'organizacion/area_medica': 'area_medica', 'clinica/especialidad': 'especialidad', 'laboratorio/parametro': 'parametro',
+    'afiliacion/modalidad': 'modalidad', 'clinica/medicamento': 'medicamento', 'afiliacion/patron': 'patron',
+    'organizacion/subdelegacion': 'subdelegacion', 'organizacion/unidad_medica': 'unidad_medica',
+    'laboratorio/estudio': 'estudio', 'organizacion/area_unidad': 'area_unidad',
+    'laboratorio/detalle_estudio': 'detalle_estudio', 'afiliacion/registro_patronal': 'registro_patronal',
+}   # en este orden se cargan (llaves foráneas)
+# Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
+APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
+         'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco'}
+REFERENCIAS_SALIDA = {'afiliacion/afiliacion'}
 
 # Nombres de estado que no son los del INEGI y a cuál equivalen
 ALIAS_ESTADO = {
@@ -98,6 +188,11 @@ ALIAS_ESTADO = {
 CATEGORIAS_AREA = ('medicina_familiar', 'consulta_externa', 'urgencias', 'hospitalizacion', 'laboratorio', 'gabinete',
                    'farmacia', 'administrativa')            # las del CHECK de area_medica.categoria
 ESTATUS_REGISTRO = ('vigente', 'suspendido', 'baja')
+MODALIDAD_SIN_CONFIRMAR = {'34': 'personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el '
+                                 'régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10'}
+# Subdelegaciones que algún registro cita y que no están entre las 133 del IMSS (Informe de Gestión 2018-2024: 35 OOAD,
+# 133 subdelegaciones): número → estado donde estaba en el v18
+SUBDELEGACION_SIN_FUENTE = {'75': 'Nayarit'}
 # Signo del triage → columna de la base donde se guarda (signos_vitales o triage) y paso de su escala
 SIGNOS_TRIAGE = {'glasgow': 1, 'saturacion_oxigeno': 1, 'frecuencia_cardiaca': 1, 'presion_sistolica': 1,
                  'temperatura': 0.1, 'glucosa': 1}
@@ -133,29 +228,53 @@ def leer_texto(texto, origen, encabezado=None):
     return salida
 
 
+def numero_de_parte(ruta):
+    m = re.fullmatch(r'Parte-(\d+)\.zip', ruta.name)
+    return int(m.group(1)) if m else None
+
+
 def fuentes():
-    """Lee los Parte-*.zip. Devuelve {fuente: filas} y la lista de CSV que no se procesan."""
-    contenido = {}
-    for ruta in sorted(FUENTES_DIR.glob('Parte-*.zip')):
+    """Lee los Parte-*.zip por orden de número. Devuelve (datos, sin_procesar, precedencia, origen):
+    datos {clave: filas}; sin_procesar, los CSV que ninguna clave de FUENTES ni de REFERENCIA reconoce; precedencia, las
+    versiones descartadas por haber una parte de número mayor; origen {clave: 'Parte-N.zip:ruta'}."""
+    candidatos = defaultdict(list)                  # clave → [(parte, zip, ruta, bytes)]
+    vistos = []
+    zips = sorted((numero_de_parte(r), r) for r in FUENTES_DIR.glob('Parte-*.zip') if numero_de_parte(r) is not None)
+    for parte, ruta in zips:
         with zipfile.ZipFile(ruta) as z:
             for info in z.infolist():
-                nombre = PurePosixPath(info.filename).name
-                if info.is_dir() or not nombre.lower().endswith('.csv'):
+                if info.is_dir() or not info.filename.lower().endswith('.csv'):
                     continue
-                if nombre in contenido:
-                    raise SystemExit(f'✗ {nombre} viene dos veces ({contenido[nombre][0]} y {ruta.name}:{info.filename})')
-                contenido[nombre] = (f'{ruta.name}:{info.filename}', z.read(info))
-    if not contenido:
+                vistos.append(f'{ruta.name}:{info.filename}')
+                claves = [k for k, v in {**FUENTES, **{k: (rx, None) for k, (rx, _) in REFERENCIA.items()}}.items()
+                          if re.search(v[0], info.filename)]
+                if len(claves) > 1:
+                    raise SystemExit(f'✗ {ruta.name}:{info.filename} lo reclaman dos claves: {claves}')
+                if claves:
+                    candidatos[claves[0]].append((parte, ruta.name, info.filename, z.read(info)))
+    if not zips:
         raise SystemExit(f'✗ No hay ningún Parte-*.zip en {FUENTES_DIR}')
-    datos, usados = {}, set()
-    for clave, (patron, encabezado) in FUENTES.items():
-        hallados = [n for n in contenido if fnmatch.fnmatch(n, patron)]
-        if len(hallados) != 1:
-            raise SystemExit(f'✗ Se esperaba un archivo «{patron}» en los zip y hay {len(hallados)}: {hallados}')
-        origen, crudo = contenido[hallados[0]]
-        datos[clave] = leer_texto(crudo.decode('utf-8-sig'), origen, encabezado)
-        usados.add(hallados[0])
-    return datos, sorted(set(contenido) - usados)
+    datos, origen, precedencia = {}, {}, []
+    for clave in list(FUENTES) + list(REFERENCIA):
+        hallados = sorted(candidatos.get(clave, []), key=lambda c: c[0])
+        if not hallados:
+            if clave in FUENTES:
+                raise SystemExit(f'✗ Ninguna parte trae «{clave}» ({FUENTES[clave][0]})')
+            continue
+        mayor = hallados[-1][0]
+        ganadores = [h for h in hallados if h[0] == mayor]
+        if len(ganadores) > 1:
+            raise SystemExit(f'✗ «{clave}» viene dos veces en Parte-{mayor}.zip: {[g[2] for g in ganadores]}')
+        parte, nombre_zip, ruta, crudo = ganadores[0]
+        origen[clave] = f'{nombre_zip}:{ruta}'
+        for h in hallados[:-1]:
+            precedencia.append(dict(clave=clave, descartado=f'{h[1]}:{h[2]}', ganador=origen[clave]))
+        if clave in FUENTES:
+            datos[clave] = leer_texto(crudo.decode('utf-8-sig'), origen[clave], FUENTES[clave][1])
+        else:
+            datos[clave] = leer_texto(crudo.decode('utf-8-sig'), origen[clave])
+    reconocidos = {f'{h[1]}:{h[2]}' for hs in candidatos.values() for h in hs}
+    return datos, sorted(set(vistos) - reconocidos), precedencia, origen
 
 
 def leer_csv(ruta, encabezado=None):
@@ -269,19 +388,57 @@ def prefijo_comun(textos):
     return p
 
 
+def columnas_del_esquema():
+    """Columnas de cada tabla, en orden, leídas de los CREATE TABLE de sql/*.sql: la única definición del modelo."""
+    tablas = {}
+    for ruta in sorted((RAIZ / 'sql').glob('0*.sql')) + [RAIZ / 'sql' / '10_incapacidad.sql']:
+        actual = None
+        for linea in ruta.read_text(encoding='utf-8').splitlines():
+            m = re.match(r'CREATE TABLE (\w+) \(', linea)
+            if m:
+                actual = tablas.setdefault(m.group(1), [])
+            elif actual is not None and linea.startswith(');'):
+                actual = None
+            elif actual is not None:
+                c = re.match(r'    ([a-z_0-9]+)\s+[A-Z]', linea)
+                if c:
+                    actual.append(c.group(1))
+    return tablas
+
+
+def sin_acentos(texto):
+    return ''.join(c for c in unicodedata.normalize('NFD', texto.lower()) if unicodedata.category(c) != 'Mn')
+
+
 def numero(texto):
     return float(texto)
 
 
 # ------------------------------------------------------------------------------------------------ depuración
 class Depuracion:
-    def __init__(self, datos):
+    def __init__(self, datos, precedencia=(), origen=None):
         self.d = datos
+        self.origen = origen or {}
         self.bitacora, self.observaciones = [], []
-        self.apartados = {'patron': [], 'registro_patronal': [], 'afiliacion': []}
+        self.apartados = {'patron': [], 'registro_patronal': [], 'afiliacion': [], 'direccion': []}
         comp = lambda n, enc: leer_csv(COMPLEMENTOS / f'{n}.csv', enc)
-        self.modalidades = {m['clave']: m for m in comp('modalidad', SALIDAS['reglas/modalidad'])}
-        self.grupos = sorted(comp('registro_grupo', SALIDAS['reglas/registro_grupo']), key=lambda g: int(g['orden']))
+        for p in precedencia:
+            self.cambio('fuentes', p['clave'], 'archivo', p['descartado'], p['ganador'],
+                        'precedencia_parte_mayor: el archivo de la parte de número mayor sustituye al de la menor')
+        # La 34 (personas trabajadoras del hogar) no se confirma: ni la LSS ni el RACERF traen su número (§ docs/catalogos.md)
+        self.modalidades = {m['clave']: m for m in self.d['modalidad_regla'] if m['clave'] not in MODALIDAD_SIN_CONFIRMAR}
+        for clave in MODALIDAD_SIN_CONFIRMAR:
+            self.cambio('reglas/modalidad', clave, '(fila)', 'regla', 'apartada', 'modalidad_34_sin_confirmar')
+        self.grupos = []
+        for g in sorted(self.d['registro_grupo'], key=lambda g: int(g['orden'])):
+            g = dict(g)
+            mods = g['modalidades'].split(';')
+            quedan = [m for m in mods if m not in MODALIDAD_SIN_CONFIRMAR]
+            if quedan != mods:
+                self.cambio('reglas/registro_grupo', g['grupo'], 'modalidades', g['modalidades'], ';'.join(quedan),
+                            'modalidad_34_sin_confirmar')
+                g['modalidades'] = ';'.join(quedan)
+            self.grupos.append(g)
         self.parametros = comp('parametros', SALIDAS['reglas/parametros'])
         self.param = {p['nombre']: int(p['valor']) for p in self.parametros}
         self.renapo = comp('estado_renapo', 'clave,nombre,clave_renapo')
@@ -332,12 +489,210 @@ class Depuracion:
         for r in self.codigo_postal:
             self.cps_de[r['municipio_clave']].append(r['codigo_postal'])
         self.municipios_por_nombre = defaultdict(list)
+        self.municipios_sin_acentos = defaultdict(list)
         for m in self.municipio:
             self.municipios_por_nombre[(m['estado_clave'], m['nombre'])].append(m['clave'])
+            if m['nombre'] not in self.municipios_sin_acentos[(m['estado_clave'], sin_acentos(m['nombre']))]:
+                self.municipios_sin_acentos[(m['estado_clave'], sin_acentos(m['nombre']))].append(m['nombre'])
 
     # -------------------------------------------------------------------------------------------- organización
     def organizacion(self):
-        self.area_medica = sorted(self.d['area_medica'], key=lambda r: int(r['area_medica_id']))
+        ordena = lambda filas, c: sorted(filas, key=lambda r: int(r[c]))
+        self.area_medica = ordena(self.d['area_medica'], 'area_medica_id')
+        self.organo = [dict(o) for o in ordena(self.d['organo_desconcentrado'], 'organo_id')]
+        for o in self.organo:
+            if o['tipo'] == 'UMAE' and o['estado']:
+                self.cambio('organo_desconcentrado', o['organo_id'], 'estado', o['estado'], '',
+                            'estado_solo_del_ooad: el modelo guarda el estado solo en el OOAD (ck_organo_desconcentrado_estado); '
+                            'el de la UMAE está en el de su unidad médica')
+                o['estado'] = ''
+        self.subdelegacion = ordena(self.d['subdelegacion'], 'subdelegacion_id')
+        self.tipo_unidad = sorted(self.d['tipo_unidad_medica'], key=lambda r: r['clave'])
+        self.unidad_medica = ordena(self.d['unidad_medica'], 'unidad_medica_id')
+        self.area_unidad = ordena(self.d['area_unidad'], 'area_unidad_id')
+        self.sub_ids = {s['subdelegacion_id'] for s in self.subdelegacion}
+        self.amc_en_umf()
+
+    def amc_en_umf(self):
+        """Criterio del equipo para area_unidad (docs/catalogos.md, «Atención Médica Continua en las UMF»). El laboratorio
+        clínico se queda exactamente en las UMF que lo traen. La Atención Médica Continua pasa a un número fijo de UMF
+        (parámetro umf_con_amc), elegidas en este orden: (a) las que ya la tienen, (b) las que tienen laboratorio, (c) las
+        de mayor capacidad (más áreas; a igual capacidad, la de menor unidad_medica_id) hasta el número fijo y (d) la de
+        mayor capacidad de cada OOAD que siga sin ninguna. Las filas nuevas van después del último id."""
+        total = self.param['umf_con_amc']
+        id_amc = next(a['area_medica_id'] for a in self.area_medica if a['nombre'] == 'Atención Médica Continua')
+        id_lab = next(a['area_medica_id'] for a in self.area_medica if a['nombre'] == 'Laboratorio Clínico')
+        areas = defaultdict(set)
+        for r in self.area_unidad:
+            areas[r['unidad_medica_id']].add(r['area_medica_id'])
+        umf = sorted((u['unidad_medica_id'] for u in self.unidad_medica if u['tipo_unidad_medica_clave'] == 'UMF'), key=int)
+        organo = {u['unidad_medica_id']: u['organo_id'] for u in self.unidad_medica}
+        capacidad = {u: len(areas[u]) for u in umf}          # antes de agregar la AMC
+        orden = [u for u in umf if id_amc in areas[u]]                                        # (a)
+        regla = {u: 'a' for u in orden}
+        for u in umf:                                                                          # (b)
+            if id_lab in areas[u] and u not in regla:
+                regla[u] = 'b'
+                orden.append(u)
+        nuevas_b = len(orden)
+        for u in sorted((u for u in umf if u not in regla), key=lambda u: (-capacidad[u], int(u))):    # (c)
+            if len(orden) >= total:
+                break
+            regla[u] = 'c'
+            orden.append(u)
+        corte = min(capacidad[u] for u in orden if regla[u] == 'c')
+        empate = [u for u in umf if u not in regla and capacidad[u] == corte]
+        if empate:
+            self.observar('amc_empate_de_capacidad', 'area_unidad', corte,
+                          f'el corte del orden por capacidad cae dentro de las {len(empate) + sum(regla[u] == "c" and capacidad[u] == corte for u in orden)} '
+                          f'UMF de {corte} áreas: se desempata por la de menor unidad_medica_id')
+        for o in sorted({organo[u] for u in umf}, key=int):                                     # (d)
+            if not any(organo[u] == o for u in orden):
+                u = min((u for u in umf if organo[u] == o), key=lambda u: (-capacidad[u], int(u)))
+                regla[u] = 'd'
+                orden.append(u)
+        piso = Counter(r['piso_ala'] for r in self.area_unidad if r['area_medica_id'] == id_amc
+                       and r['unidad_medica_id'] in set(umf)).most_common(1)[0][0]
+        texto = {'b': 'amc_b_con_laboratorio: UMF con laboratorio clínico; atiende también la consulta aguda de fin de semana',
+                 'c': f'amc_c_mayor_capacidad: UMF de mayor capacidad (más áreas) hasta completar {total} UMF con AMC',
+                 'd': 'amc_d_ooad_sin_amc: cada OOAD tiene al menos una UMF con AMC'}
+        nuevo_id = max(int(r['area_unidad_id']) for r in self.area_unidad)
+        for u in orden:
+            if regla[u] == 'a':
+                continue
+            nuevo_id += 1
+            fila = dict(area_unidad_id=str(nuevo_id), unidad_medica_id=u, area_medica_id=id_amc, piso_ala=piso, estatus='activa')
+            self.area_unidad.append(fila)
+            self.cambio('area_unidad', fila['area_unidad_id'], '(fila)', '', f'unidad {u}, área {id_amc}', texto[regla[u]])
+        resumen = Counter(regla.values())
+        self.observar('amc_en_umf', 'area_unidad', '*',
+                      f'{len(umf)} UMF; AMC en {len(orden)} (a: {resumen["a"]} que ya la tenían, b: {resumen["b"]} con laboratorio, '
+                      f'c: {resumen["c"]} por capacidad, d: {resumen["d"]} por OOAD); laboratorio en {sum(id_lab in areas[u] for u in umf)}')
+        ooad_estado = {o['organo_id']: o['estado'] for o in self.organo if o['tipo'] == 'OOAD'}
+        sin_lab = sorted(ooad_estado[o] for o in ooad_estado
+                         if any(organo[u] == o for u in umf) and not any(organo[u] == o and id_lab in areas[u] for u in umf))
+        for estado in sin_lab:
+            self.observar('ooad_sin_laboratorio_en_umf', 'area_unidad', estado,
+                          f'ninguna UMF de {estado} tiene laboratorio clínico: sus estudios se hacen en un hospital de su OOAD (criterio del equipo)')
+
+    # -------------------------------------------------------------------------------------------- laboratorio
+    def laboratorio(self):
+        categoria = {a['area_medica_id']: a['categoria'] for a in self.area_medica}
+        self.estudio = []
+        for e in sorted(self.d['estudio'], key=lambda r: int(r['estudio_id'])):
+            tipo = categoria.get(e['area_medica_id'])
+            if tipo not in ('laboratorio', 'gabinete'):
+                raise SystemExit(f'✗ estudio «{e["nombre"]}»: su área {e["area_medica_id"]} no es de laboratorio ni de gabinete')
+            self.estudio.append(dict(estudio_id=e['estudio_id'], tipo=tipo, nombre=e['nombre'], preparacion=e['preparacion']))
+        self.cambio('estudio', '*', 'tipo', 'area_medica_id', 'tipo',
+                    'tipo_de_la_categoria_del_area: el modelo guarda el tipo del estudio (laboratorio o gabinete), que es la categoría de su área')
+        self.parametro = sorted(self.d['parametro'], key=lambda r: int(r['parametro_id']))
+        self.detalle_estudio = sorted(self.d['detalle_estudio'], key=lambda r: int(r['detalle_estudio_id']))
+        self.metodos = self.d['metodos']
+        self.resultados = self.d['resultados']
+        self.calendario = self.d['calendario_laboral']
+        self.festivos = self.d['dias_festivos']
+
+    # -------------------------------------------------------------------------------------------- medicamento
+    def medicamentos(self):
+        """Presentaciones de medicamento_clave_final.csv (y las que agrega complementos/medicamentos_nuevos.csv) con las tres
+        columnas del modelo, que salen de la fila propia de cada presentación en datos/reglas/medicamentos.csv."""
+        reglas = [x for x in leer_csv(RAIZ / 'datos' / 'reglas' / 'medicamentos.csv') if x['dosis_maxima_dia']]
+        filas = [dict(medicamento_id=m['medicamento_id'], nombre=m['nombre'], presentacion=m['presentacion'],
+                      via_administracion=m['via_administracion'], clave=m['clave_cbm_final'],
+                      riesgo_cbm=m['riesgo_embarazo_cbm']) for m in self.d['medicamento_clave']]
+        siguiente = max(int(f['medicamento_id']) for f in filas)
+        nuevos = leer_csv(COMPLEMENTOS / 'medicamentos_nuevos.csv', 'nombre,presentacion,via_administracion,clave_cnis,fuente')
+        for n in nuevos:
+            siguiente += 1
+            filas.append(dict(medicamento_id=str(siguiente), nombre=n['nombre'], presentacion=n['presentacion'],
+                              via_administracion=n['via_administracion'], clave=n['clave_cnis'], riesgo_cbm=''))
+            self.cambio('medicamento', str(siguiente), '(fila)', '', f'{n["nombre"]} {n["presentacion"]}',
+                        f'medicamento_nuevo_nivel_a: lo piden los diagnósticos del catálogo; {n["fuente"]}')
+        self.medicamento, usadas = [], Counter()
+        for f in filas:
+            nombre, pres = f['nombre'].lower(), f['presentacion'].lower()
+            propias = [x for x in reglas if re.search(x['patron'], nombre) and (not x['presentacion'] or re.search(x['presentacion'], pres))]
+            if len(propias) != 1:
+                raise SystemExit(f"✗ el medicamento «{f['nombre']} {f['presentacion']}» tiene {len(propias)} filas con su posología "
+                                 'en datos/reglas/medicamentos.csv (debe tener exactamente una)')
+            r = propias[0]
+            usadas[id(r)] += 1
+            if not r['fuente']:
+                raise SystemExit(f"✗ la posología de «{f['nombre']} {f['presentacion']}» no tiene fuente")
+            self.medicamento.append(dict(medicamento_id=f['medicamento_id'], nombre=f['nombre'], presentacion=f['presentacion'],
+                                         via_administracion=f['via_administracion'], dosis_maxima_dia=r['dosis_maxima_dia'],
+                                         uso=r['uso'], riesgo_embarazo=r['riesgo_embarazo']))
+            if f['riesgo_cbm'] in 'ABCDX' and f['riesgo_cbm'] and f['riesgo_cbm'] != r['riesgo_embarazo']:
+                self.observar('riesgo_distinto_cbm', 'medicamento', f['medicamento_id'],
+                              f'{f["nombre"]} {f["presentacion"]}: {r["riesgo_embarazo"]} en datos/reglas/medicamentos.csv ({r["fuente"]}) y '
+                              f'{f["riesgo_cbm"]} en el CBM 2019; confirmar con Edy')
+        self.cambio('medicamento', '*', 'dosis_maxima_dia,uso,riesgo_embarazo', '', 'de datos/reglas/medicamentos.csv',
+                    'posologia_de_la_presentacion: las tres columnas nuevas salen de la fila propia de cada presentación')
+        sin_medicamento = [x['patron'] for x in reglas if not usadas[id(x)]]
+        if sin_medicamento:
+            self.observar('posologia_sin_presentacion', 'datos/reglas/medicamentos.csv', '*',
+                          f'{len(sin_medicamento)} filas de posología no corresponden a ninguna presentación del catálogo: '
+                          f'{"; ".join(sin_medicamento[:8])}{"…" if len(sin_medicamento) > 8 else ""}')
+
+    # -------------------------------------------------------------------------------------------- catálogos de apoyo
+    def apoyo(self):
+        self.especialidad = sorted(self.d['especialidad'], key=lambda r: int(r['especialidad_id']))
+        self.modalidad = []
+        for m in self.d['modalidad']:
+            if m['clave'] in MODALIDAD_SIN_CONFIRMAR:
+                self.cambio('modalidad', m['clave'], '(fila)', 'cargada', 'apartada', 'modalidad_34_sin_confirmar')
+                continue
+            self.modalidad.append(m)
+        self.diagnostico = sorted(self.d['diagnostico'], key=lambda r: int(r['diagnostico_id']))
+        self.sintoma = sorted(self.d['sintoma'], key=lambda r: int(r['sintoma_id']))
+        self.direcciones()
+
+    def direcciones(self):
+        """Domicilios del v18: estado con el nombre del INEGI, municipio y código postal de un mismo lugar (como los patrones)."""
+        self.direccion = []
+        for r in sorted(self.d['direcciones'], key=lambda r: int(r['direccion_id'])):
+            r = dict(r)
+            llave = r['direccion_id']
+            if r['estado'] not in self.clave_estado:
+                if r['estado'] not in ALIAS_ESTADO:
+                    self.apartar_direccion(r, f'estado desconocido «{r["estado"]}»')
+                    continue
+                self.cambio('direccion', llave, 'estado', r['estado'], ALIAS_ESTADO[r['estado']], 'estado_nombre_inegi')
+                r['estado'] = ALIAS_ESTADO[r['estado']]
+            clave_estado = self.clave_estado[r['estado']]
+            claves = self.municipios_por_nombre.get((clave_estado, r['municipio']))
+            cp_mun = self.cp_municipio.get(r['codigo_postal'])
+            if not claves:                     # el v18 escribió muchos nombres sin acentos: se busca el del INEGI que se escribe igual
+                parecidos = self.municipios_sin_acentos.get((clave_estado, sin_acentos(r['municipio'])))
+                if parecidos and len(parecidos) == 1:
+                    nombre = parecidos[0]
+                    self.cambio('direccion', llave, 'municipio', r['municipio'], nombre, 'municipio_nombre_inegi: el mismo nombre con la ortografía del INEGI')
+                    r['municipio'] = nombre
+                    claves = self.municipios_por_nombre[(clave_estado, nombre)]
+            if not claves:
+                if cp_mun and cp_mun.startswith(clave_estado):
+                    nombre = next(m['nombre'] for m in self.municipio if m['clave'] == cp_mun)
+                    self.cambio('direccion', llave, 'municipio', r['municipio'], nombre, 'municipio_del_cp: el municipio no existe en el estado; se usa el del código postal')
+                    r['municipio'] = nombre
+                    claves = [cp_mun]
+                else:
+                    self.apartar_direccion(r, f'municipio «{r["municipio"]}» inexistente en {r["estado"]} y código postal que no lo aclara')
+                    continue
+            if cp_mun not in claves:
+                if len(claves) > 1 or not self.cps_de[claves[0]]:
+                    self.apartar_direccion(r, 'municipio homónimo o sin códigos postales y CP que no lo aclara')
+                    continue
+                nuevo = min(self.cps_de[claves[0]], key=lambda c: (abs(int(c) - int(r['codigo_postal'])), c))
+                regla = 'cp_inexistente' if r['codigo_postal'] not in self.cp_municipio else 'cp_de_otro_municipio'
+                self.cambio('direccion', llave, 'codigo_postal', r['codigo_postal'], nuevo, regla)
+                r['codigo_postal'] = nuevo
+            self.direccion.append(r)
+
+    def apartar_direccion(self, fila, motivo):
+        original = next(x for x in self.d['direcciones'] if x['direccion_id'] == fila['direccion_id'])
+        self.apartados['direccion'].append({'motivo': motivo, **original})
+        self.cambio('direccion', fila['direccion_id'], '(fila)', 'cargada', 'apartada', motivo)
 
     # -------------------------------------------------------------------------------------------- patrones y registros
     def patrones(self):
@@ -371,8 +726,18 @@ class Depuracion:
                 self.cambio('patron', llave, 'rfc', antes, p['rfc'], 'rfc_digito_verificador')
             self.patron.append(p)
 
+    def subdelegacion_del_estado(self, registro, patron):
+        """Una subdelegación que el v18 traía y el catálogo oficial no: si el patrón es del mismo estado y ese estado tiene
+        una sola subdelegación, el registro pasa a ella; si no, no hay criterio y se aparta."""
+        if SUBDELEGACION_SIN_FUENTE.get(registro['subdelegacion_id']) != patron['estado']:
+            return None
+        ooad = [o['organo_id'] for o in self.organo if o['tipo'] == 'OOAD' and o['estado'] == patron['estado']]
+        subs = [x['subdelegacion_id'] for x in self.subdelegacion if x['ooad_id'] in ooad]
+        return subs[0] if len(subs) == 1 else None
+
     def registros(self):
         por_patron = {p['patron_id']: p for p in self.patron}
+        racerf = {f['fraccion']: f['clase'] for f in self.d['racerf']}
         self.registro = []
         for r in sorted(self.d['registro_patronal'], key=lambda r: int(r['registro_patronal_id'])):
             r = dict(r)
@@ -380,6 +745,26 @@ class Depuracion:
             if re.fullmatch(r'\d{1,2}', r['fraccion']):
                 antes, r['fraccion'] = r['fraccion'], r['fraccion'].zfill(3)
                 self.cambio('registro_patronal', llave, 'fraccion', antes, r['fraccion'], 'fraccion_tres_digitos')
+            if r['subdelegacion_id'] not in self.sub_ids:
+                nueva = self.subdelegacion_del_estado(r, por_patron[r['patron_id']])
+                if not nueva:
+                    original = next(x for x in self.d['registro_patronal'] if x['registro_patronal_id'] == llave)
+                    self.apartar('registro_patronal', original, f'subdelegación {r["subdelegacion_id"]} inexistente (no está entre las '
+                                 f'133 del IMSS) y el patrón no es de {SUBDELEGACION_SIN_FUENTE.get(r["subdelegacion_id"], "su estado")}', llave)
+                    continue
+                self.cambio('registro_patronal', llave, 'subdelegacion_id', r['subdelegacion_id'], nueva,
+                            'subdelegacion_sin_fuente_a_la_del_estado: la subdelegación no está entre las 133 del IMSS (Informe de '
+                            'Gestión 2018-2024); se usa la única de su estado')
+                r['subdelegacion_id'] = nueva
+            if r['fraccion'] not in racerf:
+                original = next(x for x in self.d['registro_patronal'] if x['registro_patronal_id'] == llave)
+                self.apartar('registro_patronal', original, f'fracción {r["fraccion"]} que no está en el catálogo de actividades del '
+                             'RACERF (art. 196)', llave)
+                continue
+            if racerf[r['fraccion']] != r['clase']:
+                self.cambio('registro_patronal', llave, 'clase', r['clase'], racerf[r['fraccion']],
+                            f'clase_del_racerf: la fracción {r["fraccion"]} es de clase {racerf[r["fraccion"]]} en el art. 196')
+                r['clase'] = racerf[r['fraccion']]
             mod = modalidad_del_registro(r['numero_registro'])
             g = grupo_patron(por_patron[r['patron_id']], self.grupos)
             if mod not in g['modalidades'].split(';'):
@@ -396,18 +781,18 @@ class Depuracion:
             else:
                 original = next(x for x in self.d['patron'] if x['patron_id'] == p['patron_id'])
                 self.apartar('patron', original, 'patrón sin registro patronal: no puede tener afiliaciones hasta que se '
-                             'le dé de alta uno (requiere el catálogo de subdelegaciones)', p['patron_id'])
+                             'le dé de alta uno', p['patron_id'])
         # las correcciones de un patrón apartado no aplican: se quitan de la bitácora
         apartados = {p['patron_id'] for p in self.apartados['patron']}
         self.bitacora = [b for b in self.bitacora if not (b['archivo'] == 'patron' and b['llave'] in apartados and b['columna'] != '(fila)')]
         self.patron = quedan
-        clase = defaultdict(set)
-        for r in self.registro:
-            clase[r['fraccion']].add(r['clase'])
-        for f, cs in clase.items():
-            if len(cs) > 1:
-                raise SystemExit(f'✗ La fracción {f} aparece con varias clases de riesgo: {sorted(cs)}')
-        self.fraccion = [dict(fraccion=f, clase=next(iter(c))) for f, c in sorted(clase.items())]
+        for p in self.d['pendiente_34_patron']:
+            self.apartados['patron'].append({'motivo': 'modalidad 34 sin confirmar: ' + MODALIDAD_SIN_CONFIRMAR['34'], **p})
+            self.cambio('patron', p['patron_id'], '(fila)', 'cargada', 'apartada', 'modalidad_34_sin_confirmar')
+        for r in self.d['pendiente_34_registro']:
+            self.apartados['registro_patronal'].append({'motivo': 'modalidad 34 sin confirmar: ' + MODALIDAD_SIN_CONFIRMAR['34'], **r})
+            self.cambio('registro_patronal', r['registro_patronal_id'], '(fila)', 'cargada', 'apartada', 'modalidad_34_sin_confirmar')
+        self.fraccion = [dict(fraccion=f, clase=c) for f, c in sorted(racerf.items())]
 
     # -------------------------------------------------------------------------------------------- afiliaciones
     def afiliaciones(self):
@@ -567,6 +952,9 @@ class Depuracion:
                 for div, frs in sorted(divisiones.items()):
                     act = prefijo_comun(sorted(frs))
                     nueva(p, '', act, f'puesto_restituido: de la actividad {act} (fracciones {", ".join(sorted(frs))})')
+        for r in [x for x in reglas if x['modalidad'] in MODALIDAD_SIN_CONFIRMAR]:
+            self.cambio('puesto', f'{r["puesto"]}|{r["modalidad"]}', '(fila)', 'cargado', 'apartado', 'modalidad_34_sin_confirmar')
+        reglas = [x for x in reglas if x['modalidad'] not in MODALIDAD_SIN_CONFIRMAR]
         self.puesto = sorted(reglas, key=lambda r: (r['modalidad'], r['actividad'], r['puesto'], r['origen']))
 
     # -------------------------------------------------------------------------------------------- clínica
@@ -670,29 +1058,41 @@ class Depuracion:
     def tablas(self):
         return {
             'geografia/estado': self.estado, 'geografia/municipio': self.municipio,
-            'geografia/codigo_postal': self.codigo_postal, 'organizacion/area_medica': self.area_medica,
+            'geografia/codigo_postal': self.codigo_postal, 'geografia/direccion': self.direccion,
+            'organizacion/area_medica': self.area_medica, 'organizacion/organo_desconcentrado': self.organo,
+            'organizacion/subdelegacion': self.subdelegacion, 'organizacion/tipo_unidad_medica': self.tipo_unidad,
+            'organizacion/unidad_medica': self.unidad_medica, 'organizacion/area_unidad': self.area_unidad,
             'afiliacion/patron': self.patron, 'afiliacion/registro_patronal': self.registro,
             'afiliacion/fraccion': self.fraccion, 'afiliacion/afiliacion': self.afiliacion,
             'afiliacion/ocupacion_sinco': self.ocupacion, 'afiliacion/puesto': self.puesto,
+            'afiliacion/modalidad': self.modalidad,
+            'laboratorio/estudio': self.estudio, 'laboratorio/parametro': self.parametro,
+            'laboratorio/detalle_estudio': self.detalle_estudio,
+            'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento,
+            'clinica/diagnostico': self.diagnostico, 'clinica/sintoma': self.sintoma,
             'clinica/triage_color': self.colores, 'clinica/triage_signo': self.triage_signo,
             'clinica/triage_gravedad': self.triage_gravedad, 'clinica/signos_normales_menores': self.signos_normales,
             'clinica/crecimiento': self.crecimiento, 'clinica/imc_menores': self.imc_menores,
             'clinica/obesidad': self.obesidad,
             'reglas/modalidad': list(self.modalidades.values()), 'reglas/registro_grupo': self.grupos,
-            'reglas/parametros': self.parametros,
+            'reglas/parametros': self.parametros, 'reglas/metodos': self.metodos, 'reglas/resultados': self.resultados,
+            'reglas/calendario_laboral': self.calendario, 'reglas/dias_festivos': self.festivos,
             'apartados/patron': self.apartados['patron'], 'apartados/registro_patronal': self.apartados['registro_patronal'],
-            'apartados/afiliacion': self.apartados['afiliacion'],
+            'apartados/afiliacion': self.apartados['afiliacion'], 'apartados/direccion': self.apartados['direccion'],
             'bitacora': self.bitacora, 'observaciones': self.observaciones,
         }
 
     def correr(self):
         self.geografia()
         self.organizacion()
+        self.laboratorio()
         self.patrones()
         self.registros()
         self.afiliaciones()
         self.puestos()
         self.clinica()
+        self.apoyo()
+        self.medicamentos()
         self.revisar()
         return self.tablas()
 
@@ -728,9 +1128,234 @@ class Validacion:
     def correr(self):
         self.geografia()
         self.organizacion()
+        self.unidades()
+        self.laboratorio()
+        self.medicamento()
+        self.apoyo()
         self.afiliacion()
         self.clinica()
+        self.manifiesto()
         return self.errores
+
+    # ---------------------------------------------------------------------------------------- unidades médicas
+    def unidades(self):
+        t = self.t
+        org = self.llave('organizacion/organo_desconcentrado', 'organo_id')
+        self.formato('organizacion/organo_desconcentrado', 'organo_id', r'[1-9]\d*', 'organo_id')
+        self.requeridos('organizacion/organo_desconcentrado', 'tipo,nombre', 'organo_id')
+        for k, n in Counter(r['nombre'] for r in t['organizacion/organo_desconcentrado']).items():
+            if n > 1:
+                self.error('organizacion/organo_desconcentrado', k, 'nombre repetido')
+        for o in org.values():
+            if o['tipo'] not in ('OOAD', 'UMAE'):
+                self.error('organizacion/organo_desconcentrado', o['organo_id'], f'tipo «{o["tipo"]}» fuera del CHECK')
+            if (o['tipo'] == 'OOAD') != bool(o['estado']):
+                self.error('organizacion/organo_desconcentrado', o['organo_id'], 'solo el OOAD lleva estado')
+            if o['tipo'] == 'UMAE' and not o['especialidad_principal']:
+                self.error('organizacion/organo_desconcentrado', o['organo_id'], 'una UMAE lleva especialidad_principal')
+            if o['tipo'] == 'OOAD' and o['estado'] not in {e['nombre'] for e in t['geografia/estado']}:
+                self.error('organizacion/organo_desconcentrado', o['organo_id'], f'estado «{o["estado"]}» no es del INEGI')
+            if o['telefono'] and not re.fullmatch(r'\d{10}', o['telefono']):
+                self.error('organizacion/organo_desconcentrado', o['organo_id'], 'teléfono sin 10 dígitos')
+        sub = self.llave('organizacion/subdelegacion', 'subdelegacion_id')
+        for s in sub.values():
+            if s['ooad_id'] not in org or org[s['ooad_id']]['tipo'] != 'OOAD':
+                self.error('organizacion/subdelegacion', s['subdelegacion_id'], f'ooad_id {s["ooad_id"]} no es un OOAD')
+            if s['telefono'] and not re.fullmatch(r'\d{10}', s['telefono']):
+                self.error('organizacion/subdelegacion', s['subdelegacion_id'], 'teléfono sin 10 dígitos')
+        tipo = self.llave('organizacion/tipo_unidad_medica', 'clave')
+        for r in tipo.values():
+            if r['nivel_atencion'] not in ('1', '2', '3'):
+                self.error('organizacion/tipo_unidad_medica', r['clave'], 'nivel_atencion fuera de 1, 2 y 3')
+        uni = self.llave('organizacion/unidad_medica', 'unidad_medica_id')
+        for k, n in Counter(r['numero_unidad'] for r in t['organizacion/unidad_medica']).items():
+            if n > 1:
+                self.error('organizacion/unidad_medica', k, 'numero_unidad repetido')
+        usados = set()
+        for u in uni.values():
+            usados.add(u['tipo_unidad_medica_clave'])
+            if u['tipo_unidad_medica_clave'] not in tipo:
+                self.error('organizacion/unidad_medica', u['unidad_medica_id'], f'tipo {u["tipo_unidad_medica_clave"]} inexistente')
+            if u['organo_id'] not in org:
+                self.error('organizacion/unidad_medica', u['unidad_medica_id'], f'órgano {u["organo_id"]} inexistente')
+            if not re.fullmatch(r'\d{5}', u['codigo_postal']):
+                self.error('organizacion/unidad_medica', u['unidad_medica_id'], 'código postal sin 5 dígitos')
+            if u['hora_apertura'] and u['hora_cierre'] and u['hora_cierre'] <= u['hora_apertura']:
+                self.error('organizacion/unidad_medica', u['unidad_medica_id'], 'cierra a la hora en que abre o antes')
+            if u['telefono'] and not re.fullmatch(r'\d{10}', u['telefono']):
+                self.error('organizacion/unidad_medica', u['unidad_medica_id'], 'teléfono sin 10 dígitos')
+            if u['estado'] not in self.est_nombres:
+                self.error('organizacion/unidad_medica', u['unidad_medica_id'], f'estado «{u["estado"]}» no es del INEGI')
+        for c in set(tipo) - usados:
+            self.error('organizacion/tipo_unidad_medica', c, 'tipo sin ninguna unidad')
+        areas = {a['area_medica_id']: a for a in t['organizacion/area_medica']}
+        vistos = set()
+        for r in self.llave('organizacion/area_unidad', 'area_unidad_id').values():
+            if r['unidad_medica_id'] not in uni:
+                self.error('organizacion/area_unidad', r['area_unidad_id'], f'unidad {r["unidad_medica_id"]} inexistente')
+            if r['area_medica_id'] not in areas:
+                self.error('organizacion/area_unidad', r['area_unidad_id'], f'área {r["area_medica_id"]} inexistente')
+            if r['estatus'] not in ('activa', 'inactiva', 'en_remodelacion'):
+                self.error('organizacion/area_unidad', r['area_unidad_id'], f'estatus «{r["estatus"]}» fuera del CHECK')
+            llave = (r['unidad_medica_id'], r['area_medica_id'], r['piso_ala'])
+            if llave in vistos:
+                self.error('organizacion/area_unidad', r['area_unidad_id'], 'unidad, área y piso repetidos')
+            vistos.add(llave)
+        # Criterio del equipo: ninguna UMF tiene camas, y la AMC está en el número fijo de UMF que dice el parámetro
+        amc = next((a['area_medica_id'] for a in areas.values() if a['nombre'] == 'Atención Médica Continua'), None)
+        lab = next((a['area_medica_id'] for a in areas.values() if a['nombre'] == 'Laboratorio Clínico'), None)
+        por_unidad = defaultdict(set)
+        for r in t['organizacion/area_unidad']:
+            por_unidad[r['unidad_medica_id']].add(r['area_medica_id'])
+        umf = [u for u in uni.values() if u['tipo_unidad_medica_clave'] == 'UMF']
+        for u in umf:
+            if any(areas[a]['admite_camas'] == 'true' for a in por_unidad[u['unidad_medica_id']] if a in areas):
+                self.error('organizacion/area_unidad', u['unidad_medica_id'], 'una UMF con un área que admite camas')
+            if lab in por_unidad[u['unidad_medica_id']] and amc not in por_unidad[u['unidad_medica_id']]:
+                self.error('organizacion/area_unidad', u['unidad_medica_id'], 'UMF con laboratorio y sin Atención Médica Continua')
+        con_amc = [u for u in umf if amc in por_unidad[u['unidad_medica_id']]]
+        parametros = {p['nombre']: p['valor'] for p in t['reglas/parametros']}
+        if len(con_amc) < int(parametros['umf_con_amc']):
+            self.error('organizacion/area_unidad', '*', f'{len(con_amc)} UMF con AMC; el parámetro umf_con_amc pide {parametros["umf_con_amc"]}')
+        ooad_con_umf = {u['organo_id'] for u in umf}
+        for o in ooad_con_umf - {u['organo_id'] for u in con_amc}:
+            self.error('organizacion/area_unidad', o, f'el OOAD {org[o]["nombre"]} tiene UMF y ninguna con AMC')
+
+    # ---------------------------------------------------------------------------------------- laboratorio
+    def laboratorio(self):
+        t = self.t
+        est = self.llave('laboratorio/estudio', 'estudio_id')
+        par = self.llave('laboratorio/parametro', 'parametro_id')
+        det = self.llave('laboratorio/detalle_estudio', 'detalle_estudio_id')
+        for k, n in Counter(r['nombre'] for r in t['laboratorio/estudio']).items():
+            if n > 1:
+                self.error('laboratorio/estudio', k, 'nombre repetido')
+        for e in est.values():
+            if e['tipo'] not in ('laboratorio', 'gabinete'):
+                self.error('laboratorio/estudio', e['estudio_id'], f'tipo «{e["tipo"]}» fuera del CHECK')
+        vistos = defaultdict(list)
+        for p in par.values():
+            if p['sexo'] not in ('H', 'M', 'A'):
+                self.error('laboratorio/parametro', p['parametro_id'], f'sexo «{p["sexo"]}» fuera del CHECK')
+            lo, hi = int(p['edad_min'] or 0), int(p['edad_max']) if p['edad_max'] else 999
+            if hi < lo:
+                self.error('laboratorio/parametro', p['parametro_id'], 'edad máxima menor que la mínima')
+            if p['valor_ref_min'] and p['valor_ref_max'] and numero(p['valor_ref_min']) > numero(p['valor_ref_max']):
+                self.error('laboratorio/parametro', p['parametro_id'], 'valor de referencia mínimo mayor que el máximo')
+            for q_lo, q_hi, q_sexo in vistos[p['nombre']]:
+                if (p['sexo'] == q_sexo or 'A' in (p['sexo'], q_sexo)) and lo <= q_hi and q_lo <= hi:
+                    self.error('laboratorio/parametro', p['parametro_id'], f'rango traslapado de {p["nombre"]}')
+            vistos[p['nombre']].append((lo, hi, p['sexo']))
+        pares = Counter()
+        for d in det.values():
+            if d['estudio_id'] not in est:
+                self.error('laboratorio/detalle_estudio', d['detalle_estudio_id'], f'estudio {d["estudio_id"]} inexistente')
+            if d['parametro_id'] not in par:
+                self.error('laboratorio/detalle_estudio', d['detalle_estudio_id'], f'parámetro {d["parametro_id"]} inexistente')
+            pares[(d['estudio_id'], d['parametro_id'])] += 1
+        for k, n in pares.items():
+            if n > 1:
+                self.error('laboratorio/detalle_estudio', '|'.join(k), 'estudio y parámetro repetidos')
+        nombres = {e['nombre'] for e in est.values()}
+        con_metodo = set()
+        for m in t['reglas/metodos']:
+            if m['estudio'] not in nombres:
+                self.error('reglas/metodos', m['estudio'], 'estudio que no está en el catálogo')
+            con_metodo.add(m['estudio'])
+        for e in est.values():
+            if e['tipo'] == 'laboratorio' and e['nombre'] not in con_metodo:
+                self.error('reglas/metodos', e['nombre'], 'estudio de laboratorio sin método')
+        # calendario: fechas seguidas, día de la semana de cada fecha y días hábiles
+        dias = ('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')
+        fechas = [dt.date.fromisoformat(r['fecha']) for r in t['reglas/calendario_laboral']]
+        if any(b != a + dt.timedelta(1) for a, b in zip(fechas, fechas[1:])):
+            self.error('reglas/calendario_laboral', '*', 'las fechas no van de día en día')
+        for r, f in zip(t['reglas/calendario_laboral'], fechas):
+            if r['dia_semana'] != dias[f.weekday()]:
+                self.error('reglas/calendario_laboral', r['fecha'], f'dia_semana «{r["dia_semana"]}» no es el de la fecha')
+            habil = f.weekday() < 5 and r['descanso_obligatorio_lft'] != 'si'
+            if (r['es_dia_habil'] == 'si') != habil:
+                self.error('reglas/calendario_laboral', r['fecha'], 'es_dia_habil no coincide con fin de semana y descanso obligatorio')
+        fechas_cal = {r['fecha'] for r in t['reglas/calendario_laboral']}
+        for r in t['reglas/dias_festivos']:
+            if r['fecha'] not in fechas_cal:
+                self.error('reglas/dias_festivos', r['fecha'], 'fecha fuera del calendario')
+
+    # ---------------------------------------------------------------------------------------- medicamento
+    def medicamento(self):
+        self.llave('clinica/medicamento', 'medicamento_id')
+        for k, n in Counter((r['nombre'], r['presentacion']) for r in self.t['clinica/medicamento']).items():
+            if n > 1:
+                self.error('clinica/medicamento', '|'.join(k), 'nombre y presentación repetidos')
+        self.requeridos('clinica/medicamento', 'nombre,presentacion,via_administracion,dosis_maxima_dia,uso,riesgo_embarazo', 'medicamento_id')
+        vias = ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual')
+        for r in self.t['clinica/medicamento']:
+            if r['via_administracion'] not in vias:
+                self.error('clinica/medicamento', r['medicamento_id'], f'vía «{r["via_administracion"]}» fuera del CHECK')
+            if r['uso'] not in ('ambulatorio', 'urgencias'):
+                self.error('clinica/medicamento', r['medicamento_id'], f'uso «{r["uso"]}» fuera del CHECK')
+            if r['riesgo_embarazo'] not in ('A', 'B', 'C', 'D', 'X'):
+                self.error('clinica/medicamento', r['medicamento_id'], f'riesgo «{r["riesgo_embarazo"]}» fuera del CHECK')
+            for c, n in (('nombre', 120), ('presentacion', 80), ('dosis_maxima_dia', 60)):
+                if len(r[c]) > n:
+                    self.error('clinica/medicamento', r['medicamento_id'], f'{c} de más de {n} caracteres')
+
+    # ---------------------------------------------------------------------------------------- apoyo
+    def apoyo(self):
+        t = self.t
+        self.llave('clinica/especialidad', 'especialidad_id')
+        for k, n in Counter(r['nombre'] for r in t['clinica/especialidad']).items():
+            if n > 1:
+                self.error('clinica/especialidad', k, 'nombre repetido')
+        mod = self.llave('afiliacion/modalidad', 'clave')
+        for r in mod.values():
+            if r['regimen'] not in ('obligatorio', 'voluntario'):
+                self.error('afiliacion/modalidad', r['clave'], f'régimen «{r["regimen"]}»')
+            if r['permite_beneficiarios'] not in ('true', 'false'):
+                self.error('afiliacion/modalidad', r['clave'], 'permite_beneficiarios no es true/false')
+        for r in t['reglas/modalidad']:
+            if r['clave'] not in mod:
+                self.error('reglas/modalidad', r['clave'], 'modalidad que no está en el catálogo de modalidades')
+            if r['registro'] not in mod and r['registro'] != 'PE':
+                self.error('reglas/modalidad', r['clave'], f'registro {r["registro"]} que no es modalidad del catálogo')
+        for g in t['reglas/registro_grupo']:
+            for m in g['modalidades'].split(';'):
+                if m not in mod:
+                    self.error('reglas/registro_grupo', g['grupo'], f'modalidad {m} que no está en el catálogo')
+        self.llave('clinica/diagnostico', 'diagnostico_id')
+        for k, n in Counter((r['clave_cie10'], r['descripcion']) for r in t['clinica/diagnostico']).items():
+            if n > 1:                     # una clave puede tener varias descripciones («… en seguimiento oncológico»)
+                self.error('clinica/diagnostico', '|'.join(k), 'clave y descripción repetidas')
+        self.formato('clinica/diagnostico', 'clave_cie10', r'[A-Z]\d{2}(\.\d{1,2})?', 'diagnostico_id')
+        self.requeridos('clinica/diagnostico', 'descripcion,categoria', 'diagnostico_id')
+        self.llave('clinica/sintoma', 'sintoma_id')
+        self.requeridos('clinica/sintoma', 'descripcion,sistema_organo,gravedad_tipica', 'sintoma_id')
+        self.llave('geografia/direccion', 'direccion_id')
+        for r in t['geografia/direccion']:
+            m = self.cp.get(r['codigo_postal'])
+            if r['estado'] not in self.est_nombres:
+                self.error('geografia/direccion', r['direccion_id'], f'estado «{r["estado"]}» no es del INEGI')
+            elif not m or m['nombre'] != r['municipio'] or self.est[m['estado_clave']]['nombre'] != r['estado']:
+                self.error('geografia/direccion', r['direccion_id'], f'el CP {r["codigo_postal"]} no es de {r["municipio"]}, {r["estado"]}')
+
+    # ---------------------------------------------------------------------------------------- manifiesto
+    def manifiesto(self):
+        esquema = columnas_del_esquema()
+        archivos = {r['archivo']: r for r in self.t['manifiesto']}
+        for nombre in SALIDAS:
+            if nombre != 'manifiesto' and f'{nombre}.csv' not in archivos:
+                self.error('manifiesto', nombre, 'archivo sin fila en el manifiesto')
+        for nombre, tabla in CARGA.items():
+            fila = archivos.get(f'{nombre}.csv')
+            if not fila or fila['uso'] != 'carga' or fila['tabla'] != tabla:
+                self.error('manifiesto', nombre, f'debería ser de carga, tabla {tabla}')
+            if tabla not in esquema:
+                self.error('manifiesto', tabla, 'tabla que no existe en sql/*.sql')
+            elif SALIDAS[nombre].split(',') != esquema[tabla]:
+                self.error('manifiesto', nombre, f'columnas {SALIDAS[nombre]} distintas de las de la tabla {tabla}: {",".join(esquema[tabla])}')
+        for r in self.t['manifiesto']:
+            if r['uso'] == 'carga' and r['archivo'][:-4] not in CARGA:
+                self.error('manifiesto', r['archivo'], 'archivo de carga que no está en CARGA')
 
     def geografia(self):
         est = self.llave('geografia/estado', 'clave')
@@ -754,6 +1379,7 @@ class Validacion:
             if c['municipio_clave'] not in mun:
                 self.error('geografia/codigo_postal', c['codigo_postal'], f'municipio {c["municipio_clave"]} inexistente')
         self.est, self.mun = est, mun
+        self.est_nombres = {e['nombre'] for e in est.values()}
         self.cp = {c['codigo_postal']: mun.get(c['municipio_clave']) for c in self.t['geografia/codigo_postal']}
 
     def organizacion(self):
@@ -810,11 +1436,12 @@ class Validacion:
                     self.error('afiliacion/patron', k, f'{col} pasa de {n} caracteres')
         # fracción y registro patronal
         frac = self.llave('afiliacion/fraccion', 'fraccion')
-        self.formato('afiliacion/fraccion', 'fraccion', r'\d{3}', 'fraccion')
+        self.formato('afiliacion/fraccion', 'fraccion', r'\d{3,4}', 'fraccion')
         self.formato('afiliacion/fraccion', 'clase', r'[1-5]', 'fraccion')
         reg = self.llave('afiliacion/registro_patronal', 'registro_patronal_id')
         self.llave('afiliacion/registro_patronal', 'numero_registro')
         con_registro = set()
+        subs = {x['subdelegacion_id'] for x in t['organizacion/subdelegacion']}
         for r in t['afiliacion/registro_patronal']:
             k = r['registro_patronal_id']
             if not re.fullmatch(r'[A-Z]\d{10}', r['numero_registro']):
@@ -827,6 +1454,8 @@ class Validacion:
             con_registro.add(r['patron_id'])
             if not re.fullmatch(r'[1-9]\d*', r['subdelegacion_id']):
                 self.error('afiliacion/registro_patronal', k, 'subdelegacion_id inválida')
+            elif r['subdelegacion_id'] not in subs:
+                self.error('afiliacion/registro_patronal', k, f'subdelegación {r["subdelegacion_id"]} inexistente')
             if r['fraccion'] not in frac:
                 self.error('afiliacion/registro_patronal', k, f'fracción {r["fraccion"]} inexistente')
             elif frac[r['fraccion']]['clase'] != r['clase']:
@@ -985,12 +1614,14 @@ def resumen(tablas, sin_procesar):
               'Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y el significado de cada archivo están en',
               '[`docs/catalogos.md`](../../docs/catalogos.md).', '', '## Archivos', '', '| Archivo | Filas |', '|---|---:|']
     lineas += [f'| `{n}.csv` | {len(f):,} |' for n, f in tablas.items()]
+    lineas += ['', '## Para qué sirve cada archivo (manifiesto.csv)', '', '| Uso | Archivos |', '|---|---:|']
+    lineas += [f'| {u} | {n} |' for u, n in sorted(Counter(r['uso'] for r in tablas['manifiesto']).items())]
     lineas += ['', '## Correcciones (bitácora)', '', '| Regla | Archivo | Cambios |', '|---|---|---:|']
     cuenta = Counter((b['regla'].split(':')[0], b['archivo']) for b in tablas['bitacora'] if b['columna'] != '(fila)'
                      or b['despues'] != 'apartada')
     lineas += [f'| {r} | {a} | {n:,} |' for (r, a), n in sorted(cuenta.items())]
     lineas += ['', '## Apartados (no se cargan)', '', '| Archivo | Motivo | Filas |', '|---|---|---:|']
-    for n in ('patron', 'registro_patronal', 'afiliacion'):
+    for n in ('patron', 'registro_patronal', 'afiliacion', 'direccion'):
         for motivo, c in sorted(Counter(r['motivo'] for r in tablas[f'apartados/{n}']).items()):
             lineas.append(f'| {n} | {motivo} | {c:,} |')
     lineas += ['', '## Observaciones (para revisar, no rompen reglas)', '', '| Tipo | Casos |', '|---|---:|']
@@ -1000,21 +1631,198 @@ def resumen(tablas, sin_procesar):
     (SALIDA / 'resumen.md').write_text('\n'.join(lineas) + '\n', encoding='utf-8')
 
 
+# De qué archivo de los zip (clave de FUENTES) sale cada salida; lo demás sale de complementos o de la depuración
+FUENTE_DE = {
+    'geografia/estado': 'municipios', 'geografia/municipio': 'municipios', 'geografia/codigo_postal': 'codigos_postales',
+    'geografia/direccion': 'direcciones', 'organizacion/area_medica': 'area_medica',
+    'organizacion/organo_desconcentrado': 'organo_desconcentrado', 'organizacion/subdelegacion': 'subdelegacion',
+    'organizacion/tipo_unidad_medica': 'tipo_unidad_medica', 'organizacion/unidad_medica': 'unidad_medica',
+    'organizacion/area_unidad': 'area_unidad', 'afiliacion/patron': 'patron', 'afiliacion/registro_patronal': 'registro_patronal',
+    'afiliacion/fraccion': 'racerf', 'afiliacion/afiliacion': 'afiliacion', 'afiliacion/ocupacion_sinco': 'puestos',
+    'afiliacion/puesto': 'puestos', 'afiliacion/modalidad': 'modalidad', 'laboratorio/estudio': 'estudio',
+    'laboratorio/parametro': 'parametro', 'laboratorio/detalle_estudio': 'detalle_estudio', 'clinica/especialidad': 'especialidad',
+    'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
+    'clinica/triage_signo': 'triage_colores', 'clinica/triage_gravedad': 'triage_gravedad',
+    'clinica/signos_normales_menores': 'signos_vitales', 'clinica/crecimiento': 'crecimiento', 'clinica/imc_menores': 'imc_menores',
+    'clinica/obesidad': 'obesidad', 'reglas/modalidad': 'modalidad_regla', 'reglas/registro_grupo': 'registro_grupo',
+    'reglas/metodos': 'metodos', 'reglas/resultados': 'resultados', 'reglas/calendario_laboral': 'calendario_laboral',
+    'reglas/dias_festivos': 'dias_festivos',
+}
+DESCRIPCION = {
+    'organizacion/area_medica': 'servicios médicos (medicina familiar, urgencias, laboratorio…) con su categoría',
+    'organizacion/organo_desconcentrado': '35 OOAD y 25 UMAE', 'organizacion/subdelegacion': 'oficinas de trámites de cada OOAD',
+    'organizacion/tipo_unidad_medica': 'clases de unidad médica y su nivel de atención',
+    'organizacion/unidad_medica': 'unidades médicas del IMSS', 'organizacion/area_unidad': 'servicios instalados en cada unidad médica',
+    'afiliacion/patron': 'patrones con su RFC y domicilio', 'afiliacion/registro_patronal': 'registros patronales (los dígitos 9 y 10 son su modalidad)',
+    'afiliacion/modalidad': 'modalidades de aseguramiento', 'laboratorio/estudio': 'estudios de laboratorio y de gabinete',
+    'laboratorio/parametro': 'parámetros de los estudios con sus valores de referencia', 'laboratorio/detalle_estudio': 'parámetros de cada estudio',
+    'clinica/especialidad': 'especialidades médicas', 'clinica/medicamento': 'presentaciones del cuadro básico con dosis máxima, uso y riesgo en el embarazo',
+    'geografia/estado': 'las 32 entidades con su clave INEGI y su clave RENAPO', 'geografia/municipio': 'municipios y alcaldías (INEGI)',
+    'geografia/codigo_postal': 'código postal de cada municipio', 'geografia/direccion': 'domicilios para los datos ficticios',
+    'afiliacion/fraccion': 'fracciones del RACERF (art. 196) con su clase de riesgo', 'afiliacion/afiliacion':
+    'afiliaciones depuradas de la referencia del equipo: no se cargan, sirven para comprobar el generador',
+    'afiliacion/ocupacion_sinco': 'ocupaciones SINCO de los puestos', 'afiliacion/puesto': 'puestos de trabajo por modalidad o actividad',
+    'clinica/diagnostico': 'claves CIE-10 del catálogo', 'clinica/sintoma': 'síntomas para las notas médicas',
+    'clinica/triage_color': 'colores del triage con su tiempo máximo', 'clinica/triage_signo': 'rangos de cada signo por color',
+    'clinica/triage_gravedad': 'probabilidad de cada color según la gravedad', 'clinica/signos_normales_menores': 'signos normales de los menores',
+    'clinica/crecimiento': 'talla por edad', 'clinica/imc_menores': 'IMC por edad de los menores', 'clinica/obesidad': 'IMC de cada grado de obesidad',
+    'reglas/modalidad': 'en qué registro va cada modalidad y si da servicio médico', 'reglas/registro_grupo':
+    'qué modalidades admite cada grupo de patrones', 'reglas/parametros': 'umbrales sueltos', 'reglas/metodos': 'método de cada estudio de laboratorio',
+    'reglas/resultados': 'estudios cuyo resultado depende del paciente', 'reglas/calendario_laboral': 'calendario 2025–2027 con días hábiles',
+    'reglas/dias_festivos': 'días de descanso obligatorio (LFT art. 74)',
+}
+
+
+def manifiesto(tablas, origen, referencias):
+    """Qué archivo es de carga (y a qué tabla), cuál solo apoya al generador, cuál es regla y cuál se queda en su zip."""
+    filas = []
+    for nombre in SALIDAS:
+        if nombre == 'manifiesto':
+            continue
+        if nombre in CARGA:
+            uso, tabla = 'carga', CARGA[nombre]
+        elif nombre.startswith('apartados/'):
+            uso, tabla = 'apartado', ''
+        elif nombre in ('bitacora', 'observaciones'):
+            uso, tabla = 'control', ''
+        elif nombre in APOYO:
+            uso, tabla = 'apoyo', ''
+        elif nombre in REFERENCIAS_SALIDA:
+            uso, tabla = 'referencia', ''
+        else:
+            uso, tabla = 'regla', ''
+        clave = FUENTE_DE.get(nombre)
+        de = origen.get(clave, '') if clave else ('datos/fuentes/complementos' if nombre.startswith(('reglas/', 'clinica/triage_color', 'geografia/estado')) else 'depuración')
+        if nombre == 'clinica/medicamento':
+            de += ' + datos/reglas/medicamentos.csv + complementos/medicamentos_nuevos.csv'
+        filas.append(dict(archivo=f'{nombre}.csv', uso=uso, tabla=tabla, filas=str(len(tablas[nombre])), origen=de,
+                          descripcion=DESCRIPCION.get(nombre, tabla.replace('_', ' ') if tabla else '')))
+    for clave, (_, motivo) in REFERENCIA.items():
+        if clave in origen:
+            filas.append(dict(archivo='(se queda en el zip)', uso='referencia', tabla='', filas='', origen=origen[clave], descripcion=motivo))
+    return filas
+
+
+# ------------------------------------------------------------------------------------------------ prueba del validador
+def probar_validador():
+    """Siembra, en memoria, un error a la vez en los catálogos ya depurados y comprueba que el validador lo detecta. Sin
+    errores sembrados no debe haber ninguno."""
+    base = leer_salida()
+    base_ok = Validacion(base).correr()
+    if base_ok:
+        print('✗ el catálogo depurado ya trae errores; corrige eso antes de probar el validador:\n  ' + '\n  '.join(base_ok[:10]))
+        return 1
+
+    def tocar(t, tabla):
+        t[tabla] = [dict(r) for r in t[tabla]]
+        return t[tabla]
+
+    def fila(t, tabla, **filtro):
+        return next(r for r in tocar(t, tabla) if all(r[k] == v for k, v in filtro.items()))
+
+    def quitar(t, tabla, **filtro):
+        t[tabla] = [r for r in t[tabla] if not all(r[k] == v for k, v in filtro.items())]
+
+    def umf_con_laboratorio(t):
+        lab = next(a['area_medica_id'] for a in t['organizacion/area_medica'] if a['nombre'] == 'Laboratorio Clínico')
+        amc = next(a['area_medica_id'] for a in t['organizacion/area_medica'] if a['nombre'] == 'Atención Médica Continua')
+        umf = {u['unidad_medica_id'] for u in t['organizacion/unidad_medica'] if u['tipo_unidad_medica_clave'] == 'UMF'}
+        con = {r['unidad_medica_id'] for r in t['organizacion/area_unidad'] if r['area_medica_id'] == lab} & umf
+        return next(u for u in sorted(con, key=int) if any(r['unidad_medica_id'] == u and r['area_medica_id'] == amc
+                                                         for r in t['organizacion/area_unidad'])), amc
+
+    def ooad_sin_amc(t):
+        u, amc = umf_con_laboratorio(t)
+        organo = next(x['organo_id'] for x in t['organizacion/unidad_medica'] if x['unidad_medica_id'] == u)
+        unidades = {x['unidad_medica_id'] for x in t['organizacion/unidad_medica'] if x['organo_id'] == organo and x['tipo_unidad_medica_clave'] == 'UMF'}
+        t['organizacion/area_unidad'] = [r for r in t['organizacion/area_unidad']
+                                         if not (r['unidad_medica_id'] in unidades and r['area_medica_id'] == amc)]
+
+    def otro_dia(t):
+        fila(t, 'reglas/calendario_laboral', fecha='2026-12-12')['dia_semana'] = 'lunes'
+
+    siembras = [
+        ('un estado con dos claves iguales', lambda t: tocar(t, 'geografia/estado').append(dict(t['geografia/estado'][0])), 'llave repetida'),
+        ('un municipio de otro estado', lambda t: fila(t, 'geografia/municipio', clave='01001').update(estado_clave='02'), 'ajeno a la clave'),
+        ('un código postal de un municipio inexistente', lambda t: tocar(t, 'geografia/codigo_postal')[0].update(municipio_clave='99999'), 'inexistente'),
+        ('un área médica con categoría fuera del CHECK', lambda t: tocar(t, 'organizacion/area_medica')[0].update(categoria='cocina'), 'fuera del CHECK'),
+        ('un OOAD sin estado', lambda t: fila(t, 'organizacion/organo_desconcentrado', tipo='OOAD').update(estado=''), 'solo el OOAD lleva estado'),
+        ('una UMAE sin especialidad', lambda t: fila(t, 'organizacion/organo_desconcentrado', tipo='UMAE').update(especialidad_principal=''), 'lleva especialidad_principal'),
+        ('una subdelegación de una UMAE', lambda t: tocar(t, 'organizacion/subdelegacion')[0].update(
+            ooad_id=next(o['organo_id'] for o in t['organizacion/organo_desconcentrado'] if o['tipo'] == 'UMAE')), 'no es un OOAD'),
+        ('un tipo de unidad de nivel 4', lambda t: tocar(t, 'organizacion/tipo_unidad_medica')[0].update(nivel_atencion='4'), 'nivel_atencion'),
+        ('una unidad de un tipo inexistente', lambda t: tocar(t, 'organizacion/unidad_medica')[0].update(tipo_unidad_medica_clave='XXX'), 'inexistente'),
+        ('una unidad que cierra antes de abrir', lambda t: tocar(t, 'organizacion/unidad_medica')[0].update(hora_apertura='20:00:00', hora_cierre='08:00:00'), 'cierra a la hora'),
+        ('una unidad con teléfono de 9 dígitos', lambda t: tocar(t, 'organizacion/unidad_medica')[0].update(telefono='123456789'), 'teléfono'),
+        ('un número de unidad repetido', lambda t: tocar(t, 'organizacion/unidad_medica')[1].update(numero_unidad=t['organizacion/unidad_medica'][0]['numero_unidad']), 'numero_unidad repetido'),
+        ('un área de una unidad que no existe', lambda t: tocar(t, 'organizacion/area_unidad')[0].update(unidad_medica_id='999999'), 'inexistente'),
+        ('un área de unidad con estatus inventado', lambda t: tocar(t, 'organizacion/area_unidad')[0].update(estatus='cerrada'), 'fuera del CHECK'),
+        ('la misma área en la misma unidad y piso dos veces', lambda t: tocar(t, 'organizacion/area_unidad').append(
+            dict(t['organizacion/area_unidad'][0], area_unidad_id='999999')), 'repetidos'),
+        ('una UMF con laboratorio y sin AMC', lambda t: quitar(t, 'organizacion/area_unidad', unidad_medica_id=umf_con_laboratorio(t)[0],
+                                                                 area_medica_id=umf_con_laboratorio(t)[1]), 'laboratorio y sin Atención Médica Continua'),
+        ('un OOAD sin ninguna UMF con AMC', ooad_sin_amc, 'ninguna con AMC'),
+        ('menos UMF con AMC que las del parámetro', lambda t: fila(t, 'reglas/parametros', nombre='umf_con_amc').update(valor='9999'), 'umf_con_amc'),
+        ('un estudio de un tipo inexistente', lambda t: tocar(t, 'laboratorio/estudio')[0].update(tipo='quirofano'), 'fuera del CHECK'),
+        ('dos rangos de un parámetro que se traslapan', lambda t: tocar(t, 'laboratorio/parametro').append(
+            dict(t['laboratorio/parametro'][0], parametro_id='99999')), 'traslapado'),
+        ('un renglón de estudio con un parámetro inexistente', lambda t: tocar(t, 'laboratorio/detalle_estudio')[0].update(parametro_id='99999'), 'inexistente'),
+        ('un estudio de laboratorio sin método', lambda t: quitar(t, 'reglas/metodos', estudio=t['reglas/metodos'][0]['estudio']), 'sin método'),
+        ('un método de un estudio que no existe', lambda t: tocar(t, 'reglas/metodos')[0].update(estudio='Estudio inventado'), 'no está en el catálogo'),
+        ('un sábado con otro nombre', otro_dia, 'dia_semana'),
+        ('un domingo hábil', lambda t: fila(t, 'reglas/calendario_laboral', fecha='2026-12-13').update(es_dia_habil='si'), 'es_dia_habil'),
+        ('un medicamento con riesgo Z', lambda t: tocar(t, 'clinica/medicamento')[0].update(riesgo_embarazo='Z'), 'riesgo'),
+        ('un medicamento repetido', lambda t: tocar(t, 'clinica/medicamento').append(dict(t['clinica/medicamento'][0], medicamento_id='99999')), 'repetidos'),
+        ('un medicamento sin dosis máxima', lambda t: tocar(t, 'clinica/medicamento')[0].update(dosis_maxima_dia=''), 'vacío'),
+        ('un diagnóstico con la clave mal escrita', lambda t: tocar(t, 'clinica/diagnostico')[0].update(clave_cie10='12.3'), 'no cumple'),
+        ('una regla de modalidad que no está en el catálogo', lambda t: tocar(t, 'reglas/modalidad')[0].update(clave='99'), 'no está en el catálogo'),
+        ('un grupo de patrones con una modalidad que no existe', lambda t: tocar(t, 'reglas/registro_grupo')[0].update(modalidades='77'), 'no está en el catálogo'),
+        ('una dirección con el CP de otro municipio', lambda t: tocar(t, 'geografia/direccion')[0].update(
+            codigo_postal=t['geografia/codigo_postal'][-1]['codigo_postal']), 'no es de'),
+        ('un patrón con el dígito del RFC cambiado', lambda t: tocar(t, 'afiliacion/patron')[0].update(
+            rfc=t['afiliacion/patron'][0]['rfc'][:-1] + ('0' if t['afiliacion/patron'][0]['rfc'][-1] != '0' else '1')), 'dígito verificador'),
+        ('un registro con una subdelegación inexistente', lambda t: tocar(t, 'afiliacion/registro_patronal')[0].update(subdelegacion_id='75'), 'inexistente'),
+        ('un archivo de carga fuera del manifiesto', lambda t: quitar(t, 'manifiesto', archivo='organizacion/unidad_medica.csv'), 'manifiesto'),
+        ('un archivo de carga que cambia de tabla', lambda t: fila(t, 'manifiesto', archivo='laboratorio/estudio.csv').update(tabla='parametro'), 'debería ser de carga'),
+        ('triage con porcentajes que no suman 100', lambda t: tocar(t, 'clinica/triage_gravedad')[0].update(porcentaje='99'), 'suman'),
+    ]
+    fallos = []
+    for descripcion, siembra, texto in siembras:
+        t = dict(base)
+        try:
+            siembra(t)
+            errores = Validacion(t).correr()
+        except Exception as e:                                   # una siembra que no se puede armar también es un fallo
+            fallos.append(f'{descripcion}: la siembra falló ({type(e).__name__}: {e})')
+            continue
+        if not any(texto in e for e in errores):
+            fallos.append(f'{descripcion}: no se detectó (se esperaba «{texto}»; salió {errores[:2] or "ningún error"})')
+    print(f'Prueba del validador: {len(siembras) - len(fallos)} de {len(siembras)} errores sembrados detectados, '
+          f'0 errores en el catálogo sin sembrar')
+    for f in fallos:
+        print('  ✗ ' + f)
+    return 1 if fallos else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--verificar', action='store_true', help='solo valida datos/catalogos/, sin volver a generarlo')
+    ap.add_argument('--probar', action='store_true', help='siembra errores en memoria y comprueba que el validador los detecta')
     args = ap.parse_args()
-    if not args.verificar:
-        datos, sin_procesar = fuentes()
-        tablas = Depuracion(datos).correr()
+    if not args.verificar and not args.probar:
+        datos, sin_procesar, precedencia, origen = fuentes()
+        tablas = Depuracion(datos, precedencia, origen).correr()
+        tablas['manifiesto'] = manifiesto(tablas, origen, REFERENCIA)
         escribir(tablas)
         resumen(tablas, sin_procesar)
         b = tablas['bitacora']
+        apartados = sum(len(tablas[f'apartados/{n}']) for n in ('patron', 'registro_patronal', 'afiliacion', 'direccion'))
         print(f'→ Escrito en {SALIDA.relative_to(RAIZ)}: {len(SALIDAS)} archivos, {len(b):,} cambios en la '
-              f'bitácora, {sum(len(tablas[f"apartados/{n}"]) for n in ("patron", "registro_patronal", "afiliacion")):,} '
-              f'filas apartadas, {len(tablas["observaciones"]):,} observaciones')
+              f'bitácora, {apartados:,} filas apartadas, {len(tablas["observaciones"]):,} observaciones')
         if sin_procesar:
             print(f'  ⚠ CSV de los zip sin procesar: {", ".join(sin_procesar)}')
+    if args.probar:
+        sys.exit(probar_validador())
     errores = Validacion(leer_salida()).correr()
     if errores:
         print(f'✗ {len(errores)} errores de validación:')

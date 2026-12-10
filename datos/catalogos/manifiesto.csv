@@ -1,0 +1,55 @@
+archivo,uso,tabla,filas,origen,descripcion
+geografia/estado.csv,apoyo,,32,Parte-1.zip:Catalogos final v20/municipios.csv,las 32 entidades con su clave INEGI y su clave RENAPO
+geografia/municipio.csv,apoyo,,2478,Parte-1.zip:Catalogos final v20/municipios.csv,municipios y alcaldías (INEGI)
+geografia/codigo_postal.csv,apoyo,,31851,Parte-1.zip:Catalogos final v20/codigos_postales.csv,código postal de cada municipio
+geografia/direccion.csv,apoyo,,37368,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/direcciones.csv,domicilios para los datos ficticios
+organizacion/area_medica.csv,carga,area_medica,64,Parte-1.zip:Catalogos final v20/03_area_medica.csv,"servicios médicos (medicina familiar, urgencias, laboratorio…) con su categoría"
+organizacion/organo_desconcentrado.csv,carga,organo_desconcentrado,60,Parte-2.zip:Catalogos final v20/01_organo_desconcentrado.csv,35 OOAD y 25 UMAE
+organizacion/subdelegacion.csv,carga,subdelegacion,133,Parte-2.zip:Catalogos final v20/09_subdelegacion.csv,oficinas de trámites de cada OOAD
+organizacion/tipo_unidad_medica.csv,carga,tipo_unidad_medica,33,Parte-2.zip:Catalogos final v20/02_unidades_medicas/tipo_unidad_medica.csv,clases de unidad médica y su nivel de atención
+organizacion/unidad_medica.csv,carga,unidad_medica,1476,Parte-2.zip:Catalogos final v20/10_unidad_medica.csv,unidades médicas del IMSS
+organizacion/area_unidad.csv,carga,area_unidad,21883,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad.csv,servicios instalados en cada unidad médica
+afiliacion/patron.csv,carga,patron,566,Parte-2.zip:Catalogos final v20/modulo_1/patron_2026_2.csv,patrones con su RFC y domicilio
+afiliacion/registro_patronal.csv,carga,registro_patronal,805,Parte-2.zip:Catalogos final v20/modulo_1/registro_patronal_2026_12.csv,registros patronales (los dígitos 9 y 10 son su modalidad)
+afiliacion/fraccion.csv,apoyo,,276,Parte-2.zip:Catalogos final v20/modulo_1/catalogo_actividades_racerf.csv,fracciones del RACERF (art. 196) con su clase de riesgo
+afiliacion/afiliacion.csv,referencia,,9975,Parte-2.zip:Catalogos final v20/modulo_1/afiliacion_2026_12_2.csv,"afiliaciones depuradas de la referencia del equipo: no se cargan, sirven para comprobar el generador"
+afiliacion/ocupacion_sinco.csv,apoyo,,111,Parte-2.zip:Catalogos final v20/modulo_1/puestos.csv,ocupaciones SINCO de los puestos
+afiliacion/puesto.csv,regla,,189,Parte-2.zip:Catalogos final v20/modulo_1/puestos.csv,puestos de trabajo por modalidad o actividad
+afiliacion/modalidad.csv,carga,modalidad,15,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/06_modalidad.csv,modalidades de aseguramiento
+laboratorio/estudio.csv,carga,estudio,74,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,estudios de laboratorio y de gabinete
+laboratorio/parametro.csv,carga,parametro,179,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/05_parametro.csv,parámetros de los estudios con sus valores de referencia
+laboratorio/detalle_estudio.csv,carga,detalle_estudio,229,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/13_detalle_estudio.csv,parámetros de cada estudio
+clinica/especialidad.csv,carga,especialidad,75,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/04_especialidad.csv,especialidades médicas
+clinica/medicamento.csv,carga,medicamento,187,Parte-2.zip:Catalogos final v20/07_medicamentos_cbm/medicamento_clave_final.csv + datos/reglas/medicamentos.csv + complementos/medicamentos_nuevos.csv,"presentaciones del cuadro básico con dosis máxima, uso y riesgo en el embarazo"
+clinica/diagnostico.csv,apoyo,,1004,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/diagnostico.csv,claves CIE-10 del catálogo
+clinica/sintoma.csv,apoyo,,1000,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/sintoma.csv,síntomas para las notas médicas
+clinica/triage_color.csv,regla,,5,datos/fuentes/complementos,colores del triage con su tiempo máximo
+clinica/triage_signo.csv,regla,,41,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/triage_colores.csv,rangos de cada signo por color
+clinica/triage_gravedad.csv,regla,,15,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/triage_gravedad.csv,probabilidad de cada color según la gravedad
+clinica/signos_normales_menores.csv,regla,,6,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/signos_vitales.csv,signos normales de los menores
+clinica/crecimiento.csv,regla,,16,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/crecimiento.csv,talla por edad
+clinica/imc_menores.csv,regla,,30,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/imc_menores.csv,IMC por edad de los menores
+clinica/obesidad.csv,regla,,4,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/obesidad.csv,IMC de cada grado de obesidad
+reglas/modalidad.csv,regla,,15,Parte-2.zip:Catalogos final v20/modulo_1/complementos/modalidad.csv,en qué registro va cada modalidad y si da servicio médico
+reglas/registro_grupo.csv,regla,,4,Parte-2.zip:Catalogos final v20/modulo_1/complementos/registro_grupo.csv,qué modalidades admite cada grupo de patrones
+reglas/parametros.csv,regla,,4,datos/fuentes/complementos,umbrales sueltos
+reglas/metodos.csv,regla,,44,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/metodos.csv,método de cada estudio de laboratorio
+reglas/resultados.csv,regla,,4,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/resultados.csv,estudios cuyo resultado depende del paciente
+reglas/calendario_laboral.csv,regla,,1095,Parte-2.zip:Catalogos final v20/06_calendario_laboral/calendario_laboral.csv,calendario 2025–2027 con días hábiles
+reglas/dias_festivos.csv,regla,,28,Parte-2.zip:Catalogos final v20/06_calendario_laboral/dias_festivos.csv,días de descanso obligatorio (LFT art. 74)
+apartados/patron.csv,apartado,,3,depuración,
+apartados/registro_patronal.csv,apartado,,4,depuración,
+apartados/afiliacion.csv,apartado,,31,depuración,
+apartados/direccion.csv,apartado,,1,depuración,
+bitacora.csv,control,,9164,depuración,
+observaciones.csv,control,,14,depuración,
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/modulo_1/cambios_modulo_1.csv,"los 1,464 cambios del equipo al módulo 1 (por qué cada fila es como es)"
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad_filas_quitadas.csv,las 27 áreas de hospital que el equipo quitó de UMF
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/ReglasNegocio/crecimiento.csv,"peso, estatura e IMC por edad y sexo (M/F): formato distinto del crecimiento.csv de urgencias (H/M); se decide en la fase 5 cuál usa el generador"
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/ReglasNegocio/obesidad.csv,categorías de IMC por edad y sexo (M/F): cubre lo mismo que imc_menores.csv y obesidad.csv; se decide en la fase 5 cuál usa el generador
+(se queda en el zip),referencia,,,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/triage_niveles.csv,versión v18 del triage: la sustituye triage_colores.csv (Parte-1)
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/03_metodos_documentados.csv,respaldo documental (URL y página) del método de cada estudio
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_beta_hcg.csv,criterios con fuente para la beta-hCG (embarazo u oncología)
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_formato_gabinete.csv,criterios con fuente del formato de los estudios de gabinete
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_personal.csv,criterios con fuente de quién realiza y firma cada estudio
+(se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_tamizaje.csv,criterios con fuente de edad y sexo del tamizaje

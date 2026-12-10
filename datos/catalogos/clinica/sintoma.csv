@@ -1,0 +1,1001 @@
+sintoma_id,descripcion,sistema_organo,gravedad_tipica
+1,Dolor e inflamación súbita en pantorrilla derecha con calor local,Cardiovascular,Grave
+2,Dolor e inflamación súbita en pantorrilla izquierda con calor local,Cardiovascular,Grave
+3,Dolor precordial acompañado de disnea,Cardiovascular,Grave
+4,Dolor precordial de inicio súbito en reposo,Cardiovascular,Grave
+5,Dolor precordial opresivo con diaforesis fría y náusea,Cardiovascular,Grave
+6,Dolor torácico opresivo irradiado a mandíbula y cuello,Cardiovascular,Grave
+7,Dolor torácico opresivo retroesternal irradiado a brazo izquierdo,Cardiovascular,Grave
+8,Edema en miembros inferiores con signo de fóvea acompañado de disnea,Cardiovascular,Grave
+9,Edema en miembros inferiores con signo de fóvea de inicio súbito en reposo,Cardiovascular,Grave
+10,Edema maleolar bilateral acompañado de disnea,Cardiovascular,Grave
+11,Edema maleolar bilateral de inicio súbito en reposo,Cardiovascular,Grave
+12,Elevación súbita de presión arterial con cefalea occipital,Cardiovascular,Grave
+13,Frialdad distal y palidez en pie derecho,Cardiovascular,Grave
+14,Frialdad distal y palidez en pie izquierdo,Cardiovascular,Grave
+15,Ingurgitación yugular referida con fatiga extrema,Cardiovascular,Grave
+16,Palpitaciones acompañado de disnea,Cardiovascular,Grave
+17,Palpitaciones de inicio súbito en reposo,Cardiovascular,Grave
+18,Palpitaciones súbitas acompañadas de mareo,Cardiovascular,Grave
+19,Síncope durante el esfuerzo físico,Cardiovascular,Grave
+20,Calambres nocturnos en piernas asociados a várices,Cardiovascular,Leve
+21,Mareo al ponerse de pie bruscamente (ortostatismo),Cardiovascular,Leve
+22,Palpitaciones de predominio vespertino,Cardiovascular,Leve
+23,Palpitaciones de varias semanas de evolución,Cardiovascular,Leve
+24,Pesantez y cansancio vespertino en ambas piernas,Cardiovascular,Leve
+25,Sensación de latidos fuertes en cuello y pecho,Cardiovascular,Leve
+26,Cansancio rápido al subir escaleras de 1 semana de evolución,Cardiovascular,Moderada
+27,Cansancio rápido al subir escaleras de evolución progresiva en el último mes,Cardiovascular,Moderada
+28,Cansancio rápido al subir escaleras de inicio reciente,Cardiovascular,Moderada
+29,Cansancio rápido al subir escaleras en paciente con hipertensión conocida,Cardiovascular,Moderada
+30,Cansancio rápido al subir escaleras que mejora con el reposo,Cardiovascular,Moderada
+31,Cefalea pulsátil asociada a presión alta de 1 semana de evolución,Cardiovascular,Moderada
+32,Cefalea pulsátil asociada a presión alta de evolución progresiva en el último mes,Cardiovascular,Moderada
+33,Cefalea pulsátil asociada a presión alta de inicio reciente,Cardiovascular,Moderada
+34,Cefalea pulsátil asociada a presión alta en paciente con hipertensión conocida,Cardiovascular,Moderada
+35,Cefalea pulsátil asociada a presión alta que mejora con el reposo,Cardiovascular,Moderada
+36,Cifras tensionales elevadas en monitoreo domiciliario (>160/100 mmHg),Cardiovascular,Moderada
+37,Claudicación intermitente en pantorrillas al caminar,Cardiovascular,Moderada
+38,Dolor en pantorrillas al caminar dos cuadras de 1 semana de evolución,Cardiovascular,Moderada
+39,Dolor en pantorrillas al caminar dos cuadras de evolución progresiva en el último mes,Cardiovascular,Moderada
+40,Dolor en pantorrillas al caminar dos cuadras de inicio reciente,Cardiovascular,Moderada
+41,Dolor en pantorrillas al caminar dos cuadras en paciente con hipertensión conocida,Cardiovascular,Moderada
+42,Dolor en pantorrillas al caminar dos cuadras que mejora con el reposo,Cardiovascular,Moderada
+43,Dolor precordial acompañado de fatiga fácil,Cardiovascular,Moderada
+44,Dolor precordial de predominio vespertino,Cardiovascular,Moderada
+45,Dolor precordial de varias semanas de evolución,Cardiovascular,Moderada
+46,Dolor precordial punzante que empeora al acostarse,Cardiovascular,Moderada
+47,Dolor precordial que aumenta con la actividad física,Cardiovascular,Moderada
+48,Edema en miembros inferiores con signo de fóvea acompañado de fatiga fácil,Cardiovascular,Moderada
+49,Edema en miembros inferiores con signo de fóvea de predominio vespertino,Cardiovascular,Moderada
+50,Edema en miembros inferiores con signo de fóvea de varias semanas de evolución,Cardiovascular,Moderada
+51,Edema en miembros inferiores con signo de fóvea que aumenta con la actividad física,Cardiovascular,Moderada
+52,Edema maleolar bilateral acompañado de fatiga fácil,Cardiovascular,Moderada
+53,Edema maleolar bilateral de predominio vespertino,Cardiovascular,Moderada
+54,Edema maleolar bilateral de varias semanas de evolución,Cardiovascular,Moderada
+55,Edema maleolar bilateral que aumenta con la actividad física,Cardiovascular,Moderada
+56,Hinchazón en ambos tobillos por la tarde de 1 semana de evolución,Cardiovascular,Moderada
+57,Hinchazón en ambos tobillos por la tarde de evolución progresiva en el último mes,Cardiovascular,Moderada
+58,Hinchazón en ambos tobillos por la tarde de inicio reciente,Cardiovascular,Moderada
+59,Hinchazón en ambos tobillos por la tarde en paciente con hipertensión conocida,Cardiovascular,Moderada
+60,Hinchazón en ambos tobillos por la tarde que mejora con el reposo,Cardiovascular,Moderada
+61,Latidos acelerados en reposo de 1 semana de evolución,Cardiovascular,Moderada
+62,Latidos acelerados en reposo de evolución progresiva en el último mes,Cardiovascular,Moderada
+63,Latidos acelerados en reposo de inicio reciente,Cardiovascular,Moderada
+64,Latidos acelerados en reposo en paciente con hipertensión conocida,Cardiovascular,Moderada
+65,Latidos acelerados en reposo que mejora con el reposo,Cardiovascular,Moderada
+66,Mareo leve al ponerse de pie de 1 semana de evolución,Cardiovascular,Moderada
+67,Mareo leve al ponerse de pie de evolución progresiva en el último mes,Cardiovascular,Moderada
+68,Mareo leve al ponerse de pie de inicio reciente,Cardiovascular,Moderada
+69,Mareo leve al ponerse de pie en paciente con hipertensión conocida,Cardiovascular,Moderada
+70,Mareo leve al ponerse de pie que mejora con el reposo,Cardiovascular,Moderada
+71,Opresión leve en el pecho al caminar rápido de 1 semana de evolución,Cardiovascular,Moderada
+72,Opresión leve en el pecho al caminar rápido de evolución progresiva en el último mes,Cardiovascular,Moderada
+73,Opresión leve en el pecho al caminar rápido de inicio reciente,Cardiovascular,Moderada
+74,Opresión leve en el pecho al caminar rápido en paciente con hipertensión conocida,Cardiovascular,Moderada
+75,Opresión leve en el pecho al caminar rápido que mejora con el reposo,Cardiovascular,Moderada
+76,Palpitaciones acompañado de fatiga fácil,Cardiovascular,Moderada
+77,Palpitaciones que aumenta con la actividad física,Cardiovascular,Moderada
+78,Palpitaciones rápidas e irregulares en reposo,Cardiovascular,Moderada
+79,Presíncope con visión en túnel y sudoración,Cardiovascular,Moderada
+80,Sensación de piernas cansadas y pesadas de 1 semana de evolución,Cardiovascular,Moderada
+81,Sensación de piernas cansadas y pesadas de evolución progresiva en el último mes,Cardiovascular,Moderada
+82,Sensación de piernas cansadas y pesadas de inicio reciente,Cardiovascular,Moderada
+83,Sensación de piernas cansadas y pesadas en paciente con hipertensión conocida,Cardiovascular,Moderada
+84,Sensación de piernas cansadas y pesadas que mejora con el reposo,Cardiovascular,Moderada
+85,Angioedema súbito de labios y párpados,Dermatológico,Grave
+86,Petequias y equimosis espontáneas sin antecedente de traumatismo,Dermatológico,Grave
+87,Úlcera plantar indolora con bordes hiperqueratósicos en pie diabético,Dermatológico,Grave
+88,Aparición de ronchas pruriginosas de 1 semana de evolución,Dermatológico,Leve
+89,Aparición de ronchas pruriginosas de varias semanas de evolución,Dermatológico,Leve
+90,Aparición de ronchas pruriginosas en extremidades inferiores,Dermatológico,Leve
+91,Aparición de ronchas pruriginosas en extremidades superiores,Dermatológico,Leve
+92,Aparición de ronchas pruriginosas en rostro y cuello,Dermatológico,Leve
+93,Aparición de ronchas pruriginosas en tronco y espalda,Dermatológico,Leve
+94,Caída difusa abundante de cabello al peinarse,Dermatológico,Leve
+95,Comezón intensa y enrojecimiento de 1 semana de evolución,Dermatológico,Leve
+96,Comezón intensa y enrojecimiento de varias semanas de evolución,Dermatológico,Leve
+97,Comezón intensa y enrojecimiento en extremidades inferiores,Dermatológico,Leve
+98,Comezón intensa y enrojecimiento en extremidades superiores,Dermatológico,Leve
+99,Comezón intensa y enrojecimiento en rostro y cuello,Dermatológico,Leve
+100,Comezón intensa y enrojecimiento en tronco y espalda,Dermatológico,Leve
+101,Costras melicéricas (color miel) alrededor de boca y nariz,Dermatológico,Leve
+102,Descamación y fisuras pruriginosas entre los dedos de los pies,Dermatológico,Leve
+103,Descamación y grietas dolorosas de 1 semana de evolución,Dermatológico,Leve
+104,Descamación y grietas dolorosas de varias semanas de evolución,Dermatológico,Leve
+105,Descamación y grietas dolorosas en extremidades inferiores,Dermatológico,Leve
+106,Descamación y grietas dolorosas en extremidades superiores,Dermatológico,Leve
+107,Descamación y grietas dolorosas en rostro y cuello,Dermatológico,Leve
+108,Descamación y grietas dolorosas en tronco y espalda,Dermatológico,Leve
+109,Engrosamiento y cambio de coloración amarillenta en uñas de los pies,Dermatológico,Leve
+110,Eritema y prurito localizado en abdomen,Dermatológico,Leve
+111,Eritema y prurito localizado en antebrazo derecho,Dermatológico,Leve
+112,Eritema y prurito localizado en antebrazo izquierdo,Dermatológico,Leve
+113,Eritema y prurito localizado en cara,Dermatológico,Leve
+114,Eritema y prurito localizado en cuello,Dermatológico,Leve
+115,Eritema y prurito localizado en cuero cabelludo,Dermatológico,Leve
+116,Eritema y prurito localizado en espalda,Dermatológico,Leve
+117,Eritema y prurito localizado en manos,Dermatológico,Leve
+118,Eritema y prurito localizado en muslo derecho,Dermatológico,Leve
+119,Eritema y prurito localizado en muslo izquierdo,Dermatológico,Leve
+120,Eritema y prurito localizado en pie derecho,Dermatológico,Leve
+121,Eritema y prurito localizado en pie izquierdo,Dermatológico,Leve
+122,Eritema y prurito localizado en pierna derecha,Dermatológico,Leve
+123,Eritema y prurito localizado en pierna izquierda,Dermatológico,Leve
+124,Eritema y prurito localizado en región inguinal,Dermatológico,Leve
+125,Eritema y prurito localizado en tórax anterior,Dermatológico,Leve
+126,Herida superficial dolorosa en abdomen,Dermatológico,Leve
+127,Herida superficial dolorosa en antebrazo derecho,Dermatológico,Leve
+128,Herida superficial dolorosa en antebrazo izquierdo,Dermatológico,Leve
+129,Herida superficial dolorosa en cara,Dermatológico,Leve
+130,Herida superficial dolorosa en cuello,Dermatológico,Leve
+131,Herida superficial dolorosa en cuero cabelludo,Dermatológico,Leve
+132,Herida superficial dolorosa en espalda,Dermatológico,Leve
+133,Herida superficial dolorosa en manos,Dermatológico,Leve
+134,Herida superficial dolorosa en muslo derecho,Dermatológico,Leve
+135,Herida superficial dolorosa en muslo izquierdo,Dermatológico,Leve
+136,Herida superficial dolorosa en pie derecho,Dermatológico,Leve
+137,Herida superficial dolorosa en pie izquierdo,Dermatológico,Leve
+138,Herida superficial dolorosa en pierna derecha,Dermatológico,Leve
+139,Herida superficial dolorosa en pierna izquierda,Dermatológico,Leve
+140,Herida superficial dolorosa en región inguinal,Dermatológico,Leve
+141,Herida superficial dolorosa en tórax anterior,Dermatológico,Leve
+142,Hiperpigmentación parda simétrica en mejillas y frente,Dermatológico,Leve
+143,Lesión descamativa crónica en abdomen,Dermatológico,Leve
+144,Lesión descamativa crónica en antebrazo derecho,Dermatológico,Leve
+145,Lesión descamativa crónica en antebrazo izquierdo,Dermatológico,Leve
+146,Lesión descamativa crónica en cara,Dermatológico,Leve
+147,Lesión descamativa crónica en cuello,Dermatológico,Leve
+148,Lesión descamativa crónica en cuero cabelludo,Dermatológico,Leve
+149,Lesión descamativa crónica en espalda,Dermatológico,Leve
+150,Lesión descamativa crónica en manos,Dermatológico,Leve
+151,Lesión descamativa crónica en muslo derecho,Dermatológico,Leve
+152,Lesión descamativa crónica en muslo izquierdo,Dermatológico,Leve
+153,Lesión descamativa crónica en pie derecho,Dermatológico,Leve
+154,Lesión descamativa crónica en pie izquierdo,Dermatológico,Leve
+155,Lesión descamativa crónica en pierna derecha,Dermatológico,Leve
+156,Lesión descamativa crónica en pierna izquierda,Dermatológico,Leve
+157,Lesión descamativa crónica en región inguinal,Dermatológico,Leve
+158,Lesión descamativa crónica en tórax anterior,Dermatológico,Leve
+159,Lesión nodular rojiza y dolorosa de 1 semana de evolución,Dermatológico,Leve
+160,Lesión nodular rojiza y dolorosa de varias semanas de evolución,Dermatológico,Leve
+161,Lesión nodular rojiza y dolorosa en extremidades inferiores,Dermatológico,Leve
+162,Lesión nodular rojiza y dolorosa en extremidades superiores,Dermatológico,Leve
+163,Lesión nodular rojiza y dolorosa en rostro y cuello,Dermatológico,Leve
+164,Lesión nodular rojiza y dolorosa en tronco y espalda,Dermatológico,Leve
+165,Manchas acrómicas bien delimitadas progresivas en cara y manos,Dermatológico,Leve
+166,Manchas hipocrómicas descamativas en tronco y espalda,Dermatológico,Leve
+167,Nódulo subcutáneo blando móvil indoloro en espalda,Dermatológico,Leve
+168,Piel extremadamente seca con grietas y prurito en piernas,Dermatológico,Leve
+169,Placas eritematosas con escama plateada en codos y rodillas,Dermatológico,Leve
+170,Pérdida de cabello en placas circulares lisas en cuero cabelludo,Dermatológico,Leve
+171,"Pústulas, comedones y nódulos inflamatorios faciales",Dermatológico,Leve
+172,Salpullido fino generalizado de 1 semana de evolución,Dermatológico,Leve
+173,Salpullido fino generalizado de varias semanas de evolución,Dermatológico,Leve
+174,Salpullido fino generalizado en extremidades inferiores,Dermatológico,Leve
+175,Salpullido fino generalizado en extremidades superiores,Dermatológico,Leve
+176,Salpullido fino generalizado en rostro y cuello,Dermatológico,Leve
+177,Salpullido fino generalizado en tronco y espalda,Dermatológico,Leve
+178,"Absceso fluctuante eritematoso, caliente y muy doloroso con pus",Dermatológico,Moderada
+179,Ampollas tensas dolorosas posteriores a quemadura térmica,Dermatológico,Moderada
+180,Eritema facial en alas de mariposa que empeora con el sol,Dermatológico,Moderada
+181,"Eritema, calor local y edema progresivo en abdomen",Dermatológico,Moderada
+182,"Eritema, calor local y edema progresivo en antebrazo derecho",Dermatológico,Moderada
+183,"Eritema, calor local y edema progresivo en antebrazo izquierdo",Dermatológico,Moderada
+184,"Eritema, calor local y edema progresivo en cara",Dermatológico,Moderada
+185,"Eritema, calor local y edema progresivo en cuello",Dermatológico,Moderada
+186,"Eritema, calor local y edema progresivo en cuero cabelludo",Dermatológico,Moderada
+187,"Eritema, calor local y edema progresivo en espalda",Dermatológico,Moderada
+188,"Eritema, calor local y edema progresivo en manos",Dermatológico,Moderada
+189,"Eritema, calor local y edema progresivo en muslo derecho",Dermatológico,Moderada
+190,"Eritema, calor local y edema progresivo en muslo izquierdo",Dermatológico,Moderada
+191,"Eritema, calor local y edema progresivo en pie derecho",Dermatológico,Moderada
+192,"Eritema, calor local y edema progresivo en pie izquierdo",Dermatológico,Moderada
+193,"Eritema, calor local y edema progresivo en pierna derecha",Dermatológico,Moderada
+194,"Eritema, calor local y edema progresivo en pierna izquierda",Dermatológico,Moderada
+195,"Eritema, calor local y edema progresivo en región inguinal",Dermatológico,Moderada
+196,"Eritema, calor local y edema progresivo en tórax anterior",Dermatológico,Moderada
+197,"Eritema, dolor y exudado purulento en borde lateral de uña del pie",Dermatológico,Moderada
+198,Exantema maculopapular pruriginoso generalizado,Dermatológico,Moderada
+199,Lesión pigmentada asimétrica de bordes irregulares y crecimiento reciente,Dermatológico,Moderada
+200,Prurito generalizado intenso de predominio nocturno en pliegues y muñecas,Dermatológico,Moderada
+201,Ronchas (habones) eritematosas migratorias con prurito intenso,Dermatológico,Moderada
+202,Vesículas agrupadas sobre base eritematosa siguiendo un dermatoma,Dermatológico,Moderada
+203,Úlcera crónica en tobillo con exudado y piel ocre circundante,Dermatológico,Moderada
+204,Hiperglucemia capilar crítica (>400 mg/dL) con aliento afrutado,Endocrino y Metabólico,Grave
+205,"Temblor fino, diaforesis fría y ansiedad por hipoglucemia",Endocrino y Metabólico,Grave
+206,Disminución de la libido con fatiga crónica,Endocrino y Metabólico,Leve
+207,Ganancia de peso progresiva con fatiga diurna,Endocrino y Metabólico,Leve
+208,Hirsutismo facial y acné asociados a ciclos menstruales irregulares,Endocrino y Metabólico,Leve
+209,Intolerancia al frío con somnolencia y aumento de peso,Endocrino y Metabólico,Leve
+210,Oscurecimiento aterciopelado en pliegues de cuello y axilas,Endocrino y Metabólico,Leve
+211,Astenia severa con hiperpigmentación cutánea e hipotensión,Endocrino y Metabólico,Moderada
+212,Aumento de volumen en cara anterior del cuello (bocio palpable),Endocrino y Metabólico,Moderada
+213,Debilidad proximal y estrías violáceas abdominales,Endocrino y Metabólico,Moderada
+214,Espasmos musculares y parestesias peribucales por hipocalcemia,Endocrino y Metabólico,Moderada
+215,Exoftalmos bilateral con irritación ocular,Endocrino y Metabólico,Moderada
+216,Hiperglucemia capilar persistente en ayuno (>200 mg/dL),Endocrino y Metabólico,Moderada
+217,Intolerancia al calor con sudoración excesiva y pérdida de peso,Endocrino y Metabólico,Moderada
+218,Polidipsia (sed excesiva persistente),Endocrino y Metabólico,Moderada
+219,Polifagia (aumento marcado del apetito con pérdida de peso),Endocrino y Metabólico,Moderada
+220,Poliuria (micciones muy abundantes día y noche),Endocrino y Metabólico,Moderada
+221,Pérdida involuntaria de peso mayor al 10% en 6 meses,Endocrino y Metabólico,Moderada
+222,Retardo en la cicatrización de heridas en pies,Endocrino y Metabólico,Moderada
+223,Sed intensa con mucosas orales secas y ojos hundidos,Endocrino y Metabólico,Moderada
+224,Diarrea con moco sin sangre con intolerancia a la vía oral,Gastrointestinal,Grave
+225,Diarrea con moco y sangre (disentería) acompañado de dolor abdominal cólico,Gastrointestinal,Grave
+226,Diarrea con moco y sangre (disentería) con intolerancia a la vía oral,Gastrointestinal,Grave
+227,Diarrea con moco y sangre (disentería) de 24 horas de evolución,Gastrointestinal,Grave
+228,Diarrea con moco y sangre (disentería) de 3 a 5 días de evolución,Gastrointestinal,Grave
+229,Disfagia tanto a sólidos como a líquidos,Gastrointestinal,Grave
+230,Distensión abdominal y meteorismo con irradiación hacia espalda,Gastrointestinal,Grave
+231,Distensión abdominal y meteorismo de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+232,Dolor abdominal difuso tipo cólico con irradiación hacia espalda,Gastrointestinal,Grave
+233,Dolor abdominal difuso tipo cólico de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+234,Dolor abdominal periumbilical con irradiación hacia espalda,Gastrointestinal,Grave
+235,Dolor abdominal periumbilical de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+236,Dolor en epigastrio tipo ardoroso con irradiación hacia espalda,Gastrointestinal,Grave
+237,Dolor en epigastrio tipo ardoroso de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+238,Dolor en fosa ilíaca derecha con irradiación hacia espalda,Gastrointestinal,Grave
+239,Dolor en fosa ilíaca derecha de 48 horas de evolución,Gastrointestinal,Grave
+240,Dolor en fosa ilíaca derecha de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+241,Dolor en fosa ilíaca derecha postprandial inmediato,Gastrointestinal,Grave
+242,Dolor en fosa ilíaca derecha que cede parcialmente con analgésicos,Gastrointestinal,Grave
+243,Dolor en fosa ilíaca derecha tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Grave
+244,Dolor en fosa ilíaca izquierda con irradiación hacia espalda,Gastrointestinal,Grave
+245,Dolor en fosa ilíaca izquierda de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+246,Dolor en hipocondrio derecho tipo cólico con irradiación hacia espalda,Gastrointestinal,Grave
+247,Dolor en hipocondrio derecho tipo cólico de inicio agudo e intensidad progresiva,Gastrointestinal,Grave
+248,Estreñimiento con evacuaciones duras y escasas con intolerancia a la vía oral,Gastrointestinal,Grave
+249,Evacuaciones diarreicas líquidas frecuentes con intolerancia a la vía oral,Gastrointestinal,Grave
+250,Hematemesis (vómito con sangre fresca),Gastrointestinal,Grave
+251,Incapacidad para canalizar gases y evacuar con vómito,Gastrointestinal,Grave
+252,Masa inguinal irreductible muy dolorosa con náusea,Gastrointestinal,Grave
+253,Melena (evacuaciones negras fétidas),Gastrointestinal,Grave
+254,Náusea persistente con intolerancia a la vía oral,Gastrointestinal,Grave
+255,Vómito de contenido gastroalimentario con intolerancia a la vía oral,Gastrointestinal,Grave
+256,Vómito en pozos de café,Gastrointestinal,Grave
+257,Aftas bucales dolorosas recurrentes,Gastrointestinal,Leve
+258,Distensión abdominal y meteorismo de 48 horas de evolución,Gastrointestinal,Leve
+259,Distensión abdominal y meteorismo postprandial inmediato,Gastrointestinal,Leve
+260,Distensión abdominal y meteorismo que cede parcialmente con analgésicos,Gastrointestinal,Leve
+261,Distensión abdominal y meteorismo tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Leve
+262,Dolor en epigastrio tipo ardoroso de 48 horas de evolución,Gastrointestinal,Leve
+263,Dolor en epigastrio tipo ardoroso postprandial inmediato,Gastrointestinal,Leve
+264,Dolor en epigastrio tipo ardoroso que cede parcialmente con analgésicos,Gastrointestinal,Leve
+265,Dolor en epigastrio tipo ardoroso tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Leve
+266,Eructos frecuentes y aerofagia,Gastrointestinal,Leve
+267,Estreñimiento con evacuaciones duras y escasas acompañado de dolor abdominal cólico,Gastrointestinal,Leve
+268,Estreñimiento con evacuaciones duras y escasas de 24 horas de evolución,Gastrointestinal,Leve
+269,Estreñimiento con evacuaciones duras y escasas de 3 a 5 días de evolución,Gastrointestinal,Leve
+270,Halitosis crónica persistente,Gastrointestinal,Leve
+271,Náusea persistente acompañado de dolor abdominal cólico,Gastrointestinal,Leve
+272,Náusea persistente de 24 horas de evolución,Gastrointestinal,Leve
+273,Náusea persistente de 3 a 5 días de evolución,Gastrointestinal,Leve
+274,Pirosis (ardor retroesternal ascendente) postprandial,Gastrointestinal,Leve
+275,Prurito anal intenso de predominio nocturno,Gastrointestinal,Leve
+276,Rectorragia escasa en papel higiénico tras defecar,Gastrointestinal,Leve
+277,Regurgitación ácida nocturna,Gastrointestinal,Leve
+278,Sangrado gingival espontáneo al cepillarse,Gastrointestinal,Leve
+279,Sensación de plenitud gástrica temprana,Gastrointestinal,Leve
+280,Acolia (evacuaciones blanquecinas o pálidas),Gastrointestinal,Moderada
+281,Ardor en la boca del estómago asociado a alimentos irritantes,Gastrointestinal,Moderada
+282,Ardor en la boca del estómago de 1 semana de evolución,Gastrointestinal,Moderada
+283,Ardor en la boca del estómago de 3 días de evolución,Gastrointestinal,Moderada
+284,Ardor en la boca del estómago de más de 1 mes de evolución,Gastrointestinal,Moderada
+285,Ardor en la boca del estómago desde hace 24 horas,Gastrointestinal,Moderada
+286,Ardor en la boca del estómago que interfiere con el descanso nocturno,Gastrointestinal,Moderada
+287,Aumento de volumen doloroso en región umbilical,Gastrointestinal,Moderada
+288,Aumento de volumen reducible en región inguinal derecha,Gastrointestinal,Moderada
+289,Aumento de volumen reducible en región inguinal izquierda,Gastrointestinal,Moderada
+290,Aumento progresivo del perímetro abdominal por líquido (ascitis),Gastrointestinal,Moderada
+291,Coluria (orina oscura color té o refresco de cola),Gastrointestinal,Moderada
+292,Diarrea con moco sin sangre acompañado de dolor abdominal cólico,Gastrointestinal,Moderada
+293,Diarrea con moco sin sangre acompañado de fiebre,Gastrointestinal,Moderada
+294,Diarrea con moco sin sangre de 24 horas de evolución,Gastrointestinal,Moderada
+295,Diarrea con moco sin sangre de 3 a 5 días de evolución,Gastrointestinal,Moderada
+296,Diarrea con moco y sangre (disentería) acompañado de fiebre,Gastrointestinal,Moderada
+297,Disfagia progresiva a alimentos sólidos,Gastrointestinal,Moderada
+298,Distensión abdominal y meteorismo acompañado de náusea y vómito,Gastrointestinal,Moderada
+299,Dolor abdominal difuso tipo cólico acompañado de náusea y vómito,Gastrointestinal,Moderada
+300,Dolor abdominal difuso tipo cólico de 48 horas de evolución,Gastrointestinal,Moderada
+301,Dolor abdominal difuso tipo cólico postprandial inmediato,Gastrointestinal,Moderada
+302,Dolor abdominal difuso tipo cólico que cede parcialmente con analgésicos,Gastrointestinal,Moderada
+303,Dolor abdominal difuso tipo cólico tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Moderada
+304,Dolor abdominal periumbilical acompañado de náusea y vómito,Gastrointestinal,Moderada
+305,Dolor abdominal periumbilical de 48 horas de evolución,Gastrointestinal,Moderada
+306,Dolor abdominal periumbilical postprandial inmediato,Gastrointestinal,Moderada
+307,Dolor abdominal periumbilical que cede parcialmente con analgésicos,Gastrointestinal,Moderada
+308,Dolor abdominal periumbilical tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Moderada
+309,Dolor anal agudo cortante durante y después de la evacuación,Gastrointestinal,Moderada
+310,Dolor en epigastrio tipo ardoroso acompañado de náusea y vómito,Gastrointestinal,Moderada
+311,Dolor en fosa ilíaca derecha acompañado de náusea y vómito,Gastrointestinal,Moderada
+312,Dolor en fosa ilíaca izquierda acompañado de náusea y vómito,Gastrointestinal,Moderada
+313,Dolor en fosa ilíaca izquierda de 48 horas de evolución,Gastrointestinal,Moderada
+314,Dolor en fosa ilíaca izquierda postprandial inmediato,Gastrointestinal,Moderada
+315,Dolor en fosa ilíaca izquierda que cede parcialmente con analgésicos,Gastrointestinal,Moderada
+316,Dolor en fosa ilíaca izquierda tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Moderada
+317,Dolor en hipocondrio derecho tipo cólico acompañado de náusea y vómito,Gastrointestinal,Moderada
+318,Dolor en hipocondrio derecho tipo cólico de 48 horas de evolución,Gastrointestinal,Moderada
+319,Dolor en hipocondrio derecho tipo cólico postprandial inmediato,Gastrointestinal,Moderada
+320,Dolor en hipocondrio derecho tipo cólico que cede parcialmente con analgésicos,Gastrointestinal,Moderada
+321,Dolor en hipocondrio derecho tipo cólico tras ingesta de alimentos grasosos o irritantes,Gastrointestinal,Moderada
+322,Dolor tipo cólico en abdomen bajo de 1 semana de evolución,Gastrointestinal,Moderada
+323,Dolor tipo cólico en abdomen bajo de 3 días de evolución,Gastrointestinal,Moderada
+324,Dolor tipo cólico en abdomen bajo desde hace 24 horas,Gastrointestinal,Moderada
+325,Estreñimiento con evacuaciones duras y escasas acompañado de fiebre,Gastrointestinal,Moderada
+326,Evacuaciones diarreicas líquidas frecuentes acompañado de dolor abdominal cólico,Gastrointestinal,Moderada
+327,Evacuaciones diarreicas líquidas frecuentes acompañado de fiebre,Gastrointestinal,Moderada
+328,Evacuaciones diarreicas líquidas frecuentes de 24 horas de evolución,Gastrointestinal,Moderada
+329,Evacuaciones diarreicas líquidas frecuentes de 3 a 5 días de evolución,Gastrointestinal,Moderada
+330,Hematoquecia (sangre roja rutilante al evacuar),Gastrointestinal,Moderada
+331,Hipo persistente de más de 24 horas,Gastrointestinal,Moderada
+332,Ictericia (coloración amarillenta de escleras y piel),Gastrointestinal,Moderada
+333,Náusea persistente acompañado de fiebre,Gastrointestinal,Moderada
+334,Odontalgia aguda con edema facial ipsilateral,Gastrointestinal,Moderada
+335,Odontalgia pulsátil intensa en molar inferior,Gastrointestinal,Moderada
+336,Prolapso de paquete hemorroidal doloroso,Gastrointestinal,Moderada
+337,Tenesmo rectal persistente,Gastrointestinal,Moderada
+338,Vómito de contenido gastroalimentario acompañado de dolor abdominal cólico,Gastrointestinal,Moderada
+339,Vómito de contenido gastroalimentario acompañado de fiebre,Gastrointestinal,Moderada
+340,Vómito de contenido gastroalimentario de 24 horas de evolución,Gastrointestinal,Moderada
+341,Vómito de contenido gastroalimentario de 3 a 5 días de evolución,Gastrointestinal,Moderada
+342,Diaforesis profusa fría generalizada,General y Constitucional,Grave
+343,"Edema facial, sibilancias e hipotensión tras exposición a alérgeno",General y Constitucional,Grave
+344,Fiebre persistente mayor a 39.5 °C que no cede con antipiréticos,General y Constitucional,Grave
+345,Pérdida transitoria del estado de alerta tras traumatismo craneal,General y Constitucional,Grave
+346,Rechazo al alimento y letargia en lactante,General y Constitucional,Grave
+347,Sangrado arterial pulsátil abundante en extremidad,General y Constitucional,Grave
+348,"Sialorrea, nistagmo y dificultad respiratoria tras picadura de alacrán",General y Constitucional,Grave
+349,Asintomático (acude a control de niño sano y vacunación),General y Constitucional,Leve
+350,Asintomático (acude a control prenatal programado),General y Constitucional,Leve
+351,Asintomático (acude a renovación de receta resurtible),General y Constitucional,Leve
+352,Asintomático (acude a retiro de puntos de sutura),General y Constitucional,Leve
+353,Asintomático (acude a revisión de resultados de laboratorio),General y Constitucional,Leve
+354,Asintomático (acude a revisión preventiva o seguimiento programado),General y Constitucional,Leve
+355,Astenia (debilidad física generalizada),General y Constitucional,Leve
+356,Febrícula vespertina de 37.5 a 37.9 °C de varios días,General y Constitucional,Leve
+357,Hiporexia (disminución marcada del apetito),General y Constitucional,Leve
+358,Malestar general y ataque al estado general,General y Constitucional,Leve
+359,Mialgias y artralgias generalizadas tipo cuadro viral,General y Constitucional,Leve
+360,Sensación de cuerpo cortado y cansancio extremo,General y Constitucional,Leve
+361,Adinamia (falta de energía y postración),General y Constitucional,Moderada
+362,Anorexia completa de varios días de evolución,General y Constitucional,Moderada
+363,Cansancio persistente sin causa aparente acompañado de irritabilidad,General y Constitucional,Moderada
+364,Cansancio persistente sin causa aparente de 1 semana de evolución,General y Constitucional,Moderada
+365,Cansancio persistente sin causa aparente de 3 semanas de evolución,General y Constitucional,Moderada
+366,Cansancio persistente sin causa aparente de más de 1 mes de evolución,General y Constitucional,Moderada
+367,Cansancio persistente sin causa aparente que afecta el rendimiento laboral o escolar,General y Constitucional,Moderada
+368,Dolor generalizado de cuerpo y articulaciones acompañado de irritabilidad,General y Constitucional,Moderada
+369,Dolor generalizado de cuerpo y articulaciones de 1 semana de evolución,General y Constitucional,Moderada
+370,Dolor generalizado de cuerpo y articulaciones de 3 semanas de evolución,General y Constitucional,Moderada
+371,Dolor generalizado de cuerpo y articulaciones de más de 1 mes de evolución,General y Constitucional,Moderada
+372,Dolor generalizado de cuerpo y articulaciones que afecta el rendimiento laboral o escolar,General y Constitucional,Moderada
+373,Dolor localizado tras picadura de alacrán con parestesias locales,General y Constitucional,Moderada
+374,Dolor retroocular intenso acompañado de fiebre y mialgias,General y Constitucional,Moderada
+375,Escalofríos intensos y piloerección,General y Constitucional,Moderada
+376,Fiebre cuantificada mayor a 38.5 °C con escalofríos,General y Constitucional,Moderada
+377,Fiebre intermitente vespertina acompañado de irritabilidad,General y Constitucional,Moderada
+378,Fiebre intermitente vespertina de 1 semana de evolución,General y Constitucional,Moderada
+379,Fiebre intermitente vespertina de 3 semanas de evolución,General y Constitucional,Moderada
+380,Fiebre intermitente vespertina de más de 1 mes de evolución,General y Constitucional,Moderada
+381,Fiebre intermitente vespertina que afecta el rendimiento laboral o escolar,General y Constitucional,Moderada
+382,"Herida quirúrgica con eritema, calor, dolor y salida de material purulento",General y Constitucional,Moderada
+383,Llanto inconsolable e irritabilidad en lactante,General y Constitucional,Moderada
+384,Prurito y ronchas generalizadas tras ingesta de medicamento,General y Constitucional,Moderada
+385,Pérdida del apetito y debilidad acompañado de irritabilidad,General y Constitucional,Moderada
+386,Pérdida del apetito y debilidad de 1 semana de evolución,General y Constitucional,Moderada
+387,Pérdida del apetito y debilidad de 3 semanas de evolución,General y Constitucional,Moderada
+388,Pérdida del apetito y debilidad de más de 1 mes de evolución,General y Constitucional,Moderada
+389,Pérdida del apetito y debilidad que afecta el rendimiento laboral o escolar,General y Constitucional,Moderada
+390,Sangrado activo moderado en herida cortante,General y Constitucional,Moderada
+391,Separación de bordes de herida quirúrgica con salida de líquido seroso,General y Constitucional,Moderada
+392,Sudoración excesiva nocturna acompañado de irritabilidad,General y Constitucional,Moderada
+393,Sudoración excesiva nocturna de 1 semana de evolución,General y Constitucional,Moderada
+394,Sudoración excesiva nocturna de 3 semanas de evolución,General y Constitucional,Moderada
+395,Sudoración excesiva nocturna de más de 1 mes de evolución,General y Constitucional,Moderada
+396,Sudoración excesiva nocturna que afecta el rendimiento laboral o escolar,General y Constitucional,Moderada
+397,Dolor lumbar en fosa renal derecha irradiado a ingle (cólico renal),Genitourinario,Grave
+398,Dolor lumbar en fosa renal izquierda irradiado a ingle (cólico renal),Genitourinario,Grave
+399,Dolor testicular agudo de inicio súbito,Genitourinario,Grave
+400,Hematuria macroscópica con coágulos y dolor,Genitourinario,Grave
+401,Incapacidad total para orinar con globo vesical doloroso,Genitourinario,Grave
+402,Oliguria (disminución marcada del volumen urinario en 24 h),Genitourinario,Grave
+403,Ardor al orinar acompañado de malestar general,Genitourinario,Leve
+404,Ardor al orinar de 2 días de evolución,Genitourinario,Leve
+405,Ardor al orinar de 2 semanas de evolución,Genitourinario,Leve
+406,Ardor al orinar de 5 días de evolución,Genitourinario,Leve
+407,Ardor al orinar de carácter recurrente,Genitourinario,Leve
+408,Aumento de volumen escrotal indoloro progresivo,Genitourinario,Leve
+409,Dificultad para iniciar la micción acompañado de malestar general,Genitourinario,Leve
+410,Dificultad para iniciar la micción de 2 días de evolución,Genitourinario,Leve
+411,Dificultad para iniciar la micción de 2 semanas de evolución,Genitourinario,Leve
+412,Dificultad para iniciar la micción de 5 días de evolución,Genitourinario,Leve
+413,Dificultad para iniciar la micción de carácter recurrente,Genitourinario,Leve
+414,Disfunción eréctil progresiva,Genitourinario,Leve
+415,Disuria (ardor al orinar) de inicio agudo,Genitourinario,Leve
+416,Dolor en espalda baja lateral acompañado de malestar general,Genitourinario,Leve
+417,Dolor en espalda baja lateral de 2 días de evolución,Genitourinario,Leve
+418,Dolor en espalda baja lateral de 2 semanas de evolución,Genitourinario,Leve
+419,Dolor en espalda baja lateral de 5 días de evolución,Genitourinario,Leve
+420,Dolor en espalda baja lateral de carácter recurrente,Genitourinario,Leve
+421,"Eritema, prurito y secreción en glande y prepucio",Genitourinario,Leve
+422,"Escape involuntario de orina al toser, reír o hacer esfuerzo",Genitourinario,Leve
+423,Goteo terminal postmiccional persistente,Genitourinario,Leve
+424,Necesidad frecuente de orinar acompañado de malestar general,Genitourinario,Leve
+425,Necesidad frecuente de orinar de 2 días de evolución,Genitourinario,Leve
+426,Necesidad frecuente de orinar de 2 semanas de evolución,Genitourinario,Leve
+427,Necesidad frecuente de orinar de 5 días de evolución,Genitourinario,Leve
+428,Necesidad frecuente de orinar de carácter recurrente,Genitourinario,Leve
+429,Nicturia frecuente (más de 3 veces por noche),Genitourinario,Leve
+430,Orina turbia y fétida,Genitourinario,Leve
+431,Polaquiuria (aumento en la frecuencia urinaria con escaso volumen),Genitourinario,Leve
+432,Sensación de no vaciar completamente la vejiga acompañado de malestar general,Genitourinario,Leve
+433,Sensación de no vaciar completamente la vejiga de 2 días de evolución,Genitourinario,Leve
+434,Sensación de no vaciar completamente la vejiga de 2 semanas de evolución,Genitourinario,Leve
+435,Sensación de no vaciar completamente la vejiga de 5 días de evolución,Genitourinario,Leve
+436,Sensación de no vaciar completamente la vejiga de carácter recurrente,Genitourinario,Leve
+437,Tenesmo vesical (sensación de vaciamiento incompleto),Genitourinario,Leve
+438,Urgencia miccional imperiosa,Genitourinario,Leve
+439,Aumento de volumen escrotal doloroso con eritema,Genitourinario,Moderada
+440,Disminución del calibre y fuerza del chorro urinario,Genitourinario,Moderada
+441,Dolor suprapúbico opresivo persistente,Genitourinario,Moderada
+442,Hematuria macroscópica indolora,Genitourinario,Moderada
+443,Lesión ulcerosa genital indolora,Genitourinario,Moderada
+444,Orina espumosa persistente,Genitourinario,Moderada
+445,Secreción uretral purulenta matutina,Genitourinario,Moderada
+446,Vesículas dolorosas agrupadas en región genital,Genitourinario,Moderada
+447,Actividad uterina regular cada 5 minutos en embarazo de término,Gineco-Obstétrico,Grave
+448,"Cefalea intensa, fosfenos y acúfenos en mujer embarazada",Gineco-Obstétrico,Grave
+449,Contracciones uterinas regulares dolorosas antes de la semana 37,Gineco-Obstétrico,Grave
+450,Disminución o ausencia de movimientos fetales percibidos,Gineco-Obstétrico,Grave
+451,Dolor en epigastrio en barra en tercer trimestre de embarazo,Gineco-Obstétrico,Grave
+452,Edema facial y de manos progresivo en el embarazo,Gineco-Obstétrico,Grave
+453,Salida de líquido claro abundante por vagina en embarazo (sospecha RPM),Gineco-Obstétrico,Grave
+454,Sangrado transvaginal abundante con coágulos fuera de ciclo,Gineco-Obstétrico,Grave
+455,Sangrado transvaginal en segundo o tercer trimestre de embarazo,Gineco-Obstétrico,Grave
+456,Sangrado transvaginal escaso en primer trimestre de embarazo,Gineco-Obstétrico,Grave
+457,Sangrado transvaginal postmenopáusico,Gineco-Obstétrico,Grave
+458,Secreción sanguinolenta unilateral por pezón,Gineco-Obstétrico,Grave
+459,Bochornos nocturnos frecuentes acompañado de malestar general,Gineco-Obstétrico,Leve
+460,Bochornos nocturnos frecuentes de 2 días de evolución,Gineco-Obstétrico,Leve
+461,Bochornos nocturnos frecuentes de 2 semanas de evolución,Gineco-Obstétrico,Leve
+462,Bochornos nocturnos frecuentes de 5 días de evolución,Gineco-Obstétrico,Leve
+463,Bochornos nocturnos frecuentes de carácter recurrente,Gineco-Obstétrico,Leve
+464,"Bochornos, sudoración nocturna e irritabilidad climatérica",Gineco-Obstétrico,Leve
+465,Dispareunia (dolor durante las relaciones sexuales),Gineco-Obstétrico,Leve
+466,Dolor mamario bilateral acompañado de malestar general,Gineco-Obstétrico,Leve
+467,Dolor mamario bilateral de 2 días de evolución,Gineco-Obstétrico,Leve
+468,Dolor mamario bilateral de 2 semanas de evolución,Gineco-Obstétrico,Leve
+469,Dolor mamario bilateral de 5 días de evolución,Gineco-Obstétrico,Leve
+470,Dolor mamario bilateral de carácter recurrente,Gineco-Obstétrico,Leve
+471,Dolor pélvico bajo tipo cólico acompañado de malestar general,Gineco-Obstétrico,Leve
+472,Dolor pélvico bajo tipo cólico de 2 días de evolución,Gineco-Obstétrico,Leve
+473,Dolor pélvico bajo tipo cólico de 2 semanas de evolución,Gineco-Obstétrico,Leve
+474,Dolor pélvico bajo tipo cólico de 5 días de evolución,Gineco-Obstétrico,Leve
+475,Dolor pélvico bajo tipo cólico de carácter recurrente,Gineco-Obstétrico,Leve
+476,Flujo vaginal anormal con molestia acompañado de malestar general,Gineco-Obstétrico,Leve
+477,Flujo vaginal anormal con molestia de 2 días de evolución,Gineco-Obstétrico,Leve
+478,Flujo vaginal anormal con molestia de 2 semanas de evolución,Gineco-Obstétrico,Leve
+479,Flujo vaginal anormal con molestia de 5 días de evolución,Gineco-Obstétrico,Leve
+480,Flujo vaginal anormal con molestia de carácter recurrente,Gineco-Obstétrico,Leve
+481,Flujo vaginal blanquecino grumoso con prurito vulvar intenso,Gineco-Obstétrico,Leve
+482,Flujo vaginal grisáceo fétido (olor a pescado),Gineco-Obstétrico,Leve
+483,Mastalgia bilateral premenstrual,Gineco-Obstétrico,Leve
+484,Resequedad vaginal persistente postmenopáusica,Gineco-Obstétrico,Leve
+485,Retraso menstrual con náusea leve acompañado de malestar general,Gineco-Obstétrico,Leve
+486,Retraso menstrual con náusea leve de 2 días de evolución,Gineco-Obstétrico,Leve
+487,Retraso menstrual con náusea leve de 2 semanas de evolución,Gineco-Obstétrico,Leve
+488,Retraso menstrual con náusea leve de 5 días de evolución,Gineco-Obstétrico,Leve
+489,Retraso menstrual con náusea leve de carácter recurrente,Gineco-Obstétrico,Leve
+490,Retraso menstrual de más de 15 días con náusea matutina,Gineco-Obstétrico,Leve
+491,Amenorrea secundaria mayor a 3 meses,Gineco-Obstétrico,Moderada
+492,Dismenorrea incapacitante durante los primeros días menstruales,Gineco-Obstétrico,Moderada
+493,Dolor pélvico bilateral con fiebre y flujo purulento,Gineco-Obstétrico,Moderada
+494,"Eritema, induración y dolor agudo en mama durante lactancia",Gineco-Obstétrico,Moderada
+495,Flujo vaginal amarillo-verdoso espumoso con irritación,Gineco-Obstétrico,Moderada
+496,Masa dolorosa caliente en labio mayor vaginal (bartolinitis),Gineco-Obstétrico,Moderada
+497,Náusea y vómito incoercible del embarazo con pérdida de peso,Gineco-Obstétrico,Moderada
+498,Palpación de nódulo indoloro en mama derecha,Gineco-Obstétrico,Moderada
+499,Palpación de nódulo indoloro en mama izquierda,Gineco-Obstétrico,Moderada
+500,Secreción láctea por pezón fuera de lactancia (galactorrea),Gineco-Obstétrico,Moderada
+501,Sensación de cuerpo extraño o bulto en introito vaginal al hacer esfuerzo,Gineco-Obstétrico,Moderada
+502,Fiebre persistente en paciente con quimioterapia reciente,Hematológico,Grave
+503,Pica (deseo compulsivo de masticar hielo o tierra),Hematológico,Leve
+504,Prurito intenso posterior a baño con agua caliente,Hematológico,Leve
+505,Uñas quebradizas en forma de cuchara (coiloniquia),Hematológico,Leve
+506,Adenomegalias axilares o inguinales persistentes,Hematológico,Moderada
+507,Adenomegalias cervicales indoloras de crecimiento progresivo,Hematológico,Moderada
+508,Dolor óseo difuso persistente en costillas y espalda,Hematológico,Moderada
+509,Equimosis fáciles ante traumatismos mínimos,Hematológico,Moderada
+510,Fatiga fácil y disnea leve secundaria a anemia,Hematológico,Moderada
+511,Gingivorragia espontánea recurrente,Hematológico,Moderada
+512,Palidez generalizada de piel y mucosas conjuntivales,Hematológico,Moderada
+513,Sangrado menstrual excesivo con datos de anemia,Hematológico,Moderada
+514,Sensación de pesantez en hipocondrio izquierdo (esplenomegalia),Hematológico,Moderada
+515,Sudoración nocturna profusa que empapa la ropa,Hematológico,Moderada
+516,Deformidad evidente y crepitación ósea tras traumatismo en extremidad,Musculoesquelético,Grave
+517,Impotencia funcional completa tras caída sobre muñeca,Musculoesquelético,Grave
+518,Aumento de volumen duro en dorso de muñeca,Musculoesquelético,Leve
+519,Aumento de volumen fluctuante en cara posterior de rodilla,Musculoesquelético,Leve
+520,Calambres musculares frecuentes en pantorrillas,Musculoesquelético,Leve
+521,Chasquido y bloqueo doloroso al extender dedo anular,Musculoesquelético,Leve
+522,Dolor agudo en región plantar del talón al dar los primeros pasos por la mañana,Musculoesquelético,Leve
+523,Dolor articular crónico en codo derecho con rigidez matutina,Musculoesquelético,Leve
+524,Dolor articular crónico en codo izquierdo con rigidez matutina,Musculoesquelético,Leve
+525,Dolor articular crónico en hombro derecho con rigidez matutina,Musculoesquelético,Leve
+526,Dolor articular crónico en hombro izquierdo con rigidez matutina,Musculoesquelético,Leve
+527,Dolor articular crónico en muñeca derecha con rigidez matutina,Musculoesquelético,Leve
+528,Dolor articular crónico en muñeca izquierda con rigidez matutina,Musculoesquelético,Leve
+529,Dolor articular crónico en tobillo derecho con rigidez matutina,Musculoesquelético,Leve
+530,Dolor articular crónico en tobillo izquierdo con rigidez matutina,Musculoesquelético,Leve
+531,Dolor en cara lateral del codo al empuñar o levantar objetos,Musculoesquelético,Leve
+532,Dolor en pared torácica anterior reproducible a la palpación costal,Musculoesquelético,Leve
+533,Dolor en rodilla al subir y bajar escaleras con crepitación,Musculoesquelético,Leve
+534,Dolor intenso en base del pulgar al realizar pinza o girar llaves,Musculoesquelético,Moderada
+535,Dolor mecánico en codo derecho que aumenta con el movimiento,Musculoesquelético,Leve
+536,Dolor mecánico en codo izquierdo que aumenta con el movimiento,Musculoesquelético,Leve
+537,Dolor mecánico en columna cervical que aumenta con el movimiento,Musculoesquelético,Leve
+538,Dolor mecánico en hombro derecho que aumenta con el movimiento,Musculoesquelético,Leve
+539,Dolor mecánico en hombro izquierdo que aumenta con el movimiento,Musculoesquelético,Leve
+540,Dolor mecánico en muñeca derecha que aumenta con el movimiento,Musculoesquelético,Leve
+541,Dolor mecánico en muñeca izquierda que aumenta con el movimiento,Musculoesquelético,Leve
+542,Dolor mecánico en tobillo derecho que aumenta con el movimiento,Musculoesquelético,Leve
+543,Dolor mecánico en tobillo izquierdo que aumenta con el movimiento,Musculoesquelético,Leve
+544,Dolor articular crónico en cadera derecha con rigidez matutina,Musculoesquelético,Moderada
+545,Dolor articular crónico en cadera izquierda con rigidez matutina,Musculoesquelético,Moderada
+546,Dolor articular crónico en rodilla derecha con rigidez matutina,Musculoesquelético,Moderada
+547,Dolor articular crónico en rodilla izquierda con rigidez matutina,Musculoesquelético,Moderada
+548,Dolor cervical con tensión muscular con rigidez al despertar,Musculoesquelético,Moderada
+549,Dolor cervical con tensión muscular de 2 semanas de evolución,Musculoesquelético,Moderada
+550,Dolor cervical con tensión muscular de 4 días de evolución,Musculoesquelético,Moderada
+551,Dolor cervical con tensión muscular de evolución crónica (>3 meses),Musculoesquelético,Moderada
+552,Dolor cervical con tensión muscular de inicio agudo tras esfuerzo,Musculoesquelético,Moderada
+553,Dolor cervical con tensión muscular que limita actividades laborales,Musculoesquelético,Moderada
+554,Dolor difuso generalizado en puntos musculares con fatiga crónica,Musculoesquelético,Moderada
+555,Dolor dorsal interescapular con rigidez al despertar,Musculoesquelético,Moderada
+556,Dolor dorsal interescapular de 2 semanas de evolución,Musculoesquelético,Moderada
+557,Dolor dorsal interescapular de 4 días de evolución,Musculoesquelético,Moderada
+558,Dolor dorsal interescapular de evolución crónica (>3 meses),Musculoesquelético,Moderada
+559,Dolor dorsal interescapular de inicio agudo tras esfuerzo,Musculoesquelético,Moderada
+560,Dolor dorsal interescapular que limita actividades laborales,Musculoesquelético,Moderada
+561,Dolor en hombro derecho al cargar con rigidez al despertar,Musculoesquelético,Moderada
+562,Dolor en hombro derecho al cargar de 2 semanas de evolución,Musculoesquelético,Moderada
+563,Dolor en hombro derecho al cargar de 4 días de evolución,Musculoesquelético,Moderada
+564,Dolor en hombro derecho al cargar de evolución crónica (>3 meses),Musculoesquelético,Moderada
+565,Dolor en hombro derecho al cargar de inicio agudo tras esfuerzo,Musculoesquelético,Moderada
+566,Dolor en hombro derecho al cargar que limita actividades laborales,Musculoesquelético,Moderada
+567,Dolor en hombro izquierdo al cargar de 2 semanas de evolución,Musculoesquelético,Moderada
+568,Dolor en hombro izquierdo al cargar de 4 días de evolución,Musculoesquelético,Moderada
+569,Dolor en hombro izquierdo al cargar de inicio agudo tras esfuerzo,Musculoesquelético,Moderada
+570,Dolor en hombro que impide elevar el brazo por encima de la cabeza,Musculoesquelético,Moderada
+571,Dolor lumbar irradiado a glúteo y cara posterior de pierna derecha,Musculoesquelético,Moderada
+572,Dolor lumbar irradiado a glúteo y cara posterior de pierna izquierda,Musculoesquelético,Moderada
+573,Dolor lumbar mecánico con rigidez al despertar,Musculoesquelético,Moderada
+574,Dolor lumbar mecánico de 2 semanas de evolución,Musculoesquelético,Moderada
+575,Dolor lumbar mecánico de 4 días de evolución,Musculoesquelético,Moderada
+576,Dolor lumbar mecánico de evolución crónica (>3 meses),Musculoesquelético,Moderada
+577,Dolor lumbar mecánico de inicio agudo tras esfuerzo,Musculoesquelético,Moderada
+578,Dolor lumbar mecánico que limita actividades laborales,Musculoesquelético,Moderada
+579,Dolor mecánico en cadera derecha que aumenta con el movimiento,Musculoesquelético,Moderada
+580,Dolor mecánico en cadera izquierda que aumenta con el movimiento,Musculoesquelético,Moderada
+581,Dolor mecánico en columna lumbar que aumenta con el movimiento,Musculoesquelético,Moderada
+582,Dolor mecánico en rodilla derecha que aumenta con el movimiento,Musculoesquelético,Moderada
+583,Dolor mecánico en rodilla izquierda que aumenta con el movimiento,Musculoesquelético,Moderada
+584,Dolor monoarticular agudo intenso con eritema en primer ortejo (podagra),Musculoesquelético,Moderada
+585,Dolor nocturno en hombro al recostarse sobre el lado afectado,Musculoesquelético,Moderada
+586,Equimosis y dolor postraumático en cadera derecha,Musculoesquelético,Moderada
+587,Equimosis y dolor postraumático en cadera izquierda,Musculoesquelético,Moderada
+588,Equimosis y dolor postraumático en codo derecho,Musculoesquelético,Moderada
+589,Equimosis y dolor postraumático en codo izquierdo,Musculoesquelético,Moderada
+590,Equimosis y dolor postraumático en hombro derecho,Musculoesquelético,Moderada
+591,Equimosis y dolor postraumático en hombro izquierdo,Musculoesquelético,Moderada
+592,Equimosis y dolor postraumático en muñeca derecha,Musculoesquelético,Moderada
+593,Equimosis y dolor postraumático en muñeca izquierda,Musculoesquelético,Moderada
+594,Equimosis y dolor postraumático en rodilla derecha,Musculoesquelético,Moderada
+595,Equimosis y dolor postraumático en rodilla izquierda,Musculoesquelético,Moderada
+596,Equimosis y dolor postraumático en tobillo derecho,Musculoesquelético,Moderada
+597,Equimosis y dolor postraumático en tobillo izquierdo,Musculoesquelético,Moderada
+598,Espasmo y rigidez cervical aguda con limitación para girar el cuello,Musculoesquelético,Moderada
+599,Incapacidad para apoyar el pie derecho tras torcedura de tobillo,Musculoesquelético,Moderada
+600,Incapacidad para apoyar el pie izquierdo tras torcedura de tobillo,Musculoesquelético,Moderada
+601,Inflamación y aumento de volumen en cadera derecha,Musculoesquelético,Moderada
+602,Inflamación y aumento de volumen en cadera izquierda,Musculoesquelético,Moderada
+603,Inflamación y aumento de volumen en codo derecho,Musculoesquelético,Moderada
+604,Inflamación y aumento de volumen en codo izquierdo,Musculoesquelético,Moderada
+605,Inflamación y aumento de volumen en columna cervical,Musculoesquelético,Moderada
+606,Inflamación y aumento de volumen en columna lumbar,Musculoesquelético,Moderada
+607,Inflamación y aumento de volumen en hombro derecho,Musculoesquelético,Moderada
+608,Inflamación y aumento de volumen en hombro izquierdo,Musculoesquelético,Moderada
+609,Inflamación y aumento de volumen en muñeca derecha,Musculoesquelético,Moderada
+610,Inflamación y aumento de volumen en muñeca izquierda,Musculoesquelético,Moderada
+611,Inflamación y aumento de volumen en rodilla derecha,Musculoesquelético,Moderada
+612,Inflamación y aumento de volumen en rodilla izquierda,Musculoesquelético,Moderada
+613,Inflamación y aumento de volumen en tobillo derecho,Musculoesquelético,Moderada
+614,Inflamación y aumento de volumen en tobillo izquierdo,Musculoesquelético,Moderada
+615,Limitación funcional dolorosa en cadera derecha,Musculoesquelético,Moderada
+616,Limitación funcional dolorosa en cadera izquierda,Musculoesquelético,Moderada
+617,Limitación funcional dolorosa en codo derecho,Musculoesquelético,Moderada
+618,Limitación funcional dolorosa en codo izquierdo,Musculoesquelético,Moderada
+619,Limitación funcional dolorosa en columna cervical,Musculoesquelético,Moderada
+620,Limitación funcional dolorosa en columna lumbar,Musculoesquelético,Moderada
+621,Limitación funcional dolorosa en hombro derecho,Musculoesquelético,Moderada
+622,Limitación funcional dolorosa en hombro izquierdo,Musculoesquelético,Moderada
+623,Limitación funcional dolorosa en muñeca derecha,Musculoesquelético,Moderada
+624,Limitación funcional dolorosa en muñeca izquierda,Musculoesquelético,Moderada
+625,Limitación funcional dolorosa en rodilla derecha,Musculoesquelético,Moderada
+626,Limitación funcional dolorosa en rodilla izquierda,Musculoesquelético,Moderada
+627,Limitación funcional dolorosa en tobillo derecho,Musculoesquelético,Moderada
+628,Limitación funcional dolorosa en tobillo izquierdo,Musculoesquelético,Moderada
+629,Limitación progresiva de arcos de movilidad en cadera,Musculoesquelético,Moderada
+630,Lumbalgia aguda tras cargar objeto pesado,Musculoesquelético,Moderada
+631,Rigidez articular matutina en manos mayor a 60 minutos,Musculoesquelético,Moderada
+632,Sensación de inestabilidad o falseo de rodilla al caminar,Musculoesquelético,Moderada
+633,Tumefacción simétrica dolorosa en interfalángicas proximales y metacarpofalángicas,Musculoesquelético,Moderada
+634,Afasia (incapacidad súbita para hablar o comprender lenguaje),Neurológico,Grave
+635,Asimetría facial súbita con imposibilidad para cerrar el ojo,Neurológico,Grave
+636,Cefalea en trueno de inicio súbito e intensidad máxima,Neurológico,Grave
+637,Cefalea frontal de intensidad severa refractaria a analgésicos,Neurológico,Grave
+638,Cefalea holocraneana de intensidad severa refractaria a analgésicos,Neurológico,Grave
+639,Confusión aguda y agitación psicomotriz,Neurológico,Grave
+640,Crisis convulsiva tónico-clónica generalizada presenciada,Neurológico,Grave
+641,Debilidad muscular progresiva de intensidad severa refractaria a analgésicos,Neurológico,Grave
+642,Desviación de la comisura labial de inicio súbito,Neurológico,Grave
+643,Disartria (dificultad repentina para articular palabras),Neurológico,Grave
+644,Dolor neuropático ardoroso de intensidad severa refractaria a analgésicos,Neurológico,Grave
+645,Hemiparesia súbita derecha (pérdida de fuerza en brazo y pierna),Neurológico,Grave
+646,Hemiparesia súbita izquierda (pérdida de fuerza en brazo y pierna),Neurológico,Grave
+647,Parestesias (hormigueo) de intensidad severa refractaria a analgésicos,Neurológico,Grave
+648,Rigidez de nuca acompañada de fiebre y fotofobia,Neurológico,Grave
+649,Cefalea frontal de intensidad leve a moderada,Neurológico,Leve
+650,Cefalea frontal de predominio vespertino,Neurológico,Leve
+651,Cefalea frontal en miembro inferior derecho,Neurológico,Leve
+652,Cefalea frontal en miembro inferior izquierdo,Neurológico,Leve
+653,Cefalea frontal en miembro superior derecho,Neurológico,Leve
+654,Cefalea frontal en miembro superior izquierdo,Neurológico,Leve
+655,Cefalea holocraneana de intensidad leve a moderada,Neurológico,Leve
+656,Cefalea opresiva bilateral en banda,Neurológico,Leve
+657,Debilidad muscular progresiva de intensidad leve a moderada,Neurológico,Moderada
+658,Dolor neuropático ardoroso de intensidad leve a moderada,Neurológico,Leve
+659,Mareo inespecífico con sensación de inestabilidad,Neurológico,Leve
+660,Parestesias (hormigueo) de intensidad leve a moderada,Neurológico,Leve
+661,Parestesias (hormigueo) de predominio vespertino,Neurológico,Leve
+662,Parestesias (hormigueo) en miembro inferior derecho,Neurológico,Leve
+663,Parestesias (hormigueo) en miembro inferior izquierdo,Neurológico,Leve
+664,Parestesias (hormigueo) en miembro superior derecho,Neurológico,Leve
+665,Parestesias (hormigueo) en miembro superior izquierdo,Neurológico,Leve
+666,"Parestesias nocturnas en pulgar, índice y dedo medio de mano derecha",Neurológico,Leve
+667,"Parestesias nocturnas en pulgar, índice y dedo medio de mano izquierda",Neurológico,Leve
+668,Somnolencia excesiva diurna a pesar de dormir,Neurológico,Leve
+669,Temblor postural bilateral en manos al sostener objetos,Neurológico,Leve
+670,Adormecimiento en plantas de ambos pies con respuesta parcial a analgésicos,Neurológico,Moderada
+671,Adormecimiento en plantas de ambos pies de 1 semana de evolución,Neurológico,Moderada
+672,Adormecimiento en plantas de ambos pies de 3 días de evolución,Neurológico,Moderada
+673,Adormecimiento en plantas de ambos pies de evolución crónica intermitente,Neurológico,Moderada
+674,Adormecimiento en plantas de ambos pies de inicio reciente,Neurológico,Moderada
+675,Adormecimiento en plantas de ambos pies que empeora con el estrés laboral,Neurológico,Moderada
+676,Ardor punzante en piernas por la noche con respuesta parcial a analgésicos,Neurológico,Moderada
+677,Ardor punzante en piernas por la noche de 1 semana de evolución,Neurológico,Moderada
+678,Ardor punzante en piernas por la noche de 3 días de evolución,Neurológico,Moderada
+679,Ardor punzante en piernas por la noche de evolución crónica intermitente,Neurológico,Moderada
+680,Ardor punzante en piernas por la noche de inicio reciente,Neurológico,Moderada
+681,Ardor punzante en piernas por la noche que empeora con el estrés laboral,Neurológico,Moderada
+682,Bradicinesia y rigidez progresiva para iniciar la marcha,Neurológico,Moderada
+683,Cefalea hemicraneana pulsátil con fotofobia y fonofobia,Neurológico,Moderada
+684,Cefalea holocraneana de predominio vespertino,Neurológico,Moderada
+685,Cefalea holocraneana en miembro inferior derecho,Neurológico,Moderada
+686,Cefalea holocraneana en miembro inferior izquierdo,Neurológico,Moderada
+687,Cefalea holocraneana en miembro superior derecho,Neurológico,Moderada
+688,Cefalea holocraneana en miembro superior izquierdo,Neurológico,Moderada
+689,Cefalea occipital matutina persistente,Neurológico,Moderada
+690,Cefalea precedida de aura visual (escotomas centelleantes),Neurológico,Moderada
+691,Debilidad muscular progresiva de predominio vespertino,Neurológico,Moderada
+692,Debilidad muscular progresiva en miembro inferior derecho,Neurológico,Moderada
+693,Debilidad muscular progresiva en miembro inferior izquierdo,Neurológico,Moderada
+694,Debilidad muscular progresiva en miembro superior derecho,Neurológico,Moderada
+695,Debilidad muscular progresiva en miembro superior izquierdo,Neurológico,Moderada
+696,Disminución progresiva de la sensibilidad en plantas de los pies,Neurológico,Moderada
+697,Dolor de cabeza opresivo bilateral con respuesta parcial a analgésicos,Neurológico,Moderada
+698,Dolor de cabeza opresivo bilateral de 1 semana de evolución,Neurológico,Moderada
+699,Dolor de cabeza opresivo bilateral de 3 días de evolución,Neurológico,Moderada
+700,Dolor de cabeza opresivo bilateral de evolución crónica intermitente,Neurológico,Moderada
+701,Dolor de cabeza opresivo bilateral de inicio reciente,Neurológico,Moderada
+702,Dolor de cabeza opresivo bilateral que empeora con el estrés laboral,Neurológico,Moderada
+703,Dolor de cabeza pulsátil unilateral con respuesta parcial a analgésicos,Neurológico,Moderada
+704,Dolor de cabeza pulsátil unilateral de 1 semana de evolución,Neurológico,Moderada
+705,Dolor de cabeza pulsátil unilateral de 3 días de evolución,Neurológico,Moderada
+706,Dolor de cabeza pulsátil unilateral de evolución crónica intermitente,Neurológico,Moderada
+707,Dolor de cabeza pulsátil unilateral de inicio reciente,Neurológico,Moderada
+708,Dolor de cabeza pulsátil unilateral que empeora con el estrés laboral,Neurológico,Moderada
+709,Dolor facial punzante tipo descarga eléctrica en hemicara derecha,Neurológico,Moderada
+710,Dolor facial punzante tipo descarga eléctrica en hemicara izquierda,Neurológico,Moderada
+711,Dolor neuropático ardoroso de predominio vespertino,Neurológico,Moderada
+712,Dolor neuropático ardoroso en miembro inferior derecho,Neurológico,Moderada
+713,Dolor neuropático ardoroso en miembro inferior izquierdo,Neurológico,Moderada
+714,Dolor neuropático ardoroso en miembro superior derecho,Neurológico,Moderada
+715,Dolor neuropático ardoroso en miembro superior izquierdo,Neurológico,Moderada
+716,Episodios breves de desconexión del medio (ausencias),Neurológico,Moderada
+717,Episodios de vértigo al girar la cabeza con respuesta parcial a analgésicos,Neurológico,Moderada
+718,Episodios de vértigo al girar la cabeza de 1 semana de evolución,Neurológico,Moderada
+719,Episodios de vértigo al girar la cabeza de 3 días de evolución,Neurológico,Moderada
+720,Episodios de vértigo al girar la cabeza de evolución crónica intermitente,Neurológico,Moderada
+721,Episodios de vértigo al girar la cabeza de inicio reciente,Neurológico,Moderada
+722,Episodios de vértigo al girar la cabeza que empeora con el estrés laboral,Neurológico,Moderada
+723,Hormigueo en dedos de la mano derecha con respuesta parcial a analgésicos,Neurológico,Moderada
+724,Hormigueo en dedos de la mano derecha de 1 semana de evolución,Neurológico,Moderada
+725,Hormigueo en dedos de la mano derecha de 3 días de evolución,Neurológico,Moderada
+726,Hormigueo en dedos de la mano derecha de evolución crónica intermitente,Neurológico,Moderada
+727,Hormigueo en dedos de la mano derecha de inicio reciente,Neurológico,Moderada
+728,Hormigueo en dedos de la mano derecha que empeora con el estrés laboral,Neurológico,Moderada
+729,Hormigueo en dedos de la mano izquierda con respuesta parcial a analgésicos,Neurológico,Moderada
+730,Hormigueo en dedos de la mano izquierda de 1 semana de evolución,Neurológico,Moderada
+731,Hormigueo en dedos de la mano izquierda de 3 días de evolución,Neurológico,Moderada
+732,Hormigueo en dedos de la mano izquierda de evolución crónica intermitente,Neurológico,Moderada
+733,Hormigueo en dedos de la mano izquierda de inicio reciente,Neurológico,Moderada
+734,Hormigueo en dedos de la mano izquierda que empeora con el estrés laboral,Neurológico,Moderada
+735,Hormigueo y ardor en calcetín en ambos pies,Neurológico,Moderada
+736,Inestabilidad de la marcha (ataxia) con caídas frecuentes,Neurológico,Moderada
+737,Pérdida progresiva de la memoria reciente con desorientación,Neurológico,Moderada
+738,Sensación de mareo al caminar con respuesta parcial a analgésicos,Neurológico,Moderada
+739,Sensación de mareo al caminar de 1 semana de evolución,Neurológico,Moderada
+740,Sensación de mareo al caminar de 3 días de evolución,Neurológico,Moderada
+741,Sensación de mareo al caminar de evolución crónica intermitente,Neurológico,Moderada
+742,Sensación de mareo al caminar de inicio reciente,Neurológico,Moderada
+743,Sensación de mareo al caminar que empeora con el estrés laboral,Neurológico,Moderada
+744,Temblor fino en reposo de mano dominante,Neurológico,Moderada
+745,Vértigo intenso continuo con náusea y nistagmo,Neurológico,Moderada
+746,Vértigo rotatorio breve al cambiar de posición en la cama,Neurológico,Moderada
+747,Zumbido de cabeza y pesadez occipital con respuesta parcial a analgésicos,Neurológico,Moderada
+748,Zumbido de cabeza y pesadez occipital de 1 semana de evolución,Neurológico,Moderada
+749,Zumbido de cabeza y pesadez occipital de 3 días de evolución,Neurológico,Moderada
+750,Zumbido de cabeza y pesadez occipital de evolución crónica intermitente,Neurológico,Moderada
+751,Zumbido de cabeza y pesadez occipital de inicio reciente,Neurológico,Moderada
+752,Zumbido de cabeza y pesadez occipital que empeora con el estrés laboral,Neurológico,Moderada
+753,Diplopía (visión doble) binocular de inicio reciente,Oftalmológico,Grave
+754,Dolor ocular intenso acompañado de cefalea y halos alrededor de luces,Oftalmológico,Grave
+755,Ojo rojo unilateral doloroso con disminución de agudeza visual,Oftalmológico,Grave
+756,Percepción de moscas volantes (miodesopsias) y destellos luminosos (fotopsias),Oftalmológico,Grave
+757,Pérdida súbita indolora de la visión en un ojo,Oftalmológico,Grave
+758,Ardor ocular y fatiga visual al leer o usar pantallas,Oftalmológico,Leve
+759,Ardor y resequedad en los ojos de 1 semana de evolución,Oftalmológico,Leve
+760,Ardor y resequedad en los ojos de 2 días de evolución,Oftalmológico,Leve
+761,Ardor y resequedad en los ojos de evolución crónica progresiva,Oftalmológico,Leve
+762,Ardor y resequedad en los ojos de predominio vespertino,Oftalmológico,Leve
+763,Ardor y resequedad en los ojos sin mejoría con gotas comerciales,Oftalmológico,Leve
+764,Crecimiento carnoso triangular en conjuntiva nasal,Oftalmológico,Leve
+765,Enrojecimiento ocular con lagaña de 1 semana de evolución,Oftalmológico,Leve
+766,Enrojecimiento ocular con lagaña de 2 días de evolución,Oftalmológico,Leve
+767,Enrojecimiento ocular con lagaña de evolución crónica progresiva,Oftalmológico,Leve
+768,Enrojecimiento ocular con lagaña de predominio vespertino,Oftalmológico,Leve
+769,Enrojecimiento ocular con lagaña sin mejoría con gotas comerciales,Oftalmológico,Leve
+770,Lagrimeo constante unilateral (epífora),Oftalmológico,Leve
+771,Mancha roja brillante indolora en conjuntiva ocular,Oftalmológico,Leve
+772,Nódulo palpebral doloroso y enrojecido en borde ciliar,Oftalmológico,Leve
+773,Nódulo palpebral firme e indoloro de semanas de evolución,Oftalmológico,Leve
+774,Ojo rojo bilateral con secreción amarillenta matutina,Oftalmológico,Leve
+775,Prurito ocular bilateral intenso con lagrimeo claro,Oftalmológico,Leve
+776,Sensación de basurita en el ojo de 1 semana de evolución,Oftalmológico,Leve
+777,Sensación de basurita en el ojo de 2 días de evolución,Oftalmológico,Leve
+778,Sensación de basurita en el ojo de evolución crónica progresiva,Oftalmológico,Leve
+779,Sensación de basurita en el ojo de predominio vespertino,Oftalmológico,Leve
+780,Sensación de basurita en el ojo sin mejoría con gotas comerciales,Oftalmológico,Leve
+781,Sensación de cuerpo extraño o arenilla en ambos ojos,Oftalmológico,Leve
+782,Visión borrosa intermitente de 1 semana de evolución,Oftalmológico,Leve
+783,Visión borrosa intermitente de 2 días de evolución,Oftalmológico,Leve
+784,Visión borrosa intermitente de evolución crónica progresiva,Oftalmológico,Leve
+785,Visión borrosa intermitente de predominio vespertino,Oftalmológico,Leve
+786,Visión borrosa intermitente sin mejoría con gotas comerciales,Oftalmológico,Leve
+787,Visión borrosa progresiva para lectura cercana,Oftalmológico,Leve
+788,Visión borrosa progresiva para objetos lejanos,Oftalmológico,Leve
+789,Caída progresiva del párpado superior (ptosis),Oftalmológico,Moderada
+790,Disminución progresiva de visión con deslumbramiento nocturno,Oftalmológico,Moderada
+791,Fotofobia intensa con dolor ocular profundo,Oftalmológico,Moderada
+792,Pérdida progresiva del campo visual periférico,Oftalmológico,Moderada
+793,Hipoacusia súbita unilateral,Otorrinolaringológico,Grave
+794,Otorragia (sangrado por conducto auditivo) postraumática,Otorrinolaringológico,Grave
+795,Trismo y dolor intenso unilateral de garganta con voz gangosa,Otorrinolaringológico,Grave
+796,Acúfeno (zumbido agudo constante) en oído derecho,Otorrinolaringológico,Leve
+797,Acúfeno (zumbido agudo constante) en oído izquierdo,Otorrinolaringológico,Leve
+798,Acúfeno bilateral crónico,Otorrinolaringológico,Leve
+799,Disminución gradual de la audición de 1 semana de evolución,Otorrinolaringológico,Leve
+800,Disminución gradual de la audición de 2 días de evolución,Otorrinolaringológico,Leve
+801,Disminución gradual de la audición de evolución crónica progresiva,Otorrinolaringológico,Leve
+802,Disminución gradual de la audición de predominio vespertino,Otorrinolaringológico,Leve
+803,Disminución gradual de la audición sin mejoría con gotas comerciales,Otorrinolaringológico,Leve
+804,Dolor de oído punzante de 1 semana de evolución,Otorrinolaringológico,Leve
+805,Dolor de oído punzante de 2 días de evolución,Otorrinolaringológico,Leve
+806,Dolor de oído punzante de evolución crónica progresiva,Otorrinolaringológico,Leve
+807,Dolor de oído punzante de predominio vespertino,Otorrinolaringológico,Leve
+808,Dolor de oído punzante sin mejoría con gotas comerciales,Otorrinolaringológico,Leve
+809,Obstrucción nasal crónica unilateral persistente,Otorrinolaringológico,Leve
+810,Plenitud ótica (sensación de oído tapado) derecha,Otorrinolaringológico,Leve
+811,Plenitud ótica (sensación de oído tapado) izquierda,Otorrinolaringológico,Leve
+812,Presión dolorosa en frente y mejillas de 1 semana de evolución,Otorrinolaringológico,Leve
+813,Presión dolorosa en frente y mejillas de 2 días de evolución,Otorrinolaringológico,Leve
+814,Presión dolorosa en frente y mejillas de evolución crónica progresiva,Otorrinolaringológico,Leve
+815,Presión dolorosa en frente y mejillas de predominio vespertino,Otorrinolaringológico,Leve
+816,Presión dolorosa en frente y mejillas sin mejoría con gotas comerciales,Otorrinolaringológico,Leve
+817,Prurito intenso en conducto auditivo externo,Otorrinolaringológico,Leve
+818,Sangrado nasal leve recurrente de 1 semana de evolución,Otorrinolaringológico,Leve
+819,Sangrado nasal leve recurrente de 2 días de evolución,Otorrinolaringológico,Leve
+820,Sangrado nasal leve recurrente de evolución crónica progresiva,Otorrinolaringológico,Leve
+821,Sangrado nasal leve recurrente de predominio vespertino,Otorrinolaringológico,Leve
+822,Sangrado nasal leve recurrente sin mejoría con gotas comerciales,Otorrinolaringológico,Leve
+823,Sensación de cuerpo extraño en garganta al tragar,Otorrinolaringológico,Leve
+824,Sensación de oído tapado de 1 semana de evolución,Otorrinolaringológico,Leve
+825,Sensación de oído tapado de 2 días de evolución,Otorrinolaringológico,Leve
+826,Sensación de oído tapado de evolución crónica progresiva,Otorrinolaringológico,Leve
+827,Sensación de oído tapado de predominio vespertino,Otorrinolaringológico,Leve
+828,Sensación de oído tapado sin mejoría con gotas comerciales,Otorrinolaringológico,Leve
+829,Zumbido persistente en los oídos de 1 semana de evolución,Otorrinolaringológico,Leve
+830,Zumbido persistente en los oídos de 2 días de evolución,Otorrinolaringológico,Leve
+831,Zumbido persistente en los oídos de evolución crónica progresiva,Otorrinolaringológico,Leve
+832,Zumbido persistente en los oídos de predominio vespertino,Otorrinolaringológico,Leve
+833,Zumbido persistente en los oídos sin mejoría con gotas comerciales,Otorrinolaringológico,Leve
+834,Aumento de volumen doloroso en región parotídea bilateral,Otorrinolaringológico,Moderada
+835,Dolor facial y presión en pómulos que aumenta al inclinarse hacia adelante,Otorrinolaringológico,Moderada
+836,Dolor frontal opresivo con rinorrea purulenta,Otorrinolaringológico,Moderada
+837,Hipoacusia bilateral progresiva con dificultad para entender conversaciones,Otorrinolaringológico,Moderada
+838,Otalgia bilateral con fiebre en paciente pediátrico,Otorrinolaringológico,Moderada
+839,Otalgia pulsátil intensa en oído derecho,Otorrinolaringológico,Moderada
+840,Otalgia pulsátil intensa en oído izquierdo,Otorrinolaringológico,Moderada
+841,Otorrea purulenta fétida en oído derecho,Otorrinolaringológico,Moderada
+842,Otorrea purulenta fétida en oído izquierdo,Otorrinolaringológico,Moderada
+843,Alucinaciones auditivas persistentes,Psiquiátrico,Grave
+844,"Episodios de euforia extrema, verborrea y disminución de la necesidad de dormir",Psiquiátrico,Grave
+845,Ideación suicida activa con plan estructurado,Psiquiátrico,Grave
+846,Ideas delirantes de persecución,Psiquiátrico,Grave
+847,Pensamientos recurrentes de muerte sin plan estructurado,Psiquiátrico,Grave
+848,Restricción alimentaria extrema con miedo intenso a subir de peso,Psiquiátrico,Grave
+849,"Temblor, sudoración intensa y ansiedad por suspensión brusca de alcohol",Psiquiátrico,Grave
+850,Dificultad persistente para concentrarse y tomar decisiones,Psiquiátrico,Leve
+851,Insomnio de conciliación (dificultad para iniciar el sueño),Psiquiátrico,Leve
+852,Insomnio de mantenimiento con despertares frecuentes,Psiquiátrico,Leve
+853,Irritabilidad marcada y baja tolerancia a la frustración,Psiquiátrico,Leve
+854,Temor intenso a hablar o interactuar en público,Psiquiátrico,Leve
+855,Agotamiento emocional severo relacionado con estrés laboral,Psiquiátrico,Moderada
+856,Aislamiento social progresivo,Psiquiátrico,Moderada
+857,Anhedonia (pérdida de interés o placer en actividades habituales),Psiquiátrico,Moderada
+858,Atracones alimentarios recurrentes seguidos de culpa,Psiquiátrico,Moderada
+859,Despertar precoz con imposibilidad para volver a dormir,Psiquiátrico,Moderada
+860,Dificultad para conciliar el sueño acompañado de irritabilidad,Psiquiátrico,Moderada
+861,Dificultad para conciliar el sueño de 1 semana de evolución,Psiquiátrico,Moderada
+862,Dificultad para conciliar el sueño de 3 semanas de evolución,Psiquiátrico,Moderada
+863,Dificultad para conciliar el sueño de más de 1 mes de evolución,Psiquiátrico,Moderada
+864,Dificultad para conciliar el sueño que afecta el rendimiento laboral o escolar,Psiquiátrico,Moderada
+865,Estado de ánimo decaído y falta de motivación acompañado de irritabilidad,Psiquiátrico,Moderada
+866,Estado de ánimo decaído y falta de motivación de 1 semana de evolución,Psiquiátrico,Moderada
+867,Estado de ánimo decaído y falta de motivación de 3 semanas de evolución,Psiquiátrico,Moderada
+868,Estado de ánimo decaído y falta de motivación de más de 1 mes de evolución,Psiquiátrico,Moderada
+869,Estado de ánimo decaído y falta de motivación que afecta el rendimiento laboral o escolar,Psiquiátrico,Moderada
+870,Hiperactividad motora e impulsividad escolar en niño,Psiquiátrico,Moderada
+871,Pensamientos intrusivos repetitivos con rituales compulsivos,Psiquiátrico,Moderada
+872,Pesadillas recurrentes e hipervigilancia tras evento traumático,Psiquiátrico,Moderada
+873,Preocupación excesiva constante difícil de controlar,Psiquiátrico,Moderada
+874,Sensación constante de nerviosismo y tensión acompañado de irritabilidad,Psiquiátrico,Moderada
+875,Sensación constante de nerviosismo y tensión de 1 semana de evolución,Psiquiátrico,Moderada
+876,Sensación constante de nerviosismo y tensión de 3 semanas de evolución,Psiquiátrico,Moderada
+877,Sensación constante de nerviosismo y tensión de más de 1 mes de evolución,Psiquiátrico,Moderada
+878,Sensación constante de nerviosismo y tensión que afecta el rendimiento laboral o escolar,Psiquiátrico,Moderada
+879,Sensación súbita de miedo intenso a morir con opresión torácica,Psiquiátrico,Moderada
+880,Sentimientos frecuentes de inutilidad o culpa excesiva,Psiquiátrico,Moderada
+881,Tristeza persistente y llanto fácil la mayor parte del día,Psiquiátrico,Moderada
+882,Cianosis peribucal y ungueal,Respiratorio,Grave
+883,Disnea de grandes esfuerzos acompañada de sensación de ahogo,Respiratorio,Grave
+884,Disnea de medianos esfuerzos acompañada de sensación de ahogo,Respiratorio,Grave
+885,Disnea de pequeños esfuerzos acompañada de sensación de ahogo,Respiratorio,Grave
+886,Disnea de pequeños esfuerzos acompañada de sibilancias,Respiratorio,Grave
+887,Disnea de pequeños esfuerzos de evolución progresiva,Respiratorio,Grave
+888,Disnea de pequeños esfuerzos de inicio agudo,Respiratorio,Grave
+889,Disnea paroxística nocturna acompañada de sensación de ahogo,Respiratorio,Grave
+890,Disnea paroxística nocturna acompañada de sibilancias,Respiratorio,Grave
+891,Disnea paroxística nocturna de evolución progresiva,Respiratorio,Grave
+892,Disnea paroxística nocturna de inicio agudo,Respiratorio,Grave
+893,Disnea súbita en reposo acompañada de sensación de ahogo,Respiratorio,Grave
+894,Disnea súbita en reposo acompañada de sibilancias,Respiratorio,Grave
+895,Disnea súbita en reposo de evolución progresiva,Respiratorio,Grave
+896,Disnea súbita en reposo de inicio agudo,Respiratorio,Grave
+897,Epistaxis profusa bilateral que no cede con compresión,Respiratorio,Grave
+898,Estridor laríngeo inspiratorio en reposo,Respiratorio,Grave
+899,Hemoptisis franca de sangre roja rutilante,Respiratorio,Grave
+900,Ortopnea (dificultad para respirar al acostarse) acompañada de sensación de ahogo,Respiratorio,Grave
+901,Ortopnea (dificultad para respirar al acostarse) acompañada de sibilancias,Respiratorio,Grave
+902,Ortopnea (dificultad para respirar al acostarse) de evolución progresiva,Respiratorio,Grave
+903,Ortopnea (dificultad para respirar al acostarse) de inicio agudo,Respiratorio,Grave
+904,Taquipnea persistente en reposo,Respiratorio,Grave
+905,Tiraje intercostal y uso de músculos accesorios,Respiratorio,Grave
+906,Ardor y resequedad faríngea,Respiratorio,Leve
+907,Congestión nasal bilateral persistente,Respiratorio,Leve
+908,Congestión nasal persistente con empeoramiento nocturno,Respiratorio,Leve
+909,Congestión nasal persistente de 1 semana de evolución,Respiratorio,Leve
+910,Congestión nasal persistente de 2 días de evolución,Respiratorio,Leve
+911,Congestión nasal persistente de 2 semanas de evolución,Respiratorio,Leve
+912,Congestión nasal persistente de 5 días de evolución,Respiratorio,Leve
+913,Congestión nasal persistente sin mejoría con automedicación,Respiratorio,Leve
+914,Descarga retronasal constante,Respiratorio,Leve
+915,Disfonía de inicio agudo,Respiratorio,Leve
+916,Disnea de grandes esfuerzos acompañada de sibilancias,Respiratorio,Leve
+917,Disnea de grandes esfuerzos de evolución progresiva,Respiratorio,Leve
+918,Disnea de grandes esfuerzos de inicio agudo,Respiratorio,Leve
+919,Dolor de garganta con fiebre con empeoramiento nocturno,Respiratorio,Leve
+920,Dolor de garganta con fiebre de 1 semana de evolución,Respiratorio,Leve
+921,Dolor de garganta con fiebre de 2 días de evolución,Respiratorio,Leve
+922,Dolor de garganta con fiebre de 2 semanas de evolución,Respiratorio,Leve
+923,Dolor de garganta con fiebre de 5 días de evolución,Respiratorio,Leve
+924,Dolor de garganta con fiebre sin mejoría con automedicación,Respiratorio,Leve
+925,Epistaxis anterior autolimitada,Respiratorio,Leve
+926,Estornudos en salva matutinos,Respiratorio,Leve
+927,Hiposmia progresiva,Respiratorio,Leve
+928,Odinofagia al deglutir alimentos sólidos,Respiratorio,Leve
+929,Odinofagia moderada con empeoramiento nocturno,Respiratorio,Leve
+930,Odinofagia moderada de 1 semana de evolución,Respiratorio,Leve
+931,Odinofagia moderada de 2 días de evolución,Respiratorio,Leve
+932,Odinofagia moderada de 2 semanas de evolución,Respiratorio,Leve
+933,Odinofagia moderada de 5 días de evolución,Respiratorio,Leve
+934,Odinofagia moderada sin mejoría con automedicación,Respiratorio,Leve
+935,Prurito nasal y faríngeo intenso,Respiratorio,Leve
+936,Rinorrea hialina abundante,Respiratorio,Leve
+937,Rinorrea mucopurulenta verdosa,Respiratorio,Leve
+938,Tos con flema amarillenta con empeoramiento nocturno,Respiratorio,Leve
+939,Tos con flema amarillenta de 1 semana de evolución,Respiratorio,Leve
+940,Tos con flema amarillenta de 2 días de evolución,Respiratorio,Leve
+941,Tos con flema amarillenta de 2 semanas de evolución,Respiratorio,Leve
+942,Tos con flema amarillenta de 5 días de evolución,Respiratorio,Leve
+943,Tos con flema amarillenta sin mejoría con automedicación,Respiratorio,Leve
+944,Tos persistente de 3 días de evolución,Respiratorio,Leve
+945,Tos persistente de predominio nocturno,Respiratorio,Leve
+946,Tos persistente posterior a infección viral,Respiratorio,Leve
+947,Tos persistente que empeora con el frío y el polvo,Respiratorio,Leve
+948,Tos productiva con expectoración blanquecina de 3 días de evolución,Respiratorio,Leve
+949,Tos productiva con expectoración blanquecina de predominio nocturno,Respiratorio,Leve
+950,Tos productiva con expectoración blanquecina posterior a infección viral,Respiratorio,Leve
+951,Tos productiva con expectoración blanquecina que empeora con el frío y el polvo,Respiratorio,Leve
+952,Tos seca irritativa de 3 días de evolución,Respiratorio,Leve
+953,Tos seca irritativa de predominio nocturno,Respiratorio,Leve
+954,Tos seca irritativa posterior a infección viral,Respiratorio,Leve
+955,Tos seca irritativa que empeora con el frío y el polvo,Respiratorio,Leve
+956,Tos seca no productiva con empeoramiento nocturno,Respiratorio,Leve
+957,Tos seca no productiva de 1 semana de evolución,Respiratorio,Leve
+958,Tos seca no productiva de 2 días de evolución,Respiratorio,Leve
+959,Tos seca no productiva de 2 semanas de evolución,Respiratorio,Leve
+960,Tos seca no productiva de 5 días de evolución,Respiratorio,Leve
+961,Tos seca no productiva sin mejoría con automedicación,Respiratorio,Leve
+962,Afonía completa posterior a cuadro gripal,Respiratorio,Moderada
+963,Anosmia (pérdida súbita del olfato),Respiratorio,Moderada
+964,Disnea de medianos esfuerzos acompañada de sibilancias,Respiratorio,Moderada
+965,Disnea de medianos esfuerzos de evolución progresiva,Respiratorio,Moderada
+966,Disnea de medianos esfuerzos de inicio agudo,Respiratorio,Moderada
+967,Dolor pleurítico punzante que aumenta con la inspiración profunda,Respiratorio,Moderada
+968,Esputo hemoptoico (flema con estrías de sangre),Respiratorio,Moderada
+969,Odinofagia intensa con dificultad para deglutir líquidos,Respiratorio,Moderada
+970,Ronquido nocturno intenso con pausas respiratorias presenciadas,Respiratorio,Moderada
+971,Sensación de falta de aire al caminar de 1 semana de evolución,Respiratorio,Moderada
+972,Sensación de falta de aire al caminar de 2 días de evolución,Respiratorio,Moderada
+973,Sensación de falta de aire al caminar de 2 semanas de evolución,Respiratorio,Moderada
+974,Sensación de falta de aire al caminar de 5 días de evolución,Respiratorio,Moderada
+975,Sensación de opresión torácica con falta de aire nocturna,Respiratorio,Moderada
+976,Sibilancias audibles a distancia,Respiratorio,Moderada
+977,Sibilancias espiratorias asociada a accesos de fatiga,Respiratorio,Moderada
+978,Sibilancias espiratorias de 3 días de evolución,Respiratorio,Moderada
+979,Sibilancias espiratorias de más de 2 semanas de evolución,Respiratorio,Moderada
+980,Sibilancias espiratorias de predominio nocturno,Respiratorio,Moderada
+981,Sibilancias espiratorias posterior a infección viral,Respiratorio,Moderada
+982,Sibilancias espiratorias que empeora con el frío y el polvo,Respiratorio,Moderada
+983,Tos paroxística emetizante asociada a accesos de fatiga,Respiratorio,Moderada
+984,Tos paroxística emetizante de 3 días de evolución,Respiratorio,Moderada
+985,Tos paroxística emetizante de más de 2 semanas de evolución,Respiratorio,Moderada
+986,Tos paroxística emetizante de predominio nocturno,Respiratorio,Moderada
+987,Tos paroxística emetizante posterior a infección viral,Respiratorio,Moderada
+988,Tos paroxística emetizante que empeora con el frío y el polvo,Respiratorio,Moderada
+989,Tos persistente asociada a accesos de fatiga,Respiratorio,Moderada
+990,Tos persistente de más de 2 semanas de evolución,Respiratorio,Moderada
+991,Tos productiva con expectoración blanquecina asociada a accesos de fatiga,Respiratorio,Moderada
+992,Tos productiva con expectoración blanquecina de más de 2 semanas de evolución,Respiratorio,Moderada
+993,Tos productiva con expectoración mucopurulenta asociada a accesos de fatiga,Respiratorio,Moderada
+994,Tos productiva con expectoración mucopurulenta de 3 días de evolución,Respiratorio,Moderada
+995,Tos productiva con expectoración mucopurulenta de más de 2 semanas de evolución,Respiratorio,Moderada
+996,Tos productiva con expectoración mucopurulenta de predominio nocturno,Respiratorio,Moderada
+997,Tos productiva con expectoración mucopurulenta posterior a infección viral,Respiratorio,Moderada
+998,Tos productiva con expectoración mucopurulenta que empeora con el frío y el polvo,Respiratorio,Moderada
+999,Tos seca irritativa asociada a accesos de fatiga,Respiratorio,Moderada
+1000,Tos seca irritativa de más de 2 semanas de evolución,Respiratorio,Moderada

@@ -1,5 +1,0 @@
-orden,grupo,rfc,razon_social,modalidades
-1,imss,IMS421231I45,,33
-2,educativa,,^(Universidad|Benemérita Universidad|Instituto Politécnico Nacional|Tecnológico Nacional de México|Colegio de Bachilleres|Colegio Nacional de Educación Profesional Técnica),32;17;36;38;42
-3,gobierno,,^(Secretaría|Gobierno|H\. Ayuntamiento|Ayuntamiento|Municipio),38
-4,empresa,,,10;13;14;30;35;43;44

@@ -1,0 +1,1005 @@
+diagnostico_id,clave_cie10,descripcion,categoria
+1,A02.0,Enteritis debida a Salmonella,Enfermedades infecciosas y parasitarias
+2,A03.9,Shigelosis no especificada,Enfermedades infecciosas y parasitarias
+3,A04.4,Infección intestinal por Escherichia coli enteropatógena,Enfermedades infecciosas y parasitarias
+4,A04.7,Enterocolitis debida a Clostridioides difficile,Enfermedades infecciosas y parasitarias
+5,A04.9,Infección intestinal bacteriana no especificada,Enfermedades infecciosas y parasitarias
+6,A06.0,Disentería amebiana aguda,Enfermedades infecciosas y parasitarias
+7,A06.4,Absceso hepático amebiano,Enfermedades infecciosas y parasitarias
+8,A07.1,Giardiasis intestinal,Enfermedades infecciosas y parasitarias
+9,A08.0,Enteritis debida a rotavirus,Enfermedades infecciosas y parasitarias
+10,A08.1,Gastroenteropatía aguda debida a norovirus,Enfermedades infecciosas y parasitarias
+11,A08.4,Infección intestinal viral no especificada,Enfermedades infecciosas y parasitarias
+12,A09.0,Gastroenteritis y colitis infecciosa aguda,Enfermedades infecciosas y parasitarias
+13,A09.9,Diarrea y gastroenteritis de presunto origen infeccioso,Enfermedades infecciosas y parasitarias
+14,A15.0,Tuberculosis pulmonar confirmada por baciloscopía,Enfermedades infecciosas y parasitarias
+15,A15.6,Pleuresía tuberculosa,Enfermedades infecciosas y parasitarias
+16,A18.2,Linfadenopatía periférica tuberculosa,Enfermedades infecciosas y parasitarias
+17,A23.9,Brucelosis no especificada,Enfermedades infecciosas y parasitarias
+18,A27.9,Leptospirosis no especificada,Enfermedades infecciosas y parasitarias
+19,A37.9,Tos ferina no especificada,Enfermedades infecciosas y parasitarias
+20,A38,Escarlatina,Enfermedades infecciosas y parasitarias
+21,A41.9,Sepsis no especificada,Enfermedades infecciosas y parasitarias
+22,A46,Erisipela,Enfermedades infecciosas y parasitarias
+23,A49.9,Infección bacteriana de sitio no especificado,Enfermedades infecciosas y parasitarias
+24,A51.0,Sífilis genital primaria,Enfermedades infecciosas y parasitarias
+25,A53.9,Sífilis no especificada,Enfermedades infecciosas y parasitarias
+26,A54.0,Infección gonocócica del tracto genitourinario inferior,Enfermedades infecciosas y parasitarias
+27,A56.0,Infección del tracto genitourinario inferior por Chlamydia,Enfermedades infecciosas y parasitarias
+28,A59.0,Tricomoniasis urogenital,Enfermedades infecciosas y parasitarias
+29,A60.0,Infección anogenital por virus del herpes simple,Enfermedades infecciosas y parasitarias
+30,A63.0,Verrugas anogenitales (condiloma acuminado),Enfermedades infecciosas y parasitarias
+31,A90,Fiebre del dengue sin signos de alarma,Enfermedades infecciosas y parasitarias
+32,A91,Dengue con signos de alarma / dengue grave,Enfermedades infecciosas y parasitarias
+33,A92.0,Enfermedad por virus Chikungunya,Enfermedades infecciosas y parasitarias
+34,A92.5,Enfermedad por virus de Zika,Enfermedades infecciosas y parasitarias
+35,B00.1,Dermatitis vesicular herpética (herpes labial),Enfermedades infecciosas y parasitarias
+36,B01.9,Varicela sin complicaciones,Enfermedades infecciosas y parasitarias
+37,B02.2,Herpes zóster con afectación del sistema nervioso (neuralgia postherpética),Enfermedades infecciosas y parasitarias
+38,B02.9,Herpes zóster sin complicaciones,Enfermedades infecciosas y parasitarias
+39,B05.9,Sarampión sin complicaciones,Enfermedades infecciosas y parasitarias
+40,B06.9,Rubéola sin complicaciones,Enfermedades infecciosas y parasitarias
+41,B07,Verrugas víricas vulgares,Enfermedades infecciosas y parasitarias
+42,B08.1,Molusco contagioso,Enfermedades infecciosas y parasitarias
+43,B08.4,Estomatitis vesicular enteroviral con exantema (enfermedad mano-pie-boca),Enfermedades infecciosas y parasitarias
+44,B15.9,Hepatitis aguda tipo A sin coma hepático,Enfermedades infecciosas y parasitarias
+45,B16.9,Hepatitis aguda tipo B sin agente delta,Enfermedades infecciosas y parasitarias
+46,B18.1,Hepatitis viral tipo B crónica,Enfermedades infecciosas y parasitarias
+47,B18.2,Hepatitis viral tipo C crónica,Enfermedades infecciosas y parasitarias
+48,B20.9,Enfermedad por virus de la inmunodeficiencia humana (VIH),Enfermedades infecciosas y parasitarias
+49,B26.9,Parotiditis infecciosa sin complicaciones,Enfermedades infecciosas y parasitarias
+50,B27.9,Mononucleosis infecciosa no especificada,Enfermedades infecciosas y parasitarias
+51,B34.2,Infección por coronavirus (COVID-19) de sitio no especificado,Enfermedades infecciosas y parasitarias
+52,B34.9,Infección viral no especificada,Enfermedades infecciosas y parasitarias
+53,B35.0,Tiña de la barba y del cuero cabelludo (tinea capitis),Enfermedades infecciosas y parasitarias
+54,B35.1,Tiña de las uñas (onicomicosis),Enfermedades infecciosas y parasitarias
+55,B35.3,Tiña del pie (pie de atleta),Enfermedades infecciosas y parasitarias
+56,B35.4,Tiña del cuerpo (tinea corporis),Enfermedades infecciosas y parasitarias
+57,B35.6,Tiña inguinal (tinea cruris),Enfermedades infecciosas y parasitarias
+58,C15.9,Tumor maligno de esófago,Neoplasias (tumores malignos y benignos)
+59,C15.9,Tumor maligno de esófago en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+60,C16.9,Tumor maligno de estómago,Neoplasias (tumores malignos y benignos)
+61,C16.9,Tumor maligno de estómago en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+62,C18.9,Tumor maligno de colon,Neoplasias (tumores malignos y benignos)
+63,C18.9,Tumor maligno de colon en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+64,C20,Tumor maligno de recto,Neoplasias (tumores malignos y benignos)
+65,C20,Tumor maligno de recto en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+66,C22.0,Tumor maligno de hígado (carcinoma hepatocelular),Neoplasias (tumores malignos y benignos)
+67,C22.0,Tumor maligno de hígado (carcinoma hepatocelular) en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+68,C23,Tumor maligno de vesícula biliar,Neoplasias (tumores malignos y benignos)
+69,C23,Tumor maligno de vesícula biliar en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+70,C25.9,Tumor maligno de páncreas,Neoplasias (tumores malignos y benignos)
+71,C25.9,Tumor maligno de páncreas en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+72,C32.9,Tumor maligno de laringe,Neoplasias (tumores malignos y benignos)
+73,C32.9,Tumor maligno de laringe en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+74,C34.9,Tumor maligno de bronquios y pulmón,Neoplasias (tumores malignos y benignos)
+75,C34.9,Tumor maligno de bronquios y pulmón en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+76,C43.9,Tumor maligno de piel (melanoma maligno),Neoplasias (tumores malignos y benignos)
+77,C43.9,Tumor maligno de piel (melanoma maligno) en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+78,C44.9,Tumor maligno de piel (carcinoma basocelular/epidermoide),Neoplasias (tumores malignos y benignos)
+79,C44.9,Tumor maligno de piel (carcinoma basocelular/epidermoide) en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+80,C50.9,Tumor maligno de mama,Neoplasias (tumores malignos y benignos)
+81,C50.9,Tumor maligno de mama en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+82,C53.9,Tumor maligno de cuello del útero,Neoplasias (tumores malignos y benignos)
+83,C53.9,Tumor maligno de cuello del útero en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+84,C54.1,Tumor maligno de endometrio,Neoplasias (tumores malignos y benignos)
+85,C54.1,Tumor maligno de endometrio en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+86,C56,Tumor maligno de ovario,Neoplasias (tumores malignos y benignos)
+87,C56,Tumor maligno de ovario en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+88,C61,Tumor maligno de próstata,Neoplasias (tumores malignos y benignos)
+89,C61,Tumor maligno de próstata en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+90,C62.9,Tumor maligno de testículo,Neoplasias (tumores malignos y benignos)
+91,C62.9,Tumor maligno de testículo en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+92,C64,Tumor maligno de riñón,Neoplasias (tumores malignos y benignos)
+93,C64,Tumor maligno de riñón en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+94,C67.9,Tumor maligno de vejiga urinaria,Neoplasias (tumores malignos y benignos)
+95,C67.9,Tumor maligno de vejiga urinaria en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+96,C71.9,Tumor maligno de encéfalo,Neoplasias (tumores malignos y benignos)
+97,C71.9,Tumor maligno de encéfalo en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+98,C73,Tumor maligno de glándula tiroides,Neoplasias (tumores malignos y benignos)
+99,C73,Tumor maligno de glándula tiroides en seguimiento oncológico,Neoplasias (tumores malignos y benignos)
+100,C81.9,Linfoma de Hodgkin no especificado,Neoplasias (tumores malignos y benignos)
+101,C83.3,Linfoma difuso de células B grandes (no Hodgkin),Neoplasias (tumores malignos y benignos)
+102,C85.9,Linfoma no Hodgkin no especificado,Neoplasias (tumores malignos y benignos)
+103,C90.0,Mieloma múltiple,Neoplasias (tumores malignos y benignos)
+104,C91.0,Leucemia linfoblástica aguda,Neoplasias (tumores malignos y benignos)
+105,C91.1,Leucemia linfocítica crónica,Neoplasias (tumores malignos y benignos)
+106,C92.0,Leucemia mieloide aguda,Neoplasias (tumores malignos y benignos)
+107,C92.1,Leucemia mieloide crónica,Neoplasias (tumores malignos y benignos)
+108,D06.9,Carcinoma in situ del cuello del útero,Neoplasias (tumores malignos y benignos)
+109,D12.6,Pólipo adenomatoso benigno del colon,Neoplasias (tumores malignos y benignos)
+110,D17.0,Lipoma benigno de piel y tejido subcutáneo de cabeza y cuello,Neoplasias (tumores malignos y benignos)
+111,D17.1,Lipoma benigno de piel y tejido subcutáneo del tronco,Neoplasias (tumores malignos y benignos)
+112,D17.2,Lipoma benigno de piel y tejido subcutáneo de extremidades,Neoplasias (tumores malignos y benignos)
+113,D22.9,Nevo melanocítico benigno,Neoplasias (tumores malignos y benignos)
+114,D24,Fibroadenoma benigno de la mama,Neoplasias (tumores malignos y benignos)
+115,D50.0,Anemia por deficiencia de hierro secundaria a pérdida crónica de sangre,Enfermedades de la sangre y órganos hematopoyéticos
+116,D50.8,Anemia ferropénica nutricional,Enfermedades de la sangre y órganos hematopoyéticos
+117,D50.9,Anemia ferropénica infantil,Enfermedades de la sangre y órganos hematopoyéticos
+118,D50.9,Anemia microcítica hipocrómica leve,Enfermedades de la sangre y órganos hematopoyéticos
+119,D50.9,Anemia microcítica hipocrómica moderada,Enfermedades de la sangre y órganos hematopoyéticos
+120,D50.9,Anemia microcítica hipocrómica severa,Enfermedades de la sangre y órganos hematopoyéticos
+121,D50.9,Anemia por deficiencia de hierro no especificada,Enfermedades de la sangre y órganos hematopoyéticos
+122,D51.0,Anemia por deficiencia de vitamina B12 (anemia perniciosa),Enfermedades de la sangre y órganos hematopoyéticos
+123,D51.9,Anemia megaloblástica en estudio,Enfermedades de la sangre y órganos hematopoyéticos
+124,D52.9,Anemia por deficiencia de ácido fólico,Enfermedades de la sangre y órganos hematopoyéticos
+125,D53.9,Anemia nutricional microcítica hipocrómica,Enfermedades de la sangre y órganos hematopoyéticos
+126,D56.9,Talasemia no especificada,Enfermedades de la sangre y órganos hematopoyéticos
+127,D57.1,Anemia falciforme sin crisis,Enfermedades de la sangre y órganos hematopoyéticos
+128,D58.0,Esferocitosis hereditaria,Enfermedades de la sangre y órganos hematopoyéticos
+129,D59.1,Anemia hemolítica autoinmune,Enfermedades de la sangre y órganos hematopoyéticos
+130,D61.9,Anemia aplásica no especificada,Enfermedades de la sangre y órganos hematopoyéticos
+131,D62,Anemia posthemorrágica aguda,Enfermedades de la sangre y órganos hematopoyéticos
+132,D63.0,Anemia en enfermedad neoplásica,Enfermedades de la sangre y órganos hematopoyéticos
+133,D63.8,Anemia en enfermedad renal crónica,Enfermedades de la sangre y órganos hematopoyéticos
+134,D64.8,Anemia secundaria a enfermedad crónica inflamatoria,Enfermedades de la sangre y órganos hematopoyéticos
+135,D64.9,Anemia normocítica normocrómica en estudio,Enfermedades de la sangre y órganos hematopoyéticos
+136,D65,Coagulación intravascular diseminada (CID),Enfermedades de la sangre y órganos hematopoyéticos
+137,D66,Hemofilia A (deficiencia hereditaria del factor VIII),Enfermedades de la sangre y órganos hematopoyéticos
+138,D67,Hemofilia B (deficiencia del factor IX),Enfermedades de la sangre y órganos hematopoyéticos
+139,D68.0,Enfermedad de von Willebrand,Enfermedades de la sangre y órganos hematopoyéticos
+140,D68.5,Trombofilia primaria (factor V Leiden / antifosfolípidos),Enfermedades de la sangre y órganos hematopoyéticos
+141,D68.6,Síndrome de anticuerpos antifosfolípidos,Enfermedades de la sangre y órganos hematopoyéticos
+142,D69.0,Púrpura alérgica (púrpura de Henoch-Schönlein),Enfermedades de la sangre y órganos hematopoyéticos
+143,D69.3,Púrpura trombocitopénica inmunológica (PTI),Enfermedades de la sangre y órganos hematopoyéticos
+144,D69.5,Trombocitopenia secundaria medicamentosa,Enfermedades de la sangre y órganos hematopoyéticos
+145,D69.6,Trombocitopenia no especificada,Enfermedades de la sangre y órganos hematopoyéticos
+146,D70,Neutropenia / agranulocitosis,Enfermedades de la sangre y órganos hematopoyéticos
+147,D70,Neutropenia febril postquimioterapia,Enfermedades de la sangre y órganos hematopoyéticos
+148,D72.1,Eosinofilia periférica en estudio,Enfermedades de la sangre y órganos hematopoyéticos
+149,D72.8,Leucocitosis reactiva en estudio,Enfermedades de la sangre y órganos hematopoyéticos
+150,D75.1,Policitemia secundaria,Enfermedades de la sangre y órganos hematopoyéticos
+151,D75.2,Trombocitosis reactiva,Enfermedades de la sangre y órganos hematopoyéticos
+152,D76.1,Linfohistiocitosis hemofagocítica,Enfermedades de la sangre y órganos hematopoyéticos
+153,D80.9,Inmunodeficiencia con predominio de defectos de anticuerpos,Enfermedades de la sangre y órganos hematopoyéticos
+154,E03.1,Hipotiroidismo congénito en seguimiento,"Enfermedades endocrinas, nutricionales y metabólicas"
+155,E03.2,Hipotiroidismo secundario a radioyodo o tiroidectomía,"Enfermedades endocrinas, nutricionales y metabólicas"
+156,E03.8,Hipotiroidismo subclínico,"Enfermedades endocrinas, nutricionales y metabólicas"
+157,E03.9,Hipotiroidismo primario no especificado,"Enfermedades endocrinas, nutricionales y metabólicas"
+158,E04.0,Bocio difuso no tóxico,"Enfermedades endocrinas, nutricionales y metabólicas"
+159,E04.1,Nódulo tiroideo solitario no tóxico,"Enfermedades endocrinas, nutricionales y metabólicas"
+160,E04.2,Bocio multinodular no tóxico,"Enfermedades endocrinas, nutricionales y metabólicas"
+161,E05.0,Hipertiroidismo con bocio difuso (enfermedad de Graves),"Enfermedades endocrinas, nutricionales y metabólicas"
+162,E05.1,Bocio uninodular tóxico,"Enfermedades endocrinas, nutricionales y metabólicas"
+163,E05.2,Bocio multinodular tóxico,"Enfermedades endocrinas, nutricionales y metabólicas"
+164,E05.9,Tirotoxicosis (hipertiroidismo) no especificada,"Enfermedades endocrinas, nutricionales y metabólicas"
+165,E06.1,Tiroiditis subaguda,"Enfermedades endocrinas, nutricionales y metabólicas"
+166,E06.3,Tiroiditis autoinmune (tiroiditis de Hashimoto),"Enfermedades endocrinas, nutricionales y metabólicas"
+167,E10.1,Diabetes mellitus tipo 1 con cetoacidosis,"Enfermedades endocrinas, nutricionales y metabólicas"
+168,E10.2,Diabetes mellitus tipo 1 con nefropatía diabética,"Enfermedades endocrinas, nutricionales y metabólicas"
+169,E10.3,Diabetes mellitus tipo 1 con retinopatía diabética,"Enfermedades endocrinas, nutricionales y metabólicas"
+170,E10.4,Diabetes mellitus tipo 1 con neuropatía diabética,"Enfermedades endocrinas, nutricionales y metabólicas"
+171,E10.9,Diabetes mellitus tipo 1 sin complicaciones,"Enfermedades endocrinas, nutricionales y metabólicas"
+172,E11.0,Diabetes mellitus tipo 2 con estado hiperosmolar,"Enfermedades endocrinas, nutricionales y metabólicas"
+173,E11.1,Diabetes mellitus tipo 2 con cetoacidosis,"Enfermedades endocrinas, nutricionales y metabólicas"
+174,E11.2,Diabetes mellitus tipo 2 con nefropatía diabética,"Enfermedades endocrinas, nutricionales y metabólicas"
+175,E11.3,Diabetes mellitus tipo 2 con retinopatía diabética,"Enfermedades endocrinas, nutricionales y metabólicas"
+176,E11.4,Diabetes mellitus tipo 2 con polineuropatía diabética,"Enfermedades endocrinas, nutricionales y metabólicas"
+177,E11.5,Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica,"Enfermedades endocrinas, nutricionales y metabólicas"
+178,E11.6,Diabetes mellitus tipo 2 descontrolada con hiperglucemia,"Enfermedades endocrinas, nutricionales y metabólicas"
+179,E11.7,Diabetes mellitus tipo 2 con complicaciones múltiples,"Enfermedades endocrinas, nutricionales y metabólicas"
+180,E11.8,Diabetes mellitus tipo 2 con control glucémico subóptimo,"Enfermedades endocrinas, nutricionales y metabólicas"
+181,E11.9,Diabetes mellitus tipo 2 sin complicaciones (en control),"Enfermedades endocrinas, nutricionales y metabólicas"
+182,E16.2,Hipoglucemia no especificada,"Enfermedades endocrinas, nutricionales y metabólicas"
+183,E21.0,Hiperparatiroidismo primario,"Enfermedades endocrinas, nutricionales y metabólicas"
+184,E22.1,Hiperprolactinemia,"Enfermedades endocrinas, nutricionales y metabólicas"
+185,E24.9,Síndrome de Cushing no especificado,"Enfermedades endocrinas, nutricionales y metabólicas"
+186,E27.1,Insuficiencia corticosuprarrenal primaria (enfermedad de Addison),"Enfermedades endocrinas, nutricionales y metabólicas"
+187,E28.2,Síndrome de ovario poliquístico,"Enfermedades endocrinas, nutricionales y metabólicas"
+188,E44.0,Desnutrición proteicocalórica moderada,"Enfermedades endocrinas, nutricionales y metabólicas"
+189,E44.1,Desnutrición proteicocalórica leve,"Enfermedades endocrinas, nutricionales y metabólicas"
+190,E46,Desnutrición proteicocalórica no especificada,"Enfermedades endocrinas, nutricionales y metabólicas"
+191,E53.8,Deficiencia de vitamina B12,"Enfermedades endocrinas, nutricionales y metabólicas"
+192,E55.9,Deficiencia de vitamina D,"Enfermedades endocrinas, nutricionales y metabólicas"
+193,E66.0,Obesidad grado I debida a exceso de calorías,"Enfermedades endocrinas, nutricionales y metabólicas"
+194,E66.0,Obesidad grado II debida a exceso de calorías,"Enfermedades endocrinas, nutricionales y metabólicas"
+195,E66.0,Obesidad grado III (obesidad mórbida),"Enfermedades endocrinas, nutricionales y metabólicas"
+196,E66.9,Sobrepeso y obesidad no especificados,"Enfermedades endocrinas, nutricionales y metabólicas"
+197,E78.0,Hipercolesterolemia pura,"Enfermedades endocrinas, nutricionales y metabólicas"
+198,E78.1,Hipertrigliceridemia pura,"Enfermedades endocrinas, nutricionales y metabólicas"
+199,E78.2,Hiperlipidemia mixta (dislipidemia combinada),"Enfermedades endocrinas, nutricionales y metabólicas"
+200,E78.5,Dislipidemia no especificada,"Enfermedades endocrinas, nutricionales y metabólicas"
+201,E79.0,Hiperuricemia asintomática,"Enfermedades endocrinas, nutricionales y metabólicas"
+202,E83.5,Hipocalcemia,"Enfermedades endocrinas, nutricionales y metabólicas"
+203,E86,Deshidratación leve a moderada,"Enfermedades endocrinas, nutricionales y metabólicas"
+204,E86,Deshidratación severa con desequilibrio hidroelectrolítico,"Enfermedades endocrinas, nutricionales y metabólicas"
+205,E87.0,Hipernatremia,"Enfermedades endocrinas, nutricionales y metabólicas"
+206,E87.1,Hiponatremia,"Enfermedades endocrinas, nutricionales y metabólicas"
+207,E87.2,Acidosis metabólica,"Enfermedades endocrinas, nutricionales y metabólicas"
+208,E87.5,Hiperpotasemia (hiperkalemia),"Enfermedades endocrinas, nutricionales y metabólicas"
+209,E87.6,Hipopotasemia (hipokalemia),"Enfermedades endocrinas, nutricionales y metabólicas"
+210,E88.8,Síndrome metabólico (resistencia a la insulina),"Enfermedades endocrinas, nutricionales y metabólicas"
+211,F01.9,Demencia vascular no especificada,Trastornos mentales y del comportamiento
+212,F03,Demencia senil no especificada,Trastornos mentales y del comportamiento
+213,F05.9,Delirium (síndrome confusional agudo),Trastornos mentales y del comportamiento
+214,F06.7,Deterioro cognitivo leve,Trastornos mentales y del comportamiento
+215,F10.0,Intoxicación aguda por alcohol con trastorno conductual,Trastornos mentales y del comportamiento
+216,F10.1,Trastorno por consumo perjudicial de alcohol,Trastornos mentales y del comportamiento
+217,F10.2,Síndrome de dependencia al alcohol,Trastornos mentales y del comportamiento
+218,F10.3,Síndrome de abstinencia alcohólica,Trastornos mentales y del comportamiento
+219,F12.1,Consumo perjudicial de cannabis,Trastornos mentales y del comportamiento
+220,F14.1,Consumo perjudicial de cocaína,Trastornos mentales y del comportamiento
+221,F15.1,Consumo perjudicial de estimulantes,Trastornos mentales y del comportamiento
+222,F17.2,Dependencia al tabaco (tabaquismo crónico),Trastornos mentales y del comportamiento
+223,F19.1,Consumo perjudicial de múltiples sustancias psicoactivas,Trastornos mentales y del comportamiento
+224,F20.0,Esquizofrenia paranoide,Trastornos mentales y del comportamiento
+225,F20.9,Esquizofrenia no especificada,Trastornos mentales y del comportamiento
+226,F25.9,Trastorno esquizoafectivo,Trastornos mentales y del comportamiento
+227,F31.1,Trastorno bipolar en episodio maníaco,Trastornos mentales y del comportamiento
+228,F31.3,Trastorno bipolar en episodio depresivo moderado,Trastornos mentales y del comportamiento
+229,F31.9,Trastorno afectivo bipolar no especificado,Trastornos mentales y del comportamiento
+230,F32.0,Episodio depresivo leve,Trastornos mentales y del comportamiento
+231,F32.1,Depresión moderada en seguimiento farmacológico,Trastornos mentales y del comportamiento
+232,F32.1,Episodio depresivo moderado,Trastornos mentales y del comportamiento
+233,F32.2,Episodio depresivo grave sin síntomas psicóticos,Trastornos mentales y del comportamiento
+234,F32.9,Trastorno depresivo mayor en tratamiento,Trastornos mentales y del comportamiento
+235,F33.1,Trastorno depresivo recurrente moderado,Trastornos mentales y del comportamiento
+236,F34.1,Distimia (trastorno depresivo persistente),Trastornos mentales y del comportamiento
+237,F40.0,Agorafobia,Trastornos mentales y del comportamiento
+238,F40.1,Fobia social,Trastornos mentales y del comportamiento
+239,F40.2,Fobia específica,Trastornos mentales y del comportamiento
+240,F41.0,Trastorno de pánico (ansiedad paroxística episódica),Trastornos mentales y del comportamiento
+241,F41.1,Trastorno de ansiedad generalizada,Trastornos mentales y del comportamiento
+242,F41.1,Trastorno de ansiedad generalizada en control,Trastornos mentales y del comportamiento
+243,F41.2,Trastorno mixto de ansiedad y depresión,Trastornos mentales y del comportamiento
+244,F41.9,Crisis de ansiedad aguda,Trastornos mentales y del comportamiento
+245,F42.9,Trastorno obsesivo-compulsivo,Trastornos mentales y del comportamiento
+246,F43.0,Reacción a estrés agudo,Trastornos mentales y del comportamiento
+247,F43.1,Trastorno de estrés postraumático,Trastornos mentales y del comportamiento
+248,F43.2,Reacción de duelo prolongado,Trastornos mentales y del comportamiento
+249,F43.2,Trastorno de adaptación,Trastornos mentales y del comportamiento
+250,F44.9,Trastorno disociativo / conversivo,Trastornos mentales y del comportamiento
+251,F45.0,Trastorno de somatización,Trastornos mentales y del comportamiento
+252,F45.3,Disfunción autonómica somatomorfa,Trastornos mentales y del comportamiento
+253,F50.0,Anorexia nerviosa,Trastornos mentales y del comportamiento
+254,F50.2,Bulimia nerviosa,Trastornos mentales y del comportamiento
+255,F50.8,Trastorno por atracón,Trastornos mentales y del comportamiento
+256,F51.0,Insomnio no orgánico (insomnio primario),Trastornos mentales y del comportamiento
+257,F51.1,Hipersomnia no orgánica,Trastornos mentales y del comportamiento
+258,F53.0,Depresión posparto,Trastornos mentales y del comportamiento
+259,F60.3,Trastorno límite de la personalidad,Trastornos mentales y del comportamiento
+260,F80.9,Trastorno del desarrollo del lenguaje en la infancia,Trastornos mentales y del comportamiento
+261,F84.0,Trastorno del espectro autista,Trastornos mentales y del comportamiento
+262,F90.0,Trastorno por déficit de atención e hiperactividad (TDAH),Trastornos mentales y del comportamiento
+263,F91.9,Trastorno de la conducta en la infancia,Trastornos mentales y del comportamiento
+264,G00.9,Meningitis bacteriana aguda,Enfermedades del sistema nervioso
+265,G03.9,Meningitis viral / aséptica,Enfermedades del sistema nervioso
+266,G04.9,Encefalitis viral aguda,Enfermedades del sistema nervioso
+267,G12.2,Esclerosis lateral amiotrófica (ELA),Enfermedades del sistema nervioso
+268,G20,Enfermedad de Parkinson,Enfermedades del sistema nervioso
+269,G24.3,Distonía cervical,Enfermedades del sistema nervioso
+270,G25.0,Temblor esencial benigno,Enfermedades del sistema nervioso
+271,G25.8,Síndrome de piernas inquietas,Enfermedades del sistema nervioso
+272,G30.9,Enfermedad de Alzheimer,Enfermedades del sistema nervioso
+273,G35,Esclerosis múltiple,Enfermedades del sistema nervioso
+274,G40.0,Epilepsia focal benigna de la infancia,Enfermedades del sistema nervioso
+275,G40.1,Epilepsia focal con crisis parciales simples,Enfermedades del sistema nervioso
+276,G40.2,Epilepsia focal con crisis parciales complejas,Enfermedades del sistema nervioso
+277,G40.3,Epilepsia idiopática generalizada (crisis tónico-clónicas),Enfermedades del sistema nervioso
+278,G40.9,Crisis convulsiva de primera vez en estudio,Enfermedades del sistema nervioso
+279,G40.9,Epilepsia controlada con monoterapia anticonvulsiva,Enfermedades del sistema nervioso
+280,G40.9,Epilepsia no especificada en control,Enfermedades del sistema nervioso
+281,G41.9,Estado epiléptico,Enfermedades del sistema nervioso
+282,G43.0,Migraña sin aura (migraña común),Enfermedades del sistema nervioso
+283,G43.1,Migraña con aura (migraña clásica),Enfermedades del sistema nervioso
+284,G43.3,Migraña crónica refractaria,Enfermedades del sistema nervioso
+285,G43.8,Migraña menstrual,Enfermedades del sistema nervioso
+286,G43.9,Migraña no especificada,Enfermedades del sistema nervioso
+287,G44.0,Cefalea en racimos,Enfermedades del sistema nervioso
+288,G44.1,Cefalea vascular no migrañosa,Enfermedades del sistema nervioso
+289,G44.2,Cefalea de tipo tensional,Enfermedades del sistema nervioso
+290,G44.3,Cefalea postraumática,Enfermedades del sistema nervioso
+291,G44.4,Cefalea por abuso de analgésicos,Enfermedades del sistema nervioso
+292,G44.8,Cefalea secundaria en estudio,Enfermedades del sistema nervioso
+293,G45.9,Ataque isquémico transitorio (AIT),Enfermedades del sistema nervioso
+294,G47.0,Trastorno del inicio y mantenimiento del sueño,Enfermedades del sistema nervioso
+295,G47.3,Síndrome de apnea obstructiva del sueño (SAOS),Enfermedades del sistema nervioso
+296,G50.0,Neuralgia del trigémino,Enfermedades del sistema nervioso
+297,G50.1,Dolor facial atípico,Enfermedades del sistema nervioso
+298,G51.0,Parálisis de Bell derecha,Enfermedades del sistema nervioso
+299,G51.0,Parálisis de Bell izquierda,Enfermedades del sistema nervioso
+300,G51.0,Parálisis facial periférica (parálisis de Bell),Enfermedades del sistema nervioso
+301,G54.2,Radiculopatía cervical traumática,Enfermedades del sistema nervioso
+302,G56.0,Síndrome del túnel carpiano bilateral,Enfermedades del sistema nervioso
+303,G56.0,Síndrome del túnel carpiano derecho,Enfermedades del sistema nervioso
+304,G56.0,Síndrome del túnel carpiano izquierdo,Enfermedades del sistema nervioso
+305,G56.1,Neuropatía compresiva del nervio mediano,Enfermedades del sistema nervioso
+306,G56.2,Lesión del nervio cubital (síndrome del túnel cubital),Enfermedades del sistema nervioso
+307,G56.3,Parálisis del nervio radial,Enfermedades del sistema nervioso
+308,G57.0,Lesión del nervio ciático,Enfermedades del sistema nervioso
+309,G57.1,Meralgia parestésica (nervio femorocutáneo lateral),Enfermedades del sistema nervioso
+310,G57.3,Lesión del nervio peroneo común (pie caído),Enfermedades del sistema nervioso
+311,G61.0,Síndrome de Guillain-Barré,Enfermedades del sistema nervioso
+312,G62.1,Polineuropatía alcohólica,Enfermedades del sistema nervioso
+313,G62.9,Polineuropatía periférica sensitivomotora,Enfermedades del sistema nervioso
+314,G63.2,Polineuropatía sensitiva diabética,Enfermedades del sistema nervioso
+315,G70.0,Miastenia gravis,Enfermedades del sistema nervioso
+316,G80.9,Parálisis cerebral infantil,Enfermedades del sistema nervioso
+317,G81.9,Hemiplejía secuela de evento vascular cerebral,Enfermedades del sistema nervioso
+318,G82.2,Paraplejía secuela de lesión medular,Enfermedades del sistema nervioso
+319,G91.9,Hidrocefalia no especificada,Enfermedades del sistema nervioso
+320,G93.2,Hipertensión intracraneal benigna,Enfermedades del sistema nervioso
+321,H00.0,Orzuelo externo de párpado,Enfermedades del ojo y sus anexos
+322,H00.0,Orzuelo interno (meibomitis aguda),Enfermedades del ojo y sus anexos
+323,H00.1,Chalazión palpebral,Enfermedades del ojo y sus anexos
+324,H01.0,Blefaritis crónica,Enfermedades del ojo y sus anexos
+325,H01.0,Blefaroconjuntivitis crónica,Enfermedades del ojo y sus anexos
+326,H02.0,Entropión palpebral,Enfermedades del ojo y sus anexos
+327,H02.1,Ectropión palpebral senil,Enfermedades del ojo y sus anexos
+328,H02.4,Ptosis palpebral adquirida,Enfermedades del ojo y sus anexos
+329,H04.1,Síndrome de ojo seco (queratoconjuntivitis seca),Enfermedades del ojo y sus anexos
+330,H04.2,Epífora por obstrucción del conducto nasolagrimal,Enfermedades del ojo y sus anexos
+331,H04.3,Dacriocistitis aguda,Enfermedades del ojo y sus anexos
+332,H10.0,Conjuntivitis bacteriana bilateral,Enfermedades del ojo y sus anexos
+333,H10.0,Conjuntivitis bacteriana de ojo derecho,Enfermedades del ojo y sus anexos
+334,H10.0,Conjuntivitis bacteriana de ojo izquierdo,Enfermedades del ojo y sus anexos
+335,H10.0,Conjuntivitis mucopurulenta bacteriana,Enfermedades del ojo y sus anexos
+336,H10.1,Conjuntivitis alérgica aguda,Enfermedades del ojo y sus anexos
+337,H10.1,Conjuntivitis vernal pediátrica,Enfermedades del ojo y sus anexos
+338,H10.3,Conjuntivitis aguda viral,Enfermedades del ojo y sus anexos
+339,H10.4,Conjuntivitis crónica,Enfermedades del ojo y sus anexos
+340,H10.5,Blefaroconjuntivitis alérgica,Enfermedades del ojo y sus anexos
+341,H11.0,Pterigión nasal de ojo derecho,Enfermedades del ojo y sus anexos
+342,H11.0,Pterigión nasal de ojo izquierdo,Enfermedades del ojo y sus anexos
+343,H11.1,Pingüécula conjuntival,Enfermedades del ojo y sus anexos
+344,H11.3,Hemorragia subconjuntival,Enfermedades del ojo y sus anexos
+345,H15.1,Epiescleritis aguda,Enfermedades del ojo y sus anexos
+346,H16.0,Úlcera corneal,Enfermedades del ojo y sus anexos
+347,H16.1,Queratitis punteada superficial,Enfermedades del ojo y sus anexos
+348,H16.2,Queratoconjuntivitis actínica (fotoqueratitis),Enfermedades del ojo y sus anexos
+349,H18.6,Queratocono,Enfermedades del ojo y sus anexos
+350,H20.0,Iridociclitis aguda (uveítis anterior),Enfermedades del ojo y sus anexos
+351,H25.0,Catarata senil incipiente,Enfermedades del ojo y sus anexos
+352,H25.1,Catarata nuclear madura,Enfermedades del ojo y sus anexos
+353,H25.9,Catarata senil bilateral,Enfermedades del ojo y sus anexos
+354,H25.9,Catarata senil de ojo derecho,Enfermedades del ojo y sus anexos
+355,H25.9,Catarata senil de ojo izquierdo,Enfermedades del ojo y sus anexos
+356,H26.1,Catarata traumática,Enfermedades del ojo y sus anexos
+357,H26.9,Catarata metabólica (diabética),Enfermedades del ojo y sus anexos
+358,H33.0,Desprendimiento de retina regmatógeno,Enfermedades del ojo y sus anexos
+359,H34.8,Oclusión venosa retiniana,Enfermedades del ojo y sus anexos
+360,H35.0,Retinopatía hipertensiva grado I-II,Enfermedades del ojo y sus anexos
+361,H35.3,Degeneración macular relacionada con la edad,Enfermedades del ojo y sus anexos
+362,H35.8,Edema macular diabético,Enfermedades del ojo y sus anexos
+363,H36.0,Retinopatía diabética no proliferativa,Enfermedades del ojo y sus anexos
+364,H36.0,Retinopatía diabética proliferativa,Enfermedades del ojo y sus anexos
+365,H40.0,Sospecha de glaucoma (hipertensión ocular),Enfermedades del ojo y sus anexos
+366,H40.1,Glaucoma primario de ángulo abierto,Enfermedades del ojo y sus anexos
+367,H40.2,Glaucoma primario de ángulo cerrado,Enfermedades del ojo y sus anexos
+368,H43.8,Desprendimiento posterior de vítreo,Enfermedades del ojo y sus anexos
+369,H46,Neuritis óptica,Enfermedades del ojo y sus anexos
+370,H50.0,Estrabismo convergente (esotropía),Enfermedades del ojo y sus anexos
+371,H50.1,Estrabismo divergente (exotropía),Enfermedades del ojo y sus anexos
+372,H52.0,Hipermetropía,Enfermedades del ojo y sus anexos
+373,H52.1,Miopía,Enfermedades del ojo y sus anexos
+374,H52.2,Astigmatismo,Enfermedades del ojo y sus anexos
+375,H52.4,Presbicia,Enfermedades del ojo y sus anexos
+376,H52.7,Error de refracción no especificado (ametropía),Enfermedades del ojo y sus anexos
+377,H53.0,Ambliopía,Enfermedades del ojo y sus anexos
+378,H60.0,Absceso / furúnculo del conducto auditivo externo,Enfermedades del oído y de la apófisis mastoides
+379,H60.2,Otitis externa maligna en paciente diabético,Enfermedades del oído y de la apófisis mastoides
+380,H60.3,Otitis externa difusa (oído de nadador),Enfermedades del oído y de la apófisis mastoides
+381,H60.5,Otitis externa aguda no infecciosa,Enfermedades del oído y de la apófisis mastoides
+382,H60.9,Otitis externa aguda bacteriana,Enfermedades del oído y de la apófisis mastoides
+383,H60.9,Otitis externa aguda de oído derecho,Enfermedades del oído y de la apófisis mastoides
+384,H60.9,Otitis externa aguda de oído izquierdo,Enfermedades del oído y de la apófisis mastoides
+385,H61.0,Pericondritis del pabellón auricular,Enfermedades del oído y de la apófisis mastoides
+386,H61.2,Tapón de cerumen bilateral,Enfermedades del oído y de la apófisis mastoides
+387,H61.2,Tapón de cerumen impactado derecho,Enfermedades del oído y de la apófisis mastoides
+388,H61.2,Tapón de cerumen impactado izquierdo,Enfermedades del oído y de la apófisis mastoides
+389,H62.2,Otomicosis (otitis externa micótica),Enfermedades del oído y de la apófisis mastoides
+390,H65.0,Otitis media aguda serosa,Enfermedades del oído y de la apófisis mastoides
+391,H65.0,Otitis media serosa de oído derecho,Enfermedades del oído y de la apófisis mastoides
+392,H65.0,Otitis media serosa de oído izquierdo,Enfermedades del oído y de la apófisis mastoides
+393,H65.1,Otitis media aguda mucoide,Enfermedades del oído y de la apófisis mastoides
+394,H65.2,Otitis media crónica serosa,Enfermedades del oído y de la apófisis mastoides
+395,H65.9,Otitis media con derrame,Enfermedades del oído y de la apófisis mastoides
+396,H66.0,Otitis media aguda bilateral pediátrica,Enfermedades del oído y de la apófisis mastoides
+397,H66.0,Otitis media aguda supurativa,Enfermedades del oído y de la apófisis mastoides
+398,H66.0,Otitis media aguda supurativa pediátrica,Enfermedades del oído y de la apófisis mastoides
+399,H66.3,Otitis media crónica supurativa,Enfermedades del oído y de la apófisis mastoides
+400,H66.9,Otitis media aguda de oído derecho,Enfermedades del oído y de la apófisis mastoides
+401,H66.9,Otitis media aguda de oído izquierdo,Enfermedades del oído y de la apófisis mastoides
+402,H66.9,Otitis media aguda no especificada,Enfermedades del oído y de la apófisis mastoides
+403,H68.0,Salpingitis de la trompa de Eustaquio (disfunción tubárica),Enfermedades del oído y de la apófisis mastoides
+404,H70.0,Mastoiditis aguda,Enfermedades del oído y de la apófisis mastoides
+405,H71,Colesteatoma de oído medio,Enfermedades del oído y de la apófisis mastoides
+406,H72.9,Perforación de la membrana timpánica,Enfermedades del oído y de la apófisis mastoides
+407,H73.0,Miringitis bullosa aguda,Enfermedades del oído y de la apófisis mastoides
+408,H80.9,Otosclerosis,Enfermedades del oído y de la apófisis mastoides
+409,H81.0,Enfermedad de Ménière,Enfermedades del oído y de la apófisis mastoides
+410,H81.1,Vértigo postural paroxístico benigno (VPPB),Enfermedades del oído y de la apófisis mastoides
+411,H81.1,Vértigo postural paroxístico benigno de canal posterior derecho,Enfermedades del oído y de la apófisis mastoides
+412,H81.1,Vértigo postural paroxístico benigno de canal posterior izquierdo,Enfermedades del oído y de la apófisis mastoides
+413,H81.2,Neuronitis vestibular aguda,Enfermedades del oído y de la apófisis mastoides
+414,H81.3,Síndrome vertiginoso periférico,Enfermedades del oído y de la apófisis mastoides
+415,H81.4,Vértigo de origen central en estudio,Enfermedades del oído y de la apófisis mastoides
+416,H83.0,Laberintitis aguda,Enfermedades del oído y de la apófisis mastoides
+417,H83.3,Cortipatía bilateral por exposición a ruido industrial,Enfermedades del oído y de la apófisis mastoides
+418,H90.0,Hipoacusia conductiva bilateral,Enfermedades del oído y de la apófisis mastoides
+419,H90.1,Hipoacusia conductiva unilateral,Enfermedades del oído y de la apófisis mastoides
+420,H90.3,Hipoacusia neurosensorial bilateral,Enfermedades del oído y de la apófisis mastoides
+421,H90.3,Hipoacusia neurosensorial bilateral leve,Enfermedades del oído y de la apófisis mastoides
+422,H90.3,Hipoacusia neurosensorial bilateral moderada,Enfermedades del oído y de la apófisis mastoides
+423,H90.3,Hipoacusia neurosensorial bilateral severa,Enfermedades del oído y de la apófisis mastoides
+424,H90.5,Hipoacusia neurosensorial unilateral,Enfermedades del oído y de la apófisis mastoides
+425,H91.1,Presbiacusia,Enfermedades del oído y de la apófisis mastoides
+426,H91.2,Hipoacusia súbita idiopática,Enfermedades del oído y de la apófisis mastoides
+427,H91.9,Hipoacusia inducida por ruido ocupacional (trauma acústico),Enfermedades del oído y de la apófisis mastoides
+428,H92.0,Otalgia aguda,Enfermedades del oído y de la apófisis mastoides
+429,H93.1,Acúfeno (tinnitus crónico),Enfermedades del oído y de la apófisis mastoides
+430,I05.0,Estenosis mitral reumática,Enfermedades del sistema circulatorio
+431,I10,Crisis hipertensiva (urgencia hipertensiva),Enfermedades del sistema circulatorio
+432,I10,Emergencia hipertensiva con daño a órgano blanco,Enfermedades del sistema circulatorio
+433,I10,Hipertensión arterial esencial (primaria) en control,Enfermedades del sistema circulatorio
+434,I10,Hipertensión arterial estadio 1 de reciente diagnóstico,Enfermedades del sistema circulatorio
+435,I10,Hipertensión arterial estadio 2,Enfermedades del sistema circulatorio
+436,I10,Hipertensión arterial resistente al tratamiento,Enfermedades del sistema circulatorio
+437,I10,Hipertensión arterial sistémica descontrolada,Enfermedades del sistema circulatorio
+438,I10,Hipertensión sistólica aislada del adulto mayor,Enfermedades del sistema circulatorio
+439,I11.0,Enfermedad cardíaca hipertensiva con insuficiencia cardíaca,Enfermedades del sistema circulatorio
+440,I11.9,Enfermedad cardíaca hipertensiva sin insuficiencia cardíaca,Enfermedades del sistema circulatorio
+441,I12.0,Enfermedad renal hipertensiva con insuficiencia renal crónica,Enfermedades del sistema circulatorio
+442,I13.0,Enfermedad cardiorrenal hipertensiva,Enfermedades del sistema circulatorio
+443,I15.0,Hipertensión renovascular secundaria,Enfermedades del sistema circulatorio
+444,I20.0,Angina de pecho inestable,Enfermedades del sistema circulatorio
+445,I20.1,Angina vasoespástica (de Prinzmetal),Enfermedades del sistema circulatorio
+446,I20.8,Angina de pecho estable crónica,Enfermedades del sistema circulatorio
+447,I21.0,Infarto agudo de miocardio transmural de pared anterior (IAMCEST),Enfermedades del sistema circulatorio
+448,I21.1,Infarto agudo de miocardio transmural de pared inferior,Enfermedades del sistema circulatorio
+449,I21.2,Infarto agudo de miocardio de pared lateral,Enfermedades del sistema circulatorio
+450,I21.4,Infarto agudo de miocardio sin elevación del ST (IAMSEST),Enfermedades del sistema circulatorio
+451,I25.1,Cardiopatía isquémica crónica aterosclerótica,Enfermedades del sistema circulatorio
+452,I25.2,Infarto antiguo de miocardio en seguimiento,Enfermedades del sistema circulatorio
+453,I25.5,Miocardiopatía isquémica,Enfermedades del sistema circulatorio
+454,I26.9,Tromboembolia pulmonar aguda (TEP),Enfermedades del sistema circulatorio
+455,I27.0,Hipertensión arterial pulmonar,Enfermedades del sistema circulatorio
+456,I30.9,Pericarditis aguda,Enfermedades del sistema circulatorio
+457,I31.3,Derrame pericárdico no inflamatorio,Enfermedades del sistema circulatorio
+458,I33.0,Endocarditis infecciosa aguda y subaguda,Enfermedades del sistema circulatorio
+459,I34.0,Insuficiencia valvular mitral,Enfermedades del sistema circulatorio
+460,I35.0,Estenosis valvular aórtica degenerativa,Enfermedades del sistema circulatorio
+461,I42.0,Miocardiopatía dilatada,Enfermedades del sistema circulatorio
+462,I44.2,Bloqueo auriculoventricular completo (tercer grado),Enfermedades del sistema circulatorio
+463,I47.1,Taquicardia supraventricular paroxística,Enfermedades del sistema circulatorio
+464,I48.0,Fibrilación auricular paroxística,Enfermedades del sistema circulatorio
+465,I48.1,Fibrilación auricular persistente,Enfermedades del sistema circulatorio
+466,I48.9,Fibrilación y aleteo auricular crónica,Enfermedades del sistema circulatorio
+467,I49.3,Extrasístoles ventriculares frecuentes,Enfermedades del sistema circulatorio
+468,I50.0,Insuficiencia cardíaca congestiva descompensada,Enfermedades del sistema circulatorio
+469,I50.1,Insuficiencia ventricular izquierda (edema agudo pulmonar),Enfermedades del sistema circulatorio
+470,I50.9,Insuficiencia cardíaca crónica clase funcional NYHA II,Enfermedades del sistema circulatorio
+471,I50.9,Insuficiencia cardíaca crónica clase funcional NYHA III,Enfermedades del sistema circulatorio
+472,I61.9,Hemorragia intracerebral (EVC hemorrágico),Enfermedades del sistema circulatorio
+473,I63.9,Infarto cerebral isquémico agudo (EVC isquémico),Enfermedades del sistema circulatorio
+474,I69.3,Secuelas de infarto cerebral,Enfermedades del sistema circulatorio
+475,I70.2,Enfermedad arterial periférica de extremidades inferiores,Enfermedades del sistema circulatorio
+476,I73.9,Insuficiencia arterial periférica crónica,Enfermedades del sistema circulatorio
+477,I80.0,Tromboflebitis superficial de miembro inferior,Enfermedades del sistema circulatorio
+478,I80.2,Trombosis venosa profunda (TVP) de miembro inferior derecho,Enfermedades del sistema circulatorio
+479,I80.2,Trombosis venosa profunda (TVP) de miembro inferior izquierdo,Enfermedades del sistema circulatorio
+480,I83.0,Venas varicosas de extremidades inferiores con úlcera venosa,Enfermedades del sistema circulatorio
+481,I83.9,Insuficiencia venosa periférica crónica sin úlcera,Enfermedades del sistema circulatorio
+482,I84.2,Hemorroides internas grado II,Enfermedades del sistema circulatorio
+483,I84.2,Hemorroides internas grado III,Enfermedades del sistema circulatorio
+484,I84.5,Hemorroides externas trombosadas,Enfermedades del sistema circulatorio
+485,I87.2,Insuficiencia venosa crónica grado CEAP C3,Enfermedades del sistema circulatorio
+486,I95.1,Hipotensión ortostática,Enfermedades del sistema circulatorio
+487,J00,Rinofaringitis aguda (resfriado común),Enfermedades del sistema respiratorio
+488,J01.0,Sinusitis maxilar aguda,Enfermedades del sistema respiratorio
+489,J01.1,Sinusitis frontal aguda,Enfermedades del sistema respiratorio
+490,J01.2,Sinusitis etmoidal aguda,Enfermedades del sistema respiratorio
+491,J01.4,Pansinusitis aguda,Enfermedades del sistema respiratorio
+492,J01.9,Sinusitis aguda bacteriana,Enfermedades del sistema respiratorio
+493,J02.0,Faringitis estreptocócica aguda,Enfermedades del sistema respiratorio
+494,J02.8,Faringitis aguda bacteriana no estreptocócica,Enfermedades del sistema respiratorio
+495,J02.9,Faringitis aguda viral,Enfermedades del sistema respiratorio
+496,J03.0,Amigdalitis estreptocócica aguda,Enfermedades del sistema respiratorio
+497,J03.8,Amigdalitis aguda recurrente,Enfermedades del sistema respiratorio
+498,J03.9,Faringoamigdalitis aguda exudativa,Enfermedades del sistema respiratorio
+499,J03.9,Faringoamigdalitis aguda no especificada,Enfermedades del sistema respiratorio
+500,J04.0,Laringitis aguda,Enfermedades del sistema respiratorio
+501,J04.1,Traqueítis aguda,Enfermedades del sistema respiratorio
+502,J04.2,Laringotraqueítis aguda leve,Enfermedades del sistema respiratorio
+503,J05.0,Laringotraqueítis aguda obstructiva (crup),Enfermedades del sistema respiratorio
+504,J06.0,Laringofaringitis aguda,Enfermedades del sistema respiratorio
+505,J06.9,Infección aguda de vías respiratorias superiores (IVRS),Enfermedades del sistema respiratorio
+506,J10.1,Influenza estacional con manifestaciones respiratorias,Enfermedades del sistema respiratorio
+507,J11.1,Síndrome gripal (influenza clínica no confirmada),Enfermedades del sistema respiratorio
+508,J12.9,Neumonía viral adquirida en la comunidad,Enfermedades del sistema respiratorio
+509,J13,Neumonía bacteriana debida a Streptococcus pneumoniae,Enfermedades del sistema respiratorio
+510,J15.0,Neumonía nosocomial (adquirida en el hospital),Enfermedades del sistema respiratorio
+511,J15.9,Neumonía bacteriana adquirida en la comunidad,Enfermedades del sistema respiratorio
+512,J18.0,Bronconeumonía aguda,Enfermedades del sistema respiratorio
+513,J18.9,Neumonía adquirida en la comunidad (NAC) no especificada,Enfermedades del sistema respiratorio
+514,J20.9,Bronquitis aguda,Enfermedades del sistema respiratorio
+515,J21.9,Bronquiolitis aguda pediátrica,Enfermedades del sistema respiratorio
+516,J22,Infección aguda de vías respiratorias inferiores,Enfermedades del sistema respiratorio
+517,J30.1,Rinitis alérgica estacional,Enfermedades del sistema respiratorio
+518,J30.4,Rinitis alérgica perenne,Enfermedades del sistema respiratorio
+519,J31.0,Rinitis crónica vasomotora,Enfermedades del sistema respiratorio
+520,J32.9,Rinosinusitis crónica,Enfermedades del sistema respiratorio
+521,J33.9,Pólipo nasal,Enfermedades del sistema respiratorio
+522,J34.2,Desviación del tabique nasal,Enfermedades del sistema respiratorio
+523,J35.0,Amigdalitis crónica hipertrófica,Enfermedades del sistema respiratorio
+524,J35.2,Hipertrofia de adenoides,Enfermedades del sistema respiratorio
+525,J36,Absceso periamigdalino,Enfermedades del sistema respiratorio
+526,J40,Bronquitis subaguda,Enfermedades del sistema respiratorio
+527,J42,Bronquitis crónica simple,Enfermedades del sistema respiratorio
+528,J43.9,Enfisema pulmonar,Enfermedades del sistema respiratorio
+529,J44.0,EPOC con infección respiratoria aguda,Enfermedades del sistema respiratorio
+530,J44.1,EPOC con exacerbación aguda,Enfermedades del sistema respiratorio
+531,J44.9,Enfermedad pulmonar obstructiva crónica (EPOC) estable,Enfermedades del sistema respiratorio
+532,J45.0,Asma bronquial alérgica leve intermitente,Enfermedades del sistema respiratorio
+533,J45.0,Asma bronquial alérgica moderada persistente,Enfermedades del sistema respiratorio
+534,J45.9,Asma bronquial en control,Enfermedades del sistema respiratorio
+535,J45.9,Crisis asmática aguda leve a moderada,Enfermedades del sistema respiratorio
+536,J46,Estado asmático (crisis asmática grave),Enfermedades del sistema respiratorio
+537,J47,Bronquiectasias,Enfermedades del sistema respiratorio
+538,J69.0,Neumonitis por aspiración,Enfermedades del sistema respiratorio
+539,J84.1,Fibrosis pulmonar intersticial idiopática,Enfermedades del sistema respiratorio
+540,J90,Derrame pleural en estudio,Enfermedades del sistema respiratorio
+541,J93.1,Neumotórax espontáneo,Enfermedades del sistema respiratorio
+542,J96.0,Insuficiencia respiratoria aguda hipoxémica,Enfermedades del sistema respiratorio
+543,J96.1,Insuficiencia respiratoria crónica,Enfermedades del sistema respiratorio
+544,K00.6,Alteraciones en la erupción dentaria (tercer molar retenido),Enfermedades del sistema digestivo
+545,K02.1,Caries de la dentina,Enfermedades del sistema digestivo
+546,K02.9,Caries dental múltiple,Enfermedades del sistema digestivo
+547,K04.0,Pulpitis aguda,Enfermedades del sistema digestivo
+548,K04.1,Necrosis pulpar dental,Enfermedades del sistema digestivo
+549,K04.7,Absceso periapical dental sin fístula,Enfermedades del sistema digestivo
+550,K05.0,Gingivitis aguda,Enfermedades del sistema digestivo
+551,K05.3,Periodontitis crónica,Enfermedades del sistema digestivo
+552,K12.0,Estomatitis aftosa recurrente,Enfermedades del sistema digestivo
+553,K20,Esofagitis erosiva,Enfermedades del sistema digestivo
+554,K21.0,Enfermedad por reflujo gastroesofágico (ERGE) con esofagitis,Enfermedades del sistema digestivo
+555,K21.9,Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis,Enfermedades del sistema digestivo
+556,K25.9,Úlcera gástrica crónica,Enfermedades del sistema digestivo
+557,K26.9,Úlcera duodenal,Enfermedades del sistema digestivo
+558,K29.0,Gastritis aguda hemorrágica,Enfermedades del sistema digestivo
+559,K29.1,Gastritis aguda medicamentosa (por AINEs),Enfermedades del sistema digestivo
+560,K29.5,Gastritis crónica antral,Enfermedades del sistema digestivo
+561,K29.7,Gastritis aguda no especificada,Enfermedades del sistema digestivo
+562,K30,Dispepsia funcional (enfermedad ácido-péptica),Enfermedades del sistema digestivo
+563,K35.2,Apendicitis aguda perforada con peritonitis generalizada,Enfermedades del sistema digestivo
+564,K35.3,Apendicitis aguda con absceso apendicular,Enfermedades del sistema digestivo
+565,K35.8,Apendicitis aguda no perforada,Enfermedades del sistema digestivo
+566,K40.2,Hernia inguinal bilateral,Enfermedades del sistema digestivo
+567,K40.3,Hernia inguinal unilateral incarcerada,Enfermedades del sistema digestivo
+568,K40.9,Hernia inguinal unilateral no complicada,Enfermedades del sistema digestivo
+569,K42.9,Hernia umbilical sin obstrucción ni gangrena,Enfermedades del sistema digestivo
+570,K43.9,Hernia ventral postincisional,Enfermedades del sistema digestivo
+571,K44.9,Hernia hiatal por deslizamiento,Enfermedades del sistema digestivo
+572,K50.9,Enfermedad de Crohn,Enfermedades del sistema digestivo
+573,K51.9,Colitis ulcerosa crónica inespecífica (CUCI),Enfermedades del sistema digestivo
+574,K52.9,Colitis y gastroenteritis no infecciosa,Enfermedades del sistema digestivo
+575,K56.5,Oclusión intestinal por adherencias (bridas),Enfermedades del sistema digestivo
+576,K57.2,Diverticulitis aguda del colon,Enfermedades del sistema digestivo
+577,K57.3,Enfermedad diverticular del colon sin perforación,Enfermedades del sistema digestivo
+578,K58.0,Síndrome de intestino irritable con diarrea,Enfermedades del sistema digestivo
+579,K58.9,Síndrome de intestino irritable con estreñimiento,Enfermedades del sistema digestivo
+580,K59.0,Estreñimiento funcional crónico,Enfermedades del sistema digestivo
+581,K60.0,Fisura anal aguda,Enfermedades del sistema digestivo
+582,K60.1,Fisura anal crónica,Enfermedades del sistema digestivo
+583,K61.0,Absceso perianal,Enfermedades del sistema digestivo
+584,K62.5,Hemorragia de tubo digestivo bajo,Enfermedades del sistema digestivo
+585,K70.3,Cirrosis hepática alcohólica,Enfermedades del sistema digestivo
+586,K74.6,Cirrosis hepática Child-Pugh B,Enfermedades del sistema digestivo
+587,K74.6,Cirrosis hepática Child-Pugh C con ascitis,Enfermedades del sistema digestivo
+588,K76.0,Enfermedad por hígado graso no alcohólico (esteatosis hepática),Enfermedades del sistema digestivo
+589,K80.0,Colelitiasis con colecistitis aguda litiásica,Enfermedades del sistema digestivo
+590,K80.1,Colelitiasis con colecistitis crónica litiásica,Enfermedades del sistema digestivo
+591,K80.2,Colelitiasis sintomática (cólico biliar),Enfermedades del sistema digestivo
+592,K80.5,Coledocolitiasis sin colangitis,Enfermedades del sistema digestivo
+593,K81.0,Colecistitis aguda alitiásica,Enfermedades del sistema digestivo
+594,K83.0,Colangitis aguda,Enfermedades del sistema digestivo
+595,K85.1,Pancreatitis aguda biliar,Enfermedades del sistema digestivo
+596,K85.9,Pancreatitis aguda leve,Enfermedades del sistema digestivo
+597,K86.1,Pancreatitis crónica,Enfermedades del sistema digestivo
+598,K92.0,Hematemesis (sangrado de tubo digestivo alto),Enfermedades del sistema digestivo
+599,K92.2,Hemorragia gastrointestinal no especificada,Enfermedades del sistema digestivo
+600,L01.0,Impétigo contagioso,Enfermedades de la piel y del tejido subcutáneo
+601,L01.1,Impetiginización secundaria de dermatosis,Enfermedades de la piel y del tejido subcutáneo
+602,L02.0,Absceso cutáneo y furúnculo de cara,Enfermedades de la piel y del tejido subcutáneo
+603,L02.1,Absceso cutáneo de cuello,Enfermedades de la piel y del tejido subcutáneo
+604,L02.2,Absceso cutáneo del tronco,Enfermedades de la piel y del tejido subcutáneo
+605,L02.3,Absceso cutáneo en región glútea,Enfermedades de la piel y del tejido subcutáneo
+606,L02.4,Absceso cutáneo en extremidad,Enfermedades de la piel y del tejido subcutáneo
+607,L02.8,Furunculosis recurrente,Enfermedades de la piel y del tejido subcutáneo
+608,L03.0,Celulitis de dedos de mano o pie (paroniquia),Enfermedades de la piel y del tejido subcutáneo
+609,L03.0,Celulitis periungueal aguda,Enfermedades de la piel y del tejido subcutáneo
+610,L03.1,Celulitis infecciosa de miembro inferior,Enfermedades de la piel y del tejido subcutáneo
+611,L03.1,Celulitis infecciosa de miembro superior,Enfermedades de la piel y del tejido subcutáneo
+612,L03.2,Celulitis facial,Enfermedades de la piel y del tejido subcutáneo
+613,L03.3,Celulitis de pared abdominal,Enfermedades de la piel y del tejido subcutáneo
+614,L04.0,Linfadenitis aguda de cuello y cara,Enfermedades de la piel y del tejido subcutáneo
+615,L05.0,Quiste pilonidal con absceso,Enfermedades de la piel y del tejido subcutáneo
+616,L08.0,Piodermitis,Enfermedades de la piel y del tejido subcutáneo
+617,L08.1,Eritrasma inguinal,Enfermedades de la piel y del tejido subcutáneo
+618,L20.8,Eccema flexural infantil,Enfermedades de la piel y del tejido subcutáneo
+619,L20.9,Dermatitis atópica,Enfermedades de la piel y del tejido subcutáneo
+620,L21.0,Dermatitis seborreica de cuero cabelludo,Enfermedades de la piel y del tejido subcutáneo
+621,L21.9,Dermatitis seborreica facial,Enfermedades de la piel y del tejido subcutáneo
+622,L22,Dermatitis del pañal,Enfermedades de la piel y del tejido subcutáneo
+623,L23.0,Dermatitis alérgica de contacto por metales (níquel),Enfermedades de la piel y del tejido subcutáneo
+624,L23.9,Dermatitis alérgica de contacto,Enfermedades de la piel y del tejido subcutáneo
+625,L24.0,Dermatitis irritativa de manos por detergentes,Enfermedades de la piel y del tejido subcutáneo
+626,L24.9,Dermatitis irritativa de contacto,Enfermedades de la piel y del tejido subcutáneo
+627,L25.9,Dermatitis eccematosa subaguda,Enfermedades de la piel y del tejido subcutáneo
+628,L27.0,Exantema maculopapular medicamentoso (farmacodermia),Enfermedades de la piel y del tejido subcutáneo
+629,L28.0,Liquen simple crónico (neurodermatitis),Enfermedades de la piel y del tejido subcutáneo
+630,L28.2,Prúrigo por insectos (prúrigo estrófulo),Enfermedades de la piel y del tejido subcutáneo
+631,L29.9,Prurito generalizado en estudio,Enfermedades de la piel y del tejido subcutáneo
+632,L30.0,Dermatitis numular,Enfermedades de la piel y del tejido subcutáneo
+633,L30.1,Eccema dishidrótico palmar/plantar,Enfermedades de la piel y del tejido subcutáneo
+634,L30.4,Intertrigo candidiásico o inflamatorio,Enfermedades de la piel y del tejido subcutáneo
+635,L30.9,Dermatitis eccematosa crónica,Enfermedades de la piel y del tejido subcutáneo
+636,L40.0,Psoriasis vulgar en placas,Enfermedades de la piel y del tejido subcutáneo
+637,L40.3,Psoriasis pustulosa palmoplantar,Enfermedades de la piel y del tejido subcutáneo
+638,L42,Pitiriasis rosada de Gibert,Enfermedades de la piel y del tejido subcutáneo
+639,L50.0,Urticaria alérgica aguda,Enfermedades de la piel y del tejido subcutáneo
+640,L50.1,Urticaria crónica espontánea,Enfermedades de la piel y del tejido subcutáneo
+641,L51.9,Eritema multiforme,Enfermedades de la piel y del tejido subcutáneo
+642,L55.0,Quemadura solar de primer grado,Enfermedades de la piel y del tejido subcutáneo
+643,L60.0,Uña encarnada (onicocriptosis) de primer ortejo,Enfermedades de la piel y del tejido subcutáneo
+644,L63.9,Alopecia areata,Enfermedades de la piel y del tejido subcutáneo
+645,L70.0,Acné nódulo-quístico severo,Enfermedades de la piel y del tejido subcutáneo
+646,L70.0,Acné vulgar leve a moderado,Enfermedades de la piel y del tejido subcutáneo
+647,L71.9,Rosácea,Enfermedades de la piel y del tejido subcutáneo
+648,L72.0,Quiste epidérmico (quiste sebáceo),Enfermedades de la piel y del tejido subcutáneo
+649,L73.2,Hidradenitis supurativa,Enfermedades de la piel y del tejido subcutáneo
+650,L80,Vitíligo,Enfermedades de la piel y del tejido subcutáneo
+651,L81.1,Melasma facial,Enfermedades de la piel y del tejido subcutáneo
+652,L82,Queratosis seborreica,Enfermedades de la piel y del tejido subcutáneo
+653,L84,Callosidades e hiperqueratosis plantar,Enfermedades de la piel y del tejido subcutáneo
+654,L89.2,Úlcera por presión grado II en región sacra,Enfermedades de la piel y del tejido subcutáneo
+655,L89.3,Úlcera por presión grado III,Enfermedades de la piel y del tejido subcutáneo
+656,L97,Úlcera crónica de miembro inferior (úlcera varicosa),Enfermedades de la piel y del tejido subcutáneo
+657,M05.9,Artritis reumatoide seropositiva,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+658,M06.9,Artritis reumatoide en control,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+659,M10.0,Gota idiopática aguda (artritis gotosa),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+660,M10.9,Gota crónica tofácea,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+661,M13.9,Artritis inflamatoria no especificada,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+662,M15.0,Osteoartrosis primaria generalizada,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+663,M16.1,Coxartrosis primaria (osteoartrosis de cadera) derecha,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+664,M16.1,Coxartrosis primaria (osteoartrosis de cadera) izquierda,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+665,M17.0,Gonartrosis primaria bilateral grado II,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+666,M17.0,Gonartrosis primaria bilateral grado III,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+667,M17.1,Gonartrosis primaria de rodilla derecha,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+668,M17.1,Gonartrosis primaria de rodilla izquierda,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+669,M19.0,Osteoartrosis de manos (nódulos de Heberden/Bouchard),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+670,M20.1,Hallux valgus (juanete),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+671,M21.4,Pie plano adquirido,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+672,M23.2,Lesión degenerativa de menisco medial de rodilla,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+673,M25.5,Artralgia de hombro,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+674,M25.5,Artralgia de rodilla,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+675,M32.9,Lupus eritematoso sistémico (LES),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+676,M35.0,Síndrome de Sjögren,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+677,M41.9,Escoliosis dorsolumbar,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+678,M45,Espondilitis anquilosante,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+679,M47.8,Espondilosis cervical,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+680,M47.8,Espondilosis lumbar sin mielopatía,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+681,M50.1,Hernia de disco cervical con radiculopatía,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+682,M51.1,Hernia de disco lumbar L4-L5 con radiculopatía ciática,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+683,M51.1,Hernia de disco lumbar L5-S1 con radiculopatía,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+684,M54.2,Cervicalgia crónica,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+685,M54.2,Cervicalgia mecánica aguda,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+686,M54.3,Ciática (lumbociatalgia derecha),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+687,M54.3,Ciática (lumbociatalgia izquierda),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+688,M54.4,Lumbago con ciática,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+689,M54.5,Lumbalgia crónica inespecífica,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+690,M54.5,Lumbalgia mecánica aguda no especificada,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+691,M54.6,Dorsalgia mecánica,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+692,M62.4,Contractura muscular paravertebral cervical,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+693,M62.4,Contractura muscular paravertebral lumbar,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+694,M65.3,Dedo en gatillo (tenosinovitis estenosante),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+695,M65.4,Tenosinovitis de De Quervain,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+696,M67.4,Quiste sinovial (ganglión) de muñeca,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+697,M70.2,Bursitis del olécranon,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+698,M70.4,Bursitis prerrotuliana,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+699,M70.6,Bursitis trocantérica,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+700,M72.2,Fascitis plantar,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+701,M75.0,Capsulitis adhesiva del hombro (hombro congelado),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+702,M75.1,Síndrome del manguito rotador derecho,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+703,M75.1,Síndrome del manguito rotador izquierdo,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+704,M75.2,Tendinitis bicipital,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+705,M75.4,Síndrome de pinzamiento subacromial,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+706,M76.6,Tendinitis aquiliana,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+707,M77.0,Epitrocleítis medial (codo de golfista),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+708,M77.1,Epicondilitis lateral (codo de tenista),Enfermedades del sistema osteomuscular y del tejido conjuntivo
+709,M77.3,Espolón calcáneo,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+710,M79.1,Mialgia generalizada,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+711,M79.7,Fibromialgia,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+712,M81.0,Osteoporosis postmenopáusica sin fractura patológica,Enfermedades del sistema osteomuscular y del tejido conjuntivo
+713,N00.9,Síndrome nefrítico agudo (glomerulonefritis postestreptocócica),Enfermedades del sistema genitourinario
+714,N04.9,Síndrome nefrótico,Enfermedades del sistema genitourinario
+715,N10,Pielonefritis aguda,Enfermedades del sistema genitourinario
+716,N11.9,Pielonefritis crónica,Enfermedades del sistema genitourinario
+717,N13.2,Hidronefrosis con obstrucción por cálculo renal/ureteral,Enfermedades del sistema genitourinario
+718,N13.3,Hidronefrosis unilateral en estudio,Enfermedades del sistema genitourinario
+719,N17.0,Lesión renal aguda prerrenal por deshidratación,Enfermedades del sistema genitourinario
+720,N17.9,Lesión renal aguda (insuficiencia renal aguda),Enfermedades del sistema genitourinario
+721,N18.1,Enfermedad renal crónica estadio 1,Enfermedades del sistema genitourinario
+722,N18.2,Enfermedad renal crónica estadio 2,Enfermedades del sistema genitourinario
+723,N18.3,Enfermedad renal crónica estadio 3,Enfermedades del sistema genitourinario
+724,N18.3,Enfermedad renal crónica estadio 3a,Enfermedades del sistema genitourinario
+725,N18.3,Enfermedad renal crónica estadio 3b,Enfermedades del sistema genitourinario
+726,N18.4,Enfermedad renal crónica estadio 4,Enfermedades del sistema genitourinario
+727,N18.5,Enfermedad renal crónica estadio 5 en diálisis peritoneal,Enfermedades del sistema genitourinario
+728,N18.5,Enfermedad renal crónica estadio 5 en terapia sustitutiva (hemodiálisis),Enfermedades del sistema genitourinario
+729,N20.0,Litiasis renal (nefrolitiasis),Enfermedades del sistema genitourinario
+730,N20.0,Nefrolitiasis bilateral no obstructiva,Enfermedades del sistema genitourinario
+731,N20.1,Litiasis en tercio distal de uréter,Enfermedades del sistema genitourinario
+732,N20.1,Litiasis ureteral (ureterolitiasis),Enfermedades del sistema genitourinario
+733,N21.0,Litiasis vesical,Enfermedades del sistema genitourinario
+734,N23,Cólico renal agudo,Enfermedades del sistema genitourinario
+735,N28.1,Quiste renal simple,Enfermedades del sistema genitourinario
+736,N30.0,Cistitis aguda bacteriana no complicada,Enfermedades del sistema genitourinario
+737,N30.1,Cistitis intersticial,Enfermedades del sistema genitourinario
+738,N30.2,Cistitis crónica recurrente,Enfermedades del sistema genitourinario
+739,N31.9,Vejiga neurogénica,Enfermedades del sistema genitourinario
+740,N32.8,Síndrome de vejiga hiperactiva,Enfermedades del sistema genitourinario
+741,N34.1,Uretritis no específica,Enfermedades del sistema genitourinario
+742,N35.9,Estenosis uretral,Enfermedades del sistema genitourinario
+743,N39.0,Infección de vías urinarias bajas (IVU) de sitio no especificado,Enfermedades del sistema genitourinario
+744,N39.0,Infección de vías urinarias complicada,Enfermedades del sistema genitourinario
+745,N39.0,Infección de vías urinarias recurrente,Enfermedades del sistema genitourinario
+746,N39.3,Incontinencia urinaria de esfuerzo,Enfermedades del sistema genitourinario
+747,N40,Hiperplasia prostática benigna (HPB) con síntomas obstructivos,Enfermedades del sistema genitourinario
+748,N41.0,Prostatitis aguda bacteriana,Enfermedades del sistema genitourinario
+749,N41.1,Prostatitis crónica,Enfermedades del sistema genitourinario
+750,N43.3,Hidrocele testicular,Enfermedades del sistema genitourinario
+751,N45.9,Orquiepididimitis aguda,Enfermedades del sistema genitourinario
+752,N47,Fimosis y prepucio redundante,Enfermedades del sistema genitourinario
+753,N48.1,Balanopostitis aguda,Enfermedades del sistema genitourinario
+754,N60.1,Mastopatía fibroquística difusa,Enfermedades del sistema genitourinario
+755,N61,Mastitis aguda lactacional,Enfermedades del sistema genitourinario
+756,N64.4,Mastalgia cíclica,Enfermedades del sistema genitourinario
+757,N70.9,Enfermedad inflamatoria pélvica (salpingitis/ooforitis),Enfermedades del sistema genitourinario
+758,N72,Cervicitis crónica / cervicovaginitis,Enfermedades del sistema genitourinario
+759,N75.1,Absceso de la glándula de Bartholin,Enfermedades del sistema genitourinario
+760,N76.0,Vaginitis aguda (vaginosis bacteriana),Enfermedades del sistema genitourinario
+761,N80.0,Endometriosis pélvica / adenomiosis,Enfermedades del sistema genitourinario
+762,N81.1,Cistocele (prolapso genital femenino),Enfermedades del sistema genitourinario
+763,N83.0,Quiste folicular de ovario,Enfermedades del sistema genitourinario
+764,N87.0,Displasia cervical leve (NIC I),Enfermedades del sistema genitourinario
+765,N87.1,Displasia cervical moderada (NIC II),Enfermedades del sistema genitourinario
+766,N91.2,Amenorrea secundaria en estudio,Enfermedades del sistema genitourinario
+767,N92.0,Hemorragia uterina anormal (menorragia/metrorragia),Enfermedades del sistema genitourinario
+768,N94.4,Dismenorrea primaria,Enfermedades del sistema genitourinario
+769,N95.1,Síndrome climatérico y menopáusico,Enfermedades del sistema genitourinario
+770,O00.1,Embarazo ectópico tubárico,"Embarazo, parto y puerperio"
+771,O02.1,Aborto diferido (huevo muerto retenido),"Embarazo, parto y puerperio"
+772,O03.9,Aborto espontáneo incompleto sin complicaciones,"Embarazo, parto y puerperio"
+773,O10.0,Hipertensión arterial crónica preexistente en el embarazo,"Embarazo, parto y puerperio"
+774,O11,Preeclampsia sobreagregada a hipertensión crónica,"Embarazo, parto y puerperio"
+775,O12.0,Edema gestacional sin proteinuria,"Embarazo, parto y puerperio"
+776,O13,Hipertensión gestacional,"Embarazo, parto y puerperio"
+777,O14.0,Preeclampsia sin datos de severidad,"Embarazo, parto y puerperio"
+778,O14.1,Preeclampsia con datos de severidad,"Embarazo, parto y puerperio"
+779,O15.0,Eclampsia en el embarazo,"Embarazo, parto y puerperio"
+780,O20.0,Amenaza de aborto,"Embarazo, parto y puerperio"
+781,O21.0,Hiperémesis gravídica leve,"Embarazo, parto y puerperio"
+782,O21.1,Hiperémesis gravídica con desequilibrio electrolítico,"Embarazo, parto y puerperio"
+783,O22.0,Várices de miembros inferiores en el embarazo,"Embarazo, parto y puerperio"
+784,O23.0,Pielonefritis aguda en el embarazo,"Embarazo, parto y puerperio"
+785,O23.4,Infección de vías urinarias en el embarazo,"Embarazo, parto y puerperio"
+786,O23.5,Cervicovaginitis infecciosa en el embarazo,"Embarazo, parto y puerperio"
+787,O24.1,Diabetes mellitus tipo 2 preexistente en el embarazo,"Embarazo, parto y puerperio"
+788,O24.4,Diabetes mellitus gestacional,"Embarazo, parto y puerperio"
+789,O26.0,Aumento excesivo de peso en el embarazo,"Embarazo, parto y puerperio"
+790,O26.8,Colestasis intrahepática del embarazo,"Embarazo, parto y puerperio"
+791,O30.0,Embarazo gemelar,"Embarazo, parto y puerperio"
+792,O32.1,Presentación pélvica fetal en el tercer trimestre,"Embarazo, parto y puerperio"
+793,O34.2,Cicatriz uterina por cesárea previa,"Embarazo, parto y puerperio"
+794,O36.5,Restricción del crecimiento intrauterino (RCIU),"Embarazo, parto y puerperio"
+795,O40,Polihidramnios,"Embarazo, parto y puerperio"
+796,O41.0,Oligohidramnios,"Embarazo, parto y puerperio"
+797,O42.9,Ruptura prematura de membranas (RPM),"Embarazo, parto y puerperio"
+798,O44.1,Placenta previa con hemorragia,"Embarazo, parto y puerperio"
+799,O45.9,Desprendimiento prematuro de placenta normoinserta,"Embarazo, parto y puerperio"
+800,O47.0,Amenaza de parto pretérmino,"Embarazo, parto y puerperio"
+801,O48,Embarazo prolongado (> 41 semanas),"Embarazo, parto y puerperio"
+802,O60.1,Trabajo de parto pretérmino,"Embarazo, parto y puerperio"
+803,O70.1,Desgarro perineal de segundo grado durante el parto,"Embarazo, parto y puerperio"
+804,O72.1,Hemorragia postparto por atonía uterina,"Embarazo, parto y puerperio"
+805,O80.0,Parto único espontáneo cefálico de término,"Embarazo, parto y puerperio"
+806,O82.0,Parto por cesárea electiva,"Embarazo, parto y puerperio"
+807,O82.1,Parto por cesárea de urgencia,"Embarazo, parto y puerperio"
+808,O85,Endometritis puerperal (sepsis puerperal),"Embarazo, parto y puerperio"
+809,O86.0,Infección de herida quirúrgica obstétrica,"Embarazo, parto y puerperio"
+810,O91.2,Mastitis puerperal no purulenta,"Embarazo, parto y puerperio"
+811,O92.7,Congestión mamaria en el puerperio,"Embarazo, parto y puerperio"
+812,O99.0,Anemia que complica el embarazo,"Embarazo, parto y puerperio"
+813,P05.1,Recién nacido pequeño para la edad gestacional,Afecciones perinatales y anomalías congénitas
+814,P07.1,Recién nacido con bajo peso al nacer,Afecciones perinatales y anomalías congénitas
+815,P07.3,Recién nacido pretérmino moderado,Afecciones perinatales y anomalías congénitas
+816,P08.0,Recién nacido macrosómico (hijo de madre diabética),Afecciones perinatales y anomalías congénitas
+817,P22.0,Síndrome de dificultad respiratoria del recién nacido,Afecciones perinatales y anomalías congénitas
+818,P22.1,Taquipnea transitoria del recién nacido,Afecciones perinatales y anomalías congénitas
+819,P24.0,Síndrome de aspiración de meconio,Afecciones perinatales y anomalías congénitas
+820,P36.9,Sepsis bacteriana del recién nacido,Afecciones perinatales y anomalías congénitas
+821,P55.1,Incompatibilidad ABO del recién nacido,Afecciones perinatales y anomalías congénitas
+822,P59.0,Ictericia neonatal asociada a prematurez,Afecciones perinatales y anomalías congénitas
+823,P59.9,Ictericia neonatal fisiológica,Afecciones perinatales y anomalías congénitas
+824,P70.4,Hipoglucemia neonatal transitoria,Afecciones perinatales y anomalías congénitas
+825,P77,Enterocolitis necrosante del recién nacido,Afecciones perinatales y anomalías congénitas
+826,P92.0,Vómitos y reflujo gastroesofágico del recién nacido,Afecciones perinatales y anomalías congénitas
+827,Q05.9,Espina bífida,Afecciones perinatales y anomalías congénitas
+828,Q18.0,Fístula o quiste preauricular congénito,Afecciones perinatales y anomalías congénitas
+829,Q21.0,Comunicación interventricular congénita,Afecciones perinatales y anomalías congénitas
+830,Q21.1,Comunicación interauricular congénita,Afecciones perinatales y anomalías congénitas
+831,Q25.0,Persistencia del conducto arterioso,Afecciones perinatales y anomalías congénitas
+832,Q35.9,Labio y paladar hendido,Afecciones perinatales y anomalías congénitas
+833,Q38.1,Anquiloglosia (frenillo lingual corto),Afecciones perinatales y anomalías congénitas
+834,Q40.0,Estenosis hipertrófica congénita del píloro,Afecciones perinatales y anomalías congénitas
+835,Q53.9,Criptorquidia unilateral,Afecciones perinatales y anomalías congénitas
+836,Q54.9,Hipospadias,Afecciones perinatales y anomalías congénitas
+837,Q61.2,Enfermedad renal poliquística autosómica dominante,Afecciones perinatales y anomalías congénitas
+838,Q62.0,Hidronefrosis congénita,Afecciones perinatales y anomalías congénitas
+839,Q65.0,Displasia del desarrollo de la cadera,Afecciones perinatales y anomalías congénitas
+840,Q66.0,Pie equinovaro congénito,Afecciones perinatales y anomalías congénitas
+841,Q69.9,Polidactilia,Afecciones perinatales y anomalías congénitas
+842,Q90.9,Síndrome de Down,Afecciones perinatales y anomalías congénitas
+843,R00.0,Taquicardia sinusal en estudio,Síntomas y signos diagnósticos en estudio
+844,R00.1,Bradicardia sinusal en estudio,Síntomas y signos diagnósticos en estudio
+845,R00.2,Palpitaciones en estudio cardiológico,Síntomas y signos diagnósticos en estudio
+846,R01.1,Soplo cardíaco funcional en estudio,Síntomas y signos diagnósticos en estudio
+847,R04.0,Epistaxis anterior aguda,Síntomas y signos diagnósticos en estudio
+848,R04.2,Hemoptisis en estudio neumológico,Síntomas y signos diagnósticos en estudio
+849,R05,Tos crónica en estudio (> 8 semanas),Síntomas y signos diagnósticos en estudio
+850,R06.0,Disnea de esfuerzo en estudio,Síntomas y signos diagnósticos en estudio
+851,R07.3,Dolor torácico atípico no cardiogénico,Síntomas y signos diagnósticos en estudio
+852,R07.4,Dolor precordial en estudio para descartar SICA,Síntomas y signos diagnósticos en estudio
+853,R10.0,Síndrome abdominal agudo en estudio quirúrgico,Síntomas y signos diagnósticos en estudio
+854,R10.1,Epigastralgia aguda en estudio,Síntomas y signos diagnósticos en estudio
+855,R10.2,Dolor pélvico crónico en estudio,Síntomas y signos diagnósticos en estudio
+856,R10.3,Dolor en fosa ilíaca derecha (descartar apendicitis),Síntomas y signos diagnósticos en estudio
+857,R10.4,Dolor abdominal inespecífico tipo cólico,Síntomas y signos diagnósticos en estudio
+858,R11,Síndrome emético (náusea y vómito incoercible),Síntomas y signos diagnósticos en estudio
+859,R13,Disfagia progresiva en estudio,Síntomas y signos diagnósticos en estudio
+860,R16.0,Hepatomegalia en estudio,Síntomas y signos diagnósticos en estudio
+861,R17,Síndrome ictérico en estudio,Síntomas y signos diagnósticos en estudio
+862,R18,Síndrome ascítico en estudio,Síntomas y signos diagnósticos en estudio
+863,R21,Exantema cutáneo febril en estudio,Síntomas y signos diagnósticos en estudio
+864,R22.0,Aumento de volumen cervical en estudio,Síntomas y signos diagnósticos en estudio
+865,R31,Hematuria macroscópica en estudio urológico,Síntomas y signos diagnósticos en estudio
+866,R31,Hematuria microscópica persistente en estudio,Síntomas y signos diagnósticos en estudio
+867,R33,Retención aguda de orina,Síntomas y signos diagnósticos en estudio
+868,R42,Mareo y síndrome vertiginoso en estudio,Síntomas y signos diagnósticos en estudio
+869,R50.9,Síndrome febril agudo en estudio (fiebre de origen desconocido),Síntomas y signos diagnósticos en estudio
+870,R50.9,Síndrome febril sin foco aparente en lactante,Síntomas y signos diagnósticos en estudio
+871,R51,Cefalea primaria en estudio,Síntomas y signos diagnósticos en estudio
+872,R52.2,Dolor crónico neuropático en clínica del dolor,Síntomas y signos diagnósticos en estudio
+873,R53,Síndrome de fatiga crónica / astenia y adinamia en estudio,Síntomas y signos diagnósticos en estudio
+874,R55,Síncope vasovagal en estudio,Síntomas y signos diagnósticos en estudio
+875,R56.0,Crisis convulsiva febril simple pediátrica,Síntomas y signos diagnósticos en estudio
+876,R57.0,Choque cardiogénico agudo,Síntomas y signos diagnósticos en estudio
+877,R57.1,Choque hipovolémico hemorrágico grado II,Síntomas y signos diagnósticos en estudio
+878,R57.2,Choque séptico de foco abdominal,Síntomas y signos diagnósticos en estudio
+879,R57.2,Choque séptico de foco pulmonar,Síntomas y signos diagnósticos en estudio
+880,R57.2,Choque séptico de foco urinario,Síntomas y signos diagnósticos en estudio
+881,R59.0,Adenomegalia cervical reactiva en estudio,Síntomas y signos diagnósticos en estudio
+882,R60.0,Edema de miembros inferiores en estudio,Síntomas y signos diagnósticos en estudio
+883,R63.4,Pérdida involuntaria de peso en estudio,Síntomas y signos diagnósticos en estudio
+884,R73.0,Glucosa alterada en ayunas (prediabetes),Síntomas y signos diagnósticos en estudio
+885,R73.0,Intolerancia a la glucosa en estudio,Síntomas y signos diagnósticos en estudio
+886,R74.0,Hipertransaminasemia asintomática en estudio,Síntomas y signos diagnósticos en estudio
+887,R80,Proteinuria aislada en estudio,Síntomas y signos diagnósticos en estudio
+888,S42.0,Fractura cerrada de clavícula derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+889,S42.0,Fractura cerrada de clavícula izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+890,S42.2,Fractura cerrada de extremo proximal del húmero derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+891,S42.2,Fractura cerrada de extremo proximal del húmero izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+892,S42.3,Fractura cerrada de diáfisis del húmero derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+893,S42.3,Fractura cerrada de diáfisis del húmero izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+894,S42.3,Fractura expuesta Gustilo I de diáfisis del húmero derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+895,S42.3,Fractura expuesta Gustilo I de diáfisis del húmero izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+896,S42.4,Fractura cerrada de extremo distal del húmero derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+897,S42.4,Fractura cerrada de extremo distal del húmero izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+898,S52.0,Fractura cerrada de extremo proximal del cúbito (olécranon) derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+899,S52.0,Fractura cerrada de extremo proximal del cúbito (olécranon) izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+900,S52.1,Fractura cerrada de cabeza del radio derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+901,S52.1,Fractura cerrada de cabeza del radio izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+902,S52.5,Fractura cerrada de extremo distal del radio (Colles) derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+903,S52.5,Fractura cerrada de extremo distal del radio (Colles) izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+904,S52.5,Fractura expuesta Gustilo I de extremo distal del radio (Colles) derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+905,S52.5,Fractura expuesta Gustilo I de extremo distal del radio (Colles) izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+906,S52.6,Fractura cerrada de extremo distal de radio y cúbito derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+907,S52.6,Fractura cerrada de extremo distal de radio y cúbito izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+908,S52.6,Fractura expuesta Gustilo I de extremo distal de radio y cúbito derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+909,S52.6,Fractura expuesta Gustilo I de extremo distal de radio y cúbito izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+910,S62.0,Fractura cerrada de escafoides carpiano derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+911,S62.0,Fractura cerrada de escafoides carpiano izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+912,S62.3,Fractura cerrada de quinto metacarpiano (fractura del boxeador) derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+913,S62.3,Fractura cerrada de quinto metacarpiano (fractura del boxeador) izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+914,S62.6,Fractura cerrada de falange proximal de dedo de la mano derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+915,S62.6,Fractura cerrada de falange proximal de dedo de la mano izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+916,S72.0,Fractura cerrada de cuello del fémur (cadera) derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+917,S72.0,Fractura cerrada de cuello del fémur (cadera) izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+918,S72.1,Fractura cerrada de trocantérica de fémur derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+919,S72.1,Fractura cerrada de trocantérica de fémur izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+920,S72.3,Fractura cerrada de diáfisis femoral derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+921,S72.3,Fractura cerrada de diáfisis femoral izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+922,S72.3,Fractura expuesta Gustilo I de diáfisis femoral derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+923,S72.3,Fractura expuesta Gustilo I de diáfisis femoral izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+924,S82.0,Fractura cerrada de rótula derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+925,S82.0,Fractura cerrada de rótula izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+926,S82.1,Fractura cerrada de meseta tibial derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+927,S82.1,Fractura cerrada de meseta tibial izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+928,S82.2,Fractura cerrada de diáfisis de tibia y peroné derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+929,S82.2,Fractura cerrada de diáfisis de tibia y peroné izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+930,S82.2,Fractura expuesta Gustilo I de diáfisis de tibia y peroné derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+931,S82.2,Fractura expuesta Gustilo I de diáfisis de tibia y peroné izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+932,S82.5,Fractura cerrada de maléolo interno del tobillo derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+933,S82.5,Fractura cerrada de maléolo interno del tobillo izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+934,S82.6,Fractura cerrada de maléolo externo del tobillo derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+935,S82.6,Fractura cerrada de maléolo externo del tobillo izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+936,S82.8,Fractura cerrada de bimaleolar de tobillo derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+937,S82.8,Fractura cerrada de bimaleolar de tobillo izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+938,S82.8,Fractura expuesta Gustilo I de bimaleolar de tobillo derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+939,S82.8,Fractura expuesta Gustilo I de bimaleolar de tobillo izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+940,S92.0,Fractura cerrada de calcáneo derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+941,S92.0,Fractura cerrada de calcáneo izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+942,S92.3,Fractura cerrada de quinto metatarsiano derecho,"Traumatismos, envenenamientos y consecuencias de causas externas"
+943,S92.3,Fractura cerrada de quinto metatarsiano izquierdo,"Traumatismos, envenenamientos y consecuencias de causas externas"
+944,Z00.0,Examen médico general de adulto sano (chequeo PrevenIMSS),Factores que influyen en el estado de salud y control preventivo
+945,Z00.1,Control de salud rutinario del niño sano (crecimiento y desarrollo),Factores que influyen en el estado de salud y control preventivo
+946,Z00.2,Control de salud del adolescente,Factores que influyen en el estado de salud y control preventivo
+947,Z01.4,Examen ginecológico de rutina y toma de citología cervical,Factores que influyen en el estado de salud y control preventivo
+948,Z01.7,Revisión de resultados de estudios de laboratorio clínico,Factores que influyen en el estado de salud y control preventivo
+949,Z02.1,Examen médico preempleo / aptitud laboral,Factores que influyen en el estado de salud y control preventivo
+950,Z09.0,Examen de seguimiento postoperatorio de cirugía general,Factores que influyen en el estado de salud y control preventivo
+951,Z09.0,Examen de seguimiento postoperatorio de traumatología y ortopedia,Factores que influyen en el estado de salud y control preventivo
+952,Z09.8,Consulta de seguimiento de enfermedad crónica controlada,Factores que influyen en el estado de salud y control preventivo
+953,Z12.3,Tamizaje de cáncer de mama mediante mastografía,Factores que influyen en el estado de salud y control preventivo
+954,Z12.4,Tamizaje de cáncer cervicouterino,Factores que influyen en el estado de salud y control preventivo
+955,Z12.5,Tamizaje de cáncer de próstata,Factores que influyen en el estado de salud y control preventivo
+956,Z13.1,Tamizaje de diabetes mellitus tipo 2,Factores que influyen en el estado de salud y control preventivo
+957,Z13.6,Tamizaje de hipertensión arterial y riesgo cardiovascular,Factores que influyen en el estado de salud y control preventivo
+958,Z23.8,Aplicación de esquema de vacunación en adulto,Factores que influyen en el estado de salud y control preventivo
+959,Z25.1,Vacunación estacional contra influenza,Factores que influyen en el estado de salud y control preventivo
+960,Z27.8,Aplicación de esquema básico de vacunación pediátrica,Factores que influyen en el estado de salud y control preventivo
+961,Z30.0,Consejería y orientación en planificación familiar,Factores que influyen en el estado de salud y control preventivo
+962,Z30.1,Inserción o revisión de dispositivo intrauterino (DIU),Factores que influyen en el estado de salud y control preventivo
+963,Z30.4,Supervisión de uso de anticonceptivos hormonales,Factores que influyen en el estado de salud y control preventivo
+964,Z32.1,Confirmación de embarazo,Factores que influyen en el estado de salud y control preventivo
+965,Z34.0,Control prenatal de primer embarazo normal (primer trimestre),Factores que influyen en el estado de salud y control preventivo
+966,Z34.0,Control prenatal de primer embarazo normal (segundo trimestre),Factores que influyen en el estado de salud y control preventivo
+967,Z34.0,Control prenatal de primer embarazo normal (tercer trimestre),Factores que influyen en el estado de salud y control preventivo
+968,Z34.8,Control prenatal de embarazo normal subsecuente,Factores que influyen en el estado de salud y control preventivo
+969,Z35.9,Control prenatal de embarazo de alto riesgo,Factores que influyen en el estado de salud y control preventivo
+970,Z39.2,Seguimiento puerperal de rutina (revisión postparto),Factores que influyen en el estado de salud y control preventivo
+971,Z47.8,Retiro de férula o aparato de yeso y valoración de consolidación,Factores que influyen en el estado de salud y control preventivo
+972,Z48.0,Curación y cambio de apósito de herida en evolución,Factores que influyen en el estado de salud y control preventivo
+973,Z48.0,Retiro de puntos de sutura y curación de herida quirúrgica,Factores que influyen en el estado de salud y control preventivo
+974,Z50.1,Sesión de terapia física y rehabilitación musculoesquelética,Factores que influyen en el estado de salud y control preventivo
+975,Z51.1,Sesión de quimioterapia antineoplásica ambulatoria,Factores que influyen en el estado de salud y control preventivo
+976,Z71.3,Asesoría nutricional y vigilancia dietética,Factores que influyen en el estado de salud y control preventivo
+977,Z76.0,Renovación de receta resurtible de padecimiento crónico controlado,Factores que influyen en el estado de salud y control preventivo
+978,Z95.1,Seguimiento de paciente con revascularización coronaria,Factores que influyen en el estado de salud y control preventivo
+979,Z96.6,Seguimiento de paciente con prótesis articular de cadera o rodilla,Factores que influyen en el estado de salud y control preventivo
+980,Z98.8,Control postoperatorio de amigdalectomía / adenoidectomía,Factores que influyen en el estado de salud y control preventivo
+981,Z98.8,Control postoperatorio de apendicectomía,Factores que influyen en el estado de salud y control preventivo
+982,Z98.8,Control postoperatorio de artroplastia total de cadera,Factores que influyen en el estado de salud y control preventivo
+983,Z98.8,Control postoperatorio de artroplastia total de rodilla,Factores que influyen en el estado de salud y control preventivo
+984,Z98.8,Control postoperatorio de artroscopía de rodilla,Factores que influyen en el estado de salud y control preventivo
+985,Z98.8,Control postoperatorio de cesárea,Factores que influyen en el estado de salud y control preventivo
+986,Z98.8,Control postoperatorio de cirugía de catarata (facoemulsificación),Factores que influyen en el estado de salud y control preventivo
+987,Z98.8,Control postoperatorio de colecistectomía laparoscópica,Factores que influyen en el estado de salud y control preventivo
+988,Z98.8,Control postoperatorio de fistulectomía anal,Factores que influyen en el estado de salud y control preventivo
+989,Z98.8,Control postoperatorio de hemorroidectomía,Factores que influyen en el estado de salud y control preventivo
+990,Z98.8,Control postoperatorio de histerectomía abdominal,Factores que influyen en el estado de salud y control preventivo
+991,Z98.8,Control postoperatorio de liberación del túnel carpiano,Factores que influyen en el estado de salud y control preventivo
+992,Z98.8,Control postoperatorio de mastectomía oncológica,Factores que influyen en el estado de salud y control preventivo
+993,Z98.8,Control postoperatorio de plastia inguinal,Factores que influyen en el estado de salud y control preventivo
+994,Z98.8,Control postoperatorio de plastia umbilical,Factores que influyen en el estado de salud y control preventivo
+995,Z98.8,Control postoperatorio de resección de quiste pilonidal,Factores que influyen en el estado de salud y control preventivo
+996,Z98.8,Control postoperatorio de resección transuretral de próstata (RTUP),Factores que influyen en el estado de salud y control preventivo
+997,Z98.8,Control postoperatorio de safenectomía / cirugía de várices,Factores que influyen en el estado de salud y control preventivo
+998,Z98.8,Control postoperatorio de salpingoclasia bilateral (OTB),Factores que influyen en el estado de salud y control preventivo
+999,Z98.8,Control postoperatorio de septoplastia nasal,Factores que influyen en el estado de salud y control preventivo
+1000,Z98.8,Control postoperatorio de tiroidectomía,Factores que influyen en el estado de salud y control preventivo
+1001,D25.9,Leiomioma del útero no especificado (miomatosis uterina),Neoplasias (tumores malignos y benignos)
+1002,N71.9,Enfermedad inflamatoria del útero no especificada (endometritis),Enfermedades del sistema genitourinario
+1003,N73.9,Enfermedad inflamatoria pélvica femenina no especificada,Enfermedades del sistema genitourinario
+1004,N97.9,Infertilidad femenina de origen no especificado,Enfermedades del sistema genitourinario

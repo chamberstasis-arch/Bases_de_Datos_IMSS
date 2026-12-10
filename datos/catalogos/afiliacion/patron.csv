@@ -34,9 +34,7 @@ patron_id,rfc,razon_social,calle,numero_exterior,colonia,codigo_postal,ciudad,mu
 33,UAT6703152AA,Universidad Autónoma de Tamaulipas,Calle Bravo,515,Tamaulipas,87090,Ciudad Victoria,Victoria,Tamaulipas,8342555913,rh@uat.edu.mx
 34,UAT7611208GA,Universidad Autónoma de Tlaxcala,Calle Lázaro Cárdenas,50,Loma Xicohtencatl,90110,Tlaxcala de Xicohténcatl,Tlaxcala,Tlaxcala,2466787602,rh@uatx.mx
 35,UAZ680906NI4,Universidad Autónoma de Zacatecas,Avenida Solidaridad,496,Conde de Bernárdez,98617,Guadalupe,Guadalupe,Zacatecas,4923078097,rh@uaz.edu.mx
-36,TNM140723GFA,Tecnológico Nacional de México Campus Coatzacoalcos,Zaragoza,400,Centro,96460,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave,9213157893,rh@coatzacoalcos.tecnm.mx
-37,TNM140723MN9,Tecnológico Nacional de México Campus Minatitlán,Calle Arteaga,907,Libertad,96380,Allende,Coatzacoalcos,Veracruz de Ignacio de la Llave,9214276460,rh@minatitlan.tecnm.mx
-38,TNM140723VZ8,Tecnológico Nacional de México Campus Veracruz,Avenida Salvador Diaz Miron,2322-A,Moderno,91918,Veracruz,Veracruz,Veracruz de Ignacio de la Llave,2294886654,rh@veracruz.tecnm.mx
+36,TNM140723GFA,Tecnológico Nacional de México,Avenida Universidad,1200,Xoco,03330,Ciudad de México,Benito Juárez,Ciudad de México,5536002511,rh@tecnm.mx
 39,CBE880730K13,Colegio de Bachilleres del Estado de Veracruz,Calle Jazmin,1 BIS,Benito Juárez,91056,Xalapa-Enríquez,Xalapa,Veracruz de Ignacio de la Llave,2282246901,rh@cobaev.edu.mx
 40,SEV920501P14,Secretaría de Educación de Veracruz,Avenida Lazaro Cardenas,790,Héroes Ferrocarrileros,91123,Xalapa-Enríquez,Xalapa,Veracruz de Ignacio de la Llave,2288532154,rh@sev.gob.mx
 41,LDC9304249E4,"Laboratorios y Diagnóstico del Caribe, S.A. de C.V.",Paseo Río San Miguel,35,Proyecto Río Sonora,83270,Hermosillo,Hermosillo,Sonora,6622941104,nominas@laboratoriosdiagnosticocar.com.mx
@@ -500,3 +498,70 @@ patron_id,rfc,razon_social,calle,numero_exterior,colonia,codigo_postal,ciudad,mu
 499,ABP040803DW9,"Alimentos y Bebidas Peralta Alimentos, S.A. de C.V.",Boulevard Manuel Gomez Morin,7950,Partido Senecu,32737,Juárez,Juárez,Chihuahua,6564679216,nominas@alimentosbebidasperalta.com.mx
 500,OHS860507C37,"Operadora Hotelera Sinaloense, S.A. de C.V.",Avenida Ferrocarril,S/N,Ignacio Zaragoza,62747,Cuautla,Cuautla,Morelos,7359719966,nominas@operadorahotelerasinaloens.com.mx
 501,IMS421231I45,Instituto Mexicano del Seguro Social,Avenida Paseo de la Reforma,476,Juárez,06600,Ciudad de México,Cuauhtémoc,Ciudad de México,5552382700,afiliacion@imss.gob.mx
+502,CON020804A11,Colegio Nacional de Educación Profesional Técnica,Avenida Conalep,5,Lázaro Cárdenas,52140,Metepec,Metepec,México,7222710800,rh@conalep.edu.mx
+505,CBE150219M61,Colegio de Bachilleres del Estado de México,Paseo Tollocan,1450,San Buenaventura,50110,Toluca de Lerdo,Toluca,México,7222178300,rh@cobaemex.edu.mx
+506,UPE160412P87,Universidad Politécnica del Estado de Guerrero,Carretera Federal Iguala-Taxco km 3.5,3500,Paso Limón,40010,Iguala de la Independencia,Iguala de la Independencia,Guerrero,7333330000,rh@upeg.edu.mx
+518,CBE160512CH0,Colegio de Bachilleres de Chiapas,Calzada Ciudad Universitaria,1240,Potrero,29040,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,9616142555,rh@cobach.edu.mx
+519,CBE820915SO9,Colegio de Bachilleres del Estado de Sonora,Boulevard Luis Encinas Johnson,S/N,El Choyal,83130,Hermosillo,Hermosillo,Sonora,6622592100,rh@cobachsonora.edu.mx
+520,CBE840310BC8,Colegio de Bachilleres del Estado de Baja California,Boulevard Anáhuac,936,Centro Cívico,21000,Mexicali,Mexicali,Baja California,6869044000,rh@cobachbc.edu.mx
+521,UPE110718PU3,Universidad Politécnica de Puebla,Tercer Carril del Ejido Serrano,S/N,San Mateo Cuanalá,72640,Juan C. Bonilla,Juan C. Bonilla,Puebla,2227740100,rh@uppuebla.edu.mx
+522,UPE090620MO5,Universidad Politécnica del Estado de Morelos,Boulevard Cuauhnáhuac,566,Lomas del Texcal,62550,Jiutepec,Jiutepec,Morelos,7772293500,rh@upemor.edu.mx
+523,UTE100415QR0,Universidad Tecnológica de Querétaro,Avenida Pie de la Cuesta,2501,Nacional,76148,Santiago de Querétaro,Querétaro,Querétaro,4422096100,rh@uteq.edu.mx
+524,UTE050822VE9,Universidad Tecnológica del Sureste de Veracruz,Carretera Nanchital-Coatzacoalcos km 1.5,1500,Tierra Nueva,96360,Nanchital de Lázaro Cárdenas del Río,Nanchital de Lázaro Cárdenas del Río,Veracruz de Ignacio de la Llave,9212162441,rh@utsv.edu.mx
+525,IAP780315K28,"Ingenio Azucarero del Papaloapan, S.A. de C.V.",Avenida Ingenio,S/N,Centro,95390,Cosamaloapan,Cosamaloapan de Carpio,Veracruz de Ignacio de la Llave,2880602408,nominas@ingenioazucarerodelpapaloapan.com.mx
+526,IAH810622K22,"Ingenio Azucarero de la Huasteca Potosina, S.A. de C.V.",Carretera México-Laredo km 365,S/N,Centro,79000,Ciudad Valles,Ciudad Valles,San Luis Potosí,4812680840,nominas@ingenioazucarerodelahuastecapo.com.mx
+527,IAS750908K23,"Ingenio Azucarero del Sur de Jalisco, S.A. de C.V.",Carretera Ciudad Guzmán-Tamazula,S/N,Centro,49000,Ciudad Guzmán,Zapotlán el Grande,Jalisco,3412484202,nominas@ingenioazucarerodelsurdejalisc.com.mx
+528,IAV880214K24,"Ingenio Azucarero del Valle de Morelos, S.A. de C.V.",Avenida Emiliano Zapata,S/N,Centro,62780,Zacatepec de Hidalgo,Zacatepec,Morelos,7342880488,nominas@ingenioazucarerodelvalledemore.com.mx
+529,IAM790530K25,"Ingenio Azucarero de El Mante, S.A. de C.V.",Carretera Nacional México-Laredo km 590,S/N,Centro,89800,Ciudad Mante,El Mante,Tamaulipas,8318862882,nominas@ingenioazucarerodeelmante.com.mx
+530,EPO360412R3A,Ejido El Porvenir,Domicilio Conocido,S/N,Centro,81000,Guasave,Guasave,Sinaloa,6876060062,comisariado@ejidoelporvenir.org.mx
+531,EES380927R39,Ejido La Esperanza,Domicilio Conocido,S/N,Centro,94486,Córdoba,Córdoba,Veracruz de Ignacio de la Llave,2716468846,comisariado@ejidolaesperanza.org.mx
+532,ENP410305R97,Ejido Nuevo Progreso,Domicilio Conocido,S/N,Centro,30700,Tapachula de Córdova y Ordóñez,Tapachula,Chiapas,9622660086,comisariado@ejidonuevoprogreso.org.mx
+533,RAOJ740218H6A,José Luis Ramírez Ortega,Calle Hidalgo,200,Centro,96380,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave,9212164606,jose.ramirez32@correo.com.mx
+534,CAVM690511H2A,María Elena Castro Villalobos,Calle Zamora,156,Centro,91000,Xalapa-Enríquez,Xalapa,Veracruz de Ignacio de la Llave,2286482264,maria.castro66@correo.com.mx
+535,MEAJ810930H11,Juan Carlos Méndez Aguilar,Avenida Central,842,Centro,55000,Ecatepec de Morelos,Ecatepec de Morelos,México,5546486864,juan.mendez90@correo.com.mx
+536,DOFR770704H45,Rosa María Domínguez Fuentes,Avenida Gutiérrez Nájera,498,Centro,82000,Mazatlán,Mazatlán,Sinaloa,6698200046,rosa.dominguez32@correo.com.mx
+537,SAIF650123H21,Fernando Salas Ibarra,Calle Ángel Flores,382,Centro,80000,Culiacán Rosales,Culiacán,Sinaloa,6670028084,fernando.salas14@correo.com.mx
+538,HECG720816H54,Guadalupe Hernández Cruz,Calle Macedonio Alcalá,584,Centro,68000,Oaxaca de Juárez,Oaxaca de Juárez,Oaxaca,9514420204,guadalupe.hernandez96@correo.com.mx
+539,PAMA850402H65,Andrés Pacheco Morales,Avenida Zaragoza,36,Centro,76000,Santiago de Querétaro,Querétaro,Querétaro,4424288288,andres.pacheco84@correo.com.mx
+540,NARL790119H82,Leticia Navarro Rojas,Calle Tacuba,484,Centro,98000,Zacatecas,Zacatecas,Zacatecas,4926844848,leticia.navarro48@correo.com.mx
+541,EUTR680925H7A,Ricardo Esquivel Torres,Calle Rosales,34,Centro,83000,Hermosillo,Hermosillo,Sonora,6620846268,ricardo.esquivel18@correo.com.mx
+542,MVE820101G97,H. Ayuntamiento de Veracruz,Palacio Municipal,S/N,Centro,91690,Veracruz,Veracruz,Veracruz de Ignacio de la Llave,2296246462,recursos.humanos@veracruz.gob.mx
+543,MXA820101G93,H. Ayuntamiento de Xalapa,Palacio Municipal,S/N,Centro,91000,Xalapa-Enríquez,Xalapa,Veracruz de Ignacio de la Llave,2288224048,recursos.humanos@xalapa.gob.mx
+544,MCO820101G62,H. Ayuntamiento de Coatzacoalcos,Palacio Municipal,S/N,Centro,96380,Coatzacoalcos,Coatzacoalcos,Veracruz de Ignacio de la Llave,9210888860,recursos.humanos@coatzacoalcos.gob.mx
+545,MTO820101G62,H. Ayuntamiento de Toluca,Palacio Municipal,S/N,Centro,50000,Toluca de Lerdo,Toluca,México,7220262288,recursos.humanos@toluca.gob.mx
+546,MCU820101G84,H. Ayuntamiento de Culiacán,Palacio Municipal,S/N,Centro,80000,Culiacán Rosales,Culiacán,Sinaloa,6678206288,recursos.humanos@culiacan.gob.mx
+547,PJV170205G31,Poder Judicial del Estado de Veracruz,Palacio de Justicia,S/N,Centro,91000,Xalapa-Enríquez,Xalapa,Veracruz de Ignacio de la Llave,2284866486,recursos.humanos@pjveracruz.gob.mx
+548,PJM170205G67,Poder Judicial del Estado de México,Palacio de Justicia,S/N,Centro,50000,Toluca de Lerdo,Toluca,México,7226446644,recursos.humanos@pjmexico.gob.mx
+549,PJS170205G47,Poder Judicial del Estado de Sinaloa,Palacio de Justicia,S/N,Centro,80000,Culiacán Rosales,Culiacán,Sinaloa,6678264404,recursos.humanos@pjsinaloa.gob.mx
+550,PJP170205G28,Poder Judicial del Estado de Puebla,Palacio de Justicia,S/N,Centro,72000,Heroica Puebla de Zaragoza,Puebla,Puebla,2226820604,recursos.humanos@pjpuebla.gob.mx
+551,GAS170205G62,Gobierno del Estado de Aguascalientes,Palacio de Gobierno,S/N,Centro,20000,Aguascalientes,Aguascalientes,Aguascalientes,4490402240,recursos.humanos@aguascalientes.gob.mx
+552,GBC170205G83,Gobierno del Estado de Baja California,Palacio de Gobierno,S/N,Centro,21000,Mexicali,Mexicali,Baja California,6866264866,recursos.humanos@bajacalifornia.gob.mx
+553,GBS170205G46,Gobierno del Estado de Baja California Sur,Palacio de Gobierno,S/N,Centro,23000,La Paz,La Paz,Baja California Sur,6126682008,recursos.humanos@bajacaliforniasur.gob.mx
+554,GCC170205G59,Gobierno del Estado de Campeche,Palacio de Gobierno,S/N,Centro,24000,San Francisco de Campeche,Campeche,Campeche,9818640428,recursos.humanos@campeche.gob.mx
+555,GCS170205G97,Gobierno del Estado de Chiapas,Palacio de Gobierno,S/N,Centro,29000,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,9614008044,recursos.humanos@chiapas.gob.mx
+556,GCH170205G7A,Gobierno del Estado de Chihuahua,Palacio de Gobierno,S/N,Centro,31000,Chihuahua,Chihuahua,Chihuahua,6140666624,recursos.humanos@chihuahua.gob.mx
+557,GCL170205G9A,Gobierno del Estado de Coahuila,Palacio de Gobierno,S/N,Centro,25000,Saltillo,Saltillo,Coahuila de Zaragoza,8448866260,recursos.humanos@coahuila.gob.mx
+558,GCM170205G58,Gobierno del Estado de Colima,Palacio de Gobierno,S/N,Centro,28000,Colima,Colima,Colima,3128260462,recursos.humanos@colima.gob.mx
+559,GDF170205G27,Gobierno de la Ciudad de México,Palacio de Gobierno,S/N,Centro,06000,Ciudad de México,Cuauhtémoc,Ciudad de México,5528440844,recursos.humanos@ciudaddemexico.gob.mx
+560,GDG170205G28,Gobierno del Estado de Durango,Palacio de Gobierno,S/N,Centro,34000,Victoria de Durango,Durango,Durango,6184666624,recursos.humanos@durango.gob.mx
+561,GMC170205G91,Gobierno del Estado de México,Palacio de Gobierno,S/N,Centro,50000,Toluca de Lerdo,Toluca,México,7226606248,recursos.humanos@mexico.gob.mx
+562,GGT170205G8A,Gobierno del Estado de Guanajuato,Palacio de Gobierno,S/N,Centro,36000,Guanajuato,Guanajuato,Guanajuato,4732068286,recursos.humanos@guanajuato.gob.mx
+563,GGR170205G45,Gobierno del Estado de Guerrero,Palacio de Gobierno,S/N,Centro,39000,Chilpancingo de los Bravo,Chilpancingo de los Bravo,Guerrero,7476002328,recursos.humanos@guerrero.gob.mx
+564,GHG170205G28,Gobierno del Estado de Hidalgo,Palacio de Gobierno,S/N,Centro,42000,Pachuca de Soto,Pachuca de Soto,Hidalgo,7716646246,recursos.humanos@hidalgo.gob.mx
+565,GJC170205G75,Gobierno del Estado de Jalisco,Palacio de Gobierno,S/N,Centro,44100,Guadalajara,Guadalajara,Jalisco,3362840600,recursos.humanos@jalisco.gob.mx
+566,GMN170205G24,Gobierno del Estado de Michoacán,Palacio de Gobierno,S/N,Centro,58000,Morelia,Morelia,Michoacán de Ocampo,4434868288,recursos.humanos@michoacan.gob.mx
+567,GMS170205G2A,Gobierno del Estado de Morelos,Palacio de Gobierno,S/N,Centro,62000,Cuernavaca,Cuernavaca,Morelos,7770206086,recursos.humanos@morelos.gob.mx
+568,GNT170205G39,Gobierno del Estado de Nayarit,Palacio de Gobierno,S/N,Centro,63000,Tepic,Tepic,Nayarit,3118040240,recursos.humanos@nayarit.gob.mx
+569,GNL170205G65,Gobierno del Estado de Nuevo León,Palacio de Gobierno,S/N,Centro,64000,Monterrey,Monterrey,Nuevo León,8167668466,recursos.humanos@nuevoleon.gob.mx
+570,GOC170205G40,Gobierno del Estado de Oaxaca,Palacio de Gobierno,S/N,Centro,68000,Oaxaca de Juárez,Oaxaca de Juárez,Oaxaca,9518444842,recursos.humanos@oaxaca.gob.mx
+571,GPL170205G49,Gobierno del Estado de Puebla,Palacio de Gobierno,S/N,Centro,72000,Heroica Puebla de Zaragoza,Puebla,Puebla,2226482240,recursos.humanos@puebla.gob.mx
+572,GQT170205G55,Gobierno del Estado de Querétaro,Palacio de Gobierno,S/N,Centro,76000,Santiago de Querétaro,Querétaro,Querétaro,4420202206,recursos.humanos@queretaro.gob.mx
+573,GQR170205G96,Gobierno del Estado de Quintana Roo,Palacio de Gobierno,S/N,Centro,77000,Chetumal,Othón P. Blanco,Quintana Roo,9830288020,recursos.humanos@quintanaroo.gob.mx
+574,GSP170205G27,Gobierno del Estado de San Luis Potosí,Palacio de Gobierno,S/N,Centro,78000,San Luis Potosí,San Luis Potosí,San Luis Potosí,4446064088,recursos.humanos@sanluispotosi.gob.mx
+575,GSL170205G81,Gobierno del Estado de Sinaloa,Palacio de Gobierno,S/N,Centro,80000,Culiacán Rosales,Culiacán,Sinaloa,6678064244,recursos.humanos@sinaloa.gob.mx
+576,GSR170205G37,Gobierno del Estado de Sonora,Palacio de Gobierno,S/N,Centro,83000,Hermosillo,Hermosillo,Sonora,6624004888,recursos.humanos@sonora.gob.mx
+577,GTC170205G32,Gobierno del Estado de Tabasco,Palacio de Gobierno,S/N,Centro,86000,Villahermosa,Centro,Tabasco,9932026828,recursos.humanos@tabasco.gob.mx
+578,GTS170205G89,Gobierno del Estado de Tamaulipas,Palacio de Gobierno,S/N,Centro,87000,Ciudad Victoria,Victoria,Tamaulipas,8346080284,recursos.humanos@tamaulipas.gob.mx
+579,GTL170205G22,Gobierno del Estado de Tlaxcala,Palacio de Gobierno,S/N,Centro,90000,Tlaxcala de Xicohténcatl,Tlaxcala,Tlaxcala,2460880020,recursos.humanos@tlaxcala.gob.mx
+580,GYN170205G83,Gobierno del Estado de Yucatán,Palacio de Gobierno,S/N,Centro,97000,Mérida,Mérida,Yucatán,9996480268,recursos.humanos@yucatan.gob.mx
+581,GZS170205G62,Gobierno del Estado de Zacatecas,Palacio de Gobierno,S/N,Centro,98000,Zacatecas,Zacatecas,Zacatecas,4920228224,recursos.humanos@zacatecas.gob.mx

@@ -1,5 +1,5 @@
 motivo,registro_patronal_id,patron_id,subdelegacion_id,numero_registro,clase,fraccion,prima,estatus
-"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)",738,14,127,F7082977405,1,990,0.00544,vigente
-"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)",739,18,125,F7555683407,1,990,0.00544,vigente
-"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)",740,21,46,C6261977403,1,990,0.00544,vigente
-"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)",741,25,101,E8774852402,1,990,0.00544,vigente
+subdelegación 75 inexistente (no está entre las 133 del IMSS) y el patrón no es de Nayarit,688,501,75,C8595127333,2,943,0.01131,vigente
+"modalidad 34 sin confirmar: personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10",807,582,36,Y8269264344,1,8913,0.00544,baja
+"modalidad 34 sin confirmar: personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10",808,583,61,R7774512342,1,8913,0.00544,baja
+"modalidad 34 sin confirmar: personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10",809,584,77,D9955968342,1,8913,0.00544,baja

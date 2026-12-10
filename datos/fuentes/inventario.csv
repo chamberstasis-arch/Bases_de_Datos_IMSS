@@ -1,0 +1,84 @@
+origen,archivo,sha256,destino,motivo
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/01_organo_desconcentrado.csv,31341ebfeb9820e0f0898b95f39d1d855383ff0ea40df1926209f252ba095de9,fuera (no se versiona),lo trae una parte nueva: 01_organo_desconcentrado.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/02_tipo_unidad_medica.csv,5a83ec72b5b16f94080b976b9bb9f1735ae00221eb9f71de25580f37f7240356,fuera (no se versiona),lo trae una parte nueva: 02_unidades_medicas/tipo_unidad_medica.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/03_area_medica.csv,0640e211e3324175f0ad67dfe77bbfe01999e95e98b38f12c47e909c7aa1b372,fuera (no se versiona),lo trae una parte nueva: 03_area_medica.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/04_especialidad.csv,6b73f8ca5175bdcfa06a1bdbd9e697141d5a921107f160f84a603c50dc085b15,Parte-0.zip,especialidad: ninguna parte nueva la trae
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/05_parametro.csv,a6d33409f5c95684ceb9783733f459beb262e31b23e76c1376ab602e5a049b7e,Parte-0.zip,parametro: ninguna parte nueva lo trae
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/06_modalidad.csv,84c6978dd980e903d5e6842ad4622661fd7f63c6974ceb22f5011f5deda50cc9,Parte-0.zip,modalidad: catálogo completo; ninguna parte nueva lo trae (solo reglas en complementos)
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/07_medicamento.csv,f6c9fad7777ed694d65c9cc34905ea11c57bfe8d47973bd3ebd35a6eba2fabe5,fuera (no se versiona),lo trae una parte nueva: 07_medicamentos_cbm/medicamento_clave_final.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/08_patron.csv,c3f47b5ddaf1c74a6aa8bee274a824fcc4c1ae77e4b88c603660dba431dcd2fc,fuera (no se versiona),lo trae una parte nueva: modulo_1/patron_2026_2.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/09_subdelegacion.csv,17c9fbc0a499809b2562a839fdb87b230a86018b14263547645ec56553ad118c,fuera (no se versiona),lo trae una parte nueva: 09_subdelegacion.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/10_unidad_medica.csv,23eda25b2b29edccea21a077a98e6dcc5f3d7f1d451eca6f80e889a619a6d068,fuera (no se versiona),lo trae una parte nueva: 10_unidad_medica.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,b8e2ef5cb3753684ba8001611a1eee853d94e57b1b50d0fbf0ad47272aeb3ea0,Parte-0.zip,estudio: ninguna parte nueva lo trae
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/12_area_unidad.csv,c2fbdd5ca3feea1285131da478651151af999f8e4563d4ec01ea055cefcce688,fuera (no se versiona),lo trae una parte nueva: 02_unidades_medicas/area_unidad.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/13_detalle_estudio.csv,cbd52c49acdbd9fa47203ee26a10fe0be77469fc8e481b2d39ab8a801dda5d0d,fuera (no se versiona),lo trae una parte nueva: 3. Laboratorio y gabinete/13_detalle_estudio.csv
+v18,Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/14_registro_patronal.csv,f566894f1d53cbcc7a51d87adeb12fa26222184ecaa185aa01256629fb4d1ac2,fuera (no se versiona),lo trae una parte nueva: modulo_1/registro_patronal_2026_12.csv
+v18,Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/diagnostico.csv,c47eefa6a16ca6719674aa40c382b0499d471fa1befef69d996ef54b63153d08,Parte-0.zip,diagnostico CIE-10: ninguna parte nueva lo trae
+v18,Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/direcciones.csv,8a592462017c3ae250266f0563fd44a2f1b7a2cda8c292d570ce29718f9962cc,Parte-0.zip,direcciones: ninguna parte nueva lo trae
+v18,Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/sintoma.csv,a86f2d8a02aceaaa320619e1b797e9cf67e6f7fd659e78d6571683be2da12073,Parte-0.zip,sintoma: ninguna parte nueva lo trae
+v18,Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/triage_niveles.csv,a255fa85ac4fdfc9211463a72bfa731a99ee30d4b49f8d1822b6fedd135d4e7c,Parte-0.zip,triage_niveles: se conserva como referencia; lo sustituye triage_colores.csv (Parte-1)
+v18,Catalogos_BD_IMSS_v18/CBM.pdf,7afa10a97b3215d5e222265a69af2e085d449083c7ed26a02a39e1f25cb1e8a1,Parte-0.zip,referencia: Cuadro Básico de Medicamentos 2019
+v18,Catalogos_BD_IMSS_v18/README.txt,bd105c528fb7091251cde02dd486481a123214611fa226450d580474bc5dc874,Parte-0.zip,documentación del zip v18
+v18,Catalogos_BD_IMSS_v18/catalogo_UMF.pdf,b85851990efbbac18dc670ead2868e0f48a3a22e59d6b8f0b19345f9a56857fc,Parte-0.zip,referencia: catálogo de servicios de las UMF
+Catalogo_Final,Catalogos final v20/01_organo_desconcentrado.csv,46458a021c59a4ac728d0e68eb77377462411ecf5566610560abd0adb9c815ac,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/02_tipo_unidad_medica.csv,c60bf610703a67cdcefcf81a789d28e1e193a2a9d78a144155bf9c8809bdf4df,fuera (no se versiona),sustituido por 02_unidades_medicas/tipo_unidad_medica.csv (8 tipos sin unidades menos)
+Catalogo_Final,Catalogos final v20/02_unidades_medicas/LEEME.txt,f5fbc804e28d35b7da3aff7394d53e5e5a744f9b9ad3f4178895971ef145dfdf,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/02_unidades_medicas/area_unidad.csv,bc1357989be9b75b61520aad58b6114af656c62b16e2d8777bd2d30a86df9d79,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/02_unidades_medicas/area_unidad_filas_quitadas.csv,61d50b019c80ebad738f247486600c0d5eaf9bb84e64d81319b3b51cf623b049,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/02_unidades_medicas/tipo_unidad_medica.csv,1e6044331f01100cbccd701119ceb7c7255d681c98b46bbabfad497dceac1db3,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/03_area_medica.csv,902632773f0640fb7a60006eb2bfbfd3ae47afe0a612f4c19f46500b5a5e895e,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/03_laboratorio_y_gabinete/LEEME - cambios (laboratorio y gabinete).docx,616dd4b65285c7ee50e8f60a3e15e1c40a52249ea2b6467f53d44d829ddf117b,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/03_laboratorio_y_gabinete/metodos.csv,f8f9b5c972381c8db115f8ecf55d05e3836e960fa25dd873505812951acef6bc,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/03_laboratorio_y_gabinete/resultados.csv,f01aafaac9b1eb4c7b14c5d3590991832d9a3c83a1ca405d7d4109752ef660a3,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/LEEME - fuentes y cambios (clínica).md.docx,299f98c83d7c4fcdb0719f68b202c16d6acea3100fd346b93dc5f693747239d3,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/cambios_codigo.patch,3c5fdfa42a42791fc2a6f895e46bac6305deef9b58cdcf290d056c608865c901,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/diagnosticos_edad.xlsx,6a1a4be60ca82413d0de67462b3f2203d3a59f261fc80360b6c77d9c351c5c92,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/diagnosticos_sexo.xlsx,17e6126c875c988dd8baf6c1a8ded3c3deeec1211ef470661b67a5ca4ff42d17,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/especialidad_diagnostico.xlsx,cb6144ad7e875cbe3428846399319484160dbd37a6e8763d8ad9abf908567452,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/estudios_diagnostico.xlsx,5e5551c7ad37e9db6d6fa3064a194efd8aa718743f781b920026bfef450e6737,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/medicamentos.xlsx,8798603e2cfc4fc8ace9a40fa39efb0ba3d6c3da9a99dcfabe219543a468e2bc,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/medicamentos_diagnostico.xlsx,715260648c27df0988944b69d0131ee28e6f39d2d905b8df6ec0cc4ea2aa5009,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/medicamentos_urgencias.xlsx,19039a99a0a2fc64efcc722ab8e54b0b5ec13b7a59be9a760ccac04e217c861c,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/04_clinica_diagnosticos_medicamentos/padecimientos.xlsx,0a7e1507125b1eb997697223149f6823a24c8b12ce6fcd54de1581af75add981,fuera (no se versiona),ya entró por la PR #2 (datos/reglas/*.csv y el código)
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/LEEME - fuentes y cambios (urgencias y signos vitales).docx,8e40893a34d2dc44f22a3aab75e7f2242bfb0e5efe9b29dd8141385b02eba8d9,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/crecimiento.csv,b09f8da91332a0fd12aaef7661cb4303d5a9f5c899f7fc16d54a50ca1a4117dc,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/imc_menores.csv,c65dec4a322eba2e6a4a52d75d19e60ed5a6893c7c4c15f299d37a9d9a84483a,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/obesidad.csv,76a0eac53c120d316419d93809b2a319d059c5e863f9901db7bc571487d49cb1,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/signos_vitales.csv,fc4fe5e2b27ef55f62be3d1c2f08acf444e1f8df7a57b9fff3d5452e23138d91,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/triage_colores.csv,536552100027c624cb2bfdeca897dd3e264665d96e8e391b76c6e388eb9d06e3,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/05_urgencias_signos_vitales/triage_gravedad.csv,c291b38879df4c57632cb9329e6b56114dc11c763b9b2f674af4f7c9f00cd17f,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/06_calendario_laboral/LEEME - calendario laboral 2025-2027.docx,ecfb14eaa0050ce3651687452d4c29a2006598a512294c6dad5f9db2a5f5ce19,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/06_calendario_laboral/calendario_laboral.csv,6ad80bf7333b49ae1b3f5fb72a9cb4ab9cd6026f6937f8c540e9b6cda5761443,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/06_calendario_laboral/dias_festivos.csv,2fcd2a173d0c63fc98cba8f1eb752863db335e393127ecfb1a672f8e865c50bf,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/07_medicamentos_cbm/LEEME.txt,97bdcbaa5f7e0f9825bd39a32dd8d746d082ba8f84519ac4cd4877e4a3664ba1,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/07_medicamentos_cbm/cbm_claves.csv,bbc2edf76499e0158ba67b8ac00f24b0d9d380acf0af282d8a1dee3053eecd7e,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/07_medicamentos_cbm/medicamento_clave_final.csv,abb4e03ab20eb8066c88579b8505ff5f4ce97ee75c21245cbb2b45a3aa8b7ff4,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/09_subdelegacion.csv,547451e1f0940871fbc277854e486f63b55aa7347816c7975c73993d7cf1fbe6,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/10_unidad_medica.csv,edf78f1f8daf9c332669504e548904c2a2649be6a9f680895b48544a82da5e89,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/12_area_unidad.csv,d58b1d2b7fd13efcb220e0d6db8c9c7415c1814de35fdd3a0bba0dff62a942a3,fuera (no se versiona),sustituido por 02_unidades_medicas/area_unidad.csv (27 áreas de hospital en UMF menos)
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/03_bitacora_cambios_laboratorio_y_gabinete.md,f9ba0a90a00bd22e884c1127c622ddec96842aee4c63892d35d1d81d454f97a2,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/03_bitacora_cambios_laboratorio_y_gabinete.md,se conserva
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/03_criterios_beta_hcg.csv,c5d73d26056ba91143048307f0454a9074f9099251da5a712beb012ea45565a9,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_beta_hcg.csv,se conserva
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/03_criterios_formato_gabinete.csv,ae54b28c0fdb2d6ed56b3ccb5a37a9fee1032bb1eef2001b57219a372b307a51,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_formato_gabinete.csv,se conserva
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/03_criterios_personal.csv,515314e45538313c9406009ead4ab4eab880ba1d742f54f215fe6c05b4af934f,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_personal.csv,se conserva
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/03_criterios_tamizaje.csv,c9d63c78bfbda7eb189399497398123a16d893da2b87b74463471ef71e14e2c9,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/03_criterios_tamizaje.csv,se conserva
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/03_metodos_documentados.csv,abf271da34ae10a21808e31cb9b3294785e6f596afc63be1ca83a4e24761383d,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/03_metodos_documentados.csv,se conserva
+Catalogo_Final,Catalogos final v20/3. Laboratorio y gabinete/13_detalle_estudio.csv,ce7eb0ac6c77dc7090781e43a539dfb8596ead5506358369745a748fb0c57b63,Parte-2.zip como Catalogos final v20/03_laboratorio_y_gabinete/13_detalle_estudio.csv,se conserva
+Catalogo_Final,Catalogos final v20/ReglasNegocio/01_triage.csv,fd6cdfc0baaa4ec379666d8e5e19b494d5659ba6578275d7439683d6fbf0e310,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/ReglasNegocio/crecimiento.csv,fc2f048f4eebf5be3f00ef3c21abc7db9f3c67b983c913900fc75f5d4971b0e8,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/ReglasNegocio/obesidad.csv,74389240f95744356c833083c14ec766c7fbb9b247e0688a11eb1d2a3e5f099c,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/codigos_postales.csv,6621c4e44fe9915a24c55b3cd3f429c5592d6fdc286909eb69ffd867762ba708,fuera (no se versiona),idéntico a un archivo de Parte-1
+Catalogo_Final,Catalogos final v20/modulo_1/afiliacion_2026_12_2.csv,fea5031cdf2c49154cdfb27fb8a64f64f9c2ff6823ce2a13ede69a7dc78f8d18,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/antiguos registros/afiliacion_2026_12_2.csv,f24143bf11c47c9e74b8741674909e2d1f4f6736ee1446a0b7da11fd6eea480c,fuera (no se versiona),idéntico a Parte-1: es la versión vieja del módulo 1
+Catalogo_Final,Catalogos final v20/modulo_1/antiguos registros/patron_2026_2.csv,d45ad339c3eb59bf5ac4bb7077fabf27ffcf4edd2318df91707ad3fb4ec0dcab,fuera (no se versiona),idéntico a Parte-1: es la versión vieja del módulo 1
+Catalogo_Final,Catalogos final v20/modulo_1/antiguos registros/puestos.csv,f80fdd80de4181f136430bcaef70e4f78e448184cd60e2ec8d32face6cfeb5ca,fuera (no se versiona),idéntico a Parte-1: es la versión vieja del módulo 1
+Catalogo_Final,Catalogos final v20/modulo_1/antiguos registros/registro_patronal_2026_12.csv,0a4d25e1ae90e7634ce8387766acacdadca7e008df8ae6c6cd40dae8246ec775,fuera (no se versiona),idéntico a Parte-1: es la versión vieja del módulo 1
+Catalogo_Final,Catalogos final v20/modulo_1/cambios_modulo_1.csv,8a61ebd4329dd704a7e0ccb552c8e54724aad5657d0be2026fcf8c3fc2bc16aa,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/catalogo_actividades_racerf.csv,33c7c9b754edfb071edee1688f614b652ddb389cb6047bba41740147548b7db4,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/complementos/modalidad.csv,14ca8fc89b7eb5237409f83367bf7e884bfd355237fbd0af28a39074fca1d8b4,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/complementos/registro_grupo.csv,af98b102f38accd36fb34324321f660065eca9d5d3a09bd6d652702cac48786b,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/patron_2026_2.csv,bac52cece9281f0aa5a0211a27e3bf6721429f7551e283bcd71ed260ce57c0e0,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/pendiente_modalidad_34_patron.csv,464a122112467dd0d5122c7a3312a7b422849e177c689de1e3278debaae77b7f,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/pendiente_modalidad_34_registro_patronal.csv,fb946cf5edad5bd98c49e61b8bc1be944a4d3f181a91ee56a74ac96d85fb41ef,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/puestos.csv,ee59b2c3a726862ad0a936cffbd20becbb6edb07460b46f278336899258647a4,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/modulo_1/registro_patronal_2026_12.csv,35f30cf74734a580010488269a2267a5dec516876b9c91e145eaca4ec2fee150,Parte-2.zip,se conserva
+Catalogo_Final,Catalogos final v20/municipios.csv,533bfccdf20e8edf38ac1959b8c5407b7a575d8f9de4895074068cb5f3efbe7d,fuera (no se versiona),idéntico a un archivo de Parte-1

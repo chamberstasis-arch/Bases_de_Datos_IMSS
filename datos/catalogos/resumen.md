@@ -10,13 +10,27 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `geografia/estado.csv` | 32 |
 | `geografia/municipio.csv` | 2,478 |
 | `geografia/codigo_postal.csv` | 31,851 |
+| `geografia/direccion.csv` | 37,368 |
 | `organizacion/area_medica.csv` | 64 |
-| `afiliacion/patron.csv` | 501 |
-| `afiliacion/registro_patronal.csv` | 748 |
-| `afiliacion/fraccion.csv` | 29 |
-| `afiliacion/afiliacion.csv` | 9,976 |
-| `afiliacion/ocupacion_sinco.csv` | 67 |
-| `afiliacion/puesto.csv` | 177 |
+| `organizacion/organo_desconcentrado.csv` | 60 |
+| `organizacion/subdelegacion.csv` | 133 |
+| `organizacion/tipo_unidad_medica.csv` | 33 |
+| `organizacion/unidad_medica.csv` | 1,476 |
+| `organizacion/area_unidad.csv` | 21,883 |
+| `afiliacion/patron.csv` | 566 |
+| `afiliacion/registro_patronal.csv` | 805 |
+| `afiliacion/fraccion.csv` | 276 |
+| `afiliacion/afiliacion.csv` | 9,975 |
+| `afiliacion/ocupacion_sinco.csv` | 111 |
+| `afiliacion/puesto.csv` | 189 |
+| `afiliacion/modalidad.csv` | 15 |
+| `laboratorio/estudio.csv` | 74 |
+| `laboratorio/parametro.csv` | 179 |
+| `laboratorio/detalle_estudio.csv` | 229 |
+| `clinica/especialidad.csv` | 75 |
+| `clinica/medicamento.csv` | 187 |
+| `clinica/diagnostico.csv` | 1,004 |
+| `clinica/sintoma.csv` | 1,000 |
 | `clinica/triage_color.csv` | 5 |
 | `clinica/triage_signo.csv` | 41 |
 | `clinica/triage_gravedad.csv` | 15 |
@@ -26,49 +40,81 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `clinica/obesidad.csv` | 4 |
 | `reglas/modalidad.csv` | 15 |
 | `reglas/registro_grupo.csv` | 4 |
-| `reglas/parametros.csv` | 3 |
-| `apartados/patron.csv` | 23 |
+| `reglas/parametros.csv` | 4 |
+| `reglas/metodos.csv` | 44 |
+| `reglas/resultados.csv` | 4 |
+| `reglas/calendario_laboral.csv` | 1,095 |
+| `reglas/dias_festivos.csv` | 28 |
+| `apartados/patron.csv` | 3 |
 | `apartados/registro_patronal.csv` | 4 |
-| `apartados/afiliacion.csv` | 30 |
-| `bitacora.csv` | 706 |
-| `observaciones.csv` | 17 |
+| `apartados/afiliacion.csv` | 31 |
+| `apartados/direccion.csv` | 1 |
+| `bitacora.csv` | 9,164 |
+| `observaciones.csv` | 14 |
+| `manifiesto.csv` | 54 |
+
+## Para qué sirve cada archivo (manifiesto.csv)
+
+| Uso | Archivos |
+|---|---:|
+| apartado | 4 |
+| apoyo | 8 |
+| carga | 14 |
+| control | 2 |
+| referencia | 11 |
+| regla | 15 |
 
 ## Correcciones (bitácora)
 
 | Regla | Archivo | Cambios |
 |---|---|---:|
+| amc_b_con_laboratorio | area_unidad | 306 |
+| amc_c_mayor_capacidad | area_unidad | 49 |
 | clave_en_minusculas | triage_gravedad | 3 |
 | clave_no_vacia | obesidad | 1 |
 | columna_renombrada | obesidad | 1 |
+| cp_de_otro_municipio | direccion | 972 |
 | cp_de_otro_municipio | patron | 9 |
+| cp_inexistente | direccion | 219 |
 | cp_inexistente | patron | 5 |
-| estado_nombre_inegi | patron | 23 |
+| estado_nombre_inegi | direccion | 3,087 |
+| estado_nombre_inegi | patron | 29 |
+| estado_solo_del_ooad | organo_desconcentrado | 25 |
 | facultativo_exclusivo | afiliacion | 9 |
-| fraccion_tres_digitos | registro_patronal | 38 |
-| modalidad_en_registro_imss | afiliacion | 32 |
-| puesto_restituido | puesto | 59 |
+| modalidad_34_sin_confirmar | puesto | 4 |
+| modalidad_34_sin_confirmar | reglas/registro_grupo | 1 |
+| modalidad_en_registro_imss | afiliacion | 24 |
+| municipio_nombre_inegi | direccion | 3,891 |
+| posologia_de_la_presentacion | medicamento | 1 |
+| precedencia_parte_mayor | fuentes | 4 |
 | registro_no_vigente | afiliacion | 8 |
-| rfc_digito_verificador | patron | 459 |
+| rfc_digito_verificador | patron | 466 |
 | signo_como_columna | triage_signo | 1 |
+| subdelegacion_sin_fuente_a_la_del_estado | registro_patronal | 6 |
+| tipo_de_la_categoria_del_area | estudio | 1 |
 | triage_sin_huecos | triage_signo | 1 |
 
 ## Apartados (no se cargan)
 
 | Archivo | Motivo | Filas |
 |---|---|---:|
-| patron | patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones) | 23 |
-| registro_patronal | registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv) | 4 |
+| patron | modalidad 34 sin confirmar: personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10 | 3 |
+| registro_patronal | modalidad 34 sin confirmar: personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10 | 3 |
+| registro_patronal | subdelegación 75 inexistente (no está entre las 133 del IMSS) y el patrón no es de Nayarit | 1 |
 | afiliacion | continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión | 8 |
 | afiliacion | continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218) | 7 |
-| afiliacion | pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS | 15 |
+| afiliacion | pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS | 16 |
+| direccion | municipio homónimo o sin códigos postales y CP que no lo aclara | 1 |
 
 ## Observaciones (para revisar, no rompen reglas)
 
 | Tipo | Casos |
 |---|---:|
+| amc_empate_de_capacidad | 1 |
+| amc_en_umf | 1 |
 | fuente_sustituida | 1 |
-| modalidad_tipo_patron | 12 |
-| patron_repetido | 1 |
+| ooad_sin_laboratorio_en_umf | 1 |
 | puesto_sin_sinco | 1 |
-| registro_imss_sin_criterio | 1 |
+| registro_imss_sin_criterio | 7 |
 | registro_sin_afiliaciones | 1 |
+| riesgo_distinto_cbm | 1 |

@@ -909,9 +909,10 @@ PERFORM pg_temp.debe_fallar('Estudio realizado sin la cita en que se realizó',
       WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_realizacion IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Estudio agendado en una cita de otro paciente',
   $q$UPDATE detalle_solicitud d
-        SET cita_id = (SELECT min(x.cita_id) FROM v_cita x, solicitud_estudio s JOIN cita o ON o.cita_id = s.cita_id
-                        WHERE s.folio = d.solicitud_estudio_folio AND x.tipo = 'estudio'
-                          AND x.derechohabiente_id <> o.derechohabiente_id)
+        SET cita_id = (SELECT min(x.cita_id) FROM v_cita x JOIN derechohabiente px USING (derechohabiente_id),
+                              solicitud_estudio s JOIN cita o ON o.cita_id = s.cita_id
+                              JOIN derechohabiente po ON po.derechohabiente_id = o.derechohabiente_id
+                        WHERE s.folio = d.solicitud_estudio_folio AND x.tipo = 'estudio' AND px.curp <> po.curp)
       WHERE d.detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE cita_id IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Estudio agendado en una consulta que no es de laboratorio o gabinete ni la que lo pidió',
   $q$WITH x AS (SELECT d.detalle_solicitud_id, min(c2.cita_id) AS otra

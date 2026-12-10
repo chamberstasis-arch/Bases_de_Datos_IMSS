@@ -63,7 +63,9 @@ puede haber varios médicos a lo largo de los años: no hay `UNIQUE (consultorio
 **Dos registros por persona.** Los dos registros de una persona (misma CURP) comparten nombre, sexo, nacimiento,
 tipo de sangre y defunción: un disparador rechaza un segundo registro con otros datos y copia al otro registro
 cualquier corrección o la defunción. Lo que es de la persona y no del registro se revisa por CURP: dos citas a la
-misma hora, más de un ingreso abierto e incapacidades traslapadas.
+misma hora, más de un ingreso abierto, incapacidades traslapadas y que la cita en que se realiza un estudio sea del
+mismo paciente que la solicitud (quien deja de ser beneficiario entre la orden y el estudio se lo hace con su otro
+registro).
 
 ## 2. Capas
 

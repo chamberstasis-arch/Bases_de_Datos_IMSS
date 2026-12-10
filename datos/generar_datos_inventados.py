@@ -106,9 +106,10 @@ def es_habil(d):
     return HABIL.get(d, d.isoweekday() <= 5)
 
 
-PERSONAS_POR_UMF = 6_000               # derechohabientes (de toda la historia) por unidad de medicina familiar
+PERSONAS_POR_UMF = 6_000               # básica: derechohabientes (de toda la historia) por UMF elegida; la masiva usa todas
 PERSONAS_POR_CONSULTORIO = 1_500
 PERSONAS_POR_HOSPITAL = 14_000
+PISO_UMF = 0.3                          # masiva: peso mínimo de una UMF, como fracción del promedio de su estado
 N_ALTA = 12                             # hospitales de alta especialidad (UMAE) con pacientes
 ESCALA_CITAS = 1.9                      # multiplica las tasas anuales de consulta por edad (≈ 5 citas por persona de
                                         # enero de 2026 a febrero de 2027, con los estudios)
@@ -575,11 +576,18 @@ def preparar(n_total, cobertura=False):
     G.umf_estado, G.hgz_estado, G.alta_estado, G.cons_mf = {}, {}, defaultdict(list), {}
     G.pob_hospital = {}
     for e in G.estados:
-        n = min(len(umf_e[e]), max(1, round(objetivo[e] / PERSONAS_POR_UMF)))
-        elegidas = R.sample(umf_e[e], n)
-        if cobertura:                       # en la masiva, toda UMF con AMC tiene pacientes y su AMC, citas (sql/33)
-            elegidas += [u for u in umf_e[e] if 8 in G.areas[u] and u not in elegidas]
-        pesos_u = [R.uniform(0.5, 1.5) for _ in elegidas]
+        if cobertura:
+            # masiva: todas las UMF del estado reciben pacientes, en proporción a su capacidad (número de áreas en
+            # area_unidad, de 7 a 17), con un piso del 30 % del promedio del estado. Las UMF con AMC pesan lo que pesan
+            # en el catálogo; con el millón toda AMC tiene citas (sql/33), con 20,000 alguna UMF chica puede quedar vacía
+            elegidas = sorted(umf_e[e])
+            capacidad = [len(G.areas[u]) for u in elegidas]
+            piso = PISO_UMF * sum(capacidad) / len(capacidad)
+            pesos_u = [max(c, piso) for c in capacidad]
+        else:
+            n = min(len(umf_e[e]), max(1, round(objetivo[e] / PERSONAS_POR_UMF)))
+            elegidas = R.sample(umf_e[e], n)
+            pesos_u = [R.uniform(0.5, 1.5) for _ in elegidas]
         G.umf_estado[e] = (elegidas, acumular(pesos_u))
         for u, w in zip(elegidas, pesos_u):
             G.cons_mf[u] = max(2, math.ceil(objetivo[e] * w / sum(pesos_u) / PERSONAS_POR_CONSULTORIO))
@@ -1147,9 +1155,14 @@ def generar_estado(k):
         titulares.add(titular)
         return True
 
+    # municipios del estado sin ninguna UMF con pacientes: ahí vive quien no tiene una UMF en su municipio
+    con_umf = {plano(texto(G.unidades[x]['municipio']) or '') for x in umfs}
+    sin_umf = [d for d in G.dir_estado.get(estado, []) if plano(d[4]) not in con_umf]
+
     def domicilio(u):
-        ops = G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or ''))) or G.dir_estado.get(estado) \
-            or [d for v in G.dir_estado.values() for d in v]
+        """Domicilio en el municipio de su UMF (hoy toda UMF tiene domicilios de su municipio en el catálogo); si no
+        hubiera, en un municipio del mismo estado sin UMF. Nunca en otro estado (regla de sql/13)."""
+        ops = G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or ''))) or sin_umf or G.dir_estado.get(estado)
         calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
         numero = 'S/N' if R.random() < 0.03 else str(min(int(R.expovariate(1 / 350)) + 1, 9999))
         interior = (R.choice(['A', 'B', 'C', '1', '2', '3', '4', '101', '102', '201', '202', '301']) if R.random() < 0.12
@@ -2263,11 +2276,21 @@ def generar_estado(k):
         adscripciones[p] = recortadas or [[0, p, *adscripciones[p][-1][2:4], inicio_p, adscripciones[p][-1][5]]]
         adscripciones[q] = copia or [[0, q, *adscripciones[p][-1][2:4], inicio_q, fin_q]]
     if gemelo:
-        # la cita en que se realiza un estudio va al registro de la cita que lo pidió
+        # la cita en que se realiza un estudio va al registro de la cita que lo pidió, si ese registro aún daba el
+        # derecho el día del estudio; si no (dejó de ser beneficiario entre la orden y el estudio), se queda en el que lo
+        # daba ese día: es el mismo paciente (la solicitud y la cita del estudio se comparan por CURP)
+        def con_derecho(reg, dia):
+            tramos = (cob_propia[reg] if reg not in gemelo else
+                      [t for r in reg_de[reg] for t in cruzar([[r[4], r[5] or FIN_ABIERTO]], cob_propia[r[1]])])
+            return any(a <= dia <= b for a, b in tramos)
         pide = {x[0]: x[1] for x in filas['solicitud_estudio']}
+        cita_de = {c[0]: c for c in filas['cita']}
         for x in filas['detalle_solicitud']:
             origen = pide[x[1]]
             if x[3] is not None and x[3] != origen:
+                reg = registro_de_cita.get(origen, cita_de[origen][1])
+                if not con_derecho(reg, cita_de[x[3]][4].date()):
+                    continue
                 if origen in registro_de_cita:
                     registro_de_cita[x[3]] = registro_de_cita[origen]
                 else:

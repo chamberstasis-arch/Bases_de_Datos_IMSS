@@ -133,6 +133,14 @@ O,,Biometría Hemática Completa (BHC),Corregido o agregado en la revisión clí
 O,,Examen General de Orina (EGO),Corregido o agregado en la revisión clínica
 O,,Prueba Inmunológica de Embarazo en Orina (PIE),Corregido o agregado en la revisión clínica
 O,,Fibrinógeno Plasmático,Corregido o agregado en la revisión clínica
+O00,,Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),"Embarazo ectópico: Beta-hCG cuantitativa seriada con ultrasonido (ACOG, Practice Bulletin 193, embarazo tubario)"
+O00,,Ultrasonido Obstétrico,"Embarazo ectópico: Beta-hCG cuantitativa seriada con ultrasonido (ACOG, Practice Bulletin 193, embarazo tubario)"
+O00,,Biometría Hemática Completa (BHC),"Embarazo ectópico: Beta-hCG cuantitativa seriada con ultrasonido (ACOG, Practice Bulletin 193, embarazo tubario)"
+O00,,Grupo Sanguíneo y Factor Rh,"Embarazo ectópico: Beta-hCG cuantitativa seriada con ultrasonido (ACOG, Practice Bulletin 193, embarazo tubario)"
+O20,,Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),"Amenaza de aborto: Beta-hCG cuantitativa y ultrasonido para valorar la viabilidad (ACOG, Practice Bulletin 200, pérdida temprana del embarazo)"
+O20,,Ultrasonido Obstétrico,"Amenaza de aborto: Beta-hCG cuantitativa y ultrasonido para valorar la viabilidad (ACOG, Practice Bulletin 200, pérdida temprana del embarazo)"
+O20,,Biometría Hemática Completa (BHC),"Amenaza de aborto: Beta-hCG cuantitativa y ultrasonido para valorar la viabilidad (ACOG, Practice Bulletin 200, pérdida temprana del embarazo)"
+O20,,Examen General de Orina (EGO),"Amenaza de aborto: Beta-hCG cuantitativa y ultrasonido para valorar la viabilidad (ACOG, Practice Bulletin 200, pérdida temprana del embarazo)"
 S,,Radiografía Ósea / Extremidades (AP y Lateral),Lista original del generador (plantilla.py)
 S,,Radiografía de Columna Cervical (AP y Lateral),Lista original del generador (plantilla.py)
 S,,Radiografía de Columna Lumbosacra (AP y Lateral),Lista original del generador (plantilla.py)

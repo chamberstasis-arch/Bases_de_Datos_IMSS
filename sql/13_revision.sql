@@ -459,7 +459,9 @@ SELECT 'Estudio agendado en una cita de otro paciente que el de su solicitud', c
   FROM detalle_solicitud d
   JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita o ON o.cita_id = s.cita_id
   JOIN cita r ON r.cita_id = d.cita_id
- WHERE r.derechohabiente_id <> o.derechohabiente_id
+  JOIN derechohabiente po ON po.derechohabiente_id = o.derechohabiente_id
+  JOIN derechohabiente pr ON pr.derechohabiente_id = r.derechohabiente_id
+ WHERE pr.curp <> po.curp
 UNION ALL
 SELECT 'Estudio agendado en una cita que no es de su tipo (laboratorio o gabinete) ni la que lo pidió', count(*)
   FROM detalle_solicitud d

@@ -160,6 +160,7 @@ J02.0,,Amoxicilina,Cápsula 500 mg,Faringitis estreptocócica: penicilina o amox
 J02.0,,Amoxicilina,Suspensión oral 250 mg/5 mL,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
 J02.0,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
 J02.0,,Azitromicina,Tableta 500 mg,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J02.0,,Eritromicina,Cápsula o tableta 500 mg,"Faringitis estreptocócica con alergia a la penicilina: macrólido (GPC IMSS-073-08; CNIS 2025, DOF 26/04/2025: eritromicina en infecciones por grampositivos susceptibles)"
 J02.0,,Paracetamol,Tableta 500 mg,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
 J02.8,,Amoxicilina,Cápsula 500 mg,Faringitis bacteriana: antibiótico
 J02.8,,Amoxicilina,Suspensión oral 250 mg/5 mL,Faringitis bacteriana: antibiótico
@@ -172,6 +173,7 @@ J03.0,,Amoxicilina,Cápsula 500 mg,Amigdalitis estreptocócica: penicilina o amo
 J03.0,,Amoxicilina,Suspensión oral 250 mg/5 mL,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
 J03.0,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
 J03.0,,Azitromicina,Tableta 500 mg,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J03.0,,Eritromicina,Cápsula o tableta 500 mg,"Faringitis estreptocócica con alergia a la penicilina: macrólido (GPC IMSS-073-08; CNIS 2025, DOF 26/04/2025: eritromicina en infecciones por grampositivos susceptibles)"
 J03.0,,Paracetamol,Tableta 500 mg,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
 J03.8,,Amoxicilina,Cápsula 500 mg,Amigdalitis recurrente: antibiótico
 J03.8,,Amoxicilina,Suspensión oral 250 mg/5 mL,Amigdalitis recurrente: antibiótico
@@ -214,6 +216,9 @@ J45,,Salbutamol,Suspensión en aerosol 100 mcg/dosis,Lista original del generado
 J45,,Beclometasona,Suspensión en aerosol 250 mcg/dosis,Lista original del generador (plantilla.py)
 J45,,Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,Lista original del generador (plantilla.py)
 J45,,Montelukast,Tableta 10 mg,Lista original del generador (plantilla.py)
+J46,,Salbutamol,Suspensión en aerosol 100 mcg/dosis,"Crisis asmática grave: broncodilatador y prednisona 40-50 mg al día por 5 a 7 días (GINA 2024; CNIS 2025, DOF 26/04/2025: prednisona en enfermedades inmunoalérgicas o inflamatorias)"
+J46,,Salbutamol / Bromuro de ipratropio,Solución para nebulizar 2.5 mg / 0.5 mg,"Crisis asmática grave: broncodilatador y prednisona 40-50 mg al día por 5 a 7 días (GINA 2024; CNIS 2025, DOF 26/04/2025: prednisona en enfermedades inmunoalérgicas o inflamatorias)"
+J46,,Prednisona,Tableta 50 mg,"Crisis asmática grave: broncodilatador y prednisona 40-50 mg al día por 5 a 7 días (GINA 2024; CNIS 2025, DOF 26/04/2025: prednisona en enfermedades inmunoalérgicas o inflamatorias)"
 K21,,Omeprazol,Cápsula 20 mg,Lista original del generador (plantilla.py)
 K21,,Pantoprazol,Tableta o gragea 40 mg,Lista original del generador (plantilla.py)
 K21,,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,Lista original del generador (plantilla.py)
@@ -326,6 +331,8 @@ O23,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
 O24,,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,Lista original del generador (plantilla.py)
 O24,,Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,Lista original del generador (plantilla.py)
 O24,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+O72,,Oxitocina,Solución inyectable 5 UI/1 mL,"Hemorragia postparto por atonía: oxitocina, uterotónico de primera elección, y hierro oral después (OMS, recomendaciones para la hemorragia posparto, 2012; CNIS 2025, DOF 26/04/2025: oxitocina en la inercia uterina del alumbramiento y el puerperio)"
+O72,,Sulfato ferroso,Tableta 200 mg,"Hemorragia postparto por atonía: oxitocina, uterotónico de primera elección, y hierro oral después (OMS, recomendaciones para la hemorragia posparto, 2012; CNIS 2025, DOF 26/04/2025: oxitocina en la inercia uterina del alumbramiento y el puerperio)"
 R51,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
 R51,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
 S,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)

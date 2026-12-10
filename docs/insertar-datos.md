@@ -170,6 +170,7 @@ COMMIT;
 - `CONY`, `CONC`, `UCIV`: pareja mayor de edad al darse de alta; una sola vigente por titular.
 - `HIJO`: menor de 16 años.
 - `HEST`: hijo estudiante, de 16 a 25 años.
+- `HINC`: hijo mayor de 16 que no puede mantenerse por una enfermedad crónica o una discapacidad (LSS art. 84 fr. VI), sin límite de edad.
 - `HINC`: hijo incapacitado.
 - `PADR` y `MADR`: padre o madre, con el sexo que corresponda.
 

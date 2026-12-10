@@ -23,7 +23,8 @@ guarda nada.
 
 Pasos: validación de los catálogos depurados (datos/catalogos) → CSV de los datos ficticios → scripts de SQL puro →
 estructura → comparación con el .drawio → carga de los catálogos y de los datos → verificación → validación de los
-datos generados (sql/35) → pruebas de reglas → consultas de ejemplo → pendientes de datos → diagrama relacional.
+datos generados (sql/35) → consistencia y trazabilidad (sql/36) → pruebas de reglas → consultas de ejemplo →
+pendientes de datos → diagrama relacional.
 """
 import argparse
 import getpass
@@ -151,6 +152,10 @@ def construir_base(base, recrear, carga):
     # reglas del generador en 0 violaciones y casos de la matriz de su carga con al menos una fila; si no, falla
     paso('Validar los datos generados (sql/35_validacion_datos.sql)',
          psql('-v', f'carga={carga}', '-f', 'sql/35_validacion_datos.sql'), mostrar=True)
+    # consistencia, sentido común y trazabilidad de cada derechohabiente (beneficiario → titular → afiliación → registro
+    # → OOAD; adscripción → UMF); falla si alguna regla tiene violaciones o falta algún parentesco
+    paso('Revisar consistencia, sentido común y trazabilidad (sql/36_trazabilidad.sql)',
+         psql('-f', 'sql/36_trazabilidad.sql'), mostrar=True)
     salida = paso('Probar que las reglas rechazan datos inválidos', psql('-f', 'sql/31_pruebas_reglas.sql'))
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-5:]))
     paso('Correr las consultas de ejemplo', psql('-f', 'sql/32_consultas.sql'))

@@ -331,7 +331,7 @@ base; lo que sigue mal depende del generador y se retoma en su rehechura (fase 5
 | 4. Diagnósticos fuera de edad o de sexo | Las revisiones de edad y de sexo dan 0. Los diagnósticos «infantiles» vistos en adultos son parálisis cerebral infantil (G80.9, 33 a 82 años), que es de por vida y es correcto | Corregido |
 | 1. EVC hemorrágico e infarto con AINE o ácido acetilsalicílico | 0 recetas con lo contraindicado | Corregido |
 | 1. Tuberculosis (A15) | 16 renglones, ninguno antifímico: el catálogo de medicamentos no los trae | Pendiente: entran con los medicamentos que piden los diagnósticos del catálogo (fase 3) |
-| 1. Dengue (A90, A91) y varicela, sarampión, parotiditis (B01, B05, B26) | 9 de 43 renglones del dengue con antibiótico o AINE; 2 de 41 de B01, B05, B26 con carbapenémico | Pendiente: viene del respaldo por categoría (fase 5) |
+| 1. Dengue (A90, A91) y varicela, sarampión, parotiditis (B01, B05, B26) | 9 de 43 renglones del dengue con antibiótico o AINE; 2 de 41 de B01, B05, B26 con carbapenémico (75 en el millón) | Corregido el 10 de diciembre: solo su propia lista (`SOLO_SU_LISTA`), sin los de urgencias ni los de su categoría; `sql/35` lo exige. La erradicación de *H. pylori* (K25, K26, K29.5) también: el esquema completo o ningún antibiótico |
 | 6. Especialidades | Las consultas de especialidad siguen en 9 de las 41 áreas de consulta externa y hospitalización. `especialidad_diagnostico.csv` ya nombra Urología, Endocrinología, Neurología, Psiquiatría, Oncología, Gastroenterología y Otorrinolaringología, pero el generador solo crea consultorios en sus 9 áreas | Pendiente: fase 5 |
 
 Las 123 verificaciones de consistencia dan 0 violaciones, y las 172 pruebas de reglas pasan (6 más que antes: tres

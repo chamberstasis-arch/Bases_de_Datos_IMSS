@@ -101,16 +101,25 @@ SELECT 'violación', x.regla, x.n FROM (
                 count(*) OVER (PARTITION BY cita_id, fecha_expedicion) AS n_grupo
            FROM receta) t
    WHERE n_grupo > 1 AND dif IS NOT NULL AND NOT (dif BETWEEN interval '28 days' AND interval '32 days')
-  -- medicamentos: nada de antibióticos ni AINE en dengue y exantemáticas; la tuberculosis sin receta
+  -- medicamentos: nada de antibióticos ni AINE en dengue, exantemáticas y parotiditis; la tuberculosis sin receta;
+  -- H. pylori con el esquema completo
   UNION ALL
-  SELECT 'Antibiótico o AINE recetado en dengue, chikungunya, varicela, sarampión, rubéola o mano-pie-boca', count(*)
+  SELECT 'Antibiótico o AINE recetado en dengue, chikungunya, varicela, sarampión, rubéola, mano-pie-boca o parotiditis', count(*)
     FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id JOIN detalle_receta d ON d.receta_folio = r.folio
     JOIN medicamento m ON m.medicamento_id = d.medicamento_id
-   WHERE n.diagnostico ~ '^(A9[0-2]|B01|B05|B06|B08\.4)'
+   WHERE n.diagnostico ~ '^(A9[0-2]|B01|B05|B06|B08\.4|B26)'
      AND m.nombre ~* '(cilina|^cef|penem|micina|amikacina|floxacino|ciclina|trimetoprima|sulfametoxazol|metronidazol|nitrofuranto|linezolid|diclofenaco|naproxeno|ibuprofeno|ketorolaco|metamizol|acetilsalic|indometacina|meloxicam|piroxicam|celecoxib|ketoprofeno)'
   UNION ALL
   SELECT 'Receta en una cita de tuberculosis (los antifímicos no están en el catálogo)', count(*)
     FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id WHERE n.diagnostico ~ '^A1[5-9]'
+  UNION ALL
+  SELECT 'Úlcera o gastritis crónica (K25, K26, K29.5) con amoxicilina o claritromicina sin las dos y un inhibidor de la bomba de protones', count(*)
+    FROM (SELECT r.folio, bool_or(m.nombre = 'Amoxicilina') AS amox, bool_or(m.nombre = 'Claritromicina') AS clari,
+                 bool_or(m.nombre IN ('Omeprazol', 'Pantoprazol')) AS ibp
+            FROM receta r JOIN detalle_receta d ON d.receta_folio = r.folio JOIN medicamento m USING (medicamento_id)
+           WHERE EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(K25|K26|K29\.5)')
+           GROUP BY r.folio) x
+   WHERE (amox OR clari) AND NOT (amox AND clari AND ibp)
 ) x;
 
 \if :masiva
@@ -176,6 +185,13 @@ SELECT 'caso', x.regla, x.n FROM (
            WHERE n.diagnostico ~ '^A9[01]' AND m.nombre = 'Paracetamol')
   UNION ALL SELECT 'Exantemática (varicela, sarampión, rubéola o mano-pie-boca) con receta',
          (SELECT count(*) FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id WHERE n.diagnostico ~ '^(B01|B05|B06|B08\.4)')
+  UNION ALL SELECT 'Erradicación de H. pylori con el esquema completo (inhibidor de la bomba, amoxicilina y claritromicina)',
+         (SELECT count(*) FROM (SELECT r.folio FROM receta r JOIN detalle_receta d ON d.receta_folio = r.folio
+                                  JOIN medicamento m USING (medicamento_id)
+                                 WHERE EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id
+                                                 AND n.diagnostico ~ '^(K25|K26|K29\.5)')
+                                 GROUP BY r.folio
+                                HAVING bool_or(m.nombre = 'Amoxicilina') AND bool_or(m.nombre = 'Claritromicina')) t)
   UNION ALL SELECT 'Cita de tuberculosis atendida sin receta',
          (SELECT count(*) FROM nota_medica n JOIN cita c USING (cita_id)
            WHERE n.diagnostico ~ '^A1[5-9]' AND c.estatus = 'atendida' AND NOT EXISTS (SELECT 1 FROM receta r WHERE r.cita_id = n.cita_id))

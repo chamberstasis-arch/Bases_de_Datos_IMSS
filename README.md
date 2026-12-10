@@ -11,9 +11,9 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 | Modelo | 36 tablas en el esquema `public`, 266 columnas y 47 llaves foráneas (relacional v20) |
 | Motor | PostgreSQL 18 (en Docker) |
 | Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 25,779 filas de los catálogos depurados (`datos/catalogos/`). Dos cargas con las mismas reglas: |
-| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,737 registros: quien cotiza y fue beneficiario tiene dos), 194,080 filas, unas 5 citas por persona |
-| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (1,147,038 registros; unos 35 millones de filas ficticias), con todos los datos de los catálogos en uso |
-| Comprobaciones | 127 verificaciones de consistencia, la validación de los datos generados (`sql/35`) y 204 pruebas de reglas, en cada construcción |
+| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,713 registros: quien cotiza y fue beneficiario tiene dos), 193,296 filas, unas 5 citas por persona |
+| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (1,144,715 registros; unos 35 millones de filas ficticias), con todos los datos de los catálogos en uso |
+| Comprobaciones | 127 verificaciones de consistencia, la validación de los datos generados (`sql/35`), 15 reglas de consistencia, sentido común y trazabilidad del derechohabiente (`sql/36`) y 204 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -51,7 +51,7 @@ lista.
 docker compose exec bd psql -U imss -d imss -c "SELECT count(DISTINCT curp) FROM derechohabiente"
 ```
 
-Debe responder `5000` (personas; son 5,737 registros, porque quien cotiza y fue beneficiario tiene dos).
+Debe responder `5000` (personas; son 5,713 registros, porque quien cotiza y fue beneficiario tiene dos).
 
 **4. Conéctate con tu cliente.** Usa los datos de la sección siguiente.
 

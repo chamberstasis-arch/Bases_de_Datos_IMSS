@@ -2,7 +2,7 @@
 """Genera datos FICTICIOS para las tablas que los catálogos depurados no cubren: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
-  · básica:  5,000 derechohabientes (5,737 registros, unas 195 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · básica:  5,000 derechohabientes (5,713 registros, unas 193 mil filas). Se versiona en git y se carga fila por fila con todo activo.
   · masiva:  1,000,000 (unos 35 millones de filas, 3.6 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
@@ -20,7 +20,8 @@ Reglas (las cargas no confirman nada sin fn_exigir_reglas() y sql/30_verificacio
     años, con una edad (la de su CURP) entre 27 y 65 mientras la ocupan. Cada hecho lo firma quien ocupaba la plaza.
   · Trayectorias: empleos con cambios y huecos, jubilación (pensión), hijos que nacen, a los 16 pasan a estudiantes
     y a veces se vuelven asegurados; parejas que se registran y a veces se separan. Cada parentesco en su rango:
-    HIJO hasta la víspera de los 16, HEST de los 16 a los 25 (nunca dos registros vigentes a la vez).
+    HIJO hasta la víspera de los 16, HEST de los 16 a los 25 o HINC desde los 16 sin límite (nunca dos registros
+    vigentes a la vez).
   · Afiliación según el registro patronal (posiciones 9 y 10 de su número): empleos (10) en registros de empresas,
     con un puesto general o del giro del patrón (datos/reglas/puestos.csv); estudiantes (32, seguro facultativo) en
     una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (PE), Seguro de
@@ -114,15 +115,19 @@ N_ALTA = 12                             # hospitales de alta especialidad (UMAE)
 ESCALA_CITAS = 1.9                      # multiplica las tasas anuales de consulta por edad (≈ 5 citas por persona de
                                         # enero de 2026 a febrero de 2027, con los estudios)
 P_OTRAS_MOD = 1.5                       # % de titulares en las demás modalidades con registros (campo, cañeros, …)
+P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estudian, los que siguen de beneficiarios por
+                                        # una incapacidad (HINC)
+P_ERRADICACION = 0.3                    # de las recetas de úlcera o gastritis crónica (K25, K26, K29.5), las que
+                                        # erradican H. pylori: siempre el esquema completo
 P_RESURTIBLE = 0.35                     # de las recetas de un control crónico, las que son resurtibles (tres surtidos)
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
 P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
 P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida de un asegurado abra una incapacidad
 CARPETA = PARTES = None                 # las fija main() según la carga
 # diagnósticos que solo llevan los medicamentos de su propia lista (datos/reglas/medicamentos_diagnostico.csv), sin los
-# de urgencias ni los de su categoría: dengue, chikungunya y zika y las exantemáticas (sin antibióticos ni AINE), y la
-# tuberculosis (los antifímicos no están en el catálogo: sin receta)
-SOLO_SU_LISTA = re.compile(r'A1[5-9]|A9[0-2]|B0[156]|B08\.4')
+# de urgencias ni los de su categoría: dengue, chikungunya y zika, las exantemáticas y la parotiditis (virales: sin
+# antibióticos ni AINE), y la tuberculosis (los antifímicos no están en el catálogo: sin receta)
+SOLO_SU_LISTA = re.compile(r'A1[5-9]|A9[0-2]|B0[156]|B08\.4|B26')
 
 VALIDAR_DOMICILIO = (('calle', 120, True), ('colonia', 80, True), ('codigo_postal', 5, True), ('ciudad', 80, False),
                      ('municipio', 80, True), ('estado', 40, True))
@@ -1087,6 +1092,10 @@ def generar_estado(k):
     afil = defaultdict(list)                                    # asegurado -> [fila de afiliación]
     calidad = {}                                                # asegurado -> tipo (OR, ES, PE, FA, VO): sale de la modalidad
     pend = set(G.reg_de_estado[estado]) if G.cobertura else set()   # masiva: registros del estado aún sin afiliación
+    # las demás modalidades (campo, cañeros, ejidos, gobiernos…) dependen de un centro de trabajo: solo se usan donde el
+    # estado tiene registros vigentes de esa modalidad; nadie cotiza en un ingenio o un ejido de otro estado
+    otras_aqui = [c for c in G.otras_mod if G.reg_vigente[c].get(estado)]
+    con_40 = False                                              # ya hay en el estado una continuación voluntaria vigente
     registros = []
     reg_de = defaultdict(list)                                  # beneficiario -> [fila]
     titulares = set()
@@ -1226,6 +1235,8 @@ def generar_estado(k):
         calid = forzado[0] if forzado else R.choices(['OR', 'ES', 'PE', 'FA', 'VO', 'OM'], [64.5, 8, 18, 4, 4, P_OTRAS_MOD])[0]
         if calid == 'VO' and not G.reg_vigente['38'].get(estado):
             calid = 'OR'                                        # incorporación voluntaria: solo donde hay registros 38
+        if calid == 'OM' and not forzado and not otras_aqui:
+            calid = 'OR'                                        # otras modalidades: solo donde hay registros suyos
         lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 64), 'OM': (22, 64)}[calid]
         sexo, nac = R.choice('HM'), nacimiento_con_edad(lo, hi)
         ap1, ap2 = apellido(), apellido()
@@ -1240,14 +1251,16 @@ def generar_estado(k):
                 afiliar(t, tomar(del_registro('10')), modalidad['10'], inicio)
             ultima = max(a[7] or HOY for a in afil[t])
             falta_40 = any(x in pend for x in del_registro('40'))  # masiva: registro 40 del estado sin afiliación
-            if (ultima < HOY - timedelta(days=400) and (falta_40 or R.random() < 0.15)
+            # el primero de cada estado que puede, la toma y sigue en ella: el caso existe aun en la básica
+            if (ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < 0.15)
                     and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
                 # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
                 # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
                 # beneficiarios; la mitad sigue pagándola al corte (si no tiene beneficiarios: ver abajo)
                 inicio_40 = ultima + timedelta(days=1)
-                baja_40 = (None if R.random() < P_CONTINUACION_VIGENTE else
+                baja_40 = (None if not con_40 or R.random() < P_CONTINUACION_VIGENTE else
                            min(inicio_40 + timedelta(days=R.randrange(180, 2200)), HOY - timedelta(days=30)))
+                con_40 = True
                 afiliar(t, tomar(del_registro('40')), modalidad['40'], inicio_40, baja=baja_40)
                 calidad[t] = 'VO'
                 if baja_40 is None:
@@ -1270,16 +1283,19 @@ def generar_estado(k):
             afiliar(t, tomar(del_registro('38')), modalidad['38'],
                     fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2025, 6, 30)))
         else:
-            # otra modalidad con registros (G.otras_mod): en un registro de esa modalidad del estado (o del país si el
-            # estado no tiene); el puesto, el de la modalidad o el de la actividad del patrón (afiliar). En un registro
-            # ya dado de baja, la afiliación terminó y sigue en otro registro vigente de la misma modalidad.
+            # otra modalidad con registros (G.otras_mod): en un registro vigente de esa modalidad del estado; el
+            # puesto, el de la modalidad o el de la actividad del patrón (afiliar). En un registro ya dado de baja, la
+            # afiliación terminó y sigue en otro registro vigente de la misma modalidad del estado o, si no hay, en un
+            # empleo (modalidad 10).
             r = forzado[1] if forzado else None
-            clave = G.reg_clave[r] if r else R.choice(G.otras_mod)
+            clave = G.reg_clave[r] if r else R.choice(otras_aqui)
             alta = fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2023, 12, 31))
-            if r is not None and r not in G.reg_vigente[clave].get(G.estado_reg[r], ()):
+            if r is not None and r not in G.reg_vigente[clave].get(estado, ()):
                 baja = fecha_entre(alta + timedelta(days=180), HOY - timedelta(days=400))
                 afiliar(t, r, modalidad[clave], alta, baja=baja)
                 alta, r = baja + timedelta(days=R.randrange(1, 200)), None
+                if not G.reg_vigente[clave].get(estado):
+                    clave = '10'
             afiliar(t, r or tomar(del_registro(clave)), modalidad[clave], alta)
             calidad[t] = tipo_de(clave)
         if not afil[t]:
@@ -1328,12 +1344,17 @@ def generar_estado(k):
                 if not registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1)):
                     borrar(hijo)
                     continue
+                incapaz = False
                 if anios(nh, 16) <= HOY and R.random() < 0.6:   # sigue estudiando: hijo estudiante hasta los 25
                     fin = min(anios(nh, 25), anios(nh, R.randint(18, 25)))
                     if fuera_de_ventana(fin):
                         fin = HOY - timedelta(days=R.randrange(5, 120))
                     registrar(t, hijo, 'HEST', anios(nh, 16), fin)
-                if edad(nh) >= 18 and R.random() < 0.5:          # ya trabaja: también es asegurado
+                elif anios(nh, 16) <= HOY and R.random() < P_HIJO_INCAPACITADO:
+                    # no puede mantenerse por una enfermedad crónica o una discapacidad (LSS art. 84 fr. VI): sigue de
+                    # beneficiario sin límite de edad y no trabaja
+                    incapaz = registrar(t, hijo, 'HINC', anios(nh, 16))
+                if not incapaz and edad(nh) >= 18 and R.random() < 0.5:   # ya trabaja: también es asegurado
                     calidad[hijo] = 'OR'
                     trabajar(hijo, max(anios(nh, R.randint(18, 25)), date(1985, 1, 1)))
         # padre o madre
@@ -1452,6 +1473,7 @@ def generar_estado(k):
 
     # ------------------------------------------------------------------ citas
     citas, agenda = [], set()
+    dia_consulta = set()                                        # (persona, día) con consulta: una al día
     primera_mf = {}                                             # persona -> su primera consulta atendida de medicina familiar
     episodios = defaultdict(list)                               # asegurado -> [[inicio, fin, ramo]]
 
@@ -1472,6 +1494,8 @@ def generar_estado(k):
 
     def nueva_cita(p, u, area, cons, medico, fh, tipo, estado_c, clin):
         c = dict(p=p, u=u, area=area, cons=cons, medico=medico, fh=fh, tipo=tipo, estado=estado_c, **clin)
+        if tipo in ('medicina_familiar', 'especialidad'):
+            dia_consulta.add((p, fh.date()))
         if tipo == 'medicina_familiar' and estado_c == 'atendida':
             primera_mf[p] = min(primera_mf.get(p, fh), fh)
         citas.append(c)
@@ -1598,7 +1622,7 @@ def generar_estado(k):
             dia = episodio[1] + timedelta(days=1)
             dias = R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14])
             lo, hi = G.edad_dx[c['dx']]
-            if (dia >= HOY or not es_habil(dia) or not cubierto(p, dia) or not vigentes(p, dia)
+            if (dia >= HOY or not es_habil(dia) or (p, dia) in dia_consulta or not cubierto(p, dia) or not vigentes(p, dia)
                     or choca(dia, dias, episodio)
                     or not lo <= edad(personas[p]['nac'], dia) <= hi
                     or (personas[p]['muerte'] and dia + timedelta(days=dias) >= personas[p]['muerte'] - timedelta(days=15))):
@@ -1653,7 +1677,7 @@ def generar_estado(k):
                 c = consulta_de_fin_de_semana(p, d)
             else:
                 d = dia_habil(d, ini, fin)
-                if d is None:
+                if d is None or (p, d) in dia_consulta:           # ya tiene consulta ese día
                     continue
                 tipo, u, area, cid, medico, clin = consulta(p, d)
                 fh = agendar(p, medico, d)
@@ -2022,16 +2046,29 @@ def generar_estado(k):
         ops = [m for m in ops                                   # nada fuera de su edad, sin su diagnóstico ni contraindicado
                if e >= G.med_edad.get(m, 0) and (m not in G.med_dx or re.match(G.med_dx[m], cie))
                and not any(re.match(x, cie) for x in G.med_excluye.get(m, ()))]
-        if not ops:                                             # control sin fármacos (p. ej. niño sano): sin receta
+        erradicar = None
+        if re.match(r'K2[56]|K29\.5', cie):
+            # úlcera o gastritis crónica: o se erradica H. pylori con el esquema completo (inhibidor de la bomba de
+            # protones, amoxicilina y claritromicina, en la misma receta) o no lleva antibiótico
+            nombre_de = {m: G.med[m][0].lower() for m in ops}
+            amox = [m for m in ops if nombre_de[m] == 'amoxicilina']
+            clari = [m for m in ops if nombre_de[m] == 'claritromicina']
+            ibp = [m for m in ops if nombre_de[m] in ('omeprazol', 'pantoprazol')]
+            if amox and clari and ibp and R.random() < P_ERRADICACION:
+                erradicar = [R.choice(ibp), R.choice(amox), R.choice(clari)]
+            ops = [m for m in ops if m not in amox and m not in clari]
+        if not ops and not erradicar:                           # control sin fármacos (p. ej. niño sano): sin receta
             filas['receta'].pop()
             continue
         cuantos = R.choices([1, 2, 3, 4], [40, 33, 20, 7] if cronico else [45, 35, 18, 2])[0]
-        recetados = []
-        for m in R.sample(ops, len(ops)):                       # sin repetir principio activo ni juntar dos AINEs
+        recetados = list(erradicar or [])
+        for m in R.sample(ops, len(ops)) if not erradicar else ():   # sin repetir principio activo ni juntar dos AINEs
             if len(recetados) < cuantos and not any(G.activos[m] & G.activos[x] for x in recetados):
                 recetados.append(m)
         for k3, m in enumerate(recetados):
             frec, dur = frecuencia_y_dias(m, cronico)
+            if erradicar:                                       # el mismo curso: antibióticos 10 días, el inhibidor 14
+                dur = 14 if 14 in G.med_dias.get(m, ()) else max(G.med_dias.get(m, [10]))
             cant = R.randrange(1, 4) if cronico else R.randrange(1, 3)
             if fid_s is None:
                 dada = 0
@@ -2040,7 +2077,7 @@ def generar_estado(k):
             else:                                               # surtido parcial; el primero siempre se entrega
                 dada = R.randrange(1 if k3 == 0 else 0, cant) if cant > 1 else (1 if k3 == 0 else 0)
             filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid, m, dosis(m, e), frec, dur, cant, dada))
-        if cronico and fs is not None and R.random() < P_RESURTIBLE:
+        if cronico and fs is not None and not erradicar and R.random() < P_RESURTIBLE:
             # receta resurtible: tres recetas de la misma cita, con la misma fecha de expedición y los mismos
             # medicamentos, que se surten con unos 30 días de diferencia (las que aún no llegan, sin surtir)
             propios = filas['detalle_receta'][-len(recetados):]

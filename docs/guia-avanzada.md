@@ -134,8 +134,8 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 
 | | Carga básica | Carga masiva |
 |---|---|---|
-| Derechohabientes | 5,000 (5,737 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,147,038 registros) |
-| Filas ficticias | 194,080 | unos 35 millones (35,049,625 en la corrida del 10 de diciembre de 2026; con 20,000, 855,595) |
+| Derechohabientes | 5,000 (5,713 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,144,715 registros) |
+| Filas ficticias | 193,296 | unos 35 millones (34,864,261 en la corrida del 10 de diciembre de 2026; con 20,000, 851,579) |
 | CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (3.6 GB, se genera). Si hay una huella de referencia (`--actualizar-huella` escribe `datos/csv_masiva.sha256`), se compara archivo por archivo |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
@@ -148,7 +148,7 @@ o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
 La masiva ocupa unos 3.6 GB de CSV y unos 16 GB de disco mientras se construye. En la corrida del 10 de diciembre de 2026
-(35,049,625 filas ficticias) tardó unos 40 minutos con 2 núcleos. El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+(34,864,261 filas ficticias) tardó unos 40 minutos con 2 núcleos. El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.
@@ -167,6 +167,7 @@ detiene y deja el detalle en `construccion.log`.
 | 6 | Cargas | `sql/20` (catálogos depurados) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
 | 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 127 comprobaciones no da 0 (7 de disparadores, 19 de llaves y cardinalidad, 70 de coherencia y políticas, 31 clínicas y de contenido —entre ellas, que cada regla de `datos/reglas` apunte a algo del catálogo—, y tablas vacías) |
 | 7b | Validación de los datos generados | `sql/35_validacion_datos.sql` (`-v carga=basica` o `masiva`) | una regla del generador (fechas, calendario, horario, enrutamiento, recetas) da violaciones, o un caso de la matriz de su carga da 0 |
+| 7c | Consistencia, sentido común y trazabilidad | `sql/36_trazabilidad.sql` | la cadena de un derechohabiente no cuadra (beneficiario → titular → afiliación → registro patronal → OOAD; adscripción → UMF), un dato no tiene sentido (edad, domicilio, apellidos, signos vitales, dos consultas el mismo día, dato personal que no se ve ficticio) o falta un parentesco. Muestra además la trazabilidad de una persona de cada parentesco y las citas por derechohabiente |
 | 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (204 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
 | 9b | Cobertura de catálogos (solo la completa) | `sql/33_cobertura.sql` | algún dato de catálogo quedó sin usar |

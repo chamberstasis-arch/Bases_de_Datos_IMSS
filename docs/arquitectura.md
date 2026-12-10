@@ -73,7 +73,7 @@ misma hora, más de un ingreso abierto e incapacidades traslapadas.
 | 2. Reglas | disparadores que validan y que completan (ver [disparadores](disparadores.md)); los índices parciales y la exclusión van con su tabla | `sql/11` |
 | 3. Derivados | 2 columnas generadas (`signos_vitales.imc`, `incapacidad.fecha_fin`) y las vistas | `sql/12` |
 | 4. Revisión | funciones que revisan los datos en bloque | `sql/13`, `sql/14` |
-| 5. Carga | catálogos del zip y datos ficticios | `sql/20`, `sql/21`, `sql/22` |
+| 5. Carga | catálogos depurados y datos ficticios | `sql/20`, `sql/21`, `sql/22` |
 | 6. Verificación | consistencia, pruebas de rechazo, consultas de ejemplo y, en la carga completa, cobertura de los catálogos | `sql/30`–`sql/33` |
 
 | Módulo | Tablas |
@@ -142,36 +142,22 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 
 ## 5. Datos
 
-### 5.1 Catálogos del zip
+### 5.1 Catálogos
 
-**En transición.** Desde el 10 de diciembre de 2026 la única fuente de catálogos es `datos/fuentes/`, que
-`datos/depurar_catalogos.py` depura y valida en `datos/catalogos/` (ver [catálogos](catalogos.md)). La base todavía
-se construye con el zip v18 que se describe aquí, porque la Parte 1 no trae unidades médicas, medicamentos ni
-estudios; el zip sale cuando el paso de arquitectura cargue `datos/catalogos/`.
+La única fuente de catálogos es `datos/fuentes/` (las entregas del equipo, `Parte-*.zip`, y los complementos escritos
+a mano). `datos/depurar_catalogos.py` los depura con reglas con nombre, los valida y los escribe en `datos/catalogos/`
+con un manifiesto; de ese manifiesto sale `sql/20_carga_catalogos.sql`, que carga las 14 tablas de catálogo (25,779
+filas). El generador de datos ficticios lee los mismos CSV (apoyo y reglas). Todo está en [catálogos](catalogos.md).
 
-Fuente con que se construye hoy: `Catalogos_BD_IMSS_v18-*.zip`, en la raíz y versionado. Trae un CSV por tabla con las columnas del
-modelo v20 (`01_carga_directa_postgresql`, 14 tablas, 31,124 filas) y cuatro catálogos de apoyo para el generador
-(`02_catalogos_apoyo_poblado`: direcciones, diagnósticos, síntomas y niveles de triage).
+Las plantillas de los estudios de gabinete (método e interpretación) se conservan en `datos/plantillas_gabinete.csv`.
+Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con `CHECK`, no tablas.
 
-`datos/preparar_datos_zip.py` no cambia datos: comprueba que cada CSV traiga exactamente las columnas de su tabla y
-que los rangos de los parámetros no se traslapen, lo copia sin BOM a `datos/csv_zip` y escribe `sql/20`. Solo
-restaura un formato: la fracción del registro patronal es de tres dígitos y 20 registros perdieron el cero inicial
-(`11` → `011`). Las reglas de cada fila las revisan los disparadores al cargar; el resultado está en
-[análisis de catálogos](analisis-catalogos.md).
-
-El zip v18 ya trae lo que antes se ajustaba a mano: OOAD y UMAE juntos, Medicina Familiar con su categoría, un
-parámetro por rango de sexo o edad, la modalidad interna `PE` y el IMSS como patrón de sus registros. Las plantillas
-de los estudios de gabinete (método e interpretación), que el v18 ya no trae, se conservan en
-`datos/plantillas_gabinete.csv`. Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con
-`CHECK`, no tablas.
-
-Las modalidades 13, 14, 17, 30, 35, 36, 42, 43 y 44 no tienen ningún registro patronal en el zip: con la regla
-de modalidad y registro no se pueden usar, y la cobertura de la carga completa no las cuenta. La 34 (personas
-trabajadoras del hogar) viene en el zip pero no se carga: desde noviembre de 2022 esas personas se afilian en la 10.
+Las 15 modalidades del catálogo tienen al menos un registro patronal que las admite (una modalidad sin ninguno no se
+podría usar y la cobertura de la carga completa no la contaría). La 34 (personas trabajadoras del hogar) se aparta: el número no está en la LSS ni en el RACERF (pendiente, ver `Desarrollo/11`).
 
 ### 5.2 Datos desde v16
 
-`datos/csv_basica` y `datos/csv_masiva` se generan con el zip de catálogos, con las mismas reglas en las dos cargas.
+`datos/csv_basica` y `datos/csv_masiva` se generan sobre `datos/catalogos/`, con las mismas reglas en las dos cargas.
 Lo que cambió respecto a v15:
 
 | Dato | Regla |
@@ -183,9 +169,9 @@ Lo que cambió respecto a v15:
 | `signos_vitales` | una toma por consulta y por triage, con frecuencia respiratoria |
 | Alergias y padecimientos | no están en v16 |
 | Afiliación (catálogos v18) | cada afiliación en un registro de su modalidad: los empleos (10) en registros de empresas, con un puesto general o del giro del patrón; los estudiantes (32, seguro facultativo) en el de una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (PE), Seguro de Salud para la Familia (33) y continuación voluntaria (40) en un registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad (Veracruz) |
-| Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan un tiempo después de su último empleo, si tienen 52 semanas cotizadas en los cinco años previos |
+| Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan después de su último empleo, si tienen 52 semanas cotizadas en los cinco años previos; la mitad sigue vigente al corte cuando el titular no tiene beneficiarios |
 | Cobertura (carga completa) | cada dato de los catálogos se usa al menos una vez: todo servicio de toda unidad tiene personal; las 75 especialidades, las modalidades que tienen registro patronal, los 703 registros, los 187 medicamentos (los inyectables, en urgencias), los 74 estudios y sus parámetros aparecen en los datos. Lo exige `sql/33_cobertura.sql`, que no cuenta lo que el catálogo hace imposible: los 7 renglones del Perfil Prenatal con rangos de hombres o de niños (`datos/reglas/estudios.csv`) |
-| Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos. Cada consulta y cada urgencia cae en las horas del turno de su médico (`datos/reglas/turnos.csv`) y la consulta, de lunes a viernes; la revisión los exige |
+| Personal (v17) | cada empleado en un consultorio: los médicos en el suyo; el resto del personal en un cuarto de trabajo de su servicio (laboratorio, farmacia, oficinas…). Medicina familiar con turno matutino y vespertino; urgencias reparte sus consultorios en los tres turnos. Cada consulta y cada urgencia cae en las horas del turno de su médico (`datos/reglas/turnos.csv`) y la consulta, en día hábil (calendario laboral); la revisión los exige |
 
 ### 5.3 Reglas de los datos ficticios
 

@@ -12,7 +12,7 @@ Las versiones anteriores quedaron en el historial de git. El último commit que 
 - el reporte de llaves primarias;
 - los catálogos v18;
 - la propuesta de la cita de estudios;
-- `temp.pdf` y la lista de archivos del zip v18.
+- `temp.pdf` y la lista de archivos de los catálogos v18.
 
 Para consultarlas: `git show 6f46c72:Desarrollo/<archivo>`.
 

@@ -12,8 +12,7 @@ datos/catalogos/  +  manifiesto.csv                    catálogos limpios; el ma
         └─ generador de datos ficticios                lee los mismos CSV (apoyo y reglas)
 ```
 
-El zip v18 de la raíz, `datos/csv_zip/` y `datos/preparar_datos_zip.py` ya no existen: la base se carga de
-`datos/catalogos/`. Los datos ficticios (derechohabientes, citas…) se generan desde cero sobre ese catálogo.
+La base se carga de `datos/catalogos/`. Los datos ficticios (derechohabientes, citas…) se generan desde cero sobre ese catálogo.
 
 | Elemento | Qué es | ¿Se edita a mano? |
 |---|---|---|

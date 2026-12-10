@@ -65,8 +65,8 @@ Copia `.env.ejemplo` como `.env` y cambia lo que necesites:
 | `IMSS_USUARIO`, `IMSS_CONTRASENA` | `imss`, `imss` | usuario del servidor. Solo cuentan al crear el volumen; para cambiarlos, `docker compose down -v` |
 | `IMSS_PUERTO` | `5433` | puerto en tu computadora |
 | `IMSS_ESCUCHA` | `127.0.0.1` | solo esta computadora; `0.0.0.0` acepta también la red local (cambia antes la contraseña) |
-| `IMSS_CARGA` | vacío | vacío o `basica`: 5,000 derechohabientes; `masiva`: el millón (necesita el zip; ver abajo) |
-| `IMSS_DERECHOHABIENTES` | vacío | otro volumen para la carga elegida (necesita el zip) |
+| `IMSS_CARGA` | vacío | vacío o `basica`: 5,000 derechohabientes; `masiva`: el millón (ver abajo) |
+| `IMSS_DERECHOHABIENTES` | vacío | otro volumen para la carga elegida |
 
 ### La base completa (el millón)
 
@@ -77,7 +77,7 @@ python3 montar_completa.py
 ```
 
 El script hace tres cosas:
-- Usa el zip de catálogos que viene en el repositorio, en la raíz.
+- Usa los catálogos depurados que vienen en el repositorio (`datos/catalogos/`).
 - No pregunta nada: reemplaza la base actual (lo capturado a mano se pierde; respáldalo antes con `pg_dump`).
 - Ejecuta `docker compose down -v` y `docker compose up -d --build --wait` con `IMSS_CARGA=masiva`.
 
@@ -92,10 +92,9 @@ Sin Docker, `python3 montar_completa.py --sin-docker` hace lo mismo en tu Postgr
 `--usuario` si hace falta. Para volver a la pequeña: `docker compose down -v` y `docker compose up -d --build
 --wait`.
 
-El contenedor genera el millón y, si está `datos/csv_masiva.sha256`, lo compara con el de referencia. Después lo
-carga, exige las reglas y borra los CSV del contenedor.
+El contenedor genera el millón, lo carga, exige las reglas y borra los CSV del contenedor.
 
-Con 20 hilos tarda unos 11 minutos y la base ocupa 7.7 GB; el millón sale idéntico al de referencia.
+Medido antes del generador actual (datos clínicos de 2026 a febrero de 2027): con 20 hilos, unos 11 minutos y 7.7 GB de base.
 
 ### Desde otro contenedor
 
@@ -109,7 +108,6 @@ contenedor `localhost` es él mismo. Tienes dos opciones:
 
 - Python 3 (solo biblioteca estándar).
 - PostgreSQL 15 o posterior con la extensión `btree_gist` (paquetes *contrib*). Probado en 18.
-- Para la carga masiva: el zip de catálogos `Catalogos_BD_IMSS_v18-*.zip` en la raíz. Viene en el repositorio.
 - Opcional: `rsvg-convert` (para las imágenes).
 
 ## Un solo comando (desde la carpeta raíz)
@@ -123,8 +121,8 @@ contenedor `localhost` es él mismo. Tienes dos opciones:
 | Otro nombre de base | `python3 construir.py --base imss_pruebas` |
 | Solo regenerar CSV y scripts de SQL puro | `python3 construir.py --solo-archivos` |
 | No regenerar los CSV | agrega `--sin-regenerar` |
-| **Carga básica** (5,000 derechohabientes, sin zip; la de por omisión) | no agregues nada, o `--carga basica` |
-| **Carga masiva** (1,000,000; necesita el zip) | agrega `--carga masiva`, o usa `python3 montar_completa.py --sin-docker` |
+| **Carga básica** (5,000 derechohabientes; la de por omisión) | no agregues nada, o `--carga basica` |
+| **Carga masiva** (1,000,000) | agrega `--carga masiva`, o usa `python3 montar_completa.py --sin-docker` |
 | Otro volumen para la carga elegida | agrega `--derechohabientes 30000` |
 | Guardar como referencia la masiva recién generada | agrega `--actualizar-huella` (solo si el generador cambió a propósito) |
 
@@ -135,9 +133,9 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 
 | | Carga básica | Carga masiva |
 |---|---|---|
-| Derechohabientes | 5,000 | 1,000,000 |
-| Filas ficticias | 201,841 | 39,335,436 |
-| CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (4 GB, se genera; necesita el zip). Se compara archivo por archivo con el millón de referencia (`datos/csv_masiva.sha256`) |
+| Derechohabientes | 5,000 (5,734 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 |
+| Filas ficticias | 195,171 | unos 40 millones (sin medir con el generador actual; con 20,000, 833,257) |
+| CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (4 GB, se genera). Si hay una huella de referencia (`--actualizar-huella` escribe `datos/csv_masiva.sha256`), se compara archivo por archivo |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
 | Antes del COMMIT | `fn_exigir_reglas()`: reglas de disparadores, cardinalidades del E-R y coherencia entre módulos | lo mismo, dentro de `fn_carga_masiva_fin()` |
@@ -148,7 +146,7 @@ En ninguna de las dos se confirma algo que viole una regla: si un dato rompe una
 o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla ficticia van de 1 al total, sin
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
-La masiva ocupa unos 4 GB de CSV y unos 8 GB de base. Con v20 y los catálogos del zip v18 se genera en unos 100 s, se carga en 5 minutos y se verifica, prueba y revisa su cobertura en otros 11 (20 hilos). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+La masiva ocupa unos 4 GB de CSV y unos 8 GB de base. Antes del generador actual se generaba en unos 100 s, se cargaba en 5 minutos y se verificaba, probaba y revisaba su cobertura en otros 11 (20 hilos). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.
@@ -159,20 +157,19 @@ detiene y deja el detalle en `construccion.log`.
 
 | # | Paso | Script | Falla si… |
 |---|---|---|---|
-| 0 | Catálogos depurados (la fuente nueva; todavía no se cargan) | `datos/depurar_catalogos.py --verificar` | `datos/catalogos/` rompe una llave, una referencia, un formato o una regla de negocio (ver `docs/catalogos.md`) |
-| 1 | Catálogos del zip → CSV | `datos/preparar_datos_zip.py` | falta un CSV del zip o no trae las columnas del modelo v20 |
-| 2 | Datos ficticios (2000–2026) → CSV, un proceso por estado: siempre la básica y, con la carga masiva, la masiva (que luego se compara con la de referencia; si difiere, avisa) | `datos/generar_datos_inventados.py`, su plantilla `datos/plantilla.py` y las reglas de `datos/reglas/` | una fila no tiene las columnas esperadas |
+| 0 | Catálogos depurados | `datos/depurar_catalogos.py --verificar` | `datos/catalogos/` rompe una llave, una referencia, un formato o una regla de negocio (ver `docs/catalogos.md`) |
+| 2 | Datos ficticios → CSV (afiliaciones desde 2000; datos clínicos de enero de 2026 a febrero de 2027), un proceso por estado (`--procesos N`): siempre la básica y, con la carga masiva, la masiva (si hay huella de referencia, se compara; si difiere, avisa) | `datos/generar_datos_inventados.py`, su plantilla `datos/plantilla.py` y las reglas de `datos/reglas/` | una fila no tiene las columnas esperadas |
 | 3 | Scripts de SQL puro, para el editor de cualquier cliente | `datos/exportar_sql_puro.py` | un CSV no coincide con su carga |
 | 4 | Estructura, reglas, vistas, revisión de reglas y funciones de carga masiva | `sql/00` a `sql/14` | error de SQL |
 | 5 | Comparación con el diagrama | `datos/verificar_modelo.py` | la base difiere de `modelo/IMSS_relacional_v20.drawio`: tablas, columnas, tipos, NN, PK, FK, UQ, CK, UNIQUE de varias columnas (U1…), UNIQUE parciales (UQ*) o exclusiones (EX) |
-| 6 | Cargas | `sql/20` (zip) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
+| 6 | Cargas | `sql/20` (catálogos depurados) y `sql/21` (básica) o `sql/22` (masiva); ambas llaman a `fn_exigir_reglas()` antes del COMMIT | un dato rompe una llave, una cardinalidad o una regla |
 | 7 | Verificación | `sql/30_verificacion.sql` | alguna de las 127 comprobaciones no da 0 (7 de disparadores, 19 de llaves y cardinalidad, 70 de coherencia y políticas, 31 clínicas y de contenido —entre ellas, que cada regla de `datos/reglas` apunte a algo del catálogo—, y tablas vacías) |
+| 7b | Validación de los datos generados | `sql/35_validacion_datos.sql` (`-v carga=basica` o `masiva`) | una regla del generador (fechas, calendario, horario, enrutamiento, recetas) da violaciones, o un caso de la matriz de su carga da 0 |
 | 8 | Pruebas de reglas | `sql/31_pruebas_reglas.sql` | un dato inválido es aceptado, la revisión no detecta un hueco, un flujo de captura a mano no queda completo, o la carga masiva deja pasar un dato inválido (204 casos) |
 | 9 | Consultas de ejemplo | `sql/32_consultas.sql` | error de SQL |
 | 9b | Cobertura de catálogos (solo la completa) | `sql/33_cobertura.sql` | algún dato de catálogo quedó sin usar |
 | 9c | Pendientes de datos | `sql/34_pendientes.sql` | nunca falla: lista, por sección, lo que falta por investigar o decidir (ver `Desarrollo/11_pendientes_y_entrada_de_datos.md`) |
 | 10 | Diagrama | `modelo/generar_diagrama.py` → `docs/diagramas/` y `docs/esquema-relacional.md` | el acomodo o la clasificación quedaron desactualizados |
-| 11 | Análisis de campo del zip | `datos/analizar_catalogos.py` → `docs/analisis-catalogos.md` | no se puede leer el zip |
 
 ## Conectarse desde cualquier cliente
 
@@ -206,7 +203,7 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 | Orden | Archivo | Qué esperar |
 |---|---|---|
 | 1 | `1_estructura.sql` | 36 tablas, reglas, vistas, funciones de revisión y de carga masiva |
-| 2 | `2_datos_zip.sql` | catálogos |
+| 2 | `2_catalogos.sql` | catálogos depurados |
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |
 | | `3_carga_masiva_psql.sql` (solo si ya generaste la masiva) | usa `\copy`, así que solo corre con el cliente `psql`: `psql -d imss -f sql/sql_puro/3_carga_masiva_psql.sql` (algunos clientes gráficos lo invocan; en DBeaver, *Herramientas* → *Ejecutar script*). Sus rutas son absolutas: solo sirve en la computadora donde se generó |
@@ -225,8 +222,6 @@ generan: no se editan a mano. En el editor de cada cliente gráfico aún no se h
 | Una tabla o columna | primero `modelo/IMSS_relacional_v20.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
 | Una regla | `CHECK` en `sql/01`–`10`, o disparador en `sql/11` (y su caso en `sql/31`) |
 | Un catálogo de la fuente nueva | la entrega va en `datos/fuentes/Parte-N.zip` y las reglas en `datos/fuentes/complementos/`; luego `python3 datos/depurar_catalogos.py` (ver `docs/catalogos.md`) |
-| Cómo se pasa el zip a CSV de carga (y qué formato se restaura) | `datos/preparar_datos_zip.py` |
-| Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v18*.zip` más reciente |
 | Cantidad, años o forma de los datos ficticios | `datos/generar_datos_inventados.py` (constantes al inicio: `CARGAS`, `ESCALA_CITAS`, `PERSONAS_POR_UMF`, `INICIO`, `HOY`, `NAC_MIN`, `NAC_MAX`) |
 | Una regla de cardinalidad o de coherencia que las cargas exigen | `sql/13_revision.sql` (y su caso en `sql/31`) |
 | Nombres, apellidos, puestos, textos clínicos y reglas por sexo | `datos/plantilla.py` |

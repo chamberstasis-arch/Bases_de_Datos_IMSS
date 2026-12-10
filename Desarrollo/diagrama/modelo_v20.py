@@ -607,7 +607,7 @@ CAMBIAN_V20 = {
                           'la solicitud, y la que lo realiza, de su cita de realización. Se va una llave foránea y, con '
                           'ella, dos circuitos.'),
     'medicamento': ({'dosis_maxima_dia', 'uso', 'riesgo_embarazo'},
-                    'Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): el zip v18 no las trae y '
+                    'Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): los catálogos v18 no las traen y '
                     'salen de la posología de cada presentación (CNIS 2025). Con `uso` se distingue lo que se receta '
                     'para casa de lo que solo se aplica durante la atención en urgencias (soluciones, anestésicos, '
                     'inyectables intravenosos).'),

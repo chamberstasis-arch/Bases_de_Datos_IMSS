@@ -10,8 +10,10 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 |---|---|
 | Modelo | 36 tablas en el esquema `public`, 266 columnas y 47 llaves foráneas (relacional v20) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 206,394 filas ficticias y 31,114 de los catálogos oficiales (zip v18). Con `python3 montar_completa.py`, un millón (40.2 millones de filas), con todos los datos de los catálogos en uso |
-| Comprobaciones | 127 verificaciones de consistencia y 204 pruebas de reglas, en cada construcción |
+| Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 25,779 filas de los catálogos depurados (`datos/catalogos/`). Dos cargas con las mismas reglas: |
+| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,734 registros: quien cotiza y fue beneficiario tiene dos), 195,171 filas, unas 5 citas por persona |
+| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (unos 40 millones de filas), con todos los datos de los catálogos en uso |
+| Comprobaciones | 127 verificaciones de consistencia, la validación de los datos generados (`sql/35`) y 204 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -46,21 +48,21 @@ lista.
 **3. Comprueba que funciona.**
 
 ```
-docker compose exec bd psql -U imss -d imss -c "SELECT count(*) FROM derechohabiente"
+docker compose exec bd psql -U imss -d imss -c "SELECT count(DISTINCT curp) FROM derechohabiente"
 ```
 
-Debe responder `5000`.
+Debe responder `5000` (personas; son 5,734 registros, porque quien cotiza y fue beneficiario tiene dos).
 
 **4. Conéctate con tu cliente.** Usa los datos de la sección siguiente.
 
 **5. (Opcional) Monta la base completa, con el millón de derechohabientes.** Por omisión el servidor trae la base
-pequeña (5,000). Para la completa (unos 40.2 millones de filas), con Docker abierto:
+pequeña (5,000). Para la completa (unos 40 millones de filas), con Docker abierto:
 
 ```
 python3 montar_completa.py
 ```
 
-- Usa el zip de catálogos del repositorio (`Catalogos_BD_IMSS_v18-*.zip`, en la raíz): no hay que descargar nada más.
+- Usa los catálogos depurados del repositorio (`datos/catalogos/`): no hay que descargar nada más.
 - Tarda unos 20 minutos y necesita unos 15 GB libres. Para ver el avance, en otra terminal: `docker compose logs -f bd`.
 - No pregunta nada: **reemplaza la base actual**. Lo que hayas capturado a mano se pierde; respáldalo antes con
   `pg_dump` (ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente)).
@@ -188,11 +190,10 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | servidor en Docker |
 | `construir.py` | construcción y verificación automáticas de la base (por omisión, la pequeña) |
 | `montar_completa.py` | monta la base completa, con el millón de derechohabientes |
-| `Catalogos_BD_IMSS_v18-*.zip` | catálogos oficiales (CSV) con que hoy se construye la base y se generan los datos; los sustituye `datos/catalogos/` |
 | `modelo/` | modelo relacional vigente (`IMSS_relacional_v20.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
-| `datos/fuentes/`, `datos/catalogos/` | fuente única de catálogos (entregas del equipo y complementos) y su versión depurada y validada, que genera `datos/depurar_catalogos.py` |
+| `datos/fuentes/`, `datos/catalogos/` | fuente única de catálogos (entregas del equipo y complementos) y su versión depurada y validada, que genera `datos/depurar_catalogos.py` y con que se construye la base |
 | `docs/` | documentación |
 
 ## Documentación
@@ -206,7 +207,6 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | [Esquema relacional](docs/esquema-relacional.md) | tablas, llaves y columnas en texto |
 | [Diagramas](docs/diagramas/00_completo.png) | diagrama completo y uno por módulo |
 | [Catálogos](docs/catalogos.md) | fuente única de catálogos, cómo se depuran, qué se corrigió, qué se apartó y qué falta |
-| [Análisis de catálogos](docs/analisis-catalogos.md) | revisión campo por campo de los catálogos del zip v18, con que hoy se construye la base |
 
 ## Datos ficticios
 

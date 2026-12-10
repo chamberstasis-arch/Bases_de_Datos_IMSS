@@ -513,7 +513,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 
 Restricciones: `UNIQUE (nombre, presentacion)` · `via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual')` · `uso IN ('ambulatorio', 'urgencias')` · `riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')`
 
-Cambios: Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): el zip v18 no las trae y salen de la posología de cada presentación (CNIS 2025). Con `uso` se distingue lo que se receta para casa de lo que solo se aplica durante la atención en urgencias (soluciones, anestésicos, inyectables intravenosos).
+Cambios: Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): los catálogos v18 no las traen y salen de la posología de cada presentación (CNIS 2025). Con `uso` se distingue lo que se receta para casa de lo que solo se aplica durante la atención en urgencias (soluciones, anestésicos, inyectables intravenosos).
 
 #### `receta`
 

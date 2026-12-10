@@ -10,8 +10,8 @@ en `Desarrollo/12_guia_relacional_v20.md`. Para construir y ejecutar, ver la [gu
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
-El diagrama v20 no trae el E-R. El de v15 sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y no está
-actualizado.
+El diagrama v20 no trae el E-R. El último, el del v15 (página 3 de `modelo/IMSS_relacional_v15.drawio`), quedó en el
+historial de git (hasta el commit 6f46c72) y no está actualizado.
 
 ### Cambios de v20
 
@@ -27,7 +27,7 @@ Detalle y lo que sigue abierto: [`Desarrollo/12_guia_relacional_v20.md`](../Desa
 Una sola columna: `detalle_solicitud.cita_id`, la cita en que se realiza cada estudio (reunión del 8 de diciembre).
 La solicitud sigue apuntando a la cita que la pide; el estudio apunta a la que lo hace, de laboratorio o gabinete (en
 urgencias, la misma urgencia). Esa cita no lleva médico ni nota, y `v_solicitud_estudio` agrega el estatus `agendada`.
-Detalle y lo que sigue abierto: [`Desarrollo/10_guia_relacional_v19.md`](../Desarrollo/10_guia_relacional_v19.md).
+Detalle: `Desarrollo/10_guia_relacional_v19.md`, en el historial de git (hasta el commit 6f46c72).
 
 ### Cambios de v18
 
@@ -144,7 +144,12 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 
 ### 5.1 Catálogos del zip
 
-Fuente única: `Catalogos_BD_IMSS_v18-*.zip`, en la raíz y versionado. Trae un CSV por tabla con las columnas del
+**En transición.** Desde el 10 de diciembre de 2026 la única fuente de catálogos es `datos/fuentes/`, que
+`datos/depurar_catalogos.py` depura y valida en `datos/catalogos/` (ver [catálogos](catalogos.md)). La base todavía
+se construye con el zip v18 que se describe aquí, porque la Parte 1 no trae unidades médicas, medicamentos ni
+estudios; el zip sale cuando el paso de arquitectura cargue `datos/catalogos/`.
+
+Fuente con que se construye hoy: `Catalogos_BD_IMSS_v18-*.zip`, en la raíz y versionado. Trae un CSV por tabla con las columnas del
 modelo v20 (`01_carga_directa_postgresql`, 14 tablas, 31,124 filas) y cuatro catálogos de apoyo para el generador
 (`02_catalogos_apoyo_poblado`: direcciones, diagnósticos, síntomas y niveles de triage).
 

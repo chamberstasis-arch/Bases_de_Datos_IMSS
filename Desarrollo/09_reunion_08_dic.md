@@ -7,6 +7,9 @@ hay hoy.
 
 **Nada se ha cambiado en el SQL ni en los datos.**
 
+> Los archivos de versiones anteriores que se citan aquí (guías v18 y v19, `modelo_v18.py`, la propuesta de la cita
+> de estudios y `temp.pdf`) quedaron en el historial de git, hasta el commit 6f46c72.
+
 ## 1. Puntos de la reunión
 
 | Min. | Tema | Lo que se dijo | Hoy en el modelo | |

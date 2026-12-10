@@ -1,0 +1,16 @@
+gravedad,color,porcentaje
+grave,rojo,15
+grave,naranja,35
+grave,amarillo,40
+grave,verde,10
+grave,azul,0
+moderada,rojo,2
+moderada,naranja,4
+moderada,amarillo,49
+moderada,verde,31
+moderada,azul,14
+leve,rojo,0
+leve,naranja,2
+leve,amarillo,28
+leve,verde,50
+leve,azul,20

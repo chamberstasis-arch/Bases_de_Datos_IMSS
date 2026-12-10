@@ -1,0 +1,65 @@
+area_medica_id,nombre,descripcion,categoria,admite_camas
+1,Medicina Familiar,"Atención médica integral, continua y ambulatoria de primer nivel en consultorios de UMF.",medicina_familiar,false
+2,Medicina Preventiva (PrevenIMSS),"Promoción de la salud, vacunación, tamizajes, detección oportuna de enfermedades crónicas y control nutricional.",consulta_externa,false
+3,Estomatología,"Prevención, diagnóstico y tratamiento de padecimientos bucodentales en primer y segundo nivel.",consulta_externa,false
+4,Nutrición y Dietética,"Valoración nutricional, orientación alimentaria y planes dietoterapéuticos para pacientes crónicos y hospitalizados.",consulta_externa,false
+5,Trabajo Social Médico,"Orientación institucional, apoyo sociofamiliar, gestión de redes de apoyo y educación para la salud.",consulta_externa,false
+6,Planificación Familiar,"Consejería anticonceptiva, aplicación de métodos temporales y programación de métodos definitivos.",consulta_externa,false
+7,Salud en el Trabajo,"Valoración de riesgos laborales, calificación de accidentes o enfermedades de trabajo y dictaminación médica.",consulta_externa,false
+8,Atención Médica Continua,Atención de padecimientos agudos y urgencias menores en Unidades de Medicina Familiar.,urgencias,false
+9,Urgencias Adultos,"Valoración mediante Triage, estabilización y atención inmediata de emergencias médicas y quirúrgicas en adultos.",urgencias,true
+10,Urgencias Pediátricas,Atención inmediata de emergencias agudas en población infantil y adolescente.,urgencias,true
+11,Urgencias Gineco-Obstétricas,"Atención de urgencias del embarazo, parto, puerperio y patología ginecológica aguda.",urgencias,true
+12,Medicina Interna,Diagnóstico y manejo integral de enfermedades complejas y multisistémicas en pacientes adultos.,hospitalizacion,true
+13,Cirugía General,"Atención quirúrgica programada y de urgencia de patología abdominal, de tejidos blandos y pared.",hospitalizacion,true
+14,Pediatría Médica,"Consulta externa, hospitalización y seguimiento de patologías agudas y crónicas en población pediátrica.",hospitalizacion,true
+15,Cirugía Pediátrica,"Intervenciones quirúrgicas especializadas en neonatos, lactantes, niños y adolescentes.",hospitalizacion,true
+16,Ginecología y Obstetricia,"Control prenatal de alto riesgo, atención obstétrica y tratamiento médico-quirúrgico de patología ginecológica.",hospitalizacion,true
+17,Traumatología y Ortopedia,"Diagnóstico y tratamiento médico-quirúrgico de fracturas, lesiones traumáticas y padecimientos musculoesqueléticos.",hospitalizacion,true
+18,Cardiología,"Diagnóstico, tratamiento y rehabilitación de enfermedades cardiovasculares en adultos y niños.",hospitalizacion,true
+19,Cirugía Cardiovascular y Torácica,"Procedimientos quirúrgicos de alta complejidad en corazón, grandes vasos y cavidad torácica.",hospitalizacion,true
+20,Oncología Médica,"Diagnóstico, estadificación y tratamiento sistémico con quimioterapia e inmunoterapia contra el cáncer.",hospitalizacion,true
+21,Oncología Quirúrgica,Resección quirúrgica especializada de tumores malignos y reconstrucción oncológica.,hospitalizacion,true
+22,Radio-Oncología,Tratamiento oncológico ambulatorio mediante radioterapia externa y braquiterapia.,consulta_externa,false
+23,Neurología,"Atención de trastornos del sistema nervioso central y periférico, epilepsia y enfermedad vascular cerebral.",hospitalizacion,true
+24,Neurocirugía,"Tratamiento quirúrgico de patología cerebral, medular y de columna vertebral.",hospitalizacion,true
+25,Nefrología,"Atención de enfermedad renal crónica, insuficiencia renal aguda y terapias de sustitución renal.",hospitalizacion,true
+26,Neumología,"Diagnóstico y manejo de enfermedades respiratorias agudas y crónicas, asma, EPOC e insuficiencia respiratoria.",hospitalizacion,true
+27,Gastroenterología,"Atención de enfermedades del aparato digestivo, hígado, vías biliares y páncreas.",hospitalizacion,true
+28,Endocrinología,"Manejo especializado de trastornos hormonales, diabetes descontrolada y patología tiroidea o metabólica.",consulta_externa,false
+29,Reumatología,"Diagnóstico y tratamiento de enfermedades autoinmunes, artritis inflamatorias y trastornos del tejido conectivo.",consulta_externa,false
+30,Hematología,"Atención de anemias complejas, trastornos de la coagulación, leucemias y linfomas.",hospitalizacion,true
+31,Infectología,"Manejo especializado de infecciones complejas, nosocomiales, VIH y resistencia antimicrobiana.",hospitalizacion,true
+32,Dermatología,"Diagnóstico y tratamiento de enfermedades de la piel, cabello, uñas y mucosas.",consulta_externa,false
+33,Oftalmología,"Atención médica y quirúrgica de padecimientos oculares, cataratas, glaucoma y retinopatía.",consulta_externa,false
+34,Otorrinolaringología,"Manejo médico-quirúrgico de enfermedades de oído, nariz, garganta y estructuras de cabeza y cuello.",consulta_externa,false
+35,Urología,Atención médica y quirúrgica de patologías del aparato urinario y sistema reproductor masculino.,hospitalizacion,true
+36,Angiología y Cirugía Vascular,"Tratamiento médico y quirúrgico de enfermedades arteriales, venosas y linfáticas.",hospitalizacion,true
+37,Cirugía Plástica y Reconstructiva,"Cirugía reconstructiva postraumática, postoncológica, atención de quemados y malformaciones congénitas.",hospitalizacion,true
+38,Psiquiatría,"Diagnóstico, tratamiento farmacológico y seguimiento de trastornos mentales y del comportamiento.",hospitalizacion,true
+39,Psicología Clínica,"Evaluación psicológica, psicoterapia breve e intervención en crisis para derechohabientes.",consulta_externa,false
+40,Geriatría,Atención especializada e integral de síndromes geriátricos y pluripatología en adultos mayores.,consulta_externa,false
+41,Medicina Física y Rehabilitación,"Terapia física, ocupacional y rehabilitación funcional posterior a lesiones, cirugías o discapacidad.",consulta_externa,false
+42,Anestesiología,"Valoración preanestésica, manejo anestésico transoperatorio y clínica del dolor.",consulta_externa,false
+43,Terapia Intensiva Adultos (UCI),Vigilancia continua y soporte vital avanzado para pacientes adultos en estado crítico.,hospitalizacion,true
+44,Terapia Intensiva Neonatal (UCIN),Cuidados intensivos especializados para recién nacidos prematuros o en estado crítico.,hospitalizacion,true
+45,Laboratorio Clínico,"Toma y procesamiento de análisis bioquímicos, hematológicos, inmunológicos, microbiológicos y uroanálisis.",laboratorio,false
+46,Imagenología y Radiodiagnóstico,"Estudios de rayos X, ultrasonido, mastografía, tomografía computarizada y resonancia magnética.",gabinete,false
+47,Anatomía Patológica,Estudio histopatológico y citológico de biopsias y piezas quirúrgicas para confirmación diagnóstica.,laboratorio,false
+48,Banco de Sangre,"Captación, análisis, fraccionamiento y suministro seguro de sangre y hemocomponentes.",laboratorio,false
+49,Hemodiálisis y Diálisis Peritoneal,"Sesiones programadas y de urgencia de terapia sustitutiva renal, en hospitales y en salas de hemodiálisis de Unidades de Medicina Familiar.",consulta_externa,false
+50,Endoscopía Diagnóstica y Terapéutica,"Estudios endoscópicos de tubo digestivo alto, colonoscopía y procedimientos mínimamente invasivos.",gabinete,false
+51,Microbiología Clínica,"Procesamiento de cultivos bacteriológicos con antibiograma, baciloscopías (BAAR) y diagnóstico microbiológico.",laboratorio,false
+52,Gabinete de Cardiología,"Estudios diagnósticos cardiovasculares no invasivos: electrocardiograma, ecocardiograma, Holter, MAPA y ergometría.",gabinete,false
+53,Gabinete de Neumología,"Pruebas de función respiratoria, espirometría basal y postbroncodilatador y valoración neumológica de gabinete.",gabinete,false
+54,Gabinete de Neurofisiología,"Estudios neurofisiológicos diagnósticos: electroencefalograma (EEG), electromiografía (EMG) y potenciales evocados.",gabinete,false
+55,Farmacia Institucional,"Almacenamiento, control de cuadro básico y surtido de recetas de medicamentos para pacientes ambulatorios y hospitalizados.",farmacia,false
+56,Dirección y Administración Médica,"Gobierno clínico, coordinación operativa, supervisión de servicios y gestión administrativa de la unidad médica.",administrativa,false
+57,Información Médica y Archivo Clínico (ARIMAC),"Control y resguardo de expedientes clínicos, registro de la productividad y producción de información médica y estadística de la unidad.",administrativa,false
+58,Asistentes Médicas y Control de Citas,"Recepción de derechohabientes, programación de citas médicas, control de agenda de consultorios y orientación en módulo.",administrativa,false
+59,Terapia Intensiva Pediátrica (UTIP),Vigilancia continua y soporte vital avanzado para pacientes pediátricos en estado crítico.,hospitalizacion,true
+60,Neonatología,"Atención médica del recién nacido sano y enfermo en hospitalización, fuera de la terapia intensiva neonatal.",hospitalizacion,true
+61,Medicina Nuclear,"Estudios diagnósticos y tratamientos con radiofármacos, como gammagrafías.",gabinete,false
+62,Hemodinamia,"Cateterismo cardiaco diagnóstico e intervencionista, angioplastia coronaria y atención del Código Infarto.",gabinete,false
+63,Afiliación y Vigencia de Derechos,"Registro de beneficiarios, Número de Seguridad Social y control de vigencia de derechos en la UMF.",administrativa,false
+64,Enfermería Especialista en Medicina de Familia,Consulta de enfermería especializada para control de pacientes crónicos y acciones preventivas en la UMF.,consulta_externa,false

@@ -5,6 +5,8 @@ Legacy/Formatos/
 *.zip
 # El zip de catálogos oficiales sí se versiona: con él se genera la carga completa (montar_completa.py)
 !Catalogos_BD_IMSS_v18*.zip
+# Las entregas de catálogos del equipo también: con ellas se regenera datos/catalogos (datos/depurar_catalogos.py)
+!datos/fuentes/Parte-*.zip
 Legacy/Planeaci*
 Legacy/Revisi*
 

@@ -22,9 +22,9 @@ reescribe cuando el generador cambia a propósito.
 Las dos exigen todas las reglas del modelo (fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
 guarda nada.
 
-Pasos: CSV (si está el zip de catálogos) → scripts de SQL puro → estructura → comparación con el .drawio →
-carga → verificación → pruebas de reglas → consultas de ejemplo → pendientes de datos → diagrama relacional →
-análisis de campo del zip.
+Pasos: validación de los catálogos depurados (datos/catalogos) → CSV (si está el zip de catálogos) → scripts de SQL
+puro → estructura → comparación con el .drawio → carga → verificación → pruebas de reglas → consultas de ejemplo →
+pendientes de datos → diagrama relacional → análisis de campo del zip.
 """
 import argparse
 import getpass
@@ -184,6 +184,8 @@ def main():
 
     if os.path.exists(REGISTRO):
         os.remove(REGISTRO)
+    paso('Validar los catálogos depurados (datos/catalogos, docs/catalogos.md)',
+         script('datos/depurar_catalogos.py') + ['--verificar'], mostrar=True)
     paso('Pasar las reglas de datos/reglas a SQL', script('datos/reglas.py'), mostrar=True)
     con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v18*.zip')))
     a.carga = a.carga or 'basica'

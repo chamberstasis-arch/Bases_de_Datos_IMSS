@@ -188,10 +188,11 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | `compose.yaml`, `Dockerfile`, `docker/`, `.env.ejemplo` | servidor en Docker |
 | `construir.py` | construcción y verificación automáticas de la base (por omisión, la pequeña) |
 | `montar_completa.py` | monta la base completa, con el millón de derechohabientes |
-| `Catalogos_BD_IMSS_v18-*.zip` | catálogos oficiales (CSV) que se cargan y con los que se generan los datos |
+| `Catalogos_BD_IMSS_v18-*.zip` | catálogos oficiales (CSV) con que hoy se construye la base y se generan los datos; los sustituye `datos/catalogos/` |
 | `modelo/` | modelo relacional vigente (`IMSS_relacional_v20.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
+| `datos/fuentes/`, `datos/catalogos/` | fuente única de catálogos (entregas del equipo y complementos) y su versión depurada y validada, que genera `datos/depurar_catalogos.py` |
 | `docs/` | documentación |
 
 ## Documentación
@@ -204,7 +205,8 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | [Disparadores](docs/disparadores.md) | qué valida y qué completa la base sola (incluidas las reglas del IMSS de afiliación: modalidad del registro patronal, giro del patrón, puesto, seguro facultativo y continuación voluntaria), y cómo capturar a mano (alta, consulta, urgencia, hospitalización…) |
 | [Esquema relacional](docs/esquema-relacional.md) | tablas, llaves y columnas en texto |
 | [Diagramas](docs/diagramas/00_completo.png) | diagrama completo y uno por módulo |
-| [Análisis de catálogos](docs/analisis-catalogos.md) | revisión campo por campo de los catálogos oficiales |
+| [Catálogos](docs/catalogos.md) | fuente única de catálogos, cómo se depuran, qué se corrigió, qué se apartó y qué falta |
+| [Análisis de catálogos](docs/analisis-catalogos.md) | revisión campo por campo de los catálogos del zip v18, con que hoy se construye la base |
 
 ## Datos ficticios
 

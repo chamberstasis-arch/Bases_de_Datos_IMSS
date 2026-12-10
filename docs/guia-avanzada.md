@@ -159,6 +159,7 @@ detiene y deja el detalle en `construccion.log`.
 
 | # | Paso | Script | Falla si… |
 |---|---|---|---|
+| 0 | Catálogos depurados (la fuente nueva; todavía no se cargan) | `datos/depurar_catalogos.py --verificar` | `datos/catalogos/` rompe una llave, una referencia, un formato o una regla de negocio (ver `docs/catalogos.md`) |
 | 1 | Catálogos del zip → CSV | `datos/preparar_datos_zip.py` | falta un CSV del zip o no trae las columnas del modelo v20 |
 | 2 | Datos ficticios (2000–2026) → CSV, un proceso por estado: siempre la básica y, con la carga masiva, la masiva (que luego se compara con la de referencia; si difiere, avisa) | `datos/generar_datos_inventados.py`, su plantilla `datos/plantilla.py` y las reglas de `datos/reglas/` | una fila no tiene las columnas esperadas |
 | 3 | Scripts de SQL puro, para el editor de cualquier cliente | `datos/exportar_sql_puro.py` | un CSV no coincide con su carga |
@@ -223,6 +224,7 @@ generan: no se editan a mano. En el editor de cada cliente gráfico aún no se h
 |---|---|
 | Una tabla o columna | primero `modelo/IMSS_relacional_v20.drawio`, luego `sql/01`–`10`; `construir.py` las compara (y avisa de columnas repetidas o flechas sueltas en el dibujo) |
 | Una regla | `CHECK` en `sql/01`–`10`, o disparador en `sql/11` (y su caso en `sql/31`) |
+| Un catálogo de la fuente nueva | la entrega va en `datos/fuentes/Parte-N.zip` y las reglas en `datos/fuentes/complementos/`; luego `python3 datos/depurar_catalogos.py` (ver `docs/catalogos.md`) |
 | Cómo se pasa el zip a CSV de carga (y qué formato se restaura) | `datos/preparar_datos_zip.py` |
 | Usar otra versión del zip | dejarla en la raíz: se toma el `Catalogos_BD_IMSS_v18*.zip` más reciente |
 | Cantidad, años o forma de los datos ficticios | `datos/generar_datos_inventados.py` (constantes al inicio: `CARGAS`, `ESCALA_CITAS`, `PERSONAS_POR_UMF`, `INICIO`, `HOY`, `NAC_MIN`, `NAC_MAX`) |

@@ -1,6 +1,6 @@
 # Guía del modelo relacional v20
 
-Parte de la [v19](10_guia_relacional_v19.md) (la v18 más la cita en que se realiza cada estudio, `detalle_solicitud.cita_id`)
+Parte de la v19 (la v18 más la cita en que se realiza cada estudio, `detalle_solicitud.cita_id`; su guía quedó en el historial de git, hasta el commit 6f46c72)
 y de la observación del profesor del 8 de diciembre sobre `estudio.area_medica_id`: «este no va aquí» ([09](09_reunion_08_dic.md)
 § 2.1). Cambia una sola cosa: **el estudio guarda su tipo, no un área**. Es el modelo que se queda, salvo lo que decida el
 profesor (ver «Lo que sigue abierto»). Además, el diagrama se dibuja de otra forma (ver «El diagrama»).

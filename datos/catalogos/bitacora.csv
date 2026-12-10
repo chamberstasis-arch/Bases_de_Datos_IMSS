@@ -1,0 +1,707 @@
+archivo,llave,columna,antes,despues,regla
+patron,4,rfc,UAM740101643,UAM740101646,rfc_digito_verificador
+patron,8,estado,Estado de México,México,estado_nombre_inegi
+patron,8,rfc,UAE560321IH3,UAE560321IH4,rfc_digito_verificador
+patron,14,rfc,UAB5702283S5,UAB5702283S3,rfc_digito_verificador
+patron,15,rfc,UAB7512312J2,UAB7512312J7,rfc_digito_verificador
+patron,16,rfc,UAC6508256A1,UAC6508256A5,rfc_digito_verificador
+patron,17,codigo_postal,29043,29044,cp_inexistente
+patron,20,rfc,UAC5703305E2,UAC5703305E5,rfc_digito_verificador
+patron,22,rfc,UJE5703212G8,UJE5703212G2,rfc_digito_verificador
+patron,23,rfc,UAG6003038S4,UAG6003038S9,rfc_digito_verificador
+patron,25,rfc,UMS300101KE4,UMS300101KE8,rfc_digito_verificador
+patron,26,rfc,UAE530502K23,UAE530502K22,rfc_digito_verificador
+patron,27,rfc,UAN690825A28,UAN690825A2A,rfc_digito_verificador
+patron,28,rfc,UAB550117L58,UAB550117L56,rfc_digito_verificador
+patron,29,rfc,UAQ5102247B5,UAQ5102247B8,rfc_digito_verificador
+patron,32,rfc,USO530922NH3,USO530922NH6,rfc_digito_verificador
+patron,33,rfc,UAT6703152A4,UAT6703152AA,rfc_digito_verificador
+patron,34,rfc,UAT7611208G9,UAT7611208GA,rfc_digito_verificador
+patron,37,rfc,TNM140723MNA,TNM140723MN9,rfc_digito_verificador
+patron,38,rfc,TNM140723VZA,TNM140723VZ8,rfc_digito_verificador
+patron,39,rfc,CBE880730K12,CBE880730K13,rfc_digito_verificador
+patron,40,rfc,SEV920501P18,SEV920501P14,rfc_digito_verificador
+patron,41,rfc,LDC9304249EY,LDC9304249E4,rfc_digito_verificador
+patron,42,rfc,CCO92072737F,CCO920727373,rfc_digito_verificador
+patron,43,rfc,SPL750701L4Q,SPL750701L46,rfc_digito_verificador
+patron,44,rfc,AAH781113ASJ,AAH781113AS7,rfc_digito_verificador
+patron,45,rfc,PEV950405U5C,PEV950405U55,rfc_digito_verificador
+patron,47,rfc,IMX061110JF5,IMX061110JF9,rfc_digito_verificador
+patron,48,rfc,IAG0604016VF,IAG0604016V8,rfc_digito_verificador
+patron,49,rfc,SPI9206084EW,SPI9206084E7,rfc_digito_verificador
+patron,50,rfc,ICU1806249N4,ICU1806249N6,rfc_digito_verificador
+patron,52,rfc,CPA790418WD9,CPA790418WDA,rfc_digito_verificador
+patron,53,rfc,SIM970302RXK,SIM970302RX0,rfc_digito_verificador
+patron,54,codigo_postal,34210,35000,cp_de_otro_municipio
+patron,54,rfc,ABV910310DYM,ABV910310DY2,rfc_digito_verificador
+patron,55,rfc,TSP8501135RM,TSP8501135R2,rfc_digito_verificador
+patron,56,rfc,SPG981010B6T,SPG981010B68,rfc_digito_verificador
+patron,57,rfc,IAG9703191F7,IAG9703191F3,rfc_digito_verificador
+patron,58,rfc,IMC8111211AV,IMC8111211AA,rfc_digito_verificador
+patron,59,rfc,SPR861106D09,SPR861106D04,rfc_digito_verificador
+patron,60,rfc,DIY931016QXF,DIY931016QXA,rfc_digito_verificador
+patron,61,rfc,MMN970507GH7,MMN970507GH2,rfc_digito_verificador
+patron,62,rfc,IAG840805BYL,IAG840805BY1,rfc_digito_verificador
+patron,63,rfc,INO841023E9K,INO841023E94,rfc_digito_verificador
+patron,64,rfc,PEO791112YGN,PEO791112YG1,rfc_digito_verificador
+patron,65,rfc,CSI7705065KL,CSI7705065K1,rfc_digito_verificador
+patron,66,rfc,IOD94121334F,IOD941213348,rfc_digito_verificador
+patron,67,rfc,CAL860505P80,CAL860505P81,rfc_digito_verificador
+patron,68,rfc,MPC750525EAM,MPC750525EAA,rfc_digito_verificador
+patron,69,rfc,IAG0012245F1,IAG0012245FA,rfc_digito_verificador
+patron,71,rfc,SPP090512J2B,SPP090512J20,rfc_digito_verificador
+patron,72,rfc,IAG9609121AP,IAG9609121A2,rfc_digito_verificador
+patron,73,rfc,LDF160305TJ2,LDF160305TJ5,rfc_digito_verificador
+patron,75,rfc,IZA130714FUV,IZA130714FU1,rfc_digito_verificador
+patron,76,rfc,MPC1705227WQ,MPC1705227W2,rfc_digito_verificador
+patron,77,rfc,LDS2012126A7,LDS2012126A0,rfc_digito_verificador
+patron,78,rfc,IAL171110968,IAL171110965,rfc_digito_verificador
+patron,79,rfc,SEE860620KLQ,SEE860620KL6,rfc_digito_verificador
+patron,80,rfc,PQV960409N7K,PQV960409N71,rfc_digito_verificador
+patron,81,rfc,TCH1804061SZ,TCH1804061S6,rfc_digito_verificador
+patron,82,rfc,MPC990605MHA,MPC990605MH3,rfc_digito_verificador
+patron,83,rfc,CEG791118GQ7,CEG791118GQ6,rfc_digito_verificador
+patron,84,rfc,OHU120511JZG,OHU120511JZ3,rfc_digito_verificador
+patron,85,rfc,SIR050220CK6,SIR050220CK7,rfc_digito_verificador
+patron,86,rfc,IMN820319R74,IMN820319R75,rfc_digito_verificador
+patron,87,rfc,TLI950509ERX,TLI950509ER3,rfc_digito_verificador
+patron,88,rfc,DFM060226NJW,DFM060226NJ9,rfc_digito_verificador
+patron,89,rfc,IOR000825E34,IOR000825E38,rfc_digito_verificador
+patron,90,estado,Estado de México,México,estado_nombre_inegi
+patron,90,rfc,PES030304YWJ,PES030304YW8,rfc_digito_verificador
+patron,91,rfc,OHS95070116D,OHS950701161,rfc_digito_verificador
+patron,92,rfc,AAA0811218JC,AAA0811218J4,rfc_digito_verificador
+patron,93,rfc,ARC2405040T4,ARC2405040T3,rfc_digito_verificador
+patron,94,rfc,OHM0605244VZ,OHM0605244V7,rfc_digito_verificador
+patron,95,rfc,SIP180401QSU,SIP180401QS2,rfc_digito_verificador
+patron,96,rfc,CTA210725FCQ,CTA210725FCA,rfc_digito_verificador
+patron,97,rfc,IHA05091070X,IHA050910707,rfc_digito_verificador
+patron,98,rfc,CCM020211577,CCM020211572,rfc_digito_verificador
+patron,99,rfc,SPC020321Y73,SPC020321Y76,rfc_digito_verificador
+patron,100,rfc,ABL940827RE3,ABL940827RE0,rfc_digito_verificador
+patron,101,rfc,AUS7511277E9,AUS7511277E6,rfc_digito_verificador
+patron,102,rfc,TCI780216TWE,TCI780216TW8,rfc_digito_verificador
+patron,103,rfc,MPC060426S59,MPC060426S5A,rfc_digito_verificador
+patron,104,rfc,MMQ910402MJD,MMQ910402MJ3,rfc_digito_verificador
+patron,105,rfc,ICU790410UK2,ICU790410UK5,rfc_digito_verificador
+patron,106,rfc,TLQ170113EAJ,TLQ170113EA4,rfc_digito_verificador
+patron,107,rfc,MCE150517JZ0,MCE150517JZ7,rfc_digito_verificador
+patron,108,rfc,SIQ0311285V1,SIQ0311285V8,rfc_digito_verificador
+patron,109,rfc,MCC0109025ZC,MCC0109025Z1,rfc_digito_verificador
+patron,110,rfc,DIC1509102QT,DIC1509102QA,rfc_digito_verificador
+patron,111,rfc,PEF901201ZBL,PEF901201ZB0,rfc_digito_verificador
+patron,112,rfc,TSL100711MLM,TSL100711ML2,rfc_digito_verificador
+patron,113,estado,Estado de México,México,estado_nombre_inegi
+patron,113,rfc,MPC960618G96,MPC960618G90,rfc_digito_verificador
+patron,114,rfc,ASE101104PMJ,ASE101104PM1,rfc_digito_verificador
+patron,115,rfc,IMA920828NCW,IMA920828NC1,rfc_digito_verificador
+patron,116,rfc,IAG801208JKA,IAG801208JK1,rfc_digito_verificador
+patron,117,rfc,IZA861208HNE,IZA861208HN2,rfc_digito_verificador
+patron,118,rfc,IMC061207M7H,IMC061207M79,rfc_digito_verificador
+patron,119,rfc,IAG801209AWA,IAG801209AW9,rfc_digito_verificador
+patron,120,rfc,CER150628TS7,CER150628TS8,rfc_digito_verificador
+patron,121,rfc,LDP91121817M,LDP911218170,rfc_digito_verificador
+patron,122,rfc,PQH190823QLC,PQH190823QL6,rfc_digito_verificador
+patron,123,rfc,TCG94020240P,TCG940202409,rfc_digito_verificador
+patron,124,rfc,ABS200102SR6,ABS200102SR1,rfc_digito_verificador
+patron,125,rfc,PEQ980816EQ8,PEQ980816EQ5,rfc_digito_verificador
+patron,126,rfc,MAT070402RB9,MAT070402RB4,rfc_digito_verificador
+patron,127,rfc,SIR80120651X,SIR801206512,rfc_digito_verificador
+patron,128,rfc,CHP171027LZA,CHP171027LZ3,rfc_digito_verificador
+patron,129,rfc,OHS1406082YN,OHS1406082Y9,rfc_digito_verificador
+patron,130,rfc,TCC0403054UC,TCC0403054U6,rfc_digito_verificador
+patron,131,rfc,IMB960604JRU,IMB960604JRA,rfc_digito_verificador
+patron,132,rfc,MAN761015QDU,MAN761015QD7,rfc_digito_verificador
+patron,133,rfc,TCE001122ELJ,TCE001122EL4,rfc_digito_verificador
+patron,134,rfc,SPD06051856P,SPD06051856A,rfc_digito_verificador
+patron,135,rfc,CPA840812AUJ,CPA840812AU8,rfc_digito_verificador
+patron,136,rfc,MAE96032124J,MAE960321247,rfc_digito_verificador
+patron,137,rfc,CIN200913VJ4,CIN200913VJ0,rfc_digito_verificador
+patron,138,rfc,CGX900308SBP,CGX900308SB5,rfc_digito_verificador
+patron,139,rfc,INO940410G0A,INO940410G07,rfc_digito_verificador
+patron,140,rfc,CPO14050684U,CPO14050684A,rfc_digito_verificador
+patron,141,estado,Estado de México,México,estado_nombre_inegi
+patron,141,rfc,CHU771012UEA,CHU771012UE4,rfc_digito_verificador
+patron,142,rfc,SEC140409AN2,SEC140409AN7,rfc_digito_verificador
+patron,143,rfc,CHP9904092SJ,CHP9904092S4,rfc_digito_verificador
+patron,144,estado,Estado de México,México,estado_nombre_inegi
+patron,144,rfc,OHP950807MV4,OHP950807MV7,rfc_digito_verificador
+patron,145,rfc,OHS120906MMJ,OHS120906MM3,rfc_digito_verificador
+patron,146,rfc,MMH851015FHB,MMH851015FH6,rfc_digito_verificador
+patron,147,rfc,PQV9212148P2,PQV9212148P5,rfc_digito_verificador
+patron,148,rfc,CHP981124V7G,CHP981124V79,rfc_digito_verificador
+patron,149,rfc,TCC080902DU6,TCC080902DU0,rfc_digito_verificador
+patron,150,estado,Estado de México,México,estado_nombre_inegi
+patron,150,rfc,PER8201200FK,PER8201200F3,rfc_digito_verificador
+patron,151,estado,Estado de México,México,estado_nombre_inegi
+patron,151,rfc,TSN210311H41,TSN210311H45,rfc_digito_verificador
+patron,152,rfc,SPS860907AB5,SPS860907AB2,rfc_digito_verificador
+patron,153,rfc,SPI101012SCY,SPI101012SC6,rfc_digito_verificador
+patron,154,rfc,IAG87082262H,IAG870822625,rfc_digito_verificador
+patron,155,rfc,SPI950507LQ7,SPI950507LQ4,rfc_digito_verificador
+patron,156,rfc,ARN861127XVC,ARN861127XV9,rfc_digito_verificador
+patron,157,rfc,TSX120208GZ0,TSX120208GZ5,rfc_digito_verificador
+patron,158,rfc,MAS080607FMP,MAS080607FM2,rfc_digito_verificador
+patron,160,rfc,SIC9501210YD,SIC9501210Y6,rfc_digito_verificador
+patron,161,rfc,MAI240202Q1S,MAI240202Q10,rfc_digito_verificador
+patron,162,rfc,ABM171022STB,ABM171022ST9,rfc_digito_verificador
+patron,163,codigo_postal,91775,91777,cp_inexistente
+patron,163,rfc,IMM160506Z1T,IMM160506Z16,rfc_digito_verificador
+patron,164,rfc,SIA930119Y5Q,SIA930119Y53,rfc_digito_verificador
+patron,165,rfc,SPC800424VPH,SPC800424VP2,rfc_digito_verificador
+patron,166,estado,Estado de México,México,estado_nombre_inegi
+patron,166,rfc,DII8509230GX,DII8509230G8,rfc_digito_verificador
+patron,167,rfc,ABC810920NY2,ABC810920NY8,rfc_digito_verificador
+patron,169,rfc,ABU240125KUF,ABU240125KU3,rfc_digito_verificador
+patron,170,rfc,DIL86062597Y,DIL860625974,rfc_digito_verificador
+patron,171,rfc,SPI960304PH6,SPI960304PH3,rfc_digito_verificador
+patron,172,rfc,MCP220716X1B,MCP220716X17,rfc_digito_verificador
+patron,173,rfc,DFI910820ERD,DFI910820ER5,rfc_digito_verificador
+patron,174,rfc,LDC190309AUQ,LDC190309AU9,rfc_digito_verificador
+patron,175,rfc,SEP810721V40,SEP810721V42,rfc_digito_verificador
+patron,176,rfc,OHM98011089L,OHM980110890,rfc_digito_verificador
+patron,177,rfc,LDY901221ZEK,LDY901221ZE9,rfc_digito_verificador
+patron,178,rfc,ITA060510SW5,ITA060510SW1,rfc_digito_verificador
+patron,179,rfc,TSM230224Z1S,TSM230224Z13,rfc_digito_verificador
+patron,180,rfc,IAG9910079V6,IAG9910079V8,rfc_digito_verificador
+patron,181,rfc,ICO040910DRB,ICO040910DR0,rfc_digito_verificador
+patron,182,rfc,IMP100728X25,IMP100728X2A,rfc_digito_verificador
+patron,183,rfc,SPI8709191FE,SPI8709191F0,rfc_digito_verificador
+patron,184,rfc,MMO0803020H2,MMO0803020H3,rfc_digito_verificador
+patron,185,rfc,CEY871213PSP,CEY871213PS1,rfc_digito_verificador
+patron,186,rfc,PQC950927MTT,PQC950927MT2,rfc_digito_verificador
+patron,187,codigo_postal,94460,96380,cp_de_otro_municipio
+patron,187,rfc,TLS970917RD2,TLS970917RD9,rfc_digito_verificador
+patron,188,rfc,MCS880317XL1,MCS880317XL9,rfc_digito_verificador
+patron,190,rfc,ABR161226KPD,ABR161226KP8,rfc_digito_verificador
+patron,191,rfc,SIO1012148J0,SIO1012148J9,rfc_digito_verificador
+patron,192,rfc,CCM7503050L9,CCM7503050L6,rfc_digito_verificador
+patron,193,rfc,OHC800913Y2E,OHC800913Y22,rfc_digito_verificador
+patron,194,rfc,CHP7709276YB,CHP7709276Y4,rfc_digito_verificador
+patron,195,rfc,MMR140303ZQY,MMR140303ZQ7,rfc_digito_verificador
+patron,196,rfc,TCH171114SH5,TCH171114SH1,rfc_digito_verificador
+patron,197,rfc,CEV960916ZZE,CEV960916ZZ5,rfc_digito_verificador
+patron,198,rfc,TSE810608BY2,TSE810608BY0,rfc_digito_verificador
+patron,199,rfc,SIN0102110TB,SIN0102110T7,rfc_digito_verificador
+patron,200,rfc,PQB2009196NG,PQB2009196N9,rfc_digito_verificador
+patron,201,codigo_postal,21410,22000,cp_de_otro_municipio
+patron,201,rfc,CHP140902V4T,CHP140902V48,rfc_digito_verificador
+patron,202,codigo_postal,63198,63197,cp_inexistente
+patron,202,rfc,SPM0711137Y5,SPM0711137Y6,rfc_digito_verificador
+patron,203,rfc,TLS950326WNS,TLS950326WN3,rfc_digito_verificador
+patron,204,rfc,DFM9501177Z3,DFM9501177Z1,rfc_digito_verificador
+patron,205,rfc,AAH0106140BS,AAH0106140B0,rfc_digito_verificador
+patron,206,rfc,MMR061118QTS,MMR061118QT1,rfc_digito_verificador
+patron,207,rfc,PER910722AEW,PER910722AE7,rfc_digito_verificador
+patron,208,rfc,DIS060321VC0,DIS060321VC6,rfc_digito_verificador
+patron,209,rfc,CHP140711VJQ,CHP140711VJ0,rfc_digito_verificador
+patron,210,rfc,PEM241026BFB,PEM241026BFA,rfc_digito_verificador
+patron,211,rfc,PET070624AUL,PET070624AU6,rfc_digito_verificador
+patron,212,estado,Estado de México,México,estado_nombre_inegi
+patron,212,rfc,OHA770803QYS,OHA770803QYA,rfc_digito_verificador
+patron,213,rfc,DFH880108QEY,DFH880108QEA,rfc_digito_verificador
+patron,214,rfc,IAG170911YVX,IAG170911YV1,rfc_digito_verificador
+patron,215,rfc,MCT1403067C3,MCT1403067C4,rfc_digito_verificador
+patron,216,rfc,TLF9909032WT,TLF9909032W5,rfc_digito_verificador
+patron,217,rfc,SIM9602181GY,SIM9602181G3,rfc_digito_verificador
+patron,218,rfc,CGU110904VKM,CGU110904VK8,rfc_digito_verificador
+patron,219,rfc,SEO141117XMF,SEO141117XM8,rfc_digito_verificador
+patron,220,rfc,AAP940125U9J,AAP940125U91,rfc_digito_verificador
+patron,221,rfc,TLY180801YH0,TLY180801YH8,rfc_digito_verificador
+patron,222,rfc,IAG930616E1S,IAG930616E17,rfc_digito_verificador
+patron,223,rfc,CSI100909PJ9,CSI100909PJ3,rfc_digito_verificador
+patron,224,rfc,PEC781219P6H,PEC781219P69,rfc_digito_verificador
+patron,225,rfc,MAP820703Z8U,MAP820703Z85,rfc_digito_verificador
+patron,226,rfc,CGR190806DAW,CGR190806DA5,rfc_digito_verificador
+patron,227,rfc,AAP220527QCG,AAP220527QCA,rfc_digito_verificador
+patron,228,rfc,SPI220725GVZ,SPI220725GV5,rfc_digito_verificador
+patron,229,estado,Estado de México,México,estado_nombre_inegi
+patron,229,rfc,SIH170512XQQ,SIH170512XQ2,rfc_digito_verificador
+patron,230,codigo_postal,31350,32000,cp_de_otro_municipio
+patron,230,rfc,ATS00081470D,ATS000814709,rfc_digito_verificador
+patron,231,rfc,ARC130711H3T,ARC130711H37,rfc_digito_verificador
+patron,232,rfc,MCD0901258RQ,MCD0901258R4,rfc_digito_verificador
+patron,233,rfc,MMH220715XPJ,MMH220715XP7,rfc_digito_verificador
+patron,234,rfc,SPC1411287WY,SPC1411287W1,rfc_digito_verificador
+patron,235,rfc,AAP770625GZK,AAP770625GZ0,rfc_digito_verificador
+patron,236,rfc,TCR8911043W8,TCR8911043W6,rfc_digito_verificador
+patron,237,rfc,LDC890521AT4,LDC890521AT2,rfc_digito_verificador
+patron,238,rfc,MAS010317LQY,MAS010317LQA,rfc_digito_verificador
+patron,239,rfc,CEG871201D17,CEG871201D12,rfc_digito_verificador
+patron,240,rfc,SII241226NNV,SII241226NN5,rfc_digito_verificador
+patron,242,rfc,SEV940223HP1,SEV940223HP9,rfc_digito_verificador
+patron,243,rfc,CEB140709U17,CEB140709U18,rfc_digito_verificador
+patron,244,rfc,AAN9708250VK,AAN9708250V1,rfc_digito_verificador
+patron,245,rfc,SPI110105U8V,SPI110105U85,rfc_digito_verificador
+patron,246,rfc,ICO7906184M0,ICO7906184MA,rfc_digito_verificador
+patron,247,rfc,ABF221012LAG,ABF221012LA3,rfc_digito_verificador
+patron,248,rfc,IPD020703N9B,IPD020703N96,rfc_digito_verificador
+patron,249,rfc,MPC150323U0J,MPC150323U09,rfc_digito_verificador
+patron,250,rfc,OHC9808184ZP,OHC9808184Z6,rfc_digito_verificador
+patron,251,rfc,PQQ060107VKB,PQQ060107VK6,rfc_digito_verificador
+patron,253,rfc,DIB181112PC4,DIB181112PC9,rfc_digito_verificador
+patron,254,estado,Estado de México,México,estado_nombre_inegi
+patron,254,rfc,AAC230305P7J,AAC230305P79,rfc_digito_verificador
+patron,255,rfc,AAR9612152EV,AAR9612152E1,rfc_digito_verificador
+patron,256,rfc,ASS750321C1M,ASS750321C13,rfc_digito_verificador
+patron,257,rfc,TCS030903HN9,TCS030903HN2,rfc_digito_verificador
+patron,258,rfc,TSS930416WA9,TSS930416WA0,rfc_digito_verificador
+patron,259,rfc,ANS110110K70,ANS110110K78,rfc_digito_verificador
+patron,260,rfc,APD901013SGV,APD901013SG2,rfc_digito_verificador
+patron,261,rfc,DIN1303176LQ,DIN1303176L1,rfc_digito_verificador
+patron,262,rfc,ABS0802238FN,ABS0802238F2,rfc_digito_verificador
+patron,263,rfc,PQS800206ZFP,PQS800206ZF2,rfc_digito_verificador
+patron,264,rfc,TLN8003286S9,TLN8003286S8,rfc_digito_verificador
+patron,265,rfc,SIO1609131X4,SIO1609131X9,rfc_digito_verificador
+patron,266,rfc,CHP890904AUJ,CHP890904AU8,rfc_digito_verificador
+patron,267,estado,Estado de México,México,estado_nombre_inegi
+patron,267,rfc,CEO171102DJ6,CEO171102DJ7,rfc_digito_verificador
+patron,268,rfc,MMG940421HQY,MMG940421HQ5,rfc_digito_verificador
+patron,269,rfc,SIS1903100FG,SIS1903100F1,rfc_digito_verificador
+patron,270,rfc,OHY780525D20,OHY780525D23,rfc_digito_verificador
+patron,271,rfc,PEG9202026QQ,PEG9202026Q2,rfc_digito_verificador
+patron,272,rfc,AIS210410UTU,AIS210410UT1,rfc_digito_verificador
+patron,273,rfc,SEP1707153KT,SEP1707153K6,rfc_digito_verificador
+patron,274,rfc,MMC830711HLH,MMC830711HL6,rfc_digito_verificador
+patron,275,rfc,DFA990814P71,DFA990814P75,rfc_digito_verificador
+patron,276,rfc,SPC060418ZF2,SPC060418ZF3,rfc_digito_verificador
+patron,277,rfc,DIH0101132S7,DIH0101132S0,rfc_digito_verificador
+patron,278,rfc,SIL180319ANS,SIL180319AN7,rfc_digito_verificador
+patron,279,rfc,TSQ911104W01,TSQ911104W03,rfc_digito_verificador
+patron,280,rfc,SPI891218Q4P,SPI891218Q40,rfc_digito_verificador
+patron,281,rfc,TSC751019N1M,TSC751019N15,rfc_digito_verificador
+patron,282,rfc,ABY100321CH8,ABY100321CH5,rfc_digito_verificador
+patron,283,rfc,SET780106TUK,SET780106TU3,rfc_digito_verificador
+patron,284,rfc,OHZ780527SBJ,OHZ780527SB7,rfc_digito_verificador
+patron,285,rfc,CMC970213KHD,CMC970213KH7,rfc_digito_verificador
+patron,286,rfc,CEO8210285UQ,CEO8210285U0,rfc_digito_verificador
+patron,287,rfc,DFG960412098,DFG960412099,rfc_digito_verificador
+patron,288,rfc,DIS1705165SH,DIS1705165S9,rfc_digito_verificador
+patron,289,rfc,SPI930920TRD,SPI930920TR7,rfc_digito_verificador
+patron,290,rfc,PQH911005ZGG,PQH911005ZG2,rfc_digito_verificador
+patron,291,rfc,MMH98061106Z,MMH980611065,rfc_digito_verificador
+patron,292,rfc,TSM860511LTT,TSM860511LTA,rfc_digito_verificador
+patron,294,codigo_postal,66058,64997,cp_de_otro_municipio
+patron,294,rfc,MAX9503113RG,MAX9503113R0,rfc_digito_verificador
+patron,295,rfc,MMR930827KMY,MMR930827KM0,rfc_digito_verificador
+patron,296,rfc,SPA830510NVE,SPA830510NV6,rfc_digito_verificador
+patron,297,rfc,IRE920709D73,IRE920709D72,rfc_digito_verificador
+patron,298,rfc,CIM130924UVR,CIM130924UV7,rfc_digito_verificador
+patron,299,rfc,DFM04091045Q,DFM040910459,rfc_digito_verificador
+patron,300,rfc,CCE22031894U,CCE220318942,rfc_digito_verificador
+patron,301,rfc,SIP780701H4M,SIP780701H4A,rfc_digito_verificador
+patron,302,rfc,AAA041119FJ4,AAA041119FJA,rfc_digito_verificador
+patron,303,rfc,AAR1810184UY,AAR1810184U6,rfc_digito_verificador
+patron,304,rfc,SPH790721DBW,SPH790721DB3,rfc_digito_verificador
+patron,305,rfc,CTO2302285AP,CTO2302285A6,rfc_digito_verificador
+patron,306,rfc,OHV210718AK5,OHV210718AK0,rfc_digito_verificador
+patron,307,rfc,PQZ7808215W3,PQZ7808215W7,rfc_digito_verificador
+patron,308,rfc,MMO091219X43,MMO091219X46,rfc_digito_verificador
+patron,309,rfc,OHP190521RFL,OHP190521RF7,rfc_digito_verificador
+patron,310,codigo_postal,08610,03940,cp_de_otro_municipio
+patron,310,rfc,SIM900926RPM,SIM900926RPA,rfc_digito_verificador
+patron,311,rfc,CEP7605203TJ,CEP7605203T6,rfc_digito_verificador
+patron,312,rfc,PEB0202193LW,PEB0202193L0,rfc_digito_verificador
+patron,313,rfc,MPC790417R19,MPC790417R11,rfc_digito_verificador
+patron,314,rfc,SPS070209XXL,SPS070209XX4,rfc_digito_verificador
+patron,315,rfc,CES811221R4V,CES811221R42,rfc_digito_verificador
+patron,316,codigo_postal,79082,78827,cp_de_otro_municipio
+patron,316,rfc,IMC780128CPB,IMC780128CP9,rfc_digito_verificador
+patron,317,rfc,IMG081222SNX,IMG081222SN9,rfc_digito_verificador
+patron,318,rfc,OHZ7802192YN,OHZ7802192Y0,rfc_digito_verificador
+patron,319,rfc,TSA081112NQG,TSA081112NQ1,rfc_digito_verificador
+patron,320,estado,Estado de México,México,estado_nombre_inegi
+patron,320,rfc,AIQ881020B5Y,AIQ881020B50,rfc_digito_verificador
+patron,321,rfc,SIF230605SJK,SIF230605SJ8,rfc_digito_verificador
+patron,322,rfc,MMY230125BHS,MMY230125BH3,rfc_digito_verificador
+patron,323,rfc,SPI1206197YD,SPI1206197Y8,rfc_digito_verificador
+patron,324,rfc,AAY080926SDE,AAY080926SD5,rfc_digito_verificador
+patron,325,rfc,CHP750404EQK,CHP750404EQ9,rfc_digito_verificador
+patron,326,rfc,MPC210613QM7,MPC210613QM9,rfc_digito_verificador
+patron,327,rfc,DIO111207XGM,DIO111207XG4,rfc_digito_verificador
+patron,328,rfc,MCH101025H6M,MCH101025H6A,rfc_digito_verificador
+patron,329,rfc,CIN7903051YJ,CIN7903051YA,rfc_digito_verificador
+patron,330,rfc,CEA920520L67,CEA920520L69,rfc_digito_verificador
+patron,331,rfc,PEU1807131DW,PEU1807131D1,rfc_digito_verificador
+patron,332,rfc,AAM17092237L,AAM170922379,rfc_digito_verificador
+patron,333,rfc,LDT830402CAA,LDT830402CA4,rfc_digito_verificador
+patron,334,rfc,SPS960925VRW,SPS960925VR1,rfc_digito_verificador
+patron,335,rfc,CCU931218PNU,CCU931218PN1,rfc_digito_verificador
+patron,336,rfc,DIB950619XJP,DIB950619XJ4,rfc_digito_verificador
+patron,337,rfc,MPC780409VKN,MPC780409VK0,rfc_digito_verificador
+patron,338,rfc,ICO080424ZF3,ICO080424ZF0,rfc_digito_verificador
+patron,339,rfc,TSC070815V9Q,TSC070815V96,rfc_digito_verificador
+patron,340,rfc,SPA011025T24,SPA011025T2A,rfc_digito_verificador
+patron,341,rfc,SPI1506200DF,SPI1506200D3,rfc_digito_verificador
+patron,342,rfc,AMS100315WYE,AMS100315WYA,rfc_digito_verificador
+patron,343,rfc,LDA810128WC6,LDA810128WC5,rfc_digito_verificador
+patron,344,rfc,CHP160301PCN,CHP160301PC1,rfc_digito_verificador
+patron,345,rfc,SEN1203235J5,SEN1203235J0,rfc_digito_verificador
+patron,346,rfc,MAC17110292G,MAC171102928,rfc_digito_verificador
+patron,347,rfc,IIM221215MHR,IIM221215MH5,rfc_digito_verificador
+patron,348,rfc,IHU121126LSN,IHU121126LSA,rfc_digito_verificador
+patron,349,rfc,CIQ090925DH7,CIQ090925DH9,rfc_digito_verificador
+patron,350,rfc,DIR8601275FM,DIR8601275F7,rfc_digito_verificador
+patron,351,rfc,SIX0410105H0,SIX0410105H3,rfc_digito_verificador
+patron,352,rfc,IMC0712153U0,IMC0712153U2,rfc_digito_verificador
+patron,353,rfc,PES750924XBK,PES750924XB7,rfc_digito_verificador
+patron,354,rfc,SEG940203TAZ,SEG940203TA7,rfc_digito_verificador
+patron,355,rfc,AHS8710105Q2,AHS8710105Q0,rfc_digito_verificador
+patron,356,estado,Estado de México,México,estado_nombre_inegi
+patron,356,rfc,DFA181024UZ5,DFA181024UZ4,rfc_digito_verificador
+patron,357,rfc,MMT081113U32,MMT081113U35,rfc_digito_verificador
+patron,358,rfc,DFF790718R99,DFF790718R98,rfc_digito_verificador
+patron,359,rfc,IAG940912FH5,IAG940912FH6,rfc_digito_verificador
+patron,360,rfc,AXS240819154,AXS240819152,rfc_digito_verificador
+patron,361,rfc,AYS760424088,AYS76042408A,rfc_digito_verificador
+patron,362,estado,Estado de México,México,estado_nombre_inegi
+patron,362,rfc,PEN010112BSS,PEN010112BS3,rfc_digito_verificador
+patron,363,rfc,ACS130619993,ACS13061999A,rfc_digito_verificador
+patron,364,rfc,PQM091220DT4,PQM091220DT8,rfc_digito_verificador
+patron,365,rfc,CDM0106281EU,CDM0106281E6,rfc_digito_verificador
+patron,366,rfc,CSO1809098S3,CSO1809098S2,rfc_digito_verificador
+patron,367,rfc,MMX0505202A4,MMX0505202A8,rfc_digito_verificador
+patron,368,rfc,DIN0910131HN,DIN0910131H1,rfc_digito_verificador
+patron,369,rfc,IFE750715C0Z,IFE750715C02,rfc_digito_verificador
+patron,370,rfc,TSR151013HFZ,TSR151013HF1,rfc_digito_verificador
+patron,371,rfc,TCP990724RTE,TCP990724RT8,rfc_digito_verificador
+patron,372,rfc,AAL01112015H,AAL011120153,rfc_digito_verificador
+patron,373,rfc,CLH910618AYW,CLH910618AYA,rfc_digito_verificador
+patron,374,rfc,PEM0608212NG,PEM0608212N2,rfc_digito_verificador
+patron,375,rfc,PQC780123R86,PQC780123R89,rfc_digito_verificador
+patron,376,rfc,MPC770726GGF,MPC770726GG4,rfc_digito_verificador
+patron,377,rfc,ISM83052565D,ISM83052565A,rfc_digito_verificador
+patron,378,rfc,SPI161206E28,SPI161206E20,rfc_digito_verificador
+patron,379,rfc,ART070321JBU,ART070321JBA,rfc_digito_verificador
+patron,380,rfc,IMR120818MHM,IMR120818MH1,rfc_digito_verificador
+patron,381,rfc,AFS2403206M5,AFS2403206M3,rfc_digito_verificador
+patron,382,rfc,TLR02111659N,TLR021116599,rfc_digito_verificador
+patron,383,rfc,MPC16042280B,MPC160422802,rfc_digito_verificador
+patron,384,rfc,LDS150117VXR,LDS150117VX1,rfc_digito_verificador
+patron,385,rfc,ARR030202ACA,ARR030202AC0,rfc_digito_verificador
+patron,386,estado,Estado de México,México,estado_nombre_inegi
+patron,386,rfc,COA971101YNR,COA971101YN4,rfc_digito_verificador
+patron,387,rfc,SIC941009V6C,SIC941009V68,rfc_digito_verificador
+patron,388,rfc,LDO200724KG3,LDO200724KG5,rfc_digito_verificador
+patron,389,rfc,MAP7805178ND,MAP7805178N0,rfc_digito_verificador
+patron,390,rfc,OHN100410QVP,OHN100410QV5,rfc_digito_verificador
+patron,391,codigo_postal,63752,63739,cp_inexistente
+patron,391,rfc,OHN150812G5G,OHN150812G59,rfc_digito_verificador
+patron,392,rfc,IMG211207QW9,IMG211207QW1,rfc_digito_verificador
+patron,393,estado,Estado de México,México,estado_nombre_inegi
+patron,393,rfc,DIG081116XAR,DIG081116XA9,rfc_digito_verificador
+patron,395,rfc,SEG140213CHA,SEG140213CH4,rfc_digito_verificador
+patron,396,rfc,MPC860625CLE,MPC860625CL4,rfc_digito_verificador
+patron,397,rfc,MAG1102206NC,MAG1102206N4,rfc_digito_verificador
+patron,398,rfc,CDM081026Q6W,CDM081026Q62,rfc_digito_verificador
+patron,399,rfc,DIG910527JA7,DIG910527JA3,rfc_digito_verificador
+patron,400,rfc,PQF0704268RM,PQF0704268R7,rfc_digito_verificador
+patron,401,rfc,TCO2310189A7,TCO2310189A8,rfc_digito_verificador
+patron,402,rfc,CEZ240407B15,CEZ240407B10,rfc_digito_verificador
+patron,403,rfc,LDP221021K1W,LDP221021K11,rfc_digito_verificador
+patron,405,rfc,PEO0608029FG,PEO0608029F6,rfc_digito_verificador
+patron,406,rfc,IVM761208FEN,IVM761208FE3,rfc_digito_verificador
+patron,407,rfc,TLS0401287VE,TLS0401287V2,rfc_digito_verificador
+patron,408,rfc,CEM160508S3U,CEM160508S3A,rfc_digito_verificador
+patron,409,rfc,PET980226KDX,PET980226KD5,rfc_digito_verificador
+patron,410,rfc,CRE860422RP5,CRE860422RP4,rfc_digito_verificador
+patron,411,rfc,PEH870303E2Z,PEH870303E2A,rfc_digito_verificador
+patron,412,rfc,IAG87091449R,IAG87091449A,rfc_digito_verificador
+patron,413,rfc,MCS200212FS4,MCS200212FS7,rfc_digito_verificador
+patron,414,rfc,SPV200208DM5,SPV200208DM4,rfc_digito_verificador
+patron,415,rfc,SPI850617ZFW,SPI850617ZF3,rfc_digito_verificador
+patron,416,rfc,MPC8806249DW,MPC8806249D6,rfc_digito_verificador
+patron,417,estado,Estado de México,México,estado_nombre_inegi
+patron,417,rfc,MAX030910F26,MAX030910F24,rfc_digito_verificador
+patron,418,rfc,MAF871124YBR,MAF871124YBA,rfc_digito_verificador
+patron,419,rfc,SPV080826ZAC,SPV080826ZA7,rfc_digito_verificador
+patron,420,rfc,ARN1406049X9,ARN1406049X4,rfc_digito_verificador
+patron,421,rfc,CPD920726BAU,CPD920726BA9,rfc_digito_verificador
+patron,422,rfc,SIR890402BE5,SIR890402BE7,rfc_digito_verificador
+patron,423,rfc,MAH020928CBH,MAH020928CB4,rfc_digito_verificador
+patron,424,rfc,MCM790501T3Z,MCM790501T32,rfc_digito_verificador
+patron,425,rfc,SPI0104156PY,SPI0104156P8,rfc_digito_verificador
+patron,426,rfc,CEQ830316DAH,CEQ830316DA3,rfc_digito_verificador
+patron,427,rfc,IMS101024TSK,IMS101024TS0,rfc_digito_verificador
+patron,428,rfc,TCV751221623,TCV751221621,rfc_digito_verificador
+patron,429,estado,Estado de México,México,estado_nombre_inegi
+patron,430,rfc,CEP831207DVY,CEP831207DV2,rfc_digito_verificador
+patron,431,rfc,MCX2006042RE,MCX2006042R4,rfc_digito_verificador
+patron,432,rfc,MPC121025HDU,MPC121025HD8,rfc_digito_verificador
+patron,433,rfc,MMT130526JJH,MMT130526JJ6,rfc_digito_verificador
+patron,434,rfc,IAG800621F62,IAG800621F69,rfc_digito_verificador
+patron,435,rfc,IBI0208189T4,IBI0208189T2,rfc_digito_verificador
+patron,436,rfc,OHS780328ZAB,OHS780328ZA0,rfc_digito_verificador
+patron,437,rfc,DIP210118W60,DIP210118W61,rfc_digito_verificador
+patron,438,rfc,CHI090312H1K,CHI090312H17,rfc_digito_verificador
+patron,439,rfc,MAC230614RBA,MAC230614RB8,rfc_digito_verificador
+patron,440,rfc,OHP840122JSL,OHP840122JS3,rfc_digito_verificador
+patron,441,rfc,IMD160719WW4,IMD160719WW1,rfc_digito_verificador
+patron,442,rfc,SPV070314NJM,SPV070314NJ2,rfc_digito_verificador
+patron,443,codigo_postal,31150,32000,cp_de_otro_municipio
+patron,443,rfc,AAT200510FVY,AAT200510FV4,rfc_digito_verificador
+patron,444,rfc,DFZ1410217JL,DFZ1410217J4,rfc_digito_verificador
+patron,445,rfc,IPA2304101NG,IPA2304101N7,rfc_digito_verificador
+patron,446,rfc,LDI031128BDR,LDI031128BD5,rfc_digito_verificador
+patron,447,rfc,PEI020826L8Q,PEI020826L85,rfc_digito_verificador
+patron,448,rfc,TCN0609123F4,TCN0609123F7,rfc_digito_verificador
+patron,449,rfc,MCP920909PHM,MCP920909PH5,rfc_digito_verificador
+patron,450,rfc,SPI220713W9Y,SPI220713W92,rfc_digito_verificador
+patron,451,rfc,MCY130625RTF,MCY130625RT4,rfc_digito_verificador
+patron,452,rfc,ABC9612231P6,ABC9612231P0,rfc_digito_verificador
+patron,453,rfc,IAG210813SB1,IAG210813SBA,rfc_digito_verificador
+patron,454,rfc,MMC1112134HZ,MMC1112134H4,rfc_digito_verificador
+patron,455,rfc,CHP101125WAC,CHP101125WA0,rfc_digito_verificador
+patron,456,rfc,MCA24021031L,MCA240210311,rfc_digito_verificador
+patron,457,rfc,CVM820109Q3A,CVM820109Q35,rfc_digito_verificador
+patron,458,rfc,LDH7510222SK,LDH7510222S5,rfc_digito_verificador
+patron,459,rfc,DIM230324SJC,DIM230324SJA,rfc_digito_verificador
+patron,460,rfc,ABI100720NY0,ABI100720NY9,rfc_digito_verificador
+patron,461,rfc,MMC020508WSC,MMC020508WS0,rfc_digito_verificador
+patron,462,rfc,LDS060119E8D,LDS060119E81,rfc_digito_verificador
+patron,464,rfc,MMV020622FUD,MMV020622FU1,rfc_digito_verificador
+patron,465,rfc,DFL130515BYU,DFL130515BY7,rfc_digito_verificador
+patron,466,rfc,ITO9303104QJ,ITO9303104Q3,rfc_digito_verificador
+patron,467,rfc,MAG130618668,MAG130618664,rfc_digito_verificador
+patron,468,rfc,DIS120622F1F,DIS120622F13,rfc_digito_verificador
+patron,469,rfc,SIF070215GPN,SIF070215GP5,rfc_digito_verificador
+patron,471,rfc,CSF791209FUT,CSF791209FU6,rfc_digito_verificador
+patron,472,rfc,AAV190514FF9,AAV190514FF5,rfc_digito_verificador
+patron,473,rfc,DFC061122V12,DFC061122V11,rfc_digito_verificador
+patron,476,estado,Estado de México,México,estado_nombre_inegi
+patron,476,rfc,DIP151204929,DIP151204920,rfc_digito_verificador
+patron,477,rfc,IPA150421ER9,IPA150421ER8,rfc_digito_verificador
+patron,478,codigo_postal,63733,63732,cp_inexistente
+patron,478,rfc,TCS1308014A1,TCS1308014A6,rfc_digito_verificador
+patron,479,rfc,SPS1011115EC,SPS1011115E6,rfc_digito_verificador
+patron,480,rfc,IAG991204PQX,IAG991204PQ0,rfc_digito_verificador
+patron,481,rfc,CVM230821P17,CVM230821P15,rfc_digito_verificador
+patron,484,rfc,MAS8308186EY,MAS8308186E3,rfc_digito_verificador
+patron,485,rfc,TLG021215BR4,TLG021215BR5,rfc_digito_verificador
+patron,486,rfc,ARV791022QNX,ARV791022QN2,rfc_digito_verificador
+patron,487,rfc,CHP01102416W,CHP011024165,rfc_digito_verificador
+patron,488,estado,Estado de México,México,estado_nombre_inegi
+patron,488,rfc,CES09052756X,CES090527567,rfc_digito_verificador
+patron,489,rfc,CHP750928PZ0,CHP750928PZ9,rfc_digito_verificador
+patron,490,rfc,IFE9503034VS,IFE9503034V3,rfc_digito_verificador
+patron,491,rfc,SII000713NHT,SII000713NH6,rfc_digito_verificador
+patron,492,rfc,MPC1505065SJ,MPC1505065S4,rfc_digito_verificador
+patron,493,estado,Estado de México,México,estado_nombre_inegi
+patron,493,rfc,LDP101017DRS,LDP101017DR7,rfc_digito_verificador
+patron,494,rfc,TCC980909WY6,TCC980909WYA,rfc_digito_verificador
+patron,495,rfc,TSO891118SMN,TSO891118SM3,rfc_digito_verificador
+patron,496,rfc,CHP210503AYD,CHP210503AY3,rfc_digito_verificador
+patron,497,rfc,TCP8109203MX,TCP8109203M0,rfc_digito_verificador
+patron,498,estado,Estado de México,México,estado_nombre_inegi
+patron,498,rfc,DIR960123U67,DIR960123U69,rfc_digito_verificador
+patron,499,codigo_postal,32882,32737,cp_de_otro_municipio
+registro_patronal,183,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,184,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,197,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,338,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,369,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,370,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,374,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,375,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,390,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,391,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,450,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,451,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,475,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,476,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,494,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,500,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,501,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,503,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,527,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,635,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,704,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,705,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,706,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,707,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,708,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,709,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,710,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,711,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,712,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,713,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,714,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,720,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,721,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,722,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,723,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,738,(fila),cargada,apartada,"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)"
+registro_patronal,739,(fila),cargada,apartada,"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)"
+registro_patronal,740,(fila),cargada,apartada,"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)"
+registro_patronal,741,(fila),cargada,apartada,"registro de modalidad 40 en un patrón del grupo «educativa», que solo admite 32, 17, 36, 38, 42 (datos/fuentes/complementos/registro_grupo.csv)"
+registro_patronal,746,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,747,fraccion,11,011,fraccion_tres_digitos
+registro_patronal,748,fraccion,11,011,fraccion_tres_digitos
+patron,502,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,503,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,504,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,505,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,506,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,507,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,508,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,509,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,510,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,511,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,512,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,513,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,514,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,515,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,516,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,517,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,518,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,519,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,520,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,521,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,522,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,523,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+patron,524,(fila),cargada,apartada,patrón sin registro patronal: no puede tener afiliaciones hasta que se le dé de alta uno (requiere el catálogo de subdelegaciones)
+afiliacion,9972,registro_patronal_id,741,695,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9973,registro_patronal_id,738,701,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9974,registro_patronal_id,741,695,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9975,registro_patronal_id,739,702,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9976,registro_patronal_id,738,701,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9977,registro_patronal_id,741,695,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9978,registro_patronal_id,739,669,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el primero del IMSS
+afiliacion,9979,registro_patronal_id,741,695,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9980,registro_patronal_id,738,701,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9981,registro_patronal_id,739,669,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el primero del IMSS
+afiliacion,9982,registro_patronal_id,740,692,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9983,registro_patronal_id,741,695,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,9984,registro_patronal_id,740,669,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el primero del IMSS
+afiliacion,9985,registro_patronal_id,740,675,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9986,registro_patronal_id,740,669,modalidad_en_registro_imss: la 40 va en un registro del IMSS; se usa el primero del IMSS
+afiliacion,9987,registro_patronal_id,452,690,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9988,registro_patronal_id,385,703,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9989,registro_patronal_id,544,700,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9990,registro_patronal_id,252,692,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9992,registro_patronal_id,263,685,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9993,registro_patronal_id,147,685,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9994,registro_patronal_id,557,671,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9995,registro_patronal_id,604,701,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9996,registro_patronal_id,259,696,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9997,registro_patronal_id,393,683,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9998,registro_patronal_id,580,673,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9999,registro_patronal_id,269,669,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el primero del IMSS
+afiliacion,10000,registro_patronal_id,527,702,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el de la misma subdelegación
+afiliacion,10001,registro_patronal_id,148,696,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,10002,registro_patronal_id,133,685,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,10004,registro_patronal_id,406,694,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,10005,registro_patronal_id,255,674,modalidad_en_registro_imss: la PE va en un registro del IMSS; se usa el que la persona ya tiene
+afiliacion,9755,fecha_baja,,2026-11-10,registro_no_vigente: el registro E1834554142 está suspendido; baja en su último movimiento
+afiliacion,9756,fecha_baja,,2026-11-10,registro_no_vigente: el registro E1834554142 está suspendido; baja en su último movimiento
+afiliacion,9763,fecha_baja,,2026-11-10,registro_no_vigente: el registro E1834554142 está suspendido; baja en su último movimiento
+afiliacion,9828,fecha_baja,,2024-09-28,registro_no_vigente: el registro E8782233355 está baja; baja en su último movimiento
+afiliacion,9841,fecha_baja,,2024-09-28,registro_no_vigente: el registro E8782233355 está baja; baja en su último movimiento
+afiliacion,9941,fecha_baja,,2023-12-01,registro_no_vigente: el registro E8789834445 está baja; baja en su último movimiento
+afiliacion,9945,fecha_baja,,2023-12-02,registro_no_vigente: el registro E8789834445 está baja; baja en su último movimiento
+afiliacion,9949,fecha_baja,,2023-12-01,registro_no_vigente: el registro E8789834445 está baja; baja en su último movimiento
+afiliacion,9972,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9973,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,9974,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,9975,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9976,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,9977,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,9978,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9979,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9980,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9981,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,9982,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9983,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9984,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,9985,(fila),cargada,apartada,continuación voluntaria al mismo tiempo que un empleo del régimen obligatorio o una pensión
+afiliacion,9986,(fila),cargada,apartada,continuación voluntaria sin una baja del régimen obligatorio con 52 semanas en los 5 años previos (LSS art. 218)
+afiliacion,2185,fecha_baja,,2022-09-23,facultativo_exclusivo: termina cuando empieza la afiliación 9921 (modalidad 43)
+afiliacion,1557,fecha_baja,,2021-07-06,facultativo_exclusivo: termina cuando empieza la afiliación 9872 (modalidad 36)
+afiliacion,250,fecha_baja,,2024-05-06,facultativo_exclusivo: termina cuando empieza la afiliación 9728 (modalidad 13)
+afiliacion,1151,fecha_baja,,2026-11-19,facultativo_exclusivo: termina cuando empieza la afiliación 9767 (modalidad 14)
+afiliacion,3361,fecha_baja,,2026-09-24,facultativo_exclusivo: termina cuando empieza la afiliación 9958 (modalidad 38)
+afiliacion,6636,fecha_baja,,2026-11-01,facultativo_exclusivo: termina cuando empieza la afiliación 9772 (modalidad 14)
+afiliacion,5737,fecha_baja,,2026-01-22,facultativo_exclusivo: termina cuando empieza la afiliación 9957 (modalidad 38)
+afiliacion,8167,fecha_baja,,2026-11-26,facultativo_exclusivo: termina cuando empieza la afiliación 9740 (modalidad 13)
+afiliacion,6363,fecha_baja,,2026-11-21,facultativo_exclusivo: termina cuando empieza la afiliación 9799 (modalidad 17)
+afiliacion,9987,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9988,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9989,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9990,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9992,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9993,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9994,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9995,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9996,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9997,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,9998,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,10001,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,10002,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,10004,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+afiliacion,10005,(fila),cargada,apartada,pensión duplicada: la persona ya tenía una pensión vigente en ese registro del IMSS
+puesto,Jornalero agrícola|13|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 13, como se usa en afiliacion"
+puesto,Operador de maquinaria agrícola|13|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 13, como se usa en afiliacion"
+puesto,Supervisor de cultivo|13|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 13, como se usa en afiliacion"
+puesto,Trabajador de campo|13|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 13, como se usa en afiliacion"
+puesto,Cablero de zafra|14|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 14, como se usa en afiliacion"
+puesto,Cortador de caña|14|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 14, como se usa en afiliacion"
+puesto,Jornalero cañero|14|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 14, como se usa en afiliacion"
+puesto,Operador de cosechadora|14|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 14, como se usa en afiliacion"
+puesto,Auxiliar administrativo|17|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 17, como se usa en afiliacion"
+puesto,Enfermero general|17|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 17, como se usa en afiliacion"
+puesto,Médico general|17|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 17, como se usa en afiliacion"
+puesto,Técnico laboratorista|17|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 17, como se usa en afiliacion"
+puesto,Cultivador de caña de azúcar|30|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 30, como se usa en afiliacion"
+puesto,Parcelario de caña|30|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 30, como se usa en afiliacion"
+puesto,Productor cañero|30|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 30, como se usa en afiliacion"
+puesto,Comerciante independiente|35|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 35, como se usa en afiliacion"
+puesto,Prestador de servicios|35|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 35, como se usa en afiliacion"
+puesto,Propietario de taller|35|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 35, como se usa en afiliacion"
+puesto,Auxiliar administrativo|36|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 36, como se usa en afiliacion"
+puesto,Inspector municipal|36|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 36, como se usa en afiliacion"
+puesto,Promotor comunitario|36|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 36, como se usa en afiliacion"
+puesto,Técnico operativo|36|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 36, como se usa en afiliacion"
+puesto,Analista administrativo|42|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 42, como se usa en afiliacion"
+puesto,Coordinador operativo|42|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 42, como se usa en afiliacion"
+puesto,Especialista técnico|42|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 42, como se usa en afiliacion"
+puesto,Jefe de departamento|42|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 42, como se usa en afiliacion"
+puesto,Comunero|43|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 43, como se usa en afiliacion"
+puesto,Ejidatario|43|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 43, como se usa en afiliacion"
+puesto,Pequeño propietario agrícola|43|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 43, como se usa en afiliacion"
+puesto,Artesano|44|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 44, como se usa en afiliacion"
+puesto,Oficio familiar|44|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 44, como se usa en afiliacion"
+puesto,Trabajador independiente|44|,(fila),,restituida,"puesto_restituido: puesto propio de la modalidad 44, como se usa en afiliacion"
+puesto,Agente de call center||84,(fila),,restituida,"puesto_restituido: de la actividad 84 (fracciones 841, 842)"
+puesto,Analista||,(fila),,restituida,puesto_restituido: general (se usa en 10 divisiones del RACERF)
+puesto,Ayudante general||,(fila),,restituida,puesto_restituido: general (se usa en 10 divisiones del RACERF)
+puesto,Comprador||,(fila),,restituida,puesto_restituido: general (se usa en 10 divisiones del RACERF)
+puesto,Coordinador de logística||7,(fila),,restituida,"puesto_restituido: de la actividad 7 (fracciones 712, 755)"
+puesto,Cortador||231,(fila),,restituida,puesto_restituido: de la actividad 231 (fracciones 231)
+puesto,Despachador||6,(fila),,restituida,"puesto_restituido: de la actividad 6 (fracciones 622, 624, 641, 661)"
+puesto,Despachador||7,(fila),,restituida,"puesto_restituido: de la actividad 7 (fracciones 712, 755)"
+puesto,Ejecutivo de ventas||6,(fila),,restituida,"puesto_restituido: de la actividad 6 (fracciones 622, 624, 641, 661)"
+puesto,Ejecutivo de ventas||831,(fila),,restituida,puesto_restituido: de la actividad 831 (fracciones 831)
+puesto,Empacador||011,(fila),,restituida,puesto_restituido: de la actividad 011 (fracciones 011)
+puesto,Empacador||2,(fila),,restituida,"puesto_restituido: de la actividad 2 (fracciones 201, 231, 261, 280)"
+puesto,Empacador||3,(fila),,restituida,"puesto_restituido: de la actividad 3 (fracciones 301, 312, 351, 359, 361, 381)"
+puesto,Empacador||6,(fila),,restituida,"puesto_restituido: de la actividad 6 (fracciones 622, 624, 641, 661)"
+puesto,Ingeniero de calidad||3,(fila),,restituida,"puesto_restituido: de la actividad 3 (fracciones 301, 312, 351, 359, 361, 381)"
+puesto,Jefe de turno||,(fila),,restituida,puesto_restituido: general (se usa en 10 divisiones del RACERF)
+puesto,Mensajero||,(fila),,restituida,puesto_restituido: general (se usa en 10 divisiones del RACERF)
+puesto,Operador de grúa||110,(fila),,restituida,puesto_restituido: de la actividad 110 (fracciones 110)
+puesto,Operador de grúa||4,(fila),,restituida,"puesto_restituido: de la actividad 4 (fracciones 411, 421)"
+puesto,Operador de grúa||7,(fila),,restituida,"puesto_restituido: de la actividad 7 (fracciones 712, 755)"
+puesto,Operador de planta||110,(fila),,restituida,puesto_restituido: de la actividad 110 (fracciones 110)
+puesto,Operador de planta||500,(fila),,restituida,puesto_restituido: de la actividad 500 (fracciones 500)
+puesto,Operador de transporte||7,(fila),,restituida,"puesto_restituido: de la actividad 7 (fracciones 712, 755)"
+puesto,Repartidor||6,(fila),,restituida,"puesto_restituido: de la actividad 6 (fracciones 622, 624, 641, 661)"
+puesto,Repartidor||7,(fila),,restituida,"puesto_restituido: de la actividad 7 (fracciones 712, 755)"
+puesto,Supervisor||,(fila),,restituida,puesto_restituido: general (se usa en 10 divisiones del RACERF)
+puesto,Técnico de mantenimiento||,(fila),,restituida,puesto_restituido: general (se usa en 8 divisiones del RACERF)
+triage_signo,*,signo,saturacion,saturacion_oxigeno,signo_como_columna: el signo se llama como su columna en signos_vitales (5 filas)
+triage_signo,amarillo|temperatura,(fila),,35.5–35.9,triage_sin_huecos: entre naranja (35.4) y azul (36.0) ningún color cubría el valor; se asigna el color siguiente al más grave de los dos
+triage_gravedad,Grave,gravedad,Grave,grave,clave_en_minusculas
+triage_gravedad,Moderada,gravedad,Moderada,moderada,clave_en_minusculas
+triage_gravedad,Leve,gravedad,Leve,leve,clave_en_minusculas
+obesidad,27–31,grado,,sin_grado,clave_no_vacia: el renglón sin grado es el de E66.9 «sobrepeso y obesidad no especificados»
+obesidad,*,peso,peso,porcentaje,"columna_renombrada: es el porcentaje con que el generador elige cada grado, no un peso corporal"

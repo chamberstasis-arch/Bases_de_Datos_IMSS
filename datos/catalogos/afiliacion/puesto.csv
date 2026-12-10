@@ -1,0 +1,178 @@
+puesto,modalidad,actividad,codigo_sinco,alternativas_sinco,origen
+Abogado,,,2135,,catalogo
+Almacenista,,,3132,,catalogo
+Analista,,,,,afiliacion
+Archivista,,,3131,2144 profesionista en archivonomía/biblioteconomía,catalogo
+Asistente de dirección,,,3115,1211 si realmente dirige/gerencia el área,catalogo
+Auditor,,,2121,,catalogo
+Auxiliar administrativo,,,3115,,catalogo
+Auxiliar contable,,,2512,2121 si ejerce funciones profesionales de contador,catalogo
+Ayudante general,,,,,afiliacion
+Capacitador,,,2715,"2716 instructor de educación física/deporte; grupos 232x/233x para docencia escolar, según nivel",catalogo
+Capturista de datos,,,3113,,catalogo
+Chofer,,,,8341 carga; 8342 pasajeros; 8343 automóvil particular/doméstico; 8344 motocicleta; 8351 maquinaria para construcción/minería; 8352 montacargas/maquinaria para movimiento de mercancías,catalogo
+Comprador,,,,,afiliacion
+Contador,,,2121,,catalogo
+Electricista,,,2642,,catalogo
+Encargado de almacén,,,3132,1511 si es jefe/coordinador de área con funciones de gestión,catalogo
+Gerente de recursos humanos,,,1211,,catalogo
+Gestor de cobranza,,,3122,,catalogo
+Intendente,,,9621,9623 si limpieza/lavado de loza en hotel o restaurante; 2633/2642/2637 según mantenimiento especializado,catalogo
+Jefe de turno,,,,,afiliacion
+Mensajero,,,,,afiliacion
+Programador,,,2271,,catalogo
+Recepcionista,,,3211,3212 si es operador(a) de centro de llamadas,catalogo
+Reclutador,,,2111,3115 para apoyo administrativo; 1511 si coordina/jefatura el área de reclutamiento,catalogo
+Secretaria,,,3111,,catalogo
+Soporte técnico,,,2651,2643 electrónica/telecomunicaciones; 2633 maquinaria industrial,catalogo
+Supervisor,,,,,afiliacion
+Técnico de mantenimiento,,,,,afiliacion
+Velador,,,5313,,catalogo
+Agrónomo,,0,2231,,catalogo
+Avicultor,,0,6123,,catalogo
+Jornalero agrícola,,0,9111,,catalogo
+Operador de maquinaria agrícola,,0,6311,,catalogo
+Ordeñador,,0,6121,"9112/otros grupos de ganadería, según especie y tareas",catalogo
+Pescador,,0,6211,,catalogo
+Empacador,,011,,,afiliacion
+Ingeniero de procesos,,1,2253,,catalogo
+Laboratorista industrial,,1,2621,2222 químico profesional,catalogo
+Operador de maquinaria,,1,8199,6311 agrícola; 8351 construcción/minería; 8352 movimiento de mercancías; código específico de la planta/proceso,catalogo
+Soldador,,1,7212,,catalogo
+Topógrafo,,1,,2622 auxiliar/técnico topógrafo; 2262 ingeniero en topografía,catalogo
+Operador de grúa,,110,,,afiliacion
+Operador de planta,,110,,,afiliacion
+Empacador,,2,,,afiliacion
+Inspector de calidad,,2,8101,2621 técnico industrial/químico; 2813 laboratorio médico; otros códigos según el proceso,catalogo
+Jefe de producción,,2,1614,8101 si supervisa operadores de maquinaria industrial,catalogo
+Montacarguista,,2,8352,,catalogo
+Operador de maquinaria,,2,8199,6311 agrícola; 8351 construcción/minería; 8352 movimiento de mercancías; código específico de la planta/proceso,catalogo
+Operador de producción,,2,8199,"9239 apoyo en industria; 9236 industria de alimentos; 9712 empaque de objetos/mercancías, según tareas",catalogo
+Carnicero,,20,7511,4211 si la tarea principal es venta/atención en mostrador,catalogo
+Panadero,,20,7513,,catalogo
+Costurera,,23,7341,,catalogo
+Cortador,,231,,,afiliacion
+Carpintero,,26,7311,7123 carpintería de obra/construcción,catalogo
+Pintor,,26,,7312 madera; 7135 obra; código industrial/vehicular según proceso,catalogo
+Diseñador gráfico,,28,,2162 dibujante/diseñador artístico profesional; 2543 diseñador gráfico de nivel técnico,catalogo
+Empacador,,3,,,afiliacion
+Ingeniero de calidad,,3,,,afiliacion
+Ingeniero de procesos,,3,2253,,catalogo
+Inspector de calidad,,3,8101,2621 técnico industrial/químico; 2813 laboratorio médico; otros códigos según el proceso,catalogo
+Jefe de producción,,3,1614,8101 si supervisa operadores de maquinaria industrial,catalogo
+Montacarguista,,3,8352,,catalogo
+Operador de maquinaria,,3,8199,6311 agrícola; 8351 construcción/minería; 8352 movimiento de mercancías; código específico de la planta/proceso,catalogo
+Operador de montacargas,,3,8352,,catalogo
+Operador de producción,,3,8199,"9239 apoyo en industria; 9236 industria de alimentos; 9712 empaque de objetos/mercancías, según tareas",catalogo
+Laboratorista industrial,,30,2621,2222 químico profesional,catalogo
+Químico de laboratorio,,30,,2222 químico profesional; 2621 técnico industrial/químico,catalogo
+Fresador,,35,,"7211 tornero/moldeador solo si las tareas corresponden; grupo 812x para operación de maquinaria herramienta, según equipo",catalogo
+Soldador,,35,7212,,catalogo
+Tornero,,35,7211,,catalogo
+Soldador,,36,7212,,catalogo
+Tornero,,36,7211,,catalogo
+Técnico electrónico,,36,2643,2651 redes/equipos/sistemas computacionales,catalogo
+Soldador,,38,7212,,catalogo
+Técnico electrónico,,38,2643,2651 redes/equipos/sistemas computacionales,catalogo
+Albañil,,4,7121,,catalogo
+Arquitecto,,4,2263,,catalogo
+Carpintero,,4,7123,7311 carpinteros/ebanistas en elaboración de productos de madera,catalogo
+Ingeniero civil,,4,2261,,catalogo
+Operador de grúa,,4,,,afiliacion
+Pintor,,4,7135,7312 pintura/barnizado de madera; otros grupos según superficie y proceso,catalogo
+Plomero,,4,7134,,catalogo
+Soldador,,4,7212,,catalogo
+Supervisor de obra,,4,7101,2261 ingeniero civil si realiza funciones profesionales de ingeniería; 2263 arquitecto si ejerce arquitectura,catalogo
+Topógrafo,,4,,2622 auxiliar/técnico topógrafo; 2262 ingeniero en topografía,catalogo
+Ingeniero de procesos,,5,2253,,catalogo
+Instalador de redes,,5,,2651 informática; 2643 telecomunicaciones/electrónica; 2642 instalaciones eléctricas,catalogo
+Técnico electrónico,,5,2643,2651 redes/equipos/sistemas computacionales,catalogo
+Técnico en refrigeración,,5,2637,,catalogo
+Operador de planta,,500,,,afiliacion
+Cajero,,6,3121,,catalogo
+Despachador,,6,,,afiliacion
+Ejecutivo de ventas,,6,,,afiliacion
+Empacador,,6,,,afiliacion
+Estibador,,6,9331,3132 control de almacén y bodega,catalogo
+Gerente de tienda,,6,1411,,catalogo
+Promotor,,6,4231,4221 si actúa como agente/representante de ventas,catalogo
+Repartidor,,6,,,afiliacion
+Vendedor,,6,4211,4221 representante/agente de ventas; 4213 ventas por teléfono,catalogo
+Dependiente de farmacia,,64,4211,2814 si realiza trabajo técnico/auxiliar farmacéutico especializado,catalogo
+Farmacéutico,,64,,"2438 farmacólogo; 2814 técnico/asistente farmacéutico; 4211 dependiente/vendedor, según tareas",catalogo
+Coordinador de logística,,7,,,afiliacion
+Despachador,,7,,,afiliacion
+Estibador,,7,9331,3132 control de almacén y bodega,catalogo
+Mecánico automotriz,,7,2632,,catalogo
+Montacarguista,,7,8352,,catalogo
+Operador de grúa,,7,,,afiliacion
+Operador de transporte,,7,,,afiliacion
+Repartidor,,7,,,afiliacion
+Arquitecto,,83,2263,,catalogo
+Asesor inmobiliario,,83,4223,,catalogo
+Ejecutivo de ventas,,831,,,afiliacion
+Agente de call center,,84,,,afiliacion
+Asesor financiero,,841,4222,2122 asesor/analista profesional en finanzas,catalogo
+Diseñador gráfico,,841,,2162 dibujante/diseñador artístico profesional; 2543 diseñador gráfico de nivel técnico,catalogo
+Instalador de redes,,841,,2651 informática; 2643 telecomunicaciones/electrónica; 2642 instalaciones eléctricas,catalogo
+Instalador de redes,,842,,2651 informática; 2643 telecomunicaciones/electrónica; 2642 instalaciones eléctricas,catalogo
+Jardinero,,842,5241,5242 jardineros en casas particulares,catalogo
+Técnico en refrigeración,,842,2637,,catalogo
+Guardia de seguridad,,845,5313,,catalogo
+Barista,,87,5114,,catalogo
+Botones,,87,9711,,catalogo
+Camarista,,87,9622,,catalogo
+Cocinero,,87,5111,,catalogo
+Hostess,,87,4232,3211 recepcionista si no realiza funciones de hostess/edecán,catalogo
+Lavaplatos,,87,9623,9621 si la limpieza es general en un establecimiento distinto de hotel/restaurante,catalogo
+Mesero,,87,5116,,catalogo
+Recamarista,,87,9622,,catalogo
+Bibliotecario,,921,2144,3131 trabajador en archivo y correspondencia,catalogo
+Docente,,921,,Códigos de grupos 232x/233x/234x según nivel educativo y función,catalogo
+Educadora,,921,2335,,catalogo
+Profesor de educación física,,921,,"2716 instructor en educación física y deporte; grupos 232x/233x para docente escolar, según nivel",catalogo
+Psicólogo,,921,2142,,catalogo
+Trabajador social,,921,2143,,catalogo
+Auxiliar de enfermería,,922,2821,2811 enfermería técnica; 2436 enfermería profesional,catalogo
+Enfermero,,922,,2436 enfermería profesional; 2811 enfermería técnica,catalogo
+Farmacéutico,,922,,"2438 farmacólogo; 2814 técnico/asistente farmacéutico; 4211 dependiente/vendedor, según tareas",catalogo
+Nutriólogo,,922,2433,,catalogo
+Psicólogo,,922,2142,,catalogo
+Químico de laboratorio,,922,,2813 técnico de laboratorio médico; 2222 químico profesional,catalogo
+Trabajador social,,922,2143,,catalogo
+Jornalero agrícola,13,,9111,,afiliacion
+Operador de maquinaria agrícola,13,,6311,,afiliacion
+Supervisor de cultivo,13,,,,afiliacion
+Trabajador de campo,13,,,,afiliacion
+Cablero de zafra,14,,,,afiliacion
+Cortador de caña,14,,,,afiliacion
+Jornalero cañero,14,,,,afiliacion
+Operador de cosechadora,14,,,,afiliacion
+Auxiliar administrativo,17,,3115,,afiliacion
+Enfermero general,17,,,,afiliacion
+Médico general,17,,,,afiliacion
+Técnico laboratorista,17,,,,afiliacion
+Cultivador de caña de azúcar,30,,,,afiliacion
+Parcelario de caña,30,,,,afiliacion
+Productor cañero,30,,,,afiliacion
+Estudiante,32,,,,catalogo
+,33,,,,catalogo
+Comerciante independiente,35,,,,afiliacion
+Prestador de servicios,35,,,,afiliacion
+Propietario de taller,35,,,,afiliacion
+Auxiliar administrativo,36,,3115,,afiliacion
+Inspector municipal,36,,,,afiliacion
+Promotor comunitario,36,,,,afiliacion
+Técnico operativo,36,,,,afiliacion
+,40,,,,catalogo
+Analista administrativo,42,,,,afiliacion
+Coordinador operativo,42,,,,afiliacion
+Especialista técnico,42,,,,afiliacion
+Jefe de departamento,42,,,,afiliacion
+Comunero,43,,,,afiliacion
+Ejidatario,43,,,,afiliacion
+Pequeño propietario agrícola,43,,,,afiliacion
+Artesano,44,,,,afiliacion
+Oficio familiar,44,,,,afiliacion
+Trabajador independiente,44,,,,afiliacion
+Pensionado,PE,,,,catalogo

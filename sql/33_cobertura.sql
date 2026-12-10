@@ -3,6 +3,7 @@
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/33_cobertura.sql
 -- «Usado» quiere decir que algún dato ficticio lo referencia:
 --   unidad y servicio (area_unidad): personal en uno de sus consultorios o cuartos de trabajo, citas o camas ocupadas
+--   Atención Médica Continua de una UMF: alguna cita (las 380 del criterio del equipo, docs/catalogos.md)
 --   área médica, tipo de unidad, órgano desconcentrado: los de un servicio o una unidad usados
 --   especialidad: algún empleado · modalidad, registro patronal, patrón, subdelegación: alguna afiliación
 -- No cuentan los datos que el propio catálogo hace imposibles de usar:
@@ -36,6 +37,11 @@ SELECT 'unidad_medica' AS catalogo, count(*) AS filas,
 UNION ALL
 SELECT 'area_unidad', count(*), count(*) FILTER (WHERE area_unidad_id NOT IN (SELECT area_unidad_id FROM servicio_usado))
   FROM area_unidad
+UNION ALL
+SELECT 'area_unidad: Atención Médica Continua de una UMF (con citas)', count(*),
+       count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM cita c WHERE c.area_unidad_id = a.area_unidad_id))
+  FROM area_unidad a JOIN area_medica m USING (area_medica_id) JOIN unidad_medica u USING (unidad_medica_id)
+ WHERE m.nombre = 'Atención Médica Continua' AND u.tipo_unidad_medica_clave = 'UMF'
 UNION ALL
 SELECT 'area_medica', count(*),
        count(*) FILTER (WHERE area_medica_id NOT IN (SELECT a.area_medica_id FROM area_unidad a JOIN servicio_usado USING (area_unidad_id)))

@@ -1,6 +1,6 @@
 -- Carga MASIVA de datos ficticios: 1,000,000 derechohabientes (22 tablas)
 -- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,
--- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):
+-- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos depurados (sql/20):
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/22_carga_masiva.sql
 -- Volumen grande: fn_carga_masiva_inicio quita las llaves foráneas y los índices secundarios de estas
 -- tablas y apaga sus disparadores (llaves primarias, UNIQUE y CHECK siguen activos); fn_carga_masiva_fin

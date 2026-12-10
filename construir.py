@@ -22,8 +22,8 @@ Las dos exigen todas las reglas del modelo (fn_exigir_reglas) antes de confirmar
 guarda nada.
 
 Pasos: validación de los catálogos depurados (datos/catalogos) → CSV de los datos ficticios → scripts de SQL puro →
-estructura → comparación con el .drawio → carga de los catálogos y de los datos → verificación → pruebas de reglas →
-consultas de ejemplo → pendientes de datos → diagrama relacional.
+estructura → comparación con el .drawio → carga de los catálogos y de los datos → verificación → validación de los
+datos generados (sql/35) → pruebas de reglas → consultas de ejemplo → pendientes de datos → diagrama relacional.
 """
 import argparse
 import getpass
@@ -148,6 +148,9 @@ def construir_base(base, recrear, carga):
         paso('Carga masiva de datos ficticios (llaves e índices se reponen y revisan al final)',
              psql('-f', 'sql/22_carga_masiva.sql'))
     paso('Verificar los datos cargados', psql('-f', 'sql/30_verificacion.sql'))
+    # reglas del generador en 0 violaciones y casos de la matriz de su carga con al menos una fila; si no, falla
+    paso('Validar los datos generados (sql/35_validacion_datos.sql)',
+         psql('-v', f'carga={carga}', '-f', 'sql/35_validacion_datos.sql'), mostrar=True)
     salida = paso('Probar que las reglas rechazan datos inválidos', psql('-f', 'sql/31_pruebas_reglas.sql'))
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-5:]))
     paso('Correr las consultas de ejemplo', psql('-f', 'sql/32_consultas.sql'))
@@ -169,6 +172,7 @@ def main():
     p.add_argument('--carga', choices=['masiva', 'basica'],
                    help='basica (por omisión): 5,000 derechohabientes, en git; masiva: 1,000,000')
     p.add_argument('--derechohabientes', type=int, help='otro volumen para la carga elegida')
+    p.add_argument('--procesos', type=int, help='procesos del generador (por omisión: hasta 8)')
     p.add_argument('--actualizar-huella', action='store_true',
                    help='guardar en datos/csv_masiva.sha256 la huella de la masiva recién generada')
     p.add_argument('--host', help='servidor de PostgreSQL (por omisión: PGHOST, o el local)')
@@ -187,6 +191,8 @@ def main():
     a.carga = a.carga or 'basica'
     generador = script('datos/generar_datos_inventados.py')
     volumen = ['--derechohabientes', str(a.derechohabientes)] if a.derechohabientes else []
+    if a.procesos:
+        generador += ['--procesos', str(a.procesos)]
     if a.sin_regenerar:
         print('Se usan los CSV existentes')
         if a.derechohabientes:

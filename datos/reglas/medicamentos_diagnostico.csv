@@ -25,6 +25,12 @@ B05,,Paracetamol,Tableta 500 mg,Sarampión: sintomático
 B05,,Paracetamol,Solución oral 100 mg/mL,Sarampión: sintomático
 B26,,Paracetamol,Tableta 500 mg,Parotiditis: sintomático
 B26,,Paracetamol,Solución oral 100 mg/mL,Parotiditis: sintomático
+B06,,Paracetamol,Tableta 500 mg,Rubéola: sintomático (exantemática: sin antibióticos ni AINE)
+B06,,Paracetamol,Solución oral 100 mg/mL,Rubéola: sintomático (exantemática: sin antibióticos ni AINE)
+B07,,,,Verrugas víricas: sin medicamento en el catálogo (tratamiento tópico)
+B08.1,,,,Molusco contagioso: sin medicamento en el catálogo
+B08.4,,Paracetamol,Tableta 500 mg,Enfermedad mano-pie-boca (exantemática): sintomático; sin antibióticos ni AINE
+B08.4,,Paracetamol,Solución oral 100 mg/mL,Enfermedad mano-pie-boca (exantemática): sintomático; sin antibióticos ni AINE
 B35,,Ketoconazol,Crema 2%,Lista original del generador (plantilla.py)
 B35,,Miconazol,Crema 2%,Lista original del generador (plantilla.py)
 B35,,Fluconazol,Cápsula 100 mg,Lista original del generador (plantilla.py)

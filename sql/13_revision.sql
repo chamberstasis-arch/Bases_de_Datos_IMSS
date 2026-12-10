@@ -771,8 +771,9 @@ SELECT 'Indicación impropia de la edad o de lo que padece la persona', count(*)
   FROM indicacion i JOIN indicacion_regla x USING (texto) JOIN derechohabiente d USING (derechohabiente_id)
  WHERE date_part('year', age(i.fecha_hora, d.fecha_nacimiento)) > x.edad_max
     OR (x.requiere_dx IS NOT NULL AND i.dx !~ x.requiere_dx
-        AND NOT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c USING (cita_id)
-                         WHERE c.derechohabiente_id = i.derechohabiente_id AND n.diagnostico ~ x.requiere_dx))
+        AND NOT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c USING (cita_id)     -- lo que padece la persona (CURP),
+                         JOIN derechohabiente o ON o.derechohabiente_id = c.derechohabiente_id   -- en sus dos registros
+                         WHERE o.curp = d.curp AND n.diagnostico ~ x.requiere_dx))
 UNION ALL
 SELECT 'Hermanos nacidos con pocos meses de diferencia sin ser gemelos', count(*)
   FROM hijo a JOIN hijo b ON b.titular_id = a.titular_id AND b.derechohabiente_id > a.derechohabiente_id

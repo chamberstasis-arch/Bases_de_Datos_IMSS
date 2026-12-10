@@ -647,6 +647,8 @@ PERFORM pg_temp.debe_cumplir('Una persona como asegurado y como beneficiario: do
          WHERE d.fecha_defuncion IS NULL AND d.derechohabiente_id <> x.derechohabiente_id
            AND EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
                         WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios)
+           AND NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.titular_id = d.derechohabiente_id
+                            AND b.parentesco IN ('CONY', 'CONC', 'UCIV') AND coalesce(b.fecha_baja, 'infinity') > CURRENT_DATE)
            AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
                             WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND NOT m.permite_beneficiarios)
          ORDER BY 1 LIMIT 1;

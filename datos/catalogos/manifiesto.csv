@@ -17,6 +17,7 @@ afiliacion/ocupacion_sinco.csv,apoyo,,111,Parte-2.zip:Catalogos final v20/modulo
 afiliacion/puesto.csv,regla,,189,Parte-2.zip:Catalogos final v20/modulo_1/puestos.csv,puestos de trabajo por modalidad o actividad
 afiliacion/modalidad.csv,carga,modalidad,15,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/06_modalidad.csv,modalidades de aseguramiento
 laboratorio/estudio.csv,carga,estudio,74,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,estudios de laboratorio y de gabinete
+laboratorio/estudio_area.csv,apoyo,,74,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,área médica que realiza cada estudio (apoya al generador; el modelo solo guarda el tipo)
 laboratorio/parametro.csv,carga,parametro,179,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/05_parametro.csv,parámetros de los estudios con sus valores de referencia
 laboratorio/detalle_estudio.csv,carga,detalle_estudio,229,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/13_detalle_estudio.csv,parámetros de cada estudio
 clinica/especialidad.csv,carga,especialidad,75,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/04_especialidad.csv,especialidades médicas

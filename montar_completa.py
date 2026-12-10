@@ -9,10 +9,9 @@ de los catálogos en uso. Por omisión el proyecto construye la pequeña (5,000 
 Se ejecuta y empieza a construir e insertar, sin preguntar nada. Reemplaza la base actual: lo que hayas capturado a
 mano se pierde (respáldalo antes con pg_dump si lo necesitas). Tarda unos 20 minutos y necesita unos 15 GB libres.
 
-Usa el zip de catálogos que viene en el repositorio (Catalogos_BD_IMSS_v18-*.zip, en la raíz).
+Usa los catálogos depurados que vienen en el repositorio (datos/catalogos).
 Para volver a la pequeña: docker compose down -v y luego docker compose up -d --build --wait.
 """
-import glob
 import os
 import subprocess
 import sys
@@ -24,9 +23,6 @@ def main():
     args = sys.argv[1:]
     sin_docker = '--sin-docker' in args
     resto = [a for a in args if a != '--sin-docker']
-    if not glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v18*.zip')):
-        raise SystemExit('✗ Falta el zip de catálogos (Catalogos_BD_IMSS_v18-*.zip) en la raíz del proyecto.\n'
-                         '  Viene en el repositorio: actualiza tu copia con git pull.')
     print('Montando la base completa (1,000,000 de derechohabientes). Reemplaza la base actual.', flush=True)
     if sin_docker:
         orden = [sys.executable, os.path.join(RAIZ, 'construir.py'), '--carga', 'masiva', '--recrear'] + resto

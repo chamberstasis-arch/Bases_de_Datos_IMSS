@@ -12,9 +12,8 @@ con PGHOST, PGPORT y PGUSER); la contraseña, con PGPASSWORD, o se pregunta una 
 
 Dos cargas de datos ficticios, con las mismas reglas (se combinan con cualquiera de las opciones de arriba):
     --carga masiva   1,000,000 de derechohabientes: unos 4 GB de CSV, 8 GB de base, 10 minutos. Se genera con el
-                     zip de catálogos y se carga como pg_restore (sql/22, sql/14_carga_masiva.sql).
-    --carga basica   5,000 derechohabientes: 20 MB de CSV versionados en git, menos de un minuto; no requiere el
-                     zip. Cada fila entra con llaves foráneas y disparadores activos (sql/21).
+                     catálogos depurados y se carga como pg_restore (sql/22, sql/14_carga_masiva.sql).
+    --carga basica   5,000 derechohabientes: 20 MB de CSV versionados en git, menos de un minuto. Cada fila entra con llaves foráneas y disparadores activos (sql/21).
     Por omisión: la básica. La completa, con el millón, se pide con --carga masiva o con montar_completa.py.
     --derechohabientes N   otro volumen para la carga elegida.
 La masiva se compara con el millón de referencia (datos/csv_masiva.sha256, si existe); --actualizar-huella la
@@ -22,9 +21,9 @@ reescribe cuando el generador cambia a propósito.
 Las dos exigen todas las reglas del modelo (fn_exigir_reglas) antes de confirmar: si algo no cumple, no se
 guarda nada.
 
-Pasos: validación de los catálogos depurados (datos/catalogos) → CSV (si está el zip de catálogos) → scripts de SQL
-puro → estructura → comparación con el .drawio → carga → verificación → pruebas de reglas → consultas de ejemplo →
-pendientes de datos → diagrama relacional → análisis de campo del zip.
+Pasos: validación de los catálogos depurados (datos/catalogos) → CSV de los datos ficticios → scripts de SQL puro →
+estructura → comparación con el .drawio → carga de los catálogos y de los datos → verificación → pruebas de reglas →
+consultas de ejemplo → pendientes de datos → diagrama relacional.
 """
 import argparse
 import getpass
@@ -133,7 +132,7 @@ def mostrar_conexion(base):
           '    Todas las tablas están en el esquema public.')
 
 
-def construir_base(base, recrear, con_zip, carga):
+def construir_base(base, recrear, carga):
     os.environ['PGDATABASE'] = base
     if conectar(base):
         if not recrear:
@@ -142,7 +141,7 @@ def construir_base(base, recrear, con_zip, carga):
     paso(f'Crear la base {base}', ['createdb', '--encoding=UTF8', '--template=template0', base])
     paso('Estructura, reglas y vistas', psql('-1', '-f', 'sql/instalar_esquema.sql'))
     paso('Comparar la base contra modelo/IMSS_relacional_v20.drawio', script('datos/verificar_modelo.py'), mostrar=True)
-    paso('Cargar datos del zip', psql('-f', 'sql/20_carga_datos_zip.sql'))
+    paso('Cargar los catálogos depurados (datos/catalogos)', psql('-f', 'sql/20_carga_catalogos.sql'))
     if carga == 'basica':
         paso('Carga básica de datos ficticios (fila por fila, con todo activo)', psql('-f', 'sql/21_carga_basica.sql'))
     else:
@@ -159,8 +158,6 @@ def construir_base(base, recrear, con_zip, carga):
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-8:]))
     print('    (el detalle de cada pendiente: psql -d imss -f sql/34_pendientes.sql)')
     paso('Generar el diagrama y el esquema en texto', script('modelo/generar_diagrama.py'), mostrar=True)
-    if con_zip:
-        paso('Análisis de campo de los catálogos (docs/analisis-catalogos.md)', script('datos/analizar_catalogos.py'), mostrar=True)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -170,7 +167,7 @@ def main():
     p.add_argument('--solo-archivos', action='store_true', help='no usar PostgreSQL')
     p.add_argument('--sin-regenerar', action='store_true', help='usar los CSV ya existentes')
     p.add_argument('--carga', choices=['masiva', 'basica'],
-                   help='basica (por omisión): 5,000 derechohabientes, en git; masiva: 1,000,000, necesita el zip')
+                   help='basica (por omisión): 5,000 derechohabientes, en git; masiva: 1,000,000')
     p.add_argument('--derechohabientes', type=int, help='otro volumen para la carga elegida')
     p.add_argument('--actualizar-huella', action='store_true',
                    help='guardar en datos/csv_masiva.sha256 la huella de la masiva recién generada')
@@ -187,19 +184,17 @@ def main():
     paso('Validar los catálogos depurados (datos/catalogos, docs/catalogos.md)',
          script('datos/depurar_catalogos.py') + ['--verificar'], mostrar=True)
     paso('Pasar las reglas de datos/reglas a SQL', script('datos/reglas.py'), mostrar=True)
-    con_zip = bool(glob.glob(os.path.join(RAIZ, 'Catalogos_BD_IMSS_v18*.zip')))
     a.carga = a.carga or 'basica'
     generador = script('datos/generar_datos_inventados.py')
     volumen = ['--derechohabientes', str(a.derechohabientes)] if a.derechohabientes else []
-    if a.sin_regenerar or not con_zip:
-        print('Se usan los CSV existentes' + ('' if con_zip else ' (no está el zip de catálogos)'))
+    if a.sin_regenerar:
+        print('Se usan los CSV existentes')
         if a.derechohabientes:
             print(f'  (se ignora --derechohabientes {a.derechohabientes}: sin regenerar no cambia el volumen)')
         if a.carga == 'masiva' and not glob.glob(os.path.join(RAIZ, 'datos', 'csv_masiva', '*.csv')):
-            raise SystemExit('✗ No hay datos de la carga masiva (datos/csv_masiva): se generan con el zip de catálogos.\n'
-                             '  Sin el zip, usa la carga básica, que viene en git:  python3 construir.py --carga basica')
+            raise SystemExit('✗ No hay datos de la carga masiva (datos/csv_masiva): se generan sin --sin-regenerar.\n'
+                             '  O usa la carga básica, que viene en git:  python3 construir.py --carga basica')
     else:
-        paso('Convertir los catálogos del zip a CSV', script('datos/preparar_datos_zip.py'), mostrar=False)
         # la básica se regenera siempre (segundos): está versionada y debe seguir al generador
         paso('Generar la carga básica', generador + ['--carga', 'basica'] + (volumen if a.carga == 'basica' else []),
              mostrar=a.carga == 'basica')
@@ -216,7 +211,7 @@ def main():
     if faltan:
         raise SystemExit(f'✗ Faltan programas de PostgreSQL en el PATH: {", ".join(faltan)}')
     if not a.temporal:
-        construir_base(a.base, a.recrear, con_zip, a.carga)
+        construir_base(a.base, a.recrear, a.carga)
         print(f'\n✓ Base «{a.base}» construida y verificada (carga {a.carga}).')
         mostrar_conexion(a.base)
         return
@@ -236,7 +231,7 @@ def main():
                         '-o', f"-k {carpeta} {ajustes}", '-w', 'start'],
                        check=True, stdout=subprocess.DEVNULL)
         try:
-            construir_base(a.base, False, con_zip, a.carga)
+            construir_base(a.base, False, a.carga)
             print(f'\n✓ Todo se construyó y verificó en el servidor desechable (carga {a.carga}; ya eliminado).')
         finally:
             subprocess.run(['pg_ctl', '-D', datos, '-m', 'fast', '-w', 'stop'], stdout=subprocess.DEVNULL)

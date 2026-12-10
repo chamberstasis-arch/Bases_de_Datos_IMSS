@@ -135,6 +135,7 @@ SALIDAS = {
     'afiliacion/puesto': 'puesto,modalidad,actividad,codigo_sinco,alternativas_sinco,origen',
     'afiliacion/modalidad': FUENTES['modalidad'][1],
     'laboratorio/estudio': 'estudio_id,tipo,nombre,preparacion',
+    'laboratorio/estudio_area': 'estudio_id,area_medica_id',
     'laboratorio/parametro': FUENTES['parametro'][1],
     'laboratorio/detalle_estudio': FUENTES['detalle_estudio'][1],
     'clinica/especialidad': FUENTES['especialidad'][1],
@@ -176,7 +177,7 @@ CARGA = {
 }   # en este orden se cargan (llaves foráneas)
 # Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
 APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
-         'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco'}
+         'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco', 'laboratorio/estudio_area'}
 REFERENCIAS_SALIDA = {'afiliacion/afiliacion'}
 
 # Nombres de estado que no son los del INEGI y a cuál equivalen
@@ -578,12 +579,13 @@ class Depuracion:
     # -------------------------------------------------------------------------------------------- laboratorio
     def laboratorio(self):
         categoria = {a['area_medica_id']: a['categoria'] for a in self.area_medica}
-        self.estudio = []
+        self.estudio, self.estudio_area = [], []
         for e in sorted(self.d['estudio'], key=lambda r: int(r['estudio_id'])):
             tipo = categoria.get(e['area_medica_id'])
             if tipo not in ('laboratorio', 'gabinete'):
                 raise SystemExit(f'✗ estudio «{e["nombre"]}»: su área {e["area_medica_id"]} no es de laboratorio ni de gabinete')
             self.estudio.append(dict(estudio_id=e['estudio_id'], tipo=tipo, nombre=e['nombre'], preparacion=e['preparacion']))
+            self.estudio_area.append(dict(estudio_id=e['estudio_id'], area_medica_id=e['area_medica_id']))
         self.cambio('estudio', '*', 'tipo', 'area_medica_id', 'tipo',
                     'tipo_de_la_categoria_del_area: el modelo guarda el tipo del estudio (laboratorio o gabinete), que es la categoría de su área')
         self.parametro = sorted(self.d['parametro'], key=lambda r: int(r['parametro_id']))
@@ -1066,7 +1068,8 @@ class Depuracion:
             'afiliacion/fraccion': self.fraccion, 'afiliacion/afiliacion': self.afiliacion,
             'afiliacion/ocupacion_sinco': self.ocupacion, 'afiliacion/puesto': self.puesto,
             'afiliacion/modalidad': self.modalidad,
-            'laboratorio/estudio': self.estudio, 'laboratorio/parametro': self.parametro,
+            'laboratorio/estudio': self.estudio, 'laboratorio/estudio_area': self.estudio_area,
+            'laboratorio/parametro': self.parametro,
             'laboratorio/detalle_estudio': self.detalle_estudio,
             'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento,
             'clinica/diagnostico': self.diagnostico, 'clinica/sintoma': self.sintoma,
@@ -1246,6 +1249,15 @@ class Validacion:
                 if (p['sexo'] == q_sexo or 'A' in (p['sexo'], q_sexo)) and lo <= q_hi and q_lo <= hi:
                     self.error('laboratorio/parametro', p['parametro_id'], f'rango traslapado de {p["nombre"]}')
             vistos[p['nombre']].append((lo, hi, p['sexo']))
+        for a in t['laboratorio/estudio_area']:
+            if a['estudio_id'] not in est:
+                self.error('laboratorio/estudio_area', a['estudio_id'], 'estudio inexistente')
+        if {a['estudio_id'] for a in t['laboratorio/estudio_area']} != set(est):
+            self.error('laboratorio/estudio_area', '*', 'no hay exactamente una área por estudio')
+        categorias = {a['area_medica_id']: a['categoria'] for a in t['organizacion/area_medica']}
+        for a in t['laboratorio/estudio_area']:
+            if a['estudio_id'] in est and categorias.get(a['area_medica_id']) != est[a['estudio_id']]['tipo']:
+                self.error('laboratorio/estudio_area', a['estudio_id'], 'el área no es de la categoría del tipo del estudio')
         pares = Counter()
         for d in det.values():
             if d['estudio_id'] not in est:
@@ -1641,7 +1653,7 @@ FUENTE_DE = {
     'afiliacion/fraccion': 'racerf', 'afiliacion/afiliacion': 'afiliacion', 'afiliacion/ocupacion_sinco': 'puestos',
     'afiliacion/puesto': 'puestos', 'afiliacion/modalidad': 'modalidad', 'laboratorio/estudio': 'estudio',
     'laboratorio/parametro': 'parametro', 'laboratorio/detalle_estudio': 'detalle_estudio', 'clinica/especialidad': 'especialidad',
-    'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
+    'laboratorio/estudio_area': 'estudio', 'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
     'clinica/triage_signo': 'triage_colores', 'clinica/triage_gravedad': 'triage_gravedad',
     'clinica/signos_normales_menores': 'signos_vitales', 'clinica/crecimiento': 'crecimiento', 'clinica/imc_menores': 'imc_menores',
     'clinica/obesidad': 'obesidad', 'reglas/modalidad': 'modalidad_regla', 'reglas/registro_grupo': 'registro_grupo',
@@ -1649,6 +1661,7 @@ FUENTE_DE = {
     'reglas/dias_festivos': 'dias_festivos',
 }
 DESCRIPCION = {
+    'laboratorio/estudio_area': 'área médica que realiza cada estudio (apoya al generador; el modelo solo guarda el tipo)',
     'organizacion/area_medica': 'servicios médicos (medicina familiar, urgencias, laboratorio…) con su categoría',
     'organizacion/organo_desconcentrado': '35 OOAD y 25 UMAE', 'organizacion/subdelegacion': 'oficinas de trámites de cada OOAD',
     'organizacion/tipo_unidad_medica': 'clases de unidad médica y su nivel de atención',
@@ -1701,6 +1714,27 @@ def manifiesto(tablas, origen, referencias):
         if clave in origen:
             filas.append(dict(archivo='(se queda en el zip)', uso='referencia', tabla='', filas='', origen=origen[clave], descripcion=motivo))
     return filas
+
+
+SQL_CARGA = RAIZ / 'sql' / '20_carga_catalogos.sql'
+
+
+def carga_sql(tablas):
+    """Texto de sql/20_carga_catalogos.sql: un \\copy por cada archivo de uso «carga» del manifiesto, en el orden de CARGA
+    (llaves foráneas), con las columnas del propio archivo, y las secuencias al final."""
+    lineas = ['-- Carga de los catálogos depurados (datos/catalogos, según su manifiesto.csv)',
+              '-- ARCHIVO GENERADO por datos/depurar_catalogos.py. Ejecutar desde la carpeta raíz del proyecto:',
+              '--   psql -v ON_ERROR_STOP=1 -d imss -f sql/20_carga_catalogos.sql',
+              r'\set ON_ERROR_STOP on', "SET client_encoding = 'UTF8';", 'BEGIN;', '']
+    llaves = []
+    for nombre, tabla in CARGA.items():
+        columnas = SALIDAS[nombre].split(',')
+        lineas.append(f"\\copy {tabla} ({', '.join(columnas)}) FROM 'datos/catalogos/{nombre}.csv' WITH (FORMAT csv, HEADER true)")
+        if columnas[0].endswith('_id'):
+            llaves.append((tabla, columnas[0]))
+    lineas += ['', '-- Los IDs se insertaron explícitos: avanzar las secuencias.']
+    lineas += [f"SELECT setval(pg_get_serial_sequence('{t}', '{c}'), (SELECT max({c}) FROM {t})) \\g /dev/null" for t, c in llaves]
+    return '\n'.join(lineas + ['', 'COMMIT;', 'ANALYZE;', ''])
 
 
 # ------------------------------------------------------------------------------------------------ prueba del validador
@@ -1814,6 +1848,7 @@ def main():
         tablas = Depuracion(datos, precedencia, origen).correr()
         tablas['manifiesto'] = manifiesto(tablas, origen, REFERENCIA)
         escribir(tablas)
+        SQL_CARGA.write_text(carga_sql(tablas), encoding='utf-8')
         resumen(tablas, sin_procesar)
         b = tablas['bitacora']
         apartados = sum(len(tablas[f'apartados/{n}']) for n in ('patron', 'registro_patronal', 'afiliacion', 'direccion'))
@@ -1824,6 +1859,8 @@ def main():
     if args.probar:
         sys.exit(probar_validador())
     errores = Validacion(leer_salida()).correr()
+    if not SQL_CARGA.exists() or SQL_CARGA.read_text(encoding='utf-8') != carga_sql(None):
+        errores.append('sql/20_carga_catalogos.sql no corresponde a los catálogos de carga: vuelve a correr datos/depurar_catalogos.py')
     if errores:
         print(f'✗ {len(errores)} errores de validación:')
         print('\n'.join('  ' + e for e in errores[:60]) + ('\n  …' if len(errores) > 60 else ''))

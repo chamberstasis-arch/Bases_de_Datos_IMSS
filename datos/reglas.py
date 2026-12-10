@@ -23,10 +23,34 @@ NUMERICAS = {'edad_min', 'edad_max', 'inicio_min', 'inicio_max', 'p_menor_15', '
              'imc_mas1de', 'imc_mas2de', 'imc_mas3de', 'hora_inicio', 'hora_fin'}
 
 
+CATALOGO = os.path.join(RAIZ, 'datos', 'catalogos', 'reglas')   # reglas de afiliación y calendario depuradas
+COPIADAS = ('metodos', 'resultados', 'calendario_laboral', 'dias_festivos')   # CSV de datos/catalogos/reglas, tal cual
+
+
+def _csv(carpeta, nombre):
+    with open(os.path.join(carpeta, f'{nombre}.csv'), newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+def crudas(nombre):
+    """Filas (diccionarios de texto) de una regla: su CSV en datos/reglas; en datos/catalogos/reglas, las copiadas;
+    y las derivadas de ahí: qué registro admite cada modalidad (modalidad.csv) y qué modalidades de registro admite cada
+    grupo de patrones (registro_grupo.csv); y los puestos (afiliacion/puesto.csv)."""
+    if nombre == 'modalidad_registro':
+        return [dict(modalidad=m['clave'], registro=m['registro']) for m in _csv(CATALOGO, 'modalidad')]
+    if nombre == 'puestos':
+        return [dict(modalidad=m['modalidad'], actividad=m['actividad'], puesto=m['puesto'])
+                for m in _csv(os.path.join(CATALOGO, '..', 'afiliacion'), 'puesto')]
+    if nombre == 'registros':
+        return [dict(registro=m, grupo=g['grupo'], razon_social=g['razon_social'], rfc=g['rfc'])
+                for g in sorted(_csv(CATALOGO, 'registro_grupo'), key=lambda g: int(g['orden']))
+                for m in g['modalidades'].split(';')]
+    return _csv(CATALOGO if nombre in COPIADAS else CARPETA, nombre)
+
+
 def leer(nombre):
-    """Filas de datos/reglas/<nombre>.csv como diccionarios: las columnas numéricas ya convertidas, vacío = None."""
-    with open(os.path.join(CARPETA, f'{nombre}.csv'), newline='', encoding='utf-8') as f:
-        filas = list(csv.DictReader(f))
+    """Filas de una regla como diccionarios: las columnas numéricas ya convertidas, vacío = None."""
+    filas = crudas(nombre)
     for fila in filas:
         for k, v in fila.items():
             if v == '':
@@ -40,22 +64,22 @@ def parametro(nombre):
     return next(x['valor'] for x in leer('parametros') if x['nombre'] == nombre)
 
 
-def _vista(ruta):
-    nombre = os.path.splitext(os.path.basename(ruta))[0]
-    with open(ruta, newline='', encoding='utf-8') as f:
-        columnas, *filas = list(csv.reader(f))
+def _vista(nombre):
+    filas = crudas(nombre)
+    columnas = list(filas[0])
     valores = ',\n'.join(
-        f"    ({n}, " + ', '.join('NULL' if v == '' else "'" + v.replace("'", "''") + "'" for v in fila) + ')'
-        for n, fila in enumerate(filas, 1))
+        f"    ({n}, " + ', '.join('NULL' if f[c] == '' else "'" + f[c].replace("'", "''") + "'" for c in columnas) + ')'
+        for n, f in enumerate(filas, 1))
     campos = ', '.join(f'{c}::{"numeric" if c in NUMERICAS else "text"} AS {c}' for c in columnas)
     return (f'CREATE VIEW public.regla_{nombre} AS\nSELECT n, {campos}\n  FROM (VALUES\n{valores}\n'
             f'  ) AS t (n, {", ".join(columnas)});\n')
 
 
 def main():
-    vistas = [_vista(r) for r in sorted(glob.glob(os.path.join(CARPETA, '*.csv')))]
+    nombres = [os.path.basename(r)[:-4] for r in glob.glob(os.path.join(CARPETA, '*.csv'))]
+    vistas = [_vista(n) for n in sorted(set(nombres) | set(COPIADAS) | {'modalidad_registro', 'registros', 'puestos'})]
     with open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('-- ARCHIVO GENERADO por datos/reglas.py a partir de datos/reglas/*.csv: no editar aquí.\n'
+        f.write('-- ARCHIVO GENERADO por datos/reglas.py a partir de datos/reglas/*.csv y datos/catalogos/reglas: no editar aquí.\n'
                 '-- Reglas clínicas y de negocio que usa public.fn_revisar_clinica() (13_revision.sql). Son vistas de\n'
                 '-- apoyo en public; no forman parte del modelo.\n\n' + '\n'.join(vistas))
     print(f'  sql/12_reglas_datos.sql: {len(vistas)} archivos de reglas')

@@ -66,20 +66,19 @@ BEGIN
                     false);
 END $$;
 
--- Grupo de un patrón por su razón social o su RFC (regla_registros): la modalidad de los registros que puede tener
--- (32 una institución educativa, 33 el IMSS, 38 un gobierno). NULL: una empresa, que no pertenece a ningún grupo.
+-- Grupo de un patrón por su razón social o su RFC (regla_registros): imss, educativa o gobierno. NULL: una empresa, que no
+-- pertenece a ningún grupo con nombre.
 CREATE FUNCTION fn_grupo_patron(rfc_ text, razon_social_ text) RETURNS text LANGUAGE plpgsql STABLE AS $$
 BEGIN
-    RETURN (SELECT x.registro FROM regla_registros x
+    RETURN (SELECT x.grupo FROM regla_registros x
              WHERE x.rfc = rfc_ OR razon_social_ ~ x.razon_social ORDER BY x.n LIMIT 1);
 END $$;
 
--- ¿Un patrón de ese grupo puede tener un registro de esa modalidad? Las empresas, solo de las modalidades que no son
--- de ningún grupo.
-CREATE FUNCTION fn_registro_del_grupo(grupo text, modalidad text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+-- ¿Un patrón de ese grupo puede tener un registro de esa modalidad? Cada grupo admite las modalidades que le asigna
+-- regla_registros (imss 33 y 40; educativa 32 y 17; gobierno 36, 38 y 42); las empresas, las del grupo «empresa».
+CREATE FUNCTION fn_registro_del_grupo(grupo_ text, modalidad text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
 BEGIN
-    RETURN CASE WHEN grupo IS NOT NULL THEN grupo = modalidad
-                ELSE NOT EXISTS (SELECT 1 FROM regla_registros x WHERE x.registro = modalidad) END;
+    RETURN EXISTS (SELECT 1 FROM regla_registros x WHERE x.grupo = coalesce(grupo_, 'empresa') AND x.registro = modalidad);
 END $$;
 
 -- Fin del periodo en que una afiliación da cobertura: la baja o, si es antes, el fin de vigencia (cuotas pagadas o

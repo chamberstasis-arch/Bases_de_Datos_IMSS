@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera datos FICTICIOS para las tablas que el zip de catálogos no cubre: derechohabientes con su historia de 2000
+"""Genera datos FICTICIOS para las tablas que los catálogos depurados no cubren: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
   · básica:  5,000 derechohabientes (unas 205 mil filas). Se versiona en git y se carga fila por fila con todo activo.
@@ -10,7 +10,7 @@ Todo es reproducible (semilla fija por estado) y reconocible como inventado:
   teléfonos que inician con '000' (10 dígitos) · correos con los dominios reservados example.com/.net/.org
 Las reglas clínicas y de negocio están en datos/reglas/*.csv (ver datos/reglas.py); los valores, en la plantilla
 datos/plantilla.py (nombres por generación, apellidos, puestos, padecimientos, textos
-clínicos), de los catálogos de apoyo del zip (direcciones, síntomas, diagnósticos, triage) y de
+clínicos), de los catálogos de apoyo de datos/catalogos (direcciones, síntomas, diagnósticos, triage) y de
 datos/plantillas_gabinete.csv (método e interpretación de cada estudio de gabinete).
 
 Reglas (las cargas no confirman nada sin fn_exigir_reglas() y sql/30_verificacion.sql las vuelve a revisar):
@@ -73,7 +73,7 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plantilla as P  # noqa: E402
 import reglas as RG  # noqa: E402
-from comun import APOYO, RAIZ, aplica_parametro, catalogo, cp, entero, renglones_fuera_del_estudio, texto  # noqa: E402
+from comun import RAIZ, aplica_parametro, catalogo, cp, entero, renglones_fuera_del_estudio, texto  # noqa: E402
 
 SEMILLA = 20261204
 HOY = date(2026, 12, 2)                 # fecha de corte de los datos
@@ -393,14 +393,14 @@ def apellido():
 
 # ---------------------------------------------------------------------------------------------- preparación
 def preparar(n_total, cobertura=False):
-    """Catálogos del zip, unidades activas, personal, farmacias y población objetivo por estado.
+    """Catálogos depurados, unidades activas, personal, farmacias y población objetivo por estado.
     Con cobertura (la carga masiva), todo servicio de toda unidad tiene su cuarto de trabajo y su personal, y entre
     todos cubren las especialidades del catálogo: ningún dato de catálogo queda sin usar (sql/33_cobertura.sql)."""
     def h(n):
         return catalogo(n)
 
     def apoyo(n):
-        return catalogo(n, APOYO)
+        return catalogo(n)
 
     G.n_h_trad = (P.HOMBRES_TRADICIONALES, acumular(P.pesos_por_rango(P.HOMBRES_TRADICIONALES)))
     G.n_h_act = (P.HOMBRES_ACTUALES, acumular(P.pesos_por_rango(P.HOMBRES_ACTUALES, s=0.5)))
@@ -423,7 +423,8 @@ def preparar(n_total, cobertura=False):
     G.area_info = {entero(r['area_medica_id']): (texto(r['nombre']), texto(r['categoria']).lower())
                    for r in h('area_medica')}
     # tipo de estudio (laboratorio o gabinete): la categoría de su área
-    G.estudios = {entero(r['estudio_id']): (entero(r['area_medica_id']), G.area_info[entero(r['area_medica_id'])][1])
+    area_de = {entero(r['estudio_id']): entero(r['area_medica_id']) for r in h('estudio_area')}
+    G.estudios = {entero(r['estudio_id']): (area_de[entero(r['estudio_id'])], G.area_info[area_de[entero(r['estudio_id'])]][1])
                   for r in h('estudio')}
     # el catálogo ya trae un renglón por rango de referencia (por sexo o edad)
     parametros = {entero(r['parametro_id']): dict(r, parametro_id=entero(r['parametro_id']), edad_min=entero(r['edad_min']),
@@ -455,7 +456,7 @@ def preparar(n_total, cobertura=False):
     G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)
     vistos = set()
     rango_cp = {x['estado']: (x['cp_min'], x['cp_max']) for x in RG.leer('cp_estados')}
-    for r in apoyo('direcciones'):
+    for r in apoyo('direccion'):
         valores = {k: (cp(r[k]) if k == 'codigo_postal' else texto(r[k])) for k, _, _ in VALIDAR_DOMICILIO}
         if any(len(valores[k] or '') > n or (obligatorio and not valores[k]) for k, n, obligatorio in VALIDAR_DOMICILIO):
             continue
@@ -1129,7 +1130,7 @@ def generar_estado(k):
                 # beneficiarios, así que termina antes del corte
                 inicio_40 = ultima + timedelta(days=1)
                 baja_40 = min(inicio_40 + timedelta(days=R.randrange(180, 2200)), HOY - timedelta(days=30))
-                afiliar(t, R.choice(del_registro('33')), modalidad['40'], inicio_40, baja=baja_40)
+                afiliar(t, R.choice(del_registro('40')), modalidad['40'], inicio_40, baja=baja_40)
                 calidad[t] = 'VO'
         elif calid == 'PE':
             retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
@@ -2291,7 +2292,7 @@ def escribir_sql(carga, n):
     tablas = [t for t, _, _ in PLAN]
     sql = [f'-- Carga {carga.upper()} de datos ficticios: {n:,} derechohabientes ({len(tablas)} tablas)',
            '-- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,',
-           '-- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):',
+           '-- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos depurados (sql/20):',
            f'--   psql -v ON_ERROR_STOP=1 -d imss -f sql/{script}']
     if carga == 'basica':
         sql += ['-- Cada fila entra con todo activo: llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones',

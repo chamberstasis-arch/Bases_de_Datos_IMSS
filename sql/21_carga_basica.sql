@@ -1,6 +1,6 @@
 -- Carga BASICA de datos ficticios: 5,000 derechohabientes (22 tablas)
 -- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,
--- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos del zip (sql/20):
+-- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos depurados (sql/20):
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/21_carga_basica.sql
 -- Cada fila entra con todo activo: llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones
 -- de los disparadores. En modo carga (imss.carga) no corren los automáticos: los CSV ya traen los

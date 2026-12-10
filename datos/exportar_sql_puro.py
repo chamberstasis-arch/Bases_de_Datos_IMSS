@@ -3,7 +3,7 @@
 
 Sirven para cargar la base sin construir.py ni psql: desde DBeaver, pgAdmin, DataGrip, VS Code o cualquier cliente
 que ejecute un script SQL. Lo normal es construir la base con construir.py y solo conectarse con el cliente.
-Se construyen a partir de sql/00-14, 20, 21, 22, 30, 31, 32 y de los CSV; no requiere el zip ni PostgreSQL.
+Se construyen a partir de sql/00-14, 20, 21, 22, 30, 31, 32 y de los CSV; no requiere PostgreSQL.
 Datos ficticios, las dos cargas:
   · Básica (datos/csv_basica, 5,000 derechohabientes): como INSERT en archivos de unos 10 MB
     (3_carga_basica_01.sql, _02…), cada uno con su propia transacción. Los ingresos y sus egresos van en el mismo
@@ -79,7 +79,7 @@ def copias(nombre):
 
 
 def carga_completa(nombre):
-    """Un solo archivo (catálogos del zip): todo en una transacción."""
+    """Un solo archivo (catálogos depurados): todo en una transacción."""
     tablas, resto = copias(nombre)
     cuerpo = [inserts(t, c, f) for t, c, _, f in tablas]
     return '\n'.join(['BEGIN;'] + cuerpo + [x for x in resto if x.strip() and not x.startswith('SET client')] + ['COMMIT;'])
@@ -132,7 +132,7 @@ def main():
     estructura = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(SQL, '[01]*.sql')))]
     archivos = {
         '1_estructura.sql': '\n\n'.join(['BEGIN;'] + [f'-- >>> sql/{n}\n{leer(n)}' for n in estructura] + ['COMMIT;']),
-        '2_datos_zip.sql': carga_completa('20_carga_datos_zip.sql'),
+        '2_catalogos.sql': carga_completa('20_carga_catalogos.sql'),
     }
     basica = carga_partida('21_carga_basica.sql')
     for k, texto in enumerate(basica, 1):

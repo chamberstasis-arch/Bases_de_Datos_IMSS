@@ -1,47 +1,27 @@
-"""Utilidades compartidas: lectura del zip de catálogos (CSV) y escritura de CSV + script de carga para psql."""
+"""Utilidades compartidas: lectura de los catálogos depurados (datos/catalogos) y escritura de CSV + script de carga para psql."""
 import csv
-import glob
-import io
 import os
-import re
-import zipfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 
-PATRON_ZIP = 'Catalogos_BD_IMSS_v18*.zip'           # catálogos oficiales (el más reciente si hay varios)
-DIRECTA = '01_carga_directa_postgresql'             # carpetas del zip: tablas que se cargan tal cual
-APOYO = '02_catalogos_apoyo_poblado'                #   y catálogos que solo usa el generador de datos ficticios
+CATALOGOS = os.path.join(RAIZ, 'datos', 'catalogos')   # catálogos depurados (datos/depurar_catalogos.py)
 
 
-def ruta_zip():
-    encontrados = sorted(glob.glob(os.path.join(RAIZ, PATRON_ZIP)))
-    if not encontrados:
-        raise FileNotFoundError(f'No está el zip de catálogos ({PATRON_ZIP}) en la carpeta raíz')
-    return encontrados[-1]
-
-
-def archivo_de(nombre, carpeta):
-    """Ruta dentro del zip del CSV de una tabla: 'unidad_medica' -> '…/01_carga_directa_postgresql/10_unidad_medica.csv'."""
-    with zipfile.ZipFile(ruta_zip()) as z:
-        candidatos = [n for n in z.namelist() if f'/{carpeta}/' in n
-                      and re.sub(r'^\d+_', '', n.rsplit('/', 1)[-1]) == f'{nombre}.csv']
+def _archivo_de(nombre):
+    """Ruta del CSV de datos/catalogos que el manifiesto marca para cargar (tabla = nombre) o como apoyo (archivo = nombre)."""
+    with open(os.path.join(CATALOGOS, 'manifiesto.csv'), newline='', encoding='utf-8') as f:
+        candidatos = [r['archivo'] for r in csv.DictReader(f)
+                      if r['uso'] in ('carga', 'apoyo') and nombre in (r['tabla'], r['archivo'].rsplit('/', 1)[-1][:-4])]
     if len(candidatos) != 1:
-        raise FileNotFoundError(f'{carpeta}/{nombre}.csv en {os.path.basename(ruta_zip())}')
-    return candidatos[0]
+        raise FileNotFoundError(f'«{nombre}» no está una sola vez como carga o apoyo en datos/catalogos/manifiesto.csv')
+    return os.path.join(CATALOGOS, candidatos[0])
 
 
-def catalogo(nombre, carpeta=DIRECTA):
-    """Filas de un CSV del zip como diccionarios, tal como vienen (UTF-8 con BOM; vacío = None)."""
-    with zipfile.ZipFile(ruta_zip()) as z:
-        texto_csv = z.read(archivo_de(nombre, carpeta)).decode('utf-8-sig')
-    return [{k: (v if v != '' else None) for k, v in fila.items()} for fila in csv.DictReader(io.StringIO(texto_csv, newline=''))]
-
-
-def encabezado(nombre, carpeta=DIRECTA):
-    with zipfile.ZipFile(ruta_zip()) as z:
-        primera = z.read(archivo_de(nombre, carpeta)).decode('utf-8-sig').split('\n', 1)[0]
-    return next(csv.reader([primera.strip()]))
+def catalogo(nombre):
+    """Filas de un catálogo depurado como diccionarios (UTF-8; vacío = None)."""
+    with open(_archivo_de(nombre), newline='', encoding='utf-8') as f:
+        return [{k: (v if v != '' else None) for k, v in fila.items()} for fila in csv.DictReader(f)]
 
 
 def entero(v):

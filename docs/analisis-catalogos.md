@@ -10,8 +10,8 @@ formatos de la sección 1.
 
 | Medida | Resultado |
 |---|---|
-| Tablas del zip cargadas completas | 12 de 14 |
-| Filas del zip cargadas | 31,116 de 31,124 |
+| Tablas del zip cargadas completas | 11 de 14 |
+| Filas del zip cargadas | 31,114 de 31,124 |
 | Archivos CSV con BOM (UTF-8) | 14 de 14 |
 | Columnas con ceros iniciales perdidos | 1 (en 1 tablas) |
 | Columnas del zip que no se cargan en su tabla | 1 |
@@ -46,8 +46,8 @@ llaves foráneas y disparadores.
 | organo_desconcentrado | telefono | varchar(15) |  | 0 | 48 | 10 / 15 |
 | organo_desconcentrado | estado | varchar(40) |  | 25 | 32 | 31 / 40 |
 | organo_desconcentrado | especialidad_principal | varchar(80) |  | 35 | 9 | 49 / 80 |
-| tipo_unidad_medica | clave | varchar(10) | sí | 0 | 36 | 8 / 10 |
-| tipo_unidad_medica | nombre | varchar(80) | sí | 0 | 36 | 69 / 80 |
+| tipo_unidad_medica | clave | varchar(10) | sí | 0 | 34 | 8 / 10 |
+| tipo_unidad_medica | nombre | varchar(80) | sí | 0 | 34 | 69 / 80 |
 | tipo_unidad_medica | nivel_atencion | smallint | sí | 0 | 3 | 1 |
 | area_medica | area_medica_id | integer | sí | 0 | 59 | 2 |
 | area_medica | nombre | varchar(80) | sí | 0 | 59 | 47 / 80 |

@@ -8,7 +8,6 @@ UMFR,Unidad de Medicina Física y Rehabilitación,1
 BS,Banco de Sangre,2
 CCSM,Centro Comunitario de Salud Mental,1
 LRCE,Laboratorio Regional de Citología Exfoliativa,1
-CAPRE,Centro de Atención para Repatriados y Apoyo Primer Nivel,1
 HGS,Hospital General de Subzona,2
 HGSMF,Hospital General de Subzona con Medicina Familiar,2
 HGZ,Hospital General de Zona,2
@@ -22,7 +21,6 @@ HGPMF,Hospital de Gineco-Pediatría con Medicina Familiar,2
 HPSIQMF,Hospital de Psiquiatría con Medicina Familiar,2
 UMAA,Unidad Médica de Atención Ambulatoria,2
 CEXT,Unidad de Consulta Externa de Especialidades,2
-UM_COVID,Unidad Médica Temporal de Contingencia,2
 HESP,Hospital de Especialidades (UMAE),3
 HG_UMAE,Hospital General de Alta Especialidad (UMAE),3
 HGO_UMAE,Hospital de Gineco-Obstetricia de Alta Especialidad (UMAE),3

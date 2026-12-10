@@ -6,7 +6,7 @@
 --   área médica, tipo de unidad, órgano desconcentrado: los de un servicio o una unidad usados
 --   especialidad: algún empleado · modalidad, registro patronal, patrón, subdelegación: alguna afiliación
 -- No cuentan los datos que el propio catálogo hace imposibles de usar:
---   tipos de unidad sin ninguna unidad (CAPRE y UM_COVID: el zip v18 depuró sus unidades temporales);
+--   (los tipos de unidad sin ninguna unidad, CAPRE y UM_COVID, ya no se cargan: datos/preparar_datos_zip.py)
 --   renglones de estudio cuyo rango de sexo o edad no cabe en el del estudio (regla_estudios), y los parámetros que
 --   solo están en renglones así. Los 7 del Perfil Prenatal del zip v18 (rangos de hombres y de niños) ya no se cargan
 --   (datos/preparar_datos_zip.py); la exención queda por si otro catálogo los trae.

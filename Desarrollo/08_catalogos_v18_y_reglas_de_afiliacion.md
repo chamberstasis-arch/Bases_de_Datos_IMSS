@@ -73,7 +73,8 @@ La primera corrida del millón cargó y pasó la verificación, las pruebas y la
 puntos, que vienen del propio catálogo.
 
 **Tipos de unidad CAPRE y UM_COVID: no tienen ninguna unidad.** El zip depuró las unidades temporales. La cobertura
-solo cuenta los tipos con unidades.
+solo cuenta los tipos con unidades. Desde el 10 de diciembre ya no se cargan (`preparar_datos_zip.py`), como pidió la
+revisión de unidades médicas del equipo (carpeta `02_unidades_medicas`).
 
 **7 renglones del Perfil Prenatal, con los rangos de hombres y de niños:** hemoglobina, hematocrito y leucocitos.
 Nunca aplican a una embarazada de 15 a 45 años.

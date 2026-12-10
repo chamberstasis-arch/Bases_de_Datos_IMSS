@@ -7,6 +7,7 @@
 --   debe_detectar:      la sentencia entra, pero fn_revisar_reglas, _cardinalidad o _coherencia la señalan (y las
 --                       cargas, que llaman a fn_exigir_reglas antes del COMMIT, no guardarían nada).
 --   debe_detectar_clinica: lo mismo para fn_revisar_clinica (las reglas de datos/reglas).
+--   no_debe_detectar_clinica: un caso válido que fn_revisar_clinica NO debe señalar (una excepción de la regla).
 --   carga_debe_fallar:  dentro de una carga masiva (sin llaves foráneas ni disparadores mientras se copia), el dato
 --                       inválido se rechaza igual: al copiarlo, al reponer índices y llaves, o al exigir las reglas.
 --                       Con un millón de derechohabientes esta parte tarda un par de minutos.
@@ -14,10 +15,14 @@ BEGIN;
 
 CREATE TEMP TABLE prueba (n serial, regla text, resultado text, detalle text) ON COMMIT DROP;
 
-CREATE FUNCTION pg_temp.debe_fallar(regla text, sentencia text) RETURNS void LANGUAGE plpgsql AS $$
-DECLARE afectadas bigint;
+CREATE FUNCTION pg_temp.debe_fallar(regla text, sentencia text, tablas regclass[] DEFAULT ARRAY[]::regclass[])
+RETURNS void LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint; t regclass;
 BEGIN
     BEGIN
+        FOREACH t IN ARRAY tablas LOOP                          -- sin los disparadores de esas tablas: prueba la restricción sola
+            EXECUTE format('ALTER TABLE %s DISABLE TRIGGER USER', t);
+        END LOOP;
         EXECUTE sentencia;
         GET DIAGNOSTICS afectadas = ROW_COUNT;
         IF afectadas = 0 THEN
@@ -109,6 +114,30 @@ BEGIN
     END;
 END $$;
 
+CREATE FUNCTION pg_temp.no_debe_detectar_clinica(regla text, sentencia text, tablas regclass[] DEFAULT ARRAY[]::regclass[])
+RETURNS void LANGUAGE plpgsql AS $$
+DECLARE afectadas bigint; antes bigint; despues bigint; t regclass;
+BEGIN
+    SELECT coalesce(sum(x.violaciones), 0) INTO antes FROM fn_revisar_clinica() x WHERE x.regla = no_debe_detectar_clinica.regla;
+    BEGIN
+        FOREACH t IN ARRAY tablas LOOP                          -- el caso se arma a mano: sin disparadores, como en la carga masiva
+            EXECUTE format('ALTER TABLE %s DISABLE TRIGGER USER', t);
+        END LOOP;
+        EXECUTE sentencia;
+        GET DIAGNOSTICS afectadas = ROW_COUNT;
+        SELECT coalesce(sum(x.violaciones), 0) INTO despues
+          FROM fn_revisar_clinica() x
+         WHERE x.regla = no_debe_detectar_clinica.regla;
+        RAISE EXCEPTION '%', despues - antes USING ERRCODE = 'P0098';           -- deshace la sentencia
+    EXCEPTION
+        WHEN SQLSTATE 'P0098' THEN
+            INSERT INTO prueba (regla, resultado, detalle)
+            VALUES (regla || ' (excepción)', CASE WHEN afectadas = 0 THEN 'SIN CASO' WHEN SQLERRM::bigint = 0 THEN 'OK' ELSE 'FALLA' END,
+                    CASE WHEN afectadas = 0 THEN 'no hubo filas que probar' WHEN SQLERRM::bigint = 0 THEN 'la revisión la admite'
+                         ELSE 'la revisión la señaló (' || SQLERRM || ')' END);
+    END;
+END $$;
+
 -- revision_detecta: con los disparadores de esas tablas apagados (como en la carga masiva), la sentencia entra y
 -- la revisión en bloque la señala: la regla en bloque equivale al disparador.
 CREATE FUNCTION pg_temp.revision_detecta(regla text, tablas regclass[], sentencia text) RETURNS void LANGUAGE plpgsql AS $$
@@ -184,9 +213,12 @@ PERFORM pg_temp.debe_fallar('Parentesco que no está en la lista',
   $q$UPDATE beneficiario SET parentesco = 'HERM' WHERE beneficiario_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Beneficiario de sí mismo',
   $q$UPDATE beneficiario SET familiar_id = titular_id WHERE beneficiario_id = 1$q$);
+-- sin baja solo pueden estar las parejas, los padres y un hijo con incapacidad (HINC): al hijo y al estudiante el disparador les
+-- exige su baja a los 16 y a los 25 años, y a las parejas y los padres los cuidan las exclusiones de abajo
 PERFORM pg_temp.debe_fallar('La misma pareja de titular y familiar dos veces sin baja',
-  $q$INSERT INTO beneficiario (beneficiario_id, titular_id, familiar_id, parentesco)
-    SELECT 2000000000, titular_id, familiar_id, parentesco FROM beneficiario WHERE fecha_baja IS NULL LIMIT 1$q$);
+  $q$INSERT INTO beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta)
+    SELECT 2000000000 + n, b.titular_id, b.familiar_id, 'HINC', b.fecha_alta
+      FROM (SELECT * FROM beneficiario WHERE parentesco = 'HIJO' ORDER BY beneficiario_id LIMIT 1) b, generate_series(1, 2) n$q$);
 PERFORM pg_temp.debe_fallar('Registro de beneficiario con baja anterior a su alta',
   $q$UPDATE beneficiario SET fecha_baja = fecha_alta - 1 WHERE beneficiario_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Tipo de registro que no es asegurado ni beneficiario',
@@ -243,6 +275,90 @@ PERFORM pg_temp.debe_fallar('Defunción con condición clínica',
      WHERE egreso_id = (SELECT min(egreso_id) FROM egreso WHERE condicion_clinica IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Incapacidad con un ramo que no está en la lista',
   $q$UPDATE incapacidad SET ramo_seguro = 'XX' WHERE serie_folio = 'FIC-I00000001'$q$);
+PERFORM pg_temp.debe_fallar('CURP con dígito verificador incorrecto',
+  $q$UPDATE derechohabiente SET curp = left(curp, 17) || ((right(curp, 1)::int + 1) % 10)::text WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('NSS con dígito verificador incorrecto',
+  $q$UPDATE derechohabiente SET nss = left(nss, 10) || ((right(nss, 1)::int + 1) % 10)::text WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Empleado con CURP de dígito verificador incorrecto',
+  $q$UPDATE empleado SET curp = left(curp, 17) || ((right(curp, 1)::int + 1) % 10)::text
+      WHERE matricula = (SELECT min(matricula) FROM empleado)$q$);
+PERFORM pg_temp.debe_fallar('CURP que no corresponde a la fecha de nacimiento',
+  $q$UPDATE derechohabiente SET fecha_nacimiento = fecha_nacimiento + 1
+      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente
+                                   WHERE to_char(fecha_nacimiento, 'MMDD') < '1231' AND fecha_alta > fecha_nacimiento + 1)$q$);
+PERFORM pg_temp.debe_fallar('CURP que no corresponde al sexo',
+  $q$UPDATE derechohabiente SET sexo = CASE sexo WHEN 'H' THEN 'M' ELSE 'H' END,
+           agregado_medico = left(agregado_medico, 1) || CASE sexo WHEN 'H' THEN 'F' ELSE 'M' END || substr(agregado_medico, 3)
+      WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('CURP con la posición 17 que no corresponde a su siglo',
+  $q$UPDATE derechohabiente d SET curp = x.c17 || fn_curp_digito(x.c17)
+      FROM (SELECT derechohabiente_id, left(curp, 16) || CASE WHEN substr(curp, 17, 1) ~ '[0-9]' THEN 'A' ELSE '0' END AS c17
+              FROM derechohabiente WHERE derechohabiente_id = 1) x
+     WHERE d.derechohabiente_id = x.derechohabiente_id$q$);
+PERFORM pg_temp.debe_fallar('Nombre del derechohabiente en blanco',
+  $q$UPDATE derechohabiente SET nombres = '   ' WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Dosis en blanco',
+  $q$UPDATE detalle_receta SET dosis = '' WHERE detalle_receta_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Frecuencia en blanco',
+  $q$UPDATE detalle_receta SET frecuencia = ' ' WHERE detalle_receta_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Domicilio del derechohabiente en blanco',
+  $q$UPDATE derechohabiente SET calle = ' ' WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Nombre del empleado en blanco',
+  $q$UPDATE empleado SET nombres = '' WHERE matricula = (SELECT min(matricula) FROM empleado)$q$);
+PERFORM pg_temp.debe_fallar('Diagnóstico de la nota médica en blanco',
+  $q$UPDATE nota_medica SET diagnostico = '' WHERE nota_medica_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Diagnóstico presuntivo en blanco',
+  $q$UPDATE solicitud_estudio SET diagnostico_presuntivo = ' ' WHERE folio = (SELECT min(folio) FROM solicitud_estudio)$q$);
+PERFORM pg_temp.debe_fallar('Diagnóstico de ingreso en blanco',
+  $q$UPDATE ingreso SET diagnostico_ingreso = '' WHERE ingreso_id = (SELECT min(ingreso_id) FROM ingreso)$q$);
+PERFORM pg_temp.debe_fallar('Diagnóstico de egreso en blanco',
+  $q$UPDATE egreso SET diagnostico_egreso = '' WHERE egreso_id = (SELECT min(egreso_id) FROM egreso)$q$);
+PERFORM pg_temp.debe_fallar('Escala de Glasgow incompleta',
+  $q$UPDATE triage SET respuesta_verbal = NULL
+      WHERE triage_id = (SELECT min(triage_id) FROM triage WHERE respuesta_verbal IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Presión sistólica sin diastólica',
+  $q$UPDATE signos_vitales SET presion_diastolica = NULL
+      WHERE signos_vitales_id = (SELECT min(signos_vitales_id) FROM signos_vitales WHERE presion_diastolica IS NOT NULL)$q$);
+PERFORM pg_temp.debe_fallar('Toma de signos vitales sin ninguna medida',
+  $q$UPDATE signos_vitales SET peso = NULL, talla = NULL, presion_sistolica = NULL, presion_diastolica = NULL,
+           temperatura = NULL, frecuencia_cardiaca = NULL, frecuencia_respiratoria = NULL, glucosa = NULL,
+           saturacion_oxigeno = NULL
+      WHERE signos_vitales_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Parámetro sin valor de referencia',
+  $q$UPDATE parametro SET valor_ref_min = NULL, valor_ref_max = NULL, valor_ref_texto = NULL WHERE parametro_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Recaída de una incapacidad por maternidad',
+  $q$UPDATE incapacidad SET tipo = 'REC'
+      WHERE serie_folio = (SELECT min(serie_folio) FROM incapacidad WHERE ramo_seguro = 'MAT')$q$,
+  ARRAY['incapacidad'::regclass]);          -- sin disparador: el de recaídas la rechazaría antes por otra razón
+PERFORM pg_temp.debe_fallar('Segunda pareja vigente del mismo titular',
+  $q$INSERT INTO beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta)
+    SELECT 2000000000, b.titular_id, o.familiar_id, 'CONC', b.fecha_alta
+      FROM beneficiario b
+      JOIN beneficiario o ON o.parentesco = 'CONY' AND o.titular_id <> b.titular_id AND o.familiar_id <> b.titular_id
+     WHERE b.parentesco = 'CONY' AND b.fecha_baja IS NULL
+     ORDER BY b.beneficiario_id, o.beneficiario_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Dos padres vigentes del mismo titular',
+  $q$INSERT INTO beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta)
+    SELECT 2000000001, b.titular_id, o.familiar_id, 'PADR', b.fecha_alta
+      FROM beneficiario b
+      JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id
+      JOIN beneficiario o ON o.parentesco = 'PADR' AND o.titular_id <> b.titular_id AND o.familiar_id <> b.titular_id
+      JOIN derechohabiente f ON f.derechohabiente_id = o.familiar_id AND f.fecha_defuncion IS NULL
+                            AND f.fecha_nacimiento < t.fecha_nacimiento - 4400
+     WHERE b.parentesco = 'PADR' AND b.fecha_baja IS NULL AND t.fecha_defuncion IS NULL
+     ORDER BY b.beneficiario_id, o.beneficiario_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Dos parejas del mismo titular con periodos que se traslapan en el historial',
+  $q$INSERT INTO beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta, fecha_baja)
+    SELECT 2000000002, b.titular_id, o.familiar_id, 'CONC', b.fecha_alta - 400, b.fecha_alta + 30
+      FROM beneficiario b
+      JOIN beneficiario o ON o.parentesco = 'CONY' AND o.titular_id <> b.titular_id AND o.familiar_id <> b.titular_id
+      JOIN derechohabiente f ON f.derechohabiente_id = o.familiar_id
+     WHERE b.parentesco = 'CONY' AND b.fecha_baja IS NULL AND f.fecha_nacimiento < b.fecha_alta - 400 - 6600
+     ORDER BY b.beneficiario_id, o.beneficiario_id LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Dos médicos tratantes a la vez en el mismo ingreso',
+  $q$INSERT INTO medico_trata (medico_trata_id, ingreso_id, empleado_matricula, rol, fecha_hora_inicio, fecha_hora_fin)
+    SELECT 2000000000, ingreso_id, empleado_matricula, 'tratante', fecha_hora_inicio, fecha_hora_fin
+      FROM medico_trata WHERE rol = 'tratante' ORDER BY medico_trata_id LIMIT 1$q$);
 
 -- ---- Disparadores
 PERFORM pg_temp.debe_fallar('Egreso de urgencias antes de la cita',
@@ -338,7 +454,7 @@ PERFORM pg_temp.debe_fallar('Cita atendida con fecha futura',
       WHERE cita_id = (SELECT min(cita_id) FROM cita WHERE estatus = 'atendida')$q$);
 PERFORM pg_temp.debe_fallar('Dar por atendida una cita cuya nota médica no tiene diagnóstico (diferida)',
   $q$UPDATE cita SET estatus = 'atendida'
-      WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE estatus = 'programada' AND tipo <> 'urgencia'
+      WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE estatus = 'programada' AND tipo IN ('medicina_familiar', 'especialidad')
                          AND fecha_hora <= LOCALTIMESTAMP)$q$);
 PERFORM pg_temp.debe_fallar('Nota de consulta firmada por otro médico que el que atendió la cita',
   $q$UPDATE nota_medica n SET empleado_matricula = (SELECT min(e.matricula) FROM empleado e
@@ -387,6 +503,15 @@ PERFORM pg_temp.debe_fallar('Incapacidades traslapadas de la misma persona',
   $q$INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
     SELECT cita_id, 'PRUEBA-T', ramo_seguro, 'INI', fecha_expedicion, fecha_inicio, dias_autorizados
       FROM incapacidad ORDER BY serie_folio LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Incapacidad por maternidad de un hombre',
+  $q$UPDATE incapacidad SET ramo_seguro = 'MAT'
+      WHERE serie_folio = (SELECT min(i.serie_folio) FROM v_incapacidad i JOIN derechohabiente d USING (derechohabiente_id)
+                            WHERE d.sexo = 'H' AND i.tipo = 'INI')$q$);
+PERFORM pg_temp.debe_fallar('Pareja menor de edad al darse de alta como beneficiario',
+  $q$UPDATE beneficiario b SET fecha_alta = f.fecha_nacimiento + INTERVAL '17 years'
+      FROM derechohabiente f
+     WHERE f.derechohabiente_id = b.familiar_id
+       AND b.beneficiario_id = (SELECT min(beneficiario_id) FROM beneficiario WHERE parentesco = 'CONY')$q$);
 PERFORM pg_temp.debe_fallar('Subsecuente que no empieza al día siguiente de que termina otra incapacidad de su ramo',
   $q$UPDATE incapacidad SET fecha_inicio = fecha_inicio + 5
       WHERE serie_folio = (SELECT min(i.serie_folio) FROM v_incapacidad i
@@ -405,15 +530,16 @@ PERFORM pg_temp.debe_fallar('Cita sin ingreso hospitalario con más de una incap
 PERFORM pg_temp.debe_cumplir('Alta de derechohabiente: se abre su expediente',
   $q$INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
                                  fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado)
-    SELECT '99999999999', agregado_medico, tipo_registro, 'ZZZZ' || substr(curp, 5), nombres, primer_apellido, sexo, fecha_nacimiento,
+    SELECT '99999999990', agregado_medico, tipo_registro, 'ZZZZ' || substr(curp, 5, 13) || fn_curp_digito('ZZZZ' || substr(curp, 5, 13)),
+           nombres, primer_apellido, sexo, fecha_nacimiento,
            fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado
       FROM derechohabiente WHERE derechohabiente_id = 1$q$,
-  $q$SELECT EXISTS (SELECT 1 FROM expediente x JOIN derechohabiente d USING (derechohabiente_id) WHERE d.nss = '99999999999')$q$);
+  $q$SELECT EXISTS (SELECT 1 FROM expediente x JOIN derechohabiente d USING (derechohabiente_id) WHERE d.nss = '99999999990')$q$);
 PERFORM pg_temp.debe_cumplir('Consulta: al empezar la atención se crea la nota médica; se completa y la cita queda atendida',
   $q$DO $d$
     DECLARE c integer;
     BEGIN
-        SELECT min(cita_id) INTO c FROM v_cita WHERE estatus = 'programada' AND tipo <> 'urgencia' AND fecha_hora <= LOCALTIMESTAMP;
+        SELECT min(cita_id) INTO c FROM v_cita WHERE estatus = 'programada' AND tipo IN ('medicina_familiar', 'especialidad') AND fecha_hora <= LOCALTIMESTAMP;
         UPDATE cita SET motivo = 'PRUEBA consulta', estatus = 'en_atencion' WHERE cita_id = c;
         UPDATE nota_medica SET diagnostico = 'J00 Rinofaringitis aguda [resfriado común]' WHERE cita_id = c;
         UPDATE cita SET estatus = 'atendida' WHERE cita_id = c;
@@ -918,6 +1044,32 @@ PERFORM pg_temp.debe_detectar_clinica('Prueba de embarazo que contradice el diag
               JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
              WHERE p.nombre = 'Prueba Inmunológica de Embarazo en Orina' AND r.valor_texto = 'Negativo'
                AND s.diagnostico_presuntivo !~ '^(O|Z3)')$q$);
+-- Beta-hCG alta: con un diagnóstico que no es de embarazo se detecta; con el de un tumor de testículo (C62) es un marcador
+-- y se admite. La carga básica no trae ninguna Beta-hCG, así que cada prueba arma su caso.
+PERFORM pg_temp.revision_detecta('Prueba de embarazo que contradice el diagnóstico',
+  ARRAY['resultado'::regclass, 'solicitud_estudio'::regclass],
+  $q$WITH t AS (SELECT r.resultado_id, ds.solicitud_estudio_folio AS folio
+                  FROM resultado r JOIN detalle_solicitud ds USING (detalle_solicitud_id)
+                 WHERE r.valor_numerico IS NOT NULL ORDER BY r.resultado_id LIMIT 1),
+          s AS (UPDATE solicitud_estudio SET diagnostico_presuntivo = 'J00 Rinofaringitis aguda [resfriado común]'
+                 WHERE folio = (SELECT folio FROM t) RETURNING folio)
+     UPDATE resultado SET parametro_id = (SELECT min(parametro_id) FROM parametro WHERE nombre = 'Fracción Beta-hCG Cuantitativa'),
+                          valor_numerico = 1500
+      WHERE resultado_id = (SELECT resultado_id FROM t)$q$);
+PERFORM pg_temp.no_debe_detectar_clinica('Prueba de embarazo que contradice el diagnóstico',
+  $q$WITH t AS (SELECT r.resultado_id, ds.solicitud_estudio_folio AS folio
+                  FROM resultado r JOIN detalle_solicitud ds USING (detalle_solicitud_id)
+                 WHERE r.valor_numerico IS NOT NULL ORDER BY r.resultado_id LIMIT 1),
+          s AS (UPDATE solicitud_estudio SET diagnostico_presuntivo = 'C62.9 Tumor maligno del testículo, sin otra especificación'
+                 WHERE folio = (SELECT folio FROM t) RETURNING folio)
+     UPDATE resultado SET parametro_id = (SELECT min(parametro_id) FROM parametro WHERE nombre = 'Fracción Beta-hCG Cuantitativa'),
+                          valor_numerico = 1500
+      WHERE resultado_id = (SELECT resultado_id FROM t)$q$,
+  ARRAY['resultado'::regclass, 'solicitud_estudio'::regclass]);
+PERFORM pg_temp.debe_detectar_clinica('Estudio de laboratorio con un método distinto al suyo',
+  $q$UPDATE detalle_solicitud SET metodo = 'Microscopía'
+      WHERE detalle_solicitud_id = (SELECT min(d.detalle_solicitud_id) FROM detalle_solicitud d
+              JOIN estudio e USING (estudio_id) WHERE e.nombre LIKE 'Antígeno Prostático%')$q$);
 PERFORM pg_temp.debe_detectar_clinica('Indicación impropia de la edad o de lo que padece la persona',
   $q$UPDATE nota_medica SET recomendaciones = 'Lactancia materna exclusiva.'
       WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM nota_medica n JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
@@ -928,8 +1080,15 @@ PERFORM pg_temp.debe_detectar_clinica('Hermanos nacidos con pocos meses de difer
          par AS (SELECT a.f, b.id FROM hijo a JOIN hijo b ON b.titular_id = a.titular_id AND b.f > a.f
                   ORDER BY b.id LIMIT 1)
     UPDATE derechohabiente d SET fecha_nacimiento = par.f + 100,
+           curp = left(overlay(d.curp PLACING to_char(par.f + 100, 'YYMMDD') FROM 5 FOR 6), 17)
+                  || fn_curp_digito(overlay(d.curp PLACING to_char(par.f + 100, 'YYMMDD') FROM 5 FOR 6)),
            agregado_medico = '9' || substr(d.agregado_medico, 2, 1) || to_char(par.f + 100, 'YYYY') || substr(d.agregado_medico, 7)
       FROM par WHERE d.derechohabiente_id = par.id$q$);
+PERFORM pg_temp.revision_detecta('Incapacidad por maternidad de quien no es mujer',
+  ARRAY['incapacidad'::regclass],
+  $q$UPDATE incapacidad SET ramo_seguro = 'MAT'
+      WHERE serie_folio = (SELECT min(i.serie_folio) FROM v_incapacidad i JOIN derechohabiente d USING (derechohabiente_id)
+                            WHERE d.sexo = 'H' AND i.tipo = 'INI')$q$);
 PERFORM pg_temp.revision_detecta('Puesto de trabajo que no corresponde a la modalidad o a la actividad del patrón',
   ARRAY['afiliacion'::regclass],
   $q$UPDATE afiliacion SET puesto_trabajo = 'Abogado'
@@ -955,6 +1114,10 @@ PERFORM pg_temp.debe_detectar_clinica('Regla de áreas (areas.csv) con un área 
   $q$UPDATE area_medica SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(area) FROM regla_areas)$q$);
 PERFORM pg_temp.debe_detectar_clinica('Regla de estudios (estudios.csv) con un estudio que no está en el catálogo',
   $q$UPDATE estudio SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(estudio) FROM regla_estudios)$q$);
+PERFORM pg_temp.debe_detectar_clinica('Regla de métodos (metodos.csv) con un estudio que no está en el catálogo',
+  $q$UPDATE estudio SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(estudio) FROM regla_metodos)$q$);
+PERFORM pg_temp.debe_detectar_clinica('Estudio de laboratorio sin método en metodos.csv',
+  $q$UPDATE estudio SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(estudio) FROM regla_metodos)$q$);
 PERFORM pg_temp.debe_detectar_clinica('Regla de resultados (resultados.csv) con un parámetro que no está en el catálogo',
   $q$UPDATE parametro SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(parametro) FROM regla_resultados)$q$);
 PERFORM pg_temp.debe_detectar_clinica('Regla de medicamentos (medicamentos.csv) que no toca ningún medicamento del catálogo',

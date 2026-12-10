@@ -85,7 +85,7 @@ SELECT 'Califica: parentesco que no corresponde a la edad o al sexo del benefici
                                    OR coalesce(r.fecha_baja, 'infinity') > b.fecha_nacimiento + INTERVAL '25 years'))
     OR (r.parentesco IN ('PADR', 'MADR') AND (b.fecha_nacimiento > t.fecha_nacimiento - INTERVAL '12 years'
                                               OR b.sexo <> CASE r.parentesco WHEN 'PADR' THEN 'H' ELSE 'M' END))
-    OR (r.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > CURRENT_DATE - INTERVAL '18 years')
+    OR (r.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > r.fecha_alta - INTERVAL '18 years')
 UNION ALL
 SELECT 'Se adscribe: dos adscripciones del mismo derechohabiente en el mismo periodo', count(*)
   FROM adscripcion a
@@ -557,6 +557,10 @@ SELECT 'Incapacidad sin un empleo vigente al iniciar', count(*)
   FROM incapacidad i
  WHERE NOT EXISTS (SELECT 1 FROM v_incapacidad_empleo e WHERE e.serie_folio = i.serie_folio)
 UNION ALL
+SELECT 'Incapacidad por maternidad de quien no es mujer', count(*)
+  FROM v_incapacidad i JOIN derechohabiente d USING (derechohabiente_id)
+ WHERE i.ramo_seguro = 'MAT' AND d.sexo <> 'M'
+UNION ALL
 -- sin interrupción: si pasan días sin cubrir, la siguiente ya es una inicial
 SELECT 'Subsecuente que no empieza al día siguiente de que termina otra incapacidad de su ramo', count(*)
   FROM v_incapacidad i
@@ -755,7 +759,12 @@ UNION ALL
 SELECT 'Prueba de embarazo que contradice el diagnóstico', count(*)
   FROM medido r JOIN regla_resultados x ON x.parametro = r.nombre
  WHERE (x.regla = 'embarazo' AND (r.valor_texto = 'Positivo') <> (r.dx ~ x.patron))
-    OR (x.regla = 'embarazo_hcg' AND (r.valor_numerico > 25) <> (r.dx ~ x.patron))
+    OR (x.regla = 'embarazo_hcg' AND (r.valor_numerico > 25) <> (r.dx ~ x.patron)
+        AND NOT (x.marcador IS NOT NULL AND r.dx ~ x.marcador))      -- marcador de tumor (C62): puede salir alto
+UNION ALL
+SELECT 'Estudio de laboratorio con un método distinto al suyo', count(*)
+  FROM detalle_solicitud d JOIN estudio e USING (estudio_id) JOIN regla_metodos x ON x.estudio = e.nombre
+ WHERE d.metodo IS DISTINCT FROM x.metodo
 -- ---- Indicaciones, familia, empleo y domicilio
 UNION ALL
 SELECT 'Indicación impropia de la edad o de lo que padece la persona', count(*)
@@ -787,8 +796,8 @@ SELECT 'Código postal que no corresponde al estado del domicilio (derechohabien
  WHERE x.estado IS NULL OR left(d.codigo_postal, 2)::int NOT BETWEEN x.cp_min AND x.cp_max
 UNION ALL
 SELECT 'Triage con un Glasgow que no corresponde a su color', count(*)
-  FROM triage t JOIN regla_triage x ON x.color = t.color
- WHERE t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora NOT BETWEEN x.glasgow_min AND x.glasgow_max
+  FROM triage t JOIN regla_triage_colores x ON x.color = t.color AND x.signo = 'glasgow'
+ WHERE t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora NOT BETWEEN x.minimo AND x.maximo
 -- ---- Las reglas de datos/reglas contra los catálogos: se unen por nombre o clave, así que si un catálogo cambia (otro
 -- nombre de área, estudio, parámetro o medicamento; otra clave de modalidad) la regla dejaría de aplicarse sin avisar
 UNION ALL
@@ -797,6 +806,12 @@ SELECT 'Regla de áreas (areas.csv) con un área que no está en el catálogo', 
 UNION ALL
 SELECT 'Regla de estudios (estudios.csv) con un estudio que no está en el catálogo', count(*)
   FROM regla_estudios x WHERE NOT EXISTS (SELECT 1 FROM estudio e WHERE e.nombre = x.estudio)
+UNION ALL
+SELECT 'Regla de métodos (metodos.csv) con un estudio que no está en el catálogo', count(*)
+  FROM regla_metodos x WHERE NOT EXISTS (SELECT 1 FROM estudio e WHERE e.nombre = x.estudio)
+UNION ALL
+SELECT 'Estudio de laboratorio sin método en metodos.csv', count(*)
+  FROM estudio e WHERE e.tipo = 'laboratorio' AND NOT EXISTS (SELECT 1 FROM regla_metodos x WHERE x.estudio = e.nombre)
 UNION ALL
 SELECT 'Regla de resultados (resultados.csv) con un parámetro que no está en el catálogo', count(*)
   FROM regla_resultados x WHERE NOT EXISTS (SELECT 1 FROM parametro p WHERE p.nombre = x.parametro)

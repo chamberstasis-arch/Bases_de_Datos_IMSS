@@ -25,6 +25,8 @@ CREATE TABLE empleado (
     cedula_especialidad VARCHAR(10) CONSTRAINT uq_empleado_cedula_especialidad UNIQUE,
     telefono            VARCHAR(15)  CONSTRAINT ck_empleado_telefono CHECK (telefono ~ '^[0-9]{10}$'),
     correo_electronico  VARCHAR(100) CONSTRAINT ck_empleado_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
+    CONSTRAINT ck_empleado_curp_digito CHECK (right(curp, 1) = fn_curp_digito(curp)),
+    CONSTRAINT ck_empleado_nombre CHECK (btrim(nombres) <> '' AND btrim(primer_apellido) <> ''),
     CONSTRAINT ck_empleado_medico_con_cedula CHECK (puesto <> 'medico' OR cedula_profesional IS NOT NULL),
     CONSTRAINT ck_empleado_especialidad_con_cedula CHECK (especialidad_id IS NULL OR cedula_especialidad IS NOT NULL)
 );

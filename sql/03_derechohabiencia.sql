@@ -30,6 +30,16 @@ CREATE TABLE derechohabiente (
     correo_electronico VARCHAR(100) CONSTRAINT ck_derechohabiente_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
     CONSTRAINT uq_derechohabiente_nss_agregado UNIQUE (nss, agregado_medico),
     CONSTRAINT uq_derechohabiente_curp_tipo_registro UNIQUE (curp, tipo_registro),
+    CONSTRAINT ck_derechohabiente_nss_digito CHECK (right(nss, 1) = fn_nss_digito(nss)),
+    CONSTRAINT ck_derechohabiente_curp_digito CHECK (right(curp, 1) = fn_curp_digito(curp)),
+    -- la CURP lleva la fecha de nacimiento (AAMMDD) y el sexo de la persona
+    CONSTRAINT ck_derechohabiente_curp_datos CHECK (substr(curp, 5, 6) = to_char(fecha_nacimiento, 'YYMMDD')
+                                                    AND substr(curp, 11, 1) = sexo),
+    -- posición 17 de la CURP (RENAPO): un dígito si la persona nació antes del 2000, una letra desde el 2000
+    CONSTRAINT ck_derechohabiente_curp_siglo CHECK ((substr(curp, 17, 1) ~ '[0-9]') = (fecha_nacimiento < DATE '2000-01-01')),
+    CONSTRAINT ck_derechohabiente_textos CHECK (btrim(nombres) <> '' AND btrim(primer_apellido) <> '' AND btrim(calle) <> ''
+                                                AND btrim(numero_exterior) <> '' AND btrim(colonia) <> ''
+                                                AND btrim(municipio) <> '' AND btrim(estado) <> ''),
     CONSTRAINT ck_derechohabiente_alta CHECK (fecha_alta >= fecha_nacimiento),
     CONSTRAINT ck_derechohabiente_defuncion CHECK (fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento)
 );
@@ -52,7 +62,13 @@ CREATE TABLE beneficiario (
     fecha_alta      DATE       NOT NULL DEFAULT CURRENT_DATE,
     fecha_baja      DATE,
     CONSTRAINT ck_beneficiario_distintos CHECK (titular_id <> familiar_id),
-    CONSTRAINT ck_beneficiario_fechas CHECK (fecha_baja IS NULL OR fecha_baja >= fecha_alta)
+    CONSTRAINT ck_beneficiario_fechas CHECK (fecha_baja IS NULL OR fecha_baja >= fecha_alta),
+    -- a lo más una pareja (cónyuge, concubino o unión civil), un padre y una madre a la vez por titular, también en el
+    -- historial: dos periodos del mismo vínculo no se traslapan (la baja vacía cuenta como abierta)
+    CONSTRAINT ex_beneficiario_una_pareja EXCLUDE USING gist
+               (titular_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('CONY', 'CONC', 'UCIV')),
+    CONSTRAINT ex_beneficiario_un_padre EXCLUDE USING gist
+               (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR'))
 );
 COMMENT ON TABLE beneficiario IS '[ASOCIATIVA] {derechohabiencia} Quién es beneficiario de quién y con qué parentesco, con historial';
 CREATE UNIQUE INDEX uq_beneficiario_vigente ON beneficiario (titular_id, familiar_id) WHERE fecha_baja IS NULL;

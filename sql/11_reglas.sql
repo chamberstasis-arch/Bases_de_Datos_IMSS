@@ -240,14 +240,14 @@ BEGIN
     SELECT * INTO b FROM derechohabiente WHERE derechohabiente_id = NEW.familiar_id;
     SELECT * INTO t FROM derechohabiente WHERE derechohabiente_id = NEW.titular_id;
     -- parentesco: hijos al menos 12 años menores; HIJO hasta los 16, HEST de 16 a 25; padres 12 años mayores y del
-    -- sexo que dice el parentesco; parejas mayores de edad
+    -- sexo que dice el parentesco; parejas mayores de edad al darse de alta
     IF (NEW.parentesco IN ('HIJO', 'HEST', 'HINC') AND b.fecha_nacimiento < t.fecha_nacimiento + INTERVAL '12 years')
        OR (NEW.parentesco = 'HIJO' AND baja >= b.fecha_nacimiento + INTERVAL '16 years')
        OR (NEW.parentesco = 'HEST' AND (baja < b.fecha_nacimiento + INTERVAL '16 years'
                                         OR baja > b.fecha_nacimiento + INTERVAL '25 years'))
        OR (NEW.parentesco IN ('PADR', 'MADR') AND (b.fecha_nacimiento > t.fecha_nacimiento - INTERVAL '12 years'
                                                    OR b.sexo <> CASE NEW.parentesco WHEN 'PADR' THEN 'H' ELSE 'M' END))
-       OR (NEW.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > CURRENT_DATE - INTERVAL '18 years') THEN
+       OR (NEW.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > NEW.fecha_alta - INTERVAL '18 years') THEN
         PERFORM fn_rechazar(format('El parentesco %s no corresponde a la edad o al sexo del beneficiario %s',
                                    NEW.parentesco, NEW.familiar_id));
     END IF;
@@ -961,6 +961,9 @@ BEGIN
     END IF;
     IF NEW.fecha_inicio > muerte THEN
         PERFORM fn_rechazar('La incapacidad empieza después de la defunción');
+    END IF;
+    IF NEW.ramo_seguro = 'MAT' AND (SELECT sexo FROM derechohabiente WHERE derechohabiente_id = paciente) <> 'M' THEN
+        PERFORM fn_rechazar('La incapacidad por maternidad es solo para mujeres');
     END IF;
     IF EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id) JOIN derechohabiente o USING (derechohabiente_id)
                 WHERE o.curp = (SELECT curp FROM derechohabiente WHERE derechohabiente_id = paciente)

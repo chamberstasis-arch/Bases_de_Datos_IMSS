@@ -23,7 +23,7 @@ CREATE TABLE nota_medica (
                      'choque_reanimacion', 'observacion', 'egreso')),
     fecha_hora      TIMESTAMP   NOT NULL,
     sintomas        TEXT,
-    diagnostico     TEXT        NOT NULL,
+    diagnostico     TEXT        NOT NULL CONSTRAINT ck_nota_medica_diagnostico CHECK (btrim(diagnostico) <> ''),
     pronostico      TEXT,
     recomendaciones TEXT
 );
@@ -46,7 +46,11 @@ CREATE TABLE signos_vitales (
     glucosa                 SMALLINT      CONSTRAINT ck_signos_vitales_glucosa CHECK (glucosa BETWEEN 10 AND 1000),
     saturacion_oxigeno      SMALLINT      CONSTRAINT ck_signos_vitales_saturacion CHECK (saturacion_oxigeno BETWEEN 0 AND 100),
     imc                     NUMERIC(5, 2) GENERATED ALWAYS AS (CASE WHEN talla > 0 THEN round(peso / (talla * talla), 2) END) STORED,
-    CONSTRAINT ck_signos_vitales_presion CHECK (presion_diastolica < presion_sistolica)
+    CONSTRAINT ck_signos_vitales_presion CHECK (presion_diastolica < presion_sistolica),
+    CONSTRAINT ck_signos_vitales_presion_completa CHECK ((presion_sistolica IS NULL) = (presion_diastolica IS NULL)),
+    CONSTRAINT ck_signos_vitales_con_medida CHECK (num_nonnulls(peso, talla, presion_sistolica, presion_diastolica, temperatura,
+                                                                frecuencia_cardiaca, frecuencia_respiratoria, glucosa,
+                                                                saturacion_oxigeno) > 0)
 );
 COMMENT ON TABLE signos_vitales IS '[ENTIDAD] {expediente} Una toma de signos vitales y somatometría durante una atención';
 CREATE INDEX ix_signos_vitales_cita_id ON signos_vitales (cita_id, fecha_hora);

@@ -38,6 +38,7 @@ CREATE TABLE detalle_receta (
     cantidad          SMALLINT    NOT NULL CONSTRAINT ck_detalle_receta_cantidad CHECK (cantidad > 0),
     cantidad_surtida  SMALLINT    NOT NULL,
     CONSTRAINT ck_detalle_receta_surtida CHECK (cantidad_surtida BETWEEN 0 AND cantidad),
+    CONSTRAINT ck_detalle_receta_indicacion CHECK (btrim(dosis) <> '' AND btrim(frecuencia) <> ''),
     CONSTRAINT uq_detalle_receta_receta_medicamento UNIQUE (receta_folio, medicamento_id)
 );
 COMMENT ON TABLE detalle_receta IS '[ASOCIATIVA] {farmacia} Un medicamento recetado y cuánto se surtió';

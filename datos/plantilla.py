@@ -194,9 +194,6 @@ INDICACIONES_EGRESO = ['Reposo relativo en casa', 'Acudir a su UMF en 7 días', 
                        'Vigilar la temperatura', 'Uso de faja abdominal', 'Incapacidad por el tiempo indicado']
 MOTIVOS_CAMBIO_CAMA = ['Aislamiento', 'Cercanía a enfermería', 'Mantenimiento de la cama', 'Cambio de sala',
                        'Requiere monitoreo', 'Solicitud del paciente', 'Reacomodo por ocupación']
-METODOS_LABORATORIO = ['Fotometría automatizada', 'Citometría de flujo', 'Inmunoensayo', 'Microscopía',
-                       'Quimioluminiscencia', 'Electroquímica (ISE)', 'Turbidimetría', 'Cromatografía líquida',
-                       'Aglutinación', 'Cultivo e identificación automatizada', 'Tira reactiva y microscopía']
 
 # ------------------------------------------------------------------------------------------- reglas clínicas
 # Categoría del diagnóstico (inicio del nombre en diagnostico.csv) -> sistemas de sintoma.csv que la explican.

@@ -50,22 +50,22 @@ SELECT n, estado::text AS estado, cp_min::numeric AS cp_min, cp_max::numeric AS 
 CREATE VIEW public.regla_crecimiento AS
 SELECT n, sexo::text AS sexo, edad::numeric AS edad, talla_cm::numeric AS talla_cm
   FROM (VALUES
-    (1, 'H', '0', '50'),
-    (2, 'H', '1', '76'),
-    (3, 'H', '2', '87'),
-    (4, 'H', '5', '110'),
-    (5, 'H', '10', '138'),
-    (6, 'H', '12', '149'),
-    (7, 'H', '15', '169'),
-    (8, 'H', '18', '171'),
-    (9, 'M', '0', '50'),
-    (10, 'M', '1', '74'),
-    (11, 'M', '2', '86'),
-    (12, 'M', '5', '109'),
-    (13, 'M', '10', '138'),
-    (14, 'M', '12', '150'),
-    (15, 'M', '15', '157'),
-    (16, 'M', '18', '158')
+    (1, 'H', '0', '49.9'),
+    (2, 'H', '1', '75.7'),
+    (3, 'H', '2', '87.1'),
+    (4, 'H', '5', '110.0'),
+    (5, 'H', '10', '137.8'),
+    (6, 'H', '12', '149.1'),
+    (7, 'H', '15', '169.0'),
+    (8, 'H', '18', '176.1'),
+    (9, 'M', '0', '49.1'),
+    (10, 'M', '1', '74.0'),
+    (11, 'M', '2', '85.7'),
+    (12, 'M', '5', '109.4'),
+    (13, 'M', '10', '138.6'),
+    (14, 'M', '12', '151.2'),
+    (15, 'M', '15', '161.7'),
+    (16, 'M', '18', '163.1')
   ) AS t (n, sexo, edad, talla_cm);
 
 CREATE VIEW public.regla_diagnosticos_edad AS
@@ -580,6 +580,41 @@ SELECT n, regla::text AS regla, patron::text AS patron
     (2, 'ambulatorio', '^(Z0|Z1|Z2|Z34|Z48|Z98|K0[0-5]|B07|B35|J00|L70|H52|R51)'),
     (3, 'sin_incapacidad', '^Z(0|1|2|7)')
   ) AS t (n, regla, patron);
+
+CREATE VIEW public.regla_imc_menores AS
+SELECT n, sexo::text AS sexo, edad::numeric AS edad, imc_menos1de::numeric AS imc_menos1de, imc_mediana::numeric AS imc_mediana, imc_mas1de::numeric AS imc_mas1de, imc_mas2de::numeric AS imc_mas2de, imc_mas3de::numeric AS imc_mas3de
+  FROM (VALUES
+    (1, 'H', '5', '14.1', '15.3', '16.6', '18.3', '20.2'),
+    (2, 'H', '6', '14.1', '15.3', '16.8', '18.5', '20.7'),
+    (3, 'H', '7', '14.2', '15.5', '17.0', '19.0', '21.6'),
+    (4, 'H', '8', '14.4', '15.7', '17.4', '19.7', '22.8'),
+    (5, 'H', '9', '14.6', '16.0', '17.9', '20.5', '24.3'),
+    (6, 'H', '10', '14.9', '16.4', '18.5', '21.4', '26.1'),
+    (7, 'H', '11', '15.3', '16.9', '19.2', '22.5', '28.0'),
+    (8, 'H', '12', '15.8', '17.5', '19.9', '23.6', '30.0'),
+    (9, 'H', '13', '16.4', '18.2', '20.8', '24.8', '31.7'),
+    (10, 'H', '14', '17.0', '19.0', '21.8', '25.9', '33.1'),
+    (11, 'H', '15', '17.6', '19.8', '22.7', '27.0', '34.1'),
+    (12, 'H', '16', '18.2', '20.5', '23.5', '27.9', '34.8'),
+    (13, 'H', '17', '18.8', '21.1', '24.3', '28.6', '35.2'),
+    (14, 'H', '18', '19.2', '21.7', '24.9', '29.2', '35.4'),
+    (15, 'H', '19', '19.6', '22.2', '25.4', '29.7', '35.5'),
+    (16, 'M', '5', '13.9', '15.2', '16.9', '18.9', '21.3'),
+    (17, 'M', '6', '13.9', '15.3', '17.0', '19.2', '22.1'),
+    (18, 'M', '7', '13.9', '15.4', '17.3', '19.8', '23.3'),
+    (19, 'M', '8', '14.1', '15.7', '17.7', '20.6', '24.8'),
+    (20, 'M', '9', '14.4', '16.1', '18.3', '21.5', '26.5'),
+    (21, 'M', '10', '14.8', '16.6', '19.0', '22.6', '28.4'),
+    (22, 'M', '11', '15.3', '17.2', '19.9', '23.7', '30.2'),
+    (23, 'M', '12', '16.0', '18.0', '20.8', '25.0', '31.9'),
+    (24, 'M', '13', '16.6', '18.8', '21.8', '26.2', '33.4'),
+    (25, 'M', '14', '17.2', '19.6', '22.7', '27.3', '34.7'),
+    (26, 'M', '15', '17.8', '20.2', '23.5', '28.2', '35.5'),
+    (27, 'M', '16', '18.2', '20.7', '24.1', '28.9', '36.1'),
+    (28, 'M', '17', '18.4', '21.0', '24.5', '29.3', '36.3'),
+    (29, 'M', '18', '18.6', '21.3', '24.8', '29.5', '36.3'),
+    (30, 'M', '19', '18.7', '21.4', '25.0', '29.7', '36.2')
+  ) AS t (n, sexo, edad, imc_menos1de, imc_mediana, imc_mas1de, imc_mas2de, imc_mas3de);
 
 CREATE VIEW public.regla_medicamentos AS
 SELECT n, patron::text AS patron, presentacion::text AS presentacion, edad_min::numeric AS edad_min, frecuencias::text AS frecuencias, requiere_dx::text AS requiere_dx, excluye_dx::text AS excluye_dx, familia::text AS familia, dosis::text AS dosis, dosis_nino::text AS dosis_nino, dias::text AS dias, uso::text AS uso, dosis_maxima_dia::text AS dosis_maxima_dia, riesgo_embarazo::text AS riesgo_embarazo, fuente::text AS fuente
@@ -1388,6 +1423,55 @@ SELECT n, categoria::text AS categoria, medicamento::text AS medicamento, presen
     (79, 'Neoplasias', 'Dexametasona', 'Solución inyectable 8 mg/2 mL', 'Urgencias: inyectables por categoría')
   ) AS t (n, categoria, medicamento, presentacion, fuente);
 
+CREATE VIEW public.regla_metodos AS
+SELECT n, estudio::text AS estudio, metodo::text AS metodo, fuente::text AS fuente
+  FROM (VALUES
+    (1, 'Biometría Hemática Completa (BHC)', 'Citometría de flujo e impedancia (analizador hematológico)', NULL),
+    (2, 'Velocidad de Sedimentación Globular (VSG)', 'Método de Westergren', NULL),
+    (3, 'Recuento de Reticulocitos', 'Citometría de flujo con fluorescencia', NULL),
+    (4, 'Grupo Sanguíneo y Factor Rh', 'Hemaglutinación en columna (gel)', NULL),
+    (5, 'Tiempos de Coagulación (TP, TTPa e INR)', 'Coagulometría (detección óptica del coágulo)', NULL),
+    (6, 'Dímero D Cuantitativo', 'Inmunoturbidimetría', NULL),
+    (7, 'Fibrinógeno Plasmático', 'Coagulometría (método de Clauss)', NULL),
+    (8, 'Glucosa Sérica en Ayunas', 'Fotometría enzimática (glucosa oxidasa)', NULL),
+    (9, 'Química Sanguínea de 3 Elementos', 'Fotometría enzimática automatizada', NULL),
+    (10, 'Química Sanguínea de 6 Elementos', 'Fotometría enzimática automatizada', NULL),
+    (11, 'Hemoglobina Glucosilada (HbA1c)', 'Cromatografía de intercambio iónico (HPLC)', 'https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf'),
+    (12, 'Curva de Tolerancia a la Glucosa Oral (CTGO 75 g)', 'Fotometría enzimática (glucosa oxidasa)', NULL),
+    (13, 'Perfil de Lípidos Completo', 'Fotometría enzimática colorimétrica', NULL),
+    (14, 'Pruebas de Función Hepática (PFH)', 'Fotometría enzimática automatizada', NULL),
+    (15, 'Electrolitos Séricos', 'Potenciometría con electrodo ion selectivo (ISE)', NULL),
+    (16, 'Pruebas de Función Renal', 'Fotometría (Jaffé cinético y ureasa)', NULL),
+    (17, 'Enzimas Pancreáticas (Amilasa y Lipasa)', 'Fotometría enzimática', NULL),
+    (18, 'Perfil de Hierro Completo', 'Fotometría colorimétrica e inmunoturbidimetría', NULL),
+    (19, 'Proteínas Totales y Relación Albúmina/Globulina', 'Fotometría (biuret y verde de bromocresol)', NULL),
+    (20, 'Perfil de Enzimas Cardíacas y Biomarcadores', 'Inmunoensayo por quimioluminiscencia', NULL),
+    (21, 'Gasometría Arterial', 'Electroquímica (electrodos de pH, pO2 y pCO2)', NULL),
+    (22, 'Perfil Tiroideo Completo', 'Inmunoensayo por quimioluminiscencia', 'https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29'),
+    (23, 'Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG)', 'Inmunoensayo por quimioluminiscencia', NULL),
+    (24, 'Prolactina Sérica', 'Inmunoensayo por quimioluminiscencia', NULL),
+    (25, 'Cortisol Sérico Matutino', 'Inmunoensayo por quimioluminiscencia', NULL),
+    (26, 'Insulina Basal e Índice HOMA-IR', 'Inmunoensayo por quimioluminiscencia', NULL),
+    (27, 'Examen General de Orina (EGO)', 'Fotometría de reflexión (tira reactiva) y microscopía del sedimento', 'https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf'),
+    (28, 'Microalbuminuria y Relación Albúmina/Creatinina en Orina', 'Inmunoturbidimetría', NULL),
+    (29, 'Depuración de Creatinina en Orina de 24 Horas', 'Fotometría (Jaffé cinético)', NULL),
+    (30, 'Coproparasitoscópico Seriado (3 Muestras)', 'Microscopía directa y de concentración (Faust)', NULL),
+    (31, 'Coprológico General y Sangre Oculta en Heces', 'Microscopía e inmunocromatografía (sangre oculta)', NULL),
+    (32, 'Reacciones Febriles', 'Aglutinación en placa', NULL),
+    (33, 'VDRL (Serología para Sífilis)', 'Floculación en lámina (VDRL)', NULL),
+    (34, 'Serología para VIH 1 y 2 (Tamizaje)', 'Inmunoensayo por quimioluminiscencia', NULL),
+    (35, 'Panel Viral de Hepatitis (VHB y VHC)', 'Inmunoensayo por quimioluminiscencia', 'https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29'),
+    (36, 'Perfil Reumático e Inflamatorio (PCR, FR, ASLO)', 'Inmunoturbidimetría', NULL),
+    (37, 'Antígeno Prostático Específico (APE Total y Libre)', 'Inmunoensayo por quimioluminiscencia', 'https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29'),
+    (38, 'Prueba Inmunológica de Embarazo en Orina (PIE)', 'Inmunocromatografía', NULL),
+    (39, 'Perfil Prenatal Básico IMSS', 'Citometría, fotometría, aglutinación y tira reactiva', 'https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf'),
+    (40, 'Urocultivo con Antibiograma', 'Cultivo, identificación y antibiograma automatizado', 'https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf'),
+    (41, 'Cultivo de Exudado Faríngeo con Antibiograma', 'Cultivo, identificación y antibiograma automatizado', 'https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf'),
+    (42, 'Coprocultivo con Antibiograma', 'Cultivo, identificación y antibiograma automatizado', 'https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf'),
+    (43, 'Baciloscopía en Expectoración (BAAR Seriada)', 'Tinción de Ziehl-Neelsen y microscopía', 'https://imss.gob.mx/sites/all/statics/pdf/marconormativo/NormasOficiales/4350.pdf#page=4'),
+    (44, 'Citología Cervical (Papanicolaou)', 'Tinción de Papanicolaou y microscopía', 'https://revistamedica.imss.gob.mx/index.php/revista_medica/article/view/4343')
+  ) AS t (n, estudio, metodo, fuente);
+
 CREATE VIEW public.regla_modalidad_registro AS
 SELECT n, modalidad::text AS modalidad, registro::text AS registro
   FROM (VALUES
@@ -1617,23 +1701,24 @@ SELECT n, registro::text AS registro, grupo::text AS grupo, razon_social::text A
   ) AS t (n, registro, grupo, razon_social, rfc);
 
 CREATE VIEW public.regla_resultados AS
-SELECT n, parametro::text AS parametro, regla::text AS regla, patron::text AS patron
+SELECT n, parametro::text AS parametro, regla::text AS regla, patron::text AS patron, marcador::text AS marcador
   FROM (VALUES
-    (1, 'Grupo Sanguíneo ABO', 'grupo_sanguineo', NULL),
-    (2, 'Factor Rh (Antígeno D)', 'factor_rh', NULL),
-    (3, 'Prueba Inmunológica de Embarazo en Orina', 'embarazo', '^(Z32\.1|Z3[345]|O)'),
-    (4, 'Fracción Beta-hCG Cuantitativa', 'embarazo_hcg', '^(Z32\.1|Z3[345]|O)')
-  ) AS t (n, parametro, regla, patron);
+    (1, 'Grupo Sanguíneo ABO', 'grupo_sanguineo', NULL, NULL),
+    (2, 'Factor Rh (Antígeno D)', 'factor_rh', NULL, NULL),
+    (3, 'Prueba Inmunológica de Embarazo en Orina', 'embarazo', '^(Z32\.1|Z3[345]|O)', NULL),
+    (4, 'Fracción Beta-hCG Cuantitativa', 'embarazo_hcg', '^(Z32\.1|Z3[345]|O)', '^C62')
+  ) AS t (n, parametro, regla, patron, marcador);
 
 CREATE VIEW public.regla_signos_vitales AS
-SELECT n, edad_min::numeric AS edad_min, edad_max::numeric AS edad_max, sistolica_min::numeric AS sistolica_min, sistolica_max::numeric AS sistolica_max, diastolica_min::numeric AS diastolica_min, diastolica_max::numeric AS diastolica_max, fc_min::numeric AS fc_min, fc_max::numeric AS fc_max
+SELECT n, edad_min::numeric AS edad_min, edad_max::numeric AS edad_max, sistolica_min::numeric AS sistolica_min, sistolica_max::numeric AS sistolica_max, diastolica_min::numeric AS diastolica_min, diastolica_max::numeric AS diastolica_max, fc_min::numeric AS fc_min, fc_max::numeric AS fc_max, fr_min::numeric AS fr_min, fr_max::numeric AS fr_max
   FROM (VALUES
-    (1, '0', '0', '70', '100', '45', '65', '100', '160'),
-    (2, '1', '2', '80', '105', '45', '70', '90', '150'),
-    (3, '3', '5', '85', '110', '50', '72', '80', '125'),
-    (4, '6', '11', '90', '118', '55', '75', '70', '115'),
-    (5, '12', '17', '95', '125', '60', '80', '60', '100')
-  ) AS t (n, edad_min, edad_max, sistolica_min, sistolica_max, diastolica_min, diastolica_max, fc_min, fc_max);
+    (1, '0', '0', '72', '104', '37', '56', '100', '190', '30', '53'),
+    (2, '1', '2', '86', '106', '42', '63', '98', '140', '22', '37'),
+    (3, '3', '5', '89', '112', '46', '72', '80', '120', '20', '28'),
+    (4, '6', '9', '97', '115', '57', '76', '75', '118', '18', '25'),
+    (5, '10', '11', '102', '120', '61', '80', '75', '118', '18', '25'),
+    (6, '12', '17', '110', '119', '64', '79', '60', '100', '12', '20')
+  ) AS t (n, edad_min, edad_max, sistolica_min, sistolica_max, diastolica_min, diastolica_max, fc_min, fc_max, fr_min, fr_max);
 
 CREATE VIEW public.regla_textos AS
 SELECT n, texto::text AS texto, edad_max::numeric AS edad_max, requiere_dx::text AS requiere_dx
@@ -1644,15 +1729,58 @@ SELECT n, texto::text AS texto, edad_max::numeric AS edad_max, requiere_dx::text
     (4, 'presión arterial en casa', NULL, '^(I1[0-5]|O1)')
   ) AS t (n, texto, edad_max, requiere_dx);
 
-CREATE VIEW public.regla_triage AS
-SELECT n, color::text AS color, glasgow_min::numeric AS glasgow_min, glasgow_max::numeric AS glasgow_max
+CREATE VIEW public.regla_triage_colores AS
+SELECT n, color::text AS color, signo::text AS signo, minimo::numeric AS minimo, maximo::numeric AS maximo
   FROM (VALUES
-    (1, 'rojo', '3', '8'),
-    (2, 'naranja', '9', '12'),
-    (3, 'amarillo', '13', '15'),
-    (4, 'verde', '15', '15'),
-    (5, 'azul', '15', '15')
-  ) AS t (n, color, glasgow_min, glasgow_max);
+    (1, 'rojo', 'glasgow', '3', '8'),
+    (2, 'rojo', 'saturacion', '75', '85'),
+    (3, 'rojo', 'frecuencia_cardiaca', '30', '39'),
+    (4, 'rojo', 'frecuencia_cardiaca', '141', '170'),
+    (5, 'rojo', 'presion_sistolica', '60', '79'),
+    (6, 'rojo', 'presion_sistolica', '220', '240'),
+    (7, 'rojo', 'temperatura', '33.5', '34.9'),
+    (8, 'rojo', 'temperatura', '41.0', '41.8'),
+    (9, 'rojo', 'glucosa', '30', '49'),
+    (10, 'rojo', 'glucosa', '450', '600'),
+    (11, 'naranja', 'glasgow', '9', '12'),
+    (12, 'naranja', 'saturacion', '86', '90'),
+    (13, 'naranja', 'frecuencia_cardiaca', '40', '50'),
+    (14, 'naranja', 'frecuencia_cardiaca', '121', '140'),
+    (15, 'naranja', 'presion_sistolica', '80', '89'),
+    (16, 'naranja', 'presion_sistolica', '180', '219'),
+    (17, 'naranja', 'temperatura', '35.0', '35.4'),
+    (18, 'naranja', 'temperatura', '39.6', '40.9'),
+    (19, 'naranja', 'glucosa', '50', '69'),
+    (20, 'naranja', 'glucosa', '350', '449'),
+    (21, 'amarillo', 'glasgow', '13', '15'),
+    (22, 'amarillo', 'saturacion', '91', '94'),
+    (23, 'amarillo', 'frecuencia_cardiaca', '51', '59'),
+    (24, 'amarillo', 'frecuencia_cardiaca', '101', '120'),
+    (25, 'amarillo', 'presion_sistolica', '90', '99'),
+    (26, 'amarillo', 'presion_sistolica', '160', '179'),
+    (27, 'amarillo', 'temperatura', '38.5', '39.5'),
+    (28, 'amarillo', 'glucosa', '250', '349'),
+    (29, 'verde', 'glasgow', '15', '15'),
+    (30, 'verde', 'saturacion', '95', '100'),
+    (31, 'verde', 'frecuencia_cardiaca', '60', '100'),
+    (32, 'verde', 'presion_sistolica', '100', '159'),
+    (33, 'verde', 'temperatura', '37.6', '38.4'),
+    (34, 'verde', 'glucosa', '140', '249'),
+    (35, 'azul', 'glasgow', '15', '15'),
+    (36, 'azul', 'saturacion', '96', '100'),
+    (37, 'azul', 'frecuencia_cardiaca', '60', '95'),
+    (38, 'azul', 'presion_sistolica', '100', '139'),
+    (39, 'azul', 'temperatura', '36.0', '37.5'),
+    (40, 'azul', 'glucosa', '70', '139')
+  ) AS t (n, color, signo, minimo, maximo);
+
+CREATE VIEW public.regla_triage_gravedad AS
+SELECT n, gravedad::text AS gravedad, rojo::numeric AS rojo, naranja::numeric AS naranja, amarillo::numeric AS amarillo, verde::numeric AS verde, azul::numeric AS azul
+  FROM (VALUES
+    (1, 'Grave', '15', '35', '40', '10', '0'),
+    (2, 'Moderada', '2', '4', '49', '31', '14'),
+    (3, 'Leve', '0', '2', '28', '50', '20')
+  ) AS t (n, gravedad, rojo, naranja, amarillo, verde, azul);
 
 CREATE VIEW public.regla_turnos AS
 SELECT n, turno::text AS turno, hora_inicio::numeric AS hora_inicio, hora_fin::numeric AS hora_fin

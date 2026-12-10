@@ -13,8 +13,17 @@ eso, los disparadores hacen dos cosas:
   disparadores `tg_automatico` y `tg_egreso_urgencias`.
 
 Lo que cabe en una sola fila no necesita disparador: lo exigen los `CHECK` de la tabla. Por ejemplo, el egreso y el
-destino de urgencias van juntos, y una solicitud admitida no se cancela Lo mismo vale para el medicamento: su `uso` es ambulatorio o de urgencias, su `riesgo_embarazo` es A, B, C, D o X y su
-`dosis_maxima_dia` no puede faltar.
+destino de urgencias van juntos, y una solicitud admitida no se cancela. Lo mismo vale para el medicamento: su `uso` es ambulatorio o de urgencias, su
+`riesgo_embarazo` es A, B, C, D o X y su `dosis_maxima_dia` no puede faltar. También son `CHECK`: los dígitos verificadores
+del NSS (Luhn) y de la CURP; la CURP con la fecha de nacimiento, el siglo (la posición 17 es un dígito antes del 2000 y una
+letra desde el 2000) y el sexo de la persona; que nombres, domicilio, diagnósticos, dosis y frecuencia no vayan en blanco;
+la escala de Glasgow completa o ausente; la presión sistólica con su diastólica y una toma de signos con al menos una
+medida; un parámetro con algún valor de referencia; y que la maternidad no tenga recaída.
+
+Lo que se traslapa en el tiempo lo exigen las exclusiones, como las camas de `asigna`: un solo médico tratante a la vez en
+cada ingreso (`ex_medico_trata_un_tratante`) y, por titular, una sola pareja, un solo padre y una sola madre a la vez,
+incluso en el historial (`ex_beneficiario_una_pareja`, `ex_beneficiario_un_padre`). El índice único
+`uq_beneficiario_vigente` impide el mismo vínculo dos veces sin baja.
 
 Además, `tg_cierre` revisa cada cita al terminar la transacción (`COMMIT`), y `tg_unico_abierto` revisa los
 ingresos. Así, dentro de una transacción los pasos pueden ir en cualquier orden.
@@ -33,7 +42,7 @@ Resumen por flujo. La guía completa, con cada `INSERT` y cómo encontrar los ID
 ```sql
 INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
                              fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado)
-VALUES ('12345678901', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'H', '1990-01-01', CURRENT_DATE,
+VALUES ('12345678903', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN07', 'Juan', 'Pérez', 'H', '1990-01-01', CURRENT_DATE,
         'Reforma', '10', 'Centro', '06000', 'Cuauhtémoc', 'Ciudad de México');
 -- automático: se abre su expediente, con fecha de apertura igual a la de alta
 INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta) VALUES (…);
@@ -207,7 +216,7 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `cama` | V | solo en áreas que admiten camas | Cama en un área que no admite camas |
 | `derechohabiente` | V | código postal de su estado; agregado médico acorde al sexo, al año de nacimiento y al tipo de registro (tipo de asegurado o parentesco); el tipo de registro no cambia; la defunción no es anterior a atenciones ya registradas; el segundo registro de una persona (misma CURP) trae sus mismos datos personales (a lo más dos registros, uno de cada tipo: lo exige `uq_derechohabiente_curp_tipo_registro`) | Agregado médico…; Persona fallecida con… posteriores; Registros de la misma persona (CURP) con datos personales o defunción distintos |
 | | A | al darse de alta, abre su expediente (uno por registro); al registrarse su defunción, cierra lo que seguía abierto (ver §1); un cambio de nombre, sexo, nacimiento, tipo de sangre o defunción se copia al otro registro de la persona | Abre (1:1); Persona fallecida…; Registros de la misma persona… |
-| `beneficiario` | V | parentesco acorde a edad y sexo; la modalidad del titular admite beneficiarios; no sigue después de una defunción; el titular es un registro de asegurado | Califica; Beneficiario sin baja de un titular cuya modalidad no admite…; Titular que no es un registro de asegurado |
+| `beneficiario` | V | parentesco acorde a edad y sexo (la pareja, mayor de edad a su fecha de alta); la modalidad del titular admite beneficiarios; no sigue después de una defunción; el titular es un registro de asegurado | Califica; Beneficiario sin baja de un titular cuya modalidad no admite…; Titular que no es un registro de asegurado |
 | | A | un registro nuevo (o un cambio de titular, parentesco o fecha de alta) recalcula el NSS y el agregado médico del registro de beneficiario del familiar con su registro más reciente; los anteriores quedan como historial | Registro de beneficiario sin el NSS del titular o el parentesco de su registro más reciente |
 | `adscripcion` | V | sin dos adscripciones en el mismo periodo; no sigue después de la defunción | Se adscribe: dos adscripciones… |
 | | A | la nueva cierra la vigente el día anterior | — |
@@ -235,7 +244,7 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `medico_trata` | V | es médico, de la unidad del ingreso, dentro de la estancia | Médico tratante que no es médico; …fuera del periodo… |
 | `egreso` | V | no anterior al ingreso; una defunción coincide con la fecha registrada | Egreso anterior al ingreso; Defunción… distinta de la fecha de defunción |
 | | A | libera la cama y los médicos; con defunción, se registra en la persona | Asigna; Médico tratante fuera del periodo… |
-| `incapacidad` | V | solo para quien tiene empleo vigente al iniciar; no después de la defunción; sin traslapes (por persona: cualquiera de sus registros); la subsecuente empieza al día siguiente de otra de su ramo y la recaída tiene una anterior; una por cita, salvo en hospitalización | Incapacidad sin un empleo vigente al iniciar; Incapacidades traslapadas…; Subsecuente…; Recaída…; Cita sin ingreso hospitalario con más de una incapacidad |
+| `incapacidad` | V | solo para quien tiene empleo vigente al iniciar; la de maternidad, solo para una mujer; no después de la defunción; sin traslapes (por persona: cualquiera de sus registros); la subsecuente empieza al día siguiente de otra de su ramo y la recaída tiene una anterior; una por cita, salvo en hospitalización | Incapacidad sin un empleo vigente al iniciar; Incapacidad por maternidad de quien no es mujer; Incapacidades traslapadas…; Subsecuente…; Recaída…; Cita sin ingreso hospitalario con más de una incapacidad |
 
 ## 3. Modo carga
 
@@ -293,10 +302,11 @@ cambiar con el paso del tiempo.
 
 | Tipo | Casos | Qué comprueba |
 |---|---|---|
-| `debe_fallar` | 103 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_fallar` | 129 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción; con una lista de tablas, sin los disparadores de ellas, para probar una restricción que un disparador taparía |
 | `debe_aceptar` | 4 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota; un estudio de laboratorio hecho en Microbiología Clínica) |
 | `debe_cumplir` | 12 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, reprogramación de un estudio, surtido) |
 | `debe_detectar` | 13 | lo que el disparador no ve lo encuentra la revisión en bloque |
-| `debe_detectar_clinica` | 25 | las reglas clínicas de `datos/reglas`, el Glasgow de cada color de triage y que cada regla apunte a algo del catálogo (un área, estudio, parámetro, medicamento o modalidad que cambia de nombre o de clave deja a la regla sin aplicarse: la revisión lo señala) |
-| `revision_detecta` | 11 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal) y la regla clínica de sexo y edad de cada estudio |
+| `debe_detectar_clinica` | 28 | las reglas clínicas de `datos/reglas`, el Glasgow de cada color de triage y que cada regla apunte a algo del catálogo (un área, estudio, parámetro, medicamento o modalidad que cambia de nombre o de clave deja a la regla sin aplicarse: la revisión lo señala; con los métodos de laboratorio, también al revés: un estudio sin método) |
+| `no_debe_detectar_clinica` | 1 | un caso válido que la revisión clínica no debe señalar: una Beta-hCG alta con el diagnóstico de un tumor de testículo (C62), que es marcador y no embarazo |
+| `revision_detecta` | 13 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal, maternidad) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

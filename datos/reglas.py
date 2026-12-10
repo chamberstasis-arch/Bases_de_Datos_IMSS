@@ -18,8 +18,9 @@ SALIDA = os.path.join(RAIZ, 'sql', '12_reglas_datos.sql')
 # columnas que en SQL son números; las demás son texto
 NUMERICAS = {'edad_min', 'edad_max', 'inicio_min', 'inicio_max', 'p_menor_15', 'p_15_39', 'p_40_59', 'p_60_mas',
              'sistolica_min', 'sistolica_max', 'diastolica_min', 'diastolica_max', 'fc_min', 'fc_max', 'cp_min',
-             'cp_max', 'edad', 'talla_cm', 'imc_min', 'imc_max', 'peso', 'valor', 'glasgow_min', 'glasgow_max',
-             'hora_inicio', 'hora_fin'}
+             'cp_max', 'edad', 'talla_cm', 'imc_min', 'imc_max', 'peso', 'valor', 'fr_min', 'fr_max',
+             'minimo', 'maximo', 'rojo', 'naranja', 'amarillo', 'verde', 'azul', 'imc_menos1de', 'imc_mediana',
+             'imc_mas1de', 'imc_mas2de', 'imc_mas3de', 'hora_inicio', 'hora_fin'}
 
 
 def leer(nombre):

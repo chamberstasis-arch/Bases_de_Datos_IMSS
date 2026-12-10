@@ -6,7 +6,7 @@ CREATE TABLE ingreso (
     fecha_hora_ingreso  TIMESTAMP   NOT NULL,
     via_procedencia     VARCHAR(20) NOT NULL CONSTRAINT ck_ingreso_via CHECK (via_procedencia IN
                         ('urgencias', 'consulta_externa', 'traslado', 'programado')),
-    diagnostico_ingreso TEXT        NOT NULL
+    diagnostico_ingreso TEXT        NOT NULL CONSTRAINT ck_ingreso_diagnostico CHECK (btrim(diagnostico_ingreso) <> '')
 );
 COMMENT ON TABLE ingreso IS '[ENTIDAD] {hospitalizacion} Entrada de una persona a hospitalización';
 CREATE INDEX ix_ingreso_cita_id ON ingreso (cita_id);
@@ -18,7 +18,7 @@ CREATE TABLE egreso (
     fecha_hora_egreso  TIMESTAMP   NOT NULL,
     tipo_egreso        VARCHAR(20) NOT NULL CONSTRAINT ck_egreso_tipo CHECK (tipo_egreso IN
                        ('curacion', 'mejoria', 'traslado', 'alta_voluntaria', 'fuga', 'defuncion')),
-    diagnostico_egreso TEXT        NOT NULL,
+    diagnostico_egreso TEXT        NOT NULL CONSTRAINT ck_egreso_diagnostico CHECK (btrim(diagnostico_egreso) <> ''),
     condicion_clinica  VARCHAR(20) CONSTRAINT ck_egreso_condicion CHECK (condicion_clinica IN
                        ('mejorado', 'estable', 'delicado', 'grave')),
     indicaciones       TEXT,
@@ -63,7 +63,10 @@ CREATE TABLE medico_trata (
     rol               VARCHAR(20) NOT NULL CONSTRAINT ck_medico_trata_rol CHECK (rol IN ('tratante', 'residente', 'interconsultante')),
     fecha_hora_inicio TIMESTAMP   NOT NULL,
     fecha_hora_fin    TIMESTAMP,
-    CONSTRAINT ck_medico_trata_fechas CHECK (fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio)
+    CONSTRAINT ck_medico_trata_fechas CHECK (fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio),
+    -- un solo médico tratante a la vez en cada ingreso (residentes e interconsultantes pueden ser varios)
+    CONSTRAINT ex_medico_trata_un_tratante EXCLUDE USING gist
+               (ingreso_id WITH =, tsrange(fecha_hora_inicio, fecha_hora_fin) WITH &&) WHERE (rol = 'tratante')
 );
 COMMENT ON TABLE medico_trata IS '[ASOCIATIVA] {hospitalizacion} Médicos que atienden un ingreso y en qué papel';
 CREATE INDEX ix_medico_trata_ingreso_id ON medico_trata (ingreso_id);

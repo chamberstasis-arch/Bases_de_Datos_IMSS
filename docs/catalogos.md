@@ -145,6 +145,9 @@ columnas de cada archivo de carga sean las de su tabla en `sql/0*.sql`.
 - **Colonias y CP:** el archivo de SEPOMEX; el CP solo se valida contra el municipio.
 - **CIE-10:** el catálogo oficial completo (el del equipo trae 1,004 renglones).
 - **Presentaciones sin clave del CNIS:** 17.
+- **Áreas médicas sin ninguna unidad:** 61 Medicina Nuclear, 62 Hemodinamia, 63 Afiliación y Vigencia de Derechos y
+  64 Enfermería Especialista en Medicina de Familia no tienen ninguna fila en `area_unidad`. Falta asignarlas a sus
+  unidades con fuente; mientras tanto `sql/33_cobertura.sql` no las cuenta (como a las modalidades sin registro).
 - **`ReglasNegocio/crecimiento.csv` y `obesidad.csv`** (sexo M/F, IMC por edad) difieren de los de la carpeta de reglas
   (H/M): se conservan como referencia y falta decidir cuál usa el generador.
 

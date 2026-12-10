@@ -94,7 +94,8 @@ Sin Docker, `python3 montar_completa.py --sin-docker` hace lo mismo en tu Postgr
 
 El contenedor genera el millón, lo carga, exige las reglas y borra los CSV del contenedor.
 
-Medido antes del generador actual (datos clínicos de 2026 a febrero de 2027): con 20 hilos, unos 11 minutos y 7.7 GB de base.
+Medido con el generador actual en la corrida del 10 de diciembre de 2026: unos 40 minutos con 2 núcleos, 3.6 GB de CSV
+y unos 16 GB de disco mientras construye.
 
 ### Desde otro contenedor
 
@@ -133,20 +134,21 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 
 | | Carga básica | Carga masiva |
 |---|---|---|
-| Derechohabientes | 5,000 (5,734 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 |
-| Filas ficticias | 194,064 | unos 40 millones (sin medir con el generador actual; con 20,000, 851,173) |
-| CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (4 GB, se genera). Si hay una huella de referencia (`--actualizar-huella` escribe `datos/csv_masiva.sha256`), se compara archivo por archivo |
+| Derechohabientes | 5,000 (5,737 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,146,767 registros) |
+| Filas ficticias | 194,080 | unos 35 millones (35,006,964 en la corrida del 10 de diciembre de 2026; con 20,000, 855,595) |
+| CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (3.6 GB, se genera). Si hay una huella de referencia (`--actualizar-huella` escribe `datos/csv_masiva.sha256`), se compara archivo por archivo |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
 | Antes del COMMIT | `fn_exigir_reglas()`: reglas de disparadores, cardinalidades del E-R y coherencia entre módulos | lo mismo, dentro de `fn_carga_masiva_fin()` |
-| `construir.py --temporal` | menos de un minuto | varios minutos |
+| `construir.py --temporal` | menos de un minuto | con el millón, unos 40 minutos con 2 núcleos |
 | Desde el editor de un cliente, sin `construir.py` | `INSERT` (`sql/sql_puro/3_carga_basica_*.sql`) | `3_carga_masiva_psql.sql`, solo con el cliente `psql` |
 
 En ninguna de las dos se confirma algo que viole una regla: si un dato rompe una llave, un UNIQUE, una cardinalidad
 o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla ficticia van de 1 al total, sin
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
-La masiva ocupa unos 4 GB de CSV y unos 8 GB de base. Antes del generador actual se generaba en unos 100 s, se cargaba en 5 minutos y se verificaba, probaba y revisaba su cobertura en otros 11 (20 hilos). El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+La masiva ocupa unos 3.6 GB de CSV y unos 16 GB de disco mientras se construye. En la corrida del 10 de diciembre de 2026
+(35,006,964 filas ficticias) tardó unos 40 minutos con 2 núcleos. El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.

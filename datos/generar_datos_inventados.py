@@ -2,7 +2,7 @@
 """Genera datos FICTICIOS para las tablas que los catálogos depurados no cubren: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
-  · básica:  5,000 derechohabientes (5,734 registros, unas 195 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · básica:  5,000 derechohabientes (5,737 registros, unas 195 mil filas). Se versiona en git y se carga fila por fila con todo activo.
   · masiva:  1,000,000 (unos 40 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
@@ -113,6 +113,7 @@ PISO_UMF = 0.3                          # masiva: peso mínimo de una UMF, como 
 N_ALTA = 12                             # hospitales de alta especialidad (UMAE) con pacientes
 ESCALA_CITAS = 1.9                      # multiplica las tasas anuales de consulta por edad (≈ 5 citas por persona de
                                         # enero de 2026 a febrero de 2027, con los estudios)
+P_OTRAS_MOD = 1.5                       # % de titulares en las demás modalidades con registros (campo, cañeros, …)
 P_RESURTIBLE = 0.35                     # de las recetas de un control crónico, las que son resurtibles (tres surtidos)
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
 P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
@@ -482,7 +483,12 @@ def preparar(n_total, cobertura=False):
     modalidades = h('modalidad')
     G.modalidad = {texto(r['clave']): k for k, r in enumerate(modalidades, 1)}
     G.obligatorias = {G.modalidad[texto(r['clave'])] for r in modalidades if texto(r['regimen']) == 'obligatorio'}
-    G.sin_servicio = {G.modalidad['40']}                        # continuación voluntaria: sin servicio médico
+    # sin servicio médico (continuación voluntaria, 40) y sin beneficiarios (también el seguro facultativo, 32), según
+    # el catálogo; el generador trata esas dos modalidades aparte
+    with open(os.path.join(RG.CATALOGO, 'modalidad.csv'), newline='', encoding='utf-8') as f:
+        G.sin_servicio = {G.modalidad[x['clave']] for x in csv.DictReader(f) if x['servicio_medico'] == 'false'}
+    sin_benef = {texto(r['clave']) for r in modalidades if texto(r['permite_beneficiarios']) == 'false'}
+    assert G.sin_servicio == {G.modalidad['40']} and sin_benef == {'32', '40'}, (G.sin_servicio, sin_benef)
 
     # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
     G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)
@@ -750,16 +756,26 @@ def preparar(n_total, cobertura=False):
     # (sus estudiantes), 33 el IMSS (pensionados, Seguro de Salud para la Familia, continuación voluntaria), 38 gobierno.
     # reg_vigente[modalidad del registro][estado] -> registros vigentes; reg_todos, cualquiera (empleos ya terminados)
     G.reg_vigente, G.reg_todos = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
-    G.fraccion, G.reg_clave = {}, {}                            # registro -> fracción y modalidad de su número
+    G.fraccion, G.reg_clave, G.estado_reg = {}, {}, {}          # registro -> fracción, modalidad de su número, estado
     for r in h('registro_patronal'):
         e = G.estado_ooad[ooad_de_sub[entero(r['subdelegacion_id'])]]
         rid, mod_reg = entero(r['registro_patronal_id']), texto(r['numero_registro'])[8:10]
         G.fraccion[rid] = texto(r['fraccion']).zfill(3)
         G.reg_clave[rid] = mod_reg
+        G.estado_reg[rid] = e
         G.reg_todos[mod_reg][e].append(rid)
         if texto(r['estatus']) == 'vigente':
             G.reg_vigente[mod_reg][e].append(rid)
     G.mod_registro = {(G.modalidad[x['modalidad']], x['registro']) for x in RG.leer('modalidad_registro')}
+    # las demás modalidades con registros (campo, cañeros, reversión de cuotas, incorporación voluntaria de patrones,
+    # gobiernos, ejidatarios e independientes): pocos titulares, en un registro de su modalidad
+    G.otras_mod = sorted(c for c in G.modalidad if c not in ('10', '32', '33', '38', '40', 'PE')
+                         and (G.modalidad[c], c) in G.mod_registro and G.reg_vigente[c])
+    G.reg_de_estado = defaultdict(set)                          # estado -> sus registros (masiva: todos con afiliación)
+    for c, por_estado in G.reg_todos.items():
+        for e, lista in por_estado.items():
+            G.reg_de_estado[e].update(lista)
+    G.cobertura = cobertura
 
     # ------------------------------------------------------------------ cobertura: todo servicio con personal
     if cobertura:
@@ -1070,6 +1086,7 @@ def generar_estado(k):
     personas = {}
     afil = defaultdict(list)                                    # asegurado -> [fila de afiliación]
     calidad = {}                                                # asegurado -> tipo (OR, ES, PE, FA, VO): sale de la modalidad
+    pend = set(G.reg_de_estado[estado]) if G.cobertura else set()   # masiva: registros del estado aún sin afiliación
     registros = []
     reg_de = defaultdict(list)                                  # beneficiario -> [fila]
     titulares = set()
@@ -1098,6 +1115,28 @@ def generar_estado(k):
             propios_act = [x for pre, x in G.puestos_act if G.fraccion[registro].startswith(pre)]
             puesto = R.choice(propios_act if propios_act and R.random() < 0.65 else G.puestos_gen)
         afil[p].append([0, p, registro, mod, puesto, inicio, fin, baja])
+        pend.discard(registro)
+
+    def tomar(lista):
+        """Un registro de la lista; en la masiva, primero uno del estado que aún no tiene ninguna afiliación."""
+        faltan = [x for x in lista if x in pend] if pend else None
+        return R.choice(faltan or lista)
+
+    def calidad_forzada():
+        """Masiva: mientras quede un registro del estado sin afiliación, el siguiente titular es de su modalidad (los
+        de empleo, 10, y los del IMSS, 33, se cubren con los empleos, pensionados y SSFAM; el 40, con la continuación
+        voluntaria de un titular cuyo último empleo terminó). Devuelve (calidad, registro) o None."""
+        for r in sorted(pend):
+            c = G.reg_clave[r]
+            if c == '32':
+                return 'ES', r
+            if c == '38':
+                return 'VO', r
+            if c == '40':
+                return 'OR', r                                  # con su último empleo ya terminado: continuación
+            if c in G.otras_mod:
+                return 'OM', r
+        return None
 
     def del_registro(clave, vigentes=True):
         """Registros patronales de una modalidad (posiciones 9 y 10 del número) en el estado, o en todo el país si el
@@ -1128,7 +1167,7 @@ def generar_estado(k):
             if hasta and fin >= hasta:
                 fin = hasta
             if fin >= HOY and R.random() < 0.93:                # empleo vigente: registro vigente, sin repetir
-                r = R.choice([x for x in del_registro('10') if x not in abiertos] or del_registro('10'))
+                r = tomar([x for x in del_registro('10') if x not in abiertos] or del_registro('10'))
                 abiertos.add(r)
                 afiliar(p, r, diez, t)
                 otros = [x for x in del_registro('10') if x not in abiertos]
@@ -1140,7 +1179,7 @@ def generar_estado(k):
             fin = min(fin, HOY - timedelta(days=R.randrange(30, 400)))
             if fin <= t:
                 return
-            afiliar(p, R.choice(del_registro('10', vigentes=False)), diez, t, baja=fin)
+            afiliar(p, tomar(del_registro('10', vigentes=False)), diez, t, baja=fin)
             if hasta and fin >= hasta:
                 return
             t = fin + timedelta(days=0 if R.random() < 0.55 else R.randrange(30, 720))
@@ -1183,21 +1222,25 @@ def generar_estado(k):
             u2 = R.choice(otras) if otras else u
             hogar['periodos'][0][3] = fecha_entre(date(2003, 1, 1), date(2024, 12, 31))
             hogar['periodos'].insert(0, [u2, R.choice(G.consultorios[(u2, 1)]), R.choice(['matutino', 'vespertino']), None])
-        calid = R.choices(['OR', 'ES', 'PE', 'FA', 'VO'], [66, 8, 18, 4, 4])[0]
+        forzado = calidad_forzada() if pend else None
+        calid = forzado[0] if forzado else R.choices(['OR', 'ES', 'PE', 'FA', 'VO', 'OM'], [64.5, 8, 18, 4, 4, P_OTRAS_MOD])[0]
         if calid == 'VO' and not G.reg_vigente['38'].get(estado):
             calid = 'OR'                                        # incorporación voluntaria: solo donde hay registros 38
-        lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 64)}[calid]
+        lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 64), 'OM': (22, 64)}[calid]
         sexo, nac = R.choice('HM'), nacimiento_con_edad(lo, hi)
         ap1, ap2 = apellido(), apellido()
         t = persona(sexo, nac, ap1, ap2, hogar, 'titular')
         calidad[t] = calid
         if calid == 'OR':
             inicio = min(max(anios(nac, R.randint(17, 25)), date(1985, 1, 1)), HOY - timedelta(days=R.randrange(60, 400)))
-            trabajar(t, inicio)
+            # masiva, registro 40 sin afiliación: el último empleo terminó hace más de 400 días (continuación voluntaria)
+            hasta = HOY - timedelta(days=R.randrange(420, 900)) if forzado and G.reg_clave[forzado[1]] == '40' else None
+            trabajar(t, inicio, hasta)
             if not afil[t]:                                     # recién contratado: su primer empleo sigue vigente
-                afiliar(t, R.choice(del_registro('10')), modalidad['10'], inicio)
+                afiliar(t, tomar(del_registro('10')), modalidad['10'], inicio)
             ultima = max(a[7] or HOY for a in afil[t])
-            if (ultima < HOY - timedelta(days=400) and R.random() < 0.15
+            falta_40 = any(x in pend for x in del_registro('40'))  # masiva: registro 40 del estado sin afiliación
+            if (ultima < HOY - timedelta(days=400) and (falta_40 or R.random() < 0.15)
                     and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
                 # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
                 # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
@@ -1205,25 +1248,40 @@ def generar_estado(k):
                 inicio_40 = ultima + timedelta(days=1)
                 baja_40 = (None if R.random() < P_CONTINUACION_VIGENTE else
                            min(inicio_40 + timedelta(days=R.randrange(180, 2200)), HOY - timedelta(days=30)))
-                afiliar(t, R.choice(del_registro('40')), modalidad['40'], inicio_40, baja=baja_40)
+                afiliar(t, tomar(del_registro('40')), modalidad['40'], inicio_40, baja=baja_40)
                 calidad[t] = 'VO'
+                if baja_40 is None:
+                    continue                                    # sigue en la continuación, que no admite beneficiarios
         elif calid == 'PE':
             retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
             trabajar(t, max(anios(nac, R.randint(17, 25)), date(1980, 1, 1)), retiro)
-            afiliar(t, R.choice(del_registro('33')), modalidad['PE'], retiro)
+            afiliar(t, tomar(del_registro('33')), modalidad['PE'], retiro)
         elif calid == 'ES':
             # seguro facultativo: en el registro de una institución educativa pública de su estado, hasta el fin del
             # ciclo escolar y sin otra afiliación propia
-            afiliar(t, R.choice(del_registro('32')), modalidad['32'],
+            afiliar(t, tomar(del_registro('32')), modalidad['32'],
                     fecha_entre(max(anios(nac, 15), date(2010, 1, 1)), HOY - timedelta(days=60)), fin=date(2027, 7, 31))
             continue                                            # el seguro facultativo no admite beneficiarios
         elif calid == 'FA':
-            afiliar(t, R.choice(del_registro('33')), modalidad['33'],
+            afiliar(t, tomar(del_registro('33')), modalidad['33'],
                     fecha_entre(max(anios(nac, 18), date(2001, 1, 1)), date(2025, 6, 30)))
-        else:
+        elif calid == 'VO':
             # incorporación voluntaria de trabajadores del gobierno (38), en el registro de la dependencia
-            afiliar(t, R.choice(del_registro('38')), modalidad['38'],
+            afiliar(t, tomar(del_registro('38')), modalidad['38'],
                     fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2025, 6, 30)))
+        else:
+            # otra modalidad con registros (G.otras_mod): en un registro de esa modalidad del estado (o del país si el
+            # estado no tiene); el puesto, el de la modalidad o el de la actividad del patrón (afiliar). En un registro
+            # ya dado de baja, la afiliación terminó y sigue en otro registro vigente de la misma modalidad.
+            r = forzado[1] if forzado else None
+            clave = G.reg_clave[r] if r else R.choice(G.otras_mod)
+            alta = fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2023, 12, 31))
+            if r is not None and r not in G.reg_vigente[clave].get(G.estado_reg[r], ()):
+                baja = fecha_entre(alta + timedelta(days=180), HOY - timedelta(days=400))
+                afiliar(t, r, modalidad[clave], alta, baja=baja)
+                alta, r = baja + timedelta(days=R.randrange(1, 200)), None
+            afiliar(t, r or tomar(del_registro(clave)), modalidad[clave], alta)
+            calidad[t] = tipo_de(clave)
         if not afil[t]:
             borrar(t)
             continue
@@ -2371,6 +2429,13 @@ def generar_estado(k):
     return k, conteo
 
 
+def tipo_de(clave):
+    """Tipo de asegurado (fin del agregado médico) de una modalidad: estudiante (32), Seguro de Salud para la Familia
+    (33), pensionado (PE); del resto, ordinario si es de régimen obligatorio y voluntario si no."""
+    return ({'32': 'ES', '33': 'FA', 'PE': 'PE'}.get(clave)
+            or ('OR' if G.modalidad[clave] in G.obligatorias else 'VO'))
+
+
 def validar_estado(filas, personas, calidad):
     """Reglas sobre los datos de un estado, antes de escribirlos: las mismas que revisa
     sql/13 (fn_exigir_reglas) al cargar. Si algo no cumple, el generador se detiene."""
@@ -2383,9 +2448,7 @@ def validar_estado(filas, personas, calidad):
         if a[1] not in ultima or (a[7] is None, a[5], -a[0]) > (ultima[a[1]][7] is None, ultima[a[1]][5], -ultima[a[1]][0]):
             ultima[a[1]] = a
     for p, a in ultima.items():
-        m = clave_de[a[3]]
-        tipo = ('ES' if m == '32' else 'FA' if m == '33' else 'PE' if m == 'PE'
-                else 'VO' if m in ('35', '36', '38', '40', '42', '43', '44') else 'OR')
+        tipo = tipo_de(clave_de[a[3]])
         assert tipo == calidad[p], (p, tipo, calidad[p])
     # seguro facultativo: con fin de vigencia y sin otra afiliación propia a la vez (salvo la continuación voluntaria)
     por_persona = defaultdict(list)

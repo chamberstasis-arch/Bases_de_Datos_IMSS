@@ -12,6 +12,8 @@
 --   comun.renglones_fuera_del_estudio; la exención queda por si otro catálogo los trae).
 -- Las modalidades sin ningún registro patronal que las admita (regla_modalidad_registro) no pueden usarse sin romper
 -- la regla de modalidad y registro: no cuentan.
+-- Las áreas médicas que ninguna unidad tiene en area_unidad (hoy las 61 a 64) no pueden usarse: no cuentan. Queda
+-- pendiente asignarlas a sus unidades con fuente (docs/catalogos.md).
 --   medicamento: alguna receta · estudio: alguna solicitud · parámetro y renglón de estudio: algún resultado
 
 CREATE TEMP VIEW cobertura AS
@@ -42,9 +44,10 @@ SELECT 'area_unidad: Atención Médica Continua de una UMF (con citas)', count(*
   FROM area_unidad a JOIN area_medica m USING (area_medica_id) JOIN unidad_medica u USING (unidad_medica_id)
  WHERE m.nombre = 'Atención Médica Continua' AND u.tipo_unidad_medica_clave = 'UMF'
 UNION ALL
-SELECT 'area_medica', count(*),
+SELECT 'area_medica (con alguna unidad)', count(*),
        count(*) FILTER (WHERE area_medica_id NOT IN (SELECT a.area_medica_id FROM area_unidad a JOIN servicio_usado USING (area_unidad_id)))
-  FROM area_medica
+  FROM area_medica m
+ WHERE EXISTS (SELECT 1 FROM area_unidad a WHERE a.area_medica_id = m.area_medica_id)
 UNION ALL
 SELECT 'tipo_unidad_medica (con unidades)', count(*),
        count(*) FILTER (WHERE clave NOT IN (SELECT u.tipo_unidad_medica_clave FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)))

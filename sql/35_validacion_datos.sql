@@ -133,6 +133,8 @@ SELECT 'caso', x.regla, x.n FROM (
     FROM modalidad m WHERE m.clave IN ('10', '32', '33', 'PE')
   UNION ALL SELECT 'Asegurado en continuación voluntaria (40) vigente, sin servicio médico',
          (SELECT count(*) FROM afiliacion WHERE modalidad_clave = '40' AND fecha_baja IS NULL)
+  UNION ALL SELECT 'Asegurado en las otras modalidades con registro (13, 14, 17, 30, 35, 36, 42, 43 o 44)',
+         (SELECT count(*) FROM afiliacion WHERE modalidad_clave NOT IN ('10', '32', '33', '38', '40', 'PE'))
   UNION ALL SELECT 'Consulta de fin de semana o festivo en la AMC de su propia UMF',
          (SELECT count(*) FROM servicio s JOIN habil h ON h.dia = (SELECT dia FROM vc WHERE cita_id = s.cita_id)
            WHERE s.servicio = 'AMC' AND NOT h.habil AND s.u = s.umf)

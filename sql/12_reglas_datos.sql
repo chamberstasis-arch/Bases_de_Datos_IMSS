@@ -453,3 +453,13 @@ SELECT n, texto::text AS texto, edad_max::numeric AS edad_max, requiere_dx::text
     (3, 'DiabetIMSS|glucosa capilar|diabético|Revisión diaria de los pies', NULL, '^(E1[0-4]|O24|R73)'),
     (4, 'presión arterial en casa', NULL, '^(I1[0-5]|O1)')
   ) AS t (n, texto, edad_max, requiere_dx);
+
+CREATE VIEW public.regla_triage AS
+SELECT n, color::text AS color, glasgow_min::numeric AS glasgow_min, glasgow_max::numeric AS glasgow_max
+  FROM (VALUES
+    (1, 'rojo', '3', '8'),
+    (2, 'naranja', '9', '12'),
+    (3, 'amarillo', '13', '15'),
+    (4, 'verde', '15', '15'),
+    (5, 'azul', '15', '15')
+  ) AS t (n, color, glasgow_min, glasgow_max);

@@ -151,6 +151,10 @@ del tipo del estudio (laboratorio o gabinete); en urgencias puede ser la misma u
 es la hora agendada; `fecha_hora_realizacion`, la real (no antes de la cita). Un estudio realizado tiene cita
 (`CHECK`). Una cita de laboratorio o gabinete no lleva médico, nota médica, receta, solicitud, ingreso ni incapacidad.
 
+**Reprogramar.** Si el paciente falta, la cita queda `no_asistio` (o se cancela) y el estudio se mueve a la cita nueva
+(`UPDATE detalle_solicitud SET cita_id = …`): la anterior se queda sin estudios y la revisión «cita de laboratorio o
+gabinete sin estudios agendados» no la señala, porque solo se la exige a las citas vigentes.
+
 El estatus de la solicitud no se guarda: lo calcula la vista `v_solicitud_estudio`.
 
 | Estatus | Cuándo |
@@ -264,7 +268,9 @@ La carga masiva (`sql/22`) apaga todos los disparadores mientras copia (`fn_carg
 - **Reglas que dependen del conjunto.** Por ejemplo, que la estancia esté cubierta por camas sin huecos, que todo
   ingreso tenga médico tratante o que una receta tenga medicamentos.
 - **Coherencia clínica.** Edades por diagnóstico, dosis, signos esperados… Son criterios de los datos ficticios, en
-  [`datos/reglas/`](../datos/reglas/README.md).
+  [`datos/reglas/`](../datos/reglas/README.md). Esas reglas se unen a los catálogos por nombre o clave; si un catálogo
+  cambia (otro nombre de área o de estudio, otra clave de modalidad), la regla dejaría de aplicarse sin avisar, y por
+  eso la revisión también comprueba que cada una apunte a algo que existe.
 
 En los tres casos, la revisión en bloque los encuentra:
 
@@ -286,8 +292,8 @@ cambiar con el paso del tiempo.
 |---|---|---|
 | `debe_fallar` | 97 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
 | `debe_aceptar` | 3 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota) |
-| `debe_cumplir` | 11 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
+| `debe_cumplir` | 12 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, reprogramación de un estudio, surtido) |
 | `debe_detectar` | 10 | lo que el disparador no ve lo encuentra la revisión en bloque |
-| `debe_detectar_clinica` | 16 | las reglas clínicas de `datos/reglas` |
+| `debe_detectar_clinica` | 22 | las reglas clínicas de `datos/reglas`, el Glasgow de cada color de triage y que cada regla apunte a algo del catálogo (un área, estudio, parámetro, medicamento o modalidad que cambia de nombre o de clave deja a la regla sin aplicarse: la revisión lo señala) |
 | `revision_detecta` | 11 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

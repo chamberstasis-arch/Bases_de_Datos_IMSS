@@ -139,7 +139,7 @@ La transcripción se corta a los 30 minutos: lo que se dijo después no está.
 
 ### 2.3 Lo implementado (rama `propuesta-cita-estudios`)
 
-Probado con `python3 construir.py --temporal` (carga básica): la base coincide con el diagrama v18, la carga entra
+Probado con `python3 construir.py --temporal` (carga básica): la base coincide con el diagrama (entonces v18; hoy v19), la carga entra
 fila por fila con los disparadores activos, la verificación da 0 y pasan **152 de 152** pruebas (140 de `main` y 12
 nuevas).
 
@@ -158,6 +158,27 @@ Datos de la carga básica: 2,922 citas de laboratorio y gabinete (926 con dos es
 estudios de urgencias se realizan en la misma urgencia. Como el generador comparte su secuencia aleatoria, cambian
 también otros valores ficticios (correos, fechas), todos dentro de las reglas.
 
-Pendiente (la base del millón, que puede cambiar): `sql/22_carga_masiva.sql` y `datos/csv_masiva.sha256` siguen
-como venían de `main`, sin la columna `cita_id`. Mientras no se regeneren, `python3 montar_completa.py` falla; la
-base pequeña funciona. Se regeneran con `python3 construir.py --temporal --carga masiva --actualizar-huella`.
+Pendiente (la base del millón): `sql/22_carga_masiva.sql` ya trae la columna `cita_id` (se arregló en el v19).
+`datos/csv_masiva.sha256` sigue siendo la huella del millón anterior: `python3 montar_completa.py` **no falla** por eso
+(vuelve a generar los CSV y solo avisa de que la huella no coincide); se actualiza una vez, al correr el millón completo,
+con `python3 construir.py --temporal --carga masiva --actualizar-huella`.
+
+### 2.4 Revisión del 9 de diciembre (modelo v19)
+
+Con la propuesta ya unida a `main`, se contrastó con los datos y se probó directo en PostgreSQL (sin cargar el millón).
+El modelo queda como **v19** (`10_guia_relacional_v19.md`); el v18 se conserva como estaba antes de esta columna.
+
+| Hallazgo | Qué se hizo |
+|---|---|
+| Reprogramar (problema 7 de arriba): al faltar el paciente, la verificación marcaba como error la cita que se queda sin estudios | La regla «cita de laboratorio o gabinete sin estudios agendados» solo se exige a las citas vigentes (no a `cancelada` ni `no_asistio`); prueba nueva |
+| 180 triages «naranja» con Glasgow 13, que el catálogo del zip asigna a «amarillo» (9–12 y 13–15) | `datos/reglas/triage.csv` como fuente única del generador y de una regla nueva de revisión; datos de la carga básica regenerados |
+| Las reglas de `datos/reglas` se unen a los catálogos por nombre: un nombre cambiado las deja sin aplicarse y sin aviso | Cinco reglas de revisión (áreas, estudios, parámetros, medicamentos y modalidades) y sus pruebas: hoy dan 0 |
+| La fila «v17» de la tabla de tamaño de la guía v18 mostraba las llaves y circuitos de v18 (48 y 13) | v17: 47 llaves y 12 circuitos; la guía v19 trae v17, v18 y v19 |
+| `montar_completa.py` no falla con la huella vieja (la nota de arriba decía que sí) | Corregido en § 2.3 |
+
+Probado: carga básica con todos los disparadores (159 de 159 pruebas, 119 verificaciones en 0) y la carga masiva con
+20,000 derechohabientes (mismo camino que el millón: `sql/22`, reposición de llaves e índices y reglas en bloque, 159
+de 159). La cobertura de catálogos necesita el millón (con 20,000 faltan algunos registros, medicamentos y estudios,
+como es de esperar). **El millón no se volvió a probar.**
+
+Lo que falta por investigar o decidir está en `11_pendientes_y_entrada_de_datos.md` y `sql/34_pendientes.sql`.

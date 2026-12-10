@@ -106,17 +106,20 @@ AREAS_HOSPITAL = (12, 13, 14, 16, 17, 18)
 LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: ('quimico', 1),
           46: ('tecnico_radiologo', 2), 50: ('tecnico_radiologo', 1), 52: ('tecnico_radiologo', 1),
           53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1)}
-# valor determinante de cada color según 02_catalogos_apoyo_poblado/triage_niveles.csv
+# valor determinante de cada color según 02_catalogos_apoyo_poblado/triage_niveles.csv (el Glasgow, en
+# datos/reglas/triage.csv, que también usa la revisión: así no puede haber un valor en dos colores)
 TRIAGE = {
-    'rojo': dict(glasgow=(3, 8), sat=[(75, 85)], fc=[(30, 39), (141, 170)], pas=[(60, 79), (220, 240)],
+    'rojo': dict(sat=[(75, 85)], fc=[(30, 39), (141, 170)], pas=[(60, 79), (220, 240)],
                  temp=[(33.5, 34.9), (41.0, 41.8)], glu=[(30, 49), (450, 600)]),
-    'naranja': dict(glasgow=(9, 13), sat=[(86, 90)], fc=[(40, 50), (121, 140)], pas=[(80, 89), (180, 219)],
+    'naranja': dict(sat=[(86, 90)], fc=[(40, 50), (121, 140)], pas=[(80, 89), (180, 219)],
                     temp=[(35.0, 35.4), (39.6, 40.9)], glu=[(50, 69), (350, 449)]),
-    'amarillo': dict(glasgow=(13, 15), sat=[(91, 94)], fc=[(51, 59), (101, 120)], pas=[(90, 99), (160, 179)],
+    'amarillo': dict(sat=[(91, 94)], fc=[(51, 59), (101, 120)], pas=[(90, 99), (160, 179)],
                      temp=[(38.5, 39.5)], glu=[(250, 349)]),
-    'verde': dict(glasgow=(15, 15), sat=[(95, 100)], fc=[(60, 100)], pas=[(100, 159)], temp=[(37.6, 38.4)], glu=[(140, 249)]),
-    'azul': dict(glasgow=(15, 15), sat=[(96, 100)], fc=[(60, 95)], pas=[(100, 139)], temp=[(36.0, 37.5)], glu=[(70, 139)]),
+    'verde': dict(sat=[(95, 100)], fc=[(60, 100)], pas=[(100, 159)], temp=[(37.6, 38.4)], glu=[(140, 249)]),
+    'azul': dict(sat=[(96, 100)], fc=[(60, 95)], pas=[(100, 139)], temp=[(36.0, 37.5)], glu=[(70, 139)]),
 }
+for _x in RG.leer('triage'):
+    TRIAGE[_x['color']]['glasgow'] = (_x['glasgow_min'], _x['glasgow_max'])
 COLOR_POR_GRAVEDAD = {'Grave': ([15, 35, 40, 10, 0]), 'Moderada': ([2, 10, 43, 37, 8]), 'Leve': ([0, 3, 30, 52, 15])}
 COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
 

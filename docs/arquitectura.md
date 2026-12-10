@@ -1,8 +1,8 @@
-# Arquitectura de la BD — relacional v18
+# Arquitectura de la BD — relacional v19
 
-Fuente que manda: [`modelo/IMSS_relacional_v18.drawio`](../modelo/IMSS_relacional_v18.drawio), páginas «Relacional
-v18» y «Constraints y checks v18». Lo genera `Desarrollo/diagrama/modelo_v18.py`, y los cambios respecto a v17 están
-en `Desarrollo/06_guia_relacional_v18.md`. Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
+Fuente que manda: [`modelo/IMSS_relacional_v19.drawio`](../modelo/IMSS_relacional_v19.drawio), páginas «Relacional
+v19» y «Constraints y checks v19». Lo genera `Desarrollo/diagrama/modelo_v19.py`, y los cambios respecto a v18 están
+en `Desarrollo/10_guia_relacional_v19.md`. Para construir y ejecutar, ver la [guía avanzada](guia-avanzada.md).
 
 ## 1. Resumen
 
@@ -10,8 +10,15 @@ en `Desarrollo/06_guia_relacional_v18.md`. Para construir y ejecutar, ver la [gu
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
-El diagrama v18 no trae el E-R. El de v15 sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y no está
+El diagrama v19 no trae el E-R. El de v15 sigue en `modelo/IMSS_relacional_v15.drawio` (página 3) y no está
 actualizado.
+
+### Cambios de v19
+
+Una sola columna: `detalle_solicitud.cita_id`, la cita en que se realiza cada estudio (reunión del 8 de diciembre).
+La solicitud sigue apuntando a la cita que la pide; el estudio apunta a la que lo hace, de laboratorio o gabinete (en
+urgencias, la misma urgencia). Esa cita no lleva médico ni nota, y `v_solicitud_estudio` agrega el estatus `agendada`.
+Detalle y lo que sigue abierto: [`Desarrollo/10_guia_relacional_v19.md`](../Desarrollo/10_guia_relacional_v19.md).
 
 ### Cambios de v18
 
@@ -129,7 +136,7 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 ### 5.1 Catálogos del zip
 
 Fuente única: `Catalogos_BD_IMSS_v18-*.zip`, en la raíz y versionado. Trae un CSV por tabla con las columnas del
-modelo v18 (`01_carga_directa_postgresql`, 14 tablas, 31,124 filas) y cuatro catálogos de apoyo para el generador
+modelo v19 (`01_carga_directa_postgresql`, 14 tablas, 31,124 filas) y cuatro catálogos de apoyo para el generador
 (`02_catalogos_apoyo_poblado`: direcciones, diagnósticos, síntomas y niveles de triage).
 
 `datos/preparar_datos_zip.py` no cambia datos: comprueba que cada CSV traiga exactamente las columnas de su tabla y
@@ -180,13 +187,13 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 19 |
 | `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 68 |
-| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 19 |
+| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas`, y que cada regla apunte a algo del catálogo | 25 |
 
-`sql/31_pruebas_reglas.sql` tiene 152 casos:
+`sql/31_pruebas_reglas.sql` tiene 159 casos:
 
 - 97 datos que la base rechaza y 3 casos válidos que acepta;
-- 11 flujos de captura a mano que los automáticos completan;
-- 26 que la revisión en bloque detecta, 16 de ellos clínicos;
+- 12 flujos de captura a mano que los automáticos completan;
+- 32 que la revisión en bloque detecta, 22 de ellos clínicos;
 - 11 que la revisión en bloque detecta con los disparadores apagados, como en la carga masiva;
 - 4 durante una carga masiva.
 
@@ -198,4 +205,4 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 | Quién libera y realiza estudios | laboratorista, técnico radiólogo o químico |
 | Series de incapacidad | no se liga la subsecuente con su inicial: se reconocen por persona, ramo y fechas |
 | Urgencia dentro de `cita` (v17) | egreso y destino como columnas opcionales de `cita`; por confirmar con el profesor |
-| E-R | falta actualizarlo a v18 |
+| E-R | falta actualizarlo a v19 |

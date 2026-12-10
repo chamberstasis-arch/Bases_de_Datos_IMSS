@@ -762,6 +762,14 @@ PERFORM pg_temp.debe_detectar('Estudio realizado antes de su cita, o en una cita
 PERFORM pg_temp.debe_detectar('Realiza (1:N): cita de laboratorio o gabinete sin estudios agendados',
   $q$UPDATE detalle_solicitud SET cita_id = NULL
       WHERE cita_id = (SELECT min(c.cita_id) FROM v_cita c WHERE c.tipo = 'estudio' AND c.estatus = 'programada')$q$);
+PERFORM pg_temp.debe_cumplir('Reprogramar un estudio: la cita que se cancela se queda sin estudios y la revisión no la señala',
+  $q$WITH x AS (SELECT c.cita_id FROM v_cita c WHERE c.tipo = 'estudio' AND c.estatus = 'programada'
+                 ORDER BY c.cita_id LIMIT 1),
+         d AS (UPDATE detalle_solicitud SET cita_id = NULL WHERE cita_id IN (SELECT cita_id FROM x) RETURNING cita_id)
+    UPDATE cita SET estatus = 'cancelada' WHERE cita_id IN (SELECT cita_id FROM x)$q$,
+  $q$SELECT EXISTS (SELECT 1 FROM v_cita c WHERE c.tipo = 'estudio' AND c.estatus = 'cancelada'
+                     AND NOT EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.cita_id = c.cita_id))
+        AND NOT EXISTS (SELECT 1 FROM fn_revisar_cardinalidad() r WHERE r.violaciones > 0)$q$);
 PERFORM pg_temp.debe_cumplir('Solicitud de estudios: con todos sus estudios en una cita queda agendada; si uno pierde su cita, vuelve a solicitada',
   $q$UPDATE detalle_solicitud SET cita_id = NULL
       WHERE detalle_solicitud_id = (SELECT min(d.detalle_solicitud_id) FROM detalle_solicitud d
@@ -874,6 +882,21 @@ PERFORM pg_temp.revision_detecta('Código postal que no corresponde al estado de
   $q$UPDATE derechohabiente SET codigo_postal = '01000'
       WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente
               WHERE estado <> 'Ciudad de México')$q$);
+
+PERFORM pg_temp.debe_detectar_clinica('Triage con un Glasgow que no corresponde a su color',
+  $q$UPDATE triage SET apertura_ocular = 1, respuesta_verbal = 1, respuesta_motora = 1
+      WHERE triage_id = (SELECT min(triage_id) FROM triage WHERE color = 'azul')$q$);
+-- ---- Las reglas de datos/reglas contra los catálogos: si un catálogo cambia de nombre o clave, la revisión lo señala
+PERFORM pg_temp.debe_detectar_clinica('Regla de áreas (areas.csv) con un área que no está en el catálogo',
+  $q$UPDATE area_medica SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(area) FROM regla_areas)$q$);
+PERFORM pg_temp.debe_detectar_clinica('Regla de estudios (estudios.csv) con un estudio que no está en el catálogo',
+  $q$UPDATE estudio SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(estudio) FROM regla_estudios)$q$);
+PERFORM pg_temp.debe_detectar_clinica('Regla de resultados (resultados.csv) con un parámetro que no está en el catálogo',
+  $q$UPDATE parametro SET nombre = nombre || ' (otro nombre)' WHERE nombre = (SELECT min(parametro) FROM regla_resultados)$q$);
+PERFORM pg_temp.debe_detectar_clinica('Regla de medicamentos (medicamentos.csv) que no toca ningún medicamento del catálogo',
+  $q$UPDATE medicamento SET nombre = 'Sin regla ' || medicamento_id, presentacion = 'Sin regla'$q$);
+PERFORM pg_temp.debe_detectar_clinica('Regla de modalidad (modalidad_registro.csv o puestos.csv) con una modalidad que no está en el catálogo',
+  $q$UPDATE modalidad SET clave = 'ZZ' WHERE clave = '17'$q$);
 
 -- ---- Carga masiva: sin llaves foráneas ni disparadores mientras copia, y aun así no guarda datos inválidos
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos expedientes del mismo derechohabiente)',

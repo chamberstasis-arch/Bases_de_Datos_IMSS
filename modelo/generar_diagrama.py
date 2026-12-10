@@ -173,7 +173,7 @@ def pagina_completa(tablas):
     for clave in list(p.nodos):
         for fk in tablas[clave]['fks']:
             p.enlazar(clave, fk, fk['ref'])
-    p.textos.append((40, 36, f'IMSS — Modelo relacional v18 · {len(tablas)} tablas', 28))
+    p.textos.append((40, 36, f'IMSS — Modelo relacional v19 · {len(tablas)} tablas', 28))
     p.leyenda(40, 56)
     return p
 

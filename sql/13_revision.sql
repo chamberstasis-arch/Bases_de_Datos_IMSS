@@ -106,10 +106,12 @@ SELECT 'Genera / Describe: cita atendida (o en atención) sin nota médica', cou
  WHERE c.estatus IN ('atendida', 'en_atencion') AND c.tipo <> 'estudio'
    AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id)
 UNION ALL
--- una cita de laboratorio o gabinete existe para realizar estudios: los que se agendaron en ella
+-- una cita de laboratorio o gabinete existe para realizar estudios: los que se agendaron en ella. Si el paciente falta
+-- (no_asistio) o se cancela, el estudio se reprograma a otra cita y la anterior se queda sin estudios: no es error
 SELECT 'Realiza (1:N): cita de laboratorio o gabinete sin estudios agendados', count(*)
   FROM v_cita c
- WHERE c.tipo = 'estudio' AND NOT EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.cita_id = c.cita_id)
+ WHERE c.tipo = 'estudio' AND c.estatus NOT IN ('cancelada', 'no_asistio')
+   AND NOT EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.cita_id = c.cita_id)
 -- ---- Farmacia y laboratorio
 UNION ALL
 SELECT 'Detalla (1:N): receta sin medicamentos', count(*)
@@ -752,6 +754,30 @@ SELECT 'Código postal que no corresponde al estado del domicilio (derechohabien
         UNION ALL SELECT codigo_postal, estado FROM unidad_medica) d
   LEFT JOIN regla_cp_estados x USING (estado)
  WHERE x.estado IS NULL OR left(d.codigo_postal, 2)::int NOT BETWEEN x.cp_min AND x.cp_max
+UNION ALL
+SELECT 'Triage con un Glasgow que no corresponde a su color', count(*)
+  FROM triage t JOIN regla_triage x ON x.color = t.color
+ WHERE t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora NOT BETWEEN x.glasgow_min AND x.glasgow_max
+-- ---- Las reglas de datos/reglas contra los catálogos: se unen por nombre o clave, así que si un catálogo cambia (otro
+-- nombre de área, estudio, parámetro o medicamento; otra clave de modalidad) la regla dejaría de aplicarse sin avisar
+UNION ALL
+SELECT 'Regla de áreas (areas.csv) con un área que no está en el catálogo', count(*)
+  FROM regla_areas x WHERE NOT EXISTS (SELECT 1 FROM area_medica m WHERE m.nombre = x.area)
+UNION ALL
+SELECT 'Regla de estudios (estudios.csv) con un estudio que no está en el catálogo', count(*)
+  FROM regla_estudios x WHERE NOT EXISTS (SELECT 1 FROM estudio e WHERE e.nombre = x.estudio)
+UNION ALL
+SELECT 'Regla de resultados (resultados.csv) con un parámetro que no está en el catálogo', count(*)
+  FROM regla_resultados x WHERE NOT EXISTS (SELECT 1 FROM parametro p WHERE p.nombre = x.parametro)
+UNION ALL
+SELECT 'Regla de medicamentos (medicamentos.csv) que no toca ningún medicamento del catálogo', count(*)
+  FROM regla_medicamentos x
+ WHERE NOT EXISTS (SELECT 1 FROM medicamento m
+                    WHERE lower(m.nombre) ~ x.patron AND (x.presentacion IS NULL OR lower(m.presentacion) ~ x.presentacion))
+UNION ALL
+SELECT 'Regla de modalidad (modalidad_registro.csv o puestos.csv) con una modalidad que no está en el catálogo', count(*)
+  FROM (SELECT modalidad FROM regla_modalidad_registro UNION ALL SELECT modalidad FROM regla_puestos) x
+ WHERE x.modalidad IS NOT NULL AND NOT EXISTS (SELECT 1 FROM modalidad m WHERE m.clave = x.modalidad)
 $$;
 COMMENT ON FUNCTION fn_revisar_clinica() IS
     'Coherencia clínica y de contenido según las reglas de datos/reglas (todas deben dar 0)';

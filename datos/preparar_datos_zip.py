@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lleva los catálogos oficiales (Catalogos_BD_IMSS_v18-*.zip, carpeta 01_carga_directa_postgresql) a los CSV y al
-script de carga del modelo modelo/IMSS_relacional_v18.drawio.
+script de carga del modelo modelo/IMSS_relacional_v19.drawio.
 
-El zip ya trae un CSV por tabla con las columnas del modelo v18 (UTF-8 con BOM, vacío = NULL), así que aquí no se
+El zip ya trae un CSV por tabla con las columnas del modelo v19 (UTF-8 con BOM, vacío = NULL), así que aquí no se
 cambia ningún dato salvo un formato: la fracción del registro patronal es de tres dígitos (Catálogo de Actividades del
 RACERF, art. 196) y algunas perdieron el cero inicial ('11' -> '011'), como advierte el README del zip que pasa al
 abrirlo en Excel. Se comprueba que cada archivo tenga exactamente las columnas de su tabla y que los rangos de
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import Carga, catalogo, encabezado, entero, ruta_zip, validar_parametros  # noqa: E402
 
 DOMICILIO = ['calle', 'numero_exterior', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
-# Tablas en orden de carga (llaves foráneas) con las columnas del modelo v18
+# Tablas en orden de carga (llaves foráneas) con las columnas del modelo v19
 TABLAS = [
     ('organo_desconcentrado', ['organo_id', 'tipo', 'nombre', 'nombre_director', 'telefono', 'estado', 'especialidad_principal']),
     ('tipo_unidad_medica', ['clave', 'nombre', 'nivel_atencion']),
@@ -48,7 +48,7 @@ def main():
     for tabla, columnas in TABLAS:
         recibidas = encabezado(tabla)
         if recibidas != columnas:
-            raise SystemExit(f'✗ {tabla}.csv no trae las columnas del modelo v18:\n    trae   {recibidas}\n'
+            raise SystemExit(f'✗ {tabla}.csv no trae las columnas del modelo v19:\n    trae   {recibidas}\n'
                              f'    espera {columnas}')
         filas = catalogo(tabla)
         if tabla == 'registro_patronal':

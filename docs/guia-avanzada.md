@@ -134,8 +134,8 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 
 | | Carga básica | Carga masiva |
 |---|---|---|
-| Derechohabientes | 5,000 (5,737 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,146,767 registros) |
-| Filas ficticias | 194,080 | unos 35 millones (35,006,964 en la corrida del 10 de diciembre de 2026; con 20,000, 855,595) |
+| Derechohabientes | 5,000 (5,737 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,147,038 registros) |
+| Filas ficticias | 194,080 | unos 35 millones (35,049,625 en la corrida del 10 de diciembre de 2026; con 20,000, 855,595) |
 | CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (3.6 GB, se genera). Si hay una huella de referencia (`--actualizar-huella` escribe `datos/csv_masiva.sha256`), se compara archivo por archivo |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |
@@ -148,7 +148,7 @@ o una regla de negocio, la transacción entera se deshace. Los IDs de cada tabla
 huecos, y las secuencias quedan listas para el siguiente `INSERT` (`sql/30`, sección 1, lo muestra tabla por tabla).
 
 La masiva ocupa unos 3.6 GB de CSV y unos 16 GB de disco mientras se construye. En la corrida del 10 de diciembre de 2026
-(35,006,964 filas ficticias) tardó unos 40 minutos con 2 núcleos. El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
+(35,049,625 filas ficticias) tardó unos 40 minutos con 2 núcleos. El servidor desechable guarda sus datos en una carpeta `servidor_temporal_*` dentro del proyecto y
 la borra al terminar.
 
 La conexión se configura con `--host`, `--puerto` y `--usuario`, o con `PGHOST`, `PGPORT`, `PGUSER` y `PGPASSWORD`.

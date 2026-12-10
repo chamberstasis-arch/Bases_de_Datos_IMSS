@@ -29,5 +29,5 @@ ENTRYPOINT ["/imss/docker/iniciar.sh"]
 CMD ["postgres"]
 
 # «Sano» cuando la base «imss» ya está completa (se construye con otro nombre y se renombra al final)
-HEALTHCHECK --interval=10s --timeout=5s --retries=3 --start-period=60m --start-interval=2s \
+HEALTHCHECK --interval=10s --timeout=5s --retries=3 --start-period=120m --start-interval=2s \
     CMD [ "$(psql -XAtq -U "$POSTGRES_USER" -d postgres -c "SELECT 1 FROM pg_database WHERE datname = 'imss'")" = 1 ]

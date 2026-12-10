@@ -1080,7 +1080,9 @@ PERFORM pg_temp.debe_detectar_clinica('Indicación impropia de la edad o de lo q
 PERFORM pg_temp.debe_detectar_clinica('Hermanos nacidos con pocos meses de diferencia sin ser gemelos',
   $q$WITH hijo AS (SELECT r.titular_id, h.derechohabiente_id AS id, h.fecha_nacimiento AS f
               FROM beneficiario r JOIN derechohabiente h ON h.derechohabiente_id = r.familiar_id WHERE r.parentesco = 'HIJO'),
+         -- la fecha nueva queda en el mismo siglo que la vieja: el carácter 17 de la CURP depende de él (ck_derechohabiente_curp_siglo)
          par AS (SELECT a.f, b.id FROM hijo a JOIN hijo b ON b.titular_id = a.titular_id AND b.f > a.f
+                                   AND (a.f + 100 < DATE '2000-01-01') = (b.f < DATE '2000-01-01')
                   ORDER BY b.id LIMIT 1)
     UPDATE derechohabiente d SET fecha_nacimiento = par.f + 100,
            curp = left(overlay(d.curp PLACING to_char(par.f + 100, 'YYMMDD') FROM 5 FOR 6), 17)
@@ -1126,7 +1128,9 @@ PERFORM pg_temp.debe_detectar_clinica('Regla de resultados (resultados.csv) con 
 PERFORM pg_temp.debe_detectar_clinica('Regla de medicamentos (medicamentos.csv) que no toca ningún medicamento del catálogo',
   $q$UPDATE medicamento SET nombre = 'Sin regla ' || medicamento_id, presentacion = 'Sin regla'$q$);
 PERFORM pg_temp.debe_detectar_clinica('Regla de modalidad (modalidad_registro.csv o puestos.csv) con una modalidad que no está en el catálogo',
-  $q$UPDATE modalidad SET clave = 'ZZ' WHERE clave = '17'$q$);
+  -- una regla con una modalidad inexistente (renombrar una del catálogo no sirve: toda modalidad tiene afiliaciones)
+  $q$CREATE OR REPLACE VIEW regla_modalidad_registro AS
+       SELECT n, modalidad, registro FROM (VALUES (1, 'ZZ'::text, '10'::text)) t(n, modalidad, registro)$q$);
 
 -- ---- Carga masiva: sin llaves foráneas ni disparadores mientras copia, y aun así no guarda datos inválidos
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos expedientes del mismo derechohabiente)',

@@ -3,7 +3,7 @@
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
   · básica:  5,000 derechohabientes (5,737 registros, unas 195 mil filas). Se versiona en git y se carga fila por fila con todo activo.
-  · masiva:  1,000,000 (unos 40 millones de filas, 4 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
+  · masiva:  1,000,000 (unos 35 millones de filas, 3.6 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
   CURP con entidad 'XX' (no existe) · NSS de la subdelegación '00' · matrícula 'F…' · folios 'FIC-…'

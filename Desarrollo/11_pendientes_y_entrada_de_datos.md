@@ -45,3 +45,15 @@ quitar la tuberculosis de `SOLO_SU_LISTA` y quitar de `sql/35` la regla «Receta
 Personas trabajadoras del hogar. La LSS (art. 12 fr. IV y arts. 239-A a 239-C, DOF 16-11-2022) las incluye en el
 régimen obligatorio, pero el número «34» no aparece ni en la LSS ni en el RACERF. Está apartada (3 registros
 patronales y 3 patrones, regla `modalidad_34_sin_confirmar` en `datos/catalogos/apartados/`) hasta tener una fuente.
+
+## 4. Recetas que el generador todavía arma mal
+
+Hallados con `Desarrollo/13_verificacion_clinica.sql` y una consulta directa sobre el millón (corrida del 10 de
+diciembre de 2026). No rompen ninguna regla de la base; se corrigen en el generador y se vuelve a correr el millón.
+
+- **Parotiditis (B26.9) con carbapenémico en urgencias:** 75 renglones (meropenem o imipenem). Es viral y no lleva
+  antibiótico. Sale del respaldo por categoría de urgencias. Al corregirlo, agregar B26 a la regla 15 de `sql/35`
+  (hoy cubre dengue, chikungunya, varicela, sarampión, rubéola y mano-pie-boca).
+- **Erradicación de *H. pylori* incompleta (K25, K26, K29.5):** de 2,103 recetas con claritromicina, solo 328 traen
+  el esquema completo (claritromicina, amoxicilina y un inhibidor de la bomba de protones, 14 días). El generador
+  elige al azar de la lista del diagnóstico; para esta ruta debe recetar siempre los tres juntos.

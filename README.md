@@ -12,7 +12,7 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 | Motor | PostgreSQL 18 (en Docker) |
 | Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 25,779 filas de los catálogos depurados (`datos/catalogos/`). Dos cargas con las mismas reglas: |
 | · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,737 registros: quien cotiza y fue beneficiario tiene dos), 194,080 filas, unas 5 citas por persona |
-| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (1,146,767 registros; unos 35 millones de filas ficticias), con todos los datos de los catálogos en uso |
+| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (1,147,038 registros; unos 35 millones de filas ficticias), con todos los datos de los catálogos en uso |
 | Comprobaciones | 127 verificaciones de consistencia, la validación de los datos generados (`sql/35`) y 204 pruebas de reglas, en cada construcción |
 
 ## Requisitos
@@ -63,7 +63,7 @@ python3 montar_completa.py
 ```
 
 - Usa los catálogos depurados del repositorio (`datos/catalogos/`): no hay que descargar nada más.
-- Tarda unos 40 minutos con 2 núcleos y necesita unos 16 GB libres mientras construye (3.6 GB son de CSV). Para ver el avance, en otra terminal: `docker compose logs -f bd`.
+- Tarda de 20 a 40 minutos, según los núcleos (40 con 2), y necesita unos 16 GB libres mientras construye (3.6 GB son de CSV). Para ver el avance, en otra terminal: `docker compose logs -f bd`.
 - No pregunta nada: **reemplaza la base actual**. Lo que hayas capturado a mano se pierde; respáldalo antes con
   `pg_dump` (ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente)).
 - La carga cumple las mismas reglas que la pequeña. Antes de confirmar exige todas las validaciones (modalidad del
@@ -110,7 +110,7 @@ Si el cliente corre en otro contenedor, o quieres abrir el servidor a tu red loc
 | Ver el registro de la construcción | `docker compose logs` |
 | Borrar todo y reconstruir desde cero | `docker compose down -v` y luego `docker compose up -d --build --wait` |
 | Aplicar cambios nuevos del repositorio | ver [Actualizar a la versión más reciente](#actualizar-a-la-versión-más-reciente) |
-| Montar la base completa, con el millón de derechohabientes (unos 40 minutos con 2 núcleos) | `python3 montar_completa.py` |
+| Montar la base completa, con el millón de derechohabientes (de 20 a 40 minutos) | `python3 montar_completa.py` |
 | Volver a la base pequeña | `docker compose down -v` y luego `docker compose up -d --build --wait` |
 
 Los comandos se ejecutan dentro de la carpeta del proyecto.

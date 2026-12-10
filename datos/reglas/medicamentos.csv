@@ -15,7 +15,7 @@ insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
 ^ketorolaco trometamina$,^soluci[óÓ]n inyectable 30 mg/1 ml$,,cada 6 horas;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,120 mg; máximo 4 días (niños 2),C,CNIS 2025
 ^metamizol s[óÓ]dico$,^comprimido 500 mg$,,cada 6 horas;cada 8 horas,,,,1 tableta;2 tabletas,,3;5,ambulatorio,4 g,X,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^metamizol s[óÓ]dico$,^soluci[óÓ]n inyectable 1 g/2 ml$,,dosis única;cada 8 horas,,,,1 ampolleta,,1;2,urgencias,4 g,X,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
-^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 500 mg$,12,cada 6 horas;cada 8 horas,,^(I6[0-2]|A9[0-2]|B0[1-2]|K2[5-8]|K92|O|Z3[2-6]),,1 tableta,,3;5,ambulatorio,4 g,D,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
+^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 500 mg$,12,cada 6 horas;cada 8 horas,,^(I6[0-2]|A9[0-2]|B0[1-2]|K2[5-8]|K92|O|Z3[2-6]),AINE,1 tableta,,3;5,ambulatorio,4 g,D,"CNIS 2025 (DOF 26-04-2025), ficha de la sustancia; corregido el 10-dic-2026: la primera versión tomó otra presentación"
 ^[áÁ]cido acetilsalic[íÍ]lico$,^tableta 100 mg$,12,cada 24 horas,^(I2[0-5]|I6[3-9]|I7[0-3]|Z35|Z95|O1[0-4]),,,1 tableta,,30,ambulatorio,100-300 mg (antiagregante),X,CNIS 2025 + Criterio clínico general
 ^indometacina$,^c[áÁ]psula 25 mg$,14,cada 8 horas;cada 12 horas,,,,1 cápsula,,5;7,ambulatorio,200 mg,D,CNIS 2025 (B hasta la semana 30 y D después: se toma la mayor)
 ^celecoxib$,^c[áÁ]psula 200 mg$,18,cada 12 horas;cada 24 horas,,,,1 cápsula,,7;10;30,ambulatorio,400 mg,C,CNIS 2025

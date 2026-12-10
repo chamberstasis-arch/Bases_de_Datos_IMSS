@@ -1,6 +1,13 @@
 clave,categoria,medicamento,presentacion,fuente
 A01,,Ciprofloxacino,Tableta 250 mg,Lista original del generador (plantilla.py)
 A01,,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,Lista original del generador (plantilla.py)
+A03,,Ciprofloxacino,Tableta 250 mg,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
+A03,,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
+A03,,Trimetoprima / Sulfametoxazol,Suspensión oral 40 mg / 200 mg / 5 mL,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
+A03,,Ampicilina,Cápsula 500 mg,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
+A03,,Sales de rehidratación oral,Polvo para solución oral 20.5 g,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
+A03,,Paracetamol,Tableta 500 mg,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
+A03,,Paracetamol,Solución oral 100 mg/mL,"Shigelosis: antibiótico para gramnegativos susceptibles, rehidratación oral y antipirético (CNIS 2025, DOF 26/04/2025: ampicilina cápsula 500 mg, ciprofloxacino tableta 250 mg y trimetoprima/sulfametoxazol en infecciones por bacterias gramnegativas susceptibles; ciprofloxacino no en niños)"
 A09,,Sales de rehidratación oral,Polvo para solución oral 20.5 g,Lista original del generador (plantilla.py)
 A09,,Metronidazol,Tableta 500 mg,Lista original del generador (plantilla.py)
 A09,,Loperamida,Comprimido o tableta 2 mg,Lista original del generador (plantilla.py)
@@ -34,6 +41,7 @@ B08.4,,Paracetamol,Solución oral 100 mg/mL,Enfermedad mano-pie-boca (exantemát
 B35,,Ketoconazol,Crema 2%,Lista original del generador (plantilla.py)
 B35,,Miconazol,Crema 2%,Lista original del generador (plantilla.py)
 B35,,Fluconazol,Cápsula 100 mg,Lista original del generador (plantilla.py)
+B35,,Itraconazol,Cápsula 100 mg,"Tiñas y onicomicosis: antimicótico oral (CNIS 2025, DOF 26/04/2025: itraconazol cápsula 100 mg en micosis local y sistémica; riesgo D, no en embarazo)"
 B37,,Fluconazol,Cápsula 100 mg,Lista original del generador (plantilla.py)
 B37,,Nistatina,"Suspensión oral 100,000 UI/mL",Lista original del generador (plantilla.py)
 B37,,Miconazol,Crema 2%,Lista original del generador (plantilla.py)
@@ -108,6 +116,7 @@ I10,,Nifedipino,Comprimido de liberación prolongada 30 mg,Lista original del ge
 I10,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
 I10,,Hidroclorotiazida,Tableta 25 mg,Lista original del generador (plantilla.py)
 I10,,Clortalidona,Tableta 50 mg,Lista original del generador (plantilla.py)
+I10,,Prazosina,Cápsula o comprimido 1 mg,"Hipertensión: bloqueador alfa1 (CNIS 2025, DOF 26/04/2025: prazosina cápsula o comprimido 1 mg en hipertensión arterial e insuficiencia cardiaca)"
 I11,,Losartán,Gragea o comprimido 50 mg,Lista original del generador (plantilla.py)
 I11,,Enalapril,Tableta 10 mg,Lista original del generador (plantilla.py)
 I11,,Furosemida,Tableta 40 mg,Lista original del generador (plantilla.py)
@@ -153,6 +162,7 @@ J01,,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,Lista original de
 J01,,Amoxicilina,Cápsula 500 mg,Lista original del generador (plantilla.py)
 J01,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
 J01,,Loratadina,Tableta 10 mg,Lista original del generador (plantilla.py)
+J01,,Cefuroxima,Tableta 500 mg,"Sinusitis aguda bacteriana: cefuroxima oral como alternativa a amoxicilina (CNIS 2025, DOF 26/04/2025: cefuroxima en infecciones por grampositivos y gramnegativos sensibles; el CNIS solo trae la presentación inyectable)"
 J02,,Paracetamol,Tableta 500 mg,"Faringitis viral (J02.9): sintomático, sin antibiótico"
 J02,,Paracetamol,Solución oral 100 mg/mL,"Faringitis viral (J02.9): sintomático, sin antibiótico"
 J02,,Naproxeno,Tableta 250 mg,"Faringitis viral (J02.9): sintomático, sin antibiótico"
@@ -226,13 +236,21 @@ K21,,Metoclopramida,Tableta 10 mg,Lista original del generador (plantilla.py)
 K25,,Omeprazol,Cápsula 20 mg,Úlcera gástrica: inhibidor de bomba
 K25,,Pantoprazol,Tableta o gragea 40 mg,Úlcera gástrica: inhibidor de bomba
 K25,,Sucralfato,Tableta 1 g,Úlcera gástrica: inhibidor de bomba
+K25,,Amoxicilina,Cápsula 500 mg,"Erradicación de H. pylori (bacteria gramnegativa): triple terapia con omeprazol, amoxicilina y claritromicina (CNIS 2025, DOF 26/04/2025: claritromicina tableta 500 mg en infecciones por bacterias gramnegativas susceptibles)"
+K25,,Claritromicina,Tableta 500 mg,"Erradicación de H. pylori (bacteria gramnegativa): triple terapia con omeprazol, amoxicilina y claritromicina (CNIS 2025, DOF 26/04/2025: claritromicina tableta 500 mg en infecciones por bacterias gramnegativas susceptibles)"
 K26,,Omeprazol,Cápsula 20 mg,Úlcera duodenal: inhibidor de bomba
 K26,,Pantoprazol,Tableta o gragea 40 mg,Úlcera duodenal: inhibidor de bomba
 K26,,Sucralfato,Tableta 1 g,Úlcera duodenal: inhibidor de bomba
+K26,,Amoxicilina,Cápsula 500 mg,"Erradicación de H. pylori (bacteria gramnegativa): triple terapia con omeprazol, amoxicilina y claritromicina (CNIS 2025, DOF 26/04/2025: claritromicina tableta 500 mg en infecciones por bacterias gramnegativas susceptibles)"
+K26,,Claritromicina,Tableta 500 mg,"Erradicación de H. pylori (bacteria gramnegativa): triple terapia con omeprazol, amoxicilina y claritromicina (CNIS 2025, DOF 26/04/2025: claritromicina tableta 500 mg en infecciones por bacterias gramnegativas susceptibles)"
 K29,,Omeprazol,Cápsula 20 mg,Lista original del generador (plantilla.py)
 K29,,Pantoprazol,Tableta o gragea 40 mg,Lista original del generador (plantilla.py)
 K29,,Sucralfato,Tableta 1 g,Lista original del generador (plantilla.py)
 K29,,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,Lista original del generador (plantilla.py)
+K29.5,,Omeprazol,Cápsula 20 mg,"Gastritis crónica antral: inhibidor de bomba y, con H. pylori, triple terapia con omeprazol, amoxicilina y claritromicina"
+K29.5,,Pantoprazol,Tableta o gragea 40 mg,"Gastritis crónica antral: inhibidor de bomba y, con H. pylori, triple terapia con omeprazol, amoxicilina y claritromicina"
+K29.5,,Amoxicilina,Cápsula 500 mg,"Erradicación de H. pylori (bacteria gramnegativa): triple terapia con omeprazol, amoxicilina y claritromicina (CNIS 2025, DOF 26/04/2025: claritromicina tableta 500 mg en infecciones por bacterias gramnegativas susceptibles)"
+K29.5,,Claritromicina,Tableta 500 mg,"Erradicación de H. pylori (bacteria gramnegativa): triple terapia con omeprazol, amoxicilina y claritromicina (CNIS 2025, DOF 26/04/2025: claritromicina tableta 500 mg en infecciones por bacterias gramnegativas susceptibles)"
 K35,,Ketorolaco trometamina,Tableta 10 mg,Lista original del generador (plantilla.py)
 K35,,Ceftriaxona,Solución inyectable 1 g,Lista original del generador (plantilla.py)
 K59,,Senósidos A-B,Tableta 187 mg,Lista original del generador (plantilla.py)
@@ -268,18 +286,22 @@ M06,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantill
 M10,,Alopurinol,Tableta 300 mg,Lista original del generador (plantilla.py)
 M10,,Colchicina,Tableta 1 mg,Lista original del generador (plantilla.py)
 M10,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+M10,,Indometacina,Cápsula 25 mg,"Gota: AINE en la crisis (CNIS 2025, DOF 26/04/2025: indometacina cápsula 25 mg como antiinflamatorio en procesos articulares o periarticulares agudos y crónicos)"
 M15,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
 M15,,Celecoxib,Cápsula 200 mg,Lista original del generador (plantilla.py)
 M15,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
 M15,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M15,,Ácido acetilsalicílico,Tableta 500 mg,"Osteoartrosis: ácido acetilsalicílico a dosis antiinflamatoria, nunca junto con otro AINE (CNIS 2025, DOF 26/04/2025: tableta 500 mg en osteoartritis)"
 M16,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
 M16,,Celecoxib,Cápsula 200 mg,Lista original del generador (plantilla.py)
 M16,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
 M16,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M16,,Ácido acetilsalicílico,Tableta 500 mg,"Osteoartrosis: ácido acetilsalicílico a dosis antiinflamatoria, nunca junto con otro AINE (CNIS 2025, DOF 26/04/2025: tableta 500 mg en osteoartritis)"
 M17,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
 M17,,Celecoxib,Cápsula 200 mg,Lista original del generador (plantilla.py)
 M17,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
 M17,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M17,,Ácido acetilsalicílico,Tableta 500 mg,"Osteoartrosis: ácido acetilsalicílico a dosis antiinflamatoria, nunca junto con otro AINE (CNIS 2025, DOF 26/04/2025: tableta 500 mg en osteoartritis)"
 M54,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
 M54,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
 M54,,Ketorolaco trometamina,Tableta 10 mg,Lista original del generador (plantilla.py)

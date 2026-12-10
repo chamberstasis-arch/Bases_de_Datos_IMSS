@@ -11,7 +11,7 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 | Modelo | 36 tablas en el esquema `public`, 266 columnas y 47 llaves foráneas (relacional v20) |
 | Motor | PostgreSQL 18 (en Docker) |
 | Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 25,779 filas de los catálogos depurados (`datos/catalogos/`). Dos cargas con las mismas reglas: |
-| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,734 registros: quien cotiza y fue beneficiario tiene dos), 194,962 filas, unas 5 citas por persona |
+| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,734 registros: quien cotiza y fue beneficiario tiene dos), 194,064 filas, unas 5 citas por persona |
 | · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (unos 40 millones de filas), con todos los datos de los catálogos en uso |
 | Comprobaciones | 127 verificaciones de consistencia, la validación de los datos generados (`sql/35`) y 204 pruebas de reglas, en cada construcción |
 

@@ -15,7 +15,7 @@
 <mxCell id="b12" value="" style="rounded=0;fillColor=#FDDCB5;strokeColor=#9E9E9E;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="640" y="80" width="22" height="16" as="geometry"/></mxCell>
 <mxCell id="b13" value="" style="rounded=0;fillColor=#E6E6E6;strokeColor=#9E9E9E;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="940" y="80" width="22" height="16" as="geometry"/></mxCell>
 <mxCell id="b14" value="" style="rounded=0;fillColor=#DCE8F5;strokeColor=#6C8EBF;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="1240" y="80" width="22" height="16" as="geometry"/></mxCell>
-<mxCell id="x0" value="IMSS — Modelo relacional v18 · 36 tablas" style="text;html=1;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="8" width="714" height="40" as="geometry"/></mxCell>
+<mxCell id="x0" value="IMSS — Modelo relacional v20 · 36 tablas" style="text;html=1;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="8" width="714" height="40" as="geometry"/></mxCell>
 <mxCell id="x1" value="PK primaria · FK foránea · U única · ? admite nulo · pata de gallo = lado «muchos»" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="43" width="680" height="25" as="geometry"/></mxCell>
 <mxCell id="x2" value="Tabla puente (rombo N:M)" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1"><mxGeometry x="70" y="81" width="198" height="24" as="geometry"/></mxCell>
 <mxCell id="x3" value="Entidad asociativa (resuelve un N:M)" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1"><mxGeometry x="370" y="81" width="287" height="24" as="geometry"/></mxCell>

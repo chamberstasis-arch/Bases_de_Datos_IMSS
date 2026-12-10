@@ -4,9 +4,9 @@ Lo que la base todavía no tiene resuelto con una fuente real, repartido en secc
 cada punto: qué falta, la evidencia, **dónde entra el dato** y **qué lo valida**. Los números salen de
 `sql/34_pendientes.sql` (con la carga básica; los de catálogos del zip no dependen del volumen).
 
-Sirve de mapa: el modelo (v19) **no necesita cambios** para recibir estos datos. Los pendientes que sí tocarían el
-modelo (estudio y área, signos vitales de módulo, sustancias del medicamento) esperan al profesor y están en
-[`10_guia_relacional_v19.md`](10_guia_relacional_v19.md).
+Sirve de mapa: el modelo (v20) **no necesita cambios** para recibir estos datos. Los pendientes que sí tocarían el
+modelo (signos vitales de módulo, regla de las 72 horas, sustancias del medicamento) esperan al profesor y están en
+[`12_guia_relacional_v20.md`](12_guia_relacional_v20.md).
 
 ## Cómo entra un dato nuevo
 
@@ -31,7 +31,7 @@ Cada renglón de `34_pendientes.sql` pasa de `pendiente` a `ok` cuando entra el 
 
 | Qué falta | Evidencia | Dónde entra | Fuente sugerida |
 |---|---|---|---|
-| Registros patronales de las modalidades 13, 14, 17, 30, 34, 35, 36, 42, 43 y 44 | 10 de las 16 modalidades no se pueden usar: ningún registro las admite | `registro_patronal` del zip y `datos/reglas/modalidad_registro.csv` | LSS (régimen obligatorio, arts. 13 y 218) |
+| Registros patronales de las modalidades 13, 14, 17, 30, 35, 36, 42, 43 y 44 | 9 de las 15 modalidades no se pueden usar: ningún registro las admite | `registro_patronal` del zip y `datos/reglas/modalidad_registro.csv` | LSS (régimen obligatorio, arts. 13 y 218) |
 | Cómo se registran de verdad la continuación voluntaria (40) y los pensionados (PE) | hoy se aceptan en los registros del IMSS (33) por decisión del equipo, no por fuente | `modalidad_registro.csv` | LSS art. 218 y trámites del IMSS |
 | Registros de gobierno (38) | 4 registros, todos de Veracruz: 31 estados sin ninguno | `registro_patronal` y `patron` del zip | convenios de incorporación voluntaria |
 | Instituciones con seguro facultativo (32) | se reconocen por cómo empieza la razón social (regla nuestra) | `datos/reglas/registros.csv` | lista oficial de instituciones públicas |
@@ -91,7 +91,7 @@ del medicamento o del estudio (hoy, hasta 187 y 74): si el zip renumera, se desc
 | Responsable de la delegación | las 35 OOAD tienen responsable | ver sección 2 |
 | Nombres de estudios | sin repetidos | ver sección 3 |
 | Sustancias de los medicamentos | ver sección 4 | decisión del profesor |
-| Estudio y área | `estudio.area_medica_id` sigue; los 1,791 estudios hechos en la misma urgencia no cuentan como error | decisión del profesor: [`09`](09_reunion_08_dic.md) § 2.1 |
+| Estudio y área | **resuelto en el v20**: el estudio guarda su `tipo`, no un área; el área sale de las citas (los 1,791 estudios hechos en la misma urgencia no son error) | confirmarlo con el profesor: [`09`](09_reunion_08_dic.md) § 2.4 |
 
 ## 6. Texto libre de las notas
 

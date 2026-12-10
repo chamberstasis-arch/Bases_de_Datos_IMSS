@@ -121,13 +121,6 @@ UNION ALL
 SELECT 3, 'Estudios de laboratorio sin ningún parámetro', count(*), coalesce(min(e.nombre), ''), 'detalle_estudio del zip'
   FROM v_estudio e WHERE e.tipo = 'laboratorio' AND NOT EXISTS (SELECT 1 FROM detalle_estudio d WHERE d.estudio_id = e.estudio_id)
 UNION ALL
-SELECT 3, 'Estudios realizados en un área distinta a la del catálogo (estudio.area_medica_id)', count(*), '',
-       'decisión pendiente: estudio y área (Desarrollo/09_reunion_08_dic.md § 2.1)'
-  FROM detalle_solicitud d JOIN estudio e USING (estudio_id) JOIN cita c ON c.cita_id = d.cita_id
-  JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
-  JOIN area_unidad au ON au.area_unidad_id = c.area_unidad_id
- WHERE au.area_medica_id <> e.area_medica_id AND c.cita_id <> s.cita_id      -- en urgencias se hace en la misma urgencia
-UNION ALL
 SELECT 3, 'Citas de estudios programadas para una solicitud cancelada', count(DISTINCT c.cita_id), '',
        'regla por decidir: al cancelar una solicitud se cancelan sus citas'
   FROM detalle_solicitud d JOIN v_solicitud_estudio s ON s.folio = d.solicitud_estudio_folio

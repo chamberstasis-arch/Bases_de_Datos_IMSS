@@ -291,8 +291,8 @@ cambiar con el paso del tiempo.
 |---|---|---|
 | `debe_fallar` | 100 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
 | `debe_aceptar` | 4 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota; un estudio de laboratorio hecho en Microbiología Clínica) |
-| `debe_cumplir` | 11 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, surtido) |
+| `debe_cumplir` | 12 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, reprogramación de un estudio, surtido) |
 | `debe_detectar` | 11 | lo que el disparador no ve lo encuentra la revisión en bloque |
-| `debe_detectar_clinica` | 16 | las reglas clínicas de `datos/reglas` |
+| `debe_detectar_clinica` | 22 | las reglas clínicas de `datos/reglas`, el Glasgow de cada color de triage y que cada regla apunte a algo del catálogo (un área, estudio, parámetro, medicamento o modalidad que cambia de nombre o de clave deja a la regla sin aplicarse: la revisión lo señala) |
 | `revision_detecta` | 11 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

@@ -51,7 +51,7 @@ quedan al final**, porque esa parte no se ha revisado por completo.
 | 8 | **Estudio y área** (al final) | `estudio.area_medica_id NOT NULL`: cada estudio es de una sola área | Ver § 2.1 |
 | 9 | **Solicitud y cita** | ✅ **Implementado** el 9 de diciembre en la rama `propuesta-cita-estudios` (falta confirmarlo con el profesor) | Ver § 2.2 y § 2.3 |
 
-### 2.1 Estudio y área (pendiente)
+### 2.1 Estudio y área (resuelto en el modelo v20, § 2.4)
 
 Lo que se ve en la reunión: hoy un estudio es de **una sola área**, pero en la realidad varias áreas hacen estudios
 iguales (y cualquier área puede **pedirlos**). El profesor dijo de `estudio.area_medica_id`: «este no va aquí».
@@ -139,7 +139,7 @@ La transcripción se corta a los 30 minutos: lo que se dijo después no está.
 
 ### 2.3 Lo implementado (rama `propuesta-cita-estudios`)
 
-Probado con `python3 construir.py --temporal` (carga básica): la base coincide con el diagrama (entonces v18; hoy v19), la carga entra
+Probado con `python3 construir.py --temporal` (carga básica): la base coincide con el diagrama (entonces v18; hoy v20), la carga entra
 fila por fila con los disparadores activos, la verificación da 0 y pasan **152 de 152** pruebas (140 de `main` y 12
 nuevas).
 
@@ -203,3 +203,40 @@ catálogo es del zip; queda para corregirlo ahí si el equipo lo decide.
 | La presentación no está en el CBM | Ibuprofeno tableta 400 mg (el CBM solo trae suspensión oral 2 g/100 mL e inyectable); Metronidazol gel 0.75 %; Budesonida suspensión para nebulizar 0.5 mg/2 mL; Sales de rehidratación 20.5 g (el CBM: 27.9 g) |
 | Presentaciones revisadas y correctas | Bencilpenicilina 1 200 000 UI, Nistatina 100 000 UI, Hidróxido de aluminio 3.7 g, Lactulosa 66.7 g/100 mL, Cloruro de sodio 0.9 % 1 000 mL, entre otras |
 
+
+### 2.7 Revisión del 9 de diciembre: contraste con el reporte, modelo v19 y modelo v20
+
+Se contrastó el reporte de la propuesta (`temp.pdf`) con los datos y se probó directo en PostgreSQL, sin cargar el millón:
+las cifras del reporte coinciden (2,922 citas de laboratorio y gabinete, 926 con dos estudios y 304 con tres, 1,791 estudios
+hechos en la misma urgencia). Lo que se encontró con consultas, y qué se hizo:
+
+| Hallazgo | Qué se hizo |
+|---|---|
+| Reprogramar (problema 7 de § 2.2): al faltar el paciente, la verificación marcaba como error la cita que se queda sin estudios | La regla «cita de laboratorio o gabinete sin estudios agendados» solo se exige a las citas vigentes; prueba nueva |
+| 180 triages «naranja» con Glasgow 13, que el catálogo del zip asigna a «amarillo» (9–12 y 13–15) | `datos/reglas/triage.csv` como fuente única del generador y de una regla nueva de revisión; datos de la carga básica regenerados |
+| Las reglas de `datos/reglas` se unen a los catálogos por nombre: un nombre cambiado las deja sin aplicarse y sin aviso | Cinco reglas de revisión (áreas, estudios, parámetros, medicamentos y modalidades) y sus pruebas |
+| `sql/22_carga_masiva.sql` no traía `cita_id` | Corregido |
+| La fila «v17» de la tabla de tamaño de la guía v18 mostraba las llaves y circuitos de v18 | La guía v19 trae v17, v18 y v19 |
+
+**Modelos.** El **v19** es el v18 más `detalle_solicitud.cita_id` (263 columnas, 48 llaves, 13 circuitos; guía
+`10_guia_relacional_v19.md`). Mientras tanto `main` recibió la respuesta a «este no va aquí» (§ 2.4): el estudio guarda su
+tipo y no un área. El **v20** es el v19 con ese cambio: 263 columnas, **47 llaves, 12 circuitos** (guía
+`12_guia_relacional_v20.md`). En `main` el compañero editó el v18 en sitio con las dos cosas; por eso el v18 de `main` equivale
+en estructura al v20, sin el dibujo nuevo.
+
+**Dibujo del v20.** Líneas pegadas a la fila de la llave foránea y a la de la llave primaria (se mueven con las tablas), sin
+puntos fijos ni saltos en arco (el v19 tenía 110 puntos fijos), ortogonales, con la cardinalidad escrita sobre cada una y color por
+módulo; tablas y módulos ordenados por cercanía de sus llaves. Medido con el motor de draw.io: 47 de 47 líneas sin
+atravesar una tabla.
+
+**Validaciones nuevas** (no extensivas): seis reglas de revisión (Glasgow por color de triage y cinco de reglas huérfanas) y siete
+pruebas; `sql/34_pendientes.sql` lista lo que falta por investigar, y `11_pendientes_y_entrada_de_datos.md` explica cómo
+entran los datos y dónde.
+
+**Probado:** base pequeña con todos los disparadores sobre la combinación con `main`: la base coincide con el diagrama v20,
+118 verificaciones en 0 y 164 de 164 pruebas. La carga masiva con 20,000 derechohabientes se probó con el v19 (antes de unir
+`main`) y no se repitió después.
+
+**No probado:** el millón y su cobertura con el generador nuevo. `datos/csv_masiva.sha256` es el del millón de `main`, generado
+antes de `datos/reglas/triage.csv`: ese archivo cambia los datos generados, así que la huella no coincidirá hasta que se
+corra el millón con `python3 construir.py --temporal --carga masiva --actualizar-huella` (`montar_completa.py` solo avisa).

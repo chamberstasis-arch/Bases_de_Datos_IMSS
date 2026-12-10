@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Lleva los catálogos oficiales (Catalogos_BD_IMSS_v18-*.zip, carpeta 01_carga_directa_postgresql) a los CSV y al
-script de carga del modelo modelo/IMSS_relacional_v19.drawio.
+script de carga del modelo modelo/IMSS_relacional_v20.drawio.
 
-El zip ya trae un CSV por tabla con las columnas del modelo v19 (UTF-8 con BOM, vacío = NULL), así que aquí no se
+El zip ya trae un CSV por tabla con las columnas del modelo v20 (UTF-8 con BOM, vacío = NULL), así que aquí no se
 cambia ningún dato salvo un formato: la fracción del registro patronal es de tres dígitos (Catálogo de Actividades del
 RACERF, art. 196) y algunas perdieron el cero inicial ('11' -> '011'), como advierte el README del zip que pasa al
 abrirlo en Excel. El estudio llega con su área (area_medica_id) y en el modelo solo guarda su tipo (laboratorio o
@@ -58,7 +58,7 @@ def main():
     for tabla, columnas in TABLAS:
         recibidas = encabezado(tabla)
         if recibidas != columnas:
-            raise SystemExit(f'✗ {tabla}.csv no trae las columnas del modelo v19:\n    trae   {recibidas}\n'
+            raise SystemExit(f'✗ {tabla}.csv no trae las columnas del modelo v20:\n    trae   {recibidas}\n'
                              f'    espera {columnas}')
         filas = catalogo(tabla)
         if tabla == 'registro_patronal':

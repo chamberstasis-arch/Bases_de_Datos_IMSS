@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construye la base del IMSS (modelo v19) de principio a fin con un solo comando.
+"""Construye la base del IMSS (modelo v20) de principio a fin con un solo comando.
 
     python3 construir.py --temporal     prueba todo en un servidor PostgreSQL desechable
     python3 construir.py                crea la base «imss» en tu servidor PostgreSQL y dice cómo conectarte a ella
@@ -141,7 +141,7 @@ def construir_base(base, recrear, con_zip, carga):
         paso(f'Borrar la base {base}', ['dropdb', base])
     paso(f'Crear la base {base}', ['createdb', '--encoding=UTF8', '--template=template0', base])
     paso('Estructura, reglas y vistas', psql('-1', '-f', 'sql/instalar_esquema.sql'))
-    paso('Comparar la base contra modelo/IMSS_relacional_v19.drawio', script('datos/verificar_modelo.py'), mostrar=True)
+    paso('Comparar la base contra modelo/IMSS_relacional_v20.drawio', script('datos/verificar_modelo.py'), mostrar=True)
     paso('Cargar datos del zip', psql('-f', 'sql/20_carga_datos_zip.sql'))
     if carga == 'basica':
         paso('Carga básica de datos ficticios (fila por fila, con todo activo)', psql('-f', 'sql/21_carga_basica.sql'))

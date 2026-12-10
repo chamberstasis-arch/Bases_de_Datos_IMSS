@@ -8,10 +8,10 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 
 | | |
 |---|---|
-| Modelo | 36 tablas en el esquema `public`, 263 columnas y 47 llaves foráneas (relacional v18) |
+| Modelo | 36 tablas en el esquema `public`, 263 columnas y 47 llaves foráneas (relacional v20) |
 | Motor | PostgreSQL 18 (en Docker) |
 | Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 208,331 filas ficticias y 31,123 de los catálogos oficiales (zip v18). Con `python3 montar_completa.py`, un millón (40.2 millones de filas), con todos los datos de los catálogos en uso |
-| Comprobaciones | 112 verificaciones de consistencia y 157 pruebas de reglas, en cada construcción |
+| Comprobaciones | 118 verificaciones de consistencia y 164 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -189,7 +189,7 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 | `construir.py` | construcción y verificación automáticas de la base (por omisión, la pequeña) |
 | `montar_completa.py` | monta la base completa, con el millón de derechohabientes |
 | `Catalogos_BD_IMSS_v18-*.zip` | catálogos oficiales (CSV) que se cargan y con los que se generan los datos |
-| `modelo/` | modelo relacional vigente (`IMSS_relacional_v19.drawio`) y su generador de diagramas |
+| `modelo/` | modelo relacional vigente (`IMSS_relacional_v20.drawio`) y su generador de diagramas |
 | `sql/` | estructura, reglas, vistas, cargas, verificación y consultas de ejemplo |
 | `datos/` | generadores de datos ficticios y CSV (catálogos y carga básica) |
 | `docs/` | documentación |

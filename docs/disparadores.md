@@ -13,7 +13,8 @@ eso, los disparadores hacen dos cosas:
   disparadores `tg_automatico` y `tg_egreso_urgencias`.
 
 Lo que cabe en una sola fila no necesita disparador: lo exigen los `CHECK` de la tabla. Por ejemplo, el egreso y el
-destino de urgencias van juntos, y una solicitud admitida no se cancela.
+destino de urgencias van juntos, y una solicitud admitida no se cancela Lo mismo vale para el medicamento: su `uso` es ambulatorio o de urgencias, su `riesgo_embarazo` es A, B, C, D o X y su
+`dosis_maxima_dia` no puede faltar.
 
 Además, `tg_cierre` revisa cada cita al terminar la transacción (`COMMIT`), y `tg_unico_abierto` revisa los
 ingresos. Así, dentro de una transacción los pasos pueden ir en cualquier orden.
@@ -266,7 +267,10 @@ La carga masiva (`sql/22`) apaga todos los disparadores mientras copia (`fn_carg
   RFC, número o fracción.
 - **Reglas que dependen del conjunto.** Por ejemplo, que la estancia esté cubierta por camas sin huecos, que todo
   ingreso tenga médico tratante o que una receta tenga medicamentos.
-- **Coherencia clínica.** Edades por diagnóstico, dosis, signos esperados… Son criterios de los datos ficticios, en
+- **Coherencia clínica.** Edades por diagnóstico, dosis, signos esperados… Entre ellas, tres que cuida la revisión y no un
+  disparador: un medicamento recetado con un diagnóstico que lo contraindica (`excluye_dx` de `medicamentos.csv`), una dosis o una
+  duración fuera de la posología de su presentación, y un diagnóstico de un solo sexo en una persona del otro
+  (`diagnosticos_sexo.csv`). Son criterios de los datos ficticios, en
   [`datos/reglas/`](../datos/reglas/README.md). Esas reglas se unen a los catálogos por nombre o clave; si un catálogo
   cambia (otro nombre de área o de estudio, otra clave de modalidad), la regla dejaría de aplicarse sin avisar, y por
   eso la revisión también comprueba que cada una apunte a algo que existe.
@@ -289,10 +293,10 @@ cambiar con el paso del tiempo.
 
 | Tipo | Casos | Qué comprueba |
 |---|---|---|
-| `debe_fallar` | 100 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
+| `debe_fallar` | 103 | la base rechaza el dato inválido, con el mensaje del disparador o de la restricción |
 | `debe_aceptar` | 4 | un caso válido entra (continuación voluntaria tras una baja con 52 semanas; un puesto general en una empresa; una cita de laboratorio o gabinete atendida sin médico ni nota; un estudio de laboratorio hecho en Microbiología Clínica) |
 | `debe_cumplir` | 12 | un flujo completo de §1 entra y los automáticos dejan lo que se espera (alta, consulta, nota a mano, urgencia con triage, hospitalización con cambio de cama y defunción, cambio de consultorio, cancelación de una solicitud y su estatus calculado, reprogramación de un estudio, surtido) |
-| `debe_detectar` | 11 | lo que el disparador no ve lo encuentra la revisión en bloque |
-| `debe_detectar_clinica` | 22 | las reglas clínicas de `datos/reglas`, el Glasgow de cada color de triage y que cada regla apunte a algo del catálogo (un área, estudio, parámetro, medicamento o modalidad que cambia de nombre o de clave deja a la regla sin aplicarse: la revisión lo señala) |
+| `debe_detectar` | 13 | lo que el disparador no ve lo encuentra la revisión en bloque |
+| `debe_detectar_clinica` | 25 | las reglas clínicas de `datos/reglas`, el Glasgow de cada color de triage y que cada regla apunte a algo del catálogo (un área, estudio, parámetro, medicamento o modalidad que cambia de nombre o de clave deja a la regla sin aplicarse: la revisión lo señala) |
 | `revision_detecta` | 11 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |

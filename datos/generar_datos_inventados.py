@@ -518,10 +518,7 @@ def preparar(n_total, cobertura=False):
     G.cat_pesos = {ctx: {g: (list(p), acumular(p.values())) for g, p in grupos.items()}
                    for ctx, grupos in P.PESOS_CATEGORIA.items()}
     preparar_reglas(h, con_prefijo)
-    G.med_cat = {c: [m for m in ids if m in G.med] for c, ids in P.MEDICAMENTOS_POR_CATEGORIA.items()}
-    G.med_urg = [m for m in P.URGENCIAS_MEDICAMENTOS if m in G.med and G.med[m][2] != 'intravenosa']
-    G.med_iny = {c: [m for m in ids if m in G.med] for c, ids in P.URGENCIAS_INYECTABLES.items()}
-    G.est_cat = {c: [i for i in ids if i in G.estudios] for c, ids in P.ESTUDIOS_POR_CATEGORIA.items()}
+    preparar_listas(h)
 
     # ------------------------------------------------------------------ unidades y población por estado
     def nivel(u):
@@ -741,7 +738,8 @@ def preparar_reglas(h, con_prefijo):
     nombres = {m: x[0].lower() for m, x in G.med.items()}
     # principios activos de cada medicamento y su familia: en una receta no se repiten
     G.activos = {m: set(n.split(' / ')) for m, n in nombres.items()}
-    G.med_edad, G.med_frecuencia, G.med_dx = {}, {}, {}
+    G.med_edad, G.med_frecuencia, G.med_dx, G.med_excluye = {}, {}, {}, {}
+    G.med_dosis, G.med_dosis_nino, G.med_dias, G.med_urgencias = {}, {}, {}, set()
     for x in RG.leer('medicamentos'):
         for m, n in nombres.items():
             if not re.search(x['patron'], n) or (x['presentacion'] and not re.search(x['presentacion'], G.med[m][1].lower())):
@@ -754,6 +752,16 @@ def preparar_reglas(h, con_prefijo):
                 G.med_frecuencia[m] = x['frecuencias'].split(';')
             if x['requiere_dx']:
                 G.med_dx[m] = x['requiere_dx']
+            if x['excluye_dx']:
+                G.med_excluye.setdefault(m, []).append(x['excluye_dx'])
+            if x['dosis']:
+                G.med_dosis[m] = x['dosis'].split(';')
+            if x['dosis_nino']:
+                G.med_dosis_nino[m] = x['dosis_nino'].split(';')
+            if x['dias']:
+                G.med_dias[m] = [int(d) for d in x['dias'].split(';')]
+            if x['uso'] == 'urgencias':
+                G.med_urgencias.add(m)
 
     obesidad = {x['grado']: ((x['imc_min'], x['imc_max']), x['peso']) for x in RG.leer('obesidad')}
     G.dx_obesidad = []                                          # (diagnóstico, rango de IMC, peso en el sorteo)
@@ -789,6 +797,42 @@ def preparar_reglas(h, con_prefijo):
     area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('area_medica')}
     G.area_regla = {area_id[x['area']]: (x['edad_min'], x['edad_max'], x['sexo']) for x in RG.leer('areas')}
     G.intervalo_hermanos = RG.parametro('intervalo_hermanos_dias') + 30
+
+
+def preparar_listas(h):
+    """Medicamentos, estudios y especialidad por diagnóstico (datos/reglas), de nombres a los IDs del catálogo."""
+    med_id = {(G.med[m][0], G.med[m][1]): m for m in G.med}
+    est_id = {texto(r['nombre']): entero(r['estudio_id']) for r in h('estudio')}
+    area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('area_medica')}
+
+    def buscar_en(ids, llave, archivo):
+        if llave not in ids:
+            raise SystemExit(f'datos/reglas/{archivo}.csv nombra algo que no está en el catálogo: {llave}')
+        return ids[llave]
+
+    def tabla(nombre, buscar, columna):
+        clave, cat = defaultdict(list), defaultdict(list)
+        for x in RG.leer(nombre):
+            destino = clave[x['clave']] if x['clave'] else cat[x['categoria']]
+            if x[columna]:
+                destino.append(buscar(x))
+        return dict(clave), dict(cat)
+
+    def med(x):
+        return buscar_en(med_id, (texto(x['medicamento']), texto(x['presentacion'])), 'medicamentos_diagnostico o urgencias')
+
+    G.med_clave, G.med_cat = tabla('medicamentos_diagnostico', med, 'medicamento')
+    G.est_clave, G.est_cat = tabla('estudios_diagnostico', lambda x: buscar_en(est_id, texto(x['estudio']), 'estudios_diagnostico'), 'estudio')
+    G.med_urg, G.med_iny = [], defaultdict(list)
+    for x in RG.leer('medicamentos_urgencias'):
+        m = med(x)
+        if x['categoria']:
+            G.med_iny[x['categoria']].append(m)
+        elif G.med[m][2] != 'intravenosa':
+            G.med_urg.append(m)
+    G.area_esp, G.area_hos = defaultdict(list), defaultdict(list)
+    for x in RG.leer('especialidad_diagnostico'):
+        (G.area_esp if x['ambito'] == 'consulta' else G.area_hos)[x['categoria']].append(buscar_en(area_id, x['area'], 'especialidad_diagnostico'))
 
 
 def excluido(claves, nueva):
@@ -1313,7 +1357,7 @@ def generar_estado(k):
             u2 = R.choice(altas) if altas and R.random() < 0.15 else R.choice(hospitales)
             ops = [a for a in G.especialidades[u2] if permitida(a, info['sexo'], e)]
             if ops:
-                prefer = [a for a in ((14,) if e < 16 else P.AREA_ESPECIALIDAD.get(clin['cat'], (12,))) if a in ops]
+                prefer = [a for a in ((14,) if e < 16 else G.area_esp.get(clin['cat'], (12,))) if a in ops]
                 area = prefer[0] if prefer and R.random() < 0.8 else R.choice(ops)
                 return ('especialidad', u2, area, *medico_de(u2, area, d), clin)
         u, (cid, pl) = adscrito(p, d)
@@ -1640,7 +1684,7 @@ def generar_estado(k):
                 continue
         if not ops:
             ops = [a for a in AREAS_HOSPITAL if a in areas[u]]
-        prefer = [a for a in P.AREA_HOSPITAL.get(c['cat'], (12,)) if a in ops]
+        prefer = [a for a in G.area_hos.get(c['cat'], (12,)) if a in ops]
         area_h = prefer[0] if prefer and R.random() < 0.8 else R.choice(ops)
         ocupado_paciente[p].append((ingreso, fin))
         iid = len(filas['ingreso']) + 1
@@ -1696,11 +1740,12 @@ def generar_estado(k):
         r = cache_med.get(clave)
         if r is None:
             surt = G.surtido[fid]
-            propios = P.por_clave(P.MEDICAMENTOS_POR_CLAVE, cie)
+            propios = P.por_clave(G.med_clave, cie)
             lista = list(dict.fromkeys((propios if propios is not None else G.med_cat.get(cat, []))
                                        + (G.med_urg + G.med_iny.get(cat, []) if urgente else [])))
             # los inyectables intravenosos solo se aplican en urgencias
-            base = [m for m in lista if m in G.med and m in surt and (urgente or G.med[m][2] != 'intravenosa')]
+            base = [m for m in lista if m in G.med and m in surt
+                    and (urgente or (G.med[m][2] != 'intravenosa' and m not in G.med_urgencias))]
             if e < 12:
                 ped = [m for m in base if re.search(r'(?i)suspensi|soluci[oó]n oral|jarabe|supositorio|nebulizar|crema|ótica|oftálmica', G.med[m][1])]
                 base = ped or base
@@ -1708,6 +1753,10 @@ def generar_estado(k):
         return r
 
     def dosis(m, e):
+        if e < 12 and m in G.med_dosis_nino:                    # posología de datos/reglas/medicamentos.csv
+            return R.choice(G.med_dosis_nino[m])
+        if m in G.med_dosis:
+            return R.choice(G.med_dosis[m])
         nombre, pres = G.med[m][0].lower(), G.med[m][1].lower()
         if 'insulina' in nombre:
             return f'{R.randrange(6, 41)} UI'
@@ -1740,7 +1789,8 @@ def generar_estado(k):
     def frecuencia_y_dias(m, cronico):
         nombre = G.med[m][0].lower()
         if m in G.med_frecuencia:
-            return R.choice(G.med_frecuencia[m]), 30 if cronico else R.choice([7, 14, 30])
+            dias = G.med_dias.get(m, [7, 14, 30])
+            return R.choice(G.med_frecuencia[m]), (max(dias) if cronico else R.choice(dias))
         if cronico:
             return R.choice(['cada 24 horas', 'cada 12 horas', 'cada 24 horas', 'por la noche', 'en ayunas']), 30
         if re.search(r'cilina|cef|micina|floxacino|metronidazol|sulfametoxazol|nitrofurant|doxiciclina|clindamicina', nombre):
@@ -1764,8 +1814,9 @@ def generar_estado(k):
         cronico = c['plan'] == 'cronico'
         ops = medicamentos(c['dx'].split(' ', 1)[0], c['cat'], e, fid, c['tipo'] == 'urgencia')
         cie = c['dx'].split(' ', 1)[0]
-        ops = [m for m in ops                                   # nada fuera de su edad ni sin su diagnóstico
-               if e >= G.med_edad.get(m, 0) and (m not in G.med_dx or re.match(G.med_dx[m], cie))]
+        ops = [m for m in ops                                   # nada fuera de su edad, sin su diagnóstico ni contraindicado
+               if e >= G.med_edad.get(m, 0) and (m not in G.med_dx or re.match(G.med_dx[m], cie))
+               and not any(re.match(x, cie) for x in G.med_excluye.get(m, ()))]
         if not ops:                                             # control sin fármacos (p. ej. niño sano): sin receta
             filas['receta'].pop()
             continue
@@ -1795,7 +1846,7 @@ def generar_estado(k):
                 area = G.estudios[i][0]
                 return (area in areas[u] and (u, area) in G.liberadores
                         and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
-            propios = P.por_clave(P.ESTUDIOS_POR_CLAVE, cie)
+            propios = P.por_clave(G.est_clave, cie)
             r = ([i for i in (propios if propios is not None else G.est_cat.get(cat, [])) if i in G.estudios and apto(i)]
                  or ([] if propios == [] else [i for i in (1, 9, 27) if i in G.estudios and apto(i)]))
             cache_est[clave] = r

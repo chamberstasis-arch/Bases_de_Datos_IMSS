@@ -200,6 +200,12 @@ PERFORM pg_temp.debe_fallar('Receta surtida antes de expedirse',
   $q$UPDATE receta SET fecha_surtido = fecha_expedicion - INTERVAL '1 hour' WHERE folio = 'FIC-R00000001'$q$);
 PERFORM pg_temp.debe_fallar('Surtir más piezas de las recetadas',
   $q$UPDATE detalle_receta SET cantidad_surtida = cantidad + 1 WHERE detalle_receta_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Medicamento con un uso que no es ambulatorio ni de urgencias',
+  $q$UPDATE medicamento SET uso = 'consultorio' WHERE medicamento_id = (SELECT min(medicamento_id) FROM medicamento)$q$);
+PERFORM pg_temp.debe_fallar('Medicamento con un riesgo en el embarazo que no es A, B, C, D ni X',
+  $q$UPDATE medicamento SET riesgo_embarazo = 'E' WHERE medicamento_id = (SELECT min(medicamento_id) FROM medicamento)$q$);
+PERFORM pg_temp.debe_fallar('Medicamento sin dosis máxima al día',
+  $q$UPDATE medicamento SET dosis_maxima_dia = NULL WHERE medicamento_id = (SELECT min(medicamento_id) FROM medicamento)$q$);
 PERFORM pg_temp.debe_fallar('Estudio liberado sin haberse realizado',
   $q$UPDATE detalle_solicitud SET empleado_realiza_matricula = NULL, fecha_hora_realizacion = NULL
      WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_liberacion IS NOT NULL)$q$);
@@ -861,6 +867,26 @@ PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado sin el diagnóstico 
            '1', 'cada 24 horas', 3, 1, 0
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
      WHERE r.fecha_surtido IS NULL AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(E1|O24)') ORDER BY r.folio LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado con un diagnóstico que lo contraindica',
+  $q$INSERT INTO detalle_receta
+    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Ibuprofeno'),
+           '1 tableta', 'cada 8 horas', 3, 1, 0
+      FROM receta r
+     WHERE r.fecha_surtido IS NULL AND EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(O|I2[0-5])')
+       AND NOT EXISTS (SELECT 1 FROM detalle_receta d JOIN medicamento m USING (medicamento_id)
+                        WHERE d.receta_folio = r.folio AND m.nombre = 'Ibuprofeno') ORDER BY r.folio LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar_clinica('Medicamento con una dosis o una duración fuera de su posología',
+  $q$INSERT INTO detalle_receta
+    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Paracetamol'),
+           '9 tabletas', 'cada 8 horas', 3, 1, 0
+      FROM receta r
+     WHERE r.fecha_surtido IS NULL
+       AND NOT EXISTS (SELECT 1 FROM detalle_receta d JOIN medicamento m USING (medicamento_id)
+                        WHERE d.receta_folio = r.folio AND m.nombre = 'Paracetamol') ORDER BY r.folio LIMIT 1$q$);
+PERFORM pg_temp.debe_detectar_clinica('Diagnóstico de un solo sexo en una persona del otro',
+  $q$UPDATE nota_medica SET diagnostico = 'N40 Hiperplasia de la próstata'
+      WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM nota_medica n JOIN cita c USING (cita_id)
+              JOIN derechohabiente d USING (derechohabiente_id) WHERE d.sexo = 'M')$q$);
 PERFORM pg_temp.debe_detectar_clinica('Menor con presión o frecuencia cardiaca fuera de lo normal para su edad en consulta',
   $q$UPDATE signos_vitales SET frecuencia_cardiaca = 55
       WHERE signos_vitales_id = (SELECT min(x.signos_vitales_id) FROM signos_vitales x JOIN v_cita c USING (cita_id)

@@ -599,12 +599,14 @@ umbral AS (SELECT nombre, valor FROM regla_parametros),
 -- diagnóstico de cada cita atendida o en atención (una fila por nota)
 dx_cita AS (SELECT cita_id, diagnostico FROM nota_medica),
 -- cada renglón recetado con la edad del paciente
-recetado AS (SELECT d.detalle_receta_id, d.receta_folio, d.medicamento_id, d.frecuencia, r.cita_id, c.derechohabiente_id,
+recetado AS (SELECT d.detalle_receta_id, d.receta_folio, d.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias,
+                    r.cita_id, c.derechohabiente_id,
                     date_part('year', age(r.fecha_expedicion, h.fecha_nacimiento)) AS edad
                FROM detalle_receta d JOIN receta r ON r.folio = d.receta_folio
                JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)),
 -- las reglas de medicamentos.csv que le tocan a cada medicamento del catálogo
-farmaco AS (SELECT m.medicamento_id, x.edad_min, x.frecuencias, x.requiere_dx, x.familia
+farmaco AS (SELECT m.medicamento_id, x.edad_min, x.frecuencias, x.requiere_dx, x.excluye_dx, x.familia, x.dosis,
+                   x.dosis_nino, x.dias
               FROM medicamento m JOIN regla_medicamentos x
                 ON lower(m.nombre) ~ x.patron AND (x.presentacion IS NULL OR lower(m.presentacion) ~ x.presentacion)),
 activos AS (SELECT m.medicamento_id, string_to_array(lower(m.nombre), ' / ') ||
@@ -658,6 +660,16 @@ SELECT 'Medicamento recetado sin el diagnóstico que lo justifica', count(*)
   FROM recetado r JOIN farmaco f USING (medicamento_id)
  WHERE f.requiere_dx IS NOT NULL
    AND NOT EXISTS (SELECT 1 FROM dx_cita d WHERE d.cita_id = r.cita_id AND d.diagnostico ~ f.requiere_dx)
+UNION ALL
+SELECT 'Medicamento recetado con un diagnóstico que lo contraindica', count(*)
+  FROM recetado r JOIN farmaco f USING (medicamento_id)
+ WHERE f.excluye_dx IS NOT NULL
+   AND EXISTS (SELECT 1 FROM dx_cita d WHERE d.cita_id = r.cita_id AND d.diagnostico ~ f.excluye_dx)
+UNION ALL
+SELECT 'Medicamento con una dosis o una duración fuera de su posología', count(*)
+  FROM recetado r JOIN farmaco f USING (medicamento_id)
+ WHERE (f.dosis IS NOT NULL AND r.dosis <> ALL (string_to_array(concat_ws(';', f.dosis, f.dosis_nino), ';')))
+    OR (f.dias IS NOT NULL AND r.duracion_dias::text <> ALL (string_to_array(f.dias, ';')))
 -- ---- Mediciones
 UNION ALL
 SELECT 'Talla de un adulto que cambia más de lo admitido entre mediciones', count(*)
@@ -683,6 +695,13 @@ SELECT 'Diagnóstico fuera de la edad en que se admite', count(*)
  -- un día de margen en el tope: una nota de urgencias puede escribirse pasada la medianoche del cumpleaños
  WHERE date_part('year', age(n.fecha_hora, d.fecha_nacimiento)) < x.edad_min
     OR date_part('year', age(n.fecha_hora - INTERVAL '1 day', d.fecha_nacimiento)) > x.edad_max
+UNION ALL
+SELECT 'Diagnóstico de un solo sexo en una persona del otro', count(*)
+  FROM nota_medica n JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
+  JOIN regla_diagnosticos_sexo x
+    ON (x.clave IS NOT NULL AND n.diagnostico ~ ('^(' || x.clave || ')'))
+    OR (x.texto IS NOT NULL AND n.diagnostico ~* x.texto)
+ WHERE d.sexo <> x.sexo
 UNION ALL
 SELECT 'Consulta de especialidad en un área que no corresponde a la edad o al sexo', count(*)
   FROM v_cita c

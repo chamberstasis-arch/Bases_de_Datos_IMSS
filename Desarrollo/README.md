@@ -18,6 +18,7 @@ Para consultarlas: `git show 6f46c72:Desarrollo/<archivo>`.
 
 | Archivo | Contenido |
 |---|---|
+| [13_revision_clinica.md](13_revision_clinica.md) | **Revisión clínica** de las reglas del generador contra el CNIS 2025 y la ENSANUT Continua 2023, con la evidencia de cada hallazgo; [13_revision_clinica.csv](13_revision_clinica.csv) es la misma revisión, una fila por hallazgo. Al final, qué quedó corregido tras integrar las reglas nuevas (con [13_verificacion_clinica.sql](13_verificacion_clinica.sql), que se puede volver a correr) |
 | [12_guia_relacional_v20.md](12_guia_relacional_v20.md) | **Guía del modelo v20** (el vigente): todas las tablas, el tipo del estudio en lugar de su área, el diagrama dibujado con líneas pegadas a las filas y lo que sigue abierto con el profesor |
 | [11_pendientes_y_entrada_de_datos.md](11_pendientes_y_entrada_de_datos.md) | **Pendientes de datos por sección** para repartir al equipo, dónde entra cada dato y qué lo valida (`sql/34_pendientes.sql`) |
 | [09_reunion_08_dic.md](09_reunion_08_dic.md) | Reunión del 8 de diciembre: puntos, pendientes, la cita en que se realiza un estudio y el tipo del estudio |

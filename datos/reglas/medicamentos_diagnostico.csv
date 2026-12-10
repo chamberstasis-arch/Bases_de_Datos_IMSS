@@ -1,0 +1,523 @@
+clave,categoria,medicamento,presentacion,fuente
+A01,,Ciprofloxacino,Tableta 250 mg,Lista original del generador (plantilla.py)
+A01,,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,Lista original del generador (plantilla.py)
+A09,,Sales de rehidratación oral,Polvo para solución oral 20.5 g,Lista original del generador (plantilla.py)
+A09,,Metronidazol,Tableta 500 mg,Lista original del generador (plantilla.py)
+A09,,Loperamida,Comprimido o tableta 2 mg,Lista original del generador (plantilla.py)
+A15,,,,Tuberculosis: tratamiento del programa (antifímicos no están en el catálogo de medicamentos)
+A18,,,,Tuberculosis: tratamiento del programa (antifímicos no están en el catálogo de medicamentos)
+A51,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Sífilis: bencilpenicilina benzatínica (GPC IMSS)
+A53,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Sífilis: bencilpenicilina benzatínica (GPC IMSS)
+A90,,Paracetamol,Tableta 500 mg,Dengue: solo paracetamol e hidratación; sin AINE ni antibióticos (GPC dengue)
+A90,,Paracetamol,Solución oral 100 mg/mL,Dengue: solo paracetamol e hidratación; sin AINE ni antibióticos (GPC dengue)
+A90,,Sales de rehidratación oral,Polvo para solución oral 20.5 g,Dengue: solo paracetamol e hidratación; sin AINE ni antibióticos (GPC dengue)
+A91,,Paracetamol,Tableta 500 mg,Dengue: solo paracetamol e hidratación; sin AINE ni antibióticos (GPC dengue)
+A91,,Paracetamol,Solución oral 100 mg/mL,Dengue: solo paracetamol e hidratación; sin AINE ni antibióticos (GPC dengue)
+A91,,Sales de rehidratación oral,Polvo para solución oral 20.5 g,Dengue: solo paracetamol e hidratación; sin AINE ni antibióticos (GPC dengue)
+A92,,Paracetamol,Tableta 500 mg,Chikungunya y Zika: sintomático
+A92,,Paracetamol,Solución oral 100 mg/mL,Chikungunya y Zika: sintomático
+A92,,Sales de rehidratación oral,Polvo para solución oral 20.5 g,Chikungunya y Zika: sintomático
+B01,,Paracetamol,Tableta 500 mg,Varicela sin complicaciones: sintomático
+B01,,Paracetamol,Solución oral 100 mg/mL,Varicela sin complicaciones: sintomático
+B02,,Aciclovir,Comprimido o tableta 400 mg,Herpes zóster: aciclovir
+B02,,Paracetamol,Tableta 500 mg,Herpes zóster: aciclovir
+B05,,Paracetamol,Tableta 500 mg,Sarampión: sintomático
+B05,,Paracetamol,Solución oral 100 mg/mL,Sarampión: sintomático
+B26,,Paracetamol,Tableta 500 mg,Parotiditis: sintomático
+B26,,Paracetamol,Solución oral 100 mg/mL,Parotiditis: sintomático
+B35,,Ketoconazol,Crema 2%,Lista original del generador (plantilla.py)
+B35,,Miconazol,Crema 2%,Lista original del generador (plantilla.py)
+B35,,Fluconazol,Cápsula 100 mg,Lista original del generador (plantilla.py)
+B37,,Fluconazol,Cápsula 100 mg,Lista original del generador (plantilla.py)
+B37,,Nistatina,"Suspensión oral 100,000 UI/mL",Lista original del generador (plantilla.py)
+B37,,Miconazol,Crema 2%,Lista original del generador (plantilla.py)
+B82,,Albendazol,Tableta 200 mg,Lista original del generador (plantilla.py)
+B82,,Albendazol,Suspensión oral 400 mg/20 mL,Lista original del generador (plantilla.py)
+B82,,Metronidazol,Tableta 500 mg,Lista original del generador (plantilla.py)
+D50,,Sulfato ferroso,Tableta 200 mg,Lista original del generador (plantilla.py)
+D50,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+D50,,"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,Lista original del generador (plantilla.py)
+D63.8,,Eritropoyetina humana recombinante,"Solución inyectable 4,000 UI/mL",Anemia de la enfermedad renal: eritropoyetina y hierro
+D63.8,,Sulfato ferroso,Tableta 200 mg,Anemia de la enfermedad renal: eritropoyetina y hierro
+E03,,Levotiroxina sódica,Tableta 100 mcg,Lista original del generador (plantilla.py)
+E05,,Tiamazol,Tableta 5 mg,Lista original del generador (plantilla.py)
+E05,,Propranolol,Tableta 40 mg,Lista original del generador (plantilla.py)
+E10,,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+E10,,Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+E10,,Insulina glargina,Solución inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+E10,,Insulina lispro,Solución inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+E11,,Metformina,Tableta 850 mg,Lista original del generador (plantilla.py)
+E11,,Glibenclamida,Tableta 5 mg,Lista original del generador (plantilla.py)
+E11,,Glimepirida,Tableta 2 mg,Lista original del generador (plantilla.py)
+E11,,Sitagliptina,Comprimido 100 mg,Lista original del generador (plantilla.py)
+E11,,Linagliptina,Tableta 5 mg,Lista original del generador (plantilla.py)
+E11,,Dapagliflozina,Tableta 10 mg,Lista original del generador (plantilla.py)
+E11,,Empagliflozina,Tableta 10 mg,Lista original del generador (plantilla.py)
+E11,,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+E11,,Insulina glargina,Solución inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+E66,,,,Lista original del generador (plantilla.py)
+E78,,Atorvastatina,Tableta 20 mg,Lista original del generador (plantilla.py)
+E78,,Pravastatina,Tableta 10 mg,Lista original del generador (plantilla.py)
+E78,,Bezafibrato,Tableta 200 mg,Lista original del generador (plantilla.py)
+E78,,Ezetimiba,Tableta 10 mg,Lista original del generador (plantilla.py)
+F32,,Fluoxetina,Cápsula o tableta 20 mg,Lista original del generador (plantilla.py)
+F32,,Sertralina,Cápsula o tableta 50 mg,Lista original del generador (plantilla.py)
+F32,,Amitriptilina,Tableta 25 mg,Lista original del generador (plantilla.py)
+F33,,Fluoxetina,Cápsula o tableta 20 mg,Lista original del generador (plantilla.py)
+F33,,Sertralina,Cápsula o tableta 50 mg,Lista original del generador (plantilla.py)
+F33,,Amitriptilina,Tableta 25 mg,Lista original del generador (plantilla.py)
+F41,,Sertralina,Cápsula o tableta 50 mg,Lista original del generador (plantilla.py)
+F41,,Fluoxetina,Cápsula o tableta 20 mg,Lista original del generador (plantilla.py)
+F41,,Clonazepam,Tableta 2 mg,Lista original del generador (plantilla.py)
+F51,,,,Insomnio: medidas de higiene del sueño; sin antipsicóticos
+G20,,Levodopa / Carbidopa,Tableta 250 mg / 25 mg,Parkinson: levodopa / carbidopa
+G40,,Carbamazepina,Tableta 200 mg,Lista original del generador (plantilla.py)
+G40,,Valproato de magnesio,Tableta 200 mg,Lista original del generador (plantilla.py)
+G40,,Fenitoína sódica,Tableta o cápsula 100 mg,Lista original del generador (plantilla.py)
+G40,,Levetiracetam,Tableta 500 mg,Lista original del generador (plantilla.py)
+G43,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+G43,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+G43,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+G43,,Propranolol,Tableta 40 mg,Lista original del generador (plantilla.py)
+G51,,Prednisona,Tableta 5 mg,Parálisis de Bell: prednisona
+G51,,Paracetamol,Tableta 500 mg,Parálisis de Bell: prednisona
+H04,,Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,Lista original del generador (plantilla.py)
+H10,,Cloranfenicol,Solución oftálmica 5 mg/mL,Lista original del generador (plantilla.py)
+H10,,Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,Lista original del generador (plantilla.py)
+H25,,Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,Catarata: tratamiento quirúrgico; lubricante
+H40,,Timolol,Solución oftálmica 5 mg/mL,Glaucoma: timolol
+H60,,Ciprofloxacino,Solución ótica 3 mg/mL (frasco gotero 10 mL),Lista original del generador (plantilla.py)
+H60,,Fluocinolona / Neomicina / Polimixina B / Lidocaína,Solución ótica (frasco gotero 5 mL),Lista original del generador (plantilla.py)
+H66,,Amoxicilina,Cápsula 500 mg,Lista original del generador (plantilla.py)
+H66,,Amoxicilina,Suspensión oral 250 mg/5 mL,Lista original del generador (plantilla.py)
+H66,,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,Lista original del generador (plantilla.py)
+H66,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+H66,,Ciprofloxacino,Solución ótica 3 mg/mL (frasco gotero 10 mL),Lista original del generador (plantilla.py)
+I10,,Losartán,Gragea o comprimido 50 mg,Lista original del generador (plantilla.py)
+I10,,Telmisartán,Tableta 40 mg,Lista original del generador (plantilla.py)
+I10,,Enalapril,Tableta 10 mg,Lista original del generador (plantilla.py)
+I10,,Captopril,Tableta 25 mg,Lista original del generador (plantilla.py)
+I10,,Amlodipino,Tableta o cápsula 5 mg,Lista original del generador (plantilla.py)
+I10,,Nifedipino,Comprimido de liberación prolongada 30 mg,Lista original del generador (plantilla.py)
+I10,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
+I10,,Hidroclorotiazida,Tableta 25 mg,Lista original del generador (plantilla.py)
+I10,,Clortalidona,Tableta 50 mg,Lista original del generador (plantilla.py)
+I11,,Losartán,Gragea o comprimido 50 mg,Lista original del generador (plantilla.py)
+I11,,Enalapril,Tableta 10 mg,Lista original del generador (plantilla.py)
+I11,,Furosemida,Tableta 40 mg,Lista original del generador (plantilla.py)
+I11,,Espironolactona,Tableta 25 mg,Lista original del generador (plantilla.py)
+I11,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
+I20,,Ácido acetilsalicílico,Tableta 100 mg,Lista original del generador (plantilla.py)
+I20,,Clopidogrel,Tableta 75 mg,Lista original del generador (plantilla.py)
+I20,,Atorvastatina,Tableta 20 mg,Lista original del generador (plantilla.py)
+I20,,Isosorbida,Tableta 10 mg,Lista original del generador (plantilla.py)
+I20,,Isosorbida,Tableta sublingual 5 mg,Lista original del generador (plantilla.py)
+I20,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
+I21,,Ácido acetilsalicílico,Tableta 100 mg,"Infarto: antiagregante, estatina, betabloqueador; sin AINE"
+I21,,Clopidogrel,Tableta 75 mg,"Infarto: antiagregante, estatina, betabloqueador; sin AINE"
+I21,,Atorvastatina,Tableta 20 mg,"Infarto: antiagregante, estatina, betabloqueador; sin AINE"
+I21,,Metoprolol,Tableta 100 mg,"Infarto: antiagregante, estatina, betabloqueador; sin AINE"
+I25,,Ácido acetilsalicílico,Tableta 100 mg,Lista original del generador (plantilla.py)
+I25,,Clopidogrel,Tableta 75 mg,Lista original del generador (plantilla.py)
+I25,,Atorvastatina,Tableta 20 mg,Lista original del generador (plantilla.py)
+I25,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
+I25,,Isosorbida,Tableta 10 mg,Lista original del generador (plantilla.py)
+I48,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
+I48,,Digoxina,Tableta 0.25 mg,Lista original del generador (plantilla.py)
+I48,,Amiodarona,Tableta 200 mg,Lista original del generador (plantilla.py)
+I48,,Acenocumarol,Tableta 4 mg,Lista original del generador (plantilla.py)
+I48,,Warfarina,Tableta 5 mg,Lista original del generador (plantilla.py)
+I50,,Furosemida,Tableta 40 mg,Lista original del generador (plantilla.py)
+I50,,Espironolactona,Tableta 25 mg,Lista original del generador (plantilla.py)
+I50,,Digoxina,Tableta 0.25 mg,Lista original del generador (plantilla.py)
+I50,,Enalapril,Tableta 10 mg,Lista original del generador (plantilla.py)
+I50,,Metoprolol,Tableta 100 mg,Lista original del generador (plantilla.py)
+I60,,,,EVC hemorrágico: sin antiagregantes ni AINE (se atiende en hospital)
+I61,,,,EVC hemorrágico: sin antiagregantes ni AINE (se atiende en hospital)
+I62,,,,EVC hemorrágico: sin antiagregantes ni AINE (se atiende en hospital)
+I63,,Ácido acetilsalicílico,Tableta 100 mg,EVC isquémico: antiagregante y estatina
+I63,,Clopidogrel,Tableta 75 mg,EVC isquémico: antiagregante y estatina
+I63,,Atorvastatina,Tableta 20 mg,EVC isquémico: antiagregante y estatina
+J00,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+J00,,Paracetamol,Solución oral 100 mg/mL,Lista original del generador (plantilla.py)
+J00,,Dextrometorfano,Jarabe 300 mg/100 mL,Lista original del generador (plantilla.py)
+J00,,Loratadina,Tableta 10 mg,Lista original del generador (plantilla.py)
+J00,,Clorfenamina,Tableta 4 mg,Lista original del generador (plantilla.py)
+J01,,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,Lista original del generador (plantilla.py)
+J01,,Amoxicilina,Cápsula 500 mg,Lista original del generador (plantilla.py)
+J01,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+J01,,Loratadina,Tableta 10 mg,Lista original del generador (plantilla.py)
+J02,,Paracetamol,Tableta 500 mg,"Faringitis viral (J02.9): sintomático, sin antibiótico"
+J02,,Paracetamol,Solución oral 100 mg/mL,"Faringitis viral (J02.9): sintomático, sin antibiótico"
+J02,,Naproxeno,Tableta 250 mg,"Faringitis viral (J02.9): sintomático, sin antibiótico"
+J02.0,,Amoxicilina,Cápsula 500 mg,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J02.0,,Amoxicilina,Suspensión oral 250 mg/5 mL,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J02.0,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J02.0,,Azitromicina,Tableta 500 mg,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J02.0,,Paracetamol,Tableta 500 mg,Faringitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J02.8,,Amoxicilina,Cápsula 500 mg,Faringitis bacteriana: antibiótico
+J02.8,,Amoxicilina,Suspensión oral 250 mg/5 mL,Faringitis bacteriana: antibiótico
+J02.8,,Azitromicina,Tableta 500 mg,Faringitis bacteriana: antibiótico
+J02.8,,Paracetamol,Tableta 500 mg,Faringitis bacteriana: antibiótico
+J03,,Paracetamol,Tableta 500 mg,"Faringoamigdalitis no especificada (J03.9): sintomático, sin antibiótico"
+J03,,Paracetamol,Solución oral 100 mg/mL,"Faringoamigdalitis no especificada (J03.9): sintomático, sin antibiótico"
+J03,,Naproxeno,Tableta 250 mg,"Faringoamigdalitis no especificada (J03.9): sintomático, sin antibiótico"
+J03.0,,Amoxicilina,Cápsula 500 mg,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J03.0,,Amoxicilina,Suspensión oral 250 mg/5 mL,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J03.0,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J03.0,,Azitromicina,Tableta 500 mg,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J03.0,,Paracetamol,Tableta 500 mg,Amigdalitis estreptocócica: penicilina o amoxicilina (GPC IMSS-073-08)
+J03.8,,Amoxicilina,Cápsula 500 mg,Amigdalitis recurrente: antibiótico
+J03.8,,Amoxicilina,Suspensión oral 250 mg/5 mL,Amigdalitis recurrente: antibiótico
+J03.8,,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,Amigdalitis recurrente: antibiótico
+J03.8,,Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",Amigdalitis recurrente: antibiótico
+J03.8,,Paracetamol,Tableta 500 mg,Amigdalitis recurrente: antibiótico
+J06,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+J06,,Paracetamol,Solución oral 100 mg/mL,Lista original del generador (plantilla.py)
+J06,,Dextrometorfano,Jarabe 300 mg/100 mL,Lista original del generador (plantilla.py)
+J06,,Loratadina,Tableta 10 mg,Lista original del generador (plantilla.py)
+J06,,Clorfenamina,Tableta 4 mg,Lista original del generador (plantilla.py)
+J06,,Ambroxol,Comprimido 30 mg,Lista original del generador (plantilla.py)
+J10,,Oseltamivir,Cápsula 75 mg,Influenza: oseltamivir (GPC influenza)
+J10,,Paracetamol,Tableta 500 mg,Influenza: oseltamivir (GPC influenza)
+J10,,Paracetamol,Solución oral 100 mg/mL,Influenza: oseltamivir (GPC influenza)
+J11,,Oseltamivir,Cápsula 75 mg,Influenza: oseltamivir (GPC influenza)
+J11,,Paracetamol,Tableta 500 mg,Influenza: oseltamivir (GPC influenza)
+J11,,Paracetamol,Solución oral 100 mg/mL,Influenza: oseltamivir (GPC influenza)
+J12,,Paracetamol,Tableta 500 mg,Neumonía viral: sintomático
+J12,,Paracetamol,Solución oral 100 mg/mL,Neumonía viral: sintomático
+J18,,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,Lista original del generador (plantilla.py)
+J18,,Azitromicina,Tableta 500 mg,Lista original del generador (plantilla.py)
+J18,,Levofloxacino,Tableta 500 mg,Lista original del generador (plantilla.py)
+J18,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+J20,,Ambroxol,Comprimido 30 mg,Bronquitis aguda: sin antibiótico (GPC IMSS-062-08)
+J20,,Ambroxol,Solución oral 300 mg/100 mL,Bronquitis aguda: sin antibiótico (GPC IMSS-062-08)
+J20,,Dextrometorfano,Jarabe 300 mg/100 mL,Bronquitis aguda: sin antibiótico (GPC IMSS-062-08)
+J20,,Paracetamol,Tableta 500 mg,Bronquitis aguda: sin antibiótico (GPC IMSS-062-08)
+J21,,Paracetamol,Tableta 500 mg,"Bronquiolitis: sin antibiótico, antitusivo ni esteroide"
+J21,,Paracetamol,Solución oral 100 mg/mL,"Bronquiolitis: sin antibiótico, antitusivo ni esteroide"
+J30,,Loratadina,Tableta 10 mg,Lista original del generador (plantilla.py)
+J30,,Loratadina,Jarabe 100 mg/100 mL,Lista original del generador (plantilla.py)
+J30,,Clorfenamina,Tableta 4 mg,Lista original del generador (plantilla.py)
+J30,,Montelukast,Tableta 10 mg,Lista original del generador (plantilla.py)
+J44,,Bromuro de ipratropio,Suspensión en aerosol 20 mcg/dosis,Lista original del generador (plantilla.py)
+J44,,Salbutamol / Bromuro de ipratropio,Solución para nebulizar 2.5 mg / 0.5 mg,Lista original del generador (plantilla.py)
+J44,,Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,Lista original del generador (plantilla.py)
+J44,,Salbutamol,Suspensión en aerosol 100 mcg/dosis,Lista original del generador (plantilla.py)
+J45,,Salbutamol,Suspensión en aerosol 100 mcg/dosis,Lista original del generador (plantilla.py)
+J45,,Beclometasona,Suspensión en aerosol 250 mcg/dosis,Lista original del generador (plantilla.py)
+J45,,Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,Lista original del generador (plantilla.py)
+J45,,Montelukast,Tableta 10 mg,Lista original del generador (plantilla.py)
+K21,,Omeprazol,Cápsula 20 mg,Lista original del generador (plantilla.py)
+K21,,Pantoprazol,Tableta o gragea 40 mg,Lista original del generador (plantilla.py)
+K21,,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,Lista original del generador (plantilla.py)
+K21,,Metoclopramida,Tableta 10 mg,Lista original del generador (plantilla.py)
+K25,,Omeprazol,Cápsula 20 mg,Úlcera gástrica: inhibidor de bomba
+K25,,Pantoprazol,Tableta o gragea 40 mg,Úlcera gástrica: inhibidor de bomba
+K25,,Sucralfato,Tableta 1 g,Úlcera gástrica: inhibidor de bomba
+K26,,Omeprazol,Cápsula 20 mg,Úlcera duodenal: inhibidor de bomba
+K26,,Pantoprazol,Tableta o gragea 40 mg,Úlcera duodenal: inhibidor de bomba
+K26,,Sucralfato,Tableta 1 g,Úlcera duodenal: inhibidor de bomba
+K29,,Omeprazol,Cápsula 20 mg,Lista original del generador (plantilla.py)
+K29,,Pantoprazol,Tableta o gragea 40 mg,Lista original del generador (plantilla.py)
+K29,,Sucralfato,Tableta 1 g,Lista original del generador (plantilla.py)
+K29,,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,Lista original del generador (plantilla.py)
+K35,,Ketorolaco trometamina,Tableta 10 mg,Lista original del generador (plantilla.py)
+K35,,Ceftriaxona,Solución inyectable 1 g,Lista original del generador (plantilla.py)
+K59,,Senósidos A-B,Tableta 187 mg,Lista original del generador (plantilla.py)
+K59,,Plantago psyllium,Polvo 49.7 g/100 g,Lista original del generador (plantilla.py)
+K59,,Lactulosa,Jarabe 66.7 g/100 mL,Lista original del generador (plantilla.py)
+K74,,Espironolactona,Tableta 25 mg,Lista original del generador (plantilla.py)
+K74,,Furosemida,Tableta 40 mg,Lista original del generador (plantilla.py)
+K74,,Lactulosa,Jarabe 66.7 g/100 mL,Lista original del generador (plantilla.py)
+K74,,Propranolol,Tableta 40 mg,Lista original del generador (plantilla.py)
+K80,,Butilhioscina,Tableta o gragea 10 mg,Lista original del generador (plantilla.py)
+K80,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+K80,,Metamizol sódico,Comprimido 500 mg,Lista original del generador (plantilla.py)
+K85,,Paracetamol,Tableta 500 mg,Pancreatitis: analgesia y antiemético
+K85,,Metoclopramida,Tableta 10 mg,Pancreatitis: analgesia y antiemético
+K85,,Butilhioscina,Tableta o gragea 10 mg,Pancreatitis: analgesia y antiemético
+K92,,Omeprazol,Cápsula 20 mg,Sangrado digestivo: inhibidor de bomba; sin AINE
+K92,,Pantoprazol,Tableta o gragea 40 mg,Sangrado digestivo: inhibidor de bomba; sin AINE
+L01,,Dicloxacilina,Cápsula 500 mg,Impétigo: dicloxacilina (sin antifúngico)
+L01,,Dicloxacilina,Suspensión oral 250 mg/5 mL,Impétigo: dicloxacilina (sin antifúngico)
+L20,,Hidrocortisona,Crema 1%,Lista original del generador (plantilla.py)
+L20,,Loratadina,Tableta 10 mg,Lista original del generador (plantilla.py)
+L20,,Clorfenamina,Tableta 4 mg,Lista original del generador (plantilla.py)
+L40,,Hidrocortisona,Crema 1%,Lista original del generador (plantilla.py)
+L40,,Metotrexato,Tableta 2.5 mg,Lista original del generador (plantilla.py)
+M05,,Metotrexato,Tableta 2.5 mg,Lista original del generador (plantilla.py)
+M05,,Prednisona,Tableta 5 mg,Lista original del generador (plantilla.py)
+M05,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+M05,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
+M06,,Metotrexato,Tableta 2.5 mg,Lista original del generador (plantilla.py)
+M06,,Prednisona,Tableta 5 mg,Lista original del generador (plantilla.py)
+M06,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+M06,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
+M10,,Alopurinol,Tableta 300 mg,Lista original del generador (plantilla.py)
+M10,,Colchicina,Tableta 1 mg,Lista original del generador (plantilla.py)
+M10,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+M15,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+M15,,Celecoxib,Cápsula 200 mg,Lista original del generador (plantilla.py)
+M15,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
+M15,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M16,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+M16,,Celecoxib,Cápsula 200 mg,Lista original del generador (plantilla.py)
+M16,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
+M16,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M17,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+M17,,Celecoxib,Cápsula 200 mg,Lista original del generador (plantilla.py)
+M17,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
+M17,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M54,,Diclofenaco,Cápsula o gragea 100 mg,Lista original del generador (plantilla.py)
+M54,,Naproxeno,Tableta 250 mg,Lista original del generador (plantilla.py)
+M54,,Ketorolaco trometamina,Tableta 10 mg,Lista original del generador (plantilla.py)
+M54,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+M54,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+M54,,Tramadol,Cápsula 50 mg,Lista original del generador (plantilla.py)
+N00,,Furosemida,Tableta 40 mg,Glomerulonefritis aguda: furosemida y antihipertensivo
+N00,,Enalapril,Tableta 10 mg,Glomerulonefritis aguda: furosemida y antihipertensivo
+N10,,Ciprofloxacino,Tableta 250 mg,Lista original del generador (plantilla.py)
+N10,,Levofloxacino,Tableta 500 mg,Lista original del generador (plantilla.py)
+N10,,Cefalexina,Tableta o cápsula 500 mg,Lista original del generador (plantilla.py)
+N18,,Furosemida,Tableta 40 mg,Lista original del generador (plantilla.py)
+N18,,Sulfato ferroso,Tableta 200 mg,Lista original del generador (plantilla.py)
+N18,,Carbonato de calcio,Comprimido 500 mg,Lista original del generador (plantilla.py)
+N18,,Calcitriol,Cápsula 0.25 mcg,Lista original del generador (plantilla.py)
+N18,,Eritropoyetina humana recombinante,"Solución inyectable 4,000 UI/mL",Lista original del generador (plantilla.py)
+N18,,Enalapril,Tableta 10 mg,Lista original del generador (plantilla.py)
+N30,,Nitrofurantoína,Cápsula 100 mg,Lista original del generador (plantilla.py)
+N30,,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,Lista original del generador (plantilla.py)
+N30,,Ciprofloxacino,Tableta 250 mg,Lista original del generador (plantilla.py)
+N30,,Cefalexina,Tableta o cápsula 500 mg,Lista original del generador (plantilla.py)
+N39,,Nitrofurantoína,Cápsula 100 mg,Lista original del generador (plantilla.py)
+N39,,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,Lista original del generador (plantilla.py)
+N39,,Ciprofloxacino,Tableta 250 mg,Lista original del generador (plantilla.py)
+N39,,Cefalexina,Tableta o cápsula 500 mg,Lista original del generador (plantilla.py)
+N40,,Tamsulosina,Cápsula de liberación prolongada 0.4 mg,Lista original del generador (plantilla.py)
+O10,,Metildopa,Tableta 250 mg,"Hipertensión en el embarazo: metildopa, nifedipino, hidralazina"
+O10,,Nifedipino,Comprimido de liberación prolongada 30 mg,"Hipertensión en el embarazo: metildopa, nifedipino, hidralazina"
+O10,,Hidralazina,Tableta 10 mg,"Hipertensión en el embarazo: metildopa, nifedipino, hidralazina"
+O10,,Ácido fólico,Tableta 5 mg,"Hipertensión en el embarazo: metildopa, nifedipino, hidralazina"
+O11,,Metildopa,Tableta 250 mg,"Preeclampsia: metildopa, nifedipino, hidralazina"
+O11,,Nifedipino,Comprimido de liberación prolongada 30 mg,"Preeclampsia: metildopa, nifedipino, hidralazina"
+O11,,Hidralazina,Tableta 10 mg,"Preeclampsia: metildopa, nifedipino, hidralazina"
+O11,,Ácido fólico,Tableta 5 mg,"Preeclampsia: metildopa, nifedipino, hidralazina"
+O13,,Metildopa,Tableta 250 mg,"Hipertensión gestacional: metildopa, nifedipino, hidralazina"
+O13,,Nifedipino,Comprimido de liberación prolongada 30 mg,"Hipertensión gestacional: metildopa, nifedipino, hidralazina"
+O13,,Hidralazina,Tableta 10 mg,"Hipertensión gestacional: metildopa, nifedipino, hidralazina"
+O13,,Ácido fólico,Tableta 5 mg,"Hipertensión gestacional: metildopa, nifedipino, hidralazina"
+O14,,Metildopa,Tableta 250 mg,"Preeclampsia: metildopa, nifedipino, hidralazina (sulfato de magnesio en urgencias)"
+O14,,Nifedipino,Comprimido de liberación prolongada 30 mg,"Preeclampsia: metildopa, nifedipino, hidralazina (sulfato de magnesio en urgencias)"
+O14,,Hidralazina,Tableta 10 mg,"Preeclampsia: metildopa, nifedipino, hidralazina (sulfato de magnesio en urgencias)"
+O14,,Ácido fólico,Tableta 5 mg,"Preeclampsia: metildopa, nifedipino, hidralazina (sulfato de magnesio en urgencias)"
+O15,,Metildopa,Tableta 250 mg,Eclampsia: antihipertensivo (sulfato de magnesio en urgencias)
+O15,,Nifedipino,Comprimido de liberación prolongada 30 mg,Eclampsia: antihipertensivo (sulfato de magnesio en urgencias)
+O15,,Hidralazina,Tableta 10 mg,Eclampsia: antihipertensivo (sulfato de magnesio en urgencias)
+O23,,Nitrofurantoína,Cápsula 100 mg,Lista original del generador (plantilla.py)
+O23,,Cefalexina,Tableta o cápsula 500 mg,Lista original del generador (plantilla.py)
+O23,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+O24,,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+O24,,Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,Lista original del generador (plantilla.py)
+O24,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+R51,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+R51,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+S,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+S,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+S,,Naproxeno,Tableta 500 mg,Lista original del generador (plantilla.py)
+S,,Ketorolaco trometamina,Tableta 10 mg,Lista original del generador (plantilla.py)
+S,,Metamizol sódico,Comprimido 500 mg,Lista original del generador (plantilla.py)
+S,,Tramadol,Cápsula 50 mg,Lista original del generador (plantilla.py)
+T,,Paracetamol,Tableta 500 mg,Lista original del generador (plantilla.py)
+T,,Ibuprofeno,Tableta o cápsula 400 mg,Lista original del generador (plantilla.py)
+T,,Sulfadiazina de plata,Crema 1%,Lista original del generador (plantilla.py)
+T,,Hidrocortisona,Crema 1%,Lista original del generador (plantilla.py)
+Z00,,,,Lista original del generador (plantilla.py)
+Z34,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+Z34,,Ácido fólico,Tableta 0.4 mg,Lista original del generador (plantilla.py)
+Z34,,Sulfato ferroso,Tableta 200 mg,Lista original del generador (plantilla.py)
+Z35,,Ácido fólico,Tableta 5 mg,Lista original del generador (plantilla.py)
+Z35,,Sulfato ferroso,Tableta 200 mg,Lista original del generador (plantilla.py)
+Z35,,Ácido acetilsalicílico,Tableta 100 mg,Lista original del generador (plantilla.py)
+,Enfermedades infecciosas,Amoxicilina,Cápsula 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Amoxicilina,Suspensión oral 250 mg/5 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Amoxicilina / Ácido clavulánico,Suspensión oral 250 mg / 62.5 mg / 5 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Dicloxacilina,Cápsula 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Cefalexina,Tableta o cápsula 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Azitromicina,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Trimetoprima / Sulfametoxazol,Suspensión oral 40 mg / 200 mg / 5 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Metronidazol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Doxiciclina,Cápsula o tableta 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Aciclovir,Comprimido o tableta 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Oseltamivir,Cápsula 75 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Fluconazol,Cápsula 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Albendazol,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Albendazol,Suspensión oral 400 mg/20 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Ivermectina,Tableta 6 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Paracetamol,Solución oral 100 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Paracetamol,Supositorio 300 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Sales de rehidratación oral,Polvo para solución oral 20.5 g,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades infecciosas,Loperamida,Comprimido o tableta 2 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Tramadol,Cápsula 50 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Prednisona,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Metoclopramida,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Omeprazol,Cápsula 20 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Ácido fólico,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Neoplasias,Sulfato ferroso,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Metformina,Tableta 850 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Glibenclamida,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Glimepirida,Tableta 2 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Sitagliptina,Comprimido 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Linagliptina,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Dapagliflozina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Empagliflozina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Insulina glargina,Solución inyectable 100 UI/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Levotiroxina sódica,Tableta 100 mcg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Tiamazol,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Atorvastatina,Tableta 20 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Bezafibrato,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades endocrinas,Ezetimiba,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Naproxeno,Tableta 250 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Carbamazepina,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Valproato de magnesio,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Fenitoína sódica,Tableta o cápsula 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Levetiracetam,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Gabapentina,Cápsula 300 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Pregabalina,Cápsula 75 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Amitriptilina,Tableta 25 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema nervioso,Levodopa / Carbidopa,Tableta 250 mg / 25 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del ojo,Cloranfenicol,Solución oftálmica 5 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del ojo,Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del ojo,Timolol,Solución oftálmica 5 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Losartán,Gragea o comprimido 50 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Telmisartán,Tableta 40 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Enalapril,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Captopril,Tableta 25 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Amlodipino,Tableta o cápsula 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Nifedipino,Comprimido de liberación prolongada 30 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Metoprolol,Tableta 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Propranolol,Tableta 40 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Hidroclorotiazida,Tableta 25 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Clortalidona,Tableta 50 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Furosemida,Tableta 40 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Espironolactona,Tableta 25 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Atorvastatina,Tableta 20 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Clopidogrel,Tableta 75 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Isosorbida,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Ácido acetilsalicílico,Tableta 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Acenocumarol,Tableta 4 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema circulatorio,Warfarina,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Paracetamol,Solución oral 100 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Ibuprofeno,Tableta o cápsula 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Salbutamol,Suspensión en aerosol 100 mcg/dosis,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Bromuro de ipratropio,Suspensión en aerosol 20 mcg/dosis,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Budesonida,Suspensión para nebulizar 0.5 mg/2 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Beclometasona,Suspensión en aerosol 250 mcg/dosis,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Montelukast,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Ambroxol,Comprimido 30 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Ambroxol,Solución oral 300 mg/100 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Dextrometorfano,Jarabe 300 mg/100 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Loratadina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Loratadina,Jarabe 100 mg/100 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema respiratorio,Clorfenamina,Tableta 4 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Ketoconazol,Crema 2%,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Miconazol,Crema 2%,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Metronidazol,Gel tópico 0.75% (tubo 30 g),"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Óxido de zinc,Pasta 25%,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Sulfadiazina de plata,Crema 1%,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Hidrocortisona,Crema 1%,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Loratadina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Clorfenamina,Tableta 4 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Clindamicina,Cápsula 300 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la piel,Dicloxacilina,Cápsula 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Nitrofurantoína,Cápsula 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Ciprofloxacino,Tableta 250 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Cefalexina,Tableta o cápsula 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Butilhioscina,Tableta o gragea 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Fluconazol,Cápsula 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema genitourinario,Metronidazol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Factores que influyen,Ácido fólico,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Factores que influyen,Ácido fólico,Tableta 0.4 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Factores que influyen,Sulfato ferroso,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Factores que influyen,"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,"Respaldo por categoría (plantilla.py, depurado)"
+,Factores que influyen,Carbonato de calcio,Comprimido 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Factores que influyen,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Omeprazol,Cápsula 20 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Pantoprazol,Tableta o gragea 40 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Sucralfato,Tableta 1 g,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Metoclopramida,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Butilhioscina,Tableta o gragea 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Loperamida,Comprimido o tableta 2 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Senósidos A-B,Tableta 187 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Plantago psyllium,Polvo 49.7 g/100 g,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Lactulosa,Jarabe 66.7 g/100 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Sales de rehidratación oral,Polvo para solución oral 20.5 g,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Mesalazina,Gragea o tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema digestivo,Metronidazol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Ibuprofeno,Tableta o cápsula 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Naproxeno,Tableta 250 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Naproxeno,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Diclofenaco,Cápsula o gragea 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Ketorolaco trometamina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Metamizol sódico,Comprimido 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Celecoxib,Cápsula 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Tramadol,Cápsula 50 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Alopurinol,Tableta 300 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Colchicina,Tableta 1 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Prednisona,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Carbonato de calcio,Comprimido 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del sistema osteomuscular,Metotrexato,Tableta 2.5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Ibuprofeno,Tableta o cápsula 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Naproxeno,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Diclofenaco,Cápsula o gragea 100 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Ketorolaco trometamina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Metamizol sódico,Comprimido 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Tramadol,Cápsula 50 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Lidocaína 2%,Solución inyectable 20 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Sulfadiazina de plata,Crema 1%,"Respaldo por categoría (plantilla.py, depurado)"
+,Traumatismos,Hidrocortisona,Crema 1%,"Respaldo por categoría (plantilla.py, depurado)"
+,Trastornos mentales,Fluoxetina,Cápsula o tableta 20 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Trastornos mentales,Sertralina,Cápsula o tableta 50 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Trastornos mentales,Amitriptilina,Tableta 25 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Trastornos mentales,Clonazepam,Tableta 2 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Trastornos mentales,Haloperidol,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Trastornos mentales,Risperidona,Tableta 2 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del oído,Ciprofloxacino,Solución ótica 3 mg/mL (frasco gotero 10 mL),"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del oído,Fluocinolona / Neomicina / Polimixina B / Lidocaína,Solución ótica (frasco gotero 5 mL),"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del oído,Amoxicilina,Cápsula 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades del oído,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Síntomas y signos,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Síntomas y signos,Paracetamol,Supositorio 300 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Síntomas y signos,Ibuprofeno,Tableta o cápsula 400 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Síntomas y signos,Metamizol sódico,Comprimido 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Síntomas y signos,Butilhioscina,Tableta o gragea 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Síntomas y signos,Loratadina,Tableta 10 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Embarazo,Ácido fólico,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Embarazo,Ácido fólico,Tableta 0.4 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Embarazo,Sulfato ferroso,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Embarazo,Carbonato de calcio,Comprimido 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Embarazo,Paracetamol,Tableta 500 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Embarazo,"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la sangre,Sulfato ferroso,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la sangre,Ácido fólico,Tableta 5 mg,"Respaldo por categoría (plantilla.py, depurado)"
+,Enfermedades de la sangre,"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,"Respaldo por categoría (plantilla.py, depurado)"
+,Afecciones perinatales,Paracetamol,Solución oral 100 mg/mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Afecciones perinatales,Amoxicilina,Suspensión oral 250 mg/5 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Afecciones perinatales,Loratadina,Jarabe 100 mg/100 mL,"Respaldo por categoría (plantilla.py, depurado)"
+,Afecciones perinatales,Sales de rehidratación oral,Polvo para solución oral 20.5 g,"Respaldo por categoría (plantilla.py, depurado)"
+,Afecciones perinatales,Nistatina,"Suspensión oral 100,000 UI/mL","Respaldo por categoría (plantilla.py, depurado)"
+,Afecciones perinatales,Sulfato ferroso,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"

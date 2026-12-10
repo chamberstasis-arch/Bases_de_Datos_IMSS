@@ -382,9 +382,16 @@ tabla('medicamento', 'farmacia', 'Medicamento del cuadro básico', [
     ('nombre', 'VARCHAR(120)', 'NN', ''),
     ('presentacion', 'VARCHAR(80)', 'NN', ''),
     ('via_administracion', 'VARCHAR(20)', 'NN', ''),
+    ('dosis_maxima_dia', 'VARCHAR(60)', 'NN NUEVO', 'dosis máxima al día según el CNIS 2025'),
+    ('uso', 'VARCHAR(12)', 'NN NUEVO', 'ambulatorio (se receta para casa) o urgencias (solo en la atención)'),
+    ('riesgo_embarazo', 'CHAR(1)', 'NN NUEVO', 'categoría de riesgo en el embarazo según el CNIS 2025'),
 ], ['UNIQUE (nombre, presentacion)',
     "via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', "
-    "'oftalmica', 'otica', 'rectal', 'sublingual')"], ['Sin cambios.'])
+    "'oftalmica', 'otica', 'rectal', 'sublingual')", "uso IN ('ambulatorio', 'urgencias')",
+    "riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')"],
+   ['Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): el zip no las trae y salen de la '
+    'posología del Cuadro Básico en `datos/reglas/medicamentos.csv`. Con `uso` se distingue lo que se receta de lo '
+    'que solo se aplica en urgencias (soluciones, anestésicos, inyectables intravenosos).'])
 
 tabla('receta', 'farmacia', 'Prescripción emitida en una atención', [
     ('folio', 'VARCHAR(20)', 'PK NUEVO', 'sustituye a receta_id'),
@@ -569,6 +576,11 @@ CAMBIAN_V20 = {
                           '«este no va aquí»): el estudio no pertenece a un área. El área que lo pide sale de la cita de '
                           'la solicitud, y la que lo realiza, de su cita de realización. Se va una llave foránea y, con '
                           'ella, dos circuitos.'),
+    'medicamento': ({'dosis_maxima_dia', 'uso', 'riesgo_embarazo'},
+                    'Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): el zip v18 no las trae y '
+                    'salen de la posología de cada presentación (CNIS 2025). Con `uso` se distingue lo que se receta '
+                    'para casa de lo que solo se aplica durante la atención en urgencias (soluciones, anestésicos, '
+                    'inyectables intravenosos).'),
     'detalle_solicitud': (set(), 'Sin cambios respecto a v19: `cita_id` es de v19 (la cita de laboratorio o gabinete en '
                                  'que se realiza el estudio, o la misma urgencia que lo pidió).'),
 }
@@ -961,7 +973,7 @@ def a_drawio():
            '(FK NOT NULL) · 0..1 = a lo más una · 0..N = cero o muchas. En los extremos, pata de gallo: ‖ = exactamente '
            'uno · o| = cero o uno · o&lt; = cero o muchos. Una PK que es FK, o una FK UNIQUE, es 1:1 (0..1 en la hija)<br><br>'
            f'<font color="{VERDE}"><b>Verde</b></font> = columna que cambia en v20 (el estudio guarda su tipo, no un '
-           'área).<br>'
+           'área; el medicamento gana su dosis máxima, su uso y su riesgo en el embarazo).<br>'
            '<b>Los módulos solo agrupan el dibujo</b>: en la base todas las tablas van en un solo esquema '
            '(<i>public</i>), sin prefijos.<br><br>'
            f'<b>Resumen</b>: {len(T)} tablas · {n_col} columnas · {n_fk} llaves foráneas · {n_circ} circuitos, '

@@ -41,7 +41,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Farmacia
 
-- **medicamento** [ENTIDAD] (medicamento_id `PK`, nombre, presentacion, via_administracion)
+- **medicamento** [ENTIDAD] (medicamento_id `PK`, nombre, presentacion, via_administracion, dosis_maxima_dia, uso, riesgo_embarazo)
 - **receta** [ENTIDAD] (folio `PK`, cita_id `FK→cita`, fecha_expedicion, fecha_surtido ?)
 - **detalle_receta** [ASOCIATIVA] (detalle_receta_id `PK`, receta_folio `FK→receta`, medicamento_id `FK→medicamento`, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
 

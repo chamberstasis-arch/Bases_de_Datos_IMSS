@@ -57,10 +57,10 @@ CREATE VIEW v_receta AS
 SELECT r.*, r.fecha_expedicion + INTERVAL '72 hours' AS fecha_hora_limite
   FROM receta r;
 
+-- El tipo ya es una columna del estudio; la vista se conserva para las consultas que la usan
 CREATE VIEW v_estudio AS
-SELECT e.*, m.categoria AS tipo
-  FROM estudio e
-  JOIN area_medica m USING (area_medica_id);
+SELECT e.*
+  FROM estudio e;
 
 -- Estatus: cancelada si tiene fecha de cancelación; si no, solicitada (sin admitir y con algún estudio sin cita),
 -- agendada (sin admitir, todos sus estudios con cita), recibida (admitida, ningún estudio realizado), completada

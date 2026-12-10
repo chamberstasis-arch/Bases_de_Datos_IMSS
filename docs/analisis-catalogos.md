@@ -10,12 +10,12 @@ formatos de la sección 1.
 
 | Medida | Resultado |
 |---|---|
-| Tablas del zip cargadas completas | 14 de 14 |
-| Filas del zip cargadas | 31,124 de 31,124 |
+| Tablas del zip cargadas completas | 13 de 14 |
+| Filas del zip cargadas | 31,123 de 31,124 |
 | Archivos CSV con BOM (UTF-8) | 14 de 14 |
 | Columnas con ceros iniciales perdidos | 1 (en 1 tablas) |
-| Columnas del zip que no se cargan en su tabla | 0 |
-| Columnas del modelo que el CSV no trae | 0 |
+| Columnas del zip que no se cargan en su tabla | 1 |
+| Columnas del modelo que el CSV no trae | 1: estudio.tipo |
 
 ## 1. Formatos que se restauran
 
@@ -28,7 +28,9 @@ sin BOM y solo completa los ceros iniciales que se perdieron (no cuentan como ca
 
 ## 2. Columnas del zip que no se cargan en su tabla
 
-Ninguna.
+| Tabla | Columna del zip |
+|---|---|
+| estudio | area_medica_id |
 
 ## 3. Perfil por columna (lo cargado)
 
@@ -73,9 +75,9 @@ llaves foráneas y disparadores.
 | patron | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
 | patron | telefono | varchar(15) |  | 0 | 501 | 10 / 15 |
 | patron | correo_electronico | varchar(100) |  | 0 | 501 | 45 / 100 |
-| modalidad | clave | varchar(5) | sí | 0 | 16 | 2 / 5 |
+| modalidad | clave | varchar(5) | sí | 0 | 15 | 2 / 5 |
 | modalidad | regimen | varchar(20) | sí | 0 | 2 | 11 / 20 |
-| modalidad | descripcion | text |  | 0 | 16 | 213 |
+| modalidad | descripcion | text |  | 0 | 15 | 213 |
 | modalidad | permite_beneficiarios | boolean | sí | 0 | 2 | 5 |
 | medicamento | medicamento_id | integer | sí | 0 | 187 | 3 |
 | medicamento | nombre | varchar(120) | sí | 0 | 156 | 51 / 120 |
@@ -99,7 +101,7 @@ llaves foráneas y disparadores.
 | unidad_medica | estado | varchar(40) | sí | 0 | 32 | 31 / 40 |
 | unidad_medica | telefono | varchar(15) |  | 68 | 1337 | 10 / 15 |
 | estudio | estudio_id | integer | sí | 0 | 74 | 2 |
-| estudio | area_medica_id | integer | sí | 0 | 8 | 2 |
+| estudio | tipo | varchar(12) | sí | 0 | 2 | 11 / 12 |
 | estudio | nombre | varchar(120) | sí | 0 | 74 | 62 / 120 |
 | estudio | preparacion | text |  | 0 | 74 | 211 |
 | subdelegacion | subdelegacion_id | integer | sí | 0 | 134 | 3 |
@@ -134,7 +136,7 @@ llaves foráneas y disparadores.
 | Registros patronales por modalidad (posiciones 9 y 10 del número) | 10: 555, 32: 109, 33: 35, 38: 4 |
 | Patrones por grupo (regla_registros: razón social o RFC) | 32: 39, 33: 1, 38: 1, empresa: 460 |
 | Registros patronales de una modalidad que no corresponde a su patrón | 0 |
-| Modalidades sin ningún registro patronal que las admita (no se pueden usar) | 13, 14, 17, 30, 34, 35, 36, 42, 43, 44 |
+| Modalidades sin ningún registro patronal que las admita (no se pueden usar) | 13, 14, 17, 30, 35, 36, 42, 43, 44 |
 | Fracciones con más de una clase de riesgo | 0 |
 | Prefijos de registro (municipio) en más de una subdelegación | 0 |
 | Códigos postales de otro estado (patrón y unidad médica) | 0 |

@@ -1,13 +1,15 @@
 -- Módulo 7: Laboratorio y gabinete
 
+-- El estudio no pertenece a un área: lo pueden pedir y hacer varias. El área que lo pide sale de la cita de la
+-- solicitud, y la que lo realiza, de la cita de realización (detalle_solicitud.cita_id). Solo guarda su tipo, que
+-- decide cómo se libera (gabinete con interpretación) y en qué citas se puede agendar.
 CREATE TABLE estudio (
-    estudio_id     SERIAL CONSTRAINT pk_estudio PRIMARY KEY,
-    area_medica_id INTEGER      NOT NULL CONSTRAINT fk_estudio_area_medica REFERENCES area_medica,
-    nombre         VARCHAR(120) NOT NULL CONSTRAINT uq_estudio_nombre UNIQUE,
-    preparacion    TEXT
+    estudio_id  SERIAL CONSTRAINT pk_estudio PRIMARY KEY,
+    tipo        VARCHAR(12)  NOT NULL CONSTRAINT ck_estudio_tipo CHECK (tipo IN ('laboratorio', 'gabinete')),
+    nombre      VARCHAR(120) NOT NULL CONSTRAINT uq_estudio_nombre UNIQUE,
+    preparacion TEXT
 );
 COMMENT ON TABLE estudio IS '[ENTIDAD] {laboratorio} Estudio de laboratorio o gabinete que se puede pedir';
-CREATE INDEX ix_estudio_area_medica_id ON estudio (area_medica_id);
 
 -- Un renglón por rango de referencia: si el rango cambia con el sexo o la edad, el parámetro se repite (Hemoglobina
 -- para hombres y para mujeres) y cada estudio lleva todos sus renglones; el resultado usa el que corresponde al

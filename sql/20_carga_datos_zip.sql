@@ -15,7 +15,7 @@ BEGIN;
 \copy patron (patron_id, rfc, razon_social, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_zip/patron.csv' WITH (FORMAT csv, HEADER true)
 \copy subdelegacion (subdelegacion_id, ooad_id, nombre, municipio, telefono) FROM 'datos/csv_zip/subdelegacion.csv' WITH (FORMAT csv, HEADER true)
 \copy unidad_medica (unidad_medica_id, tipo_unidad_medica_clave, organo_id, numero_unidad, nombre, hora_apertura, hora_cierre, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono) FROM 'datos/csv_zip/unidad_medica.csv' WITH (FORMAT csv, HEADER true)
-\copy estudio (estudio_id, area_medica_id, nombre, preparacion) FROM 'datos/csv_zip/estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy estudio (estudio_id, tipo, nombre, preparacion) FROM 'datos/csv_zip/estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy area_unidad (area_unidad_id, unidad_medica_id, area_medica_id, piso_ala, estatus) FROM 'datos/csv_zip/area_unidad.csv' WITH (FORMAT csv, HEADER true)
 \copy detalle_estudio (detalle_estudio_id, estudio_id, parametro_id) FROM 'datos/csv_zip/detalle_estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy registro_patronal (registro_patronal_id, patron_id, subdelegacion_id, numero_registro, clase, fraccion, prima, estatus) FROM 'datos/csv_zip/registro_patronal.csv' WITH (FORMAT csv, HEADER true)

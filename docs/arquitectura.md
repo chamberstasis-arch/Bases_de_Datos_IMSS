@@ -6,7 +6,7 @@ en `Desarrollo/10_guia_relacional_v19.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**36 tablas, 263 columnas, 48 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 263 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -125,7 +125,7 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 | Situación de la afiliación | `v_afiliacion` |
 | Glasgow total | `v_triage` |
 | Límite de 72 horas de la receta (informativo) | `v_receta` |
-| Tipo de estudio y de solicitud · estatus de la solicitud (cancelación, admisión y avance) | `v_estudio`, `v_solicitud_estudio` |
+| Tipo de solicitud · estatus de la solicitud (cancelación, admisión y avance) | `v_estudio`, `v_solicitud_estudio` |
 | Resultado con su rango de referencia | `v_resultado` |
 | Días de estancia · cama ocupada | `v_ingreso` · `v_cama` |
 | Paciente y médico de la incapacidad · empleos que ampara | `v_incapacidad` · `v_incapacidad_empleo` |
@@ -151,8 +151,9 @@ de los estudios de gabinete (método e interpretación), que el v18 ya no trae, 
 `datos/plantillas_gabinete.csv`. Parentesco, tipo de nota, ramo de seguro y tipo de incapacidad son claves con
 `CHECK`, no tablas.
 
-Las modalidades 13, 14, 17, 30, 34, 35, 36, 42, 43 y 44 no tienen ningún registro patronal en el zip: con la regla
-de modalidad y registro no se pueden usar, y la cobertura de la carga completa no las cuenta.
+Las modalidades 13, 14, 17, 30, 35, 36, 42, 43 y 44 no tienen ningún registro patronal en el zip: con la regla
+de modalidad y registro no se pueden usar, y la cobertura de la carga completa no las cuenta. La 34 (personas
+trabajadoras del hogar) viene en el zip pero no se carga: desde noviembre de 2022 esas personas se afilian en la 10.
 
 ### 5.2 Datos desde v16
 
@@ -186,14 +187,14 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|---|
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 19 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 68 |
-| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas`, y que cada regla apunte a algo del catálogo | 25 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 67 |
+| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 19 |
 
-`sql/31_pruebas_reglas.sql` tiene 159 casos:
+`sql/31_pruebas_reglas.sql` tiene 157 casos:
 
-- 97 datos que la base rechaza y 3 casos válidos que acepta;
-- 12 flujos de captura a mano que los automáticos completan;
-- 32 que la revisión en bloque detecta, 22 de ellos clínicos;
+- 100 datos que la base rechaza y 4 casos válidos que acepta;
+- 11 flujos de captura a mano que los automáticos completan;
+- 27 que la revisión en bloque detecta, 16 de ellos clínicos;
 - 11 que la revisión en bloque detecta con los disparadores apagados, como en la carga masiva;
 - 4 durante una carga masiva.
 

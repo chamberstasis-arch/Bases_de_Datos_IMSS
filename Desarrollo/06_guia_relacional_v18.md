@@ -35,8 +35,8 @@ código como llave primaria**. Se eligieron los códigos que no dependen de otro
 <!-- CONTEO -->
 | | Tablas | Columnas | Llaves foráneas | Circuitos |
 |---|---|---|---|---|
-| v17 | 36 | 266 | 48 | 13 |
-| **v18** | **36** | **263** | **48** | **13** |
+| v17 | 36 | 266 | 47 | 12 |
+| **v18** | **36** | **263** | **47** | **12** |
 <!-- /CONTEO -->
 
 ## Tablas
@@ -515,11 +515,13 @@ Cambios: Referencia a la receta por su folio.
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
 | `estudio_id` | SERIAL | PK | no |  |
-| `area_medica_id` | INTEGER | FK → `area_medica` | no | laboratorio o gabinete |
+| **`tipo`** | VARCHAR(12) |  | no | laboratorio o gabinete |
 | `nombre` | VARCHAR(120) | UQ | no |  |
 | `preparacion` | TEXT |  | sí | qué hace el paciente antes (ayuno…); antes «indicaciones» |
 
-Cambios: Sin cambios respecto a v17.
+Restricciones: `tipo IN ('laboratorio', 'gabinete')`
+
+Cambios: Vuelve `tipo` (laboratorio o gabinete) y se quita `area_medica_id` (reunión del 8 de diciembre): el área que pide sale de la cita de la solicitud, y la que realiza, de la cita de realización.
 
 #### `parametro`
 

@@ -158,27 +158,48 @@ Datos de la carga básica: 2,922 citas de laboratorio y gabinete (926 con dos es
 estudios de urgencias se realizan en la misma urgencia. Como el generador comparte su secuencia aleatoria, cambian
 también otros valores ficticios (correos, fechas), todos dentro de las reglas.
 
-Pendiente (la base del millón): `sql/22_carga_masiva.sql` ya trae la columna `cita_id` (se arregló en el v19).
-`datos/csv_masiva.sha256` sigue siendo la huella del millón anterior: `python3 montar_completa.py` **no falla** por eso
-(vuelve a generar los CSV y solo avisa de que la huella no coincide); se actualiza una vez, al correr el millón completo,
-con `python3 construir.py --temporal --carga masiva --actualizar-huella`.
+Base del millón (9 de diciembre): regenerada y probada en un servidor desechable. 40,200,297 filas; carga masiva en
+10 minutos; las 112 verificaciones en 0; 157 de 157 pruebas; cobertura completa (ningún dato de catálogo sin usar).
+`sql/22_carga_masiva.sql` ya trae `cita_id` y `datos/csv_masiva.sha256` tiene la huella nueva.
 
-### 2.4 Revisión del 9 de diciembre (modelo v19)
+### 2.4 El estudio guarda su tipo, no un área (rama `propuesta-cita-estudios`, sin commit)
 
-Con la propuesta ya unida a `main`, se contrastó con los datos y se probó directo en PostgreSQL (sin cargar el millón).
-El modelo queda como **v19** (`10_guia_relacional_v19.md`); el v18 se conserva como estaba antes de esta columna.
+Respuesta a «este no va aquí» (§ 2.1). La conexión `estudio → area_medica` solo servía para saber si el estudio es de
+laboratorio o de gabinete; daba a entender que el estudio pertenece a un área, y no es así.
 
-| Hallazgo | Qué se hizo |
+| Dónde | Cambio |
 |---|---|
-| Reprogramar (problema 7 de arriba): al faltar el paciente, la verificación marcaba como error la cita que se queda sin estudios | La regla «cita de laboratorio o gabinete sin estudios agendados» solo se exige a las citas vigentes (no a `cancelada` ni `no_asistio`); prueba nueva |
-| 180 triages «naranja» con Glasgow 13, que el catálogo del zip asigna a «amarillo» (9–12 y 13–15) | `datos/reglas/triage.csv` como fuente única del generador y de una regla nueva de revisión; datos de la carga básica regenerados |
-| Las reglas de `datos/reglas` se unen a los catálogos por nombre: un nombre cambiado las deja sin aplicarse y sin aviso | Cinco reglas de revisión (áreas, estudios, parámetros, medicamentos y modalidades) y sus pruebas: hoy dan 0 |
-| La fila «v17» de la tabla de tamaño de la guía v18 mostraba las llaves y circuitos de v18 (48 y 13) | v17: 47 llaves y 12 circuitos; la guía v19 trae v17, v18 y v19 |
-| `montar_completa.py` no falla con la huella vieja (la nota de arriba decía que sí) | Corregido en § 2.3 |
+| `sql/07_laboratorio.sql` | Se quita `estudio.area_medica_id` (y su índice); vuelve `estudio.tipo` con `CHECK (tipo IN ('laboratorio', 'gabinete'))` |
+| `sql/11_reglas.sql` | Se quita el disparador de `estudio` (lo cubre el `CHECK`); `detalle_solicitud` toma el tipo de la columna |
+| `sql/12_vistas.sql` | `v_estudio` ya no une con el área (se conserva para las consultas) |
+| `sql/13_revision.sql` | Se quita la regla «Estudio de un área que no es de laboratorio ni de gabinete»: 112 en total |
+| `datos/preparar_datos_zip.py` | El zip trae el área del estudio; al pasarlo a `datos/csv_zip/estudio.csv` se guarda la categoría de esa área como tipo |
+| `sql/31_pruebas_reglas.sql` | 4 pruebas: tipo inválido; el mismo estudio en otra área de laboratorio (Microbiología); gabinete en una cita de laboratorio; la revisión detecta un estudio agendado en una cita de otro tipo |
+| Diagrama | Sin la llave `estudio → area_medica` ni su circuito: 263 columnas, 47 llaves, 12 circuitos |
 
-Probado: carga básica con todos los disparadores (159 de 159 pruebas, 119 verificaciones en 0) y la carga masiva con
-20,000 derechohabientes (mismo camino que el millón: `sql/22`, reposición de llaves e índices y reglas en bloque, 159
-de 159). La cobertura de catálogos necesita el millón (con 20,000 faltan algunos registros, medicamentos y estudios,
-como es de esperar). **El millón no se volvió a probar.**
+El área que **pide** el estudio sale de la cita de la solicitud, y la que lo **realiza**, de su cita de realización.
+El generador sigue leyendo el área habitual de cada estudio del zip para agendar la cita, así que los datos ficticios
+no cambian. Construido en un servidor desechable con la base pequeña: coincide con el diagrama, la verificación da 0
+y pasan **156 de 156** pruebas. La base del millón no se toca: este cambio no altera sus datos (el catálogo se carga
+con `sql/20_carga_datos_zip.sql`, igual en las dos).
 
-Lo que falta por investigar o decidir está en `11_pendientes_y_entrada_de_datos.md` y `sql/34_pendientes.sql`.
+### 2.5 Modalidad 34 (pendiente 6 de la reunión)
+
+La modalidad 34 (personas trabajadoras del hogar) ya no existe: desde noviembre de 2022 se afilian en la modalidad 10,
+como dice su propia descripción en el zip. `datos/preparar_datos_zip.py` no la carga y se quita de
+`datos/reglas/modalidad_registro.csv`. Ningún registro patronal ni afiliación la usaba. Prueba: una afiliación con la
+modalidad 34 se rechaza (llave foránea).
+
+### 2.6 Sustancias de los medicamentos contra el Cuadro Básico (CBM.pdf, IMSS 2019)
+
+Revisión del catálogo (187 presentaciones, 156 nombres) contra el `CBM.pdf` que trae el zip. No se cambió nada: el
+catálogo es del zip; queda para corregirlo ahí si el equipo lo decide.
+
+| Resultado | Medicamentos |
+|---|---|
+| Con el mismo nombre en el CBM | 142 de 156 nombres |
+| Con otro nombre en el CBM | Sales de rehidratación oral → **Electrolitos orales**; Heparina sódica → **Heparina**; Ketorolaco trometamina → **Ketorolaco**; Insulina humana acción rápida (regular) → **Insulina humana**; Bencilpenicilina benzatínica → **Benzatina bencilpenicilina** |
+| La sustancia no está en esta edición (2019) | Cefalexina, Glimepirida, Ivermectina, Dapagliflozina, Empagliflozina, Linagliptina, Sitagliptina, Eritropoyetina humana recombinante (el CBM trae darbepoetina alfa), Complejo B con tiamina y cianocobalamina (el CBM trae hidroxocobalamina). Algunas pueden haberse agregado en ediciones posteriores |
+| La presentación no está en el CBM | Ibuprofeno tableta 400 mg (el CBM solo trae suspensión oral 2 g/100 mL e inyectable); Metronidazol gel 0.75 %; Budesonida suspensión para nebulizar 0.5 mg/2 mL; Sales de rehidratación 20.5 g (el CBM: 27.9 g) |
+| Presentaciones revisadas y correctas | Bencilpenicilina 1 200 000 UI, Nistatina 100 000 UI, Hidróxido de aluminio 3.7 g, Lactulosa 66.7 g/100 mL, Cloruro de sodio 0.9 % 1 000 mL, entre otras |
+

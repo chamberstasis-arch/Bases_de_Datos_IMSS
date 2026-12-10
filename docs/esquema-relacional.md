@@ -17,7 +17,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 - **solicitud_estudio** [ENTIDAD] (folio `PK`, cita_id `FK→cita`, fecha_orden, diagnostico_presuntivo, fecha_hora_admision ?, fecha_hora_cancelacion ?)
 - **detalle_solicitud** [ASOCIATIVA] (detalle_solicitud_id `PK`, solicitud_estudio_folio `FK→solicitud_estudio`, estudio_id `FK→estudio`, cita_id `FK→cita` ?, empleado_realiza_matricula `FK→empleado` ?, empleado_libera_matricula `FK→empleado` ?, metodo ?, fecha_hora_realizacion ?, fecha_hora_liberacion ?, fecha_hora_entrega ?, interpretacion ?, archivo ?)
 - **resultado** [ASOCIATIVA] (resultado_id `PK`, detalle_solicitud_id `FK→detalle_solicitud`, parametro_id `FK→parametro`, valor_numerico ?, valor_texto ?)
-- **estudio** [ENTIDAD] (estudio_id `PK`, area_medica_id `FK→area_medica`, nombre, preparacion ?)
+- **estudio** [ENTIDAD] (estudio_id `PK`, tipo, nombre, preparacion ?)
 - **detalle_estudio** [ASOCIATIVA] (detalle_estudio_id `PK`, estudio_id `FK→estudio`, parametro_id `FK→parametro`)
 - **parametro** [ENTIDAD] (parametro_id `PK`, nombre, unidad_medida ?, sexo, edad_min, edad_max ?, valor_ref_min ?, valor_ref_max ?, valor_ref_texto ?)
 

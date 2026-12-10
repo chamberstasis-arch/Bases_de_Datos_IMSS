@@ -21,6 +21,8 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 
 
 def main():
+    for flujo in (sys.stdout, sys.stderr):   # en Windows, con la salida redirigida, Python usa cp1252 y no imprime «→»
+        flujo.reconfigure(encoding='utf-8')
     args = sys.argv[1:]
     sin_docker = '--sin-docker' in args
     resto = [a for a in args if a != '--sin-docker']

@@ -26,6 +26,7 @@ CREATE TABLE parametro (
     valor_ref_texto VARCHAR(80),
     CONSTRAINT ck_parametro_rango CHECK (valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max),
     CONSTRAINT ck_parametro_edades CHECK (edad_max IS NULL OR edad_max >= edad_min),
+    CONSTRAINT ck_parametro_con_referencia CHECK (num_nonnulls(valor_ref_min, valor_ref_max, valor_ref_texto) > 0),
     CONSTRAINT uq_parametro_nombre_sexo_edad UNIQUE (nombre, sexo, edad_min)
 );
 COMMENT ON TABLE parametro IS '[ENTIDAD] {laboratorio} Valor que se mide y su rango de referencia';
@@ -47,6 +48,7 @@ CREATE TABLE solicitud_estudio (
     diagnostico_presuntivo TEXT        NOT NULL,
     fecha_hora_admision    TIMESTAMP,
     fecha_hora_cancelacion TIMESTAMP,   -- el estatus se calcula en v_solicitud_estudio
+    CONSTRAINT ck_solicitud_estudio_diagnostico CHECK (btrim(diagnostico_presuntivo) <> ''),
     CONSTRAINT ck_solicitud_estudio_cancelacion CHECK (fecha_hora_cancelacion IS NULL OR fecha_hora_admision IS NULL),
     CONSTRAINT ck_solicitud_estudio_cancelacion_fecha CHECK (fecha_hora_cancelacion IS NULL OR fecha_hora_cancelacion::date >= fecha_orden)
 );

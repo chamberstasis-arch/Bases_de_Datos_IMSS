@@ -81,11 +81,15 @@ Nunca aplican a una embarazada de 15 a 45 años.
   nombres).
 - Tiene su revisión en bloque: «Estudio pedido para un paciente fuera del sexo o la edad del estudio».
 - La cobertura exime esos renglones.
+- Desde el 10 de diciembre ya no se cargan: `preparar_datos_zip.py` los quita con la misma regla (236 → 229
+  renglones). Lo propuso la revisión de laboratorio y gabinete del equipo (carpeta «3. Laboratorio y gabinete»).
 
 **Beta-hCG cuantitativa de hombres: el zip la trae a propósito.** En hombres es marcador del tumor de testículo
 (C62.9 está en el catálogo de diagnósticos).
 - Se abre a ambos sexos.
 - Se pide con ese diagnóstico.
+- Desde el 10 de diciembre puede salir alta con C62 (6 de cada 10 casos): `resultados.csv` la marca como marcador
+  de tumor y la revisión de embarazo no la señala.
 
 ## 6. Generador
 

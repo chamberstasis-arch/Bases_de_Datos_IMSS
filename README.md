@@ -10,8 +10,8 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 |---|---|
 | Modelo | 36 tablas en el esquema `public`, 263 columnas y 47 llaves foráneas (relacional v18) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 208,331 filas ficticias y 31,123 de los catálogos oficiales (zip v18). Con `python3 montar_completa.py`, un millón (40.2 millones de filas), con todos los datos de los catálogos en uso |
-| Comprobaciones | 112 verificaciones de consistencia y 157 pruebas de reglas, en cada construcción |
+| Datos | por omisión, 5,000 derechohabientes ficticios, de 2000 a 2026: 209,342 filas ficticias y 31,116 de los catálogos oficiales (zip v18). Con `python3 montar_completa.py`, un millón (40.2 millones de filas), con todos los datos de los catálogos en uso |
+| Comprobaciones | 114 verificaciones de consistencia y 176 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 

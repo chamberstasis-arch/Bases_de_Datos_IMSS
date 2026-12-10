@@ -10,8 +10,8 @@ formatos de la sección 1.
 
 | Medida | Resultado |
 |---|---|
-| Tablas del zip cargadas completas | 13 de 14 |
-| Filas del zip cargadas | 31,123 de 31,124 |
+| Tablas del zip cargadas completas | 12 de 14 |
+| Filas del zip cargadas | 31,116 de 31,124 |
 | Archivos CSV con BOM (UTF-8) | 14 de 14 |
 | Columnas con ceros iniciales perdidos | 1 (en 1 tablas) |
 | Columnas del zip que no se cargan en su tabla | 1 |
@@ -114,7 +114,7 @@ llaves foráneas y disparadores.
 | area_unidad | area_medica_id | integer | sí | 0 | 59 | 2 |
 | area_unidad | piso_ala | varchar(40) |  | 0 | 46 | 32 / 40 |
 | area_unidad | estatus | varchar(15) | sí | 0 | 1 | 6 / 15 |
-| detalle_estudio | detalle_estudio_id | integer | sí | 0 | 236 | 3 |
+| detalle_estudio | detalle_estudio_id | integer | sí | 0 | 229 | 3 |
 | detalle_estudio | estudio_id | integer | sí | 0 | 44 | 2 |
 | detalle_estudio | parametro_id | integer | sí | 0 | 179 | 3 |
 | registro_patronal | registro_patronal_id | integer | sí | 0 | 703 | 3 |

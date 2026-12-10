@@ -30,6 +30,14 @@ CREATE TABLE derechohabiente (
     correo_electronico VARCHAR(100) CONSTRAINT ck_derechohabiente_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
     CONSTRAINT uq_derechohabiente_nss_agregado UNIQUE (nss, agregado_medico),
     CONSTRAINT uq_derechohabiente_curp_tipo_registro UNIQUE (curp, tipo_registro),
+    CONSTRAINT ck_derechohabiente_nss_digito CHECK (right(nss, 1) = fn_nss_digito(nss)),
+    CONSTRAINT ck_derechohabiente_curp_digito CHECK (right(curp, 1) = fn_curp_digito(curp)),
+    -- la CURP lleva la fecha de nacimiento (AAMMDD) y el sexo de la persona
+    CONSTRAINT ck_derechohabiente_curp_datos CHECK (substr(curp, 5, 6) = to_char(fecha_nacimiento, 'YYMMDD')
+                                                    AND substr(curp, 11, 1) = sexo),
+    CONSTRAINT ck_derechohabiente_textos CHECK (btrim(nombres) <> '' AND btrim(primer_apellido) <> '' AND btrim(calle) <> ''
+                                                AND btrim(numero_exterior) <> '' AND btrim(colonia) <> ''
+                                                AND btrim(municipio) <> '' AND btrim(estado) <> ''),
     CONSTRAINT ck_derechohabiente_alta CHECK (fecha_alta >= fecha_nacimiento),
     CONSTRAINT ck_derechohabiente_defuncion CHECK (fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento)
 );
@@ -56,6 +64,11 @@ CREATE TABLE beneficiario (
 );
 COMMENT ON TABLE beneficiario IS '[ASOCIATIVA] {derechohabiencia} Quién es beneficiario de quién y con qué parentesco, con historial';
 CREATE UNIQUE INDEX uq_beneficiario_vigente ON beneficiario (titular_id, familiar_id) WHERE fecha_baja IS NULL;
+-- A lo más una pareja (cónyuge, concubino o unión civil), un padre y una madre vigentes por titular
+CREATE UNIQUE INDEX uq_beneficiario_pareja_vigente ON beneficiario (titular_id)
+    WHERE fecha_baja IS NULL AND parentesco IN ('CONY', 'CONC', 'UCIV');
+CREATE UNIQUE INDEX uq_beneficiario_padre_vigente ON beneficiario (titular_id, parentesco)
+    WHERE fecha_baja IS NULL AND parentesco IN ('PADR', 'MADR');
 CREATE INDEX ix_beneficiario_titular_id ON beneficiario (titular_id);
 CREATE INDEX ix_beneficiario_familiar_id ON beneficiario (familiar_id);
 

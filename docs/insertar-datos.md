@@ -37,7 +37,7 @@ el [esquema relacional](esquema-relacional.md).
 - **Fechas.** Usa el formato `'2026-12-15'` o `TIMESTAMP '2026-12-15 09:00'`. `LOCALTIMESTAMP` es la fecha y hora
   actuales. Una cita no puede estar en atención ni atendida con fecha futura.
 
-Los ejemplos siguen a una persona inventada, con CURP `PELJ900101HDFRPN09`, que vive en la Ciudad de México.
+Los ejemplos siguen a una persona inventada, con CURP `PELJ900101HDFRPN07`, que vive en la Ciudad de México.
 Ejecútalos en orden.
 
 ## 1. Encontrar las llaves que piden las inserciones
@@ -103,7 +103,7 @@ INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres,
                              sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, tipo_sangre,
                              calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado,
                              telefono, correo_electronico)
-VALUES ('12345678901', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN09', 'Juan', 'Pérez', 'López', 'H',
+VALUES ('12345678903', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN07', 'Juan', 'Pérez', 'López', 'H',
         '1990-01-01', 'Ciudad de México', CURRENT_DATE, 'O+',
         'Av. Reforma', '10', 'Juárez', '06600', 'Ciudad de México', 'Cuauhtémoc', 'Ciudad de México',
         '5512345678', 'juan.perez@example.com');
@@ -115,11 +115,11 @@ SELECT d.derechohabiente_id, r.registro_patronal_id, '10',                      
   FROM derechohabiente d,
        (SELECT min(registro_patronal_id) AS registro_patronal_id FROM registro_patronal
          WHERE estatus = 'vigente' AND fn_modalidad_registro(numero_registro) = '10') r
- WHERE d.curp = 'PELJ900101HDFRPN09';
+ WHERE d.curp = 'PELJ900101HDFRPN07';
 
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
 SELECT d.derechohabiente_id, 25, 'matutino', CURRENT_DATE                          -- ← consultorio de §1
-  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';
 
 COMMIT;
 ```
@@ -128,11 +128,12 @@ Lo que debe cumplirse:
 
 | Dato | Regla |
 |---|---|
-| `curp` | formato oficial. Una persona puede tener hasta dos registros, uno como asegurado y otro como beneficiario (ver §3) |
-| `nss` | 11 dígitos. Quien cotiza tiene el suyo; un beneficiario lleva el de su titular |
+| `curp` | formato oficial, con su dígito verificador; las posiciones 5 a 10 son la fecha de nacimiento (AAMMDD) y la 11 el sexo. Una persona puede tener hasta dos registros, uno como asegurado y otro como beneficiario (ver §3) |
+| `nss` | 11 dígitos; el último es el verificador (algoritmo de Luhn). Quien cotiza tiene el suyo; un beneficiario lleva el de su titular |
 | `tipo_registro` | `asegurado` (quien cotiza, con su NSS) o `beneficiario` (familiar, con el NSS de su titular). No cambia después del alta |
 | `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un registro de beneficiario va su parentesco: `CONY`, `HIJO`…, y se recalcula solo (§3). Ejemplo: `1M1990OR` |
-| `sexo` | `H` o `M` |
+| `sexo` | `H` o `M`, el mismo que dice la CURP |
+| nombre y domicilio | `nombres`, `primer_apellido`, `calle`, `numero_exterior`, `colonia`, `municipio` y `estado` no van en blanco |
 | `codigo_postal` | 5 dígitos, del estado del domicilio (la Ciudad de México va de 01 a 16): lo exige un disparador |
 | `telefono` | 10 dígitos |
 | afiliación | desde los 15 años, en un registro patronal vigente, con la modalidad de su registro y un puesto admitido (ver §1). El seguro facultativo (32) lleva fin de vigencia y no se traslapa con otra afiliación propia; la continuación voluntaria (40) va después de una baja con 52 semanas cotizadas en los cinco años previos y no junto con un empleo (LSS art. 218) |
@@ -149,24 +150,24 @@ BEGIN;
 INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido,
                              sexo, fecha_nacimiento, fecha_alta, calle, numero_exterior, colonia, codigo_postal,
                              municipio, estado)
-VALUES ('12345678901', '2F1992CONY', 'beneficiario', 'GAMA920315MDFRRN04', 'Ana', 'García', 'Martínez', 'M',
+VALUES ('12345678903', '2F1992CONY', 'beneficiario', 'GAMA920315MDFRRN02', 'Ana', 'García', 'Martínez', 'M',
         '1992-03-15', CURRENT_DATE, 'Av. Reforma', '10', 'Juárez', '06600', 'Cuauhtémoc', 'Ciudad de México');
 
 INSERT INTO beneficiario (titular_id, familiar_id, parentesco)                     -- fecha_alta: hoy, si se omite
 SELECT t.derechohabiente_id, f.derechohabiente_id, 'CONY'
   FROM derechohabiente t, derechohabiente f
- WHERE t.curp = 'PELJ900101HDFRPN09' AND t.tipo_registro = 'asegurado'
-   AND f.curp = 'GAMA920315MDFRRN04' AND f.tipo_registro = 'beneficiario';
+ WHERE t.curp = 'PELJ900101HDFRPN07' AND t.tipo_registro = 'asegurado'
+   AND f.curp = 'GAMA920315MDFRRN02' AND f.tipo_registro = 'beneficiario';
 -- automático: el registro de beneficiario de Ana toma el NSS del titular y su agregado se recalcula
 
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
-SELECT derechohabiente_id, 25, 'matutino', CURRENT_DATE FROM derechohabiente WHERE curp = 'GAMA920315MDFRRN04';
+SELECT derechohabiente_id, 25, 'matutino', CURRENT_DATE FROM derechohabiente WHERE curp = 'GAMA920315MDFRRN02';
 
 COMMIT;
 ```
 
 **Parentescos:**
-- `CONY`, `CONC`, `UCIV`: pareja mayor de edad.
+- `CONY`, `CONC`, `UCIV`: pareja mayor de edad al darse de alta; una sola vigente por titular.
 - `HIJO`: menor de 16 años.
 - `HEST`: hijo estudiante, de 16 a 25 años.
 - `HINC`: hijo incapacitado.
@@ -206,7 +207,7 @@ SELECT a.derechohabiente_id, k.area_unidad_id,
   FROM adscripcion a
   JOIN consultorio k USING (consultorio_id)
   JOIN derechohabiente d USING (derechohabiente_id)
- WHERE d.curp = 'PELJ900101HDFRPN09' AND a.fecha_fin IS NULL;
+ WHERE d.curp = 'PELJ900101HDFRPN07' AND a.fecha_fin IS NULL;
 ```
 
 Lo que se revisa:
@@ -227,25 +228,25 @@ paciente.
 -- 1. Empieza la atención. Automático: nota médica del médico de la cita, «Pendiente de diagnóstico»
 UPDATE cita SET estatus = 'en_atencion'
  WHERE cita_id = (SELECT max(c.cita_id) FROM cita c JOIN derechohabiente d USING (derechohabiente_id)
-                   WHERE d.curp = 'PELJ900101HDFRPN09');
+                   WHERE d.curp = 'PELJ900101HDFRPN07');
 
 -- 2. Signos vitales (cero o más tomas por cita)
 INSERT INTO signos_vitales (cita_id, fecha_hora, peso, talla, presion_sistolica, presion_diastolica, temperatura,
                             frecuencia_cardiaca, frecuencia_respiratoria, glucosa, saturacion_oxigeno)
 SELECT max(c.cita_id), LOCALTIMESTAMP(0), 78.5, 1.75, 120, 80, 38.2, 88, 18, 95, 97
-  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 -- imc se calcula solo
 
 -- 3. El médico completa la nota
 UPDATE nota_medica SET diagnostico = 'J00 Rinofaringitis aguda [resfriado común]',
                        sintomas = 'Tos y fiebre de dos días', recomendaciones = 'Reposo e hidratación'
  WHERE cita_id = (SELECT max(c.cita_id) FROM cita c JOIN derechohabiente d USING (derechohabiente_id)
-                   WHERE d.curp = 'PELJ900101HDFRPN09');
+                   WHERE d.curp = 'PELJ900101HDFRPN07');
 
 -- 4. Termina la atención
 UPDATE cita SET estatus = 'atendida'
  WHERE cita_id = (SELECT max(c.cita_id) FROM cita c JOIN derechohabiente d USING (derechohabiente_id)
-                   WHERE d.curp = 'PELJ900101HDFRPN09');
+                   WHERE d.curp = 'PELJ900101HDFRPN07');
 ```
 
 La nota sale sola, sin que la insertes, y queda en el expediente del paciente. Es `historia_clinica` si es su
@@ -279,7 +280,7 @@ unidad.
 ```sql
 INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
 SELECT d.derechohabiente_id, 812, 'F0004321', TIMESTAMP '2026-12-20 10:00', 'Dolor de rodilla', 'programada'
-  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';                   -- ← área y médico de §1
+  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';                   -- ← área y médico de §1
 ```
 
 ## 6. Receta
@@ -292,7 +293,7 @@ BEGIN;
 
 INSERT INTO receta (cita_id, folio, fecha_expedicion)
 SELECT max(c.cita_id), 'R-000123', LOCALTIMESTAMP(0)                               -- folio único
-  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
 INSERT INTO detalle_receta (receta_folio, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
 VALUES ('R-000123', 1, '500 mg', 'cada 8 horas', 3, 1, 0);                       -- ← medicamento de §1
@@ -314,7 +315,7 @@ BEGIN;
 -- La orden, en una cita en atención o atendida
 INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo)
 SELECT max(c.cita_id), 'S-000123', CURRENT_DATE, 'J00 Rinofaringitis aguda'
-  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
 -- Los estudios pedidos (al menos uno; ninguno se repite)
 INSERT INTO detalle_solicitud (solicitud_estudio_folio, estudio_id)
@@ -332,7 +333,7 @@ en la misma urgencia que los pidió (`cita_id` = la cita de la solicitud).
 BEGIN;
 INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus)
 SELECT d.derechohabiente_id, 1234, CURRENT_DATE + 3 + TIME '07:30', 'Toma de muestras', 'programada'   -- ← área de laboratorio de §1
-  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';
 UPDATE detalle_solicitud SET cita_id = (SELECT max(cita_id) FROM cita WHERE motivo = 'Toma de muestras')
  WHERE solicitud_estudio_folio = 'S-000123';
 COMMIT;
@@ -412,22 +413,22 @@ Una urgencia es una cita en un área de urgencias de un hospital. No se programa
 INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
 SELECT d.derechohabiente_id, 700, 'F0005555', date_trunc('minute', LOCALTIMESTAMP) - INTERVAL '2 hours',   -- ← área y médico
        'Dolor torácico', 'en_atencion'
-  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';
 
 -- Triage (cero o más), solo en citas de urgencias
 INSERT INTO triage (cita_id, fecha_hora_inicio, fecha_hora_fin, color, apertura_ocular, respuesta_verbal, respuesta_motora)
 SELECT max(c.cita_id), max(c.fecha_hora), max(c.fecha_hora) + INTERVAL '10 minutes', 'amarillo', 4, 5, 6
-  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
 -- El médico completa la nota inicial
 UPDATE nota_medica SET diagnostico = 'R07.4 Dolor en el pecho, no especificado'
  WHERE cita_id = (SELECT max(c.cita_id) FROM cita c JOIN derechohabiente d USING (derechohabiente_id)
-                   WHERE d.curp = 'PELJ900101HDFRPN09');
+                   WHERE d.curp = 'PELJ900101HDFRPN07');
 
 -- Egreso de urgencias: egreso y destino juntos. Automático: la cita queda atendida
 UPDATE cita SET fecha_hora_egreso_urgencias = LOCALTIMESTAMP(0), destino_urgencias = 'alta_domicilio'
  WHERE cita_id = (SELECT max(c.cita_id) FROM cita c JOIN derechohabiente d USING (derechohabiente_id)
-                   WHERE d.curp = 'PELJ900101HDFRPN09');
+                   WHERE d.curp = 'PELJ900101HDFRPN07');
 ```
 
 - **Valores.** `color` puede ser `rojo`, `naranja`, `amarillo`, `verde` o `azul`. `destino_urgencias`:
@@ -448,17 +449,17 @@ BEGIN;
 -- Ingreso. Automático: la urgencia se cierra con destino hospitalización y la cita queda atendida
 INSERT INTO ingreso (cita_id, fecha_hora_ingreso, via_procedencia, diagnostico_ingreso)
 SELECT max(c.cita_id), LOCALTIMESTAMP(0), 'urgencias', 'I21.9 Infarto agudo del miocardio, sin otra especificación'
-  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
 -- Cama (censable, disponible, de la misma unidad) y médico tratante (de la misma unidad)
 INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio)
 SELECT max(i.ingreso_id), 300, max(i.fecha_hora_ingreso)                          -- ← cama de §1
   FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
- WHERE d.curp = 'PELJ900101HDFRPN09';
+ WHERE d.curp = 'PELJ900101HDFRPN07';
 INSERT INTO medico_trata (ingreso_id, empleado_matricula, rol, fecha_hora_inicio)
 SELECT max(i.ingreso_id), 'F0005555', 'tratante', max(i.fecha_hora_ingreso)            -- ← médico
   FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
- WHERE d.curp = 'PELJ900101HDFRPN09';
+ WHERE d.curp = 'PELJ900101HDFRPN07';
 
 COMMIT;
 
@@ -488,7 +489,7 @@ atención o atendida.
 ```sql
 INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
 SELECT max(c.cita_id), 'INC-000123', 'EG', 'INI', CURRENT_DATE, CURRENT_DATE, 3
-  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN09';
+  FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 -- fecha_fin se calcula sola
 ```
 
@@ -506,16 +507,16 @@ SELECT max(c.cita_id), 'INC-000123', 'EG', 'INI', CURRENT_DATE, CURRENT_DATE, 3
 -- La nueva empieza después de que empezó la vigente (si la vigente es de hoy, la nueva empieza mañana o después)
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
 SELECT derechohabiente_id, 26, 'vespertino', CURRENT_DATE + 1                       -- ← consultorio y fecha
-  FROM derechohabiente WHERE curp = 'PELJ900101HDFRPN09';
+  FROM derechohabiente WHERE curp = 'PELJ900101HDFRPN07';
 
 -- Baja laboral (el derecho a servicio sigue ocho semanas: LSS, art. 109)
 UPDATE afiliacion SET fecha_baja = CURRENT_DATE
- WHERE derechohabiente_id = (SELECT derechohabiente_id FROM derechohabiente WHERE curp = 'PELJ900101HDFRPN09')
+ WHERE derechohabiente_id = (SELECT derechohabiente_id FROM derechohabiente WHERE curp = 'PELJ900101HDFRPN07')
    AND fecha_baja IS NULL;
 
 -- Defunción registrada directamente. Automático: se borran sus citas programadas posteriores y se dan de baja su
 -- afiliación, sus vínculos de beneficiario y su adscripción
-UPDATE derechohabiente SET fecha_defuncion = CURRENT_DATE WHERE curp = 'PELJ900101HDFRPN09';
+UPDATE derechohabiente SET fecha_defuncion = CURRENT_DATE WHERE curp = 'PELJ900101HDFRPN07';
 ```
 
 La defunción se rechaza si la persona ya tiene atenciones o incapacidades posteriores a esa fecha.

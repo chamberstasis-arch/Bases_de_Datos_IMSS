@@ -32,6 +32,7 @@ CREATE TABLE triage (
     apertura_ocular   SMALLINT   CONSTRAINT ck_triage_apertura_ocular CHECK (apertura_ocular BETWEEN 1 AND 4),
     respuesta_verbal  SMALLINT   CONSTRAINT ck_triage_respuesta_verbal CHECK (respuesta_verbal BETWEEN 1 AND 5),
     respuesta_motora  SMALLINT   CONSTRAINT ck_triage_respuesta_motora CHECK (respuesta_motora BETWEEN 1 AND 6),
+    CONSTRAINT ck_triage_glasgow_completo CHECK (num_nulls(apertura_ocular, respuesta_verbal, respuesta_motora) IN (0, 3)),
     CONSTRAINT ck_triage_fechas CHECK (fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio)
 );
 COMMENT ON TABLE triage IS '[ENTIDAD] {consulta} Clasificación de gravedad al llegar a urgencias';

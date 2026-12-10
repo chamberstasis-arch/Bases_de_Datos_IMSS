@@ -44,6 +44,7 @@ TEL = "telefono ~ '^[0-9]{10}$'"
 CORREO = "correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+$'"
 CP = "codigo_postal ~ '^[0-9]{5}$'"
 CURP = "curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'"
+NOTA = 'Restricciones agregadas el 9 de diciembre: '
 
 # --------------------------------------------------------------------------------------------- tablas
 # Columna: (nombre, tipo, marcas, nota). Marcas: PK, FK:tabla, NN, UQ, GEN, NUEVO (nuevo, movido o renombrado).
@@ -157,8 +158,10 @@ tabla('empleado', 'personal', 'Persona que trabaja en el IMSS', [
     "tipo_contrato IN ('base', 'confianza', 'eventual', 'sustituto', 'residente')",
     "turno IN ('matutino', 'vespertino', 'nocturno')",
     "puesto <> 'medico' OR cedula_profesional IS NOT NULL",
-    'especialidad_id IS NULL OR cedula_especialidad IS NOT NULL', TEL, CORREO],
-   ['`area_unidad_id` se cambia por `consultorio_id`: el empleado está adscrito a un consultorio y su área es la del '
+    'especialidad_id IS NULL OR cedula_especialidad IS NOT NULL', TEL, CORREO,
+    'right(curp, 1) = fn_curp_digito(curp)', "btrim(nombres) <> '' AND btrim(primer_apellido) <> ''"],
+   [NOTA + 'el dígito verificador de la CURP y nombre no vacío.',
+    '`area_unidad_id` se cambia por `consultorio_id`: el empleado está adscrito a un consultorio y su área es la del '
     'consultorio. Así no queda el triángulo empleado–consultorio–área.',
     '`turno` vuelve, con CHECK. El médico familiar de un derechohabiente es el del consultorio y turno de su '
     'adscripción vigente.',
@@ -197,8 +200,14 @@ tabla('derechohabiente', 'derechohabiencia', 'Persona con derecho a atención m�
     "nss ~ '^[0-9]{11}$'", "tipo_registro IN ('asegurado', 'beneficiario')", CURP, "sexo IN ('H', 'M')",
     'fecha_nacimiento <= CURRENT_DATE', 'fecha_alta >= fecha_nacimiento',
     'fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento',
-    "tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')", CP, TEL, CORREO],
-   ['Absorbe `asegurado` (NSS) y el subtipo vacío `beneficiario`.',
+    "tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')", CP, TEL, CORREO,
+    'right(nss, 1) = fn_nss_digito(nss)  (Luhn)', 'right(curp, 1) = fn_curp_digito(curp)',
+    "substr(curp, 5, 6) = to_char(fecha_nacimiento, 'YYMMDD') AND substr(curp, 11, 1) = sexo",
+    "btrim(nombres) <> '' AND btrim(primer_apellido) <> '' AND btrim(calle) <> '' AND btrim(numero_exterior) <> '' "
+    "AND btrim(colonia) <> '' AND btrim(municipio) <> '' AND btrim(estado) <> ''"],
+   [NOTA + 'los dígitos verificadores del NSS (Luhn) y de la CURP, la CURP con la fecha de nacimiento y el sexo '
+    'de la persona, y nombre y domicilio no vacíos.',
+    'Absorbe `asegurado` (NSS) y el subtipo vacío `beneficiario`.',
     'Se quitan `identificado` y `senas_particulares` (el paciente sin identificar queda fuera del alcance) y `estatus` '
     '(la vigencia se calcula). Recibe `tipo_sangre` de `expediente`.',
     'Todo lo que era obligatorio «si está identificado» vuelve a ser `NOT NULL`.',
@@ -217,8 +226,11 @@ tabla('beneficiario', 'derechohabiencia', 'Quién es beneficiario de quién y co
     ('fecha_baja', 'DATE', 'NUEVO', 'fin del vínculo (antes fecha_fin_vigencia)'),
 ], ['UNIQUE (titular_id, familiar_id) WHERE fecha_baja IS NULL  (índice parcial: un registro vigente por pareja)',
     'titular_id <> familiar_id', 'fecha_baja IS NULL OR fecha_baja >= fecha_alta',
-    "parentesco IN ('CONY', 'CONC', 'UCIV', 'HIJO', 'HEST', 'HINC', 'PADR', 'MADR')"],
-   ['Es `registro_beneficiario` renombrada; sus dos llaves van a `derechohabiente`.',
+    "parentesco IN ('CONY', 'CONC', 'UCIV', 'HIJO', 'HEST', 'HINC', 'PADR', 'MADR')",
+    "UNIQUE (titular_id) WHERE fecha_baja IS NULL AND parentesco IN ('CONY', 'CONC', 'UCIV')  (índice parcial: una pareja vigente)",
+    "UNIQUE (titular_id, parentesco) WHERE fecha_baja IS NULL AND parentesco IN ('PADR', 'MADR')  (índice parcial: un padre y una madre vigentes)"],
+   [NOTA + 'a lo más una pareja, un padre y una madre vigentes por titular.',
+    'Es `registro_beneficiario` renombrada; sus dos llaves van a `derechohabiente`.',
     '`fecha_alta` pasa a `derechohabiente`.'])
 
 tabla('adscripcion', 'derechohabiencia', 'Consultorio y turno asignados a la persona, con historial', [
@@ -315,8 +327,10 @@ tabla('triage', 'consulta', 'Clasificación de gravedad al llegar a urgencias', 
     ('respuesta_motora', 'SMALLINT', '', 'Glasgow'),
 ], ["color IN ('rojo', 'naranja', 'amarillo', 'verde', 'azul')", 'apertura_ocular BETWEEN 1 AND 4',
     'respuesta_verbal BETWEEN 1 AND 5', 'respuesta_motora BETWEEN 1 AND 6',
-    'fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio'],
-   ['`cita_id` apunta a `cita` (ya no existe `urgencia`). Que la cita sea de urgencias lo cuida un disparador.'])
+    'fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio',
+    'num_nulls(apertura_ocular, respuesta_verbal, respuesta_motora) IN (0, 3)  (Glasgow completo o sin Glasgow)'],
+   [NOTA + 'la escala de Glasgow va completa o no va.',
+    '`cita_id` apunta a `cita` (ya no existe `urgencia`). Que la cita sea de urgencias lo cuida un disparador.'])
 
 # ---- Expediente clínico
 tabla('expediente', 'expediente', 'Carpeta clínica de una persona: se abre una vez y se conserva', [
@@ -342,8 +356,9 @@ tabla('nota_medica', 'expediente', 'Lo que el médico escribe de una atención',
     ('recomendaciones', 'TEXT', '', ''),
 ], ["tipo IN ('historia_clinica', 'inicial', 'evolucion', 'interconsulta', 'referencia_traslado', "
     "'contrarreferencia', 'control_prenatal', 'control_nino_sano', 'control_cronico', 'salud_trabajo', "
-    "'choque_reanimacion', 'observacion', 'egreso')"],
-   ['Una sola tabla de notas: absorbe `nota_consulta` y `nota_urgencia` y se pega a la cita.',
+    "'choque_reanimacion', 'observacion', 'egreso')", "btrim(diagnostico) <> ''"],
+   [NOTA + 'diagnóstico no vacío.',
+    'Una sola tabla de notas: absorbe `nota_consulta` y `nota_urgencia` y se pega a la cita.',
     'Conserva `expediente_id`: el expediente guarda las notas del paciente, y la nota es el resultado de su cita '
     '(`cita_id`). Las dos deben ser de la misma persona (circuito justificado; lo exige un disparador).',
     '`empleado_id` se conserva: la NOM-004 (5.10) pide en toda nota el nombre de quien la elabora, y la de '
@@ -368,9 +383,12 @@ tabla('signos_vitales', 'expediente', 'Una toma de signos vitales y somatometrí
     'presion_diastolica BETWEEN 20 AND 200', 'presion_diastolica < presion_sistolica',
     'temperatura BETWEEN 30 AND 45', 'frecuencia_cardiaca BETWEEN 20 AND 250',
     'frecuencia_respiratoria BETWEEN 4 AND 80', 'glucosa BETWEEN 10 AND 1000',
-    'saturacion_oxigeno BETWEEN 0 AND 100',
+    'saturacion_oxigeno BETWEEN 0 AND 100', '(presion_sistolica IS NULL) = (presion_diastolica IS NULL)',
+    'num_nonnulls(peso, talla, presion_sistolica, presion_diastolica, temperatura, frecuencia_cardiaca, '
+    'frecuencia_respiratoria, glucosa, saturacion_oxigeno) > 0  (al menos una medida)',
     'imc GENERATED ALWAYS AS (CASE WHEN talla > 0 THEN round(peso / (talla * talla), 2) END) STORED'],
-   ['Tabla nueva: el único lugar de los signos vitales. No es un catálogo: cada fila es una medición, con su hora. '
+   [NOTA + 'la presión se toma completa y cada toma lleva al menos una medida.',
+    'Tabla nueva: el único lugar de los signos vitales. No es un catálogo: cada fila es una medición, con su hora. '
     'Junta los 7 que estaban repetidos en `triage` y `nota_consulta`; cada triage o nota deja su propia toma.',
     'Gana `frecuencia_respiratoria`, que pide la NOM-004 y no estaba.'])
 
@@ -403,7 +421,8 @@ tabla('detalle_receta', 'farmacia', 'Un medicamento recetado y cuánto se surti�
     ('cantidad', 'SMALLINT', 'NN', ''),
     ('cantidad_surtida', 'SMALLINT', 'NN', ''),
 ], ['UNIQUE (receta_folio, medicamento_id)', 'duracion_dias > 0', 'cantidad > 0',
-    'cantidad_surtida BETWEEN 0 AND cantidad', 'FK receta ON DELETE CASCADE'], ['Sin cambios.'])
+    'cantidad_surtida BETWEEN 0 AND cantidad', 'FK receta ON DELETE CASCADE',
+    "btrim(dosis) <> '' AND btrim(frecuencia) <> ''"], [NOTA + 'dosis y frecuencia no vacías.'])
 
 # ---- Laboratorio y gabinete
 tabla('estudio', 'laboratorio', 'Estudio de laboratorio o gabinete que se puede pedir', [
@@ -428,8 +447,9 @@ tabla('parametro', 'laboratorio', 'Valor que se mide y su rango de referencia', 
     ('valor_ref_texto', 'VARCHAR(80)', '', ''),
 ], ['UNIQUE (nombre, sexo, edad_min)', "sexo IN ('H', 'M', 'A')", 'edad_min >= 0',
     'edad_max IS NULL OR edad_max >= edad_min',
-    'valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max'],
-   ['Sin cambios (simplificación que ya hizo el equipo).'])
+    'valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max',
+    'num_nonnulls(valor_ref_min, valor_ref_max, valor_ref_texto) > 0  (algún valor de referencia)'],
+   ['Sin cambios (simplificación que ya hizo el equipo).', NOTA + 'cada parámetro lleva algún valor de referencia.'])
 
 tabla('detalle_estudio', 'laboratorio', 'Qué parámetros lleva un estudio', [
     ('detalle_estudio_id', 'SERIAL', 'PK', ''),
@@ -446,8 +466,9 @@ tabla('solicitud_estudio', 'laboratorio', 'Orden de estudios emitida en una aten
     ('fecha_hora_admision', 'TIMESTAMP', '', 'llegada del paciente al laboratorio'),
     ('fecha_hora_cancelacion', 'TIMESTAMP', 'NUEVO', 'cuándo se canceló; el estatus se calcula (v_solicitud_estudio)'),
 ], ['fecha_hora_cancelacion IS NULL OR fecha_hora_admision IS NULL  (no se cancela una solicitud admitida)',
-    'fecha_hora_cancelacion IS NULL OR fecha_hora_cancelacion::date >= fecha_orden'],
-   ['`estatus` se cambia por `fecha_hora_cancelacion`: el estatus sale de la cancelación, la admisión y el avance de '
+    'fecha_hora_cancelacion IS NULL OR fecha_hora_cancelacion::date >= fecha_orden', "btrim(diagnostico_presuntivo) <> ''"],
+   [NOTA + 'diagnóstico presuntivo no vacío.',
+    '`estatus` se cambia por `fecha_hora_cancelacion`: el estatus sale de la cancelación, la admisión y el avance de '
     'sus estudios, y se calcula en `v_solicitud_estudio`. Lo único que no se podía calcular era la cancelación.'])
 
 tabla('detalle_solicitud', 'laboratorio', 'Un estudio pedido, quién lo hizo y su avance', [
@@ -492,8 +513,9 @@ tabla('ingreso', 'hospitalizacion', 'Entrada de una persona a hospitalización',
     ('fecha_hora_ingreso', 'TIMESTAMP', 'NN', ''),
     ('via_procedencia', 'VARCHAR(20)', 'NN', ''),
     ('diagnostico_ingreso', 'TEXT', 'NN', ''),
-], ["via_procedencia IN ('urgencias', 'consulta_externa', 'traslado', 'programado')"],
-   ['Se quita `motivo_ingreso`: igual a `cita.motivo` en 704 de 704.'])
+], ["via_procedencia IN ('urgencias', 'consulta_externa', 'traslado', 'programado')", "btrim(diagnostico_ingreso) <> ''"],
+   [NOTA + 'diagnóstico de ingreso no vacío.',
+    'Se quita `motivo_ingreso`: igual a `cita.motivo` en 704 de 704.'])
 
 tabla('egreso', 'hospitalizacion', 'Salida de hospitalización', [
     ('egreso_id', 'SERIAL', 'PK', ''),
@@ -506,8 +528,9 @@ tabla('egreso', 'hospitalizacion', 'Salida de hospitalización', [
     ('persona_recibe', 'VARCHAR(120)', '', ''),
 ], ["tipo_egreso IN ('curacion', 'mejoria', 'traslado', 'alta_voluntaria', 'fuga', 'defuncion')",
     "condicion_clinica IN ('mejorado', 'estable', 'delicado', 'grave')",
-    "(tipo_egreso = 'defuncion') = (condicion_clinica IS NULL)"],
-   ["La defunción queda solo en `tipo_egreso`: `condicion_clinica` pierde `'fallecido'` y queda vacía.",
+    "(tipo_egreso = 'defuncion') = (condicion_clinica IS NULL)", "btrim(diagnostico_egreso) <> ''"],
+   [NOTA + 'diagnóstico de egreso no vacío.',
+    "La defunción queda solo en `tipo_egreso`: `condicion_clinica` pierde `'fallecido'` y queda vacía.",
     '`fecha_hora` se renombra `fecha_hora_egreso`, como `ingreso.fecha_hora_ingreso`.'])
 
 tabla('cama', 'hospitalizacion', 'Cama de un servicio', [
@@ -540,7 +563,9 @@ tabla('medico_trata', 'hospitalizacion', 'Médicos que atienden un ingreso y en 
     ('fecha_hora_inicio', 'TIMESTAMP', 'NN', ''),
     ('fecha_hora_fin', 'TIMESTAMP', '', ''),
 ], ["rol IN ('tratante', 'residente', 'interconsultante')",
-    'fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio'], ['Sin cambios.'])
+    'fecha_hora_fin IS NULL OR fecha_hora_fin >= fecha_hora_inicio',
+    "EXCLUDE USING gist (ingreso_id WITH =, tsrange(fecha_hora_inicio, fecha_hora_fin) WITH &&) WHERE (rol = 'tratante')"],
+   [NOTA + 'un solo médico tratante a la vez en cada ingreso (exclusión, como las camas de `asigna`).'])
 
 # ---- Incapacidades
 tabla('incapacidad', 'incapacidad', 'Días de reposo autorizados en una atención', [
@@ -553,8 +578,10 @@ tabla('incapacidad', 'incapacidad', 'Días de reposo autorizados en una atenció
     ('dias_autorizados', 'SMALLINT', 'NN', ''),
     ('fecha_fin', 'DATE', 'GEN', 'fecha_inicio + dias - 1'),
 ], ["ramo_seguro IN ('EG', 'RT', 'MAT')", "tipo IN ('INI', 'SUB', 'REC')", 'fecha_expedicion <= CURRENT_DATE',
-    'dias_autorizados > 0', 'fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED'],
-   ['`ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valores cada una).',
+    'dias_autorizados > 0', 'fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED',
+    "ramo_seguro <> 'MAT' OR tipo <> 'REC'  (la maternidad no tiene recaída)"],
+   [NOTA + 'la maternidad no tiene recaída, y solo la recibe una mujer (disparador).',
+    '`ramo_seguro` y `tipo_incapacidad` pasan a columnas con CHECK (3 valores cada una).',
     'Se quitan `incapacidad_inicial_id` (flujo del negocio) y `empleado_autoriza_id` (es el médico de la cita: '
     '1,000 de 1,000).',
     '`cubre_empleo` se quita: los empleos amparados son las afiliaciones vigentes al inicio (1,000 de 1,000).',

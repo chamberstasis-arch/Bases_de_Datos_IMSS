@@ -71,7 +71,7 @@ from datetime import date, datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plantilla as P  # noqa: E402
 import reglas as RG  # noqa: E402
-from comun import APOYO, RAIZ, aplica_parametro, catalogo, cp, entero, texto  # noqa: E402
+from comun import APOYO, RAIZ, aplica_parametro, catalogo, cp, entero, renglones_fuera_del_estudio, texto  # noqa: E402
 
 SEMILLA = 20261204
 HOY = date(2026, 12, 2)                 # fecha de corte de los datos
@@ -106,18 +106,8 @@ AREAS_HOSPITAL = (12, 13, 14, 16, 17, 18)
 LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: ('quimico', 1),
           46: ('tecnico_radiologo', 2), 50: ('tecnico_radiologo', 1), 52: ('tecnico_radiologo', 1),
           53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1)}
-# valor determinante de cada color según 02_catalogos_apoyo_poblado/triage_niveles.csv
-TRIAGE = {
-    'rojo': dict(glasgow=(3, 8), sat=[(75, 85)], fc=[(30, 39), (141, 170)], pas=[(60, 79), (220, 240)],
-                 temp=[(33.5, 34.9), (41.0, 41.8)], glu=[(30, 49), (450, 600)]),
-    'naranja': dict(glasgow=(9, 13), sat=[(86, 90)], fc=[(40, 50), (121, 140)], pas=[(80, 89), (180, 219)],
-                    temp=[(35.0, 35.4), (39.6, 40.9)], glu=[(50, 69), (350, 449)]),
-    'amarillo': dict(glasgow=(13, 15), sat=[(91, 94)], fc=[(51, 59), (101, 120)], pas=[(90, 99), (160, 179)],
-                     temp=[(38.5, 39.5)], glu=[(250, 349)]),
-    'verde': dict(glasgow=(15, 15), sat=[(95, 100)], fc=[(60, 100)], pas=[(100, 159)], temp=[(37.6, 38.4)], glu=[(140, 249)]),
-    'azul': dict(glasgow=(15, 15), sat=[(96, 100)], fc=[(60, 95)], pas=[(100, 139)], temp=[(36.0, 37.5)], glu=[(70, 139)]),
-}
-COLOR_POR_GRAVEDAD = {'Grave': ([15, 35, 40, 10, 0]), 'Moderada': ([2, 10, 43, 37, 8]), 'Leve': ([0, 3, 30, 52, 15])}
+# Triage: los rangos que definen cada color y el color según la gravedad están en datos/reglas (triage_colores.csv,
+# triage_gravedad.csv); se leen en G.triage y G.color_por_gravedad.
 COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
 
 DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
@@ -433,7 +423,9 @@ def preparar(n_total, cobertura=False):
                                                    edad_max=entero(r['edad_max']))
                   for r in h('parametro')}
     G.renglones = defaultdict(list)                             # estudio -> [(detalle_estudio_id, parametro)]
-    for r in sorted(h('detalle_estudio'), key=lambda x: entero(x['detalle_estudio_id'])):
+    fuera = set(renglones_fuera_del_estudio(h('estudio'), h('parametro'), h('detalle_estudio')))
+    for r in sorted((r for r in h('detalle_estudio') if r['detalle_estudio_id'] not in fuera),
+                    key=lambda x: entero(x['detalle_estudio_id'])):
         G.renglones[entero(r['estudio_id'])].append((entero(r['detalle_estudio_id']), parametros[entero(r['parametro_id'])]))
     # textos de cada estudio de gabinete (datos/plantillas_gabinete.csv, por nombre del estudio)
     estudio_id = {texto(r['nombre']): entero(r['estudio_id']) for r in h('estudio')}
@@ -441,6 +433,11 @@ def preparar(n_total, cobertura=False):
         G.plantillas = {estudio_id[r['estudio']]: r for r in csv.DictReader(f)}
     # estudios de un solo sexo o de ciertas edades (datos/reglas/estudios.csv): id -> (sexo o None, edad mín., máx.)
     G.estudio_regla = {estudio_id[x['estudio']]: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')}
+    # método de cada estudio de laboratorio (datos/reglas/metodos.csv, por nombre del estudio)
+    G.metodo = {estudio_id[x['estudio']]: x['metodo'] for x in RG.leer('metodos')}
+    sin_metodo = [i for i, (_, clase) in G.estudios.items() if clase == 'laboratorio' and i not in G.metodo]
+    if sin_metodo:
+        raise SystemExit(f'✗ estudios de laboratorio sin método en datos/reglas/metodos.csv: {sin_metodo}')
     # la modalidad se lleva por dentro con un consecutivo; publicar() escribe su clave
     modalidades = h('modalidad')
     G.modalidad = {texto(r['clave']): k for k, r in enumerate(modalidades, 1)}
@@ -762,7 +759,21 @@ def preparar_reglas(h, con_prefijo):
 
     G.edad_dx = {d[0]: (d[4], d[5]) for d in G.dx}
     G.signos = RG.leer('signos_vitales')
-    G.resultado_regla = {x['parametro']: (x['regla'], x['patron']) for x in RG.leer('resultados')}
+    # triage: valor determinante de cada color (un signo puede tener un rango bajo y uno alto) y color según gravedad
+    clave = {'saturacion': 'sat', 'frecuencia_cardiaca': 'fc', 'presion_sistolica': 'pas', 'temperatura': 'temp',
+             'glucosa': 'glu'}
+    G.triage = {c: defaultdict(list) for c in COLORES}
+    for x in RG.leer('triage_colores'):
+        if x['signo'] == 'glasgow':
+            G.triage[x['color']]['glasgow'] = (x['minimo'], x['maximo'])
+        else:
+            G.triage[x['color']][clave[x['signo']]].append((x['minimo'], x['maximo']))
+    G.color_por_gravedad = {x['gravedad']: [x[c] for c in COLORES] for x in RG.leer('triage_gravedad')}
+    # IMC para la edad de la OMS (5 a 19 años): sexo -> {edad: fila}
+    G.imc_menores = defaultdict(dict)
+    for x in RG.leer('imc_menores'):
+        G.imc_menores[x['sexo']][x['edad']] = x
+    G.resultado_regla = {x['parametro']: (x['regla'], x['patron'], x['marcador']) for x in RG.leer('resultados')}
     G.textos = RG.leer('textos')
     # puestos: los propios de una modalidad (None = sin puesto) o, en un empleo, generales y de la actividad del patrón
     # (inicio de la fracción de su registro)
@@ -1445,18 +1456,34 @@ def generar_estado(k):
     for p, info in personas.items():
         info['factor_talla'] = 1 + 0.035 * min(max(R.gauss(0, 1), -2), 2)
         info['pos_imc'] = R.random()                            # lugar de la persona dentro de su rango de IMC
-        info['imc_adulto'], info['imc_menor'] = (19, 29.5), (15, 19)
+        info['imc_adulto'], info['obeso'] = (19, 29.5), False
         con_e66 = [c for c in citas_de[p] if c['dx'].startswith('E66')]
         cronico = any(i in obesidad for i, _ in info['cronicos'])
         if not (cronico or con_e66):
             continue
         ops = [x for x in G.dx_obesidad if not (cronico and G.dx[x[0]][2] == 'E66.9')]
         grado, rango_imc, _ = R.choices(ops, [x[2] for x in ops])[0]
-        info['imc_adulto'], info['imc_menor'] = rango_imc, (21, 25)
+        info['imc_adulto'], info['obeso'] = rango_imc, True
+        # de niño, el peso sube un año antes de que la obesidad se diagnostique (inicio del padecimiento o primera E66)
+        inicios = [d for i, d in info['cronicos'] if i in obesidad] + [c['fh'].date() for c in con_e66]
+        info['obeso_desde'] = (min(inicios) - info['nac']).days / 365.25 - 1
         for c in con_e66:
             c['dx'] = G.dx[grado][0]
             if c['motivo'].startswith('Control: '):
                 c['motivo'] = f'Control: {G.dx[grado][6]}'
+
+    def imc_menor(info, t):
+        """Rango de IMC de un menor según la OMS (imc_menores.csv): con obesidad (desde un año antes de diagnosticarla),
+        de +2 DE (más un margen para la variación de cada medición) a +3 DE; sin ella, de -1 DE a +1 DE. Entre dos
+        cumpleaños se interpola."""
+        tabla = G.imc_menores[info['sexo']]
+        a = min(int(t), max(tabla) - 1)
+        f = min(max(t - a, 0.0), 1.0)
+        fila = {k: tabla[a][k] + (tabla[a + 1][k] - tabla[a][k]) * f
+                for k in ('imc_menos1de', 'imc_mas1de', 'imc_mas2de', 'imc_mas3de')}
+        if info['obeso'] and t >= info['obeso_desde']:
+            return fila['imc_mas2de'] + 0.7, fila['imc_mas3de']
+        return fila['imc_menos1de'], fila['imc_mas1de']
 
     def tallas(p, cuando):
         """Peso y talla: crecen con la edad; ya adulto, la talla no cambia (salvo un poco en la vejez)."""
@@ -1470,13 +1497,14 @@ def generar_estado(k):
                 break
         talla = round(cm * info['factor_talla'] / 100, 2)
         adulto = min(max((t - 12) / 8, 0), 1)                   # 0 hasta los 12 años, 1 desde los 20
-        menor = info['imc_menor'] if t >= 5 else (15, 19)       # la obesidad se diagnostica desde los 6 años
+        menor = imc_menor(info, t) if t >= 5 else (15, 19)       # la obesidad se diagnostica desde los 6 años
         lo, hi = (m + (a - m) * adulto for m, a in zip(menor, info['imc_adulto']))
         imc = lo + (hi - lo) * info['pos_imc'] + R.uniform(-0.6, 0.6)
         return round(imc * talla ** 2, 2), talla
 
     def respiracion(e, grave=False):
-        lo, hi = (30, 55) if e < 1 else (24, 40) if e < 3 else (20, 30) if e < 12 else (12, 20)
+        s = signos_de(e)                                        # menores: signos_vitales.csv; adultos: 12 a 20
+        lo, hi = (s['fr_min'], s['fr_max']) if s else (12, 20)
         return R.randint(hi, hi + 14) if grave and R.random() < 0.5 else R.randint(lo, hi)
 
     def registrar_signos(cita_id, cuando, v):
@@ -1485,7 +1513,7 @@ def generar_estado(k):
 
     def vitales_triage(p, cuando, color):
         """Uno o dos signos en el rango que define el color (triage_niveles.csv); el resto, normales."""
-        normal, propio = TRIAGE['azul'], TRIAGE[color]
+        normal, propio = G.triage['azul'], G.triage[color]
         clave_ = R.sample(['sat', 'fc', 'pas', 'temp', 'glu'], 1 if color in ('azul', 'verde') else 2)
         v = {k3: (propio if k3 in clave_ else normal)[k3] for k3 in ('sat', 'fc', 'pas', 'temp', 'glu')}
         pas, fc = rango(v['pas']), rango(v['fc'])
@@ -1520,7 +1548,7 @@ def generar_estado(k):
         if c['tipo'] != 'urgencia':
             continue
         p = c['p']
-        color = R.choices(COLORES, COLOR_POR_GRAVEDAD[c['grav']])[0]
+        color = R.choices(COLORES, G.color_por_gravedad[c['grav']])[0]
         ambulatorio = bool(G.re_ambulatorio.match(c['dx']))
         if ambulatorio and color in ('rojo', 'naranja'):
             color = R.choice(['amarillo', 'verde'])
@@ -1860,7 +1888,8 @@ def generar_estado(k):
                 filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, metodo, *fechas,
                                                    interp, ext if listo else None))
                 continue
-            filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, R.choice(P.METODOS_LABORATORIO), *fechas,
+            R.randrange(11)     # el sorteo del método que ya no se usa: conserva la secuencia aleatoria (y los datos)
+            filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, G.metodo[i], *fechas,
                                                None, None))
             if not listo:
                 continue
@@ -1869,7 +1898,7 @@ def generar_estado(k):
                 if not aplica_parametro(par, personas[p]['sexo'], e_orden):
                     continue                                    # el renglón de otro sexo o edad
                 numero = palabra = None
-                regla, patron = G.resultado_regla.get(texto(par['nombre']), (None, None))
+                regla, patron, marcador = G.resultado_regla.get(texto(par['nombre']), (None, None, None))
                 referencia = rango_referencia(par)
                 if regla == 'grupo_sanguineo':
                     palabra = sangre[p][:-1]
@@ -1878,7 +1907,14 @@ def generar_estado(k):
                 elif regla == 'embarazo':
                     palabra = 'Positivo' if re.match(patron, c['dx']) else 'Negativo'
                 elif regla == 'embarazo_hcg':
-                    numero = f"{R.uniform(1000, 90000) if re.match(patron, c['dx']) else R.uniform(0, 4):.1f}"
+                    azar = R.random()
+                    if re.match(patron, c['dx']):                         # embarazo
+                        valor = 1000 + azar * 89000
+                    elif marcador and re.match(marcador, c['dx']):      # marcador de tumor: alto en 6 de cada 10
+                        valor = 0.5 + (azar - 0.4) * 8000 if azar >= 0.4 else azar * 5
+                    else:
+                        valor = azar * 4
+                    numero = f'{valor:.1f}'
                 elif referencia:
                     lo, hi = referencia
                     margen = (hi - lo) * 0.12 if R.random() < 0.25 else -(hi - lo) * 0.05

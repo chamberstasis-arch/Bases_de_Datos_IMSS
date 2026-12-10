@@ -85,7 +85,7 @@ SELECT 'Califica: parentesco que no corresponde a la edad o al sexo del benefici
                                    OR coalesce(r.fecha_baja, 'infinity') > b.fecha_nacimiento + INTERVAL '25 years'))
     OR (r.parentesco IN ('PADR', 'MADR') AND (b.fecha_nacimiento > t.fecha_nacimiento - INTERVAL '12 years'
                                               OR b.sexo <> CASE r.parentesco WHEN 'PADR' THEN 'H' ELSE 'M' END))
-    OR (r.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > CURRENT_DATE - INTERVAL '18 years')
+    OR (r.parentesco IN ('CONY', 'CONC', 'UCIV') AND b.fecha_nacimiento > r.fecha_alta - INTERVAL '18 years')
 UNION ALL
 SELECT 'Se adscribe: dos adscripciones del mismo derechohabiente en el mismo periodo', count(*)
   FROM adscripcion a
@@ -540,6 +540,10 @@ SELECT 'Incapacidad sin un empleo vigente al iniciar', count(*)
   FROM incapacidad i
  WHERE NOT EXISTS (SELECT 1 FROM v_incapacidad_empleo e WHERE e.serie_folio = i.serie_folio)
 UNION ALL
+SELECT 'Incapacidad por maternidad de quien no es mujer', count(*)
+  FROM v_incapacidad i JOIN derechohabiente d USING (derechohabiente_id)
+ WHERE i.ramo_seguro = 'MAT' AND d.sexo <> 'M'
+UNION ALL
 -- sin interrupción: si pasan días sin cubrir, la siguiente ya es una inicial
 SELECT 'Subsecuente que no empieza al día siguiente de que termina otra incapacidad de su ramo', count(*)
   FROM v_incapacidad i
@@ -719,7 +723,12 @@ UNION ALL
 SELECT 'Prueba de embarazo que contradice el diagnóstico', count(*)
   FROM medido r JOIN regla_resultados x ON x.parametro = r.nombre
  WHERE (x.regla = 'embarazo' AND (r.valor_texto = 'Positivo') <> (r.dx ~ x.patron))
-    OR (x.regla = 'embarazo_hcg' AND (r.valor_numerico > 25) <> (r.dx ~ x.patron))
+    OR (x.regla = 'embarazo_hcg' AND (r.valor_numerico > 25) <> (r.dx ~ x.patron)
+        AND NOT (x.marcador IS NOT NULL AND r.dx ~ x.marcador))      -- marcador de tumor (C62): puede salir alto
+UNION ALL
+SELECT 'Estudio de laboratorio con un método distinto al suyo', count(*)
+  FROM detalle_solicitud d JOIN estudio e USING (estudio_id) JOIN regla_metodos x ON x.estudio = e.nombre
+ WHERE d.metodo IS DISTINCT FROM x.metodo
 -- ---- Indicaciones, familia, empleo y domicilio
 UNION ALL
 SELECT 'Indicación impropia de la edad o de lo que padece la persona', count(*)

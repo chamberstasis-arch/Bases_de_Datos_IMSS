@@ -180,15 +180,16 @@ Las cargas llaman a `fn_exigir_reglas()` antes del COMMIT: si algo no cumple, no
 |---|---|---|
 | `fn_revisar_reglas()` | las de los disparadores que no están en las otras funciones, sobre todas las filas | 7 |
 | `fn_revisar_cardinalidad()` | llaves y cardinalidades que una FK o un `UNIQUE` no exigen | 19 |
-| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 67 |
-| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 19 |
+| `fn_revisar_coherencia()` | coherencia entre módulos y políticas (la mayoría también la impide un disparador) | 68 |
+| `fn_revisar_clinica()` | coherencia clínica según `datos/reglas` | 20 |
 
-`sql/31_pruebas_reglas.sql` tiene 157 casos:
+`sql/31_pruebas_reglas.sql` tiene 176 casos:
 
-- 100 datos que la base rechaza y 4 casos válidos que acepta;
+- 116 datos que la base rechaza y 4 casos válidos que acepta;
 - 11 flujos de captura a mano que los automáticos completan;
-- 27 que la revisión en bloque detecta, 16 de ellos clínicos;
-- 11 que la revisión en bloque detecta con los disparadores apagados, como en la carga masiva;
+- 28 que la revisión en bloque detecta, 17 de ellos clínicos, y 1 excepción clínica que debe admitir (Beta-hCG alta
+  con tumor de testículo);
+- 12 que la revisión en bloque detecta con los disparadores apagados, como en la carga masiva;
 - 4 durante una carga masiva.
 
 ## 7. Pendiente de confirmar

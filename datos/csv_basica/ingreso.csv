@@ -1,724 +1,704 @@
 ingreso_id,cita_id,fecha_hora_ingreso,via_procedencia,diagnostico_ingreso
 1,39,2003-08-07 16:30:00,urgencias,O20.0 Amenaza de aborto
-2,100,2007-10-22 19:00:00,programado,F10.0 Intoxicación aguda por alcohol con trastorno conductual
-3,155,2011-08-22 22:45:00,urgencias,F32.1 Episodio depresivo moderado
-4,238,2018-03-28 12:45:00,programado,I48.9 Fibrilación y aleteo auricular crónica
-5,340,2024-12-24 07:30:00,urgencias,K74.6 Cirrosis hepática Child-Pugh B
-6,417,2000-12-07 17:00:00,urgencias,K56.5 Oclusión intestinal por adherencias (bridas)
-7,443,2002-08-08 06:30:00,urgencias,I10 Emergencia hipertensiva con daño a órgano blanco
-8,516,2007-02-21 14:45:00,urgencias,G40.0 Epilepsia focal benigna de la infancia
-9,544,2009-03-03 08:15:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
-10,570,2010-04-13 13:30:00,urgencias,E11.5 Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica
-11,594,2011-06-03 06:15:00,urgencias,N10 Pielonefritis aguda
-12,605,2011-11-04 08:30:00,urgencias,A54.0 Infección gonocócica del tracto genitourinario inferior
-13,659,2014-11-14 08:00:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
-14,689,2016-01-18 11:00:00,urgencias,J01.2 Sinusitis etmoidal aguda
-15,773,2020-05-20 10:00:00,urgencias,N47 Fimosis y prepucio redundante
-16,776,2020-07-11 09:15:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
-17,1033,2000-02-21 12:15:00,urgencias,R10.1 Epigastralgia aguda en estudio
-18,1068,2003-02-19 06:00:00,urgencias,E78.1 Hipertrigliceridemia pura
-19,1079,2003-11-04 13:00:00,urgencias,S82.0 Fractura cerrada de rótula izquierdo
-20,1204,2011-08-29 15:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
-21,1212,2012-03-21 17:45:00,urgencias,I10 Hipertensión arterial estadio 1 de reciente diagnóstico
-22,1250,2013-11-21 21:30:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
-23,1289,2015-07-26 21:45:00,urgencias,S82.6 Fractura cerrada de maléolo externo del tobillo derecho
-24,1299,2016-01-10 10:00:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
-25,1378,2020-04-18 00:30:00,urgencias,N35.9 Estenosis uretral
-26,1416,2021-12-21 11:15:00,urgencias,J32.9 Rinosinusitis crónica
-27,1423,2022-02-19 10:15:00,urgencias,J96.1 Insuficiencia respiratoria crónica
-28,1425,2022-06-07 00:15:00,urgencias,N18.5 Enfermedad renal crónica estadio 5 en terapia sustitutiva (hemodiálisis)
-29,1507,2026-02-12 02:00:00,urgencias,N81.1 Cistocele (prolapso genital femenino)
-30,1680,2014-01-30 05:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
-31,1760,2024-10-16 12:00:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
-32,1842,2002-12-09 00:00:00,urgencias,J01.2 Sinusitis etmoidal aguda
-33,1843,2003-01-27 06:45:00,urgencias,O40 Polihidramnios
-34,1854,2003-07-10 06:45:00,urgencias,A09.0 Gastroenteritis y colitis infecciosa aguda
-35,1950,2008-10-28 08:00:00,urgencias,R07.4 Dolor precordial en estudio para descartar SICA
-36,1962,2009-03-01 22:15:00,traslado,E11.8 Diabetes mellitus tipo 2 con control glucémico subóptimo
-37,2046,2012-11-25 23:00:00,urgencias,J01.4 Pansinusitis aguda
-38,2129,2016-02-29 22:45:00,urgencias,K12.0 Estomatitis aftosa recurrente
-39,2134,2016-04-05 23:45:00,urgencias,I10 Hipertensión arterial esencial (primaria) en control
-40,2168,2017-02-19 08:00:00,urgencias,S52.5 Fractura expuesta Gustilo I de extremo distal del radio (Colles) derecho
-41,2223,2018-11-28 05:45:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
-42,2246,2019-05-28 16:15:00,urgencias,J18.0 Bronconeumonía aguda
-43,2254,2019-07-04 10:45:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
-44,2256,2019-07-20 22:00:00,consulta_externa,Z32.1 Confirmación de embarazo
-45,2273,2020-01-22 02:15:00,urgencias,G56.0 Síndrome del túnel carpiano izquierdo
-46,2312,2021-01-14 14:15:00,urgencias,K62.5 Hemorragia de tubo digestivo bajo
-47,2346,2021-11-28 20:00:00,urgencias,I11.0 Enfermedad cardíaca hipertensiva con insuficiencia cardíaca
-48,2365,2022-05-13 00:00:00,urgencias,K26.9 Úlcera duodenal
-49,2370,2022-07-02 01:15:00,urgencias,I50.1 Insuficiencia ventricular izquierda (edema agudo pulmonar)
-50,2387,2023-02-07 19:30:00,urgencias,C15.9 Tumor maligno de esófago en seguimiento oncológico
-51,2407,2023-09-29 00:45:00,urgencias,J45.0 Asma bronquial alérgica moderada persistente
-52,2478,2025-10-26 00:45:00,urgencias,A91 Dengue con signos de alarma / dengue grave
-53,2507,2026-11-15 05:45:00,urgencias,I42.0 Miocardiopatía dilatada
-54,2606,2000-03-04 05:00:00,urgencias,I12.0 Enfermedad renal hipertensiva con insuficiencia renal crónica
-55,2719,2004-04-20 11:45:00,urgencias,G62.1 Polineuropatía alcohólica
-56,2738,2004-12-05 02:45:00,urgencias,S52.5 Fractura cerrada de extremo distal del radio (Colles) derecho
-57,2741,2005-01-27 13:00:00,urgencias,N31.9 Vejiga neurogénica
-58,2754,2005-08-18 00:45:00,urgencias,S82.6 Fractura cerrada de maléolo externo del tobillo derecho
-59,2772,2006-04-04 21:00:00,urgencias,N41.0 Prostatitis aguda bacteriana
-60,2824,2007-09-27 10:30:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
-61,2867,2009-01-28 07:30:00,urgencias,B18.1 Hepatitis viral tipo B crónica
-62,2871,2009-02-21 15:15:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
-63,2872,2009-02-22 03:00:00,urgencias,J06.0 Laringofaringitis aguda
-64,2874,2009-04-22 18:00:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
-65,2895,2010-03-02 12:15:00,urgencias,G40.1 Epilepsia focal con crisis parciales simples
-66,2975,2012-08-07 07:30:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
-67,3031,2014-02-04 11:30:00,urgencias,S82.2 Fractura expuesta Gustilo I de diáfisis de tibia y peroné izquierdo
-68,3035,2014-03-11 15:30:00,urgencias,G40.0 Epilepsia focal benigna de la infancia
-69,3073,2015-05-24 22:30:00,urgencias,S62.6 Fractura cerrada de falange proximal de dedo de la mano derecho
-70,3082,2015-07-24 17:45:00,urgencias,E11.0 Diabetes mellitus tipo 2 con estado hiperosmolar
-71,3087,2015-08-28 08:45:00,urgencias,S62.6 Fractura cerrada de falange proximal de dedo de la mano izquierdo
-72,3101,2015-12-27 10:00:00,urgencias,J30.4 Rinitis alérgica perenne
-73,3104,2016-01-11 05:00:00,urgencias,J20.9 Bronquitis aguda
-74,3136,2016-08-23 22:15:00,urgencias,J35.0 Amigdalitis crónica hipertrófica
-75,3143,2016-10-10 17:30:00,urgencias,S82.8 Fractura expuesta Gustilo I de bimaleolar de tobillo derecho
-76,3168,2017-06-11 06:45:00,urgencias,I10 Crisis hipertensiva (urgencia hipertensiva)
-77,3176,2017-09-28 21:30:00,urgencias,J12.9 Neumonía viral adquirida en la comunidad
-78,3232,2019-02-01 21:45:00,urgencias,E78.5 Dislipidemia no especificada
-79,3234,2019-03-06 02:00:00,urgencias,J03.8 Amigdalitis aguda recurrente
-80,3281,2020-06-05 10:15:00,urgencias,Q40.0 Estenosis hipertrófica congénita del píloro
-81,3297,2020-10-20 20:45:00,urgencias,F41.2 Trastorno mixto de ansiedad y depresión
-82,3314,2021-02-05 06:15:00,urgencias,S82.2 Fractura expuesta Gustilo I de diáfisis de tibia y peroné derecho
-83,3319,2021-03-09 17:00:00,urgencias,C44.9 Tumor maligno de piel (carcinoma basocelular/epidermoide) en seguimiento oncológico
-84,3330,2021-05-20 06:15:00,urgencias,E03.1 Hipotiroidismo congénito en seguimiento
-85,3471,2024-06-10 14:30:00,consulta_externa,E11.6 Diabetes mellitus tipo 2 descontrolada con hiperglucemia
-86,3472,2024-07-02 06:45:00,urgencias,I42.0 Miocardiopatía dilatada
-87,3514,2025-04-15 02:15:00,urgencias,R31 Hematuria microscópica persistente en estudio
-88,3528,2025-10-16 02:45:00,urgencias,K58.0 Síndrome de intestino irritable con diarrea
-89,3568,2026-07-07 23:30:00,urgencias,R16.0 Hepatomegalia en estudio
-90,3749,2001-03-01 02:00:00,urgencias,I48.9 Fibrilación y aleteo auricular crónica
-91,3765,2001-08-11 00:45:00,urgencias,A09.0 Gastroenteritis y colitis infecciosa aguda
-92,3776,2002-02-16 18:45:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral izquierdo
-93,3905,2006-04-19 17:45:00,urgencias,I10 Hipertensión arterial resistente al tratamiento
-94,3965,2007-08-15 11:30:00,programado,K60.0 Fisura anal aguda
-95,4031,2008-12-05 20:30:00,urgencias,E03.1 Hipotiroidismo congénito en seguimiento
-96,4107,2010-10-06 16:30:00,urgencias,I10 Hipertensión sistólica aislada del adulto mayor
-97,4134,2011-05-29 01:15:00,urgencias,A41.9 Sepsis no especificada
-98,4144,2011-07-14 04:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
-99,4219,2013-06-13 23:30:00,urgencias,J01.1 Sinusitis frontal aguda
-100,4235,2013-10-31 13:00:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
-101,4276,2014-08-28 02:15:00,urgencias,R00.0 Taquicardia sinusal en estudio
-102,4278,2014-09-27 02:00:00,urgencias,N20.1 Litiasis en tercio distal de uréter
-103,4310,2015-06-17 10:00:00,urgencias,J01.1 Sinusitis frontal aguda
-104,4320,2015-08-30 04:30:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano izquierdo
-105,4327,2015-10-18 18:30:00,urgencias,A06.0 Disentería amebiana aguda
-106,4334,2015-10-31 21:00:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-107,4355,2016-06-14 21:00:00,urgencias,S42.3 Fractura expuesta Gustilo I de diáfisis del húmero izquierdo
-108,4360,2016-07-17 10:15:00,urgencias,S82.8 Fractura expuesta Gustilo I de bimaleolar de tobillo izquierdo
-109,4361,2016-07-22 16:00:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
-110,4401,2017-05-22 14:30:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
-111,4405,2017-08-23 23:15:00,urgencias,I48.9 Fibrilación y aleteo auricular crónica
-112,4437,2018-03-21 16:45:00,urgencias,N20.0 Nefrolitiasis bilateral no obstructiva
-113,4443,2018-04-26 13:30:00,urgencias,S42.3 Fractura expuesta Gustilo I de diáfisis del húmero izquierdo
-114,4447,2018-05-10 09:30:00,urgencias,I30.9 Pericarditis aguda
-115,4483,2019-02-07 02:45:00,urgencias,K59.0 Estreñimiento funcional crónico
-116,4540,2020-02-28 06:15:00,urgencias,J30.4 Rinitis alérgica perenne
-117,4552,2020-04-30 08:30:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
-118,4580,2020-11-11 21:30:00,urgencias,N18.5 Enfermedad renal crónica estadio 5 en diálisis peritoneal
-119,4587,2021-01-07 22:30:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
-120,4595,2021-03-08 01:45:00,urgencias,N83.0 Quiste folicular de ovario
-121,4612,2021-06-28 18:00:00,urgencias,N39.0 Infección de vías urinarias bajas (IVU) de sitio no especificado
-122,4644,2022-01-24 20:15:00,urgencias,E11.7 Diabetes mellitus tipo 2 con complicaciones múltiples
-123,4655,2022-04-19 11:30:00,urgencias,K83.0 Colangitis aguda
-124,4670,2022-08-17 14:30:00,urgencias,K50.9 Enfermedad de Crohn
-125,4692,2023-02-25 16:45:00,urgencias,F32.1 Depresión moderada en seguimiento farmacológico
-126,4833,2025-09-24 11:30:00,urgencias,E03.8 Hipotiroidismo subclínico
-127,4836,2025-10-23 17:45:00,urgencias,I84.2 Hemorroides internas grado III
-128,4902,2026-11-22 10:45:00,urgencias,E03.2 Hipotiroidismo secundario a radioyodo o tiroidectomía
-129,5120,2001-05-08 17:15:00,urgencias,E78.0 Hipercolesterolemia pura
-130,5123,2001-06-13 21:15:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
-131,5140,2002-04-16 09:15:00,urgencias,N04.9 Síndrome nefrótico
-132,5148,2002-08-03 20:15:00,urgencias,A60.0 Infección anogenital por virus del herpes simple
-133,5184,2003-09-28 14:00:00,urgencias,O85 Endometritis puerperal (sepsis puerperal)
-134,5194,2003-11-25 00:45:00,urgencias,J30.4 Rinitis alérgica perenne
-135,5263,2006-07-26 16:45:00,urgencias,S52.0 Fractura cerrada de extremo proximal del cúbito (olécranon) derecho
-136,5369,2009-08-19 10:00:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral derecho
-137,5437,2011-09-13 23:00:00,urgencias,J46 Estado asmático (crisis asmática grave)
-138,5461,2012-05-30 20:45:00,urgencias,A60.0 Infección anogenital por virus del herpes simple
-139,5496,2013-04-09 22:15:00,urgencias,R00.0 Taquicardia sinusal en estudio
-140,5574,2015-01-11 19:30:00,urgencias,K74.6 Cirrosis hepática Child-Pugh C con ascitis
-141,5578,2015-03-11 23:00:00,urgencias,G62.9 Polineuropatía periférica sensitivomotora
-142,5600,2015-10-29 14:30:00,urgencias,N04.9 Síndrome nefrótico
-143,5614,2016-03-02 10:15:00,urgencias,S52.5 Fractura cerrada de extremo distal del radio (Colles) izquierdo
-144,5619,2016-04-14 05:30:00,urgencias,G44.1 Cefalea vascular no migrañosa
-145,5667,2017-05-31 18:45:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
-146,5716,2018-07-09 07:00:00,urgencias,F10.1 Trastorno por consumo perjudicial de alcohol
-147,5826,2021-03-24 13:15:00,consulta_externa,M25.5 Artralgia de rodilla
-148,5919,2023-01-17 16:15:00,programado,I10 Hipertensión arterial sistémica descontrolada
-149,5955,2023-12-18 10:45:00,urgencias,M17.1 Gonartrosis primaria de rodilla izquierda
-150,5968,2024-02-26 19:00:00,urgencias,E78.0 Hipercolesterolemia pura
-151,6006,2024-10-22 07:45:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
-152,6250,2003-01-16 10:00:00,urgencias,R57.2 Choque séptico de foco abdominal
-153,6251,2003-02-27 05:45:00,urgencias,N17.0 Lesión renal aguda prerrenal por deshidratación
-154,6258,2003-12-18 13:15:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
-155,6279,2006-11-22 12:15:00,urgencias,R10.1 Epigastralgia aguda en estudio
-156,6292,2008-07-15 02:45:00,urgencias,S42.0 Fractura cerrada de clavícula izquierdo
-157,6326,2012-05-16 06:45:00,urgencias,S82.0 Fractura cerrada de rótula derecho
-158,6356,2014-09-13 07:15:00,urgencias,S52.5 Fractura cerrada de extremo distal del radio (Colles) derecho
-159,6410,2018-12-12 05:45:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral derecho
-160,6507,2026-01-19 17:15:00,urgencias,I10 Hipertensión arterial esencial (primaria) en control
-161,6585,2002-07-30 08:30:00,urgencias,J22 Infección aguda de vías respiratorias inferiores
-162,6596,2003-05-18 17:30:00,urgencias,F32.1 Depresión moderada en seguimiento farmacológico
-163,6604,2003-09-09 14:45:00,urgencias,G62.9 Polineuropatía periférica sensitivomotora
-164,6623,2004-09-18 02:45:00,urgencias,J31.0 Rinitis crónica vasomotora
-165,6682,2008-03-02 16:45:00,programado,N17.0 Lesión renal aguda prerrenal por deshidratación
-166,6701,2008-12-27 01:45:00,urgencias,R57.2 Choque séptico de foco urinario
-167,6740,2010-09-03 10:30:00,urgencias,I10 Crisis hipertensiva (urgencia hipertensiva)
-168,6801,2013-05-28 06:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
-169,6817,2013-12-24 03:45:00,urgencias,J04.1 Traqueítis aguda
-170,6830,2014-07-22 05:00:00,urgencias,I48.9 Fibrilación y aleteo auricular crónica
-171,6855,2015-06-09 12:30:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral derecho
-172,6858,2015-08-08 07:45:00,urgencias,R31 Hematuria macroscópica en estudio urológico
-173,6873,2016-03-23 06:30:00,urgencias,C25.9 Tumor maligno de páncreas en seguimiento oncológico
-174,6876,2016-04-25 09:30:00,urgencias,K42.9 Hernia umbilical sin obstrucción ni gangrena
-175,6907,2017-08-24 20:00:00,urgencias,E87.1 Hiponatremia
-176,6969,2020-01-12 12:00:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
-177,6976,2020-05-21 19:00:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano izquierdo
-178,7016,2021-10-28 07:00:00,urgencias,J96.1 Insuficiencia respiratoria crónica
-179,7029,2022-06-26 02:15:00,urgencias,J44.9 Enfermedad pulmonar obstructiva crónica (EPOC) estable
-180,7030,2022-07-01 21:30:00,urgencias,S82.8 Fractura cerrada de bimaleolar de tobillo izquierdo
-181,7035,2022-09-21 05:00:00,urgencias,S52.1 Fractura cerrada de cabeza del radio derecho
-182,7051,2023-04-22 19:30:00,urgencias,I20.1 Angina vasoespástica (de Prinzmetal)
-183,7073,2023-11-26 02:45:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior izquierdo
-184,7083,2024-02-19 11:00:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
-185,7107,2024-12-12 23:15:00,urgencias,J06.9 Infección aguda de vías respiratorias superiores (IVRS)
-186,7114,2025-03-22 06:15:00,urgencias,R10.3 Dolor en fosa ilíaca derecha (descartar apendicitis)
-187,7125,2025-08-14 16:30:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-188,7142,2026-01-23 22:00:00,urgencias,J96.1 Insuficiencia respiratoria crónica
-189,7286,2000-07-19 15:00:00,urgencias,L03.3 Celulitis de pared abdominal
-190,7325,2001-04-25 04:30:00,urgencias,I83.0 Venas varicosas de extremidades inferiores con úlcera venosa
-191,7327,2001-05-01 16:30:00,urgencias,H90.3 Hipoacusia neurosensorial bilateral moderada
-192,7346,2001-06-27 19:30:00,programado,E03.1 Hipotiroidismo congénito en seguimiento
-193,7348,2001-06-29 08:00:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
-194,7368,2001-09-01 00:45:00,urgencias,G40.9 Epilepsia no especificada en control
-195,7404,2002-04-12 14:15:00,urgencias,G70.0 Miastenia gravis
-196,7423,2002-08-05 10:15:00,urgencias,J02.0 Faringitis estreptocócica aguda
-197,7427,2002-09-02 21:00:00,urgencias,R73.0 Intolerancia a la glucosa en estudio
-198,7448,2002-12-29 06:45:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
-199,7556,2004-09-11 20:00:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
-200,7568,2004-11-17 05:45:00,urgencias,G40.2 Epilepsia focal con crisis parciales complejas
-201,7610,2005-07-03 14:45:00,urgencias,G51.0 Parálisis facial periférica (parálisis de Bell)
-202,7627,2005-10-02 05:00:00,urgencias,G61.0 Síndrome de Guillain-Barré
-203,7641,2005-12-03 12:00:00,urgencias,I84.5 Hemorroides externas trombosadas
-204,7690,2006-08-08 05:00:00,urgencias,F15.1 Consumo perjudicial de estimulantes
-205,7829,2008-07-08 06:45:00,urgencias,A38 Escarlatina
-206,7907,2009-08-14 02:45:00,urgencias,I83.9 Insuficiencia venosa periférica crónica sin úlcera
-207,7910,2009-09-03 02:45:00,urgencias,I21.0 Infarto agudo de miocardio transmural de pared anterior (IAMCEST)
-208,7915,2009-10-08 10:00:00,urgencias,E16.2 Hipoglucemia no especificada
-209,7991,2010-08-31 11:00:00,urgencias,K85.9 Pancreatitis aguda leve
-210,8040,2011-04-08 21:30:00,urgencias,I10 Hipertensión arterial estadio 2
-211,8065,2011-09-14 03:15:00,urgencias,R01.1 Soplo cardíaco funcional en estudio
-212,8066,2011-09-23 09:30:00,urgencias,B01.9 Varicela sin complicaciones
-213,8103,2012-04-09 16:00:00,urgencias,J30.1 Rinitis alérgica estacional
-214,8109,2012-04-28 04:30:00,urgencias,J02.0 Faringitis estreptocócica aguda
-215,8110,2012-05-02 10:30:00,urgencias,I27.0 Hipertensión arterial pulmonar
-216,8119,2012-05-31 12:15:00,urgencias,R22.0 Aumento de volumen cervical en estudio
-217,8130,2012-08-08 09:30:00,urgencias,R00.0 Taquicardia sinusal en estudio
-218,8132,2012-08-10 03:00:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
-219,8156,2012-12-03 02:30:00,urgencias,I87.2 Insuficiencia venosa crónica grado CEAP C3
-220,8209,2013-07-24 00:00:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
-221,8266,2014-01-25 00:00:00,urgencias,I50.1 Insuficiencia ventricular izquierda (edema agudo pulmonar)
-222,8301,2014-07-30 00:15:00,urgencias,G20 Enfermedad de Parkinson
-223,8302,2014-08-22 15:00:00,programado,I25.1 Cardiopatía isquémica crónica aterosclerótica
-224,8363,2015-03-05 04:15:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito izquierdo
-225,8406,2015-09-14 22:00:00,urgencias,N41.0 Prostatitis aguda bacteriana
-226,8433,2016-01-17 10:45:00,urgencias,R18 Síndrome ascítico en estudio
-227,8468,2016-06-12 05:30:00,urgencias,K29.7 Gastritis aguda no especificada
-228,8475,2016-07-08 16:00:00,programado,E10.3 Diabetes mellitus tipo 1 con retinopatía diabética
-229,8487,2016-09-20 02:15:00,urgencias,K42.9 Hernia umbilical sin obstrucción ni gangrena
-230,8495,2016-10-03 16:30:00,consulta_externa,N64.4 Mastalgia cíclica
-231,8538,2017-03-19 18:30:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
-232,8581,2017-09-09 04:45:00,urgencias,K50.9 Enfermedad de Crohn
-233,8586,2017-09-29 17:00:00,consulta_externa,A08.4 Infección intestinal viral no especificada
-234,8612,2018-02-06 23:15:00,urgencias,I21.0 Infarto agudo de miocardio transmural de pared anterior (IAMCEST)
-235,8619,2018-02-28 16:00:00,urgencias,I10 Hipertensión arterial sistémica descontrolada
-236,8722,2019-02-07 15:00:00,urgencias,E11.2 Diabetes mellitus tipo 2 con nefropatía diabética
-237,8732,2019-04-06 02:15:00,urgencias,J18.9 Neumonía adquirida en la comunidad (NAC) no especificada
-238,8736,2019-04-24 17:00:00,urgencias,R73.0 Glucosa alterada en ayunas (prediabetes)
-239,8739,2019-05-07 19:45:00,programado,E10.9 Diabetes mellitus tipo 1 sin complicaciones
-240,8791,2020-01-01 15:45:00,traslado,S72.1 Fractura cerrada de trocantérica de fémur derecho
-241,8833,2020-05-20 05:15:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano izquierdo
-242,8894,2021-02-12 03:45:00,urgencias,I10 Hipertensión arterial resistente al tratamiento
-243,9007,2022-05-02 17:15:00,urgencias,K20 Esofagitis erosiva
-244,9023,2022-07-23 02:30:00,urgencias,K50.9 Enfermedad de Crohn
-245,9069,2023-01-19 13:15:00,urgencias,K26.9 Úlcera duodenal
-246,9078,2023-03-07 22:00:00,urgencias,J01.9 Sinusitis aguda bacteriana
-247,9154,2023-10-30 13:30:00,urgencias,I20.8 Angina de pecho estable crónica
-248,9162,2023-12-08 12:00:00,urgencias,S82.1 Fractura cerrada de meseta tibial derecho
-249,9329,2025-09-06 00:30:00,urgencias,R10.2 Dolor pélvico crónico en estudio
-250,9334,2025-09-27 14:00:00,urgencias,C73 Tumor maligno de glándula tiroides en seguimiento oncológico
-251,9363,2026-01-30 13:45:00,urgencias,C16.9 Tumor maligno de estómago en seguimiento oncológico
-252,9370,2026-02-17 18:00:00,urgencias,C73 Tumor maligno de glándula tiroides en seguimiento oncológico
-253,9403,2026-05-22 20:45:00,programado,M17.1 Gonartrosis primaria de rodilla izquierda
-254,9445,2026-09-28 08:30:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
-255,9745,2000-07-22 16:15:00,programado,A04.9 Infección intestinal bacteriana no especificada
-256,9761,2001-03-23 03:45:00,urgencias,R11 Síndrome emético (náusea y vómito incoercible)
-257,9771,2001-09-02 11:45:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
-258,9887,2006-06-14 06:30:00,urgencias,A09.0 Gastroenteritis y colitis infecciosa aguda
-259,9974,2009-05-01 11:30:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
-260,10004,2010-02-19 11:00:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
-261,10016,2010-06-05 12:30:00,programado,Z35.9 Control prenatal de embarazo de alto riesgo
-262,10082,2012-04-01 18:30:00,programado,M70.2 Bursitis del olécranon
-263,10117,2013-04-20 02:30:00,urgencias,J01.4 Pansinusitis aguda
-264,10138,2013-10-20 23:30:00,urgencias,O30.0 Embarazo gemelar
-265,10192,2015-06-24 10:00:00,urgencias,N43.3 Hidrocele testicular
-266,10206,2015-12-08 12:30:00,urgencias,K85.1 Pancreatitis aguda biliar
-267,10221,2016-05-19 02:30:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-268,10257,2017-05-05 05:15:00,urgencias,O21.1 Hiperémesis gravídica con desequilibrio electrolítico
-269,10270,2017-10-16 04:45:00,urgencias,K43.9 Hernia ventral postincisional
-270,10344,2019-12-26 11:15:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
-271,10410,2021-09-15 01:15:00,urgencias,C91.0 Leucemia linfoblástica aguda
-272,10425,2022-01-06 14:00:00,urgencias,G47.0 Trastorno del inicio y mantenimiento del sueño
-273,10435,2022-04-14 14:45:00,urgencias,R57.2 Choque séptico de foco abdominal
-274,10530,2024-10-17 03:30:00,urgencias,J45.0 Asma bronquial alérgica moderada persistente
-275,10621,2026-10-15 02:00:00,urgencias,J20.9 Bronquitis aguda
-276,10856,2013-03-29 10:30:00,urgencias,I27.0 Hipertensión arterial pulmonar
-277,10904,2017-11-26 06:45:00,urgencias,A90 Fiebre del dengue sin signos de alarma
-278,10946,2021-02-28 04:45:00,urgencias,A04.7 Enterocolitis debida a Clostridioides difficile
-279,10949,2021-03-27 08:00:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
-280,10993,2024-06-09 14:45:00,urgencias,A53.9 Sífilis no especificada
-281,11019,2026-03-04 19:00:00,urgencias,I87.2 Insuficiencia venosa crónica grado CEAP C3
-282,11098,2005-09-28 22:45:00,consulta_externa,M47.8 Espondilosis lumbar sin mielopatía
-283,11105,2007-03-23 15:00:00,consulta_externa,Z96.6 Seguimiento de paciente con prótesis articular de cadera o rodilla
-284,11121,2009-09-10 15:15:00,urgencias,E78.1 Hipertrigliceridemia pura
-285,11166,2015-03-05 17:00:00,programado,I21.2 Infarto agudo de miocardio de pared lateral
-286,11302,2024-07-12 06:00:00,urgencias,S52.1 Fractura cerrada de cabeza del radio derecho
-287,11335,2026-07-13 18:15:00,urgencias,K80.5 Coledocolitiasis sin colangitis
-288,11338,2026-09-28 00:00:00,urgencias,E05.0 Hipertiroidismo con bocio difuso (enfermedad de Graves)
-289,11392,2000-04-29 03:15:00,urgencias,J18.9 Neumonía adquirida en la comunidad (NAC) no especificada
-290,11453,2001-07-23 13:00:00,programado,M62.4 Contractura muscular paravertebral cervical
-291,11457,2001-08-03 03:45:00,urgencias,K58.0 Síndrome de intestino irritable con diarrea
-292,11506,2002-07-15 21:30:00,consulta_externa,J01.9 Sinusitis aguda bacteriana
-293,11520,2002-10-20 05:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito izquierdo
-294,11531,2002-12-13 07:00:00,urgencias,B05.9 Sarampión sin complicaciones
-295,11541,2003-02-03 05:30:00,urgencias,R10.2 Dolor pélvico crónico en estudio
-296,11562,2003-05-05 19:00:00,consulta_externa,I27.0 Hipertensión arterial pulmonar
-297,11597,2003-12-02 20:30:00,urgencias,I35.0 Estenosis valvular aórtica degenerativa
-298,11653,2004-10-18 00:15:00,urgencias,E05.9 Tirotoxicosis (hipertiroidismo) no especificada
-299,11710,2005-10-20 00:15:00,urgencias,S42.3 Fractura expuesta Gustilo I de diáfisis del húmero izquierdo
-300,11813,2007-02-17 00:30:00,urgencias,J11.1 Síndrome gripal (influenza clínica no confirmada)
-301,11894,2008-03-17 09:00:00,urgencias,G40.9 Crisis convulsiva de primera vez en estudio
-302,11963,2009-02-10 09:00:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
-303,11997,2009-09-26 11:45:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
-304,12024,2010-01-05 22:30:00,urgencias,R01.1 Soplo cardíaco funcional en estudio
-305,12025,2010-01-08 01:45:00,urgencias,A38 Escarlatina
-306,12054,2010-05-26 18:00:00,urgencias,A08.4 Infección intestinal viral no especificada
-307,12090,2010-12-16 13:15:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
-308,12105,2011-03-11 14:45:00,urgencias,J47 Bronquiectasias
-309,12111,2011-03-22 21:45:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral derecho
-310,12112,2011-03-23 13:00:00,consulta_externa,M54.4 Lumbago con ciática
-311,12135,2011-07-30 20:30:00,consulta_externa,L21.9 Dermatitis seborreica facial
-312,12149,2011-11-07 02:30:00,urgencias,I10 Hipertensión arterial estadio 2
-313,12188,2012-04-27 02:30:00,urgencias,O32.1 Presentación pélvica fetal en el tercer trimestre
-314,12224,2012-08-25 04:30:00,urgencias,J01.9 Sinusitis aguda bacteriana
-315,12235,2012-10-23 11:30:00,consulta_externa,R80 Proteinuria aislada en estudio
-316,12259,2013-02-15 22:15:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero derecho
-317,12315,2013-10-16 08:45:00,urgencias,E66.0 Obesidad grado III (obesidad mórbida)
-318,12316,2013-10-18 23:15:00,urgencias,S82.6 Fractura cerrada de maléolo externo del tobillo izquierdo
-319,12369,2014-08-14 13:45:00,urgencias,B05.9 Sarampión sin complicaciones
-320,12530,2016-04-03 17:15:00,urgencias,J03.9 Faringoamigdalitis aguda exudativa
-321,12605,2016-12-03 22:15:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
-322,12617,2017-01-29 16:00:00,urgencias,E03.2 Hipotiroidismo secundario a radioyodo o tiroidectomía
-323,12644,2017-05-11 19:15:00,consulta_externa,E11.5 Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica
-324,12658,2017-07-05 14:15:00,urgencias,K60.1 Fisura anal crónica
-325,12661,2017-07-11 07:30:00,urgencias,N28.1 Quiste renal simple
-326,12770,2018-10-20 22:00:00,urgencias,I48.9 Fibrilación y aleteo auricular crónica
-327,12775,2018-11-03 22:00:00,urgencias,I50.0 Insuficiencia cardíaca congestiva descompensada
-328,12895,2020-01-25 12:45:00,urgencias,I11.0 Enfermedad cardíaca hipertensiva con insuficiencia cardíaca
-329,12956,2020-07-29 12:30:00,urgencias,I21.0 Infarto agudo de miocardio transmural de pared anterior (IAMCEST)
-330,13039,2021-04-30 00:45:00,urgencias,B18.2 Hepatitis viral tipo C crónica
-331,13045,2021-05-15 18:45:00,urgencias,N20.0 Nefrolitiasis bilateral no obstructiva
-332,13046,2021-05-17 02:45:00,urgencias,J35.2 Hipertrofia de adenoides
-333,13076,2021-09-25 12:00:00,urgencias,R04.2 Hemoptisis en estudio neumológico
-334,13125,2022-03-07 03:15:00,urgencias,J35.0 Amigdalitis crónica hipertrófica
-335,13156,2022-06-04 05:15:00,urgencias,J45.0 Asma bronquial alérgica moderada persistente
-336,13272,2023-07-10 16:45:00,urgencias,J35.0 Amigdalitis crónica hipertrófica
-337,13273,2023-07-11 22:45:00,urgencias,R04.2 Hemoptisis en estudio neumológico
-338,13283,2023-08-25 13:00:00,programado,H81.2 Neuronitis vestibular aguda
-339,13307,2023-11-23 15:45:00,urgencias,F41.9 Crisis de ansiedad aguda
-340,13348,2024-03-30 14:15:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-341,13355,2024-04-18 08:30:00,urgencias,E66.0 Obesidad grado III (obesidad mórbida)
-342,13359,2024-04-23 00:30:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
-343,13365,2024-05-20 02:00:00,urgencias,N64.4 Mastalgia cíclica
-344,13416,2024-11-06 07:00:00,urgencias,N20.0 Litiasis renal (nefrolitiasis)
-345,13451,2025-02-22 01:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur derecho
-346,13533,2025-11-20 17:15:00,consulta_externa,M05.9 Artritis reumatoide seropositiva
-347,13618,2026-08-21 15:15:00,urgencias,E03.8 Hipotiroidismo subclínico
-348,13632,2026-10-20 07:15:00,urgencias,C22.0 Tumor maligno de hígado (carcinoma hepatocelular) en seguimiento oncológico
-349,13636,2026-10-31 12:45:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-350,13966,2000-10-19 18:30:00,urgencias,F17.2 Dependencia al tabaco (tabaquismo crónico)
-351,13995,2002-02-03 01:30:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
-352,14038,2004-05-07 00:30:00,urgencias,J01.1 Sinusitis frontal aguda
-353,14061,2005-04-12 02:00:00,urgencias,E05.1 Bocio uninodular tóxico
-354,14071,2005-10-19 02:00:00,urgencias,I80.0 Tromboflebitis superficial de miembro inferior
-355,14107,2007-06-14 23:15:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
-356,14176,2010-03-07 13:45:00,urgencias,I34.0 Insuficiencia valvular mitral
-357,14193,2010-06-18 09:00:00,urgencias,G51.0 Parálisis de Bell derecha
-358,14208,2010-12-14 23:45:00,urgencias,J32.9 Rinosinusitis crónica
-359,14254,2012-04-10 05:15:00,urgencias,R59.0 Adenomegalia cervical reactiva en estudio
-360,14264,2012-06-13 19:45:00,urgencias,E10.1 Diabetes mellitus tipo 1 con cetoacidosis
-361,14270,2012-09-19 18:30:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano derecho
-362,14292,2013-06-19 17:15:00,urgencias,R13 Disfagia progresiva en estudio
-363,14335,2014-10-13 22:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-364,14419,2017-01-23 17:00:00,urgencias,R63.4 Pérdida involuntaria de peso en estudio
-365,14541,2020-08-24 18:15:00,urgencias,C67.9 Tumor maligno de vejiga urinaria en seguimiento oncológico
-366,14548,2020-10-30 22:45:00,urgencias,R18 Síndrome ascítico en estudio
-367,14641,2023-04-26 21:00:00,urgencias,F10.2 Síndrome de dependencia al alcohol
-368,14648,2023-05-30 19:45:00,programado,J44.9 Enfermedad pulmonar obstructiva crónica (EPOC) estable
-369,14655,2023-07-13 08:45:00,urgencias,I21.1 Infarto agudo de miocardio transmural de pared inferior
-370,14675,2023-12-13 03:00:00,urgencias,E78.0 Hipercolesterolemia pura
-371,14724,2025-03-20 22:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-372,14936,2002-06-01 11:45:00,consulta_externa,I10 Hipertensión arterial esencial (primaria) en control
-373,14960,2004-02-19 20:30:00,urgencias,R18 Síndrome ascítico en estudio
-374,14970,2005-01-11 00:45:00,urgencias,N21.0 Litiasis vesical
-375,14978,2005-10-05 06:30:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero derecho
-376,14979,2005-10-27 15:45:00,traslado,Z76.0 Renovación de receta resurtible de padecimiento crónico controlado
-377,15009,2007-01-14 21:15:00,urgencias,K59.0 Estreñimiento funcional crónico
-378,15038,2009-02-08 19:45:00,urgencias,K29.0 Gastritis aguda hemorrágica
-379,15057,2010-03-04 08:45:00,urgencias,K80.2 Colelitiasis sintomática (cólico biliar)
-380,15064,2010-12-21 15:45:00,urgencias,G47.0 Trastorno del inicio y mantenimiento del sueño
-381,15103,2013-04-19 04:15:00,urgencias,F41.0 Trastorno de pánico (ansiedad paroxística episódica)
-382,15141,2014-12-09 10:15:00,urgencias,A06.4 Absceso hepático amebiano
-383,15159,2015-10-15 07:30:00,urgencias,I34.0 Insuficiencia valvular mitral
-384,15162,2015-12-26 18:30:00,urgencias,N20.1 Litiasis en tercio distal de uréter
-385,15172,2016-06-26 00:15:00,urgencias,N17.9 Lesión renal aguda (insuficiencia renal aguda)
-386,15205,2018-03-27 01:15:00,urgencias,M17.0 Gonartrosis primaria bilateral grado II
-387,15248,2020-04-15 18:45:00,urgencias,I10 Emergencia hipertensiva con daño a órgano blanco
-388,15256,2020-07-01 10:30:00,urgencias,J69.0 Neumonitis por aspiración
-389,15288,2021-08-30 11:45:00,urgencias,K56.5 Oclusión intestinal por adherencias (bridas)
-390,15340,2023-10-18 12:15:00,urgencias,J12.9 Neumonía viral adquirida en la comunidad
-391,15346,2023-12-05 02:45:00,urgencias,N28.1 Quiste renal simple
-392,15502,2000-05-14 20:00:00,consulta_externa,H18.6 Queratocono
-393,15549,2003-11-05 07:00:00,urgencias,E05.2 Bocio multinodular tóxico
-394,15590,2006-12-30 03:45:00,urgencias,J22 Infección aguda de vías respiratorias inferiores
-395,15611,2008-02-01 23:15:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
-396,15669,2011-07-06 09:15:00,urgencias,I20.8 Angina de pecho estable crónica
-397,15679,2012-03-25 00:45:00,urgencias,S82.2 Fractura cerrada de diáfisis de tibia y peroné derecho
-398,15706,2014-05-25 20:15:00,urgencias,O24.1 Diabetes mellitus tipo 2 preexistente en el embarazo
-399,15767,2018-03-18 11:30:00,urgencias,G04.9 Encefalitis viral aguda
-400,15855,2021-11-02 03:15:00,urgencias,J96.1 Insuficiencia respiratoria crónica
-401,15868,2022-07-18 12:45:00,urgencias,I10 Hipertensión arterial esencial (primaria) en control
-402,15930,2025-01-11 02:30:00,urgencias,I21.1 Infarto agudo de miocardio transmural de pared inferior
-403,15954,2025-11-24 04:45:00,urgencias,I69.3 Secuelas de infarto cerebral
-404,16047,2000-04-13 22:00:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
-405,16049,2000-06-06 08:15:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano izquierdo
-406,16051,2000-07-03 04:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
-407,16065,2001-01-29 14:00:00,consulta_externa,Z76.0 Renovación de receta resurtible de padecimiento crónico controlado
-408,16076,2001-05-02 15:00:00,urgencias,C34.9 Tumor maligno de bronquios y pulmón
-409,16087,2001-08-08 17:00:00,urgencias,B34.9 Infección viral no especificada
-410,16171,2004-04-26 06:30:00,urgencias,N21.0 Litiasis vesical
-411,16184,2004-09-03 19:45:00,urgencias,E11.8 Diabetes mellitus tipo 2 con control glucémico subóptimo
-412,16193,2005-01-07 05:45:00,urgencias,J03.9 Faringoamigdalitis aguda no especificada
-413,16196,2005-02-24 18:15:00,urgencias,I63.9 Infarto cerebral isquémico agudo (EVC isquémico)
-414,16205,2005-04-24 03:45:00,urgencias,Q40.0 Estenosis hipertrófica congénita del píloro
-415,16216,2005-08-18 18:15:00,programado,G40.9 Epilepsia controlada con monoterapia anticonvulsiva
-416,16259,2006-07-24 05:15:00,urgencias,K60.1 Fisura anal crónica
-417,16375,2008-12-07 05:15:00,urgencias,A27.9 Leptospirosis no especificada
-418,16407,2009-09-16 05:45:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano izquierdo
-419,16445,2010-10-24 18:15:00,urgencias,R10.3 Dolor en fosa ilíaca derecha (descartar apendicitis)
-420,16456,2011-02-03 03:15:00,urgencias,J90 Derrame pleural en estudio
-421,16472,2011-07-06 13:45:00,urgencias,R21 Exantema cutáneo febril en estudio
-422,16486,2011-11-30 02:45:00,urgencias,M17.0 Gonartrosis primaria bilateral grado II
-423,16492,2012-01-20 02:45:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
-424,16517,2012-07-12 02:00:00,urgencias,S42.2 Fractura cerrada de extremo proximal del húmero izquierdo
-425,16546,2013-02-27 18:30:00,urgencias,K74.6 Cirrosis hepática Child-Pugh B
-426,16560,2013-07-14 16:30:00,programado,E04.0 Bocio difuso no tóxico
-427,16569,2013-08-27 22:45:00,urgencias,E05.9 Tirotoxicosis (hipertiroidismo) no especificada
-428,16636,2015-06-08 20:00:00,urgencias,G82.2 Paraplejía secuela de lesión medular
-429,16654,2015-09-24 18:30:00,urgencias,E05.9 Tirotoxicosis (hipertiroidismo) no especificada
-430,16656,2015-10-07 12:45:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
-431,16750,2017-12-26 22:30:00,urgencias,S62.3 Fractura cerrada de quinto metacarpiano (fractura del boxeador) derecho
-432,16761,2018-03-13 09:15:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
-433,16808,2019-01-11 15:00:00,urgencias,G82.2 Paraplejía secuela de lesión medular
-434,16847,2019-11-15 19:00:00,urgencias,N41.1 Prostatitis crónica
-435,16857,2020-01-21 15:45:00,programado,I13.0 Enfermedad cardiorrenal hipertensiva
-436,16885,2020-07-29 09:15:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
-437,16926,2021-05-07 14:00:00,urgencias,F31.9 Trastorno afectivo bipolar no especificado
-438,16937,2021-08-17 11:30:00,urgencias,J35.0 Amigdalitis crónica hipertrófica
-439,16939,2021-08-25 23:45:00,urgencias,E11.0 Diabetes mellitus tipo 2 con estado hiperosmolar
-440,16950,2021-11-18 13:45:00,urgencias,N20.1 Litiasis ureteral (ureterolitiasis)
-441,16964,2022-02-24 18:45:00,urgencias,E11.1 Diabetes mellitus tipo 2 con cetoacidosis
-442,16968,2022-03-17 21:30:00,urgencias,I80.0 Tromboflebitis superficial de miembro inferior
-443,17001,2022-11-11 12:45:00,urgencias,S62.3 Fractura cerrada de quinto metacarpiano (fractura del boxeador) izquierdo
-444,17064,2024-01-13 04:45:00,urgencias,E10.2 Diabetes mellitus tipo 1 con nefropatía diabética
-445,17069,2024-02-16 09:15:00,urgencias,G43.0 Migraña sin aura (migraña común)
-446,17144,2025-03-10 00:30:00,urgencias,E78.1 Hipertrigliceridemia pura
-447,17151,2025-04-14 20:15:00,urgencias,J20.9 Bronquitis aguda
-448,17189,2025-10-29 04:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-449,17223,2026-04-07 21:30:00,urgencias,G40.0 Epilepsia focal benigna de la infancia
-450,17227,2026-04-16 22:30:00,urgencias,I83.9 Insuficiencia venosa periférica crónica sin úlcera
-451,17462,2003-05-20 11:45:00,urgencias,R10.3 Dolor en fosa ilíaca derecha (descartar apendicitis)
-452,17472,2003-12-31 03:30:00,urgencias,R53 Síndrome de fatiga crónica / astenia y adinamia en estudio
-453,17568,2009-02-22 13:45:00,urgencias,Q66.0 Pie equinovaro congénito
-454,17572,2009-04-19 16:30:00,urgencias,A04.4 Infección intestinal por Escherichia coli enteropatógena
-455,17608,2010-10-26 16:15:00,urgencias,K80.0 Colelitiasis con colecistitis aguda litiásica
-456,17634,2012-01-26 20:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
-457,17687,2014-03-18 03:45:00,urgencias,S82.8 Fractura cerrada de bimaleolar de tobillo derecho
-458,17702,2014-10-25 05:00:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero derecho
-459,17717,2015-07-06 13:00:00,urgencias,N43.3 Hidrocele testicular
-460,17765,2016-11-25 06:45:00,urgencias,K92.0 Hematemesis (sangrado de tubo digestivo alto)
-461,17795,2018-04-24 18:30:00,urgencias,S62.6 Fractura cerrada de falange proximal de dedo de la mano derecho
-462,17841,2020-02-12 10:15:00,urgencias,R10.1 Epigastralgia aguda en estudio
-463,17922,2022-08-13 03:00:00,urgencias,A92.5 Enfermedad por virus de Zika
-464,17945,2023-06-10 17:45:00,urgencias,J01.0 Sinusitis maxilar aguda
-465,17972,2024-04-15 20:00:00,urgencias,R16.0 Hepatomegalia en estudio
-466,17990,2024-12-28 01:00:00,urgencias,K35.8 Apendicitis aguda no perforada
-467,18001,2025-03-04 17:30:00,urgencias,E03.8 Hipotiroidismo subclínico
-468,18158,2001-07-17 20:30:00,urgencias,I44.2 Bloqueo auriculoventricular completo (tercer grado)
-469,18165,2001-11-23 23:45:00,urgencias,J03.9 Faringoamigdalitis aguda exudativa
-470,18195,2003-07-29 16:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
-471,18210,2004-03-13 19:45:00,traslado,J42 Bronquitis crónica simple
-472,18317,2009-01-02 17:00:00,urgencias,G44.4 Cefalea por abuso de analgésicos
-473,18354,2011-01-26 01:45:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
-474,18472,2015-03-09 11:15:00,programado,M10.0 Gota idiopática aguda (artritis gotosa)
-475,18506,2016-04-29 08:30:00,urgencias,K26.9 Úlcera duodenal
-476,18519,2016-08-27 09:30:00,urgencias,J02.0 Faringitis estreptocócica aguda
-477,18529,2016-12-28 22:00:00,urgencias,I49.3 Extrasístoles ventriculares frecuentes
-478,18559,2017-10-20 16:45:00,urgencias,J32.9 Rinosinusitis crónica
-479,18587,2018-08-09 20:30:00,urgencias,R10.4 Dolor abdominal inespecífico tipo cólico
-480,18647,2019-12-27 21:45:00,urgencias,S52.5 Fractura expuesta Gustilo I de extremo distal del radio (Colles) derecho
-481,18676,2020-09-29 14:00:00,urgencias,G40.2 Epilepsia focal con crisis parciales complejas
-482,18693,2021-02-24 01:45:00,urgencias,E03.8 Hipotiroidismo subclínico
-483,18705,2021-10-15 10:00:00,urgencias,E11.4 Diabetes mellitus tipo 2 con polineuropatía diabética
-484,18717,2022-03-10 20:00:00,urgencias,I63.9 Infarto cerebral isquémico agudo (EVC isquémico)
-485,18746,2022-10-01 04:15:00,urgencias,M16.1 Coxartrosis primaria (osteoartrosis de cadera) izquierda
-486,18788,2023-10-01 09:45:00,urgencias,S82.1 Fractura cerrada de meseta tibial izquierdo
-487,18872,2025-08-29 18:00:00,urgencias,J96.1 Insuficiencia respiratoria crónica
-488,18896,2026-04-14 03:00:00,urgencias,G40.0 Epilepsia focal benigna de la infancia
-489,19065,2002-05-24 05:30:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito izquierdo
-490,19142,2007-02-25 02:30:00,urgencias,I30.9 Pericarditis aguda
-491,19167,2008-03-30 05:45:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
-492,19169,2008-05-17 05:30:00,urgencias,J40 Bronquitis subaguda
-493,19341,2017-06-17 04:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
-494,19353,2017-12-11 16:00:00,urgencias,A18.2 Linfadenopatía periférica tuberculosa
-495,19502,2023-04-21 12:45:00,urgencias,J96.0 Insuficiencia respiratoria aguda hipoxémica
-496,19523,2024-01-03 17:30:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
-497,19563,2025-04-18 18:45:00,urgencias,J06.9 Infección aguda de vías respiratorias superiores (IVRS)
-498,19743,2007-09-03 20:45:00,urgencias,J43.9 Enfisema pulmonar
-499,19748,2008-03-31 23:15:00,urgencias,N45.9 Orquiepididimitis aguda
-500,19897,2026-09-12 20:30:00,urgencias,E78.1 Hipertrigliceridemia pura
-501,19957,2001-09-11 05:45:00,urgencias,R22.0 Aumento de volumen cervical en estudio
-502,19966,2002-03-21 19:00:00,programado,L55.0 Quemadura solar de primer grado
-503,19988,2003-08-09 00:00:00,urgencias,E66.0 Obesidad grado III (obesidad mórbida)
-504,19993,2003-11-26 08:15:00,urgencias,K85.1 Pancreatitis aguda biliar
-505,20074,2008-07-21 23:15:00,urgencias,R17 Síndrome ictérico en estudio
-506,20102,2009-11-25 07:30:00,urgencias,J22 Infección aguda de vías respiratorias inferiores
-507,20108,2010-02-06 21:15:00,urgencias,S82.5 Fractura cerrada de maléolo interno del tobillo izquierdo
-508,20140,2011-07-01 04:00:00,urgencias,A09.9 Diarrea y gastroenteritis de presunto origen infeccioso
-509,20205,2013-10-01 20:45:00,urgencias,E11.0 Diabetes mellitus tipo 2 con estado hiperosmolar
-510,20218,2014-07-05 11:45:00,urgencias,G00.9 Meningitis bacteriana aguda
-511,20339,2018-11-25 12:45:00,urgencias,N10 Pielonefritis aguda
-512,20348,2019-05-12 04:45:00,urgencias,S82.2 Fractura expuesta Gustilo I de diáfisis de tibia y peroné derecho
-513,20360,2019-09-14 17:15:00,urgencias,J40 Bronquitis subaguda
-514,20410,2020-11-19 15:45:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano izquierdo
-515,20426,2021-05-02 07:15:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral derecho
-516,20487,2023-01-27 16:30:00,urgencias,R63.4 Pérdida involuntaria de peso en estudio
-517,20562,2024-11-27 16:45:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
-518,20567,2024-12-19 10:45:00,urgencias,N18.1 Enfermedad renal crónica estadio 1
-519,20585,2025-05-17 03:45:00,urgencias,I95.1 Hipotensión ortostática
-520,20748,2000-11-06 23:15:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) izquierdo
-521,20761,2001-07-29 19:45:00,urgencias,B02.9 Herpes zóster sin complicaciones
-522,20827,2005-01-13 17:30:00,urgencias,B18.1 Hepatitis viral tipo B crónica
-523,21026,2012-07-13 13:15:00,urgencias,I30.9 Pericarditis aguda
-524,21082,2014-07-27 07:30:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-525,21108,2015-07-25 14:15:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
-526,21118,2015-10-07 08:45:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior derecho
-527,21150,2016-10-05 21:45:00,urgencias,J36 Absceso periamigdalino
-528,21153,2016-10-19 04:00:00,urgencias,K56.5 Oclusión intestinal por adherencias (bridas)
-529,21275,2020-07-12 20:15:00,urgencias,S82.1 Fractura cerrada de meseta tibial derecho
-530,21285,2021-02-06 02:00:00,urgencias,S82.8 Fractura cerrada de bimaleolar de tobillo izquierdo
-531,21328,2022-05-09 14:15:00,urgencias,R11 Síndrome emético (náusea y vómito incoercible)
-532,21329,2022-05-14 03:00:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
-533,21348,2022-09-27 11:15:00,programado,H11.3 Hemorragia subconjuntival
-534,21394,2023-10-04 09:00:00,urgencias,G35 Esclerosis múltiple
-535,21757,2003-08-16 13:15:00,urgencias,J06.9 Infección aguda de vías respiratorias superiores (IVRS)
-536,21824,2005-06-23 01:30:00,urgencias,J01.2 Sinusitis etmoidal aguda
-537,21907,2007-05-26 19:00:00,consulta_externa,S52.6 Fractura cerrada de extremo distal de radio y cúbito izquierdo
-538,21937,2008-01-12 03:45:00,urgencias,R06.0 Disnea de esfuerzo en estudio
-539,21963,2008-08-11 22:00:00,urgencias,R55 Síncope vasovagal en estudio
-540,22063,2010-09-13 23:30:00,urgencias,A59.0 Tricomoniasis urogenital
-541,22103,2011-06-11 21:30:00,urgencias,C64 Tumor maligno de riñón en seguimiento oncológico
-542,22132,2011-11-29 19:30:00,urgencias,K52.9 Colitis y gastroenteritis no infecciosa
-543,22148,2012-03-06 14:00:00,urgencias,G91.9 Hidrocefalia no especificada
-544,22198,2013-02-09 12:15:00,urgencias,B08.4 Estomatitis vesicular enteroviral con exantema (enfermedad mano-pie-boca)
-545,22202,2013-03-21 10:00:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur derecho
-546,22210,2013-06-12 19:15:00,urgencias,C16.9 Tumor maligno de estómago
-547,22212,2013-06-14 08:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
-548,22252,2014-01-19 16:30:00,consulta_externa,M25.5 Artralgia de rodilla
-549,22257,2014-02-20 23:00:00,urgencias,H91.2 Hipoacusia súbita idiopática
-550,22283,2014-07-22 07:45:00,urgencias,E78.1 Hipertrigliceridemia pura
-551,22295,2014-11-13 20:15:00,programado,B08.1 Molusco contagioso
-552,22325,2015-06-09 02:45:00,urgencias,J12.9 Neumonía viral adquirida en la comunidad
-553,22361,2016-02-02 12:45:00,urgencias,I10 Hipertensión sistólica aislada del adulto mayor
-554,22408,2017-02-08 15:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur derecho
-555,22417,2017-04-25 16:00:00,urgencias,R57.0 Choque cardiogénico agudo
-556,22427,2017-07-29 12:00:00,urgencias,J46 Estado asmático (crisis asmática grave)
-557,22433,2017-09-02 04:45:00,urgencias,K25.9 Úlcera gástrica crónica
-558,22451,2017-12-29 12:45:00,traslado,K25.9 Úlcera gástrica crónica
-559,22615,2020-06-27 16:00:00,urgencias,S82.8 Fractura cerrada de bimaleolar de tobillo izquierdo
-560,22627,2020-07-30 06:00:00,urgencias,K60.1 Fisura anal crónica
-561,22643,2020-09-28 15:45:00,traslado,I25.1 Cardiopatía isquémica crónica aterosclerótica
-562,22881,2024-02-24 00:00:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-563,22906,2024-06-17 03:15:00,urgencias,J05.0 Laringotraqueítis aguda obstructiva (crup)
-564,22984,2025-07-23 04:45:00,urgencias,K21.0 Enfermedad por reflujo gastroesofágico (ERGE) con esofagitis
-565,23024,2026-01-16 16:00:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
-566,23052,2026-05-22 12:15:00,urgencias,R73.0 Glucosa alterada en ayunas (prediabetes)
-567,23064,2026-07-31 18:30:00,urgencias,R57.0 Choque cardiogénico agudo
-568,23075,2026-09-19 10:00:00,urgencias,I48.0 Fibrilación auricular paroxística
-569,23079,2026-10-29 02:45:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano derecho
-570,23310,2002-10-16 15:00:00,urgencias,I10 Hipertensión arterial sistémica descontrolada
-571,23330,2003-06-02 15:00:00,urgencias,J04.0 Laringitis aguda
-572,23358,2004-06-21 15:45:00,urgencias,S42.0 Fractura cerrada de clavícula derecho
-573,23437,2007-05-21 05:15:00,urgencias,S82.6 Fractura cerrada de maléolo externo del tobillo derecho
-574,23460,2008-10-07 10:00:00,urgencias,M16.1 Coxartrosis primaria (osteoartrosis de cadera) izquierda
-575,23488,2009-09-18 20:30:00,urgencias,R04.0 Epistaxis anterior aguda
-576,23491,2009-10-04 23:15:00,urgencias,I48.9 Fibrilación y aleteo auricular crónica
-577,23515,2010-08-07 21:00:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-578,23576,2012-07-15 08:15:00,urgencias,J31.0 Rinitis crónica vasomotora
-579,23667,2015-07-23 20:45:00,urgencias,G40.9 Crisis convulsiva de primera vez en estudio
-580,23738,2017-09-03 17:30:00,urgencias,R11 Síndrome emético (náusea y vómito incoercible)
-581,23751,2018-02-11 18:30:00,urgencias,K81.0 Colecistitis aguda alitiásica
-582,23789,2019-02-08 14:00:00,urgencias,N20.0 Litiasis renal (nefrolitiasis)
-583,23808,2019-08-21 19:30:00,urgencias,N04.9 Síndrome nefrótico
-584,23983,2024-07-01 01:30:00,urgencias,N17.9 Lesión renal aguda (insuficiencia renal aguda)
-585,23993,2024-08-29 16:45:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-586,24016,2025-03-10 13:30:00,urgencias,C23 Tumor maligno de vesícula biliar en seguimiento oncológico
-587,24040,2025-10-23 23:15:00,urgencias,O60.1 Trabajo de parto pretérmino
-588,24057,2026-05-01 18:45:00,programado,E66.0 Obesidad grado III (obesidad mórbida)
-589,24195,2000-07-20 01:00:00,urgencias,F41.9 Crisis de ansiedad aguda
-590,24224,2001-09-12 06:45:00,urgencias,J93.1 Neumotórax espontáneo
-591,24225,2001-10-07 04:15:00,urgencias,A04.4 Infección intestinal por Escherichia coli enteropatógena
-592,24301,2004-12-15 19:45:00,urgencias,J06.0 Laringofaringitis aguda
-593,24343,2006-08-21 07:00:00,urgencias,G25.8 Síndrome de piernas inquietas
-594,24346,2006-10-27 22:00:00,urgencias,J03.9 Faringoamigdalitis aguda no especificada
-595,24405,2009-04-18 05:15:00,urgencias,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA III
-596,24422,2009-12-27 01:15:00,urgencias,R10.4 Dolor abdominal inespecífico tipo cólico
-597,24514,2013-03-04 14:00:00,urgencias,I25.1 Cardiopatía isquémica crónica aterosclerótica
-598,24718,2018-11-05 01:00:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
-599,24720,2018-11-24 16:30:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
-600,24724,2018-12-27 02:45:00,urgencias,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA II
-601,24734,2019-03-08 02:45:00,urgencias,I63.9 Infarto cerebral isquémico agudo (EVC isquémico)
-602,24738,2019-04-03 13:30:00,urgencias,I10 Emergencia hipertensiva con daño a órgano blanco
-603,24740,2019-04-06 19:30:00,urgencias,O23.5 Cervicovaginitis infecciosa en el embarazo
-604,24741,2019-04-26 04:15:00,urgencias,K60.0 Fisura anal aguda
-605,24888,2023-02-26 21:00:00,traslado,I69.3 Secuelas de infarto cerebral
-606,24955,2024-08-11 20:15:00,urgencias,I10 Hipertensión sistólica aislada del adulto mayor
-607,24979,2025-03-03 10:00:00,urgencias,F15.1 Consumo perjudicial de estimulantes
-608,25008,2025-09-02 16:45:00,consulta_externa,J96.0 Insuficiencia respiratoria aguda hipoxémica
-609,25223,2005-08-03 13:30:00,urgencias,J01.4 Pansinusitis aguda
-610,25241,2007-05-18 08:00:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
-611,25326,2014-02-21 16:30:00,urgencias,G70.0 Miastenia gravis
-612,25336,2015-06-13 10:30:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito derecho
-613,25361,2017-06-28 11:00:00,urgencias,N13.2 Hidronefrosis con obstrucción por cálculo renal/ureteral
-614,25379,2019-04-05 20:15:00,consulta_externa,E10.2 Diabetes mellitus tipo 1 con nefropatía diabética
-615,25413,2021-02-07 23:15:00,urgencias,I10 Hipertensión arterial estadio 2
-616,25414,2021-04-20 11:00:00,urgencias,N35.9 Estenosis uretral
-617,25485,2025-07-21 22:15:00,urgencias,R13 Disfagia progresiva en estudio
-618,25604,2000-10-06 06:00:00,urgencias,A03.9 Shigelosis no especificada
-619,25616,2000-12-18 14:45:00,urgencias,J46 Estado asmático (crisis asmática grave)
-620,25666,2001-09-20 11:30:00,urgencias,K85.1 Pancreatitis aguda biliar
-621,25690,2002-03-01 14:30:00,consulta_externa,J30.4 Rinitis alérgica perenne
-622,25792,2003-11-25 03:00:00,urgencias,A06.4 Absceso hepático amebiano
-623,25811,2004-04-12 16:30:00,urgencias,N35.9 Estenosis uretral
-624,25835,2004-10-07 04:30:00,urgencias,K76.0 Enfermedad por hígado graso no alcohólico (esteatosis hepática)
-625,25873,2005-07-29 05:15:00,urgencias,J18.9 Neumonía adquirida en la comunidad (NAC) no especificada
-626,25943,2006-10-19 12:15:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
-627,25957,2007-01-09 12:30:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
-628,25977,2007-05-05 15:00:00,urgencias,G57.1 Meralgia parestésica (nervio femorocutáneo lateral)
-629,25978,2007-05-10 08:30:00,urgencias,G04.9 Encefalitis viral aguda
-630,26033,2008-02-03 03:00:00,urgencias,R52.2 Dolor crónico neuropático en clínica del dolor
-631,26059,2008-06-21 17:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
-632,26064,2008-07-07 03:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
-633,26105,2009-01-07 12:30:00,urgencias,R50.9 Síndrome febril agudo en estudio (fiebre de origen desconocido)
-634,26114,2009-02-08 09:45:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral derecho
-635,26142,2009-09-04 19:45:00,urgencias,G44.4 Cefalea por abuso de analgésicos
-636,26221,2010-09-21 15:00:00,urgencias,F32.0 Episodio depresivo leve
-637,26251,2010-12-19 17:45:00,urgencias,S82.1 Fractura cerrada de meseta tibial derecho
-638,26259,2011-01-26 05:15:00,urgencias,I83.0 Venas varicosas de extremidades inferiores con úlcera venosa
-639,26262,2011-01-31 15:00:00,urgencias,R04.2 Hemoptisis en estudio neumológico
-640,26263,2011-02-04 18:15:00,urgencias,K56.5 Oclusión intestinal por adherencias (bridas)
-641,26282,2011-05-04 16:45:00,urgencias,A59.0 Tricomoniasis urogenital
-642,26296,2011-07-17 16:15:00,urgencias,S42.3 Fractura cerrada de diáfisis del húmero izquierdo
-643,26318,2011-09-26 06:15:00,urgencias,I34.0 Insuficiencia valvular mitral
-644,26321,2011-10-13 13:30:00,urgencias,N83.0 Quiste folicular de ovario
-645,26367,2012-06-27 22:30:00,urgencias,B34.2 Infección por coronavirus (COVID-19) de sitio no especificado
-646,26377,2012-08-14 21:30:00,urgencias,B02.9 Herpes zóster sin complicaciones
-647,26410,2013-01-13 14:15:00,urgencias,J46 Estado asmático (crisis asmática grave)
-648,26418,2013-02-09 03:15:00,urgencias,L01.0 Impétigo contagioso
-649,26422,2013-02-12 20:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
-650,26511,2014-03-22 09:45:00,urgencias,A56.0 Infección del tracto genitourinario inferior por Chlamydia
-651,26527,2014-05-18 15:00:00,urgencias,J45.9 Asma bronquial en control
-652,26530,2014-05-22 20:00:00,urgencias,R06.0 Disnea de esfuerzo en estudio
-653,26561,2014-10-01 00:45:00,urgencias,S82.1 Fractura cerrada de meseta tibial izquierdo
-654,26637,2015-08-21 13:15:00,urgencias,K58.0 Síndrome de intestino irritable con diarrea
-655,26638,2015-08-27 18:45:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano izquierdo
-656,26677,2015-12-29 02:15:00,urgencias,B26.9 Parotiditis infecciosa sin complicaciones
-657,26708,2016-06-04 03:00:00,urgencias,E78.5 Dislipidemia no especificada
-658,26738,2016-09-24 03:45:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
-659,26779,2017-03-06 18:15:00,urgencias,K51.9 Colitis ulcerosa crónica inespecífica (CUCI)
-660,26837,2017-09-14 16:45:00,urgencias,K29.7 Gastritis aguda no especificada
-661,26849,2017-11-05 22:00:00,urgencias,J46 Estado asmático (crisis asmática grave)
-662,26866,2017-12-22 17:00:00,urgencias,L24.9 Dermatitis irritativa de contacto
-663,26886,2018-03-26 15:15:00,urgencias,C85.9 Linfoma no Hodgkin no especificado
-664,26924,2018-06-26 15:00:00,urgencias,N18.2 Enfermedad renal crónica estadio 2
-665,26945,2018-09-14 23:45:00,urgencias,J03.9 Faringoamigdalitis aguda exudativa
-666,27024,2019-07-22 02:15:00,urgencias,J01.4 Pansinusitis aguda
-667,27025,2019-07-29 07:30:00,urgencias,R18 Síndrome ascítico en estudio
-668,27176,2021-03-09 23:15:00,urgencias,G51.0 Parálisis de Bell izquierda
-669,27195,2021-05-07 07:00:00,urgencias,I44.2 Bloqueo auriculoventricular completo (tercer grado)
-670,27196,2021-05-10 14:30:00,urgencias,G57.0 Lesión del nervio ciático
-671,27244,2021-12-11 08:00:00,urgencias,E22.1 Hiperprolactinemia
-672,27255,2022-01-12 05:15:00,urgencias,N43.3 Hidrocele testicular
-673,27273,2022-04-07 04:45:00,urgencias,E66.0 Obesidad grado III (obesidad mórbida)
-674,27276,2022-04-12 02:30:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
-675,27284,2022-05-09 09:15:00,urgencias,R16.0 Hepatomegalia en estudio
-676,27294,2022-06-01 11:30:00,urgencias,C34.9 Tumor maligno de bronquios y pulmón
-677,27317,2022-09-26 09:45:00,urgencias,J84.1 Fibrosis pulmonar intersticial idiopática
-678,27376,2023-03-29 04:45:00,urgencias,J69.0 Neumonitis por aspiración
-679,27380,2023-04-07 20:00:00,programado,I80.0 Tromboflebitis superficial de miembro inferior
-680,27443,2023-10-06 00:45:00,urgencias,E78.0 Hipercolesterolemia pura
-681,27546,2024-06-02 22:30:00,urgencias,F32.1 Episodio depresivo moderado
-682,27746,2025-11-28 14:00:00,urgencias,O92.7 Congestión mamaria en el puerperio
-683,27787,2026-04-28 01:00:00,urgencias,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA II
-684,27821,2026-08-06 21:45:00,urgencias,G44.4 Cefalea por abuso de analgésicos
-685,27850,2026-11-29 06:15:00,urgencias,J30.1 Rinitis alérgica estacional
-686,28166,2000-03-25 07:45:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral derecho
-687,28170,2000-05-09 16:45:00,urgencias,R73.0 Glucosa alterada en ayunas (prediabetes)
-688,28188,2001-09-09 02:30:00,urgencias,K43.9 Hernia ventral postincisional
-689,28235,2004-06-25 11:45:00,urgencias,S52.5 Fractura cerrada de extremo distal del radio (Colles) izquierdo
-690,28244,2004-12-12 16:30:00,programado,H01.0 Blefaritis crónica
-691,28307,2008-07-24 20:00:00,programado,E66.0 Obesidad grado I debida a exceso de calorías
-692,28380,2012-01-06 05:45:00,urgencias,N41.0 Prostatitis aguda bacteriana
-693,28453,2014-12-11 11:45:00,urgencias,I87.2 Insuficiencia venosa crónica grado CEAP C3
-694,28470,2015-09-14 03:15:00,urgencias,N81.1 Cistocele (prolapso genital femenino)
-695,28488,2016-05-16 12:15:00,programado,E11.9 Diabetes mellitus tipo 2 sin complicaciones (en control)
-696,28507,2017-01-11 00:15:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano derecho
-697,28585,2019-06-27 18:15:00,consulta_externa,H15.1 Epiescleritis aguda
-698,28684,2022-11-12 14:45:00,consulta_externa,E78.0 Hipercolesterolemia pura
-699,28688,2022-12-12 09:45:00,urgencias,C15.9 Tumor maligno de esófago
-700,28755,2024-12-17 14:30:00,urgencias,G61.0 Síndrome de Guillain-Barré
-701,28774,2025-10-09 13:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio derecho
-702,28947,2002-04-19 21:45:00,urgencias,O72.1 Hemorragia postparto por atonía uterina
-703,29086,2008-04-14 11:15:00,urgencias,A53.9 Sífilis no especificada
-704,29091,2008-06-11 10:45:00,urgencias,E87.5 Hiperpotasemia (hiperkalemia)
-705,29262,2014-01-11 00:00:00,urgencias,S52.5 Fractura cerrada de extremo distal del radio (Colles) izquierdo
-706,29309,2015-07-14 02:15:00,urgencias,S82.1 Fractura cerrada de meseta tibial izquierdo
-707,29387,2017-10-28 00:15:00,urgencias,B15.9 Hepatitis aguda tipo A sin coma hepático
-708,29396,2017-12-22 18:15:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
-709,29415,2018-06-26 15:15:00,urgencias,L84 Callosidades e hiperqueratosis plantar
-710,29443,2019-04-08 12:00:00,urgencias,R13 Disfagia progresiva en estudio
-711,29455,2019-08-11 05:45:00,urgencias,K43.9 Hernia ventral postincisional
-712,29465,2019-10-18 16:30:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
-713,29487,2020-08-24 11:15:00,urgencias,E86 Deshidratación severa con desequilibrio hidroelectrolítico
-714,29500,2021-01-29 16:15:00,urgencias,K80.2 Colelitiasis sintomática (cólico biliar)
-715,29517,2021-07-23 22:00:00,urgencias,M16.1 Coxartrosis primaria (osteoartrosis de cadera) izquierda
-716,29521,2021-10-10 15:00:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero izquierdo
-717,29545,2022-08-23 06:15:00,urgencias,I21.4 Infarto agudo de miocardio sin elevación del ST (IAMSEST)
-718,29565,2023-04-10 10:30:00,urgencias,S52.5 Fractura expuesta Gustilo I de extremo distal del radio (Colles) derecho
-719,29662,2025-09-27 03:15:00,urgencias,N39.0 Infección de vías urinarias recurrente
-720,29664,2025-10-13 07:30:00,urgencias,E10.4 Diabetes mellitus tipo 1 con neuropatía diabética
-721,29670,2025-11-24 21:15:00,urgencias,R11 Síndrome emético (náusea y vómito incoercible)
-722,29696,2026-06-25 02:15:00,urgencias,I48.0 Fibrilación auricular paroxística
-723,29706,2026-09-26 11:45:00,consulta_externa,M16.1 Coxartrosis primaria (osteoartrosis de cadera) izquierda
+2,145,2010-09-14 16:30:00,urgencias,I21.0 Infarto agudo de miocardio transmural de pared anterior (IAMCEST)
+3,179,2013-09-06 04:15:00,urgencias,R60.0 Edema de miembros inferiores en estudio
+4,186,2014-04-28 22:30:00,urgencias,K61.0 Absceso perianal
+5,189,2014-10-06 03:15:00,urgencias,J45.0 Asma bronquial alérgica moderada persistente
+6,190,2014-10-22 10:00:00,urgencias,F34.1 Distimia (trastorno depresivo persistente)
+7,215,2016-05-30 00:45:00,urgencias,R17 Síndrome ictérico en estudio
+8,421,2000-12-07 17:00:00,urgencias,K56.5 Oclusión intestinal por adherencias (bridas)
+9,447,2002-08-08 06:30:00,urgencias,I10 Emergencia hipertensiva con daño a órgano blanco
+10,503,2006-03-27 04:30:00,urgencias,J96.1 Insuficiencia respiratoria crónica
+11,574,2010-04-13 13:30:00,urgencias,E11.5 Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica
+12,598,2011-06-03 06:15:00,urgencias,N10 Pielonefritis aguda
+13,609,2011-11-04 08:30:00,urgencias,A54.0 Infección gonocócica del tracto genitourinario inferior
+14,663,2014-11-14 08:00:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
+15,671,2015-02-10 17:45:00,consulta_externa,M06.9 Artritis reumatoide en control
+16,693,2016-01-18 11:00:00,urgencias,J01.2 Sinusitis etmoidal aguda
+17,777,2020-05-20 10:00:00,urgencias,N47 Fimosis y prepucio redundante
+18,778,2020-05-28 00:15:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
+19,780,2020-07-11 08:15:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
+20,810,2021-07-19 11:30:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
+21,863,2023-06-05 05:30:00,urgencias,J44.1 EPOC con exacerbación aguda
+22,905,2024-11-27 00:15:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
+23,928,2025-12-02 05:30:00,urgencias,J03.9 Faringoamigdalitis aguda no especificada
+24,1045,2000-02-21 12:15:00,urgencias,R10.1 Epigastralgia aguda en estudio
+25,1080,2003-02-19 06:00:00,urgencias,E78.1 Hipertrigliceridemia pura
+26,1098,2004-05-08 22:00:00,traslado,E66.0 Obesidad grado II debida a exceso de calorías
+27,1108,2005-01-23 06:30:00,urgencias,J69.0 Neumonitis por aspiración
+28,1182,2010-05-13 23:00:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral derecho
+29,1199,2011-03-16 15:00:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
+30,1200,2011-04-02 12:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
+31,1201,2011-04-07 23:30:00,urgencias,S62.3 Fractura cerrada de quinto metacarpiano (fractura del boxeador) izquierdo
+32,1216,2011-08-29 12:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
+33,1224,2012-03-21 19:45:00,urgencias,I10 Hipertensión arterial estadio 1 de reciente diagnóstico
+34,1311,2016-01-10 11:00:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
+35,1372,2019-02-02 13:30:00,consulta_externa,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA II
+36,1416,2021-08-05 00:15:00,urgencias,I11.9 Enfermedad cardíaca hipertensiva sin insuficiencia cardíaca
+37,1435,2022-02-19 13:15:00,urgencias,J96.1 Insuficiencia respiratoria crónica
+38,1442,2022-09-22 03:15:00,urgencias,S82.5 Fractura cerrada de maléolo interno del tobillo izquierdo
+39,1692,2014-01-30 05:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
+40,1772,2024-10-16 12:00:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
+41,1898,2005-06-17 22:00:00,urgencias,A92.5 Enfermedad por virus de Zika
+42,1912,2006-03-19 15:30:00,traslado,G43.0 Migraña sin aura (migraña común)
+43,1953,2008-07-25 18:00:00,consulta_externa,E66.0 Obesidad grado I debida a exceso de calorías
+44,1957,2008-08-24 01:30:00,urgencias,K80.2 Colelitiasis sintomática (cólico biliar)
+45,1982,2009-06-09 15:45:00,urgencias,J02.0 Faringitis estreptocócica aguda
+46,2078,2013-11-11 07:00:00,urgencias,K83.0 Colangitis aguda
+47,2081,2013-11-28 16:00:00,urgencias,B27.9 Mononucleosis infecciosa no especificada
+48,2093,2014-05-09 07:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
+49,2141,2016-02-29 20:45:00,urgencias,K12.0 Estomatitis aftosa recurrente
+50,2212,2018-03-17 13:15:00,urgencias,I10 Crisis hipertensiva (urgencia hipertensiva)
+51,2258,2019-05-28 16:15:00,urgencias,J18.0 Bronconeumonía aguda
+52,2293,2020-05-09 17:45:00,programado,M51.1 Hernia de disco lumbar L5-S1 con radiculopatía
+53,2303,2020-07-31 00:15:00,urgencias,F32.2 Episodio depresivo grave sin síntomas psicóticos
+54,2324,2021-01-14 13:15:00,urgencias,K62.5 Hemorragia de tubo digestivo bajo
+55,2325,2021-03-06 02:45:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
+56,2339,2021-08-03 17:00:00,urgencias,O14.0 Preeclampsia sin datos de severidad
+57,2399,2023-02-07 20:30:00,urgencias,C15.9 Tumor maligno de esófago en seguimiento oncológico
+58,2419,2023-09-29 06:45:00,urgencias,J45.0 Asma bronquial alérgica moderada persistente
+59,2498,2026-02-09 07:30:00,urgencias,A09.0 Gastroenteritis y colitis infecciosa aguda
+60,2503,2026-04-05 23:30:00,urgencias,I83.9 Insuficiencia venosa periférica crónica sin úlcera
+61,2618,2000-03-04 05:00:00,urgencias,I12.0 Enfermedad renal hipertensiva con insuficiencia renal crónica
+62,2824,2007-06-08 20:15:00,programado,M10.9 Gota crónica tofácea
+63,2879,2009-01-28 12:30:00,urgencias,B18.1 Hepatitis viral tipo B crónica
+64,2886,2009-04-22 15:00:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
+65,2907,2010-03-02 18:15:00,urgencias,G40.1 Epilepsia focal con crisis parciales simples
+66,2921,2010-09-14 05:45:00,urgencias,R57.2 Choque séptico de foco abdominal
+67,2927,2010-11-15 22:45:00,urgencias,G40.3 Epilepsia idiopática generalizada (crisis tónico-clónicas)
+68,2966,2012-02-07 13:45:00,programado,I10 Hipertensión arterial sistémica descontrolada
+69,3019,2013-07-10 00:00:00,urgencias,I10 Hipertensión arterial estadio 1 de reciente diagnóstico
+70,3045,2014-02-15 17:15:00,programado,J69.0 Neumonitis por aspiración
+71,3051,2014-05-24 13:45:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
+72,3053,2014-06-20 18:00:00,traslado,J03.9 Faringoamigdalitis aguda no especificada
+73,3086,2015-05-27 02:15:00,urgencias,J02.8 Faringitis aguda bacteriana no estreptocócica
+74,3113,2015-12-27 08:00:00,urgencias,J30.4 Rinitis alérgica perenne
+75,3128,2016-04-18 12:00:00,urgencias,J11.1 Síndrome gripal (influenza clínica no confirmada)
+76,3188,2017-09-28 23:30:00,urgencias,J12.9 Neumonía viral adquirida en la comunidad
+77,3247,2019-03-08 01:30:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
+78,3260,2019-07-04 20:30:00,consulta_externa,E66.0 Obesidad grado I debida a exceso de calorías
+79,3309,2020-10-20 22:45:00,urgencias,F41.2 Trastorno mixto de ansiedad y depresión
+80,3331,2021-03-09 13:00:00,urgencias,C44.9 Tumor maligno de piel (carcinoma basocelular/epidermoide) en seguimiento oncológico
+81,3341,2021-05-14 20:45:00,urgencias,E11.7 Diabetes mellitus tipo 2 con complicaciones múltiples
+82,3502,2024-10-05 06:00:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+83,3780,2001-08-11 00:45:00,urgencias,A09.0 Gastroenteritis y colitis infecciosa aguda
+84,3791,2002-02-16 18:45:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral izquierdo
+85,3879,2004-12-03 18:15:00,urgencias,K57.2 Diverticulitis aguda del colon
+86,3890,2005-03-21 22:30:00,urgencias,R17 Síndrome ictérico en estudio
+87,3930,2006-09-01 20:00:00,urgencias,I25.1 Cardiopatía isquémica crónica aterosclerótica
+88,3980,2007-08-15 11:30:00,traslado,K60.0 Fisura anal aguda
+89,4012,2008-03-19 01:00:00,urgencias,R11 Síndrome emético (náusea y vómito incoercible)
+90,4117,2010-08-29 18:30:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
+91,4122,2010-10-06 22:30:00,urgencias,I10 Hipertensión sistólica aislada del adulto mayor
+92,4144,2011-04-12 07:00:00,urgencias,J18.0 Bronconeumonía aguda
+93,4149,2011-05-29 04:15:00,urgencias,A41.9 Sepsis no especificada
+94,4286,2014-07-17 17:45:00,urgencias,K12.0 Estomatitis aftosa recurrente
+95,4293,2014-09-27 03:00:00,urgencias,N20.1 Litiasis en tercio distal de uréter
+96,4331,2015-07-28 03:45:00,urgencias,J02.0 Faringitis estreptocócica aguda
+97,4342,2015-10-18 11:30:00,urgencias,A06.0 Disentería amebiana aguda
+98,4366,2016-05-22 19:45:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
+99,4375,2016-07-17 08:15:00,urgencias,S82.8 Fractura expuesta Gustilo I de bimaleolar de tobillo izquierdo
+100,4416,2017-05-22 14:30:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
+101,4418,2017-07-03 13:30:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral izquierdo
+102,4499,2019-02-09 15:45:00,urgencias,J02.8 Faringitis aguda bacteriana no estreptocócica
+103,4595,2020-11-11 23:30:00,urgencias,N18.5 Enfermedad renal crónica estadio 5 en diálisis peritoneal
+104,4627,2021-06-28 18:00:00,urgencias,N39.0 Infección de vías urinarias bajas (IVU) de sitio no especificado
+105,4659,2022-01-24 20:15:00,urgencias,E11.7 Diabetes mellitus tipo 2 con complicaciones múltiples
+106,4670,2022-04-19 11:30:00,urgencias,K83.0 Colangitis aguda
+107,4685,2022-08-17 14:30:00,urgencias,K50.9 Enfermedad de Crohn
+108,4707,2023-02-25 16:45:00,urgencias,F32.1 Depresión moderada en seguimiento farmacológico
+109,4848,2025-09-24 11:30:00,urgencias,E03.8 Hipotiroidismo subclínico
+110,4851,2025-10-23 17:45:00,urgencias,I84.2 Hemorroides internas grado III
+111,4917,2026-11-22 10:45:00,urgencias,E03.2 Hipotiroidismo secundario a radioyodo o tiroidectomía
+112,5104,2000-03-31 13:30:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral izquierdo
+113,5123,2001-01-05 15:15:00,consulta_externa,J03.0 Amigdalitis estreptocócica aguda
+114,5128,2001-03-30 10:45:00,urgencias,A49.9 Infección bacteriana de sitio no especificado
+115,5144,2001-10-23 07:15:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
+116,5155,2002-04-16 10:15:00,urgencias,N04.9 Síndrome nefrótico
+117,5190,2003-06-19 08:00:00,urgencias,N17.9 Lesión renal aguda (insuficiencia renal aguda)
+118,5192,2003-06-26 07:45:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
+119,5205,2003-11-04 22:15:00,urgencias,J01.1 Sinusitis frontal aguda
+120,5271,2006-03-07 01:00:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
+121,5313,2007-08-30 19:15:00,traslado,S72.3 Fractura cerrada de diáfisis femoral izquierdo
+122,5343,2008-06-04 23:00:00,urgencias,A02.0 Enteritis debida a Salmonella
+123,5393,2009-11-29 07:30:00,urgencias,E11.5 Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica
+124,5409,2010-05-31 01:45:00,urgencias,K20 Esofagitis erosiva
+125,5538,2013-12-17 00:15:00,urgencias,M06.9 Artritis reumatoide en control
+126,5550,2014-03-13 22:00:00,programado,C34.9 Tumor maligno de bronquios y pulmón
+127,5580,2014-10-16 15:15:00,programado,M15.0 Osteoartrosis primaria generalizada
+128,5651,2016-09-17 13:00:00,programado,R74.0 Hipertransaminasemia asintomática en estudio
+129,5682,2017-05-31 19:45:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
+130,5718,2018-01-21 06:00:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
+131,5795,2020-04-16 13:45:00,urgencias,R63.4 Pérdida involuntaria de peso en estudio
+132,5851,2021-04-30 17:45:00,urgencias,G54.2 Radiculopatía cervical traumática
+133,5915,2022-07-29 20:00:00,urgencias,R73.0 Glucosa alterada en ayunas (prediabetes)
+134,5946,2023-05-22 14:30:00,urgencias,I20.1 Angina vasoespástica (de Prinzmetal)
+135,5963,2023-09-04 23:00:00,urgencias,J90 Derrame pleural en estudio
+136,6080,2026-02-20 09:30:00,urgencias,I10 Hipertensión arterial estadio 1 de reciente diagnóstico
+137,6267,2003-02-27 01:45:00,urgencias,N17.0 Lesión renal aguda prerrenal por deshidratación
+138,6285,2005-05-04 09:45:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
+139,6311,2008-09-26 20:00:00,urgencias,E78.0 Hipercolesterolemia pura
+140,6409,2017-06-25 06:45:00,urgencias,R16.0 Hepatomegalia en estudio
+141,6502,2024-12-31 13:45:00,consulta_externa,E03.1 Hipotiroidismo congénito en seguimiento
+142,6591,2001-11-04 17:00:00,programado,S42.0 Fractura cerrada de clavícula izquierdo
+143,6601,2002-07-30 08:30:00,urgencias,J22 Infección aguda de vías respiratorias inferiores
+144,6618,2003-09-02 03:45:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) izquierdo
+145,6623,2003-10-22 02:00:00,urgencias,K44.9 Hernia hiatal por deslizamiento
+146,6654,2005-10-27 01:15:00,urgencias,J43.9 Enfisema pulmonar
+147,6662,2006-03-01 10:00:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
+148,6725,2009-04-30 21:30:00,urgencias,N13.3 Hidronefrosis unilateral en estudio
+149,6754,2010-08-26 21:45:00,urgencias,G62.1 Polineuropatía alcohólica
+150,6825,2013-08-18 16:00:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+151,6889,2016-03-23 10:30:00,urgencias,C25.9 Tumor maligno de páncreas en seguimiento oncológico
+152,6892,2016-04-25 04:30:00,urgencias,K42.9 Hernia umbilical sin obstrucción ni gangrena
+153,6916,2017-03-23 23:00:00,urgencias,A06.0 Disentería amebiana aguda
+154,6928,2017-11-01 20:45:00,programado,N39.0 Infección de vías urinarias bajas (IVU) de sitio no especificado
+155,6984,2020-01-12 07:15:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
+156,6988,2020-03-22 15:00:00,urgencias,K74.6 Cirrosis hepática Child-Pugh C con ascitis
+157,7031,2021-10-19 16:15:00,urgencias,B18.1 Hepatitis viral tipo B crónica
+158,7055,2022-12-08 04:45:00,urgencias,S62.3 Fractura cerrada de quinto metacarpiano (fractura del boxeador) izquierdo
+159,7089,2023-11-26 05:45:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior izquierdo
+160,7158,2026-01-24 00:00:00,urgencias,J96.1 Insuficiencia respiratoria crónica
+161,7171,2026-07-18 14:00:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
+162,7302,2000-07-19 15:00:00,urgencias,L03.3 Celulitis de pared abdominal
+163,7341,2001-04-25 04:30:00,urgencias,I83.0 Venas varicosas de extremidades inferiores con úlcera venosa
+164,7343,2001-05-01 16:30:00,urgencias,H90.3 Hipoacusia neurosensorial bilateral moderada
+165,7357,2001-06-13 19:45:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito derecho
+166,7364,2001-06-29 08:00:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
+167,7384,2001-08-31 21:45:00,urgencias,G40.9 Epilepsia no especificada en control
+168,7414,2002-03-06 18:00:00,urgencias,A92.0 Enfermedad por virus Chikungunya
+169,7441,2002-08-20 05:30:00,urgencias,A07.1 Giardiasis intestinal
+170,7483,2003-04-07 22:00:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
+171,7495,2003-06-11 13:45:00,urgencias,A91 Dengue con signos de alarma / dengue grave
+172,7572,2004-09-11 20:00:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
+173,7584,2004-11-17 05:45:00,urgencias,G40.2 Epilepsia focal con crisis parciales complejas
+174,7587,2004-11-29 11:15:00,traslado,L89.2 Úlcera por presión grado II en región sacra
+175,7626,2005-07-03 14:45:00,urgencias,G51.0 Parálisis facial periférica (parálisis de Bell)
+176,7643,2005-10-02 05:00:00,urgencias,G61.0 Síndrome de Guillain-Barré
+177,7657,2005-12-03 12:00:00,urgencias,I84.5 Hemorroides externas trombosadas
+178,7674,2006-03-14 23:30:00,urgencias,R17 Síndrome ictérico en estudio
+179,7691,2006-05-13 22:45:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
+180,7757,2007-05-01 13:00:00,urgencias,S52.0 Fractura cerrada de extremo proximal del cúbito (olécranon) izquierdo
+181,7767,2007-06-03 09:30:00,urgencias,E11.5 Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica
+182,7770,2007-07-09 10:30:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
+183,7781,2007-08-22 03:15:00,urgencias,R57.2 Choque séptico de foco urinario
+184,7826,2008-04-17 04:00:00,urgencias,E11.2 Diabetes mellitus tipo 2 con nefropatía diabética
+185,7880,2008-12-27 23:30:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
+186,7924,2009-08-14 10:30:00,urgencias,F32.0 Episodio depresivo leve
+187,7931,2009-10-08 16:00:00,urgencias,E16.2 Hipoglucemia no especificada
+188,7965,2010-03-18 11:30:00,programado,E24.9 Síndrome de Cushing no especificado
+189,8007,2010-08-31 11:00:00,urgencias,K85.9 Pancreatitis aguda leve
+190,8056,2011-04-08 21:30:00,urgencias,I10 Hipertensión arterial estadio 2
+191,8081,2011-09-14 11:15:00,urgencias,R01.1 Soplo cardíaco funcional en estudio
+192,8082,2011-09-23 09:30:00,urgencias,B01.9 Varicela sin complicaciones
+193,8119,2012-04-09 16:00:00,urgencias,J30.1 Rinitis alérgica estacional
+194,8125,2012-04-28 04:30:00,urgencias,J02.0 Faringitis estreptocócica aguda
+195,8126,2012-05-02 10:30:00,urgencias,I27.0 Hipertensión arterial pulmonar
+196,8146,2012-08-08 09:30:00,urgencias,R00.0 Taquicardia sinusal en estudio
+197,8148,2012-08-10 03:00:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
+198,8225,2013-07-24 00:00:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
+199,8372,2015-02-09 10:45:00,urgencias,C62.9 Tumor maligno de testículo en seguimiento oncológico
+200,8418,2015-08-29 05:15:00,urgencias,R00.0 Taquicardia sinusal en estudio
+201,8424,2015-09-21 19:15:00,urgencias,S42.2 Fractura cerrada de extremo proximal del húmero izquierdo
+202,8438,2015-12-02 19:00:00,urgencias,C81.9 Linfoma de Hodgkin no especificado
+203,8503,2016-09-19 22:15:00,urgencias,K42.9 Hernia umbilical sin obstrucción ni gangrena
+204,8568,2017-05-05 04:45:00,urgencias,S82.2 Fractura expuesta Gustilo I de diáfisis de tibia y peroné derecho
+205,8653,2018-04-23 14:00:00,urgencias,I11.0 Enfermedad cardíaca hipertensiva con insuficiencia cardíaca
+206,8676,2018-07-19 14:45:00,urgencias,F10.2 Síndrome de dependencia al alcohol
+207,8693,2018-09-15 10:00:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
+208,8726,2018-12-20 20:30:00,consulta_externa,M45 Espondilitis anquilosante
+209,8732,2019-01-18 19:00:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
+210,8759,2019-05-22 19:30:00,consulta_externa,N28.1 Quiste renal simple
+211,8801,2019-11-17 04:45:00,urgencias,I11.9 Enfermedad cardíaca hipertensiva sin insuficiencia cardíaca
+212,8815,2020-01-18 11:00:00,consulta_externa,J45.0 Asma bronquial alérgica leve intermitente
+213,8826,2020-02-28 08:15:00,urgencias,S82.2 Fractura expuesta Gustilo I de diáfisis de tibia y peroné derecho
+214,8849,2020-05-20 05:15:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano izquierdo
+215,8904,2021-01-13 22:15:00,urgencias,F41.0 Trastorno de pánico (ansiedad paroxística episódica)
+216,8910,2021-02-12 00:45:00,urgencias,I10 Hipertensión arterial resistente al tratamiento
+217,8913,2021-02-20 18:00:00,programado,E78.0 Hipercolesterolemia pura
+218,8929,2021-04-10 16:30:00,urgencias,B26.9 Parotiditis infecciosa sin complicaciones
+219,9000,2022-01-13 03:45:00,urgencias,G40.1 Epilepsia focal con crisis parciales simples
+220,9174,2023-11-09 12:00:00,urgencias,O26.8 Colestasis intrahepática del embarazo
+221,9200,2024-03-15 02:30:00,urgencias,I10 Hipertensión arterial estadio 2
+222,9209,2024-04-10 09:00:00,urgencias,S82.2 Fractura cerrada de diáfisis de tibia y peroné izquierdo
+223,9276,2024-11-26 01:30:00,urgencias,I21.1 Infarto agudo de miocardio transmural de pared inferior
+224,9297,2025-02-27 17:15:00,urgencias,J03.9 Faringoamigdalitis aguda no especificada
+225,9303,2025-03-17 22:00:00,urgencias,F43.2 Trastorno de adaptación
+226,9306,2025-03-25 15:15:00,programado,G12.2 Esclerosis lateral amiotrófica (ELA)
+227,9345,2025-09-06 00:30:00,urgencias,R10.2 Dolor pélvico crónico en estudio
+228,9350,2025-09-27 18:00:00,urgencias,C73 Tumor maligno de glándula tiroides en seguimiento oncológico
+229,9379,2026-01-30 13:45:00,urgencias,C16.9 Tumor maligno de estómago en seguimiento oncológico
+230,9386,2026-02-17 18:00:00,urgencias,C73 Tumor maligno de glándula tiroides en seguimiento oncológico
+231,9447,2026-08-16 18:45:00,urgencias,O80.0 Parto único espontáneo cefálico de término
+232,9449,2026-08-23 18:45:00,urgencias,H60.5 Otitis externa aguda no infecciosa
+233,9459,2026-09-17 05:00:00,urgencias,E78.0 Hipercolesterolemia pura
+234,9790,2002-02-09 01:30:00,urgencias,R80 Proteinuria aislada en estudio
+235,9799,2002-05-20 12:15:00,consulta_externa,M21.4 Pie plano adquirido
+236,9918,2007-01-12 09:00:00,urgencias,G40.3 Epilepsia idiopática generalizada (crisis tónico-clónicas)
+237,9956,2008-06-25 12:00:00,urgencias,K35.8 Apendicitis aguda no perforada
+238,9981,2008-12-19 15:15:00,urgencias,G44.8 Cefalea secundaria en estudio
+239,10049,2010-09-12 14:30:00,urgencias,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA II
+240,10052,2010-10-02 09:45:00,urgencias,S42.3 Fractura cerrada de diáfisis del húmero izquierdo
+241,10059,2010-12-05 19:45:00,urgencias,J46 Estado asmático (crisis asmática grave)
+242,10083,2011-11-13 08:30:00,urgencias,E11.3 Diabetes mellitus tipo 2 con retinopatía diabética
+243,10131,2013-04-20 02:30:00,urgencias,J01.4 Pansinusitis aguda
+244,10142,2013-08-07 03:00:00,urgencias,K60.1 Fisura anal crónica
+245,10152,2013-10-20 18:30:00,urgencias,O30.0 Embarazo gemelar
+246,10153,2013-10-31 01:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
+247,10220,2015-12-08 10:30:00,urgencias,K85.1 Pancreatitis aguda biliar
+248,10271,2017-05-05 04:15:00,urgencias,O21.1 Hiperémesis gravídica con desequilibrio electrolítico
+249,10424,2021-09-14 20:15:00,urgencias,C91.0 Leucemia linfoblástica aguda
+250,10484,2023-03-19 15:00:00,urgencias,N18.4 Enfermedad renal crónica estadio 4
+251,10500,2023-08-05 07:30:00,urgencias,I10 Hipertensión arterial sistémica descontrolada
+252,10570,2025-06-03 15:45:00,urgencias,S62.3 Fractura cerrada de quinto metacarpiano (fractura del boxeador) derecho
+253,10581,2025-08-07 14:00:00,consulta_externa,M54.4 Lumbago con ciática
+254,10613,2026-05-04 01:45:00,urgencias,I61.9 Hemorragia intracerebral (EVC hemorrágico)
+255,10874,2012-12-13 17:45:00,urgencias,S52.0 Fractura cerrada de extremo proximal del cúbito (olécranon) izquierdo
+256,10959,2020-06-24 01:15:00,urgencias,K21.0 Enfermedad por reflujo gastroesofágico (ERGE) con esofagitis
+257,10974,2021-04-06 02:30:00,urgencias,J44.9 Enfermedad pulmonar obstructiva crónica (EPOC) estable
+258,11017,2024-06-09 14:45:00,urgencias,A53.9 Sífilis no especificada
+259,11145,2009-09-10 15:15:00,urgencias,E78.1 Hipertrigliceridemia pura
+260,11326,2024-07-12 09:00:00,urgencias,S52.1 Fractura cerrada de cabeza del radio derecho
+261,11361,2026-09-25 13:45:00,urgencias,R57.2 Choque séptico de foco urinario
+262,11424,2000-06-22 15:45:00,urgencias,J20.9 Bronquitis aguda
+263,11468,2001-04-22 21:15:00,urgencias,J36 Absceso periamigdalino
+264,11476,2001-07-02 17:30:00,urgencias,H83.0 Laberintitis aguda
+265,11551,2002-11-18 04:45:00,urgencias,R60.0 Edema de miembros inferiores en estudio
+266,11634,2004-01-11 17:15:00,urgencias,J20.9 Bronquitis aguda
+267,11656,2004-06-01 15:00:00,urgencias,S42.0 Fractura cerrada de clavícula izquierdo
+268,11752,2005-12-13 10:00:00,urgencias,O44.1 Placenta previa con hemorragia
+269,11777,2006-04-25 06:30:00,urgencias,J04.0 Laringitis aguda
+270,11782,2006-05-20 07:45:00,urgencias,S42.3 Fractura cerrada de diáfisis del húmero izquierdo
+271,11823,2006-12-02 07:00:00,urgencias,J04.2 Laringotraqueítis aguda leve
+272,11839,2007-02-16 20:30:00,urgencias,J11.1 Síndrome gripal (influenza clínica no confirmada)
+273,11886,2007-10-31 19:30:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior izquierdo
+274,11914,2008-03-01 14:00:00,programado,I33.0 Endocarditis infecciosa aguda y subaguda
+275,11921,2008-03-17 22:00:00,urgencias,I11.0 Enfermedad cardíaca hipertensiva con insuficiencia cardíaca
+276,11936,2008-06-28 22:00:00,urgencias,A59.0 Tricomoniasis urogenital
+277,11973,2008-12-29 04:30:00,urgencias,R57.2 Choque séptico de foco urinario
+278,11989,2009-02-10 02:00:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
+279,12023,2009-09-26 13:45:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
+280,12056,2010-01-22 03:45:00,urgencias,I48.1 Fibrilación auricular persistente
+281,12080,2010-05-26 19:00:00,urgencias,A08.4 Infección intestinal viral no especificada
+282,12159,2011-07-19 02:30:00,urgencias,K40.3 Hernia inguinal unilateral incarcerada
+283,12177,2011-11-10 21:45:00,urgencias,R57.2 Choque séptico de foco abdominal
+284,12204,2012-03-09 23:30:00,urgencias,K52.9 Colitis y gastroenteritis no infecciosa
+285,12215,2012-05-03 10:30:00,urgencias,G62.9 Polineuropatía periférica sensitivomotora
+286,12267,2012-11-05 17:45:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito izquierdo
+287,12300,2013-04-18 01:15:00,urgencias,G03.9 Meningitis viral / aséptica
+288,12493,2015-08-20 12:00:00,urgencias,R57.2 Choque séptico de foco pulmonar
+289,12495,2015-08-27 21:30:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
+290,12540,2016-01-30 12:15:00,urgencias,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA III
+291,12581,2016-07-02 14:45:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano derecho
+292,12635,2016-12-15 14:45:00,programado,E78.2 Hiperlipidemia mixta (dislipidemia combinada)
+293,12648,2017-02-21 14:15:00,urgencias,K21.0 Enfermedad por reflujo gastroesofágico (ERGE) con esofagitis
+294,12651,2017-03-03 03:15:00,urgencias,R50.9 Síndrome febril agudo en estudio (fiebre de origen desconocido)
+295,12907,2019-11-21 06:15:00,urgencias,I87.2 Insuficiencia venosa crónica grado CEAP C3
+296,12941,2020-03-10 00:15:00,urgencias,S62.6 Fractura cerrada de falange proximal de dedo de la mano derecho
+297,12974,2020-07-05 12:45:00,urgencias,S52.5 Fractura expuesta Gustilo I de extremo distal del radio (Colles) derecho
+298,12999,2020-09-20 13:30:00,urgencias,J45.9 Asma bronquial en control
+299,13004,2020-10-11 11:15:00,programado,I10 Hipertensión arterial sistémica descontrolada
+300,13144,2022-02-17 14:45:00,urgencias,I47.1 Taquicardia supraventricular paroxística
+301,13150,2022-03-05 19:15:00,urgencias,S82.5 Fractura cerrada de maléolo interno del tobillo izquierdo
+302,13227,2022-12-03 16:30:00,programado,M17.1 Gonartrosis primaria de rodilla derecha
+303,13246,2023-01-31 16:45:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
+304,13474,2025-02-08 16:15:00,urgencias,K42.9 Hernia umbilical sin obstrucción ni gangrena
+305,13533,2025-09-23 23:30:00,urgencias,K81.0 Colecistitis aguda alitiásica
+306,13554,2025-11-11 15:30:00,urgencias,E83.5 Hipocalcemia
+307,13555,2025-11-12 22:15:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
+308,13622,2026-06-17 15:15:00,programado,G43.0 Migraña sin aura (migraña común)
+309,13641,2026-08-18 14:00:00,urgencias,E11.8 Diabetes mellitus tipo 2 con control glucémico subóptimo
+310,13644,2026-08-21 11:15:00,urgencias,E03.8 Hipotiroidismo subclínico
+311,13656,2026-10-06 07:15:00,urgencias,O20.0 Amenaza de aborto
+312,13658,2026-10-20 08:15:00,urgencias,C22.0 Tumor maligno de hígado (carcinoma hepatocelular) en seguimiento oncológico
+313,13662,2026-10-31 06:45:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
+314,13992,2000-10-19 18:30:00,urgencias,F17.2 Dependencia al tabaco (tabaquismo crónico)
+315,14027,2002-08-24 04:45:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur izquierdo
+316,14129,2007-05-01 18:00:00,urgencias,R10.3 Dolor en fosa ilíaca derecha (descartar apendicitis)
+317,14133,2007-06-15 01:15:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
+318,14184,2009-05-19 19:15:00,urgencias,J02.8 Faringitis aguda bacteriana no estreptocócica
+319,14202,2010-03-07 13:45:00,urgencias,I34.0 Insuficiencia valvular mitral
+320,14219,2010-06-18 09:00:00,urgencias,G51.0 Parálisis de Bell derecha
+321,14234,2010-12-14 23:45:00,urgencias,J32.9 Rinosinusitis crónica
+322,14267,2012-01-08 21:15:00,consulta_externa,I83.9 Insuficiencia venosa periférica crónica sin úlcera
+323,14290,2012-06-14 02:45:00,urgencias,E10.1 Diabetes mellitus tipo 1 con cetoacidosis
+324,14318,2013-06-19 17:15:00,urgencias,R13 Disfagia progresiva en estudio
+325,14372,2015-02-27 07:15:00,urgencias,J04.2 Laringotraqueítis aguda leve
+326,14445,2017-01-23 15:00:00,urgencias,R63.4 Pérdida involuntaria de peso en estudio
+327,14470,2017-12-05 18:00:00,urgencias,N71.9 Enfermedad inflamatoria del útero no especificada (endometritis)
+328,14481,2018-03-25 23:30:00,urgencias,G43.0 Migraña sin aura (migraña común)
+329,14560,2020-07-03 11:30:00,urgencias,E10.4 Diabetes mellitus tipo 1 con neuropatía diabética
+330,14564,2020-08-01 01:45:00,urgencias,K50.9 Enfermedad de Crohn
+331,14567,2020-08-24 14:15:00,urgencias,C67.9 Tumor maligno de vejiga urinaria en seguimiento oncológico
+332,14628,2022-03-02 13:30:00,urgencias,B27.9 Mononucleosis infecciosa no especificada
+333,14664,2023-04-07 05:15:00,urgencias,K12.0 Estomatitis aftosa recurrente
+334,14665,2023-04-10 02:15:00,urgencias,I21.4 Infarto agudo de miocardio sin elevación del ST (IAMSEST)
+335,14701,2023-12-13 07:00:00,urgencias,E78.0 Hipercolesterolemia pura
+336,14741,2024-12-17 20:00:00,programado,S42.3 Fractura cerrada de diáfisis del húmero izquierdo
+337,14797,2026-03-23 08:15:00,urgencias,N20.0 Nefrolitiasis bilateral no obstructiva
+338,14832,2026-11-21 21:30:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
+339,15001,2004-02-19 20:30:00,urgencias,R18 Síndrome ascítico en estudio
+340,15011,2005-01-11 00:45:00,urgencias,N21.0 Litiasis vesical
+341,15019,2005-10-05 06:30:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero derecho
+342,15046,2006-12-20 19:30:00,urgencias,S82.2 Fractura cerrada de diáfisis de tibia y peroné izquierdo
+343,15094,2009-12-09 22:15:00,urgencias,J20.9 Bronquitis aguda
+344,15108,2011-04-18 01:45:00,urgencias,K42.9 Hernia umbilical sin obstrucción ni gangrena
+345,15127,2012-06-24 04:00:00,urgencias,J40 Bronquitis subaguda
+346,15133,2012-08-21 19:00:00,urgencias,K62.5 Hemorragia de tubo digestivo bajo
+347,15162,2014-01-09 06:15:00,urgencias,N17.9 Lesión renal aguda (insuficiencia renal aguda)
+348,15203,2015-12-26 16:30:00,urgencias,N20.1 Litiasis en tercio distal de uréter
+349,15236,2017-10-23 11:45:00,urgencias,I10 Hipertensión arterial esencial (primaria) en control
+350,15251,2018-06-11 11:30:00,urgencias,J18.0 Bronconeumonía aguda
+351,15254,2018-09-01 08:00:00,urgencias,N71.9 Enfermedad inflamatoria del útero no especificada (endometritis)
+352,15262,2019-01-16 14:45:00,urgencias,K80.0 Colelitiasis con colecistitis aguda litiásica
+353,15267,2019-06-19 13:15:00,urgencias,S82.6 Fractura cerrada de maléolo externo del tobillo derecho
+354,15289,2020-04-15 12:45:00,urgencias,I10 Emergencia hipertensiva con daño a órgano blanco
+355,15297,2020-07-01 09:30:00,urgencias,J69.0 Neumonitis por aspiración
+356,15305,2020-11-20 02:45:00,urgencias,I10 Emergencia hipertensiva con daño a órgano blanco
+357,15354,2022-06-03 16:30:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
+358,15369,2023-03-14 23:30:00,urgencias,F15.1 Consumo perjudicial de estimulantes
+359,15381,2023-10-18 12:15:00,urgencias,J12.9 Neumonía viral adquirida en la comunidad
+360,15382,2023-11-02 20:15:00,urgencias,N18.5 Enfermedad renal crónica estadio 5 en diálisis peritoneal
+361,15395,2024-07-27 19:15:00,urgencias,I87.2 Insuficiencia venosa crónica grado CEAP C3
+362,15399,2024-09-16 12:30:00,urgencias,O23.4 Infección de vías urinarias en el embarazo
+363,15404,2024-11-27 03:45:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero derecho
+364,15455,2026-04-28 12:45:00,programado,K92.0 Hematemesis (sangrado de tubo digestivo alto)
+365,15465,2026-11-25 18:15:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
+366,15579,2003-12-10 12:45:00,consulta_externa,J45.9 Asma bronquial en control
+367,15633,2007-08-25 15:30:00,programado,G61.0 Síndrome de Guillain-Barré
+368,15639,2008-02-02 02:15:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
+369,15674,2010-06-21 04:30:00,urgencias,R01.1 Soplo cardíaco funcional en estudio
+370,15705,2012-01-22 20:45:00,programado,J45.9 Asma bronquial en control
+371,15707,2012-03-25 03:45:00,urgencias,S82.2 Fractura cerrada de diáfisis de tibia y peroné derecho
+372,15712,2012-06-16 02:00:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral derecho
+373,15752,2015-08-05 13:00:00,urgencias,R00.1 Bradicardia sinusal en estudio
+374,15795,2018-03-18 12:30:00,urgencias,G04.9 Encefalitis viral aguda
+375,15829,2019-12-14 02:30:00,urgencias,A06.0 Disentería amebiana aguda
+376,15842,2020-06-21 12:45:00,consulta_externa,H66.3 Otitis media crónica supurativa
+377,15849,2020-10-11 11:45:00,urgencias,S82.8 Fractura expuesta Gustilo I de bimaleolar de tobillo izquierdo
+378,15883,2021-11-02 00:15:00,urgencias,J96.1 Insuficiencia respiratoria crónica
+379,15952,2024-10-07 20:30:00,urgencias,K21.0 Enfermedad por reflujo gastroesofágico (ERGE) con esofagitis
+380,16080,2000-04-13 22:00:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
+381,16082,2000-06-06 08:15:00,urgencias,S62.0 Fractura cerrada de escafoides carpiano izquierdo
+382,16091,2000-10-20 20:15:00,urgencias,N23 Cólico renal agudo
+383,16104,2001-03-07 15:30:00,urgencias,J30.4 Rinitis alérgica perenne
+384,16116,2001-06-24 14:00:00,programado,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
+385,16214,2004-08-15 14:30:00,urgencias,M17.1 Gonartrosis primaria de rodilla derecha
+386,16217,2004-09-04 01:45:00,urgencias,E11.8 Diabetes mellitus tipo 2 con control glucémico subóptimo
+387,16226,2005-01-07 12:45:00,urgencias,J03.9 Faringoamigdalitis aguda no especificada
+388,16229,2005-02-24 22:15:00,urgencias,I63.9 Infarto cerebral isquémico agudo (EVC isquémico)
+389,16238,2005-04-24 05:45:00,urgencias,Q40.0 Estenosis hipertrófica congénita del píloro
+390,16297,2006-08-21 08:45:00,urgencias,S62.3 Fractura cerrada de quinto metacarpiano (fractura del boxeador) izquierdo
+391,16360,2008-03-05 20:30:00,traslado,E11.6 Diabetes mellitus tipo 2 descontrolada con hiperglucemia
+392,16459,2010-05-22 20:30:00,urgencias,S52.5 Fractura cerrada de extremo distal del radio (Colles) izquierdo
+393,16478,2010-10-24 19:15:00,urgencias,R10.3 Dolor en fosa ilíaca derecha (descartar apendicitis)
+394,16491,2011-03-18 03:45:00,urgencias,R00.1 Bradicardia sinusal en estudio
+395,16523,2011-12-31 10:45:00,urgencias,S92.0 Fractura cerrada de calcáneo derecho
+396,16525,2012-01-19 23:45:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
+397,16579,2013-02-27 23:30:00,urgencias,K74.6 Cirrosis hepática Child-Pugh B
+398,16602,2013-08-27 22:45:00,urgencias,E05.9 Tirotoxicosis (hipertiroidismo) no especificada
+399,16603,2013-09-07 15:15:00,consulta_externa,G43.9 Migraña no especificada
+400,16669,2015-06-08 20:00:00,urgencias,G82.2 Paraplejía secuela de lesión medular
+401,16687,2015-09-24 18:30:00,urgencias,E05.9 Tirotoxicosis (hipertiroidismo) no especificada
+402,16704,2016-04-19 19:45:00,programado,K80.5 Coledocolitiasis sin colangitis
+403,16728,2016-11-14 19:45:00,urgencias,N00.9 Síndrome nefrítico agudo (glomerulonefritis postestreptocócica)
+404,16735,2016-12-23 08:00:00,urgencias,A27.9 Leptospirosis no especificada
+405,16770,2017-09-09 08:15:00,urgencias,I69.3 Secuelas de infarto cerebral
+406,16776,2017-11-06 23:15:00,urgencias,J40 Bronquitis subaguda
+407,16794,2018-03-13 08:15:00,urgencias,K80.1 Colelitiasis con colecistitis crónica litiásica
+408,16923,2020-10-13 03:45:00,urgencias,J01.2 Sinusitis etmoidal aguda
+409,16938,2021-01-17 20:30:00,urgencias,J02.0 Faringitis estreptocócica aguda
+410,16969,2021-08-08 19:30:00,programado,E11.6 Diabetes mellitus tipo 2 descontrolada con hiperglucemia
+411,17032,2022-11-04 08:30:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+412,17089,2023-10-29 04:00:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
+413,17097,2024-01-13 04:45:00,urgencias,E10.2 Diabetes mellitus tipo 1 con nefropatía diabética
+414,17136,2024-07-13 10:45:00,urgencias,M17.1 Gonartrosis primaria de rodilla derecha
+415,17165,2024-12-24 20:00:00,urgencias,K74.6 Cirrosis hepática Child-Pugh B
+416,17170,2025-02-07 18:15:00,urgencias,J01.4 Pansinusitis aguda
+417,17222,2025-10-29 09:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+418,17229,2025-11-19 07:30:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
+419,17241,2026-01-17 09:15:00,urgencias,M17.1 Gonartrosis primaria de rodilla derecha
+420,17260,2026-04-16 23:30:00,urgencias,I83.9 Insuficiencia venosa periférica crónica sin úlcera
+421,17288,2026-11-22 11:45:00,programado,I10 Hipertensión arterial esencial (primaria) en control
+422,17290,2026-11-27 10:15:00,urgencias,N18.3 Enfermedad renal crónica estadio 3a
+423,17514,2003-05-20 11:45:00,urgencias,R10.3 Dolor en fosa ilíaca derecha (descartar apendicitis)
+424,17527,2004-04-08 18:30:00,urgencias,N17.9 Lesión renal aguda (insuficiencia renal aguda)
+425,17554,2005-10-03 22:45:00,urgencias,O15.0 Eclampsia en el embarazo
+426,17646,2010-04-19 18:30:00,urgencias,K40.9 Hernia inguinal unilateral no complicada
+427,17660,2010-10-26 19:15:00,urgencias,K80.0 Colelitiasis con colecistitis aguda litiásica
+428,17699,2012-10-17 12:30:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
+429,17723,2013-05-06 10:45:00,urgencias,N23 Cólico renal agudo
+430,17731,2013-10-29 06:15:00,urgencias,K74.6 Cirrosis hepática Child-Pugh B
+431,17766,2015-06-01 03:45:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
+432,17794,2016-03-09 06:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+433,17817,2016-11-25 05:45:00,urgencias,K92.0 Hematemesis (sangrado de tubo digestivo alto)
+434,17875,2019-01-09 20:00:00,urgencias,S42.3 Fractura cerrada de diáfisis del húmero derecho
+435,17916,2020-11-06 02:30:00,urgencias,M15.0 Osteoartrosis primaria generalizada
+436,17993,2023-04-06 00:45:00,urgencias,J15.9 Neumonía bacteriana adquirida en la comunidad
+437,17995,2023-04-21 19:30:00,traslado,E66.0 Obesidad grado II debida a exceso de calorías
+438,17997,2023-06-10 13:45:00,urgencias,J01.0 Sinusitis maxilar aguda
+439,18009,2023-10-08 02:15:00,urgencias,I48.0 Fibrilación auricular paroxística
+440,18010,2023-10-18 19:45:00,urgencias,S92.3 Fractura cerrada de quinto metatarsiano izquierdo
+441,18024,2024-04-15 23:00:00,urgencias,R16.0 Hepatomegalia en estudio
+442,18034,2024-10-07 10:00:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
+443,18217,2001-11-23 19:45:00,urgencias,J03.9 Faringoamigdalitis aguda exudativa
+444,18250,2003-10-25 21:45:00,urgencias,I49.3 Extrasístoles ventriculares frecuentes
+445,18281,2005-02-08 20:30:00,urgencias,H91.2 Hipoacusia súbita idiopática
+446,18359,2008-08-27 07:45:00,urgencias,E10.2 Diabetes mellitus tipo 1 con nefropatía diabética
+447,18380,2009-10-22 20:15:00,urgencias,N39.0 Infección de vías urinarias recurrente
+448,18390,2010-02-19 01:00:00,urgencias,O47.0 Amenaza de parto pretérmino
+449,18470,2013-10-14 18:15:00,consulta_externa,O91.2 Mastitis puerperal no purulenta
+450,18516,2015-01-18 19:00:00,urgencias,B34.2 Infección por coronavirus (COVID-19) de sitio no especificado
+451,18594,2017-07-21 02:00:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur derecho
+452,18602,2017-09-27 08:45:00,urgencias,B15.9 Hepatitis aguda tipo A sin coma hepático
+453,18611,2017-10-20 15:45:00,urgencias,J32.9 Rinosinusitis crónica
+454,18615,2017-12-17 23:45:00,urgencias,N35.9 Estenosis uretral
+455,18676,2019-07-18 00:15:00,urgencias,I13.0 Enfermedad cardiorrenal hipertensiva
+456,18701,2020-01-20 22:30:00,urgencias,I35.0 Estenosis valvular aórtica degenerativa
+457,18787,2022-07-13 12:45:00,urgencias,K52.9 Colitis y gastroenteritis no infecciosa
+458,18901,2024-12-26 13:30:00,urgencias,J04.2 Laringotraqueítis aguda leve
+459,18924,2025-08-29 21:00:00,urgencias,J96.1 Insuficiencia respiratoria crónica
+460,19117,2002-05-24 05:30:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito izquierdo
+461,19194,2007-02-25 02:30:00,urgencias,I30.9 Pericarditis aguda
+462,19219,2008-03-30 05:45:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
+463,19221,2008-05-17 03:30:00,urgencias,J40 Bronquitis subaguda
+464,19242,2009-09-12 13:45:00,urgencias,A27.9 Leptospirosis no especificada
+465,19402,2017-11-19 15:15:00,urgencias,R74.0 Hipertransaminasemia asintomática en estudio
+466,19405,2017-12-11 16:00:00,urgencias,A18.2 Linfadenopatía periférica tuberculosa
+467,19441,2019-03-25 09:00:00,urgencias,O03.9 Aborto espontáneo incompleto sin complicaciones
+468,19508,2021-09-22 20:15:00,urgencias,E11.5 Diabetes mellitus tipo 2 con pie diabético y angiopatía periférica
+469,19570,2023-11-05 22:45:00,urgencias,F41.0 Trastorno de pánico (ansiedad paroxística episódica)
+470,19646,2026-04-11 09:00:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero izquierdo
+471,19652,2026-07-19 08:45:00,urgencias,G00.9 Meningitis bacteriana aguda
+472,19795,2007-09-03 20:45:00,urgencias,J43.9 Enfisema pulmonar
+473,19949,2026-09-12 20:30:00,urgencias,E78.1 Hipertrigliceridemia pura
+474,20031,2002-10-30 02:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
+475,20043,2003-08-09 00:00:00,urgencias,E66.0 Obesidad grado III (obesidad mórbida)
+476,20063,2004-08-13 07:15:00,urgencias,R04.0 Epistaxis anterior aguda
+477,20109,2007-06-05 19:00:00,urgencias,R73.0 Glucosa alterada en ayunas (prediabetes)
+478,20156,2009-10-24 00:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+479,20163,2010-02-06 20:15:00,urgencias,S82.5 Fractura cerrada de maléolo interno del tobillo izquierdo
+480,20191,2011-03-23 14:00:00,urgencias,K62.5 Hemorragia de tubo digestivo bajo
+481,20198,2011-07-16 15:30:00,programado,E10.4 Diabetes mellitus tipo 1 con neuropatía diabética
+482,20273,2014-07-05 15:45:00,urgencias,G00.9 Meningitis bacteriana aguda
+483,20293,2015-03-16 14:30:00,urgencias,E11.9 Diabetes mellitus tipo 2 sin complicaciones (en control)
+484,20394,2018-11-25 12:45:00,urgencias,N10 Pielonefritis aguda
+485,20405,2019-05-31 16:15:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
+486,20481,2021-05-02 07:15:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral derecho
+487,20521,2022-05-20 01:00:00,urgencias,K35.8 Apendicitis aguda no perforada
+488,20535,2022-11-22 07:15:00,urgencias,S82.1 Fractura cerrada de meseta tibial izquierdo
+489,20553,2023-05-07 04:00:00,urgencias,S82.8 Fractura expuesta Gustilo I de bimaleolar de tobillo izquierdo
+490,20570,2023-08-29 00:45:00,urgencias,N20.0 Litiasis renal (nefrolitiasis)
+491,20617,2024-11-27 17:45:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
+492,20634,2025-04-01 23:30:00,urgencias,J40 Bronquitis subaguda
+493,20648,2025-08-01 14:15:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
+494,20711,2026-11-14 10:00:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito derecho
+495,20803,2000-11-06 23:15:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) izquierdo
+496,20816,2001-07-29 19:45:00,urgencias,B02.9 Herpes zóster sin complicaciones
+497,21064,2012-01-07 11:45:00,programado,I20.8 Angina de pecho estable crónica
+498,21066,2012-03-12 03:30:00,urgencias,K40.9 Hernia inguinal unilateral no complicada
+499,21081,2012-07-13 13:15:00,urgencias,I30.9 Pericarditis aguda
+500,21137,2014-07-27 07:30:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+501,21163,2015-07-25 14:15:00,urgencias,N40 Hiperplasia prostática benigna (HPB) con síntomas obstructivos
+502,21173,2015-10-07 08:45:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior derecho
+503,21184,2016-02-18 17:45:00,programado,I87.2 Insuficiencia venosa crónica grado CEAP C3
+504,21357,2021-07-20 03:15:00,urgencias,J31.0 Rinitis crónica vasomotora
+505,21373,2022-02-02 01:15:00,urgencias,G43.9 Migraña no especificada
+506,21382,2022-05-09 11:30:00,urgencias,O42.9 Ruptura prematura de membranas (RPM)
+507,21407,2022-10-31 11:30:00,consulta_externa,N18.5 Enfermedad renal crónica estadio 5 en diálisis peritoneal
+508,21449,2023-10-04 06:00:00,urgencias,G35 Esclerosis múltiple
+509,21455,2024-01-19 20:00:00,consulta_externa,G40.9 Crisis convulsiva de primera vez en estudio
+510,21484,2024-12-14 06:30:00,urgencias,E66.0 Obesidad grado II debida a exceso de calorías
+511,21992,2008-01-12 03:45:00,urgencias,R06.0 Disnea de esfuerzo en estudio
+512,22018,2008-08-11 22:00:00,urgencias,R55 Síncope vasovagal en estudio
+513,22062,2009-07-08 20:00:00,urgencias,N34.1 Uretritis no específica
+514,22086,2009-12-16 10:15:00,urgencias,E10.9 Diabetes mellitus tipo 1 sin complicaciones
+515,22118,2010-09-13 23:30:00,urgencias,A59.0 Tricomoniasis urogenital
+516,22158,2011-06-11 19:30:00,urgencias,C64 Tumor maligno de riñón en seguimiento oncológico
+517,22187,2011-11-29 19:30:00,urgencias,K52.9 Colitis y gastroenteritis no infecciosa
+518,22189,2011-12-15 13:00:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
+519,22233,2012-10-15 09:15:00,urgencias,I83.0 Venas varicosas de extremidades inferiores con úlcera venosa
+520,22251,2013-01-28 21:15:00,urgencias,K60.1 Fisura anal crónica
+521,22265,2013-06-12 19:15:00,urgencias,C16.9 Tumor maligno de estómago
+522,22267,2013-06-14 08:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
+523,22312,2014-02-20 23:00:00,urgencias,H91.2 Hipoacusia súbita idiopática
+524,22344,2014-08-21 12:45:00,urgencias,S82.6 Fractura cerrada de maléolo externo del tobillo izquierdo
+525,22380,2015-06-09 02:45:00,urgencias,J12.9 Neumonía viral adquirida en la comunidad
+526,22416,2016-02-02 12:45:00,urgencias,I10 Hipertensión sistólica aislada del adulto mayor
+527,22463,2017-02-08 15:15:00,urgencias,S72.1 Fractura cerrada de trocantérica de fémur derecho
+528,22469,2017-02-28 20:00:00,consulta_externa,E66.0 Obesidad grado II debida a exceso de calorías
+529,22472,2017-04-25 16:00:00,urgencias,R57.0 Choque cardiogénico agudo
+530,22487,2017-08-31 19:15:00,urgencias,R50.9 Síndrome febril agudo en estudio (fiebre de origen desconocido)
+531,22490,2017-09-18 22:30:00,urgencias,F45.0 Trastorno de somatización
+532,22500,2017-11-05 14:15:00,programado,E11.9 Diabetes mellitus tipo 2 sin complicaciones (en control)
+533,22570,2019-01-27 22:00:00,programado,J34.2 Desviación del tabique nasal
+534,22580,2019-03-25 00:00:00,urgencias,C32.9 Tumor maligno de laringe en seguimiento oncológico
+535,22584,2019-04-05 21:45:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito izquierdo
+536,22652,2020-03-24 20:45:00,urgencias,K70.3 Cirrosis hepática alcohólica
+537,22655,2020-04-06 17:00:00,urgencias,R07.3 Dolor torácico atípico no cardiogénico
+538,22669,2020-06-16 03:00:00,urgencias,B34.2 Infección por coronavirus (COVID-19) de sitio no especificado
+539,22740,2021-06-07 23:15:00,urgencias,K58.9 Síndrome de intestino irritable con estreñimiento
+540,22769,2021-10-03 07:00:00,urgencias,E10.3 Diabetes mellitus tipo 1 con retinopatía diabética
+541,22826,2022-07-18 05:30:00,urgencias,I95.1 Hipotensión ortostática
+542,22834,2022-08-11 00:30:00,urgencias,K29.5 Gastritis crónica antral
+543,22900,2023-08-25 01:30:00,urgencias,S42.0 Fractura cerrada de clavícula izquierdo
+544,22961,2024-06-17 01:15:00,urgencias,J05.0 Laringotraqueítis aguda obstructiva (crup)
+545,23013,2025-03-07 06:00:00,urgencias,K83.0 Colangitis aguda
+546,23030,2025-06-10 02:30:00,urgencias,S42.3 Fractura expuesta Gustilo I de diáfisis del húmero derecho
+547,23345,2001-09-05 19:15:00,urgencias,I12.0 Enfermedad renal hipertensiva con insuficiencia renal crónica
+548,23361,2002-08-19 23:15:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
+549,23371,2003-01-27 21:45:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) izquierdo
+550,23409,2004-04-15 15:45:00,programado,G40.9 Epilepsia no especificada en control
+551,23411,2004-05-17 07:45:00,urgencias,J15.0 Neumonía nosocomial (adquirida en el hospital)
+552,23469,2006-03-24 07:30:00,urgencias,K85.9 Pancreatitis aguda leve
+553,23473,2006-05-02 15:00:00,urgencias,J01.2 Sinusitis etmoidal aguda
+554,23512,2008-08-22 20:30:00,urgencias,J04.2 Laringotraqueítis aguda leve
+555,23531,2009-03-08 14:30:00,consulta_externa,G43.0 Migraña sin aura (migraña común)
+556,23582,2011-01-01 10:00:00,urgencias,G43.0 Migraña sin aura (migraña común)
+557,23676,2014-01-03 15:30:00,urgencias,J10.1 Influenza estacional con manifestaciones respiratorias
+558,23710,2015-03-18 23:30:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito izquierdo
+559,23726,2015-09-07 15:00:00,urgencias,N32.8 Síndrome de vejiga hiperactiva
+560,23830,2018-09-12 17:30:00,urgencias,N43.3 Hidrocele testicular
+561,23856,2019-06-26 21:15:00,consulta_externa,E11.6 Diabetes mellitus tipo 2 descontrolada con hiperglucemia
+562,23863,2019-08-21 18:30:00,urgencias,N04.9 Síndrome nefrótico
+563,23897,2020-05-28 07:30:00,urgencias,J04.1 Traqueítis aguda
+564,24038,2024-07-01 03:30:00,urgencias,N17.9 Lesión renal aguda (insuficiencia renal aguda)
+565,24071,2025-03-10 13:30:00,urgencias,C23 Tumor maligno de vesícula biliar en seguimiento oncológico
+566,24078,2025-05-12 18:45:00,urgencias,K56.5 Oclusión intestinal por adherencias (bridas)
+567,24079,2025-05-19 01:00:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito derecho
+568,24095,2025-10-23 15:15:00,urgencias,O60.1 Trabajo de parto pretérmino
+569,24250,2000-07-20 01:00:00,urgencias,F41.9 Crisis de ansiedad aguda
+570,24374,2005-11-02 06:15:00,urgencias,B00.1 Dermatitis vesicular herpética (herpes labial)
+571,24417,2007-06-23 09:15:00,urgencias,B08.1 Molusco contagioso
+572,24527,2011-12-23 03:15:00,urgencias,N20.1 Litiasis en tercio distal de uréter
+573,24534,2012-05-02 14:00:00,urgencias,E78.2 Hiperlipidemia mixta (dislipidemia combinada)
+574,24543,2012-07-07 14:00:00,traslado,J44.9 Enfermedad pulmonar obstructiva crónica (EPOC) estable
+575,24651,2015-09-11 01:45:00,urgencias,N18.3 Enfermedad renal crónica estadio 3a
+576,24666,2016-01-19 00:45:00,urgencias,S52.5 Fractura expuesta Gustilo I de extremo distal del radio (Colles) derecho
+577,24717,2017-09-16 05:00:00,urgencias,A54.0 Infección gonocócica del tracto genitourinario inferior
+578,24773,2018-11-05 01:00:00,urgencias,K35.2 Apendicitis aguda perforada con peritonitis generalizada
+579,24789,2019-03-08 08:45:00,urgencias,I63.9 Infarto cerebral isquémico agudo (EVC isquémico)
+580,24852,2021-02-14 18:45:00,programado,N32.8 Síndrome de vejiga hiperactiva
+581,25282,2005-08-03 13:30:00,urgencias,J01.4 Pansinusitis aguda
+582,25290,2006-03-21 17:30:00,consulta_externa,R80 Proteinuria aislada en estudio
+583,25300,2007-05-18 08:00:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
+584,25385,2014-02-21 16:30:00,urgencias,G70.0 Miastenia gravis
+585,25395,2015-06-13 10:30:00,urgencias,S52.6 Fractura expuesta Gustilo I de extremo distal de radio y cúbito derecho
+586,25414,2016-12-31 07:30:00,urgencias,B16.9 Hepatitis aguda tipo B sin agente delta
+587,25544,2025-07-22 00:15:00,urgencias,R13 Disfagia progresiva en estudio
+588,25661,2000-08-01 12:00:00,urgencias,J04.0 Laringitis aguda
+589,25676,2000-12-14 01:15:00,urgencias,K35.3 Apendicitis aguda con absceso apendicular
+590,25702,2001-05-18 20:30:00,urgencias,E83.5 Hipocalcemia
+591,25727,2001-09-20 07:30:00,urgencias,K85.1 Pancreatitis aguda biliar
+592,25750,2002-02-27 12:30:00,urgencias,J22 Infección aguda de vías respiratorias inferiores
+593,25850,2003-11-18 06:15:00,urgencias,I20.1 Angina vasoespástica (de Prinzmetal)
+594,25872,2004-04-12 18:30:00,urgencias,N35.9 Estenosis uretral
+595,25934,2005-07-28 21:15:00,urgencias,J18.9 Neumonía adquirida en la comunidad (NAC) no especificada
+596,25986,2006-06-16 22:15:00,urgencias,O20.0 Amenaza de aborto
+597,26002,2006-09-22 09:00:00,urgencias,J06.0 Laringofaringitis aguda
+598,26018,2007-01-09 14:30:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
+599,26053,2007-07-06 13:45:00,urgencias,J06.0 Laringofaringitis aguda
+600,26094,2008-02-03 09:00:00,urgencias,R52.2 Dolor crónico neuropático en clínica del dolor
+601,26097,2008-02-26 07:00:00,urgencias,L40.0 Psoriasis vulgar en placas
+602,26119,2008-06-20 01:00:00,urgencias,K29.5 Gastritis crónica antral
+603,26125,2008-07-07 04:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
+604,26151,2008-10-26 12:30:00,urgencias,Q05.9 Espina bífida
+605,26169,2009-01-14 17:15:00,traslado,L02.2 Absceso cutáneo del tronco
+606,26178,2009-03-06 02:45:00,urgencias,I10 Hipertensión arterial resistente al tratamiento
+607,26203,2009-09-04 22:45:00,urgencias,G44.4 Cefalea por abuso de analgésicos
+608,26260,2010-06-25 17:45:00,urgencias,N41.1 Prostatitis crónica
+609,26264,2010-06-29 10:30:00,urgencias,G91.9 Hidrocefalia no especificada
+610,26301,2010-11-19 04:45:00,urgencias,J30.4 Rinitis alérgica perenne
+611,26305,2010-11-24 02:00:00,urgencias,G44.2 Cefalea de tipo tensional
+612,26307,2010-12-02 15:45:00,urgencias,A15.6 Pleuresía tuberculosa
+613,26320,2011-01-26 06:15:00,urgencias,I83.0 Venas varicosas de extremidades inferiores con úlcera venosa
+614,26323,2011-01-31 16:00:00,urgencias,R04.2 Hemoptisis en estudio neumológico
+615,26382,2011-10-13 13:30:00,urgencias,N83.0 Quiste folicular de ovario
+616,26437,2012-08-11 22:00:00,urgencias,A90 Fiebre del dengue sin signos de alarma
+617,26447,2012-09-30 13:15:00,urgencias,K29.7 Gastritis aguda no especificada
+618,26471,2013-01-13 15:15:00,urgencias,J46 Estado asmático (crisis asmática grave)
+619,26501,2013-05-09 04:45:00,urgencias,K52.9 Colitis y gastroenteritis no infecciosa
+620,26503,2013-05-11 05:45:00,urgencias,K60.1 Fisura anal crónica
+621,26545,2014-01-05 00:00:00,urgencias,S52.1 Fractura cerrada de cabeza del radio izquierdo
+622,26572,2014-03-22 09:45:00,urgencias,A56.0 Infección del tracto genitourinario inferior por Chlamydia
+623,26581,2014-04-22 11:00:00,consulta_externa,E87.5 Hiperpotasemia (hiperkalemia)
+624,26614,2014-08-16 02:30:00,urgencias,K80.0 Colelitiasis con colecistitis aguda litiásica
+625,26697,2015-08-20 14:45:00,consulta_externa,L02.1 Absceso cutáneo de cuello
+626,26722,2015-11-13 15:15:00,urgencias,J43.9 Enfisema pulmonar
+627,26825,2016-12-20 22:15:00,urgencias,J13 Neumonía bacteriana debida a Streptococcus pneumoniae
+628,26832,2017-01-23 16:00:00,urgencias,I70.2 Enfermedad arterial periférica de extremidades inferiores
+629,26900,2017-09-18 07:45:00,urgencias,E05.1 Bocio uninodular tóxico
+630,26945,2018-03-20 09:00:00,urgencias,R10.0 Síndrome abdominal agudo en estudio quirúrgico
+631,26947,2018-03-26 15:15:00,urgencias,C85.9 Linfoma no Hodgkin no especificado
+632,26988,2018-07-09 16:30:00,programado,H66.0 Otitis media aguda supurativa pediátrica
+633,27181,2020-08-21 14:30:00,consulta_externa,L50.1 Urticaria crónica espontánea
+634,27197,2020-10-12 00:15:00,urgencias,F43.2 Reacción de duelo prolongado
+635,27207,2020-11-21 07:00:00,urgencias,S72.3 Fractura expuesta Gustilo I de diáfisis femoral izquierdo
+636,27240,2021-03-14 22:00:00,urgencias,A38 Escarlatina
+637,27260,2021-05-14 22:30:00,urgencias,B34.9 Infección viral no especificada
+638,27307,2021-12-19 08:15:00,urgencias,J45.9 Asma bronquial en control
+639,27316,2022-01-12 07:15:00,urgencias,N43.3 Hidrocele testicular
+640,27337,2022-04-11 18:30:00,urgencias,R57.1 Choque hipovolémico hemorrágico grado II
+641,27339,2022-04-25 01:00:00,urgencias,J15.0 Neumonía nosocomial (adquirida en el hospital)
+642,27345,2022-05-09 15:15:00,urgencias,R16.0 Hepatomegalia en estudio
+643,27355,2022-06-01 07:30:00,urgencias,C34.9 Tumor maligno de bronquios y pulmón
+644,27384,2022-10-14 17:45:00,urgencias,J44.9 Enfermedad pulmonar obstructiva crónica (EPOC) estable
+645,27388,2022-11-01 17:00:00,urgencias,R04.0 Epistaxis anterior aguda
+646,27449,2023-04-29 10:45:00,urgencias,S92.0 Fractura cerrada de calcáneo izquierdo
+647,27529,2023-12-07 04:45:00,urgencias,J31.0 Rinitis crónica vasomotora
+648,27607,2024-06-03 01:30:00,urgencias,F32.1 Episodio depresivo moderado
+649,27615,2024-06-18 07:15:00,urgencias,G25.0 Temblor esencial benigno
+650,27631,2024-07-30 13:45:00,urgencias,E66.0 Obesidad grado I debida a exceso de calorías
+651,27667,2024-12-09 15:00:00,urgencias,J04.1 Traqueítis aguda
+652,27706,2025-03-20 23:00:00,urgencias,K29.5 Gastritis crónica antral
+653,27848,2026-04-27 23:00:00,urgencias,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA II
+654,27870,2026-06-30 06:15:00,urgencias,E05.2 Bocio multinodular tóxico
+655,28220,2000-03-25 07:45:00,urgencias,S72.3 Fractura cerrada de diáfisis femoral derecho
+656,28224,2000-05-09 16:45:00,urgencias,R73.0 Glucosa alterada en ayunas (prediabetes)
+657,28266,2002-11-25 20:00:00,urgencias,S42.0 Fractura cerrada de clavícula derecho
+658,28295,2004-10-25 07:00:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior izquierdo
+659,28385,2009-05-31 06:15:00,urgencias,I80.2 Trombosis venosa profunda (TVP) de miembro inferior derecho
+660,28392,2009-09-06 08:15:00,urgencias,N81.1 Cistocele (prolapso genital femenino)
+661,28434,2012-01-06 08:45:00,urgencias,N41.0 Prostatitis aguda bacteriana
+662,28550,2016-09-03 16:30:00,urgencias,I10 Hipertensión arterial sistémica descontrolada
+663,28559,2016-12-01 21:00:00,urgencias,I26.9 Tromboembolia pulmonar aguda (TEP)
+664,28611,2018-07-25 17:45:00,urgencias,K35.8 Apendicitis aguda no perforada
+665,28613,2018-08-15 19:45:00,urgencias,S82.0 Fractura cerrada de rótula izquierdo
+666,28630,2019-03-23 10:45:00,urgencias,S42.4 Fractura cerrada de extremo distal del húmero derecho
+667,28634,2019-05-07 22:15:00,urgencias,J45.9 Asma bronquial en control
+668,28742,2022-12-12 17:45:00,urgencias,C15.9 Tumor maligno de esófago
+669,28760,2023-06-28 17:00:00,consulta_externa,K62.5 Hemorragia de tubo digestivo bajo
+670,28763,2023-07-11 15:15:00,programado,E11.8 Diabetes mellitus tipo 2 con control glucémico subóptimo
+671,28773,2023-11-06 10:15:00,urgencias,R53 Síndrome de fatiga crónica / astenia y adinamia en estudio
+672,28828,2025-10-09 20:45:00,urgencias,S52.1 Fractura cerrada de cabeza del radio derecho
+673,28843,2026-02-04 21:45:00,urgencias,I21.0 Infarto agudo de miocardio transmural de pared anterior (IAMCEST)
+674,29005,2002-06-19 19:15:00,urgencias,J69.0 Neumonitis por aspiración
+675,29007,2002-08-03 01:30:00,urgencias,E78.2 Hiperlipidemia mixta (dislipidemia combinada)
+676,29076,2005-09-08 17:45:00,urgencias,K29.0 Gastritis aguda hemorrágica
+677,29094,2006-08-25 03:30:00,urgencias,R55 Síncope vasovagal en estudio
+678,29107,2007-03-05 02:15:00,urgencias,S72.0 Fractura cerrada de cuello del fémur (cadera) derecho
+679,29122,2007-09-11 23:45:00,urgencias,J02.9 Faringitis aguda viral
+680,29140,2008-04-14 10:15:00,urgencias,A53.9 Sífilis no especificada
+681,29209,2010-06-03 07:45:00,urgencias,I44.2 Bloqueo auriculoventricular completo (tercer grado)
+682,29255,2011-12-12 05:45:00,urgencias,J45.9 Asma bronquial en control
+683,29285,2013-02-23 02:00:00,urgencias,J36 Absceso periamigdalino
+684,29301,2013-09-07 05:45:00,urgencias,K85.1 Pancreatitis aguda biliar
+685,29344,2014-11-26 23:30:00,urgencias,M05.9 Artritis reumatoide seropositiva
+686,29390,2016-04-27 11:45:00,urgencias,J96.1 Insuficiencia respiratoria crónica
+687,29392,2016-05-11 12:45:00,urgencias,I05.0 Estenosis mitral reumática
+688,29408,2016-09-22 14:45:00,urgencias,J18.0 Bronconeumonía aguda
+689,29441,2017-10-27 21:15:00,urgencias,B15.9 Hepatitis aguda tipo A sin coma hepático
+690,29451,2018-01-10 18:15:00,urgencias,A06.4 Absceso hepático amebiano
+691,29472,2018-08-08 14:15:00,urgencias,K21.9 Enfermedad por reflujo gastroesofágico (ERGE) sin esofagitis
+692,29473,2018-08-31 20:15:00,urgencias,S52.6 Fractura cerrada de extremo distal de radio y cúbito izquierdo
+693,29478,2018-10-20 06:45:00,urgencias,K60.0 Fisura anal aguda
+694,29480,2018-11-09 21:45:00,urgencias,J46 Estado asmático (crisis asmática grave)
+695,29531,2020-03-17 02:15:00,urgencias,J45.9 Crisis asmática aguda leve a moderada
+696,29562,2021-05-27 05:30:00,urgencias,I10 Crisis hipertensiva (urgencia hipertensiva)
+697,29563,2021-06-08 04:45:00,urgencias,L08.0 Piodermitis
+698,29580,2022-01-08 12:00:00,consulta_externa,E78.1 Hipertrigliceridemia pura
+699,29616,2023-03-24 13:00:00,urgencias,K29.1 Gastritis aguda medicamentosa (por AINEs)
+700,29640,2023-12-19 03:45:00,urgencias,J18.0 Bronconeumonía aguda
+701,29743,2026-05-08 16:00:00,urgencias,J45.0 Asma bronquial alérgica leve intermitente
+702,29751,2026-07-10 09:45:00,urgencias,F32.0 Episodio depresivo leve
+703,29755,2026-08-29 22:00:00,urgencias,I27.0 Hipertensión arterial pulmonar

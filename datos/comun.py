@@ -121,6 +121,27 @@ def validar_parametros(parametros):
         vistos.setdefault(p['nombre'], []).append(p)
 
 
+def renglones_fuera_del_estudio(estudios, parametros, detalle):
+    """Renglones de estudio (detalle_estudio) cuyo rango de sexo o edad no cabe en el del estudio, según
+    datos/reglas/estudios.csv: nadie admitido para el estudio puede usarlos. Las tres listas son filas del zip.
+    El zip v18 liga el Perfil Prenatal (mujeres de 15 a 45 años) a los rangos de hombres y de niños de la
+    hemoglobina, el hematocrito y los leucocitos."""
+    with open(os.path.join(AQUI, 'reglas', 'estudios.csv'), newline='', encoding='utf-8') as f:
+        regla = {r['estudio']: r for r in csv.DictReader(f)}
+    nombre = {e['estudio_id']: texto(e['nombre']) for e in estudios}
+    par = {p['parametro_id']: p for p in parametros}
+    fuera = []
+    for d in detalle:
+        x, p = regla.get(nombre[d['estudio_id']]), par[d['parametro_id']]
+        if x is None:
+            continue
+        p_max = entero(p['edad_max']) if p['edad_max'] is not None else 999
+        if ((x['sexo'] and p['sexo'] not in ('A', x['sexo']))
+                or entero(p['edad_min']) > int(x['edad_max']) or p_max < int(x['edad_min'])):
+            fuera.append(d['detalle_estudio_id'])
+    return fuera
+
+
 def aplica_parametro(p, sexo, edad):
     """¿El renglón p de un parámetro corresponde a una persona de ese sexo y esa edad? (como fn_parametro_aplica)"""
     return p['sexo'] in ('A', sexo) and p['edad_min'] <= edad and (p['edad_max'] is None or edad <= p['edad_max'])

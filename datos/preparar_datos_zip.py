@@ -7,7 +7,9 @@ cambia ningún dato salvo un formato: la fracción del registro patronal es de t
 RACERF, art. 196) y algunas perdieron el cero inicial ('11' -> '011'), como advierte el README del zip que pasa al
 abrirlo en Excel. El estudio llega con su área (area_medica_id) y en el modelo solo guarda su tipo (laboratorio o
 gabinete): se toma de la categoría de esa área. La modalidad 34 (personas trabajadoras del hogar) ya no existe: desde
-noviembre de 2022 esas personas se afilian en la modalidad 10, y no se carga. El área que pide un estudio y la que lo realiza salen de sus citas
+noviembre de 2022 esas personas se afilian en la modalidad 10, y no se carga. El Perfil Prenatal (mujeres de 15 a 45
+años) llega ligado a siete rangos de hombres y de niños (hemoglobina, hematocrito y leucocitos) que nadie admitido para
+el estudio puede usar: se quitan esos renglones de detalle_estudio (comun.renglones_fuera_del_estudio). El área que pide un estudio y la que lo realiza salen de sus citas
 (reunión del 8 de diciembre). Se comprueba que cada archivo tenga exactamente las columnas de su tabla y que los rangos de
 referencia de los parámetros no se traslapen, y se copia sin BOM a datos/csv_zip. Las reglas de negocio de cada fila
 (modalidad del registro patronal, código postal del estado, clase de la fracción…) las revisan los disparadores al
@@ -20,7 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comun import Carga, catalogo, encabezado, entero, ruta_zip, validar_parametros  # noqa: E402
+from comun import Carga, catalogo, encabezado, entero, renglones_fuera_del_estudio, ruta_zip, validar_parametros  # noqa: E402
 
 DOMICILIO = ['calle', 'numero_exterior', 'colonia', 'codigo_postal', 'ciudad', 'municipio', 'estado']
 # Tablas en orden de carga (llaves foráneas) con las columnas que trae el zip
@@ -55,6 +57,7 @@ def main():
     print(f'  zip: {os.path.basename(ruta_zip())}')
     c = Carga('csv_zip')
     categoria = {}
+    fuera = set(renglones_fuera_del_estudio(catalogo('estudio'), catalogo('parametro'), catalogo('detalle_estudio')))
     for tabla, columnas in TABLAS:
         recibidas = encabezado(tabla)
         if recibidas != columnas:
@@ -80,6 +83,9 @@ def main():
                 if f['tipo'] not in ('laboratorio', 'gabinete'):
                     raise SystemExit(f"✗ el estudio «{f['nombre']}» es de un área que no es de laboratorio ni de gabinete")
             columnas = MODELO['estudio']
+        if tabla == 'detalle_estudio':
+            filas = [f for f in filas if f['detalle_estudio_id'] not in fuera]
+            print(f'  renglones de estudio fuera del rango de su estudio, sin cargar: {len(fuera)}')
         if tabla == 'parametro':
             validar_parametros([dict(p, edad_min=entero(p['edad_min']), edad_max=entero(p['edad_max'])) for p in filas])
         c.tabla(tabla, columnas, [[f[k] for k in columnas] for f in filas])

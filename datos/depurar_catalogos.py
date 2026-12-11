@@ -190,6 +190,10 @@ ALIAS_ESTADO = {
 }
 CATEGORIAS_AREA = ('medicina_familiar', 'consulta_externa', 'urgencias', 'hospitalizacion', 'laboratorio', 'gabinete',
                    'farmacia', 'administrativa')            # las del CHECK de area_medica.categoria
+VIAS_MEDICAMENTO = ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal',
+                    'sublingual', 'transdermica', 'vaginal', 'nasal', 'subdermica', 'intraperitoneal', 'intratecal', 'intrauterina',
+                    'intravitrea', 'epidural', 'intravesical', 'intraarticular', 'intralesional', 'intratraqueal', 'intradermica',
+                    'bucal')            # las 10 de siempre, las 7 de D14 y 8 «ideales» (ficha del IMSS); el CHECK de sql/06 es igual
 ESTATUS_REGISTRO = ('vigente', 'suspendido', 'baja')
 MODALIDAD_SIN_CONFIRMAR = {'34': 'personas trabajadoras del hogar: la LSS (art. 12 fr. IV y cap. XI, DOF 16-11-2022) las incluye en el '
                                  'régimen obligatorio, pero ni la LSS ni el RACERF traen un número «34»; el v18 las integra en la 10'}
@@ -639,11 +643,92 @@ class Depuracion:
                 self.observar('riesgo_distinto_cbm', 'medicamento', f['medicamento_id'],
                               f'{f["nombre"]} {f["presentacion"]}: {r["riesgo_embarazo"]} en datos/reglas/medicamentos.csv ({r["fuente"]}) y '
                               f'{f["riesgo_cbm"]} en el CBM 2019; confirmar con Edy')
+        self.medicamentos_ampliados()
         sin_medicamento = [x['patron'] for x in reglas if not usadas[id(x)]]
         if sin_medicamento:
             self.observar('posologia_sin_presentacion', 'datos/reglas/medicamentos.csv', '*',
                           f'{len(sin_medicamento)} filas de posología no corresponden a ninguna presentación del catálogo: '
                           f'{"; ".join(sin_medicamento[:8])}{"…" if len(sin_medicamento) > 8 else ""}')
+
+    # -------------------------------------------------------------------------------------------- medicamento (M5)
+    def medicamentos_ampliados(self):
+        """M5 (D7, D14): al catálogo de hoy (los 187 conservan su ID y sus textos) se suman las claves vigentes del CNIS 2025
+        de datos/fuentes/Estudios.zip, sin vacunas, toxoides, inmunoglobulinas ni BCG, una fila por clave sin envase. La vía
+        sale de datos/fuentes/vias_por_forma.csv y, en los inyectables, de medicamento_via.csv (sustancia → vía). Las claves
+        nuevas no tienen regla en datos/reglas/medicamentos.csv: están en el catálogo y no se recetan."""
+        with zipfile.ZipFile(FUENTES_DIR / 'Estudios.zip') as z:
+            zip_ = leer_texto(z.read('medicamento_catalogo_completo.csv').decode('utf-8-sig'), 'Estudios.zip:medicamento_catalogo_completo.csv')
+        sin_acentos = lambda t: ''.join(c for c in unicodedata.normalize('NFD', t or '') if unicodedata.category(c) != 'Mn').upper()
+        universo = [r for r in zip_ if r['en_cnis_2025'] == 'S' and r['grupo'] != '22'
+                    and not re.search('INMUNOGLOBULINA|BCG', sin_acentos(r['sustancia']) + ' ' + sin_acentos(r['descripcion']))]
+        # lo que ya cubren los 187: las claves que el zip empareja con ellos y las 6 que se encontraron aparte (claves_17.csv)
+        cubiertas = {r['clave_sin_envase'] for r in zip_ if r['medicamento_id_proyecto']}
+        cubiertas |= {r['clave'][:11] for r in leer_csv(FUENTES_DIR / 'claves_17.csv') if r['clave'][:3] == '010'}
+        via_forma = {}
+        for r in leer_csv(FUENTES_DIR / 'vias_por_forma.csv'):
+            for c in r['claves'].split(';'):
+                via_forma[c] = (r['via'], r['forma_farmaceutica'])
+        via_sustancia = {r['sustancia']: r for r in leer_csv(FUENTES_DIR / 'medicamento_via.csv')}
+        ideal = re.compile(r'\b(intravitrea|epidural|intravesical|intraarticular|intralesional|intratraqueal|intradermica)\b')
+        # el catálogo de hoy manda en la vía de los inyectables: las claves nuevas de la misma sustancia van igual
+        hoy = {m['nombre'].lower(): m['via_administracion'] for m in self.medicamento
+               if m['via_administracion'] in ('intravenosa', 'intramuscular', 'subcutanea')}
+        usados = {(m['nombre'].lower(), m['presentacion'].lower()) for m in self.medicamento}
+        siguiente = max(int(m['medicamento_id']) for m in self.medicamento)
+        grupos = {}
+        for r in sorted(universo, key=lambda r: r['clave']):
+            if r['clave_sin_envase'] not in cubiertas:
+                grupos.setdefault(r['clave_sin_envase'], r)
+        nuevos, fuera = [], []
+        for k, r in sorted(grupos.items()):
+            desc = ' '.join(r['descripcion'].split())
+            forma, _, resto = desc.partition(' Cada ')
+            if not resto:                                              # texto sin «Cada…»: la forma son sus primeras palabras
+                forma, resto = ' '.join(desc.split()[:2]), desc
+            resto = resto.split(' contiene', 1)[1].lstrip(': ') if ' contiene' in resto else resto
+            # la columna sustancia está mal en unas 94 claves: si ninguna de sus palabras sale en la descripción, se toma el
+            # nombre de la descripción (lo que sigue a «contiene:» hasta la primera cifra o «equivalente»)
+            palabras = [w for w in re.findall(r'[A-Z]{4,}', sin_acentos(r['sustancia']))]
+            if palabras and any(w in sin_acentos(desc) for w in palabras):
+                nombre = r['sustancia'].strip()
+            else:
+                nombre = re.split(r'\s(?:equivalente|[0-9])', resto, maxsplit=1)[0].strip(' ,.:;')
+                nombre = nombre if 3 <= len(nombre) <= 120 else ''
+            if not nombre:
+                fuera.append(k)
+                continue
+            nombre = nombre[:1].upper() + nombre[1:].lower()
+            frase = resto.split(' Envase')[0]
+            cifras = []
+            for c in re.findall(r'\d[\d.,]*(?:\s\d{3})*\s?(?:mg|g|mcg|µg|UI|mL|%|mEq|mmol|millones|U)\b(?:\s?/\s?[\d.,]*\s?(?:mL|g|L|h|dosis))?', frase):
+                if c not in cifras:
+                    cifras.append(c)
+            base = forma.strip().capitalize() + ' ' + (' / '.join(cifras[:4]) if cifras else frase[:40])
+            presentacion = base[:80].rstrip(' ,;:(')
+            if (nombre.lower(), presentacion.lower()) in usados:       # lo que las distingue: su clave sin envase
+                presentacion = presentacion[:80 - len(k) - 3].rstrip(' ,;:(') + f' ({k})'
+            via, f_forma = via_forma[r['clave']] if r['clave'] in via_forma else via_forma[sorted(c for c in via_forma if c[:11] == k)[0]]
+            if f_forma == 'inyectable o parenteral' and r['sustancia'] in via_sustancia:
+                inyectable = True
+            else:
+                inyectable = False
+            if inyectable:
+                fila = via_sustancia[r['sustancia']]
+                via = fila['via']
+                nota = sin_acentos(fila['nota']).lower()
+                m = ideal.search(nota) if ('check' in nota or 'ideal' in nota) else None    # solo si la vía de la ficha no cabía
+                if m:
+                    via = m.group(1)
+                via = hoy.get(nombre.lower(), via)
+            elif 'bucal' in sin_acentos(f_forma).lower():
+                via = 'bucal'
+            siguiente += 1
+            usados.add((nombre.lower(), presentacion.lower()))
+            nuevos.append(dict(medicamento_id=str(siguiente), nombre=nombre, presentacion=presentacion, via_administracion=via))
+        self.medicamento.extend(nuevos)
+        self.cambio('medicamento', '*', '(filas)', '187', str(187 + len(nuevos)),
+                    f'catalogo_ampliado_M5: {len(nuevos)} medicamentos nuevos de Estudios.zip (una fila por clave sin envase, CNIS 2025, sin '
+                    f'vacunas, inmunoglobulinas ni BCG); {len(fuera)} claves fuera por no poder nombrarlas: {";".join(fuera[:10])}')
 
     # -------------------------------------------------------------------------------------------- farmacia
     def farmacias(self):
@@ -1332,7 +1417,7 @@ class Validacion:
             if n > 1:
                 self.error('clinica/medicamento', '|'.join(k), 'nombre y presentación repetidos')
         self.requeridos('clinica/medicamento', 'nombre,presentacion,via_administracion', 'medicamento_id')
-        vias = ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual')
+        vias = VIAS_MEDICAMENTO
         for r in self.t['clinica/medicamento']:
             if r['via_administracion'] not in vias:
                 self.error('clinica/medicamento', r['medicamento_id'], f'vía «{r["via_administracion"]}» fuera del CHECK')

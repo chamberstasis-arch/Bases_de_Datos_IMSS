@@ -9163,3 +9163,4 @@ direccion,37329,codigo_postal,98049,98050,cp_inexistente
 direccion,37367,codigo_postal,98600,98186,cp_de_otro_municipio
 direccion,37368,codigo_postal,98600,98186,cp_de_otro_municipio
 direccion,37369,codigo_postal,98604,98186,cp_de_otro_municipio
+medicamento,*,(filas),187,1864,"catalogo_ampliado_M5: 1677 medicamentos nuevos de Estudios.zip (una fila por clave sin envase, CNIS 2025, sin vacunas, inmunoglobulinas ni BCG); 11 claves fuera por no poder nombrarlas: 010.000.0403;010.000.7090;010.000.7112;010.000.7146;010.000.7148;010.000.7168;010.000.7175;010.000.7177;010.000.7182;010.596.0145"

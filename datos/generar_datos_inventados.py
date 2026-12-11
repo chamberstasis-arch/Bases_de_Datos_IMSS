@@ -128,7 +128,7 @@ P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida 
 CARPETA = PARTES = None                 # las fija main() según la carga
 # diagnósticos que solo llevan los medicamentos de su propia lista (datos/reglas/medicamentos_diagnostico.csv), sin los
 # de urgencias ni los de su categoría: dengue, chikungunya y zika, las exantemáticas y la parotiditis (virales: sin
-# antibióticos ni AINE), y la tuberculosis (los antifímicos no están en el catálogo: sin receta)
+# antibióticos ni AINE), y la tuberculosis (sus antifímicos están en el catálogo ampliado pero sin regla, y lo que no tiene regla no se receta: sin receta)
 SOLO_SU_LISTA = re.compile(r'A1[5-9]|A9[0-2]|B0[156]|B08\.4|B26')
 
 VALIDAR_DOMICILIO = (('calle', 120, True), ('colonia', 80, True), ('codigo_postal', 5, True), ('ciudad', 80, False),
@@ -453,8 +453,12 @@ def preparar(n_total, cobertura=False):
     G.estado_ooad = {entero(r['organo_id']): texto(r['estado']) for r in organos if r['tipo'] == 'OOAD'}
     ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in h('subdelegacion')}
     G.especialidad = {texto(r['nombre']): entero(r['especialidad_id']) for r in h('especialidad')}
+    # M5: el catálogo trae unas 1,800 presentaciones y solo se recetan las que tienen su posología en datos/reglas/medicamentos.csv
+    propias = [x for x in RG.leer('medicamentos') if x['dosis_maxima_dia']]
     G.med = {entero(r['medicamento_id']): (texto(r['nombre']), texto(r['presentacion']), texto(r['via_administracion']))
-             for r in h('medicamento')}
+             for r in h('medicamento')
+             if any(re.search(x['patron'], texto(r['nombre']).lower())
+                    and (not x['presentacion'] or re.search(x['presentacion'], texto(r['presentacion']).lower())) for x in propias)}
     G.area_info = {entero(r['area_medica_id']): (texto(r['nombre']), texto(r['categoria']).lower())
                    for r in h('area_medica')}
     # consultorio en toda área de especialidad (consulta externa y hospitalización) cuyo nombre es el de una especialidad

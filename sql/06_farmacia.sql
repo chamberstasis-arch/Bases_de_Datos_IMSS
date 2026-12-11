@@ -6,7 +6,10 @@ CREATE TABLE medicamento (
     presentacion       VARCHAR(80)  NOT NULL,
     via_administracion VARCHAR(20)  NOT NULL CONSTRAINT ck_medicamento_via CHECK (via_administracion IN
                        ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica',
-                        'otica', 'rectal', 'sublingual')),
+                        'otica', 'rectal', 'sublingual', 'transdermica', 'vaginal', 'nasal', 'subdermica',
+                        'intraperitoneal', 'intratecal', 'intrauterina',      -- D14: las que pide el catálogo ampliado
+                        'intravitrea', 'epidural', 'intravesical', 'intraarticular', 'intralesional',
+                        'intratraqueal', 'intradermica', 'bucal')),            -- la vía que dice la ficha del IMSS (M5)
     CONSTRAINT uq_medicamento_nombre_presentacion UNIQUE (nombre, presentacion)
 );
 COMMENT ON TABLE medicamento IS '[ENTIDAD] {farmacia} Medicamento del cuadro básico';

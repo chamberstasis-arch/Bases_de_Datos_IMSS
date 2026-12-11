@@ -82,3 +82,12 @@ Catalogo_Final,Catalogos final v20/modulo_1/pendiente_modalidad_34_registro_patr
 Catalogo_Final,Catalogos final v20/modulo_1/puestos.csv,ee59b2c3a726862ad0a936cffbd20becbb6edb07460b46f278336899258647a4,Parte-2.zip,se conserva
 Catalogo_Final,Catalogos final v20/modulo_1/registro_patronal_2026_12.csv,35f30cf74734a580010488269a2267a5dec516876b9c91e145eaca4ec2fee150,Parte-2.zip,se conserva
 Catalogo_Final,Catalogos final v20/municipios.csv,533bfccdf20e8edf38ac1959b8c5407b7a575d8f9de4895074068cb5f3efbe7d,fuera (no se versiona),idéntico a un archivo de Parte-1
+Estudios,Estudios.zip,88feac929de1e280d3ce67b4db4633442d416bce2c0423eb2a88ea88a10849f0,datos/fuentes/Estudios.zip,"entrega del 10 de diciembre: medicamentos (M5, H3) y estudios (M3, fase K)"
+Estudios,equivalencia_estudios_proyecto.csv,c6b4ff33fc779dda9b11b44b970c528976698a07dea2cdb1fc8d7d52fcbf7f8f,Estudios.zip,"catálogo de estudios (M3, fase K): pospuesto"
+Estudios,estudio_gabinete.csv,f89b6d05604d2746ecf77f6862ac2fe54f95ae0c57012a747158d7545c9a93d5,Estudios.zip,"catálogo de estudios (M3, fase K): pospuesto"
+Estudios,estudio_laboratorio.csv,be75ffbeee1ef560309a674e559e5d4d8f5199a3ab23e5cdc577e1400039ac80,Estudios.zip,"catálogo de estudios (M3, fase K): pospuesto"
+Estudios,grupo_terapeutico.csv,9e4a5a05b31140f41f203049cff8ab9ddb25ba02bc0048cefb5093c915e75c5b,Estudios.zip,"catálogo de medicamentos (M5, paso H3)"
+Estudios,medicamento_catalogo_completo.csv,f50cfe222e1ae648fc22004535c7a782897dcb44f97811d372ab79dbe40fa553,Estudios.zip,"catálogo de medicamentos (M5, paso H3)"
+Estudios,medicamento_primer_nivel.csv,58641e26866d38e6502317b9e6ccbc9434543fc72e01ea1059bad5be9c2e5550,Estudios.zip,"catálogo de medicamentos (M5, paso H3)"
+Estudios,nivel_atencion.csv,c96a0876a25e871272eb6df49a738888650211cfbc805954dc9c864dce0d3108,Estudios.zip,"catálogo de medicamentos (M5, paso H3)"
+Farmacia,farmacia.csv,9854bc2399e4fc848b01cff6a2558031768ca4ce8287dacff2b495dc7c58ebf7,datos/fuentes/farmacia.csv,"catálogo de farmacias (M2, paso B5); 1,472 filas; se depura en datos/depurar_catalogos.py"

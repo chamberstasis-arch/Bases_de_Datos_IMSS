@@ -5,6 +5,8 @@ Legacy/Formatos/
 *.zip
 # Las entregas de catálogos del equipo también: con ellas se regenera datos/catalogos (datos/depurar_catalogos.py)
 !datos/fuentes/Parte-*.zip
+# La entrega de medicamentos y estudios (catálogos oficiales, sin datos personales) también se versiona
+!datos/fuentes/Estudios.zip
 Legacy/Planeaci*
 Legacy/Revisi*
 

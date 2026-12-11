@@ -33,7 +33,7 @@ SELECT v.cita_id, v.u, a.umf, v.area, CASE WHEN v.area = 'Atención Médica Cont
                  LIMIT 1) a ON true
  WHERE v.area = 'Atención Médica Continua'
     OR (v.categoria IN ('laboratorio', 'gabinete')
-        AND EXISTS (SELECT 1 FROM detalle_solicitud d JOIN solicitud_estudio so ON so.folio = d.solicitud_estudio_folio
+        AND EXISTS (SELECT 1 FROM detalle_solicitud d JOIN solicitud_estudio so ON so.solicitud_estudio_id = d.solicitud_estudio_id
                       JOIN vc o ON o.cita_id = so.cita_id WHERE d.cita_id = v.cita_id AND o.tipo = 'UMF'));
 
 -- ===================================================================================================== violaciones
@@ -151,15 +151,15 @@ SELECT 'caso', x.regla, x.n FROM (
              AND NOT EXISTS (SELECT 1 FROM area_unidad a8 JOIN area_medica m8 USING (area_medica_id)
                               WHERE a8.unidad_medica_id = au.unidad_medica_id AND m8.nombre = 'Atención Médica Continua'))
   UNION ALL SELECT 'Estudio de laboratorio hecho en otra unidad que la de la cita que lo pidió',
-         (SELECT count(*) FROM detalle_solicitud d JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+         (SELECT count(*) FROM detalle_solicitud d JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
             JOIN vc a ON a.cita_id = s.cita_id JOIN vc b ON b.cita_id = d.cita_id
            WHERE a.u <> b.u AND b.categoria = 'laboratorio')
   UNION ALL SELECT 'Estudio de imagenología hecho en otra unidad que la de la cita que lo pidió',
-         (SELECT count(*) FROM detalle_solicitud d JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+         (SELECT count(*) FROM detalle_solicitud d JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
             JOIN vc a ON a.cita_id = s.cita_id JOIN vc b ON b.cita_id = d.cita_id
            WHERE a.u <> b.u AND b.categoria = 'gabinete')
   UNION ALL SELECT 'Estudio de laboratorio hecho en la UMF del paciente',
-         (SELECT count(*) FROM detalle_solicitud d JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+         (SELECT count(*) FROM detalle_solicitud d JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
             JOIN vc a ON a.cita_id = s.cita_id JOIN vc b ON b.cita_id = d.cita_id
            WHERE a.u = b.u AND a.tipo = 'UMF' AND b.categoria = 'laboratorio')
   UNION ALL SELECT 'Consulta de medicina familiar en Jueves o Viernes Santo',

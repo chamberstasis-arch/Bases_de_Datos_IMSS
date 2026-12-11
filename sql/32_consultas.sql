@@ -15,7 +15,7 @@ SELECT x.expediente_id, d.derechohabiente_id, d.nombres || ' ' || d.primer_apell
   JOIN derechohabiente d USING (derechohabiente_id)
   JOIN cita c ON c.derechohabiente_id = d.derechohabiente_id
   JOIN v_solicitud_estudio s ON s.cita_id = c.cita_id
-  JOIN detalle_solicitud ds ON ds.solicitud_estudio_folio = s.folio
+  JOIN detalle_solicitud ds ON ds.solicitud_estudio_id = s.solicitud_estudio_id
   JOIN v_estudio e ON e.estudio_id = ds.estudio_id
   LEFT JOIN v_empleado t ON t.matricula = ds.empleado_realiza_matricula
   LEFT JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
@@ -38,7 +38,7 @@ SELECT e.nombre AS estudio, e.tipo, count(*) AS veces,
   JOIN v_empleado t ON t.matricula = ds.empleado_realiza_matricula
   JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
-  JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+  JOIN solicitud_estudio s ON s.solicitud_estudio_id = ds.solicitud_estudio_id
   JOIN cita c ON c.cita_id = s.cita_id
  WHERE u.estado = 'Veracruz de Ignacio de la Llave'                       -- ← cámbialo
  GROUP BY e.nombre, e.tipo
@@ -249,7 +249,7 @@ SELECT extract(year FROM fecha_hora)::int AS anio, count(*) AS citas,
 SELECT e.nombre AS estudio, count(DISTINCT ds.detalle_solicitud_id) AS veces,
        count(r.resultado_id) FILTER (WHERE vr.fuera_de_rango) AS resultados_fuera_de_rango
   FROM detalle_solicitud ds
-  JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+  JOIN solicitud_estudio s ON s.solicitud_estudio_id = ds.solicitud_estudio_id
   JOIN v_estudio e USING (estudio_id)
   JOIN v_empleado t ON t.matricula = ds.empleado_realiza_matricula
   JOIN area_unidad au ON au.area_unidad_id = t.area_unidad_id

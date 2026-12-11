@@ -304,7 +304,7 @@ PERFORM pg_temp.debe_fallar('Nombre del empleado en blanco',
 PERFORM pg_temp.debe_fallar('Diagnóstico de la nota médica en blanco',
   $q$UPDATE nota_medica SET diagnostico = '' WHERE nota_medica_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Diagnóstico presuntivo en blanco',
-  $q$UPDATE solicitud_estudio SET diagnostico_presuntivo = ' ' WHERE folio = (SELECT min(folio) FROM solicitud_estudio)$q$);
+  $q$UPDATE solicitud_estudio SET diagnostico_presuntivo = ' ' WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio)$q$);
 PERFORM pg_temp.debe_fallar('Diagnóstico de ingreso en blanco',
   $q$UPDATE ingreso SET diagnostico_ingreso = '' WHERE ingreso_id = (SELECT min(ingreso_id) FROM ingreso)$q$);
 PERFORM pg_temp.debe_fallar('Diagnóstico de egreso en blanco',
@@ -370,10 +370,10 @@ PERFORM pg_temp.debe_fallar('Egreso de urgencias en una cita que no está atendi
       FROM cita WHERE fecha_hora_egreso_urgencias IS NOT NULL ORDER BY cita_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Solicitud de estudios cancelada después de admitirse',
   $q$UPDATE solicitud_estudio SET fecha_hora_cancelacion = fecha_hora_admision + INTERVAL '1 hour'
-      WHERE folio = (SELECT min(folio) FROM solicitud_estudio WHERE fecha_hora_admision IS NOT NULL)$q$);
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio WHERE fecha_hora_admision IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Solicitud de estudios cancelada antes de ordenarse',
   $q$UPDATE solicitud_estudio SET fecha_hora_cancelacion = fecha_orden - 1 + TIME '10:00'
-      WHERE folio = (SELECT min(folio) FROM solicitud_estudio WHERE fecha_hora_admision IS NULL)$q$);
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio WHERE fecha_hora_admision IS NULL)$q$);
 PERFORM pg_temp.debe_fallar('Resultado con parámetro de otro estudio',
   $q$INSERT INTO resultado (resultado_id, detalle_solicitud_id, parametro_id, valor_texto)
     SELECT 2000000000, d.detalle_solicitud_id, p.parametro_id, '1' FROM detalle_solicitud d, parametro p
@@ -637,7 +637,7 @@ PERFORM pg_temp.debe_cumplir('Cambio de consultorio: la adscripción nueva cierr
                      WHERE b.fecha_inicio = CURRENT_DATE AND b.fecha_fin IS NULL AND a.fecha_fin = CURRENT_DATE - 1)$q$);
 PERFORM pg_temp.debe_cumplir('Solicitud de estudios: el estatus se calcula; cancelar una sin admitir la deja cancelada',
   $q$UPDATE solicitud_estudio SET fecha_hora_cancelacion = fecha_orden + TIME '23:59'
-      WHERE folio = (SELECT min(folio) FROM solicitud_estudio
+      WHERE solicitud_estudio_id = (SELECT min(solicitud_estudio_id) FROM solicitud_estudio
                                      WHERE fecha_hora_admision IS NULL AND fecha_hora_cancelacion IS NULL)$q$,
   $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'cancelada' AND fecha_hora_cancelacion = fecha_orden + TIME '23:59')
             AND NOT EXISTS (SELECT 1 FROM v_solicitud_estudio s

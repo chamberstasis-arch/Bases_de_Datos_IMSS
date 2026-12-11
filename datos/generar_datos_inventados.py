@@ -1163,11 +1163,11 @@ def en_estado(d, e):
 # Hijos vigentes (0 a 10) y ascendientes (ninguno, solo MADR, solo PADR, ambos) según la edad del titular (D13)
 HIJOS_POR_EDAD = {'menor de 25': {0: 68, 1: 23, 2: 7.5, 3: 1.5},
                   '25 a 54': {0: 12.5, 1: 25, 2: 30.5, 3: 16, 4: 7.5, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
-                  '55 a 64': {0: 63, 1: 25, 2: 8.5, 3: 2.5, 4: 0.7, 5: 0.3},
+                  '55 a 64': {0: 58, 1: 26.5, 2: 10.5, 3: 3.7, 4: 1, 5: 0.3},
                   '65 y más': {0: 92.7, 1: 6.3, 2: 1}}
-ASC_POR_EDAD = {'menor de 25': (86, 6, 3, 5), '25 a 54': (84, 7.5, 3.5, 5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
+ASC_POR_EDAD = {'menor de 25': (86, 6, 3, 5), '25 a 54': (84, 7.5, 3.5, 5), '55 a 64': (91, 5, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
 P_PAREJA = {True: 66, False: 97}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
-TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
+TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 0.9))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
 P_EXHIJOS = 80                               # % de los titulares de 45 o más con hijos que ya no son beneficiarios

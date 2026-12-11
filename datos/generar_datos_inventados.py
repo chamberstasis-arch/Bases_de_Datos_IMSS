@@ -2759,7 +2759,7 @@ def generar_estado(k):
         elif c['plan'] in ('prenatal', 'nino') or c['cat'] == 'Factores que influyen':
             tabla = ([1, 2, 3], [65, 30, 5])
         else:
-            tabla = {'Leve': ([1, 2, 3], [70, 25, 5]), 'Moderada': ([1, 2, 3, 4], [30, 40, 22, 8])}.get(c['grav'], ([2, 3, 4, 5], [25, 40, 25, 10]))
+            tabla = {'Leve': ([1, 2, 3], [70, 25, 5]), 'Moderada': ([1, 2, 3, 4], [34, 34, 23, 9])}.get(c['grav'], ([2, 3, 4, 5], [25, 40, 25, 10]))
         n_meta = 8 if c.get('x13') == 'ocho' else R.choices(*tabla)[0]
         if cronico and not erradicar and not c.get('x13'):
             fijos = fijos[:max(n_meta, len([m for m in propio if m in fijos]))]   # en un control van el suyo y los que caben
@@ -2873,6 +2873,10 @@ def generar_estado(k):
                             filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t2, cant - primera))
                             break
                         t2 = en_horario(destino, t2 + timedelta(days=2), R)
+                    else:                                           # el medicamento llega: se entrega en cuanto abre
+                        t3 = en_horario(destino, t0 + timedelta(days=1), R)
+                        if t3 is not None and t3 <= limite and R.random() < 0.9:
+                            filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t3, cant - primera))
             else:
                 filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, cant))
 

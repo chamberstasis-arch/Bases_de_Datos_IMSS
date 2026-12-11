@@ -76,3 +76,28 @@ Fibrilación auricular,^amiodarona$;^warfarina$,20,"ESC 2020"
 Cirrosis hepática,^espironolactona$;^propranolol$,40,"Baveno VII"
 Cirrosis hepática,^lactulosa$;^espironolactona$,35,"Baveno VII"
 Cirrosis hepática,^furosemida$@tableta;^espironolactona$,25,"Baveno VII"
+Diabetes mellitus tipo 2,^metformina$@cada tableta 500 mg,6,CNIS 2025 (primer nivel): alternativa
+Diabetes mellitus tipo 2,^metformina$@cada tableta 750 mg;^tolbutamida$@tableta 500 mg,4,CNIS 2025 (primer nivel): alternativa
+Hipertensión arterial sistémica,^amlodipino$@cada tableta 10 mg,6,CNIS 2025 (primer nivel): alternativa
+Hipertensión arterial sistémica,^propranolol$@tableta 10 mg,4,CNIS 2025 (primer nivel): alternativa
+Hipertensión arterial sistémica,^felodipino$@tableta de liberación prolongada 5 mg,3,CNIS 2025 (primer nivel): alternativa
+Gota,^alopurinol$@tableta 100 mg,5,CNIS 2025 (primer nivel): alternativa
+Asma,^salbutamol$@jarabe 2 mg,4,CNIS 2025 (primer nivel): alternativa
+Asma,^teofilina$@comprimido o tableta o cápsula de liberación prolongada 100 mg;^salbutamol$@jarabe 2 mg,4,CNIS 2025 (primer nivel): alternativa
+Enfermedad pulmonar obstructiva crónica,^teofilina$@comprimido o tableta o cápsula de liberación prolongada 100 mg,6,CNIS 2025 (primer nivel): alternativa
+Insuficiencia cardíaca,^espironolactona$@tableta 100 mg,4,CNIS 2025 (primer nivel): alternativa
+Enfermedad por reflujo gastroesofágico,^ranitidina$@gragea o tableta 150 mg,8,CNIS 2025 (primer nivel): alternativa
+Enfermedad por reflujo gastroesofágico,^aluminio y magnesio$@tableta masticable 200 mg,4,CNIS 2025 (primer nivel): alternativa
+Trastorno depresivo,^escitalopram$@tableta 10 mg,10,CNIS 2025 (primer nivel): alternativa
+Trastorno depresivo,^paroxetina$@tableta 20 mg,5,CNIS 2025 (primer nivel): alternativa
+Trastorno de ansiedad,^escitalopram$@tableta 10 mg,8,CNIS 2025 (primer nivel): alternativa
+Trastorno de ansiedad,^alprazolam$@tableta 0\.25 mg,6,CNIS 2025 (primer nivel): alternativa
+Trastorno de ansiedad,^lorazepam$@tableta 1 mg,4,CNIS 2025 (primer nivel): alternativa
+Epilepsia,^carbamazepina$@tableta 400 mg,8,CNIS 2025 (primer nivel): alternativa
+Epilepsia,^fenobarbital$@tableta 100 mg,6,CNIS 2025 (primer nivel): alternativa
+Epilepsia,^primidona$@tableta 250 mg,4,CNIS 2025 (primer nivel): alternativa
+Migraña,^propranolol$@tableta 10 mg,8,CNIS 2025 (primer nivel): alternativa
+Artritis reumatoide,^prednisona$@tableta 20 mg,4,CNIS 2025 (primer nivel): alternativa
+Osteoartrosis,^meloxicam$@tableta 15 mg,6,CNIS 2025 (primer nivel): alternativa
+Osteoartrosis,^piroxicam$@cápsula o tableta 20 mg,4,CNIS 2025 (primer nivel): alternativa
+Psoriasis,^mometasona$@ungüento 0\.100 g,8,CNIS 2025 (primer nivel): alternativa

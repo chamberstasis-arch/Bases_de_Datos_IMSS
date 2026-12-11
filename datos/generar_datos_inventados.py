@@ -869,6 +869,16 @@ def preparar(n_total, cobertura=False):
             titulares.append((t, hasta, eid))
             t = hasta + timedelta(days=1)
 
+    def apoyo(u, area, cid, turno, j):
+        """El personal que atiende con cada médico (plantilla real: médicos 18 %, enfermería 27 %): una enfermera en su
+        consultorio y su turno (dos en dos de cada cinco), una asistente médica y uno o dos administrativos del área (admisión y archivo) que
+        comparten el cuarto de trabajo del servicio."""
+        for _ in range(1 + (cid % 5 < 2)):                      # una enfermera por médico y una segunda en dos de cada cinco
+            plaza(u, area, 'enfermeria', cons=cid, turno=turno, cedula=R.random() < 0.5)
+        plaza(u, area, 'asistente_medica', cons=cid, turno=turno, cedula=False)
+        for _ in range(1 + cid % 2):
+            plaza(u, area, 'administrativo', cedula=False)
+
     G.consultorios = defaultdict(list)                          # (unidad, área) -> [(consultorio, plaza)]
     G.vespertino = {}                                           # consultorio de medicina familiar -> plaza vespertina
     G.plazas_medico = defaultdict(list)                         # unidad -> [plaza de médico]
@@ -895,9 +905,11 @@ def preparar(n_total, cobertura=False):
                 pl = plaza(u, area, 'medico', esp, cons=cid, turno=turno)
                 G.consultorios[(u, area)].append((cid, pl))
                 G.plazas_medico[u].append(pl)
+                apoyo(u, area, cid, turno, j)
                 if area == 1:                                   # medicina familiar: otro médico en el turno vespertino
                     G.vespertino[cid] = plaza(u, area, 'medico', esp, cons=cid, turno='vespertino')
                     G.plazas_medico[u].append(G.vespertino[cid])
+                    apoyo(u, area, cid, 'vespertino', j)
         G.especialidades[u] = sorted({a for (x, a) in G.consultorios if x == u and a not in (1, 3, 8, 9)})
         extra = 1 + int(pob // 60000)
         for area, (puesto, cuantos) in LIBERA.items():

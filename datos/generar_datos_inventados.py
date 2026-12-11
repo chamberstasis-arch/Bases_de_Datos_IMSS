@@ -1112,7 +1112,7 @@ def en_estado(d, e):
 HIJOS_POR_EDAD = {'menor de 25': {0: 66, 1: 24, 2: 8.5, 3: 1.5},
                   '25 a 54': {0: 18, 1: 25, 2: 27, 3: 14.7, 4: 7, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
                   '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
-                  '65 y más': {0: 92, 1: 7, 2: 1}}
+                  '65 y más': {0: 92.7, 1: 6.3, 2: 1}}
 ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
 P_PAREJA = {True: 66, False: 97}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
 TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
@@ -1409,7 +1409,7 @@ def generar_estado(k):
             fin = t + timedelta(days=int(R.expovariate(1 / 2600)) + 180)
             if hasta and fin >= hasta:
                 fin = hasta
-            if fin >= HOY and R.random() < 0.93:                # empleo vigente: registro vigente, sin repetir
+            if fin >= HOY and (blindar[0] or R.random() < 0.93):                # empleo vigente: registro vigente, sin repetir
                 r = tomar([x for x in del_registro('10') if x not in abiertos] or del_registro('10'))
                 abiertos.add(r)
                 afiliar(p, r, diez, t)
@@ -1425,7 +1425,7 @@ def generar_estado(k):
             afiliar(p, tomar(del_registro('10', vigentes=False)), diez, t, baja=fin)
             if hasta and fin >= hasta:
                 return
-            t = fin + timedelta(days=0 if R.random() < 0.55 else R.randrange(30, 720))
+            t = fin + timedelta(days=0 if blindar[0] or R.random() < 0.55 else R.randrange(30, 720))
 
     def registrar(titular, b, clave_p, alta, fin=None):
         alta = max(alta, min(a[5] for a in afil[titular]))      # desde que el titular está afiliado
@@ -1867,12 +1867,12 @@ def generar_estado(k):
             {'17': caso_modalidad_17, 'D2': caso_cambio_de_titular}[caso]()
 
     primero = G.pequena                                         # cargas chicas: el primer titular de cada estado, sin pareja y ordinario (sql/31 lo toma)
-    while len(personas) < objetivo:
+    while len(personas) < objetivo or celdas_pend:
         if celdas_pend and len(personas) >= 25:
             pa, k_, a_ = celdas_pend.pop()
             blindar[0] = True
             t_, nac_, sx_, a1_, a2_, h_ = caso_titular('celda', 'OR', 48)
-            edades_h = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19][:k_]       # hijos espaciados: caben todos
+            edades_h = [1, 2, 4, 5, 7, 8, 10, 11, 13, 14][:k_]       # todos menores de 16: ninguno se va a su propia modalidad 32
             armar_hogar(t_, nac_, sx_, a1_, a2_, h_, k_, (pa, False) if pa else None, a_,
                         [(c_, 'HIJO' if c_ < 16 else 'HEST') for c_ in edades_h] or None)
             blindar[0] = False

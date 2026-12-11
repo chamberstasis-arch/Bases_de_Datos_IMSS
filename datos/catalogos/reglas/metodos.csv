@@ -1,72 +1,72 @@
-estudio,metodo,fuente
-Ácido Úrico,Fotometría enzimática automatizada,
-Urea/Nitrógeno Ureico,Fotometría enzimática automatizada,
-Creatinina,Fotometría (Jaffé cinético),
-Microalbumina,Inmunoturbidimetría,
-Proteínas totales,Fotometría enzimática automatizada,
-Albúmina,Fotometría enzimática automatizada,
-Bilirrubina Directa,Fotometría enzimática automatizada,
-Bilirrubinas Totales,Fotometría enzimática automatizada,
-Fosfatasa Alcalina,Fotometría enzimática automatizada,
-Gamma Glutamil Transferasa (GGT),Fotometría enzimática automatizada,
-Aspartato Aminotransferasa (AST),Fotometría enzimática automatizada,
-Alanina Aminotransferasa (ALT),Fotometría enzimática automatizada,
-Lactato Deshidrogenasa (DHL),Fotometría enzimática automatizada,
-Amilasa,Fotometría enzimática,
-Lipasa,Fotometría enzimática,
-Glucosa,Fotometría enzimática (glucosa oxidasa),
-Colesterol,Fotometría enzimática automatizada,
-"Colesterol, Lipoproteínas de Alta Densidad (HDL)",Fotometría enzimática colorimétrica,
-"Colesterol, Lipoproteínas de Baja Densidad (LDL)",Fotometría enzimática colorimétrica,
-Triglicéridos,Fotometría enzimática automatizada,
-Creatin Fosfoquinasa (CPK) Total,Inmunoensayo por quimioluminiscencia,
-"CPK, fracción MB enzimática (CPK-MBe)",Inmunoensayo por quimioluminiscencia,
-Potasio,Potenciometría con electrodo ion selectivo (ISE),
-Sodio,Potenciometría con electrodo ion selectivo (ISE),
-Cloro,Potenciometría con electrodo ion selectivo (ISE),
-Calcio,Potenciometría con electrodo ion selectivo (ISE),
-Fósforo,Potenciometría con electrodo ion selectivo (ISE),
-Magnesio,Potenciometría con electrodo ion selectivo (ISE),
-Hierro,Fotometría colorimétrica e inmunoturbidimetría,
-Ferritina,Fotometría colorimétrica e inmunoturbidimetría,
-Transferrina,Fotometría colorimétrica e inmunoturbidimetría,
-Capacidad de fijación de Hierro,Fotometría colorimétrica e inmunoturbidimetría,
-Hemoglobina Fecal (FIT),Microscopía e inmunocromatografía (sangre oculta),
-Citometría Hemática,Citometría de flujo e impedancia (analizador hematológico),
-Tiempo de Protrombina (TP),Coagulometría (detección óptica del coágulo),
-Tiempo de Tromboplastina Parcial activada (TTPa),Coagulometría (detección óptica del coágulo),
-"Fibrinógeno, método de Clauss",Coagulometría (método de Clauss),
-Dímero D (cuantitativo),Inmunoturbidimetría,
-Examen General de Orina,Fotometría de reflexión (tira reactiva) y microscopía del sedimento,https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
-Gases en sangre,"Electroquímica (electrodos de pH, pO2 y pCO2)",
-Cultivo (sólo aislamiento),"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
-Sensibilidad bacteriana,"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
-Factor reumatoide,Inmunoturbidimetría,
-"Proteína C Reactiva, cuantitativa",Inmunoturbidimetría,
-Anticuerpos contra Estreptolisina O,Inmunoturbidimetría,
-Reacciones febriles,Aglutinación en placa,
-Troponina I/T Semicuantitativa,Inmunoensayo por quimioluminiscencia,
-"Propéptido Natriurético Cerebral N terminal, NT-proBNP",Inmunoensayo por quimioluminiscencia,
-"Tirotropina, Hormona Estimulante de la Tiroides (TSH)",Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Triyodotironina (T3) Libre,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Triyodotironina (T3) Total,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Tiroxina (T4) Libre,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Tiroxina (T4) Total,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Cortisol,Inmunoensayo por quimioluminiscencia,
-Prolactina,Inmunoensayo por quimioluminiscencia,
-"Prueba rápida de embarazo, fracción beta de la HGC",Inmunocromatografía,
-"Gonadotropina Coriónica, cuantitativa",Inmunoensayo por quimioluminiscencia,
-Insulina,Inmunoensayo por quimioluminiscencia,
-Antígeno Prostático Específico Total,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Antígeno Prostático Específico Libre,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Antígeno de superficie del Virus de Hepatitis B (HBsAg),Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Anticuerpos Totales contra VHC (Anti-VHC),Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
-Anticuerpos contra VIH 1 y 2,Inmunoensayo por quimioluminiscencia,
-Anticuerpos contra Reaginas (R.P.R./V.D.R.L.),Floculación en lámina (VDRL),
-Hemoglobina A1c,Cromatografía de intercambio iónico (HPLC),https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
-Velocidad de Sedimentación Globular (VSG),Método de Westergren,
-Recuento de Reticulocitos,Citometría de flujo con fluorescencia,
-Grupo sanguíneo y factor Rh,Hemaglutinación en columna (gel),
-Coproparasitoscópico seriado (3 muestras),Microscopía directa y de concentración (Faust),
-Baciloscopía en expectoración (BAAR seriada),Tinción de Ziehl-Neelsen y microscopía,https://imss.gob.mx/sites/all/statics/pdf/marconormativo/NormasOficiales/4350.pdf#page=4
-Citología cervical (Papanicolaou),Tinción de Papanicolaou y microscopía,https://revistamedica.imss.gob.mx/index.php/revista_medica/article/view/4343
+clave,estudio,metodo,fuente
+40.01.001,Ácido Úrico,Fotometría enzimática automatizada,
+40.01.002,Urea/Nitrógeno Ureico,Fotometría enzimática automatizada,
+40.01.003,Creatinina,Fotometría (Jaffé cinético),
+40.01.004,Microalbumina,Inmunoturbidimetría,
+40.01.005,Proteínas totales,Fotometría enzimática automatizada,
+40.01.007,Albúmina,Fotometría enzimática automatizada,
+40.01.008,Bilirrubina Directa,Fotometría enzimática automatizada,
+40.01.009,Bilirrubinas Totales,Fotometría enzimática automatizada,
+40.01.010,Fosfatasa Alcalina,Fotometría enzimática automatizada,
+40.01.011,Gamma Glutamil Transferasa (GGT),Fotometría enzimática automatizada,
+40.01.012,Aspartato Aminotransferasa (AST),Fotometría enzimática automatizada,
+40.01.013,Alanina Aminotransferasa (ALT),Fotometría enzimática automatizada,
+40.01.014,Lactato Deshidrogenasa (DHL),Fotometría enzimática automatizada,
+40.01.015,Amilasa,Fotometría enzimática,
+40.01.016,Lipasa,Fotometría enzimática,
+40.01.017,Glucosa,Fotometría enzimática (glucosa oxidasa),
+40.01.018,Colesterol,Fotometría enzimática automatizada,
+40.01.019,"Colesterol, Lipoproteínas de Alta Densidad (HDL)",Fotometría enzimática colorimétrica,
+40.01.020,"Colesterol, Lipoproteínas de Baja Densidad (LDL)",Fotometría enzimática colorimétrica,
+40.01.021,Triglicéridos,Fotometría enzimática automatizada,
+40.01.023,Creatin Fosfoquinasa (CPK) Total,Inmunoensayo por quimioluminiscencia,
+40.01.024,"CPK, fracción MB enzimática (CPK-MBe)",Inmunoensayo por quimioluminiscencia,
+40.01.026,Potasio,Potenciometría con electrodo ion selectivo (ISE),
+40.01.027,Sodio,Potenciometría con electrodo ion selectivo (ISE),
+40.01.028,Cloro,Potenciometría con electrodo ion selectivo (ISE),
+40.01.029,Calcio,Potenciometría con electrodo ion selectivo (ISE),
+40.01.030,Fósforo,Potenciometría con electrodo ion selectivo (ISE),
+40.01.031,Magnesio,Potenciometría con electrodo ion selectivo (ISE),
+40.01.032,Hierro,Fotometría colorimétrica e inmunoturbidimetría,
+40.01.033,Ferritina,Fotometría colorimétrica e inmunoturbidimetría,
+40.01.034,Transferrina,Fotometría colorimétrica e inmunoturbidimetría,
+40.01.035,Capacidad de fijación de Hierro,Fotometría colorimétrica e inmunoturbidimetría,
+40.01.050,Hemoglobina Fecal (FIT),Microscopía e inmunocromatografía (sangre oculta),
+40.02.001,Citometría Hemática,Citometría de flujo e impedancia (analizador hematológico),
+40.03.001,Tiempo de Protrombina (TP),Coagulometría (detección óptica del coágulo),
+40.03.002,Tiempo de Tromboplastina Parcial activada (TTPa),Coagulometría (detección óptica del coágulo),
+40.04.016,"Fibrinógeno, método de Clauss",Coagulometría (método de Clauss),
+40.04.017,Dímero D (cuantitativo),Inmunoturbidimetría,
+40.05.001,Examen General de Orina,Fotometría de reflexión (tira reactiva) y microscopía del sedimento,https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
+40.06.001,Gases en sangre,"Electroquímica (electrodos de pH, pO2 y pCO2)",
+40.07.001,Cultivo (sólo aislamiento),"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
+40.07.003,Sensibilidad bacteriana,"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
+40.08.006,Factor reumatoide,Inmunoturbidimetría,
+40.08.008,"Proteína C Reactiva, cuantitativa",Inmunoturbidimetría,
+40.08.009,Anticuerpos contra Estreptolisina O,Inmunoturbidimetría,
+40.08.011,Reacciones febriles,Aglutinación en placa,
+40.09.001,Troponina I/T Semicuantitativa,Inmunoensayo por quimioluminiscencia,
+40.09.005,"Propéptido Natriurético Cerebral N terminal, NT-proBNP",Inmunoensayo por quimioluminiscencia,
+40.09.009,"Tirotropina, Hormona Estimulante de la Tiroides (TSH)",Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.09.010,Triyodotironina (T3) Libre,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.09.011,Triyodotironina (T3) Total,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.09.013,Tiroxina (T4) Libre,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.09.014,Tiroxina (T4) Total,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.09.019,Cortisol,Inmunoensayo por quimioluminiscencia,
+40.09.024,Prolactina,Inmunoensayo por quimioluminiscencia,
+40.09.031,"Prueba rápida de embarazo, fracción beta de la HGC",Inmunocromatografía,
+40.09.032,"Gonadotropina Coriónica, cuantitativa",Inmunoensayo por quimioluminiscencia,
+40.09.039,Insulina,Inmunoensayo por quimioluminiscencia,
+40.10.007,Antígeno Prostático Específico Total,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.10.008,Antígeno Prostático Específico Libre,Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.12.016,Antígeno de superficie del Virus de Hepatitis B (HBsAg),Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.12.022,Anticuerpos Totales contra VHC (Anti-VHC),Inmunoensayo por quimioluminiscencia,https://reposipot.imss.gob.mx/OOAD/GUERRERO-CAE/CONTRATOS_TESTADOS_2024/PRIMER_TRISMESTRE_2024/S4M0008.pdf#page=29
+40.12.026,Anticuerpos contra VIH 1 y 2,Inmunoensayo por quimioluminiscencia,
+40.12.072,Anticuerpos contra Reaginas (R.P.R./V.D.R.L.),Floculación en lámina (VDRL),
+40.14.001,Hemoglobina A1c,Cromatografía de intercambio iónico (HPLC),https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
+LAB-C01,Velocidad de Sedimentación Globular (VSG),Método de Westergren,
+LAB-C02,Recuento de Reticulocitos,Citometría de flujo con fluorescencia,
+LAB-C03,Grupo sanguíneo y factor Rh,Hemaglutinación en columna (gel),
+LAB-C04,Coproparasitoscópico seriado (3 muestras),Microscopía directa y de concentración (Faust),
+LAB-C05,Baciloscopía en expectoración (BAAR seriada),Tinción de Ziehl-Neelsen y microscopía,https://imss.gob.mx/sites/all/statics/pdf/marconormativo/NormasOficiales/4350.pdf#page=4
+LAB-C06,Citología cervical (Papanicolaou),Tinción de Papanicolaou y microscopía,https://revistamedica.imss.gob.mx/index.php/revista_medica/article/view/4343

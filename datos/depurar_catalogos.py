@@ -134,9 +134,10 @@ SALIDAS = {
     'afiliacion/ocupacion_sinco': 'codigo,descripcion',
     'afiliacion/puesto': 'puesto,modalidad,actividad,codigo_sinco,alternativas_sinco,origen',
     'afiliacion/modalidad': FUENTES['modalidad'][1],
-    'laboratorio/estudio': 'estudio_id,clave,nombre,nivel_atencion_minimo',
+    'laboratorio/estudio': 'estudio_id,clave,nombre,nivel_atencion_minimo,preparacion',
+    'laboratorio/estudio_area': 'estudio_id,area_medica_id',
     'laboratorio/estudio_laboratorio': 'estudio_id,grupo,muestra',
-    'laboratorio/estudio_gabinete': 'estudio_id,modalidad,medio_contraste,preparacion',
+    'laboratorio/estudio_gabinete': 'estudio_id,modalidad,medio_contraste',
     'laboratorio/equivalencia_estudio': 'estudio_proyecto_id,nombre_proyecto,estudio_ids,tipo_equivalencia',
     'laboratorio/parametro': FUENTES['parametro'][1],
     'laboratorio/detalle_estudio': FUENTES['detalle_estudio'][1],
@@ -155,7 +156,7 @@ SALIDAS = {
     'reglas/modalidad': 'clave,regimen,registro,servicio_medico',
     'reglas/registro_grupo': 'orden,grupo,rfc,razon_social,modalidades',
     'reglas/parametros': 'nombre,valor,descripcion',
-    'reglas/metodos': FUENTES['metodos'][1],
+    'reglas/metodos': 'clave,estudio,metodo,fuente',
     'reglas/resultados': FUENTES['resultados'][1],
     'reglas/calendario_laboral': FUENTES['calendario_laboral'][1],
     'reglas/dias_festivos': FUENTES['dias_festivos'][1],
@@ -222,10 +223,39 @@ PARAMETRO_CLAVE = {
     'Desarrollo Enteropatógeno en Coprocultivo': '40.07.001', 'Sensibilidad Antimicrobiana (Antibiograma)': '40.07.003',
 }
 
+# K2: preparación de los estudios de laboratorio que no vienen de un estudio del proyecto (inventada, coherente por grupo y muestra)
+PREP_AYUNO = 'Ayuno de 8 horas; presentarse con solicitud médica vigente y carnet'
+PREP_NINGUNA = 'Sin preparación especial; presentarse con solicitud médica vigente y carnet'
+PREPARACION_GRUPO = {
+    'Química Clínica': PREP_AYUNO, 'Hormonas': 'Ayuno de 8 horas; toma matutina salvo indicación médica; suspender biotina 48 horas antes',
+    'Marcadores Tumorales': PREP_NINGUNA, 'Fármacos': 'Toma justo antes de la siguiente dosis (nivel valle), salvo indicación distinta del médico',
+    'Citometría Hemática': PREP_NINGUNA, 'Coagulación': 'Informar al laboratorio si toma anticoagulantes; sin ayuno estricto',
+    'Coagulación Especial': 'Informar al laboratorio si toma anticoagulantes; ayuno de 4 horas',
+    'Gases en Sangre': 'Reposo de 5 a 10 minutos antes de la toma; informar si recibe oxígeno suplementario',
+    'Microbiología': 'Toma antes de iniciar antibióticos, si es posible; recipiente estéril que entrega el laboratorio',
+    'Hemoglobina Glucosilada': PREP_NINGUNA, 'Inmunohematología (banco de sangre)': PREP_NINGUNA,
+    'Micobacterias (programa de tuberculosis)': 'Muestra de la primera expectoración de la mañana, previo enjuague bucal con agua',
+    'Citología (LRCE)': 'Sin relaciones sexuales, duchas ni medicamentos vaginales 48 horas antes; fuera de la menstruación',
+    'Parasitología': 'Muestra fresca en frasco limpio que entrega el laboratorio; sin laxantes ni antidiarreicos 3 días antes',
+}
+PREPARACION_MUESTRA = {
+    'orina': 'Primera orina de la mañana, aseo previo y chorro medio en frasco estéril',
+    'heces': 'Muestra fresca en frasco limpio que entrega el laboratorio; sin laxantes ni antidiarreicos 3 días antes',
+    'expectoración': 'Muestra de la primera expectoración de la mañana, previo enjuague bucal con agua',
+    'exudado cervical': 'Sin relaciones sexuales, duchas ni medicamentos vaginales 48 horas antes; fuera de la menstruación',
+    'líquido cefalorraquídeo': 'Procedimiento a cargo del médico; ayuno de 4 horas y consentimiento informado',
+    'médula ósea o sangre': 'Procedimiento a cargo del médico; sin ayuno estricto; informar si toma anticoagulantes',
+    'sudor': 'Piel limpia y sin cremas en el antebrazo; evitar ejercicio intenso el día previo', 'aire espirado': 'Ayuno de 8 horas; sin fumar ni lavarse los dientes antes de la prueba',
+}
+# áreas médicas (area_medica_id) de los estudios: el laboratorio por grupo y el gabinete por el área de la fuente o su modalidad
+AREA_LAB = {'Microbiología': 51, 'Citología (LRCE)': 47, 'Inmunohematología (banco de sangre)': 48}
+AREA_GAB = {'Imagenología': 46, 'Imagenología intervencionista': 62, 'Gabinete de endoscopía': 50, 'Gabinete de cardiología': 52,
+            'Gabinete de neumología': 53, 'Gabinete de neurofisiología': 54}
+
 # Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
 APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
          'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco',
-         'laboratorio/equivalencia_estudio'}
+         'laboratorio/equivalencia_estudio', 'laboratorio/estudio_area'}
 REFERENCIAS_SALIDA = {'afiliacion/afiliacion'}
 
 # Nombres de estado que no son los del INEGI y a cuál equivalen
@@ -651,7 +681,8 @@ class Depuracion:
         self.estudio, self.estudio_lab, self.estudio_gab = [], [], []
         for r in lab + gab:
             self.estudio.append(dict(estudio_id=str(id_de[r['clave']]), clave=r['clave'], nombre=' '.join(r['nombre'].split()),
-                                     nivel_atencion_minimo=r['nivel_atencion_minimo']))
+                                     nivel_atencion_minimo=r['nivel_atencion_minimo'], preparacion=r.get('preparacion', '')))
+        por_clave = {e['clave']: e for e in self.estudio}
         for r in lab:
             muestra = MUESTRA_CORREGIDA.get(r['clave'], r['muestra'])
             if muestra != r['muestra']:
@@ -659,7 +690,10 @@ class Depuracion:
             self.estudio_lab.append(dict(estudio_id=str(id_de[r['clave']]), grupo=r['nombre_grupo'], muestra=muestra))
         for r in gab:
             self.estudio_gab.append(dict(estudio_id=str(id_de[r['clave']]), modalidad=r['modalidad'],
-                                         medio_contraste='true' if r['medio_contraste'] == 'S' else 'false', preparacion=r['preparacion']))
+                                         medio_contraste='true' if r['medio_contraste'] == 'S' else 'false'))
+        self.estudio_area = [dict(estudio_id=str(id_de[r['clave']]), area_medica_id=str(AREA_LAB.get(r['nombre_grupo'], 45))) for r in lab]
+        self.estudio_area += [dict(estudio_id=str(id_de[r['clave']]), area_medica_id=str(
+            61 if r['modalidad'] == 'Medicina nuclear' else AREA_GAB.get(r['area'], 46))) for r in gab]
         # los 74 estudios del proyecto → sus claves (las de la equivalencia y las que reciben alguno de sus parámetros)
         viejos = {r['estudio_id']: r for r in self.d['estudio']}
         par_nombre = {r['parametro_id']: r['nombre'] for r in self.d['parametro']}
@@ -683,6 +717,14 @@ class Depuracion:
                     lista.append(c)
                 asignado.setdefault(pid, c)
             nuevos_ids[e['estudio_id']] = lista
+        for e in eq_zip:                    # la preparación del estudio del proyecto pasa a su clave «uno a uno»; las demás, por grupo o muestra
+            if e['claves_nuevas'] in por_clave and e['tipo'] == 'laboratorio' and viejos[e['estudio_id']]['preparacion']:
+                por_clave[e['claves_nuevas']]['preparacion'] = ' '.join(viejos[e['estudio_id']]['preparacion'].split())
+        for r in lab:
+            e = por_clave[r['clave']]
+            if not e['preparacion']:
+                e['preparacion'] = (PREPARACION_MUESTRA.get(r['muestra']) if r['muestra'] in PREPARACION_MUESTRA
+                                    else PREPARACION_GRUPO.get(r['nombre_grupo'], PREP_AYUNO if r['muestra'] == 'suero o plasma' else PREP_NINGUNA))
         self.equivalencia = [dict(estudio_proyecto_id=e['estudio_id'], nombre_proyecto=e['nombre_proyecto'],
                                   estudio_ids=';'.join(str(id_de[c]) for c in nuevos_ids[e['estudio_id']]),
                                   tipo_equivalencia=e['tipo_equivalencia'])
@@ -705,7 +747,7 @@ class Depuracion:
         for c in sorted({c for c in asignado.values() if c in set(r['clave'] for r in lab)}, key=lambda c: id_de[c]):
             m = propio.get(c) or prestado.get(c)
             if m:
-                self.metodos.append(dict(estudio=nombre_de[c], metodo=m['metodo'], fuente=m['fuente']))
+                self.metodos.append(dict(clave=c, estudio=nombre_de[c], metodo=m['metodo'], fuente=m['fuente']))
         self.parametro = sorted(self.d['parametro'], key=lambda r: int(r['parametro_id']))
         self.resultados = self.d['resultados']
         self.calendario = self.d['calendario_laboral']
@@ -1287,6 +1329,7 @@ class Depuracion:
             'afiliacion/modalidad': self.modalidad,
             'laboratorio/estudio': self.estudio, 'laboratorio/estudio_laboratorio': self.estudio_lab,
             'laboratorio/estudio_gabinete': self.estudio_gab, 'laboratorio/equivalencia_estudio': self.equivalencia,
+            'laboratorio/estudio_area': self.estudio_area,
             'laboratorio/parametro': self.parametro,
             'laboratorio/detalle_estudio': self.detalle_estudio,
             'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento, 'clinica/farmacia': self.farmacia,
@@ -1459,6 +1502,8 @@ class Validacion:
         for e in est.values():
             if e['nivel_atencion_minimo'] not in ('1', '2', '3'):
                 self.error('laboratorio/estudio', e['estudio_id'], f'nivel_atencion_minimo «{e["nivel_atencion_minimo"]}» fuera del CHECK')
+            if not e['preparacion']:
+                self.error('laboratorio/estudio', e['estudio_id'], 'preparación vacía')
             if len(e['nombre']) > 160:
                 self.error('laboratorio/estudio', e['estudio_id'], 'nombre de más de 160 caracteres')
             if len(e['clave']) > 12:
@@ -1474,12 +1519,21 @@ class Validacion:
             orden = sorted(ids, key=lambda k: est[k]['clave'] if k in est else '')
             if [int(k) for k in orden] != list(range(desde, desde + len(orden))):
                 self.error('laboratorio/estudio', f'desde {desde}', 'los estudio_id no son consecutivos por clave')
+        categorias = {x['area_medica_id']: x['categoria'] for x in t['organizacion/area_medica']}
+        areas_de = Counter(x['estudio_id'] for x in t['laboratorio/estudio_area'])
+        for x in t['laboratorio/estudio_area']:
+            if x['estudio_id'] not in est:
+                self.error('laboratorio/estudio_area', x['estudio_id'], 'estudio inexistente')
+            elif categorias.get(x['area_medica_id']) != ('laboratorio' if x['estudio_id'] in lab else 'gabinete'):
+                self.error('laboratorio/estudio_area', x['estudio_id'], 'el área no es de la categoría del subtipo del estudio')
+        if set(areas_de) != set(est) or any(n != 1 for n in areas_de.values()):
+            self.error('laboratorio/estudio_area', '*', 'no hay exactamente una área por estudio')
         for e in t['laboratorio/estudio_laboratorio']:
             if not e['grupo'] or not e['muestra']:
                 self.error('laboratorio/estudio_laboratorio', e['estudio_id'], 'grupo o muestra vacío')
         for e in t['laboratorio/estudio_gabinete']:
-            if e['medio_contraste'] not in ('true', 'false') or not e['preparacion'] or not e['modalidad']:
-                self.error('laboratorio/estudio_gabinete', e['estudio_id'], 'modalidad, medio_contraste o preparación inválidos')
+            if e['medio_contraste'] not in ('true', 'false') or not e['modalidad']:
+                self.error('laboratorio/estudio_gabinete', e['estudio_id'], 'modalidad o medio_contraste inválidos')
         for q in t['laboratorio/equivalencia_estudio']:
             for k in q['estudio_ids'].split(';'):
                 if k not in est:
@@ -1901,7 +1955,7 @@ FUENTE_DE = {
     'afiliacion/fraccion': 'racerf', 'afiliacion/afiliacion': 'afiliacion', 'afiliacion/ocupacion_sinco': 'puestos',
     'afiliacion/puesto': 'puestos', 'afiliacion/modalidad': 'modalidad', 'laboratorio/estudio': 'estudio',
     'laboratorio/parametro': 'parametro', 'laboratorio/detalle_estudio': 'detalle_estudio', 'clinica/especialidad': 'especialidad',
-    'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
+    'laboratorio/estudio_area': 'estudio', 'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
     'clinica/triage_signo': 'triage_colores', 'clinica/triage_gravedad': 'triage_gravedad',
     'clinica/signos_normales_menores': 'signos_vitales', 'clinica/crecimiento': 'crecimiento', 'clinica/imc_menores': 'imc_menores',
     'clinica/obesidad': 'obesidad', 'reglas/modalidad': 'modalidad_regla', 'reglas/registro_grupo': 'registro_grupo',
@@ -1909,6 +1963,7 @@ FUENTE_DE = {
     'reglas/dias_festivos': 'dias_festivos',
 }
 DESCRIPCION = {
+    'laboratorio/estudio_area': 'área médica que realiza cada estudio (apoya al generador)',
     'laboratorio/equivalencia_estudio': 'cada estudio del proyecto (1–74) y los estudio_id oficiales en que se reparte (apoya al generador)',
     'laboratorio/estudio_laboratorio': 'subtipo laboratorio: grupo y muestra', 'laboratorio/estudio_gabinete': 'subtipo gabinete: modalidad, contraste y preparación',
     'organizacion/area_medica': 'servicios médicos (medicina familiar, urgencias, laboratorio…) con su categoría',

@@ -820,20 +820,22 @@ def preparar(n_total, cobertura=False):
     filas = defaultdict(list)
     curps_empleado = set()
     G.turno_de = {}                                             # empleado -> su turno
+    G.identidad = {}                                            # empleado -> (sexo, nacimiento, nombre, apellidos, CURP)
 
-    def empleado(u, area, puesto, esp, cedula, nac, cons, turno):
+    def empleado(u, area, puesto, esp, cedula, nac, cons, turno, contrato=None):
         eid = len(filas['empleado']) + 1
         sexo = R.choice('HM')
         nom, a1, a2 = nombre_para(sexo, nac), apellido(), apellido()
         ced = f'0{eid:07d}' if cedula else None
         ced_esp = f'1{eid:07d}' if cedula and esp else None
         curp = curp_completa(curp_base(nom, a1, a2, nac, sexo), nac.year, curps_empleado, R)
-        contrato = R.choices(['base', 'confianza', 'eventual', 'sustituto'], [78, 10, 7, 5])[0]
+        contrato = contrato or R.choices(['base', 'confianza', 'eventual', 'sustituto'], [78, 10, 7, 5])[0]
         tel = telefono() if R.random() < 0.6 else None
         if turno is None:                                       # sin R: el resto de los datos no cambia
             turno = (('matutino', 'vespertino', 'nocturno')[eid % 3] if u not in G.cons_mf and puesto == 'enfermeria'
                      else ('matutino', 'vespertino')[eid % 2] if puesto == 'enfermeria' else 'matutino')
         G.turno_de[eid] = turno
+        G.identidad[eid] = (sexo, nac, nom, a1, a2, curp)
         filas['empleado'].append((eid, cons, G.especialidad[esp] if esp else None, f'F{eid:07d}', curp,
                                   nom, a1, a2, puesto, contrato, turno, ced, ced_esp, tel,
                                   correo(nom, a1, eid, 'example.org')))
@@ -856,7 +858,7 @@ def preparar(n_total, cobertura=False):
             cuartos[(u, area)] = nuevo_consultorio(u, area)
         return cuartos[(u, area)]
 
-    def plaza(u, area, puesto, esp=None, cedula=True, cons=None, turno=None):
+    def plaza(u, area, puesto, esp=None, cedula=True, cons=None, turno=None, contrato=None):
         """Sucesión de titulares desde antes de 2000 hasta después del corte; edad de 27 a 65 mientras la ocupan.
         Todos los titulares quedan en el mismo consultorio (o cuarto de trabajo) y turno."""
         if cons is None:
@@ -867,12 +869,22 @@ def preparar(n_total, cobertura=False):
             dur = min(R.randint(6, 22), 65 - e0)
             nac = anios(t, -e0) - timedelta(days=R.randrange(1, 365))
             hasta = anios(t, dur)
-            eid = empleado(u, area, puesto, esp, cedula, nac, cons, turno)
+            eid = empleado(u, area, puesto, esp, cedula, nac, cons, turno, contrato)
             if hasta >= FIN_ABIERTO:
                 titulares.append((t, None, eid))
                 return titulares
             titulares.append((t, hasta, eid))
             t = hasta + timedelta(days=1)
+
+    def apoyo(u, area, cid, turno, j):
+        """El personal que atiende con cada médico (plantilla real: médicos 18 %, enfermería 27 %): una enfermera en su
+        consultorio y su turno (dos en tres de cada diez), una asistente médica y uno o dos administrativos del área (admisión y archivo) que
+        comparten el cuarto de trabajo del servicio."""
+        for _ in range(1 + (cid % 10 < 3)):                     # una enfermera por médico y una segunda en tres de cada diez
+            plaza(u, area, 'enfermeria', cons=cid, turno=turno, cedula=R.random() < 0.5)
+        plaza(u, area, 'asistente_medica', cons=cid, turno=turno, cedula=False)
+        for _ in range(1 + cid % 2):
+            plaza(u, area, 'administrativo', cedula=False)
 
     G.consultorios = defaultdict(list)                          # (unidad, área) -> [(consultorio, plaza)]
     G.vespertino = {}                                           # consultorio de medicina familiar -> plaza vespertina
@@ -900,9 +912,11 @@ def preparar(n_total, cobertura=False):
                 pl = plaza(u, area, 'medico', esp, cons=cid, turno=turno)
                 G.consultorios[(u, area)].append((cid, pl))
                 G.plazas_medico[u].append(pl)
+                apoyo(u, area, cid, turno, j)
                 if area == 1:                                   # medicina familiar: otro médico en el turno vespertino
                     G.vespertino[cid] = plaza(u, area, 'medico', esp, cons=cid, turno='vespertino')
                     G.plazas_medico[u].append(G.vespertino[cid])
+                    apoyo(u, area, cid, 'vespertino', j)
         G.especialidades[u] = sorted({a for (x, a) in G.consultorios if x == u and a not in (1, 3, 8, 9)})
         extra = 1 + int(pob // 60000)
         for area, (puesto, cuantos) in LIBERA.items():
@@ -915,6 +929,14 @@ def preparar(n_total, cobertura=False):
             plaza(u, 46, 'medico', 'Imagenología Diagnóstica y Terapéutica')
         if 47 in G.areas[u]:
             plaza(u, 47, 'medico', 'Anatomía Patológica')
+        # hospitalización: una enfermera por cada 8 camas censables en cada turno (las camas, unas 1 por 2,000 personas
+        # atendidas, se reparten entre las áreas de internamiento de la unidad), en el cuarto de trabajo del área
+        areas_hosp = [a for a in AREAS_HOSPITAL if a in G.areas[u]]
+        if areas_hosp and not es_umf:
+            por_turno = -(-max(8, round(pob / 2000)) // 8)
+            for turno_h in ('matutino', 'vespertino', 'nocturno'):
+                for k_h in range(por_turno):
+                    plaza(u, areas_hosp[k_h % len(areas_hosp)], 'enfermeria', cedula=R.random() < 0.5, turno=turno_h)
         base = next(a for a in (1, 9, 8, *CONSULTA_AREAS, *sorted(G.areas[u])) if a in G.areas[u])
         for _ in range(2 * extra + (G.cons_mf.get(u, 0) // 3)):
             plaza(u, base, 'enfermeria', cedula=R.random() < 0.5)
@@ -923,6 +945,18 @@ def preparar(n_total, cobertura=False):
         if not es_umf:
             plaza(u, 5 if 5 in G.areas[u] else base, 'trabajo_social', cedula=False)
             plaza(u, 56 if 56 in G.areas[u] else base, 'administrativo', cedula=False)
+
+    # X20: personal en el límite. Un médico residente de urgencias y un laboratorista, los dos en turno nocturno, que además
+    # son derechohabientes (la población toma su identidad: misma CURP, nombre, sexo y nacimiento)
+    G.x20 = []
+    for e in sorted(G.estados, key=lambda e_: -G.objetivo[e_]):      # el estado más poblado que tenga hospital de zona
+        hosp = [x for x in G.hgz_estado[e] if 9 in G.areas[x] and 47 in G.areas[x]]
+        if hosp:
+            u = hosp[0]
+            residente = plaza(u, 9, 'medico', CONSULTA_AREAS[9], cons=nuevo_consultorio(u, 9), turno='nocturno', contrato='residente')
+            laboratorista = plaza(u, 47, 'laboratorista', turno='nocturno')
+            G.x20 = [(e, plan[-1][2]) for plan in (residente, laboratorista)]
+            break
 
     validar_personal(filas)
 
@@ -1806,6 +1840,22 @@ def generar_estado(k):
             if not afil[t]:
                 afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
 
+    def caso_X20():
+        """Un empleado que también es derechohabiente: asegurado con empleo vigente (modalidad 10), con la identidad exacta
+        de su plaza (la del residente nocturno y la del laboratorista nocturno)."""
+        for e_, eid in G.x20:
+            if e_ != estado:
+                continue
+            sexo, nac, nom, a1, a2, curp = G.identidad[eid]
+            t = persona(sexo, nac, a1, a2, hogar_nuevo(), 'titular')
+            if not t:
+                continue
+            personas[t].update(nom=nom, nac=nac, curp_fija=curp)
+            calidad[t] = 'OR'
+            trabajar(t, max(anios(nac, 22), PRIMERA_AFILIACION))
+            if not afil[t]:
+                afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
+
     def caso_X6():
         """Recién nacido (D6): madre asegurada de 28 años con empleo vigente; el bebé nace el 29 de agosto de 2026 y se registra
         como HIJO cinco días después. Su embarazo, el parto, la incapacidad y los controles se arman en casos_x6()."""
@@ -1962,7 +2012,7 @@ def generar_estado(k):
             caso = pendientes_x.pop()
             if objetivo - len(personas) >= 24:                  # en una carga muy chica no caben todos
                 {'X1': lambda: caso_X('X1'), 'X2': lambda: caso_X('X2'), 'X3': caso_X3, 'X4': caso_X4, 'X5': caso_X5, 'X7': caso_X7, 'X8': caso_X8, 'X9': caso_X9,
-                 'X10': caso_X10, 'X6': caso_X6}[caso]()
+                 'X10': caso_X10, 'X6': caso_X6, 'X20': caso_X20}[caso]()
             continue
         u = elegir(umfs, umf_acum)
         i = R.randrange(len(G.consultorios[(u, 1)]))
@@ -2652,6 +2702,29 @@ def generar_estado(k):
         citas_de_p[c['p']].append(c)
     casos_fijos()
     casos_x6()
+
+    def casos_x12():
+        """X12: una urgencia con hospitalización de 18 a 30 días (3 camas y los 3 roles de médico) y, de 3 a 20 días después
+        del egreso, una segunda urgencia con ingreso de la misma persona (reingreso antes de 30 días)."""
+        if 'X12' not in G.casos_estado.get(estado, ()):
+            return
+        con_cama = set(hospitales) | set(altas)
+        for c1 in sorted((c for c in citas if c['tipo'] == 'urgencia' and c['estado'] == 'atendida' and c['u'] in con_cama
+                          and not c.get('amc') and not c.get('terminal') and not c.get('x6') and not c.get('x16')
+                          and datetime(2026, 1, 15) <= c['fh'] <= AHORA - timedelta(days=100)
+                          and not personas[c['p']]['muerte']), key=lambda c: (c['fh'], c['p'])):
+            q = c1['p']
+            dias = R.uniform(18, 30)
+            fin = c1['fh'] + timedelta(days=dias)
+            if any(x is not c1 and c1['fh'] < x['fh'] <= fin + timedelta(days=70) for x in citas_de_p[q]):
+                continue
+            c2 = urgencia_en(q, (fin + timedelta(days=R.randrange(3, 21))).date())
+            if c2:
+                c1['x12'], c2['x12'] = dias, 'reingreso'
+                citas_de_p[q].append(c2)
+                return
+
+    casos_x12()
     agenda = None
 
     citas.sort(key=lambda c: (c['fh'], c['p']))
@@ -2833,6 +2906,9 @@ def generar_estado(k):
             c['estado'], egreso, destino = 'en_atencion', None, None
         if c.get('color_forzado'):
             color = c['color_forzado']
+        if c.get('x12'):                                        # X12: la urgencia que interna y la del reingreso
+            color, destino = 'amarillo', 'hospitalizacion'
+            egreso = c['fh'] + timedelta(hours=6)
         if c.get('x6'):                                         # X6: el parto se atiende en el hospital y la madre se hospitaliza
             color, destino = 'amarillo', 'hospitalizacion'
             egreso = c['fh'] + timedelta(hours=6)
@@ -2897,7 +2973,6 @@ def generar_estado(k):
         f = fin or datetime.max
         return all(f <= a or ini >= (b or datetime.max) for a, b in intervalos)
 
-    x12_pendiente = 'X12' in G.casos_estado.get(estado, ())
     for c, ingreso in sorted(hosp_candidatas, key=lambda x: (x[1], x[0]['id'])):
         u, p = c['u'], c['p']
         x12 = False
@@ -2911,8 +2986,8 @@ def generar_estado(k):
             # estancia lognormal por diagnóstico: promedio de 4 a 5 días y cola de más de 60 (sepsis, EVC y neumonía, más largas)
             largo = 1.8 if re.match(r'A4[01]|I6[0-4]|J1[2-8]|K65|N17', c['dx']) else 1.0
             dias_e = min(90.0, max(0.5, R.lognormvariate(1.0, 0.95) * largo))
-            if x12_pendiente and c['tipo'] == 'urgencia':
-                dias_e, x12 = R.uniform(18, 30), True               # X12: estancia larga, 3 o más camas y los 3 roles de médico
+            if c.get('x12') and c['x12'] != 'reingreso':
+                dias_e, x12 = c['x12'], True                        # X12: estancia larga, 3 o más camas y los 3 roles de médico
             fin = ingreso + timedelta(days=dias_e)
             if fin >= AHORA:
                 fin = None
@@ -2952,8 +3027,6 @@ def generar_estado(k):
             rol = ['tratante', 'residente', 'interconsultante'][k3] if x12 else (
                 'tratante' if k3 == 0 else R.choice(['residente', 'interconsultante']))
             filas['medico_trata'].append((len(filas['medico_trata']) + 1, iid, quien(pl, ingreso.date()), rol, ingreso, fin))
-        if x12:
-            x12_pendiente = False
         if fin:
             if c['id'] in forzadas:
                 tipo, condicion, indicaciones, recibe = 'defuncion', None, None, 'Familiar responsable (ficticio)'
@@ -3329,6 +3402,9 @@ def generar_estado(k):
                               None, None))
         return cid, cuando
 
+    # estudios cuyo resultado es el grupo sanguíneo o el Rh: a quien se le entregan, su tipo de sangre ya se conoce
+    ids_sangre = {n for n, renglones in G.renglones.items()
+                  if any(G.resultado_regla.get(texto(par['nombre']), (None,))[0] in ('grupo_sanguineo', 'factor_rh') for _, par in renglones)}
     # X14: en la cita marcada, dos solicitudes: una de 12 estudios de laboratorio con todos los estados (entregado, liberado sin
     # entregar, realizado sin liberar y pendiente) y otra cancelada
     trabajos = [(c, 'x14a' if c.get('x14') else None, None) for c in citas] + [(c, 'x14b', None) for c in citas if c.get('x14')]
@@ -3395,6 +3471,10 @@ def generar_estado(k):
                     R.sample(posibles, min(len(posibles), 12 if modo == 'x14a' else 2 if modo else R.choices([1, 2, 3], [50, 32, 18])[0])))
         # cada pedido se reparte en sus claves oficiales (un perfil son varios renglones); una clave no se repite en la orden
         claves_orden = list(dict.fromkeys(n for i in elegidos for n in G.equiv[i]))
+        if personas[p].get('x10'):                              # sin tipo de sangre a propósito: no se le piden grupo ni Rh
+            claves_orden = [n for n in claves_orden if n not in ids_sangre]
+            if not claves_orden:
+                continue
         sid = len(filas['solicitud_estudio']) + 1
         orden = c['fh'] + timedelta(minutes=15)
         if urgente:
@@ -3489,8 +3569,8 @@ def generar_estado(k):
                     numero = str(R.randrange(10000, 1000000)) if crece else '0'     # UFC/mL; sin desarrollo, 0
                     filas['resultado'].append((len(filas['resultado']) + 1, did, par['parametro_id'], numero, None))
                     continue
-                if regla in ('grupo_sanguineo', 'factor_rh') and p in sin_sangre0:
-                    continue                                    # sin grupo sanguíneo registrado, no hay resultado que coincida
+                if regla in ('grupo_sanguineo', 'factor_rh'):
+                    sin_sangre0.discard(p)                      # el estudio entregado da su tipo de sangre: queda registrado
                 if regla == 'grupo_sanguineo':
                     palabra = sangre[p][:-1]
                 elif regla == 'factor_rh':
@@ -3722,7 +3802,7 @@ def generar_estado(k):
         raiz = gemelo.get(p, p)
         if raiz == p:
             tiene_madre = any(r[3] == 'MADR' for r in reg_titular.get(p, ()))
-            if R2.random() < 0.012 and not tiene_madre and info['rol'] in ('titular', 'pareja', 'padre'):
+            if R2.random() < 0.012 and not tiene_madre and info['rol'] in ('titular', 'pareja', 'padre') and not info.get('curp_fija'):
                 sin_ap2.add(p)
             if p in sin_sangre0:
                 sin_sangre.add(p)
@@ -3760,6 +3840,7 @@ def generar_estado(k):
         agregado = f'{"M" if info["sexo"] == "H" else "F"}{info["nac"]:%Y}{calidad_}'
         filas['derechohabiente'].append((p, numero, agregado,
                                          f'={gemelo[p]}' if p in gemelo else      # la CURP de su otro registro
+                                         f'!{info["curp_fija"]}' if info.get('curp_fija') else
                                          curp_base(info['nom'], info['ap1'], None if p in sin_ap2 else info['ap2'], info['nac'], info['sexo']),
                                          info['nom'], info['ap1'], None if p in sin_ap2 else info['ap2'], info['sexo'], info['nac'], nacio,
                                          min(altas_), info['muerte'], None if p in sin_sangre else sangre[p], *d, tel, mail))
@@ -3884,6 +3965,9 @@ def unir_tabla(args):
                     if es_persona:
                         if fila[i_curp][0] == '=':
                             fila[i_curp] = curp_local[int(fila[i_curp][1:])]
+                        elif fila[i_curp][0] == '!':            # la de un empleado que también es derechohabiente
+                            fila[i_curp] = fila[i_curp][1:]
+                            usados.add(fila[i_curp][:17])
                         else:
                             fila[i_curp] = curp_completa(fila[i_curp], int(fila[i_nac][:4]), usados, rnd)
                         curp_local[int(fila[0]) - off.get('P', 0)] = fila[i_curp]
@@ -3994,6 +4078,8 @@ def main():
     G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
     G.casos_estado[por_poblacion[0]].append('X6')
     G.casos_estado[por_poblacion[3]] = ['X5', 'X7', 'X8']
+    if G.x20:
+        G.casos_estado[G.x20[0][0]] = G.casos_estado.get(G.x20[0][0], []) + ['X20']
     if a.casos_minimos:
         G.casos_estado[por_poblacion[0]].append('D2')
         con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))

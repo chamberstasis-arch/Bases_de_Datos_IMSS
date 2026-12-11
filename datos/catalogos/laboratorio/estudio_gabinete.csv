@@ -1,0 +1,163 @@
+estudio_id,modalidad,medio_contraste,preparacion
+470,Radiología simple,false,No requiere preparación; retirar objetos metálicos
+471,Radiología simple,false,No requiere preparación; retirar objetos metálicos
+472,Radiología simple,false,No requiere preparación
+473,Radiología simple,false,"Retirar aretes, pasadores y prótesis removibles"
+474,Radiología simple,false,Retirar aretes y lentes
+475,Radiología simple,false,Retirar aretes y lentes
+476,Radiología simple,false,No requiere preparación
+477,Radiología simple,false,No requiere preparación
+478,Radiología simple,false,Retirar prótesis dentales removibles
+479,Radiología simple,false,No requiere preparación
+480,Radiología simple,false,No requiere preparación
+481,Radiología simple,false,Evacuar antes del estudio
+482,Radiología simple,false,No requiere preparación
+483,Radiología simple,false,Ayuno de 4 horas
+484,Radiología simple,false,No requiere preparación
+485,Radiología simple,false,No requiere preparación
+486,Radiología simple,false,No requiere preparación
+487,Radiología simple,false,No requiere preparación
+488,Radiología simple,false,No requiere preparación
+489,Radiología simple,false,No requiere preparación
+490,Radiología simple,false,No requiere preparación
+491,Radiología simple,false,No requiere preparación
+492,Radiología simple,false,No requiere preparación
+493,Radiología contrastada / fluoroscopía,true,Ayuno de 8 horas
+494,Radiología contrastada / fluoroscopía,true,Ayuno de 8 horas; no fumar
+495,Radiología contrastada / fluoroscopía,true,Ayuno de 8 horas
+496,Radiología contrastada / fluoroscopía,true,Dieta líquida 24 horas y preparación intestinal con laxante
+497,Radiología contrastada / fluoroscopía,true,"Ayuno de 8 horas, laxante la noche previa; creatinina sérica reciente"
+498,Radiología contrastada / fluoroscopía,true,Urocultivo negativo reciente
+499,Radiología contrastada / fluoroscopía,true,Ayuno de 8 horas
+500,Radiología contrastada / fluoroscopía,true,Entre los días 7 y 11 del ciclo; sin relaciones sexuales desde la menstruación
+501,Radiología contrastada / fluoroscopía,true,Ayuno de 6 horas
+502,Radiología contrastada / fluoroscopía,true,Ayuno de 8 horas; tiempos de coagulación
+503,Radiología contrastada / fluoroscopía,true,Ayuno de 6 horas; suspender anticoagulantes
+504,Radiología contrastada / fluoroscopía,true,No requiere preparación
+505,Radiología contrastada / fluoroscopía,true,No requiere preparación
+506,Radiología contrastada / fluoroscopía,true,No requiere preparación
+507,Radiología contrastada / fluoroscopía,true,No exprimir el pezón 48 horas antes
+508,Mastografía,false,"Sin desodorante, talco ni crema en axilas y mamas"
+509,Mastografía,false,"Sin desodorante, talco ni crema; traer estudios previos"
+510,Mastografía,false,"Sin desodorante, talco ni crema"
+511,Ultrasonido,false,Ayuno de 6 a 8 horas
+512,Ultrasonido,false,Ayuno de 8 horas
+513,Ultrasonido,false,Vejiga llena: tomar 1 litro de agua 1 hora antes
+514,Ultrasonido,false,Vejiga llena: tomar 1 litro de agua 1 hora antes
+515,Ultrasonido,false,Vejiga vacía
+516,Ultrasonido,false,Primer trimestre con vejiga llena; después sin preparación
+517,Ultrasonido,false,No requiere preparación
+518,Ultrasonido,false,Vejiga llena
+519,Ultrasonido,false,Enema evacuante 2 horas antes
+520,Ultrasonido,false,No requiere preparación
+521,Ultrasonido,false,No requiere preparación
+522,Ultrasonido,false,No requiere preparación
+523,Ultrasonido,false,No requiere preparación
+524,Ultrasonido,false,No requiere preparación
+525,Ultrasonido,false,No requiere preparación
+526,Ultrasonido,false,No requiere preparación
+527,Ultrasonido,false,No requiere preparación
+528,Ultrasonido,false,No requiere preparación
+529,Ultrasonido Doppler,false,No requiere preparación
+530,Ultrasonido Doppler,false,No requiere preparación
+531,Ultrasonido Doppler,false,No requiere preparación
+532,Ultrasonido Doppler,false,No requiere preparación
+533,Ultrasonido Doppler,false,Ayuno de 8 horas
+534,Ultrasonido Doppler,false,Ayuno de 8 horas
+535,Ultrasonido Doppler,false,No requiere preparación
+536,Ultrasonido Doppler,false,No requiere preparación
+537,Tomografía computarizada,false,Retirar objetos metálicos
+538,Tomografía computarizada,true,Ayuno de 6 horas; creatinina sérica reciente
+539,Tomografía computarizada,false,Retirar objetos metálicos
+540,Tomografía computarizada,false,Retirar objetos metálicos
+541,Tomografía computarizada,false,Retirar objetos metálicos
+542,Tomografía computarizada,true,Ayuno de 6 horas; creatinina sérica reciente
+543,Tomografía computarizada,false,Retirar objetos metálicos
+544,Tomografía computarizada,true,Ayuno de 6 horas; creatinina sérica reciente
+545,Tomografía computarizada,false,Retirar objetos metálicos
+546,Tomografía computarizada,false,Ayuno de 6 horas
+547,Tomografía computarizada,true,Ayuno de 6 horas; medio de contraste oral; creatinina sérica reciente
+548,Tomografía computarizada,true,Ayuno de 6 horas; creatinina sérica reciente
+549,Tomografía computarizada,false,No requiere preparación
+550,Tomografía computarizada,false,Retirar objetos metálicos
+551,Tomografía computarizada,false,Retirar objetos metálicos
+552,Tomografía computarizada,false,Retirar objetos metálicos
+553,Tomografía computarizada,true,Ayuno de 6 horas; creatinina sérica reciente
+554,Tomografía computarizada,true,Creatinina sérica reciente
+555,Tomografía computarizada,true,Ayuno de 6 horas; frecuencia cardiaca controlada; creatinina reciente
+556,Tomografía computarizada,true,Preparación intestinal como para colonoscopía
+557,Resonancia magnética,false,"Retirar todo objeto metálico; cuestionario de seguridad (marcapasos, implantes)"
+558,Resonancia magnética,true,Ayuno de 6 horas; creatinina sérica reciente; cuestionario de seguridad
+559,Resonancia magnética,true,Ayuno de 6 horas; cuestionario de seguridad
+560,Resonancia magnética,false,Cuestionario de seguridad
+561,Resonancia magnética,false,Cuestionario de seguridad
+562,Resonancia magnética,false,Cuestionario de seguridad
+563,Resonancia magnética,false,Cuestionario de seguridad
+564,Resonancia magnética,false,Cuestionario de seguridad
+565,Resonancia magnética,false,Cuestionario de seguridad
+566,Resonancia magnética,false,Cuestionario de seguridad
+567,Resonancia magnética,true,Ayuno de 6 horas; cuestionario de seguridad
+568,Resonancia magnética,true,Enema evacuante; cuestionario de seguridad
+569,Resonancia magnética,true,Ayuno de 6 horas; cuestionario de seguridad
+570,Resonancia magnética,false,Ayuno de 6 horas; cuestionario de seguridad
+571,Resonancia magnética,true,Entre los días 7 y 14 del ciclo; cuestionario de seguridad
+572,Resonancia magnética,true,Ayuno de 4 horas; cuestionario de seguridad
+573,Resonancia magnética,true,Cuestionario de seguridad
+574,Resonancia magnética,false,Cuestionario de seguridad
+575,Densitometría ósea,false,Sin calcio 24 horas antes; sin estudios con bario en la semana previa
+576,Medicina nuclear,true,Hidratación abundante; vaciar la vejiga antes de la imagen
+577,Medicina nuclear,true,Suspender levotiroxina/antitiroideos según indicación; sin yodo 4 semanas
+578,Medicina nuclear,true,Ayuno de 4 horas; sin cafeína 24 horas
+579,Medicina nuclear,true,Hidratación
+580,Medicina nuclear,true,No requiere preparación
+581,Medicina nuclear,true,Ayuno de 6 horas
+582,Medicina nuclear,true,Dieta baja en yodo; suspensión de hormona tiroidea
+583,Medicina nuclear,true,Reposo en cuarto oscuro antes de la inyección
+584,Medicina nuclear,true,Ayuno de 6 horas; glucosa capilar menor de 200 mg/dL
+585,Angiografía / hemodinamia,true,"Ayuno de 8 horas; creatinina, tiempos de coagulación; suspender metformina"
+586,Angiografía / hemodinamia,true,Ayuno de 8 horas; creatinina y tiempos de coagulación
+587,Angiografía / hemodinamia,true,Ayuno de 8 horas; creatinina y tiempos de coagulación
+588,Angiografía / hemodinamia,true,Ayuno de 8 horas; creatinina y tiempos de coagulación
+589,Angiografía / hemodinamia,true,Creatinina reciente
+590,Cardiología no invasiva,false,No requiere preparación; piel limpia sin cremas
+591,Cardiología no invasiva,false,Baño previo; no mojar el equipo
+592,Cardiología no invasiva,false,Ropa de manga holgada; anotar actividades
+593,Cardiología no invasiva,false,Ayuno de 3 horas; ropa y calzado deportivo; ajustar betabloqueador según indicación
+594,Cardiología no invasiva,false,No requiere preparación
+595,Cardiología no invasiva,false,No requiere preparación
+596,Cardiología no invasiva,false,Ayuno de 4 horas
+597,Cardiología no invasiva,false,Ayuno de 6 horas; acompañante
+598,Cardiología no invasiva,false,Ayuno de 4 horas
+599,Neurofisiología,false,"Cabello limpio y seco, sin gel; desvelo parcial si se indica"
+600,Neurofisiología,false,Cabello limpio; internamiento o estancia
+601,Neurofisiología,false,Piel limpia sin cremas
+602,Neurofisiología,false,Piel limpia sin cremas
+603,Neurofisiología,false,Cabello limpio; no suspender medicamentos
+604,Neurofisiología,false,Sin cafeína ni siesta el día del estudio
+605,Función pulmonar,false,Sin broncodilatadores de acción corta 4 horas antes; no fumar
+606,Función pulmonar,false,No fumar 24 horas antes
+607,Función pulmonar,false,Ropa y calzado cómodos
+608,Endoscopía,false,Ayuno de 8 horas; acompañante
+609,Endoscopía,false,Dieta líquida 24 horas y preparación intestinal con polietilenglicol; acompañante
+610,Endoscopía,false,Enema evacuante 2 horas antes
+611,Endoscopía,true,Ayuno de 8 horas; tiempos de coagulación; acompañante
+612,Endoscopía,false,Ayuno de 8 horas; acompañante
+613,Endoscopía,false,Ayuno de 8 horas; acompañante
+614,Endoscopía,false,Ayuno de 8 horas; tiempos de coagulación
+615,Endoscopía,false,No requiere preparación
+616,Endoscopía,false,Urocultivo negativo reciente
+617,Endoscopía,false,Fase proliferativa del ciclo
+618,Audiología / otorrino,false,Sin exposición a ruido intenso 12 horas antes
+619,Audiología / otorrino,false,No requiere preparación
+620,Audiología / otorrino,false,Conductos auditivos limpios
+621,Audiología / otorrino,false,Recién nacido dormido o tranquilo
+622,Audiología / otorrino,false,Desvelo o sedación en niños según indicación
+623,Oftalmología,false,Traer lentes
+624,Oftalmología,true,Pupila dilatada; acompañante
+625,Oftalmología,false,Pupila dilatada; acompañante
+626,Oftalmología,false,Pupila dilatada
+627,Oftalmología,false,Sin lentes de contacto 1 semana antes
+628,Ginecología,false,Sin relaciones sexuales ni óvulos 48 horas antes; fuera de la menstruación
+629,Ginecología,false,Haber comido 1 hora antes
+630,Urodinamia,false,Vejiga llena
+631,Urodinamia,false,Urocultivo negativo reciente

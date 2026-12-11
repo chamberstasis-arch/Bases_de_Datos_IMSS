@@ -1,0 +1,470 @@
+estudio_id,grupo,muestra
+1,Química Clínica,suero o plasma
+2,Química Clínica,suero o plasma
+3,Química Clínica,suero o plasma
+4,Química Clínica,suero o plasma
+5,Química Clínica,suero o plasma
+6,Química Clínica,líquidos corporales
+7,Química Clínica,suero o plasma
+8,Química Clínica,suero o plasma
+9,Química Clínica,suero o plasma
+10,Química Clínica,suero o plasma
+11,Química Clínica,suero o plasma
+12,Química Clínica,suero o plasma
+13,Química Clínica,suero o plasma
+14,Química Clínica,suero o plasma
+15,Química Clínica,suero o plasma
+16,Química Clínica,suero o plasma
+17,Química Clínica,suero o plasma
+18,Química Clínica,suero o plasma
+19,Química Clínica,suero o plasma
+20,Química Clínica,suero o plasma
+21,Química Clínica,suero o plasma
+22,Química Clínica,suero o plasma
+23,Química Clínica,suero o plasma
+24,Química Clínica,suero o plasma
+25,Química Clínica,suero o plasma
+26,Química Clínica,suero o plasma
+27,Química Clínica,suero o plasma
+28,Química Clínica,suero o plasma
+29,Química Clínica,suero o plasma
+30,Química Clínica,suero o plasma
+31,Química Clínica,suero o plasma
+32,Química Clínica,suero o plasma
+33,Química Clínica,suero o plasma
+34,Química Clínica,suero o plasma
+35,Química Clínica,suero o plasma
+36,Química Clínica,suero o plasma
+37,Química Clínica,suero o plasma
+38,Química Clínica,suero o plasma
+39,Química Clínica,orina
+40,Química Clínica,orina
+41,Química Clínica,suero o plasma
+42,Química Clínica,suero o plasma
+43,Química Clínica,suero o plasma
+44,Química Clínica,suero o plasma
+45,Química Clínica,suero o plasma
+46,Química Clínica,heces
+47,Química Clínica,heces
+48,Química Clínica,heces
+49,Citometría Hemática,sangre total
+50,Coagulación,suero o plasma
+51,Coagulación,suero o plasma
+52,Coagulación,sangre total
+53,Coagulación Especial,suero o plasma
+54,Coagulación Especial,suero o plasma
+55,Coagulación Especial,suero o plasma
+56,Coagulación Especial,suero o plasma
+57,Coagulación Especial,suero o plasma
+58,Coagulación Especial,suero o plasma
+59,Coagulación Especial,suero o plasma
+60,Coagulación Especial,suero o plasma
+61,Coagulación Especial,suero o plasma
+62,Coagulación Especial,suero o plasma
+63,Coagulación Especial,suero o plasma
+64,Coagulación Especial,suero o plasma
+65,Coagulación Especial,suero o plasma
+66,Coagulación Especial,suero o plasma
+67,Coagulación Especial,suero o plasma
+68,Coagulación Especial,suero o plasma
+69,Coagulación Especial,suero o plasma
+70,Coagulación Especial,suero o plasma
+71,Coagulación Especial,suero o plasma
+72,Coagulación Especial,suero o plasma
+73,Coagulación Especial,suero o plasma
+74,Coagulación Especial,suero o plasma
+75,Coagulación Especial,suero o plasma
+76,Coagulación Especial,suero o plasma
+77,Coagulación Especial,suero o plasma
+78,Coagulación Especial,suero o plasma
+79,Coagulación Especial,suero o plasma
+80,Coagulación Especial,suero o plasma
+81,Coagulación Especial,suero o plasma
+82,Coagulación Especial,suero o plasma
+83,Coagulación Especial,suero o plasma
+84,Coagulación Especial,suero o plasma
+85,Coagulación Especial,suero o plasma
+86,Coagulación Especial,suero o plasma
+87,Examen General de Orina,orina
+88,Gases en Sangre,sangre arterial
+89,Gases en Sangre,sangre arterial
+90,Gases en Sangre,sangre arterial
+91,Microbiología,según el sitio
+92,Microbiología,según el sitio
+93,Microbiología,según el sitio
+94,Microbiología,según el sitio
+95,Microbiología,líquidos corporales
+96,Microbiología,según el sitio
+97,Microbiología,exudado
+98,Microbiología,según el sitio
+99,Microbiología,según el sitio
+100,Inmunología,suero o plasma
+101,Inmunología,suero o plasma
+102,Inmunología,suero o plasma
+103,Inmunología,suero o plasma
+104,Inmunología,suero o plasma
+105,Inmunología,suero o plasma
+106,Inmunología,suero o plasma
+107,Inmunología,suero o plasma
+108,Inmunología,suero o plasma
+109,Inmunología,suero o plasma
+110,Inmunología,suero o plasma
+111,Hormonas,suero o plasma
+112,Hormonas,suero o plasma
+113,Hormonas,sangre total
+114,Hormonas,suero o plasma
+115,Hormonas,suero o plasma
+116,Hormonas,suero o plasma
+117,Hormonas,suero o plasma
+118,Hormonas,suero o plasma
+119,Hormonas,suero o plasma
+120,Hormonas,suero o plasma
+121,Hormonas,suero o plasma
+122,Hormonas,suero o plasma
+123,Hormonas,suero o plasma
+124,Hormonas,suero o plasma
+125,Hormonas,suero o plasma
+126,Hormonas,suero o plasma
+127,Hormonas,suero o plasma
+128,Hormonas,suero o plasma
+129,Hormonas,orina
+130,Hormonas,suero o plasma
+131,Hormonas,suero o plasma
+132,Hormonas,suero o plasma
+133,Hormonas,suero o plasma
+134,Hormonas,suero o plasma
+135,Hormonas,suero o plasma
+136,Hormonas,suero o plasma
+137,Hormonas,suero o plasma
+138,Hormonas,suero o plasma
+139,Hormonas,suero o plasma
+140,Hormonas,suero o plasma
+141,Hormonas,suero o plasma
+142,Hormonas,suero o plasma
+143,Hormonas,suero o plasma
+144,Hormonas,suero o plasma
+145,Hormonas,suero o plasma
+146,Hormonas,suero o plasma
+147,Hormonas,suero o plasma
+148,Hormonas,suero o plasma
+149,Hormonas,suero o plasma
+150,Hormonas,suero o plasma
+151,Hormonas,suero o plasma
+152,Hormonas,suero o plasma
+153,Hormonas,suero o plasma
+154,Hormonas,suero o plasma
+155,Hormonas,suero o plasma
+156,Hormonas,suero o plasma
+157,Hormonas,suero o plasma
+158,Hormonas,suero o plasma
+159,Hormonas,suero o plasma
+160,Hormonas,suero o plasma
+161,Hormonas,suero o plasma
+162,Hormonas,suero o plasma
+163,Marcadores Tumorales,suero o plasma
+164,Marcadores Tumorales,suero o plasma
+165,Marcadores Tumorales,suero o plasma
+166,Marcadores Tumorales,suero o plasma
+167,Marcadores Tumorales,suero o plasma
+168,Marcadores Tumorales,suero o plasma
+169,Marcadores Tumorales,suero o plasma
+170,Marcadores Tumorales,suero o plasma
+171,Marcadores Tumorales,suero o plasma
+172,Marcadores Tumorales,suero o plasma
+173,Marcadores Tumorales,suero o plasma
+174,Marcadores Tumorales,suero o plasma
+175,Marcadores Tumorales,suero o plasma
+176,Marcadores Tumorales,suero o plasma
+177,Marcadores Tumorales,suero o plasma
+178,Autoinmunidad,suero o plasma
+179,Autoinmunidad,suero o plasma
+180,Autoinmunidad,suero o plasma
+181,Autoinmunidad,suero o plasma
+182,Autoinmunidad,suero o plasma
+183,Autoinmunidad,suero o plasma
+184,Autoinmunidad,suero o plasma
+185,Autoinmunidad,suero o plasma
+186,Autoinmunidad,suero o plasma
+187,Autoinmunidad,suero o plasma
+188,Autoinmunidad,suero o plasma
+189,Autoinmunidad,suero o plasma
+190,Autoinmunidad,suero o plasma
+191,Autoinmunidad,suero o plasma
+192,Autoinmunidad,suero o plasma
+193,Autoinmunidad,suero o plasma
+194,Autoinmunidad,suero o plasma
+195,Autoinmunidad,suero o plasma
+196,Autoinmunidad,suero o plasma
+197,Autoinmunidad,suero o plasma
+198,Autoinmunidad,suero o plasma
+199,Autoinmunidad,suero o plasma
+200,Autoinmunidad,suero o plasma
+201,Autoinmunidad,suero o plasma
+202,Autoinmunidad,suero o plasma
+203,Autoinmunidad,suero o plasma
+204,Autoinmunidad,líquido cefalorraquídeo
+205,Autoinmunidad,suero o plasma
+206,Autoinmunidad,suero o plasma
+207,Autoinmunidad,suero o plasma
+208,Autoinmunidad,suero o plasma
+209,Autoinmunidad,suero o plasma
+210,Autoinmunidad,suero o plasma
+211,Autoinmunidad,suero o plasma
+212,Autoinmunidad,suero o plasma
+213,Autoinmunidad,suero o plasma
+214,Autoinmunidad,suero o plasma
+215,Autoinmunidad,suero o plasma
+216,Autoinmunidad,suero o plasma
+217,Autoinmunidad,suero o plasma
+218,Autoinmunidad,orina
+219,Autoinmunidad,suero o plasma
+220,Autoinmunidad,suero o plasma
+221,Autoinmunidad,suero o plasma
+222,Autoinmunidad,suero o plasma
+223,Autoinmunidad,suero o plasma
+224,Autoinmunidad,suero o plasma
+225,Autoinmunidad,suero o plasma
+226,Autoinmunidad,suero o plasma
+227,Autoinmunidad,suero o plasma
+228,Autoinmunidad,suero o plasma
+229,Autoinmunidad,suero o plasma
+230,Autoinmunidad,suero o plasma
+231,Autoinmunidad,suero o plasma
+232,Serología,suero o plasma
+233,Serología,suero o plasma
+234,Serología,suero o plasma
+235,Serología,suero o plasma
+236,Serología,suero o plasma
+237,Serología,suero o plasma
+238,Serología,suero o plasma
+239,Serología,suero o plasma
+240,Serología,suero o plasma
+241,Serología,suero o plasma
+242,Serología,suero o plasma
+243,Serología,suero o plasma
+244,Serología,suero o plasma
+245,Serología,suero o plasma
+246,Serología,suero o plasma
+247,Serología,suero o plasma
+248,Serología,suero o plasma
+249,Serología,suero o plasma
+250,Serología,suero o plasma
+251,Serología,suero o plasma
+252,Serología,suero o plasma
+253,Serología,suero o plasma
+254,Serología,suero o plasma
+255,Serología,suero o plasma
+256,Serología,suero o plasma
+257,Serología,suero o plasma
+258,Serología,suero o plasma
+259,Serología,suero o plasma
+260,Serología,suero o plasma
+261,Serología,suero o plasma
+262,Serología,suero o plasma
+263,Serología,suero o plasma
+264,Serología,suero o plasma
+265,Serología,suero o plasma
+266,Serología,suero o plasma
+267,Serología,suero o plasma
+268,Serología,suero o plasma
+269,Serología,suero o plasma
+270,Serología,suero o plasma
+271,Serología,suero o plasma
+272,Serología,suero o plasma
+273,Serología,suero o plasma
+274,Serología,suero o plasma
+275,Serología,suero o plasma
+276,Serología,suero o plasma
+277,Serología,suero o plasma
+278,Serología,suero o plasma
+279,Serología,suero o plasma
+280,Serología,suero o plasma
+281,Serología,suero o plasma
+282,Serología,suero o plasma
+283,Serología,suero o plasma
+284,Serología,suero o plasma
+285,Serología,suero o plasma
+286,Serología,suero o plasma
+287,Serología,suero o plasma
+288,Serología,suero o plasma
+289,Serología,suero o plasma
+290,Serología,suero o plasma
+291,Serología,suero o plasma
+292,Serología,suero o plasma
+293,Serología,suero o plasma
+294,Serología,suero o plasma
+295,Serología,heces
+296,Serología,heces
+297,Serología,suero o plasma
+298,Serología,suero o plasma
+299,Serología,suero o plasma
+300,Serología,suero o plasma
+301,Serología,suero o plasma
+302,Serología,suero o plasma
+303,Serología,suero o plasma
+304,Serología,suero o plasma
+305,Serología,suero o plasma
+306,Serología,suero o plasma
+307,Serología,suero o plasma
+308,Serología,suero o plasma
+309,Serología,suero o plasma
+310,Serología,suero o plasma
+311,Serología,suero o plasma
+312,Serología,suero o plasma
+313,Serología,suero o plasma
+314,Serología,suero o plasma
+315,Serología,suero o plasma
+316,Serología,suero o plasma
+317,Serología,heces
+318,Fármacos,suero o plasma
+319,Fármacos,suero o plasma
+320,Fármacos,orina
+321,Fármacos,suero o plasma
+322,Fármacos,suero o plasma
+323,Fármacos,suero o plasma
+324,Fármacos,suero o plasma
+325,Fármacos,suero o plasma
+326,Fármacos,suero o plasma
+327,Fármacos,suero o plasma
+328,Fármacos,suero o plasma
+329,Fármacos,suero o plasma
+330,Fármacos,suero o plasma
+331,Fármacos,suero o plasma
+332,Fármacos,suero o plasma
+333,Hemoglobina Glucosilada,sangre total
+334,Citometría de Flujo,suero o plasma
+335,Citometría de Flujo,suero o plasma
+336,Citometría de Flujo,suero o plasma
+337,Citometría de Flujo,suero o plasma
+338,Citometría de Flujo,suero o plasma
+339,Citometría de Flujo,suero o plasma
+340,Citometría de Flujo,médula ósea o sangre
+341,Citometría de Flujo,médula ósea o sangre
+342,Citometría de Flujo,médula ósea o sangre
+343,Citometría de Flujo,médula ósea o sangre
+344,Citometría de Flujo,suero o plasma
+345,Citometría de Flujo,suero o plasma
+346,Citometría de Flujo,orina
+347,Citometría de Flujo,médula ósea o sangre
+348,Citometría de Flujo,suero o plasma
+349,Electroforesis,suero o plasma
+350,Electroforesis,orina
+351,Electroforesis,orina
+352,Electroforesis,suero o plasma
+353,Electroforesis,suero o plasma
+354,Electroforesis,suero o plasma
+355,Biología Molecular,suero o plasma
+356,Biología Molecular,suero o plasma
+357,Biología Molecular,suero o plasma
+358,Biología Molecular,suero o plasma
+359,Biología Molecular,suero o plasma
+360,Biología Molecular,suero o plasma
+361,Biología Molecular,suero o plasma
+362,Biología Molecular,suero o plasma
+363,Biología Molecular,suero o plasma
+364,Carga Viral,suero o plasma
+365,Carga Viral,suero o plasma
+366,Carga Viral,suero o plasma
+367,Carga Viral,suero o plasma
+368,Carga Viral,suero o plasma
+369,Carga Viral,suero o plasma
+370,Carga Viral,suero o plasma
+371,Carga Viral,suero o plasma
+372,Carga Viral,suero o plasma
+373,FISH,médula ósea o sangre
+374,FISH,médula ósea o sangre
+375,FISH,médula ósea o sangre
+376,FISH,médula ósea o sangre
+377,FISH,médula ósea o sangre
+378,FISH,médula ósea o sangre
+379,FISH,médula ósea o sangre
+380,FISH,médula ósea o sangre
+381,FISH,médula ósea o sangre
+382,FISH,médula ósea o sangre
+383,FISH,médula ósea o sangre
+384,FISH,médula ósea o sangre
+385,FISH,médula ósea o sangre
+386,FISH,médula ósea o sangre
+387,FISH,médula ósea o sangre
+388,FISH,médula ósea o sangre
+389,FISH,médula ósea o sangre
+390,FISH,médula ósea o sangre
+391,FISH,médula ósea o sangre
+392,FISH,médula ósea o sangre
+393,FISH,médula ósea o sangre
+394,FISH,médula ósea o sangre
+395,Estudios Especiales,suero o plasma
+396,Estudios Especiales,suero o plasma
+397,Estudios Especiales,suero o plasma
+398,Estudios Especiales,orina
+399,Estudios Especiales,orina
+400,Estudios Especiales,suero o plasma
+401,Estudios Especiales,suero o plasma
+402,Estudios Especiales,suero o plasma
+403,Estudios Especiales,suero o plasma
+404,Estudios Especiales,suero o plasma
+405,Estudios Especiales,orina
+406,Estudios Especiales,suero o plasma
+407,Estudios Especiales,suero o plasma
+408,Estudios Especiales,orina
+409,Estudios Especiales,suero o plasma
+410,Estudios Especiales,suero o plasma
+411,Estudios Especiales,suero o plasma
+412,Estudios Especiales,suero o plasma
+413,Estudios Especiales,suero o plasma
+414,Estudios Especiales,suero o plasma
+415,Estudios Especiales,suero o plasma
+416,Estudios Especiales,orina
+417,Estudios Especiales,sudor
+418,Estudios Especiales,suero o plasma
+419,Estudios Especiales,suero o plasma
+420,Estudios Especiales,suero o plasma
+421,Estudios Especiales,suero o plasma
+422,Estudios Especiales,suero o plasma
+423,Estudios Especiales,suero o plasma
+424,Estudios Especiales,suero o plasma
+425,Estudios Especiales,orina
+426,Estudios Especiales,suero o plasma
+427,Estudios Especiales,suero o plasma
+428,Estudios Especiales,suero o plasma
+429,Estudios Especiales,suero o plasma
+430,Estudios Especiales,suero o plasma
+431,Estudios Especiales,suero o plasma
+432,Estudios Especiales,líquido cefalorraquídeo
+433,Estudios Especiales,suero o plasma
+434,Estudios Especiales,suero o plasma
+435,Estudios Especiales,suero o plasma
+436,Estudios Especiales,suero o plasma
+437,Estudios Especiales,heces
+438,Estudios Especiales,orina
+439,Estudios Especiales,orina
+440,Estudios Especiales,suero o plasma
+441,Estudios Especiales,suero o plasma
+442,Estudios Especiales,suero o plasma
+443,Estudios Especiales,suero o plasma
+444,Estudios Especiales,suero o plasma
+445,Estudios Especiales,suero o plasma
+446,Estudios Especiales,suero o plasma
+447,Estudios Especiales,suero o plasma
+448,Estudios Especiales,suero o plasma
+449,Estudios Especiales,suero o plasma
+450,Estudios Especiales,suero o plasma
+451,Estudios Especiales,suero o plasma
+452,Estudios Especiales,suero o plasma
+453,Estudios Especiales,aire espirado
+454,Estudios Especiales,suero o plasma
+455,Estudios Especiales,suero o plasma
+456,Estudios Especiales,suero o plasma
+457,Estudios Especiales,suero o plasma
+458,Estudios Especiales,suero o plasma
+459,Estudios Especiales,suero o plasma
+460,Estudios Especiales,suero o plasma
+461,Estudios Especiales,suero o plasma
+462,Estudios Especiales,líquido cefalorraquídeo
+463,Estudios Especiales,suero o plasma
+464,Citometría Hemática,sangre total
+465,Citometría Hemática,sangre total
+466,Inmunohematología (banco de sangre),sangre total
+467,Parasitología,heces
+468,Micobacterias (programa de tuberculosis),expectoración
+469,Citología (LRCE),exudado cervical

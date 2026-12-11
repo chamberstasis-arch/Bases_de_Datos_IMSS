@@ -134,8 +134,10 @@ SALIDAS = {
     'afiliacion/ocupacion_sinco': 'codigo,descripcion',
     'afiliacion/puesto': 'puesto,modalidad,actividad,codigo_sinco,alternativas_sinco,origen',
     'afiliacion/modalidad': FUENTES['modalidad'][1],
-    'laboratorio/estudio': 'estudio_id,tipo,nombre,preparacion',
-    'laboratorio/estudio_area': 'estudio_id,area_medica_id',
+    'laboratorio/estudio': 'estudio_id,clave,nombre,nivel_atencion_minimo',
+    'laboratorio/estudio_laboratorio': 'estudio_id,grupo,muestra',
+    'laboratorio/estudio_gabinete': 'estudio_id,modalidad,medio_contraste,preparacion',
+    'laboratorio/equivalencia_estudio': 'estudio_proyecto_id,nombre_proyecto,estudio_ids,tipo_equivalencia',
     'laboratorio/parametro': FUENTES['parametro'][1],
     'laboratorio/detalle_estudio': FUENTES['detalle_estudio'][1],
     'clinica/especialidad': FUENTES['especialidad'][1],
@@ -173,13 +175,57 @@ CARGA = {
     'organizacion/area_medica': 'area_medica', 'clinica/especialidad': 'especialidad', 'laboratorio/parametro': 'parametro',
     'afiliacion/modalidad': 'modalidad', 'clinica/medicamento': 'medicamento', 'afiliacion/patron': 'patron',
     'organizacion/subdelegacion': 'subdelegacion', 'organizacion/unidad_medica': 'unidad_medica',
-    'laboratorio/estudio': 'estudio', 'organizacion/area_unidad': 'area_unidad',
+    'laboratorio/estudio': 'estudio', 'laboratorio/estudio_laboratorio': 'estudio_laboratorio',
+    'laboratorio/estudio_gabinete': 'estudio_gabinete', 'organizacion/area_unidad': 'area_unidad',
     'laboratorio/detalle_estudio': 'detalle_estudio', 'afiliacion/registro_patronal': 'registro_patronal',
     'clinica/farmacia': 'farmacia',
 }   # en este orden se cargan (llaves foráneas)
+# K2 (plan §18.3, H8/H9): claves cuya muestra venía como «suero o plasma» y es otra
+MUESTRA_CORREGIDA = {'40.07.002': 'según el sitio', '40.07.003': 'según el sitio', '40.07.009': 'según el sitio',
+                     '40.07.010': 'según el sitio', '40.23.005': 'orina'}
+# K2: en los perfiles del proyecto (varias claves), la clave que mide cada parámetro. Los parámetros de los estudios «uno a uno»
+# van a su clave sin pasar por aquí.
+PARAMETRO_CLAVE = {
+    'INR (Índice Internacional Normalizado)': '40.03.001', 'Tiempo de Protrombina (TP)': '40.03.001',
+    'Tiempo de Tromboplastina Parcial Activada (TTPa)': '40.03.002',
+    'Glucosa Sérica en Ayunas': '40.01.017', 'Urea Sérica': '40.01.002', 'Nitrógeno Ureico en Sangre (BUN)': '40.01.002',
+    'Creatinina Sérica': '40.01.003', 'Tasa de Filtración Glomerular Estimada (TFGe CKD-EPI)': '40.01.003',
+    'Ácido Úrico Sérico': '40.01.001', 'Colesterol Total': '40.01.018', 'Colesterol HDL': '40.01.019',
+    'Colesterol LDL': '40.01.020', 'Colesterol VLDL': '40.01.021', 'Triglicéridos': '40.01.021',
+    'Índice Aterogénico (Colesterol Total / HDL)': '40.01.019',
+    'Alanina Aminotransferasa (ALT / TGP)': '40.01.013', 'Aspartato Aminotransferasa (AST / TGO)': '40.01.012',
+    'Albúmina Sérica': '40.01.007', 'Bilirrubina Directa (Conjugada)': '40.01.008',
+    'Bilirrubina Indirecta (No Conjugada)': '40.01.009', 'Bilirrubina Total': '40.01.009',
+    'Deshidrogenasa Láctica (DHL)': '40.01.014', 'Fosfatasa Alcalina (FA)': '40.01.010',
+    'Gamma Glutamil Transferasa (GGT)': '40.01.011', 'Proteínas Totales': '40.01.005', 'Globulinas Séricas': '40.01.005',
+    'Relación Albúmina / Globulina (A/G)': '40.01.007',
+    'Calcio Sérico Total (Ca)': '40.01.029', 'Cloro Sérico (Cl-)': '40.01.028', 'Fósforo Sérico (P)': '40.01.030',
+    'Magnesio Sérico (Mg)': '40.01.031', 'Potasio Sérico (K+)': '40.01.026', 'Sodio Sérico (Na+)': '40.01.027',
+    'Amilasa Sérica': '40.01.015', 'Lipasa Sérica': '40.01.016',
+    'Capacidad Total de Fijación de Hierro (CTFH)': '40.01.035', 'Ferritina Sérica': '40.01.033', 'Hierro Sérico': '40.01.032',
+    'Porcentaje de Saturación de Transferrina': '40.01.034',
+    'Creatinquinasa Fracción MB (CK-MB)': '40.01.024', 'Creatinquinasa Total (CK)': '40.01.023',
+    'Péptido Natriurético Tipo B (NT-proBNP)': '40.09.005', 'Troponina I de Alta Sensibilidad': '40.09.001',
+    'Hormona Estimulante de Tiroides (TSH)': '40.09.009', 'Tiroxina Libre (T4 Libre)': '40.09.013',
+    'Tiroxina Total (T4 Total)': '40.09.014', 'Triyodotironina Libre (T3 Libre)': '40.09.010',
+    'Triyodotironina Total (T3 Total)': '40.09.011', 'Insulina Basal': '40.09.039', 'Índice HOMA-IR': '40.09.039',
+    'Microalbuminuria en Orina': '40.01.004', 'Relación Albúmina / Creatinina Urinaria (RAC)': '40.01.004',
+    'Antígeno de Superficie Hepatitis B (HBsAg)': '40.12.016', 'Anticuerpos Totales Anti-Hepatitis C (Anti-VHC)': '40.12.022',
+    'Antiestreptolisina O (ASLO)': '40.08.009', 'Factor Reumatoide (FR) Cuantitativo': '40.08.006',
+    'Proteína C Reactiva (PCR) Cuantitativa': '40.08.008', 'Velocidad de Sedimentación Globular (VSG)': 'LAB-C01',
+    'Antígeno Prostático Específico Total (APE)': '40.10.007', 'Fracción Libre de APE (%)': '40.10.008',
+    'Anticuerpos Anti-VIH 1 y 2 / Antígeno p24': '40.12.026', 'Factor Rh (Antígeno D)': 'LAB-C03', 'Grupo Sanguíneo ABO': 'LAB-C03',
+    'Glucosa en Orina': '40.05.001', 'Leucocitos en Sedimento Urinario': '40.05.001', 'Nitritos en Orina': '40.05.001',
+    'Proteínas en Orina': '40.05.001', 'Hematocrito': '40.02.001', 'Hemoglobina': '40.02.001', 'Leucocitos Totales': '40.02.001',
+    'Plaquetas': '40.02.001', 'VDRL (Anticuerpos Reagínicos)': '40.12.072',
+    'Desarrollo Bacteriano en Urocultivo': '40.07.001', 'Desarrollo Microbiano en Exudado Faríngeo': '40.07.001',
+    'Desarrollo Enteropatógeno en Coprocultivo': '40.07.001', 'Sensibilidad Antimicrobiana (Antibiograma)': '40.07.003',
+}
+
 # Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
 APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
-         'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco', 'laboratorio/estudio_area'}
+         'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco',
+         'laboratorio/equivalencia_estudio'}
 REFERENCIAS_SALIDA = {'afiliacion/afiliacion'}
 
 # Nombres de estado que no son los del INEGI y a cuál equivalen
@@ -592,19 +638,75 @@ class Depuracion:
 
     # -------------------------------------------------------------------------------------------- laboratorio
     def laboratorio(self):
-        categoria = {a['area_medica_id']: a['categoria'] for a in self.area_medica}
-        self.estudio, self.estudio_area = [], []
-        for e in sorted(self.d['estudio'], key=lambda r: int(r['estudio_id'])):
-            tipo = categoria.get(e['area_medica_id'])
-            if tipo not in ('laboratorio', 'gabinete'):
-                raise SystemExit(f'✗ estudio «{e["nombre"]}»: su área {e["area_medica_id"]} no es de laboratorio ni de gabinete')
-            self.estudio.append(dict(estudio_id=e['estudio_id'], tipo=tipo, nombre=e['nombre'], preparacion=e['preparacion']))
-            self.estudio_area.append(dict(estudio_id=e['estudio_id'], area_medica_id=e['area_medica_id']))
-        self.cambio('estudio', '*', 'tipo', 'area_medica_id', 'tipo',
-                    'tipo_de_la_categoria_del_area: el modelo guarda el tipo del estudio (laboratorio o gabinete), que es la categoría de su área')
+        """K2 (plan §18.3): los 631 estudios oficiales de datos/fuentes/estudios/ con ids fijos por clave (laboratorio 1–469 y
+        gabinete 470–631, cada grupo en orden de clave). Los 74 estudios del proyecto se reparten en sus claves (equivalencia);
+        los parámetros y los métodos pasan a la clave que corresponde, sin repetir un parámetro en dos claves."""
+        carpeta = FUENTES_DIR / 'estudios'
+        lab = sorted(leer_csv(carpeta / 'estudio_laboratorio.csv'), key=lambda r: r['clave'])
+        gab = sorted(leer_csv(carpeta / 'estudio_gabinete.csv'), key=lambda r: r['clave'])
+        eq_zip = leer_csv(carpeta / 'equivalencia_estudios_proyecto.csv')
+        if (len(lab), len(gab)) != (469, 162):
+            raise SystemExit(f'✗ datos/fuentes/estudios: se esperaban 469 de laboratorio y 162 de gabinete, hay {len(lab)} y {len(gab)}')
+        id_de = {r['clave']: n for n, r in enumerate(lab + gab, 1)}
+        self.estudio, self.estudio_lab, self.estudio_gab = [], [], []
+        for r in lab + gab:
+            self.estudio.append(dict(estudio_id=str(id_de[r['clave']]), clave=r['clave'], nombre=' '.join(r['nombre'].split()),
+                                     nivel_atencion_minimo=r['nivel_atencion_minimo']))
+        for r in lab:
+            muestra = MUESTRA_CORREGIDA.get(r['clave'], r['muestra'])
+            if muestra != r['muestra']:
+                self.cambio('estudio_laboratorio', r['clave'], 'muestra', r['muestra'], muestra, 'H8/H9: la muestra no es suero o plasma')
+            self.estudio_lab.append(dict(estudio_id=str(id_de[r['clave']]), grupo=r['nombre_grupo'], muestra=muestra))
+        for r in gab:
+            self.estudio_gab.append(dict(estudio_id=str(id_de[r['clave']]), modalidad=r['modalidad'],
+                                         medio_contraste='true' if r['medio_contraste'] == 'S' else 'false', preparacion=r['preparacion']))
+        # los 74 estudios del proyecto → sus claves (las de la equivalencia y las que reciben alguno de sus parámetros)
+        viejos = {r['estudio_id']: r for r in self.d['estudio']}
+        par_nombre = {r['parametro_id']: r['nombre'] for r in self.d['parametro']}
+        par_de = defaultdict(list)
+        for r in sorted(self.d['detalle_estudio'], key=lambda r: int(r['detalle_estudio_id'])):
+            par_de[r['estudio_id']].append(r['parametro_id'])
+        asignado, nuevos_ids = {}, {}           # parametro_id → clave; estudio viejo → [claves]
+        for e in sorted(eq_zip, key=lambda r: int(r['estudio_id'])):
+            claves = e['claves_nuevas'].split(';')
+            for c in claves:
+                if c not in id_de:
+                    raise SystemExit(f'✗ equivalencia: el estudio {e["estudio_id"]} cita la clave {c}, que no está en el catálogo')
+            lista = list(claves)
+            for pid in par_de.get(e['estudio_id'], []):
+                c = claves[0] if len(claves) == 1 else PARAMETRO_CLAVE.get(par_nombre[pid])
+                if c is None:
+                    raise SystemExit(f'✗ el parámetro «{par_nombre[pid]}» del estudio {e["estudio_id"]} no tiene clave en PARAMETRO_CLAVE')
+                if c not in id_de:
+                    raise SystemExit(f'✗ PARAMETRO_CLAVE: la clave {c} no existe')
+                if c not in lista:
+                    lista.append(c)
+                asignado.setdefault(pid, c)
+            nuevos_ids[e['estudio_id']] = lista
+        self.equivalencia = [dict(estudio_proyecto_id=e['estudio_id'], nombre_proyecto=e['nombre_proyecto'],
+                                  estudio_ids=';'.join(str(id_de[c]) for c in nuevos_ids[e['estudio_id']]),
+                                  tipo_equivalencia=e['tipo_equivalencia'])
+                             for e in sorted(eq_zip, key=lambda r: int(r['estudio_id']))]
+        nuevos = sorted(((id_de[c], pid) for pid, c in asignado.items()), key=lambda x: (x[0], int(x[1])))
+        self.detalle_estudio = [dict(detalle_estudio_id=str(n), estudio_id=str(e), parametro_id=pid) for n, (e, pid) in enumerate(nuevos, 1)]
+        self.cambio('detalle_estudio', '*', 'estudio_id', 'estudio del proyecto (1–74)', 'estudio oficial por clave',
+                    'K2: cada parámetro pasa a la clave que lo mide; un parámetro compartido por varios perfiles va una sola vez')
+        # métodos: de la clave que tiene parámetros; manda el estudio «uno a uno» y, si no, el primer perfil que la usa
+        metodo_de = {m['estudio']: m for m in self.d['metodos']}
+        propio, prestado = {}, {}
+        for e in sorted(eq_zip, key=lambda r: int(r['estudio_id'])):
+            m = metodo_de.get(viejos[e['estudio_id']]['nombre'])
+            if m is None:
+                continue
+            for c in nuevos_ids[e['estudio_id']]:
+                (propio if e['claves_nuevas'] == c else prestado).setdefault(c, m)
+        nombre_de = {r['clave']: r['nombre'] for r in self.estudio}
+        self.metodos = []
+        for c in sorted({c for c in asignado.values() if c in set(r['clave'] for r in lab)}, key=lambda c: id_de[c]):
+            m = propio.get(c) or prestado.get(c)
+            if m:
+                self.metodos.append(dict(estudio=nombre_de[c], metodo=m['metodo'], fuente=m['fuente']))
         self.parametro = sorted(self.d['parametro'], key=lambda r: int(r['parametro_id']))
-        self.detalle_estudio = sorted(self.d['detalle_estudio'], key=lambda r: int(r['detalle_estudio_id']))
-        self.metodos = self.d['metodos']
         self.resultados = self.d['resultados']
         self.calendario = self.d['calendario_laboral']
         self.festivos = self.d['dias_festivos']
@@ -1183,7 +1285,8 @@ class Depuracion:
             'afiliacion/fraccion': self.fraccion, 'afiliacion/afiliacion': self.afiliacion,
             'afiliacion/ocupacion_sinco': self.ocupacion, 'afiliacion/puesto': self.puesto,
             'afiliacion/modalidad': self.modalidad,
-            'laboratorio/estudio': self.estudio, 'laboratorio/estudio_area': self.estudio_area,
+            'laboratorio/estudio': self.estudio, 'laboratorio/estudio_laboratorio': self.estudio_lab,
+            'laboratorio/estudio_gabinete': self.estudio_gab, 'laboratorio/equivalencia_estudio': self.equivalencia,
             'laboratorio/parametro': self.parametro,
             'laboratorio/detalle_estudio': self.detalle_estudio,
             'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento, 'clinica/farmacia': self.farmacia,
@@ -1347,12 +1450,40 @@ class Validacion:
         est = self.llave('laboratorio/estudio', 'estudio_id')
         par = self.llave('laboratorio/parametro', 'parametro_id')
         det = self.llave('laboratorio/detalle_estudio', 'detalle_estudio_id')
-        for k, n in Counter(r['nombre'] for r in t['laboratorio/estudio']).items():
-            if n > 1:
-                self.error('laboratorio/estudio', k, 'nombre repetido')
+        lab = self.llave('laboratorio/estudio_laboratorio', 'estudio_id')
+        gab = self.llave('laboratorio/estudio_gabinete', 'estudio_id')
+        for campo in ('nombre', 'clave'):
+            for k, n in Counter(r[campo] for r in t['laboratorio/estudio']).items():
+                if n > 1:
+                    self.error('laboratorio/estudio', k, f'{campo} repetido')
         for e in est.values():
-            if e['tipo'] not in ('laboratorio', 'gabinete'):
-                self.error('laboratorio/estudio', e['estudio_id'], f'tipo «{e["tipo"]}» fuera del CHECK')
+            if e['nivel_atencion_minimo'] not in ('1', '2', '3'):
+                self.error('laboratorio/estudio', e['estudio_id'], f'nivel_atencion_minimo «{e["nivel_atencion_minimo"]}» fuera del CHECK')
+            if len(e['nombre']) > 160:
+                self.error('laboratorio/estudio', e['estudio_id'], 'nombre de más de 160 caracteres')
+            if len(e['clave']) > 12:
+                self.error('laboratorio/estudio', e['estudio_id'], 'clave de más de 12 caracteres')
+            if (e['estudio_id'] in lab) == (e['estudio_id'] in gab):
+                self.error('laboratorio/estudio', e['estudio_id'], 'debe estar en exactamente uno de los dos subtipos')
+        for tabla, ids in (('laboratorio/estudio_laboratorio', lab), ('laboratorio/estudio_gabinete', gab)):
+            for k in ids:
+                if k not in est:
+                    self.error(tabla, k, 'estudio inexistente')
+        # ids fijos (plan §18.3): laboratorio 1–469 y gabinete 470–631, cada grupo en orden de clave
+        for ids, desde in ((sorted(lab), 1), (sorted(gab), 470)):
+            orden = sorted(ids, key=lambda k: est[k]['clave'] if k in est else '')
+            if [int(k) for k in orden] != list(range(desde, desde + len(orden))):
+                self.error('laboratorio/estudio', f'desde {desde}', 'los estudio_id no son consecutivos por clave')
+        for e in t['laboratorio/estudio_laboratorio']:
+            if not e['grupo'] or not e['muestra']:
+                self.error('laboratorio/estudio_laboratorio', e['estudio_id'], 'grupo o muestra vacío')
+        for e in t['laboratorio/estudio_gabinete']:
+            if e['medio_contraste'] not in ('true', 'false') or not e['preparacion'] or not e['modalidad']:
+                self.error('laboratorio/estudio_gabinete', e['estudio_id'], 'modalidad, medio_contraste o preparación inválidos')
+        for q in t['laboratorio/equivalencia_estudio']:
+            for k in q['estudio_ids'].split(';'):
+                if k not in est:
+                    self.error('laboratorio/equivalencia_estudio', q['estudio_proyecto_id'], f'estudio {k} inexistente')
         vistos = defaultdict(list)
         for p in par.values():
             if p['sexo'] not in ('H', 'M', 'A'):
@@ -1366,19 +1497,10 @@ class Validacion:
                 if (p['sexo'] == q_sexo or 'A' in (p['sexo'], q_sexo)) and lo <= q_hi and q_lo <= hi:
                     self.error('laboratorio/parametro', p['parametro_id'], f'rango traslapado de {p["nombre"]}')
             vistos[p['nombre']].append((lo, hi, p['sexo']))
-        for a in t['laboratorio/estudio_area']:
-            if a['estudio_id'] not in est:
-                self.error('laboratorio/estudio_area', a['estudio_id'], 'estudio inexistente')
-        if {a['estudio_id'] for a in t['laboratorio/estudio_area']} != set(est):
-            self.error('laboratorio/estudio_area', '*', 'no hay exactamente una área por estudio')
-        categorias = {a['area_medica_id']: a['categoria'] for a in t['organizacion/area_medica']}
-        for a in t['laboratorio/estudio_area']:
-            if a['estudio_id'] in est and categorias.get(a['area_medica_id']) != est[a['estudio_id']]['tipo']:
-                self.error('laboratorio/estudio_area', a['estudio_id'], 'el área no es de la categoría del tipo del estudio')
         pares = Counter()
         for d in det.values():
-            if d['estudio_id'] not in est:
-                self.error('laboratorio/detalle_estudio', d['detalle_estudio_id'], f'estudio {d["estudio_id"]} inexistente')
+            if d['estudio_id'] not in lab:
+                self.error('laboratorio/detalle_estudio', d['detalle_estudio_id'], f'estudio {d["estudio_id"]} inexistente o no es de laboratorio')
             if d['parametro_id'] not in par:
                 self.error('laboratorio/detalle_estudio', d['detalle_estudio_id'], f'parámetro {d["parametro_id"]} inexistente')
             pares[(d['estudio_id'], d['parametro_id'])] += 1
@@ -1391,8 +1513,9 @@ class Validacion:
             if m['estudio'] not in nombres:
                 self.error('reglas/metodos', m['estudio'], 'estudio que no está en el catálogo')
             con_metodo.add(m['estudio'])
+        con_parametros = {d['estudio_id'] for d in det.values()}
         for e in est.values():
-            if e['tipo'] == 'laboratorio' and e['nombre'] not in con_metodo:
+            if e['estudio_id'] in con_parametros and e['nombre'] not in con_metodo:
                 self.error('reglas/metodos', e['nombre'], 'estudio de laboratorio sin método')
         # calendario: fechas seguidas, día de la semana de cada fecha y días hábiles
         dias = ('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')
@@ -1778,7 +1901,7 @@ FUENTE_DE = {
     'afiliacion/fraccion': 'racerf', 'afiliacion/afiliacion': 'afiliacion', 'afiliacion/ocupacion_sinco': 'puestos',
     'afiliacion/puesto': 'puestos', 'afiliacion/modalidad': 'modalidad', 'laboratorio/estudio': 'estudio',
     'laboratorio/parametro': 'parametro', 'laboratorio/detalle_estudio': 'detalle_estudio', 'clinica/especialidad': 'especialidad',
-    'laboratorio/estudio_area': 'estudio', 'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
+    'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
     'clinica/triage_signo': 'triage_colores', 'clinica/triage_gravedad': 'triage_gravedad',
     'clinica/signos_normales_menores': 'signos_vitales', 'clinica/crecimiento': 'crecimiento', 'clinica/imc_menores': 'imc_menores',
     'clinica/obesidad': 'obesidad', 'reglas/modalidad': 'modalidad_regla', 'reglas/registro_grupo': 'registro_grupo',
@@ -1786,7 +1909,8 @@ FUENTE_DE = {
     'reglas/dias_festivos': 'dias_festivos',
 }
 DESCRIPCION = {
-    'laboratorio/estudio_area': 'área médica que realiza cada estudio (apoya al generador; el modelo solo guarda el tipo)',
+    'laboratorio/equivalencia_estudio': 'cada estudio del proyecto (1–74) y los estudio_id oficiales en que se reparte (apoya al generador)',
+    'laboratorio/estudio_laboratorio': 'subtipo laboratorio: grupo y muestra', 'laboratorio/estudio_gabinete': 'subtipo gabinete: modalidad, contraste y preparación',
     'organizacion/area_medica': 'servicios médicos (medicina familiar, urgencias, laboratorio…) con su categoría',
     'organizacion/organo_desconcentrado': '35 OOAD y 25 UMAE', 'organizacion/subdelegacion': 'oficinas de trámites de cada OOAD',
     'organizacion/tipo_unidad_medica': 'clases de unidad médica y su nivel de atención',
@@ -1925,7 +2049,7 @@ def probar_validador():
                                                                  area_medica_id=umf_con_laboratorio(t)[1]), 'laboratorio y sin Atención Médica Continua'),
         ('un OOAD sin ninguna UMF con AMC', ooad_sin_amc, 'ninguna con AMC'),
         ('menos UMF con AMC que las del parámetro', lambda t: fila(t, 'reglas/parametros', nombre='umf_con_amc').update(valor='9999'), 'umf_con_amc'),
-        ('un estudio de un tipo inexistente', lambda t: tocar(t, 'laboratorio/estudio')[0].update(tipo='quirofano'), 'fuera del CHECK'),
+        ('un estudio con nivel de atención inexistente', lambda t: tocar(t, 'laboratorio/estudio')[0].update(nivel_atencion_minimo='9'), 'fuera del CHECK'),
         ('dos rangos de un parámetro que se traslapan', lambda t: tocar(t, 'laboratorio/parametro').append(
             dict(t['laboratorio/parametro'][0], parametro_id='99999')), 'traslapado'),
         ('un renglón de estudio con un parámetro inexistente', lambda t: tocar(t, 'laboratorio/detalle_estudio')[0].update(parametro_id='99999'), 'inexistente'),

@@ -24,10 +24,12 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `afiliacion/ocupacion_sinco.csv` | 111 |
 | `afiliacion/puesto.csv` | 189 |
 | `afiliacion/modalidad.csv` | 15 |
-| `laboratorio/estudio.csv` | 74 |
-| `laboratorio/estudio_area.csv` | 74 |
+| `laboratorio/estudio.csv` | 631 |
+| `laboratorio/estudio_laboratorio.csv` | 469 |
+| `laboratorio/estudio_gabinete.csv` | 162 |
+| `laboratorio/equivalencia_estudio.csv` | 74 |
 | `laboratorio/parametro.csv` | 179 |
-| `laboratorio/detalle_estudio.csv` | 229 |
+| `laboratorio/detalle_estudio.csv` | 179 |
 | `clinica/especialidad.csv` | 75 |
 | `clinica/medicamento.csv` | 1,864 |
 | `clinica/farmacia.csv` | 1,472 |
@@ -43,7 +45,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `reglas/modalidad.csv` | 15 |
 | `reglas/registro_grupo.csv` | 4 |
 | `reglas/parametros.csv` | 4 |
-| `reglas/metodos.csv` | 44 |
+| `reglas/metodos.csv` | 71 |
 | `reglas/resultados.csv` | 4 |
 | `reglas/calendario_laboral.csv` | 1,095 |
 | `reglas/dias_festivos.csv` | 28 |
@@ -51,9 +53,9 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `apartados/registro_patronal.csv` | 4 |
 | `apartados/afiliacion.csv` | 31 |
 | `apartados/direccion.csv` | 1 |
-| `bitacora.csv` | 9,165 |
-| `observaciones.csv` | 14 |
-| `manifiesto.csv` | 56 |
+| `bitacora.csv` | 9,170 |
+| `observaciones.csv` | 15 |
+| `manifiesto.csv` | 58 |
 
 ## Para qué sirve cada archivo (manifiesto.csv)
 
@@ -61,7 +63,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 |---|---:|
 | apartado | 4 |
 | apoyo | 9 |
-| carga | 15 |
+| carga | 17 |
 | control | 2 |
 | referencia | 11 |
 | regla | 15 |
@@ -70,6 +72,8 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 
 | Regla | Archivo | Cambios |
 |---|---|---:|
+| H8/H9 | estudio_laboratorio | 5 |
+| K2 | detalle_estudio | 1 |
 | amc_b_con_laboratorio | area_unidad | 306 |
 | amc_c_mayor_capacidad | area_unidad | 49 |
 | catalogo_ampliado_M5 | medicamento | 1 |
@@ -94,7 +98,6 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | rfc_digito_verificador | patron | 466 |
 | signo_como_columna | triage_signo | 1 |
 | subdelegacion_sin_fuente_a_la_del_estado | registro_patronal | 6 |
-| tipo_de_la_categoria_del_area | estudio | 1 |
 | triage_sin_huecos | triage_signo | 1 |
 
 ## Apartados (no se cargan)
@@ -117,6 +120,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | amc_en_umf | 1 |
 | fuente_sustituida | 1 |
 | ooad_sin_laboratorio_en_umf | 1 |
+| posologia_sin_presentacion | 1 |
 | puesto_sin_sinco | 1 |
 | registro_imss_sin_criterio | 7 |
 | registro_sin_afiliaciones | 1 |

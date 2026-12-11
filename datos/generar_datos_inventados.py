@@ -3199,7 +3199,7 @@ def generar_estado(k):
         color = c.get('color')
         # el tratamiento de base solo de lo ya diagnosticado: una nota de ese día o anterior lleva el padecimiento (NOM-004)
         activos = [k for k, d in sorted(personas[p]['cronicos'])
-                   if d <= exp.date() and any(dia <= exp.date() and kk == k for dia, kk in conocidos[p])]
+                   if d <= exp.date() and any(dia < exp.date() and kk == k for dia, kk in conocidos[p])]
         claves = [cie] + [x for k in activos for x in G.padec_prefijos[k]]
         en_stock = G.surtido[fid]
 
@@ -3300,6 +3300,7 @@ def generar_estado(k):
             puestos = 0
             for m in lista:
                 if m in piso_pend and disponible(m) and apto(m, e, claves) and compatible(m, recetados) \
+                        and (m not in G.med_dx or re.match(G.med_dx[m], cie)) \
                         and apto_piso(m, c, e, personas[p]['sexo'], claves, urgente):
                     recetados.append(m)
                     puestos += 1

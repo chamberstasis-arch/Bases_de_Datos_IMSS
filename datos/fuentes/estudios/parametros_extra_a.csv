@@ -1,0 +1,248 @@
+clave,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref_max,valor_ref_texto,metodo
+40.04.001,Factor II de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor II
+40.04.002,Factor Tisular Antigénico,pg/mL,A,0,,0,200,0 - 200 pg/mL,ELISA
+40.04.003,Factor V de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor V
+40.04.004,Factor VII de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor VII
+40.04.005,Factor VIII de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor VIII
+40.04.006,Factor IX de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor IX
+40.04.007,Factor X de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor X
+40.04.008,Factor XI de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor XI
+40.04.009,Factor XII de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor XII
+40.04.010,Factor XIII de la coagulación,%,A,0,,50,150,50 - 150 %,Coagulometría con plasma deficiente en el factor XIII
+40.04.011,Inhibidor del Factor IX,UB,A,0,,0,0.5,No se detecta (< 0.5 UB),Coagulometría (ensayo Bethesda)
+40.04.012,Inhibidor del Factor VIII,UB,A,0,,0,0.5,No se detecta (< 0.5 UB),Coagulometría (ensayo Bethesda)
+40.04.013,Tiempo de Trombina,seg,A,0,,14,21,14 - 21 seg,Coagulometría (detección óptica del coágulo)
+40.04.014,Tiempo de Reptilasa,seg,A,0,,14,22,14 - 22 seg,Coagulometría (detección óptica del coágulo)
+40.04.015,"Factor de Von Willebrand, actividad",%,A,0,,50,160,50 - 160 %,Inmunoturbidimetría
+40.04.018,Razón de screening de anticoagulante lúpico,,A,0,,0.8,1.2,Normal: 0.8 - 1.2; sin anticoagulante lúpico,Coagulometría (dRVVT)
+40.04.019,Razón de confirmación de anticoagulante lúpico,,A,0,,0.8,1.2,Normal: < 1.2; no se confirma anticoagulante lúpico,Coagulometría (dRVVT)
+40.04.020,Plasminógeno,%,A,0,,75,140,75 - 140 %,Método cromogénico (analizador de coagulación)
+40.04.021,Razón de sensibilidad a Proteína C activada,,A,0,,2,,Normal: >= 2.0 (sin resistencia a PCa),Coagulometría (detección óptica del coágulo)
+40.04.022,Proteína C Antigénica,%,A,0,,70,140,70 - 140 %,Inmunoturbidimetría
+40.04.023,Proteína S Antigénica,%,A,0,,60,140,60 - 140 %,Inmunoturbidimetría
+40.04.024,Proteína C Coagulante,%,A,0,,70,140,70 - 140 %,Método cromogénico (analizador de coagulación)
+40.04.025,Proteína S Coagulante,%,A,0,,60,140,60 - 140 %,Coagulometría (detección óptica del coágulo)
+40.04.026,Beta Tromboglobulina,UI/mL,A,0,,15,50,15 - 50 UI/mL,ELISA
+40.04.027,Alfa 2 anti-plasmina,%,A,0,,80,120,80 - 120 %,Método cromogénico (analizador de coagulación)
+40.04.028,Antitrombina,%,A,0,,80,120,80 - 120 %,Método cromogénico (analizador de coagulación)
+40.04.029,Agregación plaquetaria con ADP,%,A,0,,60,100,60 - 100 %,Agregometría de transmisión de luz
+40.04.029,Agregación plaquetaria con Ristocetina,%,A,0,,60,100,60 - 100 %,Agregometría de transmisión de luz
+40.04.029,Agregación plaquetaria con Epinefrina,%,A,0,,60,100,60 - 100 %,Agregometría de transmisión de luz
+40.04.029,Agregación plaquetaria con Colágeno,%,A,0,,60,100,60 - 100 %,Agregometría de transmisión de luz
+40.04.030,"Factor de Von Willebrand, cofactor de Ristocetina",%,A,0,,50,150,50 - 150 %,Aglutinación plaquetaria con ristocetina
+40.04.031,Multímeros de factor de Von Willebrand,,A,0,,,,Distribución normal de multímeros de alto peso molecular,Electroforesis en gel de agarosa e inmunodetección
+40.04.032,Homocisteína,µmol/L,A,0,,5,15,5 - 15 µmol/L,Inmunoensayo por quimioluminiscencia
+40.04.034,Alfa 2 Macroglobulina,mg/dL,A,0,,130,300,130 - 300 mg/dL,Inmunoturbidimetría
+40.04.035,Actividad de ADAMTS 13,%,A,0,,60,130,60 - 130 %,Ensayo de FRET (actividad enzimática)
+40.07.004,Desarrollo en hemocultivo,,A,0,,,,Sin desarrollo a los 5 días de incubación,Hemocultivo automatizado (detección de CO2)
+40.07.005,Bacterias en líquido corporal (Gram),,A,0,,,,No se observan bacterias; cultivo sin desarrollo,Tinción de Gram y cultivo
+40.07.007,Cultivo de micobacterias,,A,0,,,,Sin desarrollo a las 6 semanas,Cultivo en medio de Löwenstein-Jensen y MGIT
+40.07.008,Desarrollo en exudado genital,,A,0,,,,Flora habitual; sin Neisseria gonorrhoeae ni Candida spp.,"Cultivo en agar sangre, chocolate y Sabouraud"
+40.07.009,Levadura identificada,,A,0,,,,Sin desarrollo de levaduras,Identificación automatizada (MALDI-TOF)
+40.07.010,Sensibilidad antifúngica,,A,0,,,,No aplica si no hay desarrollo; reportar Sensible/Resistente,Microdilución en caldo (CMI)
+40.08.001,Complemento C3,mg/dL,A,0,,90,180,90 - 180 mg/dL,Inmunoturbidimetría
+40.08.002,Complemento C4,mg/dL,A,0,,10,40,10 - 40 mg/dL,Inmunoturbidimetría
+40.08.003,Inmunoglobulina A (IgA),mg/dL,A,0,,70,400,70 - 400 mg/dL,Inmunoturbidimetría
+40.08.004,Inmunoglobulina G (IgG),mg/dL,A,0,,700,1600,700 - 1600 mg/dL,Inmunoturbidimetría
+40.08.005,Inmunoglobulina M (IgM),mg/dL,A,0,,40,230,40 - 230 mg/dL,Inmunoturbidimetría
+40.08.007,Proteína C Reactiva ultrasensible,mg/L,A,0,,0,3,Riesgo cardiovascular bajo: < 3 mg/L,Inmunoturbidimetría con partículas de látex
+40.08.010,Cadenas ligeras libres kappa,mg/L,A,0,,3.3,19.4,3.3 - 19.4 mg/L,Nefelometría
+40.08.010,Cadenas ligeras libres lambda,mg/L,A,0,,5.7,26.3,5.7 - 26.3 mg/L,Nefelometría
+40.08.010,Relación kappa/lambda,,A,0,,0.26,1.65,0.26 - 1.65,Nefelometría
+40.11.001,Anticuerpos IgG anti-cardiolipina,GPL,A,0,,0,15,Negativo: < 15 GPL,ELISA
+40.11.002,Anticuerpos IgM anti-cardiolipina,MPL,A,0,,0,12.5,Negativo: < 12.5 MPL,ELISA
+40.11.003,"Anticuerpos antinucleares (ANA), título",,A,0,,,,Negativo (< 1:80),Inmunofluorescencia indirecta en células HEp-2
+40.11.003,Patrón de inmunofluorescencia de ANA,,A,0,,,,No aplica si el resultado es negativo,Inmunofluorescencia indirecta en células HEp-2
+40.11.004,Anticuerpos contra Músculo Liso,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.005,Anticuerpos anti-nucleosoma,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.006,Anticuerpos anti-RNP,U/mL,A,0,,0,7,Negativo: < 7 U/mL,Inmunoensayo por quimioluminiscencia
+40.11.007,Anticuerpos anti-Ro (SS-A),U/mL,A,0,,0,7,Negativo: < 7 U/mL,Inmunoensayo por quimioluminiscencia
+40.11.008,Anticuerpos anti-La (SS-B),U/mL,A,0,,0,7,Negativo: < 7 U/mL,Inmunoensayo por quimioluminiscencia
+40.11.009,Anticuerpos anti-Scl-70,U/mL,A,0,,0,7,Negativo: < 7 U/mL,Inmunoensayo por quimioluminiscencia
+40.11.010,Anticuerpos anti-insulina,U/mL,A,0,,0,10,Negativo: < 10 U/mL,ELISA
+40.11.011,Anticuerpos anti-Jo-1,U/mL,A,0,,0,7,Negativo: < 7 U/mL,Inmunoensayo por quimioluminiscencia
+40.11.012,"Anticuerpos contra Hígado, Riñón y Microsomal (LKM-1)",,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.013,Anticuerpos anti-histona,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.014,Anticuerpos anti-Smith,U/mL,A,0,,0,7,Negativo: < 7 U/mL,Inmunoensayo por quimioluminiscencia
+40.11.015,Anticuerpos contra Mitocondria,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.016,Anticuerpos contra Centrómero,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.017,Anticuerpos anti-ADN de doble cadena,UI/mL,A,0,,0,30,Negativo: < 30 UI/mL,ELISA
+40.11.018,Anticuerpos anti-péptido cíclico citrulinado,U/mL,A,0,,0,17,Negativo: < 17 U/mL,ELISA
+40.11.019,Anticuerpos anti-citoplasma de neutrófilo (ANCA),,A,0,,,,Negativo (< 1:20),Inmunofluorescencia indirecta
+40.11.020,Anticuerpos anti-proteinasa 3 (c-ANCA),U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.021,Anticuerpos anti-mieloperoxidasa (p-ANCA),U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.022,Antígeno HLA-B27,,A,0,,,,Negativo,Citometría de flujo
+40.11.023,Anticuerpos anti-tiroglobulina,UI/mL,A,0,,0,115,Negativo: < 115 UI/mL,Inmunoensayo por quimioluminiscencia
+40.11.024,Anticuerpos anti-tiroperoxidasa,UI/mL,A,0,,0,34,Negativo: < 34 UI/mL,Inmunoensayo por quimioluminiscencia
+40.11.025,Anticuerpos anti-receptor de TSH,UI/L,A,0,,0,1.75,Negativo: < 1.75 UI/L,Inmunoensayo por quimioluminiscencia
+40.11.026,Anticuerpos (IgG) contra Actina,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.027,Anticuerpos anti-proteína básica de mielina,ng/mL,A,0,,0,5,Negativo en LCR: < 5 ng/mL,ELISA
+40.11.028,"Anticuerpos contra Acetilcolina, bloqueadores de receptor",nmol/L,A,0,,0,0.4,Negativo: < 0.4 nmol/L,Radioinmunoensayo
+40.11.029,"Anticuerpos contra Acetilcolina, fijadores de receptor",nmol/L,A,0,,0,0.4,Negativo: < 0.4 nmol/L,Radioinmunoensayo
+40.11.030,"Anticuerpos contra Acetilcolina, moduladores de receptor",nmol/L,A,0,,0,0.4,Negativo: < 0.4 nmol/L,Radioinmunoensayo
+40.11.031,Anticuerpos anti-MuSK,nmol/L,A,0,,0,0.05,Negativo: < 0.05 nmol/L,Radioinmunoensayo
+40.11.032,Anticuerpos contra Gangliósido,,A,0,,,,Negativo,Inmunofluorescencia indirecta
+40.11.033,Anticuerpos IgA anti-endomisio,,A,0,,,,Negativo (< 1:5),Inmunofluorescencia indirecta
+40.11.034,Anticuerpos IgA anti-gliadina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.035,Anticuerpos IgG anti-gliadina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.036,Anticuerpos IgA e IgG anti-Saccharomyces cerevisiae,U/mL,A,0,,0,25,Negativo: < 25 U/mL,ELISA
+40.11.037,Anticuerpos IgA anti-transglutaminasa tisular,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.038,Anticuerpos IgG anti-transglutaminasa tisular,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.039,Anticuerpos anti-islote pancreático (ICA),UJDF,A,0,,0,5,Negativo: < 5 UJDF,Inmunofluorescencia indirecta
+40.11.040,Anticuerpos anti-tirosina fosfatasa IA-2,U/mL,A,0,,0,7.5,Negativo: < 7.5 U/mL,ELISA
+40.11.041,Anticuerpos anti-acuaporina 4 (NMO),,A,0,,,,Negativo,Inmunofluorescencia indirecta en células transfectadas
+40.11.042,Anticuerpos (IgA) contra Fosfatidil Colina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.043,Anticuerpos (IgG) contra Fosfatidil Colina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.044,Anticuerpos (IgM) contra Fosfatidil Colina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.045,Anticuerpos (IgA) contra Fosfatidil Serina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.046,Anticuerpos (IgG) contra Fosfatidil Serina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.047,Anticuerpos (IgM) contra Fosfatidil Serina,U/mL,A,0,,0,20,Negativo: < 20 U/mL,ELISA
+40.11.048,Anticuerpos contra Plaquetas,,A,0,,,,Negativo,Inmunofluorescencia indirecta
+40.11.049,Anticuerpos contra Hu (ANNA1),,A,0,,,,Negativo,Inmunofluorescencia indirecta
+40.11.050,Anticuerpos contra Yo (PCA-1),,A,0,,,,Negativo,Inmunofluorescencia indirecta
+40.11.051,Anticuerpos contra Ri (ANNA2),,A,0,,,,Negativo,Inmunofluorescencia indirecta
+40.11.052,Anticuerpos (IgG) contra Espermatozoide,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.053,Anticuerpos contra células parietales,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.11.054,Anticuerpos contra factor intrínseco,,A,0,,,,Negativo (< 1:40),Inmunofluorescencia indirecta
+40.12.001,Anticuerpos IgA e IgG anti-Virus Influenza A,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.002,Anticuerpos IgM anti-Virus Influenza A,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.003,Anticuerpos IgG anti-Virus Influenza B,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.004,Anticuerpos IgM anti-Virus Influenza B,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.005,Anticuerpos IgG anti-Adenovirus,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.006,Anticuerpos IgM anti-Adenovirus,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.007,Anticuerpos IgG anti-Citomegalovirus,UI/mL,A,0,,0,6,No reactivo: < 6 UI/mL,Inmunoensayo por quimioluminiscencia
+40.12.008,Anticuerpos IgM anti-Citomegalovirus,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.009,Anticuerpos IgG anti-Antígeno Temprano (EA) de Epstein Barr,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.010,Anticuerpos anti-Antígeno Nuclear de Epstein Barr,,A,0,,,,No reactivo,ELISA
+40.12.011,Anticuerpos IgG anti-cápside (VCA) de Epstein Barr,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.012,Anticuerpos IgM anti-cápside (VCA) de Epstein Barr,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.013,Anticuerpos IgG anti-Herpes virus 1 y 2,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.014,Anticuerpos IgM anti-Herpes virus 1 y 2,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.015,Anticuerpos IgM anti-Virus de la Hepatitis A,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.017,Anticuerpos anti-HBs,mUI/mL,A,0,,10,,Con anticuerpos protectores: >= 10 mUI/mL,Inmunoensayo por quimioluminiscencia
+40.12.018,Anticuerpos totales anti-core del Virus de Hepatitis B (anti-HBc),,A,0,,,,No reactivo,ELISA
+40.12.019,Anticuerpos IgM anti-core del Virus de Hepatitis B (anti-HBc),Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.020,"Antígeno ""e"" del Virus de Hepatitis B (HBeAg)",,A,0,,,,No reactivo,Inmunoensayo por quimioluminiscencia
+40.12.021,"Anticuerpos anti-Antígeno ""e"" del Virus de Hepatitis B (anti-HBe)",,A,0,,,,No reactivo,ELISA
+40.12.023,Antígeno Core del VHC (VHC-Agc),,A,0,,,,No reactivo,Inmunoensayo por quimioluminiscencia
+40.12.024,Anticuerpos anti-el Virus de la Hepatitis D (VHD),,A,0,,,,No reactivo,ELISA
+40.12.025,Anticuerpos anti-el Virus de la Hepatitis E (VHE),,A,0,,,,No reactivo,ELISA
+40.12.027,Bandas de VIH-1 por Western blot,,A,0,,,,Negativo (sin bandas),Western blot (inmunoelectrotransferencia)
+40.12.028,Anticuerpos IgM anti-Chlamydia trachomatis,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.029,Antígeno de Chlamydia trachomatis,,A,0,,,,No reactivo,Inmunoensayo por quimioluminiscencia
+40.12.030,Anticuerpos IgG anti-Virus Varicela Zóster,UI/mL,A,0,,10,,Inmune: >= 10 UI/mL; no reactivo: < 7 UI/mL,Inmunoensayo por quimioluminiscencia
+40.12.031,Anticuerpos IgM anti-Virus Varicela Zóster,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.032,Anticuerpos IgG anti-Rubéola,UI/mL,A,0,,10,,Inmune: >= 10 UI/mL; no reactivo: < 7 UI/mL,Inmunoensayo por quimioluminiscencia
+40.12.033,Anticuerpos IgM anti-Rubéola,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.034,Anticuerpos IgG anti-Virus de la Parotiditis,UI/mL,A,0,,10,,Inmune: >= 10 UI/mL; no reactivo: < 7 UI/mL,Inmunoensayo por quimioluminiscencia
+40.12.035,Anticuerpos IgM anti-Virus de la Parotiditis,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.036,Anticuerpos IgG anti-Virus del Sarampión,UI/mL,A,0,,10,,Inmune: >= 10 UI/mL; no reactivo: < 7 UI/mL,Inmunoensayo por quimioluminiscencia
+40.12.037,Anticuerpos IgM anti-Virus del Sarampión,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.038,Anticuerpos anti-Borrelia burgdorferi,,A,0,,,,No reactivo,ELISA
+40.12.039,Anticuerpos IgG anti-Toxoplasma gondii,UI/mL,A,0,,0,1.6,No reactivo: < 1.6 UI/mL,Inmunoensayo por quimioluminiscencia
+40.12.040,Anticuerpos IgM anti-Toxoplasma gondii,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.041,Anticuerpos IgM anti-Toxocara canis,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.042,Aglutinación con 2-mercaptoetanol (Brucella),,A,0,,,,Negativo (título < 1:20),Aglutinación en tubo
+40.12.043,Anticuerpos IgG anti-Trypanosoma cruzi,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.044,Anticuerpos IgG anti-Virus Dengue,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.045,Anticuerpos IgM anti-Virus Dengue,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.046,Antígeno NS1 de Dengue,,A,0,,,,Negativo,Inmunocromatografía
+40.12.047,Anticuerpos IgG anti-Chlamydophila pneumoniae,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.048,Anticuerpos IgM anti-Chlamydophila pneumoniae,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.049,Anticuerpos IgG anti-Mycoplasma pneumoniae,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.050,Anticuerpos IgM anti-Mycoplasma pneumoniae,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.051,Anticuerpos IgA anti-Bordetella pertussis,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.052,Anticuerpos IgG anti-Bordetella pertussis,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.053,Anticuerpos IgM anti-Bordetella pertussis,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.054,Anticuerpos IgG anti-Virus Sincitial Respiratorio,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.055,Anticuerpos IgM anti-Virus Sincitial Respiratorio,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.056,Anticuerpos anti-Cisticerco,,A,0,,,,No reactivo,ELISA
+40.12.057,Anticuerpos anti-Giardia,,A,0,,,,No reactivo,ELISA
+40.12.058,Anticuerpos IgM anti-Helicobacter pylori,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.059,Antígeno de Pneumocystis jirovecii,,A,0,,,,No reactivo,Inmunoensayo por quimioluminiscencia
+40.12.060,Anticuerpos IgG anti-Parvovirus B19,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.061,Anticuerpos IgM anti-Parvovirus B19,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.062,Anticuerpos IgG anti-Rotavirus,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.063,Anticuerpos IgM anti-Rotavirus,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.064,Antígeno de Rotavirus en heces,,A,0,,,,Negativo,Inmunocromatografía
+40.12.065,Antígeno de Helicobacter pylori en heces,,A,0,,,,Negativo,Inmunocromatografía
+40.12.066,Anticuerpos IgG anti-neumococo (14 serotipos),mg/L,A,0,,1.3,,Protector: >= 1.3 mg/L en al menos 70 % de los serotipos,ELISA
+40.12.067,Glutamato deshidrogenasa de C. difficile,,A,0,,,,Negativo,Inmunocromatografía
+40.12.068,Toxinas A+B de C. difficile,,A,0,,,,Negativo,Inmunocromatografía
+40.12.069,Anticuerpos IgG anti-Coccidioides spp.,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.070,Anticuerpos IgM anti-Coccidioides spp.,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.071,Galactomanano,Índice,A,0,,0,0.5,Negativo: índice < 0.5,ELISA
+40.12.073,Anticuerpos IgG anti-Treponema pallidum,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.074,Anticuerpos IgM anti-Treponema pallidum,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.075,Anticuerpos FTA-ABS,,A,0,,,,No reactivo,Inmunofluorescencia indirecta
+40.12.076,Anticuerpos IgG anti-Aspergillus,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.077,Anticuerpos anti-Bartonella,,A,0,,,,No reactivo,ELISA
+40.12.078,Anticuerpos anti-Entamoeba,,A,0,,,,No reactivo,ELISA
+40.12.079,Anticuerpos anti-Histoplasma capsulatum,,A,0,,,,No reactivo,ELISA
+40.12.080,Anticuerpos anti-antígeno Aviario,,A,0,,,,No reactivo,ELISA
+40.12.081,Anticuerpos anti-Coxsackievirus,,A,0,,,,No reactivo,ELISA
+40.12.082,Anticuerpos anti-Rickettsias,,A,0,,,,No reactivo,ELISA
+40.12.083,Anticuerpos IgG anti-Rickettsia typhi,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,ELISA
+40.12.084,Anticuerpos IgM anti-Rickettsia typhi,Índice,A,0,,0,0.9,No reactivo: índice < 0.9,Inmunoensayo por quimioluminiscencia
+40.12.085,Antígeno de SARS-CoV-2,,A,0,,,,Negativo,Inmunocromatografía
+40.12.086,Calprotectina fecal,µg/g,A,0,,0,50,Normal: < 50 µg/g,Inmunoensayo (ELISA)
+40.15.001,Linfocitos T CD4+,células/µL,A,0,,500,1500,500 - 1500 células/µL,Citometría de flujo multiparamétrica
+40.15.001,Linfocitos T CD4+ (porcentaje),%,A,0,,30,60,30 - 60 %,Citometría de flujo multiparamétrica
+40.15.002,Linfocitos T CD8+,células/µL,A,0,,200,800,200 - 800 células/µL,Citometría de flujo multiparamétrica
+40.15.002,Linfocitos T CD8+ (porcentaje),%,A,0,,15,40,15 - 40 %,Citometría de flujo multiparamétrica
+40.15.003,Expresión de CD45,,A,0,,,,Positivo en leucocitos; sin población CD45 negativa anormal,Citometría de flujo multiparamétrica
+40.15.004,Células CD117+,%,A,0,,0,1,Normal en sangre: < 1 % de células CD117+,Citometría de flujo multiparamétrica
+40.15.005,Células CD34+,%,A,0,,0,0.1,Normal en sangre periférica: < 0.1 %,Citometría de flujo multiparamétrica
+40.15.006,Inmunofenotipo,,A,0,,,,Sin población anormal; fenotipo normal,Citometría de flujo multiparamétrica
+40.15.007,Inmunofenotipo,,A,0,,,,Sin población anormal; fenotipo normal,Citometría de flujo multiparamétrica
+40.15.008,Inmunofenotipo,,A,0,,,,Sin población anormal; fenotipo normal,Citometría de flujo multiparamétrica
+40.15.009,Inmunofenotipo,,A,0,,,,Sin población anormal; fenotipo normal,Citometría de flujo multiparamétrica
+40.15.010,Inmunofenotipo,,A,0,,,,Sin población anormal; fenotipo normal,Citometría de flujo multiparamétrica
+40.15.011,Enfermedad mínima residual linfoide,,A,0,,,,No detectable (< 0.01 % de células),Citometría de flujo multiparamétrica
+40.15.012,Enfermedad mínima residual,,A,0,,,,No detectable (< 0.01 % de células),Citometría de flujo multiparamétrica
+40.15.013,Expresión de CD235a (glicoforina A),,A,0,,,,Expresión normal en eritrocitos,Citometría de flujo multiparamétrica
+40.15.014,Clona de hemoglobinuria paroxística nocturna,,A,0,,,,No se detecta clona HPN (< 0.01 %),Citometría de flujo multiparamétrica
+40.15.015,Subpoblaciones linfocitarias,,A,0,,,,Normales para la edad; sin deficiencia inmunológica,Citometría de flujo multiparamétrica
+40.20.001,Panel de patógenos respiratorios,,A,0,,,,No se detectan patógenos,PCR múltiple en tiempo real
+40.20.002,Panel de patógenos digestivos,,A,0,,,,No se detectan patógenos,PCR múltiple en tiempo real
+40.20.003,Panel de patógenos meníngeos,,A,0,,,,No se detectan patógenos,PCR múltiple en tiempo real
+40.20.004,Panel de patógenos de sepsis,,A,0,,,,No se detectan patógenos,PCR múltiple en tiempo real
+40.20.005,Panel de patógenos de neumonía,,A,0,,,,No se detectan patógenos,PCR múltiple en tiempo real
+40.20.018,BCR-ABL1 (escala internacional),%,A,0,,0,0.01,No detectable (< 0.01 % IS),PCR cuantitativa en tiempo real (RT-qPCR)
+40.20.019,Mutación del Factor V de Leyden,,A,0,,,,No se detecta mutación (genotipo normal),PCR en tiempo real con sondas alelo-específicas
+40.20.020,Mutaciones de resistencia del VIH,,A,0,,,,No se detectan mutaciones de resistencia,Secuenciación del genoma viral
+40.20.023,ADN del virus del papiloma humano (VPH),,A,0,,,,No se detecta ADN de VPH de alto riesgo,Captura de híbridos / PCR en tiempo real
+40.21.001,Carga viral de VIH,copias/mL,A,0,,0,20,No detectable (< 20 copias/mL),PCR cuantitativa en tiempo real
+40.21.001,Logaritmo de la carga viral de VIH,log10 copias/mL,A,0,,0,1.3,No aplica si es no detectable (< 1.3 log10),PCR cuantitativa en tiempo real
+40.21.002,Carga viral de virus de la hepatitis B,copias/mL,A,0,,0,20,No detectable (< 20 copias/mL),PCR cuantitativa en tiempo real
+40.21.002,Logaritmo de la carga viral de virus de la hepatitis B,log10 copias/mL,A,0,,0,1.3,No aplica si es no detectable (< 1.3 log10),PCR cuantitativa en tiempo real
+40.21.003,Carga viral de virus de la hepatitis C,copias/mL,A,0,,0,20,No detectable (< 20 copias/mL),PCR cuantitativa en tiempo real
+40.21.003,Logaritmo de la carga viral de virus de la hepatitis C,log10 copias/mL,A,0,,0,1.3,No aplica si es no detectable (< 1.3 log10),PCR cuantitativa en tiempo real
+40.21.004,Carga viral de citomegalovirus,copias/mL,A,0,,0,200,No detectable (< 200 copias/mL),PCR cuantitativa en tiempo real
+40.21.005,Carga viral de virus del herpes 1 y 2,copias/mL,A,0,,0,200,No detectable (< 200 copias/mL),PCR cuantitativa en tiempo real
+40.21.006,Carga viral de virus de Epstein-Barr,copias/mL,A,0,,0,200,No detectable (< 200 copias/mL),PCR cuantitativa en tiempo real
+40.21.007,Carga viral de virus BK,copias/mL,A,0,,0,200,No detectable (< 200 copias/mL),PCR cuantitativa en tiempo real
+40.21.008,Carga viral de parvovirus B19,copias/mL,A,0,,0,200,No detectable (< 200 copias/mL),PCR cuantitativa en tiempo real
+40.21.009,Carga viral de virus JC,copias/mL,A,0,,0,200,No detectable (< 200 copias/mL),PCR cuantitativa en tiempo real
+40.22.001,FISH Trisomía 13,,A,0,,,,"Normal: 2 señales por núcleo (46,XX o 46,XY)",Hibridación in situ fluorescente (FISH)
+40.22.002,FISH Trisomía 21,,A,0,,,,"Normal: 2 señales por núcleo (46,XX o 46,XY)",Hibridación in situ fluorescente (FISH)
+40.22.003,FISH Trisomía 18,,A,0,,,,"Normal: 2 señales por núcleo (46,XX o 46,XY)",Hibridación in situ fluorescente (FISH)
+40.22.004,FISH Síndrome de DiGeorge,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.005,FISH Síndrome Prader-Willi,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.006,FISH Síndrome de Williams,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.007,FISH síndrome de Turner (cromosoma X),,A,0,,,,"Normal: 46,XX o 46,XY; sin monosomía X",Hibridación in situ fluorescente (FISH)
+40.22.008,FISH Síndrome Cri du chat,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.009,FISH Síndrome de deleción 1p36,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.010,FISH Síndrome de Miller-Dieker,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.011,FISH Síndrome de Smith-Magenis,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.012,FISH ictiosis ligada al X (STS),,A,0,,,,Normal: señal presente del locus STS,Hibridación in situ fluorescente (FISH)
+40.22.013,FISH Síndrome Wolf-Hirschhorn,,A,0,,,,Normal: sin microdeleción (2 señales en el locus),Hibridación in situ fluorescente (FISH)
+40.22.014,Núcleos con alteración: BCR/ABL t (9;22) (q34.1;q11),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.015,Núcleos con alteración: Reordenamiento del gen RARα (17q21) y PML (15q22); t(15;,%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.016,Núcleos con alteración: AML1/ETO t(8;21)(q22;q22),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.017,Núcleos con alteración: Reordenamientos del gen MLL/ALL1/HRX (11q23),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.018,Núcleos con alteración: Deleción de gen EGR1 del(5q31),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.019,Núcleos con alteración: Fusión del gen CBFβ/MYH11; inv(16)(p13q22),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.020,Núcleos con alteración: Gen TCF3/PBX1 t (1;19) (q23; p13),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.021,Núcleos con alteración: Pérdida del gen TP53; del(17p13),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)
+40.22.022,Núcleos con alteración: Translocación de IGH/FGFR3 t(4;14) (p16;q32),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración,Hibridación in situ fluorescente (FISH)

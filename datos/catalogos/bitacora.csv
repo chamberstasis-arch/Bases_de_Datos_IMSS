@@ -395,6 +395,249 @@ parametro,180,(fila),no existía,Microorganismo identificado,"K2b: parámetro de
 parametro,181,(fila),no existía,Cuenta de colonias,"K2b: parámetro de 40.07.002, que quedó sin parámetros al repartir los perfiles"
 parametro,182,(fila),no existía,Mioglobina Sérica,"K2b: parámetro de 40.01.022, que quedó sin parámetros al repartir los perfiles"
 parametro,183,(fila),no existía,Mioglobina Sérica,"K2b: parámetro de 40.01.022, que quedó sin parámetros al repartir los perfiles"
+parametro,184,(fila),no existía,Factor II de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,185,(fila),no existía,Factor Tisular Antigénico,K2c: parámetro de parametros_extra_a.csv
+parametro,186,(fila),no existía,Factor V de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,187,(fila),no existía,Factor VII de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,188,(fila),no existía,Factor VIII de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,189,(fila),no existía,Factor IX de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,190,(fila),no existía,Factor X de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,191,(fila),no existía,Factor XI de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,192,(fila),no existía,Factor XII de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,193,(fila),no existía,Factor XIII de la coagulación,K2c: parámetro de parametros_extra_a.csv
+parametro,194,(fila),no existía,Inhibidor del Factor IX,K2c: parámetro de parametros_extra_a.csv
+parametro,195,(fila),no existía,Inhibidor del Factor VIII,K2c: parámetro de parametros_extra_a.csv
+parametro,196,(fila),no existía,Tiempo de Trombina,K2c: parámetro de parametros_extra_a.csv
+parametro,197,(fila),no existía,Tiempo de Reptilasa,K2c: parámetro de parametros_extra_a.csv
+parametro,198,(fila),no existía,"Factor de Von Willebrand, actividad",K2c: parámetro de parametros_extra_a.csv
+parametro,199,(fila),no existía,Razón de screening de anticoagulante lúpico,K2c: parámetro de parametros_extra_a.csv
+parametro,200,(fila),no existía,Razón de confirmación de anticoagulante lúpico,K2c: parámetro de parametros_extra_a.csv
+parametro,201,(fila),no existía,Plasminógeno,K2c: parámetro de parametros_extra_a.csv
+parametro,202,(fila),no existía,Razón de sensibilidad a Proteína C activada,K2c: parámetro de parametros_extra_a.csv
+parametro,203,(fila),no existía,Proteína C Antigénica,K2c: parámetro de parametros_extra_a.csv
+parametro,204,(fila),no existía,Proteína S Antigénica,K2c: parámetro de parametros_extra_a.csv
+parametro,205,(fila),no existía,Proteína C Coagulante,K2c: parámetro de parametros_extra_a.csv
+parametro,206,(fila),no existía,Proteína S Coagulante,K2c: parámetro de parametros_extra_a.csv
+parametro,207,(fila),no existía,Beta Tromboglobulina,K2c: parámetro de parametros_extra_a.csv
+parametro,208,(fila),no existía,Alfa 2 anti-plasmina,K2c: parámetro de parametros_extra_a.csv
+parametro,209,(fila),no existía,Antitrombina,K2c: parámetro de parametros_extra_a.csv
+parametro,210,(fila),no existía,Agregación plaquetaria con ADP,K2c: parámetro de parametros_extra_a.csv
+parametro,211,(fila),no existía,Agregación plaquetaria con Ristocetina,K2c: parámetro de parametros_extra_a.csv
+parametro,212,(fila),no existía,Agregación plaquetaria con Epinefrina,K2c: parámetro de parametros_extra_a.csv
+parametro,213,(fila),no existía,Agregación plaquetaria con Colágeno,K2c: parámetro de parametros_extra_a.csv
+parametro,214,(fila),no existía,"Factor de Von Willebrand, cofactor de Ristocetina",K2c: parámetro de parametros_extra_a.csv
+parametro,215,(fila),no existía,Multímeros de factor de Von Willebrand,K2c: parámetro de parametros_extra_a.csv
+parametro,216,(fila),no existía,Homocisteína,K2c: parámetro de parametros_extra_a.csv
+parametro,217,(fila),no existía,Alfa 2 Macroglobulina,K2c: parámetro de parametros_extra_a.csv
+parametro,218,(fila),no existía,Actividad de ADAMTS 13,K2c: parámetro de parametros_extra_a.csv
+parametro,219,(fila),no existía,Desarrollo en hemocultivo,K2c: parámetro de parametros_extra_a.csv
+parametro,220,(fila),no existía,Bacterias en líquido corporal (Gram),K2c: parámetro de parametros_extra_a.csv
+parametro,221,(fila),no existía,Cultivo de micobacterias,K2c: parámetro de parametros_extra_a.csv
+parametro,222,(fila),no existía,Desarrollo en exudado genital,K2c: parámetro de parametros_extra_a.csv
+parametro,223,(fila),no existía,Levadura identificada,K2c: parámetro de parametros_extra_a.csv
+parametro,224,(fila),no existía,Sensibilidad antifúngica,K2c: parámetro de parametros_extra_a.csv
+parametro,225,(fila),no existía,Complemento C3,K2c: parámetro de parametros_extra_a.csv
+parametro,226,(fila),no existía,Complemento C4,K2c: parámetro de parametros_extra_a.csv
+parametro,227,(fila),no existía,Inmunoglobulina A (IgA),K2c: parámetro de parametros_extra_a.csv
+parametro,228,(fila),no existía,Inmunoglobulina G (IgG),K2c: parámetro de parametros_extra_a.csv
+parametro,229,(fila),no existía,Inmunoglobulina M (IgM),K2c: parámetro de parametros_extra_a.csv
+parametro,230,(fila),no existía,Proteína C Reactiva ultrasensible,K2c: parámetro de parametros_extra_a.csv
+parametro,231,(fila),no existía,Cadenas ligeras libres kappa,K2c: parámetro de parametros_extra_a.csv
+parametro,232,(fila),no existía,Cadenas ligeras libres lambda,K2c: parámetro de parametros_extra_a.csv
+parametro,233,(fila),no existía,Relación kappa/lambda,K2c: parámetro de parametros_extra_a.csv
+parametro,234,(fila),no existía,Anticuerpos IgG anti-cardiolipina,K2c: parámetro de parametros_extra_a.csv
+parametro,235,(fila),no existía,Anticuerpos IgM anti-cardiolipina,K2c: parámetro de parametros_extra_a.csv
+parametro,236,(fila),no existía,"Anticuerpos antinucleares (ANA), título",K2c: parámetro de parametros_extra_a.csv
+parametro,237,(fila),no existía,Patrón de inmunofluorescencia de ANA,K2c: parámetro de parametros_extra_a.csv
+parametro,238,(fila),no existía,Anticuerpos contra Músculo Liso,K2c: parámetro de parametros_extra_a.csv
+parametro,239,(fila),no existía,Anticuerpos anti-nucleosoma,K2c: parámetro de parametros_extra_a.csv
+parametro,240,(fila),no existía,Anticuerpos anti-RNP,K2c: parámetro de parametros_extra_a.csv
+parametro,241,(fila),no existía,Anticuerpos anti-Ro (SS-A),K2c: parámetro de parametros_extra_a.csv
+parametro,242,(fila),no existía,Anticuerpos anti-La (SS-B),K2c: parámetro de parametros_extra_a.csv
+parametro,243,(fila),no existía,Anticuerpos anti-Scl-70,K2c: parámetro de parametros_extra_a.csv
+parametro,244,(fila),no existía,Anticuerpos anti-insulina,K2c: parámetro de parametros_extra_a.csv
+parametro,245,(fila),no existía,Anticuerpos anti-Jo-1,K2c: parámetro de parametros_extra_a.csv
+parametro,246,(fila),no existía,"Anticuerpos contra Hígado, Riñón y Microsomal (LKM-1)",K2c: parámetro de parametros_extra_a.csv
+parametro,247,(fila),no existía,Anticuerpos anti-histona,K2c: parámetro de parametros_extra_a.csv
+parametro,248,(fila),no existía,Anticuerpos anti-Smith,K2c: parámetro de parametros_extra_a.csv
+parametro,249,(fila),no existía,Anticuerpos contra Mitocondria,K2c: parámetro de parametros_extra_a.csv
+parametro,250,(fila),no existía,Anticuerpos contra Centrómero,K2c: parámetro de parametros_extra_a.csv
+parametro,251,(fila),no existía,Anticuerpos anti-ADN de doble cadena,K2c: parámetro de parametros_extra_a.csv
+parametro,252,(fila),no existía,Anticuerpos anti-péptido cíclico citrulinado,K2c: parámetro de parametros_extra_a.csv
+parametro,253,(fila),no existía,Anticuerpos anti-citoplasma de neutrófilo (ANCA),K2c: parámetro de parametros_extra_a.csv
+parametro,254,(fila),no existía,Anticuerpos anti-proteinasa 3 (c-ANCA),K2c: parámetro de parametros_extra_a.csv
+parametro,255,(fila),no existía,Anticuerpos anti-mieloperoxidasa (p-ANCA),K2c: parámetro de parametros_extra_a.csv
+parametro,256,(fila),no existía,Antígeno HLA-B27,K2c: parámetro de parametros_extra_a.csv
+parametro,257,(fila),no existía,Anticuerpos anti-tiroglobulina,K2c: parámetro de parametros_extra_a.csv
+parametro,258,(fila),no existía,Anticuerpos anti-tiroperoxidasa,K2c: parámetro de parametros_extra_a.csv
+parametro,259,(fila),no existía,Anticuerpos anti-receptor de TSH,K2c: parámetro de parametros_extra_a.csv
+parametro,260,(fila),no existía,Anticuerpos (IgG) contra Actina,K2c: parámetro de parametros_extra_a.csv
+parametro,261,(fila),no existía,Anticuerpos anti-proteína básica de mielina,K2c: parámetro de parametros_extra_a.csv
+parametro,262,(fila),no existía,"Anticuerpos contra Acetilcolina, bloqueadores de receptor",K2c: parámetro de parametros_extra_a.csv
+parametro,263,(fila),no existía,"Anticuerpos contra Acetilcolina, fijadores de receptor",K2c: parámetro de parametros_extra_a.csv
+parametro,264,(fila),no existía,"Anticuerpos contra Acetilcolina, moduladores de receptor",K2c: parámetro de parametros_extra_a.csv
+parametro,265,(fila),no existía,Anticuerpos anti-MuSK,K2c: parámetro de parametros_extra_a.csv
+parametro,266,(fila),no existía,Anticuerpos contra Gangliósido,K2c: parámetro de parametros_extra_a.csv
+parametro,267,(fila),no existía,Anticuerpos IgA anti-endomisio,K2c: parámetro de parametros_extra_a.csv
+parametro,268,(fila),no existía,Anticuerpos IgA anti-gliadina,K2c: parámetro de parametros_extra_a.csv
+parametro,269,(fila),no existía,Anticuerpos IgG anti-gliadina,K2c: parámetro de parametros_extra_a.csv
+parametro,270,(fila),no existía,Anticuerpos IgA e IgG anti-Saccharomyces cerevisiae,K2c: parámetro de parametros_extra_a.csv
+parametro,271,(fila),no existía,Anticuerpos IgA anti-transglutaminasa tisular,K2c: parámetro de parametros_extra_a.csv
+parametro,272,(fila),no existía,Anticuerpos IgG anti-transglutaminasa tisular,K2c: parámetro de parametros_extra_a.csv
+parametro,273,(fila),no existía,Anticuerpos anti-islote pancreático (ICA),K2c: parámetro de parametros_extra_a.csv
+parametro,274,(fila),no existía,Anticuerpos anti-tirosina fosfatasa IA-2,K2c: parámetro de parametros_extra_a.csv
+parametro,275,(fila),no existía,Anticuerpos anti-acuaporina 4 (NMO),K2c: parámetro de parametros_extra_a.csv
+parametro,276,(fila),no existía,Anticuerpos (IgA) contra Fosfatidil Colina,K2c: parámetro de parametros_extra_a.csv
+parametro,277,(fila),no existía,Anticuerpos (IgG) contra Fosfatidil Colina,K2c: parámetro de parametros_extra_a.csv
+parametro,278,(fila),no existía,Anticuerpos (IgM) contra Fosfatidil Colina,K2c: parámetro de parametros_extra_a.csv
+parametro,279,(fila),no existía,Anticuerpos (IgA) contra Fosfatidil Serina,K2c: parámetro de parametros_extra_a.csv
+parametro,280,(fila),no existía,Anticuerpos (IgG) contra Fosfatidil Serina,K2c: parámetro de parametros_extra_a.csv
+parametro,281,(fila),no existía,Anticuerpos (IgM) contra Fosfatidil Serina,K2c: parámetro de parametros_extra_a.csv
+parametro,282,(fila),no existía,Anticuerpos contra Plaquetas,K2c: parámetro de parametros_extra_a.csv
+parametro,283,(fila),no existía,Anticuerpos contra Hu (ANNA1),K2c: parámetro de parametros_extra_a.csv
+parametro,284,(fila),no existía,Anticuerpos contra Yo (PCA-1),K2c: parámetro de parametros_extra_a.csv
+parametro,285,(fila),no existía,Anticuerpos contra Ri (ANNA2),K2c: parámetro de parametros_extra_a.csv
+parametro,286,(fila),no existía,Anticuerpos (IgG) contra Espermatozoide,K2c: parámetro de parametros_extra_a.csv
+parametro,287,(fila),no existía,Anticuerpos contra células parietales,K2c: parámetro de parametros_extra_a.csv
+parametro,288,(fila),no existía,Anticuerpos contra factor intrínseco,K2c: parámetro de parametros_extra_a.csv
+parametro,289,(fila),no existía,Anticuerpos IgA e IgG anti-Virus Influenza A,K2c: parámetro de parametros_extra_a.csv
+parametro,290,(fila),no existía,Anticuerpos IgM anti-Virus Influenza A,K2c: parámetro de parametros_extra_a.csv
+parametro,291,(fila),no existía,Anticuerpos IgG anti-Virus Influenza B,K2c: parámetro de parametros_extra_a.csv
+parametro,292,(fila),no existía,Anticuerpos IgM anti-Virus Influenza B,K2c: parámetro de parametros_extra_a.csv
+parametro,293,(fila),no existía,Anticuerpos IgG anti-Adenovirus,K2c: parámetro de parametros_extra_a.csv
+parametro,294,(fila),no existía,Anticuerpos IgM anti-Adenovirus,K2c: parámetro de parametros_extra_a.csv
+parametro,295,(fila),no existía,Anticuerpos IgG anti-Citomegalovirus,K2c: parámetro de parametros_extra_a.csv
+parametro,296,(fila),no existía,Anticuerpos IgM anti-Citomegalovirus,K2c: parámetro de parametros_extra_a.csv
+parametro,297,(fila),no existía,Anticuerpos IgG anti-Antígeno Temprano (EA) de Epstein Barr,K2c: parámetro de parametros_extra_a.csv
+parametro,298,(fila),no existía,Anticuerpos anti-Antígeno Nuclear de Epstein Barr,K2c: parámetro de parametros_extra_a.csv
+parametro,299,(fila),no existía,Anticuerpos IgG anti-cápside (VCA) de Epstein Barr,K2c: parámetro de parametros_extra_a.csv
+parametro,300,(fila),no existía,Anticuerpos IgM anti-cápside (VCA) de Epstein Barr,K2c: parámetro de parametros_extra_a.csv
+parametro,301,(fila),no existía,Anticuerpos IgG anti-Herpes virus 1 y 2,K2c: parámetro de parametros_extra_a.csv
+parametro,302,(fila),no existía,Anticuerpos IgM anti-Herpes virus 1 y 2,K2c: parámetro de parametros_extra_a.csv
+parametro,303,(fila),no existía,Anticuerpos IgM anti-Virus de la Hepatitis A,K2c: parámetro de parametros_extra_a.csv
+parametro,304,(fila),no existía,Anticuerpos anti-HBs,K2c: parámetro de parametros_extra_a.csv
+parametro,305,(fila),no existía,Anticuerpos totales anti-core del Virus de Hepatitis B (anti-HBc),K2c: parámetro de parametros_extra_a.csv
+parametro,306,(fila),no existía,Anticuerpos IgM anti-core del Virus de Hepatitis B (anti-HBc),K2c: parámetro de parametros_extra_a.csv
+parametro,307,(fila),no existía,"Antígeno ""e"" del Virus de Hepatitis B (HBeAg)",K2c: parámetro de parametros_extra_a.csv
+parametro,308,(fila),no existía,"Anticuerpos anti-Antígeno ""e"" del Virus de Hepatitis B (anti-HBe)",K2c: parámetro de parametros_extra_a.csv
+parametro,309,(fila),no existía,Antígeno Core del VHC (VHC-Agc),K2c: parámetro de parametros_extra_a.csv
+parametro,310,(fila),no existía,Anticuerpos anti-el Virus de la Hepatitis D (VHD),K2c: parámetro de parametros_extra_a.csv
+parametro,311,(fila),no existía,Anticuerpos anti-el Virus de la Hepatitis E (VHE),K2c: parámetro de parametros_extra_a.csv
+parametro,312,(fila),no existía,Bandas de VIH-1 por Western blot,K2c: parámetro de parametros_extra_a.csv
+parametro,313,(fila),no existía,Anticuerpos IgM anti-Chlamydia trachomatis,K2c: parámetro de parametros_extra_a.csv
+parametro,314,(fila),no existía,Antígeno de Chlamydia trachomatis,K2c: parámetro de parametros_extra_a.csv
+parametro,315,(fila),no existía,Anticuerpos IgG anti-Virus Varicela Zóster,K2c: parámetro de parametros_extra_a.csv
+parametro,316,(fila),no existía,Anticuerpos IgM anti-Virus Varicela Zóster,K2c: parámetro de parametros_extra_a.csv
+parametro,317,(fila),no existía,Anticuerpos IgG anti-Rubéola,K2c: parámetro de parametros_extra_a.csv
+parametro,318,(fila),no existía,Anticuerpos IgM anti-Rubéola,K2c: parámetro de parametros_extra_a.csv
+parametro,319,(fila),no existía,Anticuerpos IgG anti-Virus de la Parotiditis,K2c: parámetro de parametros_extra_a.csv
+parametro,320,(fila),no existía,Anticuerpos IgM anti-Virus de la Parotiditis,K2c: parámetro de parametros_extra_a.csv
+parametro,321,(fila),no existía,Anticuerpos IgG anti-Virus del Sarampión,K2c: parámetro de parametros_extra_a.csv
+parametro,322,(fila),no existía,Anticuerpos IgM anti-Virus del Sarampión,K2c: parámetro de parametros_extra_a.csv
+parametro,323,(fila),no existía,Anticuerpos anti-Borrelia burgdorferi,K2c: parámetro de parametros_extra_a.csv
+parametro,324,(fila),no existía,Anticuerpos IgG anti-Toxoplasma gondii,K2c: parámetro de parametros_extra_a.csv
+parametro,325,(fila),no existía,Anticuerpos IgM anti-Toxoplasma gondii,K2c: parámetro de parametros_extra_a.csv
+parametro,326,(fila),no existía,Anticuerpos IgM anti-Toxocara canis,K2c: parámetro de parametros_extra_a.csv
+parametro,327,(fila),no existía,Aglutinación con 2-mercaptoetanol (Brucella),K2c: parámetro de parametros_extra_a.csv
+parametro,328,(fila),no existía,Anticuerpos IgG anti-Trypanosoma cruzi,K2c: parámetro de parametros_extra_a.csv
+parametro,329,(fila),no existía,Anticuerpos IgG anti-Virus Dengue,K2c: parámetro de parametros_extra_a.csv
+parametro,330,(fila),no existía,Anticuerpos IgM anti-Virus Dengue,K2c: parámetro de parametros_extra_a.csv
+parametro,331,(fila),no existía,Antígeno NS1 de Dengue,K2c: parámetro de parametros_extra_a.csv
+parametro,332,(fila),no existía,Anticuerpos IgG anti-Chlamydophila pneumoniae,K2c: parámetro de parametros_extra_a.csv
+parametro,333,(fila),no existía,Anticuerpos IgM anti-Chlamydophila pneumoniae,K2c: parámetro de parametros_extra_a.csv
+parametro,334,(fila),no existía,Anticuerpos IgG anti-Mycoplasma pneumoniae,K2c: parámetro de parametros_extra_a.csv
+parametro,335,(fila),no existía,Anticuerpos IgM anti-Mycoplasma pneumoniae,K2c: parámetro de parametros_extra_a.csv
+parametro,336,(fila),no existía,Anticuerpos IgA anti-Bordetella pertussis,K2c: parámetro de parametros_extra_a.csv
+parametro,337,(fila),no existía,Anticuerpos IgG anti-Bordetella pertussis,K2c: parámetro de parametros_extra_a.csv
+parametro,338,(fila),no existía,Anticuerpos IgM anti-Bordetella pertussis,K2c: parámetro de parametros_extra_a.csv
+parametro,339,(fila),no existía,Anticuerpos IgG anti-Virus Sincitial Respiratorio,K2c: parámetro de parametros_extra_a.csv
+parametro,340,(fila),no existía,Anticuerpos IgM anti-Virus Sincitial Respiratorio,K2c: parámetro de parametros_extra_a.csv
+parametro,341,(fila),no existía,Anticuerpos anti-Cisticerco,K2c: parámetro de parametros_extra_a.csv
+parametro,342,(fila),no existía,Anticuerpos anti-Giardia,K2c: parámetro de parametros_extra_a.csv
+parametro,343,(fila),no existía,Anticuerpos IgM anti-Helicobacter pylori,K2c: parámetro de parametros_extra_a.csv
+parametro,344,(fila),no existía,Antígeno de Pneumocystis jirovecii,K2c: parámetro de parametros_extra_a.csv
+parametro,345,(fila),no existía,Anticuerpos IgG anti-Parvovirus B19,K2c: parámetro de parametros_extra_a.csv
+parametro,346,(fila),no existía,Anticuerpos IgM anti-Parvovirus B19,K2c: parámetro de parametros_extra_a.csv
+parametro,347,(fila),no existía,Anticuerpos IgG anti-Rotavirus,K2c: parámetro de parametros_extra_a.csv
+parametro,348,(fila),no existía,Anticuerpos IgM anti-Rotavirus,K2c: parámetro de parametros_extra_a.csv
+parametro,349,(fila),no existía,Antígeno de Rotavirus en heces,K2c: parámetro de parametros_extra_a.csv
+parametro,350,(fila),no existía,Antígeno de Helicobacter pylori en heces,K2c: parámetro de parametros_extra_a.csv
+parametro,351,(fila),no existía,Anticuerpos IgG anti-neumococo (14 serotipos),K2c: parámetro de parametros_extra_a.csv
+parametro,352,(fila),no existía,Glutamato deshidrogenasa de C. difficile,K2c: parámetro de parametros_extra_a.csv
+parametro,353,(fila),no existía,Toxinas A+B de C. difficile,K2c: parámetro de parametros_extra_a.csv
+parametro,354,(fila),no existía,Anticuerpos IgG anti-Coccidioides spp.,K2c: parámetro de parametros_extra_a.csv
+parametro,355,(fila),no existía,Anticuerpos IgM anti-Coccidioides spp.,K2c: parámetro de parametros_extra_a.csv
+parametro,356,(fila),no existía,Galactomanano,K2c: parámetro de parametros_extra_a.csv
+parametro,357,(fila),no existía,Anticuerpos IgG anti-Treponema pallidum,K2c: parámetro de parametros_extra_a.csv
+parametro,358,(fila),no existía,Anticuerpos IgM anti-Treponema pallidum,K2c: parámetro de parametros_extra_a.csv
+parametro,359,(fila),no existía,Anticuerpos FTA-ABS,K2c: parámetro de parametros_extra_a.csv
+parametro,360,(fila),no existía,Anticuerpos IgG anti-Aspergillus,K2c: parámetro de parametros_extra_a.csv
+parametro,361,(fila),no existía,Anticuerpos anti-Bartonella,K2c: parámetro de parametros_extra_a.csv
+parametro,362,(fila),no existía,Anticuerpos anti-Entamoeba,K2c: parámetro de parametros_extra_a.csv
+parametro,363,(fila),no existía,Anticuerpos anti-Histoplasma capsulatum,K2c: parámetro de parametros_extra_a.csv
+parametro,364,(fila),no existía,Anticuerpos anti-antígeno Aviario,K2c: parámetro de parametros_extra_a.csv
+parametro,365,(fila),no existía,Anticuerpos anti-Coxsackievirus,K2c: parámetro de parametros_extra_a.csv
+parametro,366,(fila),no existía,Anticuerpos anti-Rickettsias,K2c: parámetro de parametros_extra_a.csv
+parametro,367,(fila),no existía,Anticuerpos IgG anti-Rickettsia typhi,K2c: parámetro de parametros_extra_a.csv
+parametro,368,(fila),no existía,Anticuerpos IgM anti-Rickettsia typhi,K2c: parámetro de parametros_extra_a.csv
+parametro,369,(fila),no existía,Antígeno de SARS-CoV-2,K2c: parámetro de parametros_extra_a.csv
+parametro,370,(fila),no existía,Calprotectina fecal,K2c: parámetro de parametros_extra_a.csv
+parametro,371,(fila),no existía,Linfocitos T CD4+,K2c: parámetro de parametros_extra_a.csv
+parametro,372,(fila),no existía,Linfocitos T CD4+ (porcentaje),K2c: parámetro de parametros_extra_a.csv
+parametro,373,(fila),no existía,Linfocitos T CD8+,K2c: parámetro de parametros_extra_a.csv
+parametro,374,(fila),no existía,Linfocitos T CD8+ (porcentaje),K2c: parámetro de parametros_extra_a.csv
+parametro,375,(fila),no existía,Expresión de CD45,K2c: parámetro de parametros_extra_a.csv
+parametro,376,(fila),no existía,Células CD117+,K2c: parámetro de parametros_extra_a.csv
+parametro,377,(fila),no existía,Células CD34+,K2c: parámetro de parametros_extra_a.csv
+parametro,378,(fila),no existía,Inmunofenotipo,K2c: parámetro de parametros_extra_a.csv
+parametro,379,(fila),no existía,Enfermedad mínima residual linfoide,K2c: parámetro de parametros_extra_a.csv
+parametro,380,(fila),no existía,Enfermedad mínima residual,K2c: parámetro de parametros_extra_a.csv
+parametro,381,(fila),no existía,Expresión de CD235a (glicoforina A),K2c: parámetro de parametros_extra_a.csv
+parametro,382,(fila),no existía,Clona de hemoglobinuria paroxística nocturna,K2c: parámetro de parametros_extra_a.csv
+parametro,383,(fila),no existía,Subpoblaciones linfocitarias,K2c: parámetro de parametros_extra_a.csv
+parametro,384,(fila),no existía,Panel de patógenos respiratorios,K2c: parámetro de parametros_extra_a.csv
+parametro,385,(fila),no existía,Panel de patógenos digestivos,K2c: parámetro de parametros_extra_a.csv
+parametro,386,(fila),no existía,Panel de patógenos meníngeos,K2c: parámetro de parametros_extra_a.csv
+parametro,387,(fila),no existía,Panel de patógenos de sepsis,K2c: parámetro de parametros_extra_a.csv
+parametro,388,(fila),no existía,Panel de patógenos de neumonía,K2c: parámetro de parametros_extra_a.csv
+parametro,389,(fila),no existía,BCR-ABL1 (escala internacional),K2c: parámetro de parametros_extra_a.csv
+parametro,390,(fila),no existía,Mutación del Factor V de Leyden,K2c: parámetro de parametros_extra_a.csv
+parametro,391,(fila),no existía,Mutaciones de resistencia del VIH,K2c: parámetro de parametros_extra_a.csv
+parametro,392,(fila),no existía,ADN del virus del papiloma humano (VPH),K2c: parámetro de parametros_extra_a.csv
+parametro,393,(fila),no existía,Carga viral de VIH,K2c: parámetro de parametros_extra_a.csv
+parametro,394,(fila),no existía,Logaritmo de la carga viral de VIH,K2c: parámetro de parametros_extra_a.csv
+parametro,395,(fila),no existía,Carga viral de virus de la hepatitis B,K2c: parámetro de parametros_extra_a.csv
+parametro,396,(fila),no existía,Logaritmo de la carga viral de virus de la hepatitis B,K2c: parámetro de parametros_extra_a.csv
+parametro,397,(fila),no existía,Carga viral de virus de la hepatitis C,K2c: parámetro de parametros_extra_a.csv
+parametro,398,(fila),no existía,Logaritmo de la carga viral de virus de la hepatitis C,K2c: parámetro de parametros_extra_a.csv
+parametro,399,(fila),no existía,Carga viral de citomegalovirus,K2c: parámetro de parametros_extra_a.csv
+parametro,400,(fila),no existía,Carga viral de virus del herpes 1 y 2,K2c: parámetro de parametros_extra_a.csv
+parametro,401,(fila),no existía,Carga viral de virus de Epstein-Barr,K2c: parámetro de parametros_extra_a.csv
+parametro,402,(fila),no existía,Carga viral de virus BK,K2c: parámetro de parametros_extra_a.csv
+parametro,403,(fila),no existía,Carga viral de parvovirus B19,K2c: parámetro de parametros_extra_a.csv
+parametro,404,(fila),no existía,Carga viral de virus JC,K2c: parámetro de parametros_extra_a.csv
+parametro,405,(fila),no existía,FISH Trisomía 13,K2c: parámetro de parametros_extra_a.csv
+parametro,406,(fila),no existía,FISH Trisomía 21,K2c: parámetro de parametros_extra_a.csv
+parametro,407,(fila),no existía,FISH Trisomía 18,K2c: parámetro de parametros_extra_a.csv
+parametro,408,(fila),no existía,FISH Síndrome de DiGeorge,K2c: parámetro de parametros_extra_a.csv
+parametro,409,(fila),no existía,FISH Síndrome Prader-Willi,K2c: parámetro de parametros_extra_a.csv
+parametro,410,(fila),no existía,FISH Síndrome de Williams,K2c: parámetro de parametros_extra_a.csv
+parametro,411,(fila),no existía,FISH síndrome de Turner (cromosoma X),K2c: parámetro de parametros_extra_a.csv
+parametro,412,(fila),no existía,FISH Síndrome Cri du chat,K2c: parámetro de parametros_extra_a.csv
+parametro,413,(fila),no existía,FISH Síndrome de deleción 1p36,K2c: parámetro de parametros_extra_a.csv
+parametro,414,(fila),no existía,FISH Síndrome de Miller-Dieker,K2c: parámetro de parametros_extra_a.csv
+parametro,415,(fila),no existía,FISH Síndrome de Smith-Magenis,K2c: parámetro de parametros_extra_a.csv
+parametro,416,(fila),no existía,FISH ictiosis ligada al X (STS),K2c: parámetro de parametros_extra_a.csv
+parametro,417,(fila),no existía,FISH Síndrome Wolf-Hirschhorn,K2c: parámetro de parametros_extra_a.csv
+parametro,418,(fila),no existía,Núcleos con alteración: BCR/ABL t (9;22) (q34.1;q11),K2c: parámetro de parametros_extra_a.csv
+parametro,419,(fila),no existía,Núcleos con alteración: Reordenamiento del gen RARα (17q21) y PML (15q22); t(15;,K2c: parámetro de parametros_extra_a.csv
+parametro,420,(fila),no existía,Núcleos con alteración: AML1/ETO t(8;21)(q22;q22),K2c: parámetro de parametros_extra_a.csv
+parametro,421,(fila),no existía,Núcleos con alteración: Reordenamientos del gen MLL/ALL1/HRX (11q23),K2c: parámetro de parametros_extra_a.csv
+parametro,422,(fila),no existía,Núcleos con alteración: Deleción de gen EGR1 del(5q31),K2c: parámetro de parametros_extra_a.csv
+parametro,423,(fila),no existía,Núcleos con alteración: Fusión del gen CBFβ/MYH11; inv(16)(p13q22),K2c: parámetro de parametros_extra_a.csv
+parametro,424,(fila),no existía,Núcleos con alteración: Gen TCF3/PBX1 t (1;19) (q23; p13),K2c: parámetro de parametros_extra_a.csv
+parametro,425,(fila),no existía,Núcleos con alteración: Pérdida del gen TP53; del(17p13),K2c: parámetro de parametros_extra_a.csv
+parametro,426,(fila),no existía,Núcleos con alteración: Translocación de IGH/FGFR3 t(4;14) (p16;q32),K2c: parámetro de parametros_extra_a.csv
 detalle_estudio,*,estudio_id,estudio del proyecto (1–74),estudio oficial por clave,K2: cada parámetro pasa a la clave que lo mide; un parámetro compartido por varios perfiles va una sola vez
 patron,4,rfc,UAM740101643,UAM740101646,rfc_digito_verificador
 patron,8,estado,Estado de México,México,estado_nombre_inegi

@@ -748,7 +748,27 @@ class Depuracion:
             self.d['parametro'].append(dict(parametro_id=pid, **fila))
             asignado[pid] = c
             self.cambio('parametro', pid, '(fila)', 'no existía', fila['nombre'], f'K2b: parámetro de {c}, que quedó sin parámetros al repartir los perfiles')
-        nuevos = sorted(((id_de[c], pid) for pid, c in asignado.items()), key=lambda x: (x[0], int(x[1])))
+        pares = {(c, pid) for pid, c in asignado.items()}
+        # K2c: parámetros de datos/fuentes/estudios/parametros_extra_*.csv; la llave de un parámetro es (nombre, sexo, edad_min)
+        llave_par = {(r['nombre'], r['sexo'], r['edad_min'] or '0'): r['parametro_id'] for r in self.d['parametro']}
+        metodo_extra = {}
+        columnas_extra = 'clave,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref_max,valor_ref_texto,metodo'
+        lab_claves = {r['clave'] for r in lab}
+        for archivo in sorted(carpeta.glob('parametros_extra_*.csv')):
+            for r in leer_csv(archivo, columnas_extra):
+                if r['clave'] not in lab_claves:
+                    raise SystemExit(f'✗ {archivo.name}: la clave {r["clave"]} no es de un estudio de laboratorio')
+                llave = (r['nombre'], r['sexo'], r['edad_min'] or '0')
+                if llave not in llave_par:
+                    pid = str(siguiente)
+                    siguiente += 1
+                    llave_par[llave] = pid
+                    self.d['parametro'].append(dict(parametro_id=pid, **{k: r[k] for k in columnas_extra.split(',')[1:-1]}))
+                    self.cambio('parametro', pid, '(fila)', 'no existía', r['nombre'], f'K2c: parámetro de {archivo.name}')
+                pares.add((r['clave'], llave_par[llave]))
+                if r['metodo']:
+                    metodo_extra.setdefault(r['clave'], r['metodo'])
+        nuevos = sorted(((id_de[c], pid) for c, pid in pares), key=lambda x: (x[0], int(x[1])))
         self.detalle_estudio = [dict(detalle_estudio_id=str(n), estudio_id=str(e), parametro_id=pid) for n, (e, pid) in enumerate(nuevos, 1)]
         self.cambio('detalle_estudio', '*', 'estudio_id', 'estudio del proyecto (1–74)', 'estudio oficial por clave',
                     'K2: cada parámetro pasa a la clave que lo mide; un parámetro compartido por varios perfiles va una sola vez')
@@ -763,8 +783,8 @@ class Depuracion:
                 (propio if e['claves_nuevas'] == c else prestado).setdefault(c, m)
         nombre_de = {r['clave']: r['nombre'] for r in self.estudio}
         self.metodos = []
-        for c in sorted({c for c in asignado.values() if c in set(r['clave'] for r in lab)}, key=lambda c: id_de[c]):
-            m = propio.get(c) or prestado.get(c)
+        for c in sorted({c for c, _ in pares if c in lab_claves}, key=lambda c: id_de[c]):
+            m = propio.get(c) or prestado.get(c) or ({'metodo': metodo_extra[c], 'fuente': ''} if c in metodo_extra else None)
             if m:
                 self.metodos.append(dict(clave=c, estudio=nombre_de[c], metodo=m['metodo'], fuente=m['fuente']))
         self.parametro = sorted(self.d['parametro'], key=lambda r: int(r['parametro_id']))

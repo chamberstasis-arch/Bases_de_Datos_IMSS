@@ -38,9 +38,9 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  surtido'
 \copy surtido (surtido_id, detalle_receta_id, farmacia_id, fecha_hora, cantidad) FROM 'datos/csv_masiva/surtido.csv' WITH (FORMAT csv, HEADER true)
 \echo '  solicitud_estudio'
-\copy solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_masiva/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy solicitud_estudio (solicitud_estudio_id, cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_masiva/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_solicitud'
-\copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_folio, estudio_id, cita_id, empleado_realiza_matricula, empleado_libera_matricula, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_masiva/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
+\copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_id, estudio_id, cita_id, empleado_realiza_matricula, empleado_libera_matricula, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_masiva/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
 \echo '  resultado'
 \copy resultado (resultado_id, detalle_solicitud_id, parametro_id, valor_numerico, valor_texto) FROM 'datos/csv_masiva/resultado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  cama'
@@ -75,6 +75,7 @@ BEGIN
     PERFORM setval(pg_get_serial_sequence('receta', 'receta_id'), (SELECT max(receta_id) FROM receta));
     PERFORM setval(pg_get_serial_sequence('detalle_receta', 'detalle_receta_id'), (SELECT max(detalle_receta_id) FROM detalle_receta));
     PERFORM setval(pg_get_serial_sequence('surtido', 'surtido_id'), (SELECT max(surtido_id) FROM surtido));
+    PERFORM setval(pg_get_serial_sequence('solicitud_estudio', 'solicitud_estudio_id'), (SELECT max(solicitud_estudio_id) FROM solicitud_estudio));
     PERFORM setval(pg_get_serial_sequence('detalle_solicitud', 'detalle_solicitud_id'), (SELECT max(detalle_solicitud_id) FROM detalle_solicitud));
     PERFORM setval(pg_get_serial_sequence('resultado', 'resultado_id'), (SELECT max(resultado_id) FROM resultado));
     PERFORM setval(pg_get_serial_sequence('cama', 'cama_id'), (SELECT max(cama_id) FROM cama));

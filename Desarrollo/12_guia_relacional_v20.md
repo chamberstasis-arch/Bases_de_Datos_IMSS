@@ -76,7 +76,7 @@ Todo esto espera al profesor o al equipo; el modelo no se tocó para no adelanta
 | v17 | 36 | 266 | 47 | 12 |
 | v18 | 36 | 262 | 47 | 12 |
 | v19 | 36 | 263 | 48 | 13 |
-| **v20** | **36** | **268** | **47** | **12** |
+| **v20** | **36** | **265** | **47** | **12** |
 <!-- /CONTEO -->
 
 ## Tablas
@@ -507,13 +507,10 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `nombre` | VARCHAR(120) |  | no |  |
 | `presentacion` | VARCHAR(80) |  | no |  |
 | `via_administracion` | VARCHAR(20) |  | no |  |
-| **`dosis_maxima_dia`** | VARCHAR(60) |  | no | dosis máxima al día según el CNIS 2025 |
-| **`uso`** | VARCHAR(12) |  | no | ambulatorio (se receta para casa) o urgencias (solo en la atención) |
-| **`riesgo_embarazo`** | CHAR(1) |  | no | categoría de riesgo en el embarazo según el CNIS 2025 |
 
-Restricciones: `UNIQUE (nombre, presentacion)` · `via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual')` · `uso IN ('ambulatorio', 'urgencias')` · `riesgo_embarazo IN ('A', 'B', 'C', 'D', 'X')`
+Restricciones: `UNIQUE (nombre, presentacion)` · `via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual')`
 
-Cambios: Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica): los catálogos v18 no las traen y salen de la posología de cada presentación (CNIS 2025). Con `uso` se distingue lo que se receta para casa de lo que solo se aplica durante la atención en urgencias (soluciones, anestésicos, inyectables intravenosos).
+Cambios: Sin cambios respecto a v19.
 
 #### `receta`
 

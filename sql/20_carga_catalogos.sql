@@ -11,7 +11,7 @@ BEGIN;
 \copy especialidad (especialidad_id, nombre) FROM 'datos/catalogos/clinica/especialidad.csv' WITH (FORMAT csv, HEADER true)
 \copy parametro (parametro_id, nombre, unidad_medida, sexo, edad_min, edad_max, valor_ref_min, valor_ref_max, valor_ref_texto) FROM 'datos/catalogos/laboratorio/parametro.csv' WITH (FORMAT csv, HEADER true)
 \copy modalidad (clave, regimen, descripcion, permite_beneficiarios) FROM 'datos/catalogos/afiliacion/modalidad.csv' WITH (FORMAT csv, HEADER true)
-\copy medicamento (medicamento_id, nombre, presentacion, via_administracion, dosis_maxima_dia, uso, riesgo_embarazo) FROM 'datos/catalogos/clinica/medicamento.csv' WITH (FORMAT csv, HEADER true)
+\copy medicamento (medicamento_id, nombre, presentacion, via_administracion) FROM 'datos/catalogos/clinica/medicamento.csv' WITH (FORMAT csv, HEADER true)
 \copy patron (patron_id, rfc, razon_social, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/catalogos/afiliacion/patron.csv' WITH (FORMAT csv, HEADER true)
 \copy subdelegacion (subdelegacion_id, ooad_id, nombre, municipio, telefono) FROM 'datos/catalogos/organizacion/subdelegacion.csv' WITH (FORMAT csv, HEADER true)
 \copy unidad_medica (unidad_medica_id, tipo_unidad_medica_clave, organo_id, numero_unidad, nombre, hora_apertura, hora_cierre, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono) FROM 'datos/catalogos/organizacion/unidad_medica.csv' WITH (FORMAT csv, HEADER true)

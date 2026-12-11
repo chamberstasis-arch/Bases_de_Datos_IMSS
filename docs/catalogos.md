@@ -29,7 +29,7 @@ Si un mismo archivo lo traen dos partes, gana la de número mayor (queda en la b
 ```
 python3 datos/depurar_catalogos.py              # depura, escribe datos/catalogos y sql/20, y valida
 python3 datos/depurar_catalogos.py --verificar  # solo valida (construir.py lo hace en cada construcción)
-python3 datos/depurar_catalogos.py --probar     # siembra 37 errores en memoria y comprueba que el validador los detecta
+python3 datos/depurar_catalogos.py --probar     # siembra 36 errores en memoria y comprueba que el validador los detecta
 ```
 
 Solo usa la biblioteca estándar. Termina con error si algo no cumple, si un CSV cambia de columnas, si falta o se
@@ -87,7 +87,7 @@ Normas: UTF-8 sin BOM, LF, texto en NFC sin espacios sobrantes; fechas `AAAA-MM-
    laboratorio que faltaban, (c) las 49 de mayor capacidad (número de áreas; empate → menor `unidad_medica_id`: el corte
    cae entre las 35 UMF de 11 áreas) y (d) toda OOAD con al menos una (no hizo falta ninguna). Las filas nuevas van
    después del id 28877, con el piso «Planta Baja - Atención Continua» y estatus «activa»; cada una está en la bitácora.
-5. **Medicamentos.** 187 presentaciones, cada una con su posología, uso y riesgo en el embarazo del CNIS 2025. Se
+5. **Medicamentos.** 187 presentaciones (nombre, presentación y vía; la posología, el uso y el riesgo en el embarazo del CNIS 2025 viven en `datos/reglas/medicamentos.csv`, no en la base, desde M6). Se
    corrigieron 9 riesgos que el PR #2 tomó de otra presentación (diclofenaco, metamizol, ácido acetilsalicílico,
    enoxaparina, hidrocortisona, carbonato de calcio, cloruro de sodio). La indometacina cápsula queda en D (CNIS: B hasta
    la semana 30 y D después, se toma la mayor); el CBM 2019 dice B: observación `riesgo_distinto_cbm`.

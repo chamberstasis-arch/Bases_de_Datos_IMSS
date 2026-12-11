@@ -13,8 +13,7 @@ eso, los disparadores hacen dos cosas:
   disparadores `tg_automatico` y `tg_egreso_urgencias`.
 
 Lo que cabe en una sola fila no necesita disparador: lo exigen los `CHECK` de la tabla. Por ejemplo, el egreso y el
-destino de urgencias van juntos, y una solicitud admitida no se cancela. Lo mismo vale para el medicamento: su `uso` es ambulatorio o de urgencias, su
-`riesgo_embarazo` es A, B, C, D o X y su `dosis_maxima_dia` no puede faltar. También son `CHECK`: los dígitos verificadores
+destino de urgencias van juntos, y una solicitud admitida no se cancela. Lo mismo vale para la vía de administración del medicamento, que debe ser una de las diez que admite el `CHECK`. También son `CHECK`: los dígitos verificadores
 del NSS (Luhn) y de la CURP; la CURP con la fecha de nacimiento, el siglo (la posición 17 es un dígito antes del 2000 y una
 letra desde el 2000) y el sexo de la persona; que nombres, domicilio, diagnósticos, dosis y frecuencia no vayan en blanco;
 la escala de Glasgow completa o ausente; la presión sistólica con su diastólica y una toma de signos con al menos una

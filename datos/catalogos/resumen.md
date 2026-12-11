@@ -50,7 +50,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `apartados/registro_patronal.csv` | 4 |
 | `apartados/afiliacion.csv` | 31 |
 | `apartados/direccion.csv` | 1 |
-| `bitacora.csv` | 9,164 |
+| `bitacora.csv` | 9,163 |
 | `observaciones.csv` | 14 |
 | `manifiesto.csv` | 55 |
 
@@ -86,7 +86,6 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | modalidad_34_sin_confirmar | reglas/registro_grupo | 1 |
 | modalidad_en_registro_imss | afiliacion | 24 |
 | municipio_nombre_inegi | direccion | 3,891 |
-| posologia_de_la_presentacion | medicamento | 1 |
 | precedencia_parte_mayor | fuentes | 4 |
 | registro_no_vigente | afiliacion | 8 |
 | rfc_digito_verificador | patron | 466 |

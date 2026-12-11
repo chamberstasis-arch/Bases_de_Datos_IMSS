@@ -232,12 +232,6 @@ PERFORM pg_temp.debe_fallar('Receta surtida antes de expedirse',
   $q$UPDATE receta SET fecha_surtido = fecha_expedicion - INTERVAL '1 hour' WHERE folio = 'FIC-R00000001'$q$);
 PERFORM pg_temp.debe_fallar('Surtir más piezas de las recetadas',
   $q$UPDATE detalle_receta SET cantidad_surtida = cantidad + 1 WHERE detalle_receta_id = 1$q$);
-PERFORM pg_temp.debe_fallar('Medicamento con un uso que no es ambulatorio ni de urgencias',
-  $q$UPDATE medicamento SET uso = 'consultorio' WHERE medicamento_id = (SELECT min(medicamento_id) FROM medicamento)$q$);
-PERFORM pg_temp.debe_fallar('Medicamento con un riesgo en el embarazo que no es A, B, C, D ni X',
-  $q$UPDATE medicamento SET riesgo_embarazo = 'E' WHERE medicamento_id = (SELECT min(medicamento_id) FROM medicamento)$q$);
-PERFORM pg_temp.debe_fallar('Medicamento sin dosis máxima al día',
-  $q$UPDATE medicamento SET dosis_maxima_dia = NULL WHERE medicamento_id = (SELECT min(medicamento_id) FROM medicamento)$q$);
 PERFORM pg_temp.debe_fallar('Estudio liberado sin haberse realizado',
   $q$UPDATE detalle_solicitud SET empleado_realiza_matricula = NULL, fecha_hora_realizacion = NULL
      WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_liberacion IS NOT NULL)$q$);

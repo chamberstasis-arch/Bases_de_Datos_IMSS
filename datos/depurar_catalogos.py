@@ -139,7 +139,7 @@ SALIDAS = {
     'laboratorio/parametro': FUENTES['parametro'][1],
     'laboratorio/detalle_estudio': FUENTES['detalle_estudio'][1],
     'clinica/especialidad': FUENTES['especialidad'][1],
-    'clinica/medicamento': 'medicamento_id,nombre,presentacion,via_administracion,dosis_maxima_dia,uso,riesgo_embarazo',
+    'clinica/medicamento': 'medicamento_id,nombre,presentacion,via_administracion',
     'clinica/diagnostico': FUENTES['diagnostico'][1],
     'clinica/sintoma': FUENTES['sintoma'][1],
     'clinica/triage_color': 'color,prioridad,tiempo_maximo_min,fuente',
@@ -597,8 +597,9 @@ class Depuracion:
 
     # -------------------------------------------------------------------------------------------- medicamento
     def medicamentos(self):
-        """Presentaciones de medicamento_clave_final.csv (y las que agrega complementos/medicamentos_nuevos.csv) con las tres
-        columnas del modelo, que salen de la fila propia de cada presentación en datos/reglas/medicamentos.csv."""
+        """Presentaciones de medicamento_clave_final.csv (y las que agrega complementos/medicamentos_nuevos.csv). El catálogo
+        solo lleva nombre, presentación y vía (M6): la dosis máxima, el riesgo en el embarazo y el uso se quedan en
+        datos/reglas/medicamentos.csv, que el generador lee; aquí se exige que cada presentación tenga una fila propia ahí."""
         reglas = [x for x in leer_csv(RAIZ / 'datos' / 'reglas' / 'medicamentos.csv') if x['dosis_maxima_dia']]
         filas = [dict(medicamento_id=m['medicamento_id'], nombre=m['nombre'], presentacion=m['presentacion'],
                       via_administracion=m['via_administracion'], clave=m['clave_cbm_final'],
@@ -623,14 +624,11 @@ class Depuracion:
             if not r['fuente']:
                 raise SystemExit(f"✗ la posología de «{f['nombre']} {f['presentacion']}» no tiene fuente")
             self.medicamento.append(dict(medicamento_id=f['medicamento_id'], nombre=f['nombre'], presentacion=f['presentacion'],
-                                         via_administracion=f['via_administracion'], dosis_maxima_dia=r['dosis_maxima_dia'],
-                                         uso=r['uso'], riesgo_embarazo=r['riesgo_embarazo']))
+                                         via_administracion=f['via_administracion']))
             if f['riesgo_cbm'] in 'ABCDX' and f['riesgo_cbm'] and f['riesgo_cbm'] != r['riesgo_embarazo']:
                 self.observar('riesgo_distinto_cbm', 'medicamento', f['medicamento_id'],
                               f'{f["nombre"]} {f["presentacion"]}: {r["riesgo_embarazo"]} en datos/reglas/medicamentos.csv ({r["fuente"]}) y '
                               f'{f["riesgo_cbm"]} en el CBM 2019; confirmar con Edy')
-        self.cambio('medicamento', '*', 'dosis_maxima_dia,uso,riesgo_embarazo', '', 'de datos/reglas/medicamentos.csv',
-                    'posologia_de_la_presentacion: las tres columnas nuevas salen de la fila propia de cada presentación')
         sin_medicamento = [x['patron'] for x in reglas if not usadas[id(x)]]
         if sin_medicamento:
             self.observar('posologia_sin_presentacion', 'datos/reglas/medicamentos.csv', '*',
@@ -1299,16 +1297,12 @@ class Validacion:
         for k, n in Counter((r['nombre'], r['presentacion']) for r in self.t['clinica/medicamento']).items():
             if n > 1:
                 self.error('clinica/medicamento', '|'.join(k), 'nombre y presentación repetidos')
-        self.requeridos('clinica/medicamento', 'nombre,presentacion,via_administracion,dosis_maxima_dia,uso,riesgo_embarazo', 'medicamento_id')
+        self.requeridos('clinica/medicamento', 'nombre,presentacion,via_administracion', 'medicamento_id')
         vias = ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual')
         for r in self.t['clinica/medicamento']:
             if r['via_administracion'] not in vias:
                 self.error('clinica/medicamento', r['medicamento_id'], f'vía «{r["via_administracion"]}» fuera del CHECK')
-            if r['uso'] not in ('ambulatorio', 'urgencias'):
-                self.error('clinica/medicamento', r['medicamento_id'], f'uso «{r["uso"]}» fuera del CHECK')
-            if r['riesgo_embarazo'] not in ('A', 'B', 'C', 'D', 'X'):
-                self.error('clinica/medicamento', r['medicamento_id'], f'riesgo «{r["riesgo_embarazo"]}» fuera del CHECK')
-            for c, n in (('nombre', 120), ('presentacion', 80), ('dosis_maxima_dia', 60)):
+            for c, n in (('nombre', 120), ('presentacion', 80)):
                 if len(r[c]) > n:
                     self.error('clinica/medicamento', r['medicamento_id'], f'{c} de más de {n} caracteres')
 
@@ -1669,7 +1663,7 @@ DESCRIPCION = {
     'afiliacion/patron': 'patrones con su RFC y domicilio', 'afiliacion/registro_patronal': 'registros patronales (los dígitos 9 y 10 son su modalidad)',
     'afiliacion/modalidad': 'modalidades de aseguramiento', 'laboratorio/estudio': 'estudios de laboratorio y de gabinete',
     'laboratorio/parametro': 'parámetros de los estudios con sus valores de referencia', 'laboratorio/detalle_estudio': 'parámetros de cada estudio',
-    'clinica/especialidad': 'especialidades médicas', 'clinica/medicamento': 'presentaciones del cuadro básico con dosis máxima, uso y riesgo en el embarazo',
+    'clinica/especialidad': 'especialidades médicas', 'clinica/medicamento': 'presentaciones del cuadro básico (nombre, presentación y vía)',
     'geografia/estado': 'las 32 entidades con su clave INEGI y su clave RENAPO', 'geografia/municipio': 'municipios y alcaldías (INEGI)',
     'geografia/codigo_postal': 'código postal de cada municipio', 'geografia/direccion': 'domicilios para los datos ficticios',
     'afiliacion/fraccion': 'fracciones del RACERF (art. 196) con su clase de riesgo', 'afiliacion/afiliacion':
@@ -1805,9 +1799,8 @@ def probar_validador():
         ('un método de un estudio que no existe', lambda t: tocar(t, 'reglas/metodos')[0].update(estudio='Estudio inventado'), 'no está en el catálogo'),
         ('un sábado con otro nombre', otro_dia, 'dia_semana'),
         ('un domingo hábil', lambda t: fila(t, 'reglas/calendario_laboral', fecha='2026-12-13').update(es_dia_habil='si'), 'es_dia_habil'),
-        ('un medicamento con riesgo Z', lambda t: tocar(t, 'clinica/medicamento')[0].update(riesgo_embarazo='Z'), 'riesgo'),
         ('un medicamento repetido', lambda t: tocar(t, 'clinica/medicamento').append(dict(t['clinica/medicamento'][0], medicamento_id='99999')), 'repetidos'),
-        ('un medicamento sin dosis máxima', lambda t: tocar(t, 'clinica/medicamento')[0].update(dosis_maxima_dia=''), 'vacío'),
+        ('un medicamento sin vía de administración', lambda t: tocar(t, 'clinica/medicamento')[0].update(via_administracion=''), 'vacío'),
         ('un diagnóstico con la clave mal escrita', lambda t: tocar(t, 'clinica/diagnostico')[0].update(clave_cie10='12.3'), 'no cumple'),
         ('una regla de modalidad que no está en el catálogo', lambda t: tocar(t, 'reglas/modalidad')[0].update(clave='99'), 'no está en el catálogo'),
         ('un grupo de patrones con una modalidad que no existe', lambda t: tocar(t, 'reglas/registro_grupo')[0].update(modalidades='77'), 'no está en el catálogo'),

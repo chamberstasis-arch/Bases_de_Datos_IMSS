@@ -7,7 +7,7 @@ un criterio se edita el CSV, no el código.
 
 | Archivo | Qué decide |
 |---|---|
-| `medicamentos.csv` | posología de cada presentación según el Cuadro Básico (CNIS 2025): dosis (adulto y niño), frecuencia, días, dosis máxima, uso (ambulatorio o solo en urgencias), riesgo en el embarazo, edad mínima, diagnóstico que lo justifica o lo contraindica y familia que no se combina. Las primeras filas son reglas generales (AINE, quinolonas, insulina, formas sólidas) que se suman a la de cada presentación. La dosis máxima, el uso y el riesgo en el embarazo también se guardan en la tabla `medicamento` |
+| `medicamentos.csv` | posología de cada presentación según el Cuadro Básico (CNIS 2025): dosis (adulto y niño), frecuencia, días, dosis máxima, uso (ambulatorio o solo en urgencias), riesgo en el embarazo, edad mínima, diagnóstico que lo justifica o lo contraindica y familia que no se combina. Las primeras filas son reglas generales (AINE, quinolonas, insulina, formas sólidas) que se suman a la de cada presentación. La dosis máxima, el uso y el riesgo en el embarazo ya no se guardan en la tabla `medicamento` (M6): viven solo aquí, y llegan a la base como la vista de apoyo `regla_medicamentos` |
 | `medicamentos_diagnostico.csv` | medicamentos de cada diagnóstico: por clave CIE-10 (manda el prefijo más largo: 5, 3 o 1 caracteres; sin medicamento = sin receta) o, si la clave no tiene lista, por categoría |
 | `medicamentos_urgencias.csv` | lo que se aplica en urgencias: para cualquier diagnóstico (sin categoría) o inyectables por categoría |
 | `estudios_diagnostico.csv` | estudios de cada diagnóstico, igual que los medicamentos: por clave o por categoría |

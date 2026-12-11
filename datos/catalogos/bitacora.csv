@@ -9162,4 +9162,3 @@ direccion,37329,codigo_postal,98049,98050,cp_inexistente
 direccion,37367,codigo_postal,98600,98186,cp_de_otro_municipio
 direccion,37368,codigo_postal,98600,98186,cp_de_otro_municipio
 direccion,37369,codigo_postal,98604,98186,cp_de_otro_municipio
-medicamento,*,"dosis_maxima_dia,uso,riesgo_embarazo",,de datos/reglas/medicamentos.csv,posologia_de_la_presentacion: las tres columnas nuevas salen de la fila propia de cada presentación

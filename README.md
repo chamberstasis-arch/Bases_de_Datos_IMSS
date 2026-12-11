@@ -8,7 +8,7 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 
 | | |
 |---|---|
-| Modelo | 36 tablas en el esquema `public`, 268 columnas y 47 llaves foráneas (relacional v20) |
+| Modelo | 36 tablas en el esquema `public`, 265 columnas y 47 llaves foráneas (relacional v20) |
 | Motor | PostgreSQL 18 (en Docker) |
 | Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 25,779 filas de los catálogos depurados (`datos/catalogos/`). Dos cargas con las mismas reglas: |
 | · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,713 registros: quien cotiza y fue beneficiario tiene dos), 193,296 filas, unas 5 citas por persona |

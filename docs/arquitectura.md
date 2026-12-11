@@ -6,7 +6,7 @@ en `Desarrollo/12_guia_relacional_v20.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**36 tablas, 268 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 265 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -35,6 +35,12 @@ Detalle: `Desarrollo/10_guia_relacional_v19.md`, en el historial de git (hasta e
 la receta y la serie y folio de la incapacidad pasan a UNIQUE NOT NULL. El folio identifica al documento y es lo que se
 muestra; el ID es la llave para ligar tablas: `detalle_receta` apunta a `receta_id`, y los disparadores, las vistas y las
 revisiones comparan por ID. `solicitud_estudio` conserva su folio como llave hasta el módulo de estudios.
+
+### Cambios de v20: M6 (11 de diciembre)
+
+`medicamento` queda con `medicamento_id`, `nombre`, `presentacion` y `via_administracion`. La dosis máxima, el uso y el riesgo en el embarazo
+(que v20 había añadido) se quitaron porque ninguna regla de la base las leía: solo vivían en `datos/reglas/medicamentos.csv`, de donde el
+generador las toma, y llegan a las pruebas como la vista `regla_medicamentos`.
 
 ### Cambios de v18
 

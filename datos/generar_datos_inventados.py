@@ -2236,7 +2236,12 @@ def generar_estado(k):
                  temp=round(R.uniform(36.0, 37.4), 1), fc=fc,
                  glu=(R.randrange(90, 220) if cronico and R.random() < 0.5 else R.randrange(70, 125)) if diabetico or embarazo else None,
                  sat=R.randrange(94, 101) if respiratorio else None)
-        return por_dx(v, cie, edad(personas[p]['nac'], cuando), False, diabetico)
+        v = por_dx(v, cie, edad(personas[p]['nac'], cuando), False, diabetico)
+        if s:                                                   # en consulta, un menor queda dentro de lo normal para su edad:
+            v['pas'] = min(max(v['pas'], s['sistolica_min']), s['sistolica_max'])      # las colas extremas son de urgencias
+            v['pad'] = min(max(v['pad'], s['diastolica_min']), s['diastolica_max'])
+            v['fc'] = min(max(v['fc'], s['fc_min']), s['fc_max'])
+        return v
 
     hosp_candidatas, forzadas = [], set()
     for c in citas:
@@ -2477,6 +2482,14 @@ def generar_estado(k):
     def compatible(m, lista):
         return not any(G.activos[m] & G.activos[x] for x in lista)
 
+    conocidos = defaultdict(list)                               # persona -> [(día, padecimiento)] de sus citas atendidas
+    for x in citas:
+        if x['estado'] == 'atendida':
+            cx = x['dx'].split(' ', 1)[0]
+            for kp, pref in enumerate(G.padec_prefijos):             # (no usar k: es el estado de esta función)
+                if cx.startswith(pref):
+                    conocidos[x['p']].append((x['fh'].date(), kp))
+
     for c in citas:
         if c['estado'] != 'atendida' or c['u'] not in G.farmacia_de or c['u'] not in farm or c.get('destino') == 'defuncion' \
                 or R.random() > 0.57:
@@ -2489,7 +2502,9 @@ def generar_estado(k):
         urgente = c['tipo'] == 'urgencia'
         cronico = c['plan'] == 'cronico'
         color = c.get('color')
-        activos = [k for k, d in sorted(personas[p]['cronicos']) if d <= exp.date()]
+        # el tratamiento de base solo de lo ya diagnosticado: una nota de ese día o anterior lleva el padecimiento (NOM-004)
+        activos = [k for k, d in sorted(personas[p]['cronicos'])
+                   if d <= exp.date() and any(dia <= exp.date() and kk == k for dia, kk in conocidos[p])]
         claves = [cie] + [x for k in activos for x in G.padec_prefijos[k]]
         en_stock = G.surtido[fid]
 
@@ -2862,7 +2877,8 @@ def generar_estado(k):
     urgencia_de = {c['id'] for c in citas if c['tipo'] == 'urgencia'}
     sv = filas['signos_vitales']
     en_urg = [i for i, f in enumerate(sv) if f[1] in urgencia_de]
-    en_cons = [i for i, f in enumerate(sv) if f[1] not in urgencia_de and f[3] is not None]
+    adultos = {c['id'] for c in citas if edad(personas[c['p']]['nac'], c['fh'].date()) >= 20}
+    en_cons = [i for i, f in enumerate(sv) if f[1] not in urgencia_de and f[1] in adultos and f[3] is not None]
     tomados = set()
     for caso, lista in (('peso', en_cons), ('glu', en_urg), ('sat', en_urg), ('temp', en_urg)):
         libres = [x for x in lista if x not in tomados]
@@ -2870,7 +2886,7 @@ def generar_estado(k):
             tomados.add(i)
             f = list(sv[i])
             if caso == 'peso':
-                f[3], f[4] = round(R.uniform(250, 300), 1), round(R.uniform(1.62, 1.85), 2)
+                f[3] = round(R.uniform(250, 300), 1)                 # lo extremo va en el peso: la talla del adulto no cambia
             elif caso == 'glu':
                 f[10] = R.randint(700, 800)
             elif caso == 'sat':

@@ -87,6 +87,11 @@ SIN_CASO_EN_LA_CHICA = {
     'Defunción por un diagnóstico que no la explica',
     'Prueba de embarazo que contradice el diagnóstico',
     'Estudio de laboratorio con un método distinto al suyo',
+    # con la población nueva (rama paquete-poblacion), 500 personas no traen continuación voluntaria (40) ni grupo sanguíneo
+    'Empleo durante una continuación voluntaria (40)',
+    'Continuación voluntaria (40) después de una baja con 52 semanas cotizadas',
+    'Sin disparador: Continuación voluntaria (40) sin 52 semanas cotizadas en los 5 años previos a la baja, o junto con un empleo o pensión',
+    'Grupo sanguíneo o factor Rh distinto al registrado de la persona',
 }
 
 

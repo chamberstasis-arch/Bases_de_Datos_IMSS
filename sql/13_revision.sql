@@ -625,7 +625,7 @@ umbral AS (SELECT nombre, valor FROM regla_parametros),
 dx_cita AS (SELECT cita_id, diagnostico FROM nota_medica),
 -- cada renglón recetado con la edad del paciente
 recetado AS (SELECT d.detalle_receta_id, d.receta_id, d.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias,
-                    r.cita_id, c.derechohabiente_id,
+                    r.cita_id, r.fecha_expedicion, c.derechohabiente_id,
                     date_part('year', age(r.fecha_expedicion, h.fecha_nacimiento)) AS edad
                FROM detalle_receta d JOIN receta r ON r.receta_id = d.receta_id
                JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)),
@@ -681,10 +681,22 @@ UNION ALL
 SELECT 'Medicamento con una frecuencia que no le corresponde', count(*)
   FROM recetado r JOIN farmaco f USING (medicamento_id) WHERE r.frecuencia <> ALL (string_to_array(f.frecuencias, ';'))
 UNION ALL
+-- Se justifica con cualquiera de tres: el diagnóstico de la nota de su cita; un diagnóstico de la misma persona (CURP) en una nota
+-- de su expediente de ese día o anterior (el crónico ya diagnosticado: el tratamiento de base de sus controles; NOM-004); o
+-- ser coadyuvante (regla_medicamentos_coadyuvantes) de un medicamento que va en la misma receta
 SELECT 'Medicamento recetado sin el diagnóstico que lo justifica', count(*)
   FROM recetado r JOIN farmaco f USING (medicamento_id)
  WHERE f.requiere_dx IS NOT NULL
    AND NOT EXISTS (SELECT 1 FROM dx_cita d WHERE d.cita_id = r.cita_id AND d.diagnostico ~ f.requiere_dx)
+   AND NOT EXISTS (SELECT 1 FROM nota_medica n JOIN cita c2 USING (cita_id) JOIN derechohabiente h2 ON h2.derechohabiente_id = c2.derechohabiente_id
+                    WHERE h2.curp = (SELECT curp FROM derechohabiente WHERE derechohabiente_id = r.derechohabiente_id)
+                      AND n.fecha_hora::date <= r.fecha_expedicion::date AND n.diagnostico ~ f.requiere_dx)
+   AND NOT EXISTS (SELECT 1 FROM regla_medicamentos_coadyuvantes k JOIN medicamento m ON m.medicamento_id = r.medicamento_id
+                    WHERE lower(m.nombre) ~ split_part(k.medicamento, '@', 1)
+                      AND (split_part(k.medicamento, '@', 2) = '' OR lower(m.presentacion) ~ split_part(k.medicamento, '@', 2))
+                      AND EXISTS (SELECT 1 FROM detalle_receta d2 JOIN medicamento m2 USING (medicamento_id)
+                                   WHERE d2.receta_id = r.receta_id AND d2.medicamento_id <> r.medicamento_id
+                                     AND lower(m2.nombre) ~ k.con_medicamento))
 UNION ALL
 SELECT 'Medicamento recetado con un diagnóstico que lo contraindica', count(*)
   FROM recetado r JOIN farmaco f USING (medicamento_id)

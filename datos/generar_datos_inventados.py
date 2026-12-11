@@ -451,6 +451,21 @@ def acotar_nacimiento(f):
     return min(max(f, NAC_MIN), NAC_MAX)
 
 
+MEDIA_CITAS = {'sano': 0.8, 'agudo': 3, 'cronico': 8, 'multimorbido': 22, 'frecuentador': 24, 'embarazo': 9}   # citas al año por perfil
+DISPERSION = 4                          # forma de la gamma de la binomial negativa: a menor valor, más cola
+CARGA_MES = {1: 1.3, 2: 1.2, 3: 1.0, 4: 0.95, 5: 0.9, 6: 0.9, 7: 0.85, 8: 0.9, 9: 0.9, 10: 1.0, 11: 1.15, 12: 1.3}   # consulta por mes
+
+
+def fecha_estacional(a, b):
+    """Un día de [a, b] con más peso en invierno (las consultas respiratorias y el frío)."""
+    d = fecha_entre(a, b)
+    for _ in range(5):
+        if R.random() < CARGA_MES[d.month] / 1.3:
+            break
+        d = fecha_entre(a, b)
+    return d
+
+
 def poisson(lam):
     limite, k, p = math.exp(-lam), 0, 1.0
     while True:
@@ -1863,8 +1878,8 @@ def generar_estado(k):
         """La primera hora libre de médico y paciente dentro del turno del médico (las consultas, de 8 a 20 h; la
         Atención Médica Continua en día inhábil, de 8 a 14 h)."""
         horas = [h for h in HORAS_TURNO[G.turno_de[medico]] if todo_el_dia or 8 <= h < hasta]
-        if hora not in horas:
-            hora = R.choice(horas)
+        if hora not in horas:                                   # más carga a primera hora de la jornada
+            hora = R.choices(horas, [max(0.8, 3 - 0.2 * (h - 8)) if 8 <= h <= 20 else 1 for h in horas])[0]
         t = datetime(d.year, d.month, d.day, hora, R.choice([0, 15, 30, 45]))
         while t.date() == d and t.hour in horas:
             if (medico, t) not in agenda and (p, t) not in agenda:
@@ -1925,8 +1940,9 @@ def generar_estado(k):
         u0, _ = adscrito(p, d)
         u = G.ref[(u0, 'urg')] if G.ref.get((u0, 'urg')) and R.random() < 0.85 else R.choice(hospitales)
         area = 10 if edad(personas[p]['nac'], d) < 15 and 10 in areas[u] else 9
-        if hora is None and todo_el_dia:
-            hora = R.randrange(24)
+        if hora is None and todo_el_dia:                        # de noche y, sobre todo, en fin de semana
+            hora = R.choices(range(24), [(1.0 if 8 <= h < 22 else 0.6) * (2.2 if d.weekday() >= 5 and (h >= 22 or h < 6) else 1)
+                                         for h in range(24)])[0]
         cid, medico = medico_de(u, area, d, hora)
         fh = agendar(p, medico, d, todo_el_dia, hora)
         if fh:
@@ -2045,15 +2061,22 @@ def generar_estado(k):
             if R.random() < 0.4 and d_muerte - timedelta(days=15) >= INICIO and cubierto(p, d_muerte - timedelta(days=14)):
                 terminal[p] = R.choice(['urgencia', 'hospital'])
                 tope = d_muerte - timedelta(days=15)            # nada más en sus últimas dos semanas
-        extra = 1 + 0.25 * len(info['cronicos'])                # los enfermos crónicos consultan más
+        # perfil oculto: decide cuántas citas tiene (binomial negativa: gamma-Poisson); el 20 % que más consulta genera la mayoría
+        ncr = len(info['cronicos'])
+        perfil = ('multimorbido' if ncr >= 3 else 'cronico' if ncr >= 1 else
+                  'embarazo' if info['sexo'] == 'M' and 18 <= edad(info['nac'], HOY) <= 40 and R.random() < 0.04 else
+                  R.choices(['sano', 'agudo', 'frecuentador'], [60, 36, 4])[0])
+        info['perfil'] = perfil
         dias = []                                               # (día, inicio y fin de su año), para atenderlos en orden
         for a, b in cobertura[p]:
             a, b = max(a, INICIO, info['nac'] + timedelta(days=1)), min(b, tope)
             for anio in range(a.year, b.year + 1) if a <= b else ():
                 ini, fin = max(a, date(anio, 1, 1)), min(b, date(anio, 12, 31))
                 medio = ini + (fin - ini) / 2
-                n = poisson(tasa(edad(info['nac'], medio), info['sexo']) * extra * ESCALA_CITAS * ((fin - ini).days + 1) / 365.25)
-                dias += [(fecha_entre(ini, fin), ini, fin) for _ in range(n)]
+                e_ = edad(info['nac'], medio)
+                media = MEDIA_CITAS[perfil] * (min(2.5, max(0.5, tasa(e_, info['sexo']) / 3)) if perfil in ('sano', 'agudo') else 1)
+                n = poisson(R.gammavariate(DISPERSION, media / DISPERSION) * ((fin - ini).days + 1) / 365.25)
+                dias += [(fecha_estacional(ini, fin), ini, fin) for _ in range(n)]
         for d, ini, fin in sorted(dias):
             if R.random() < 0.15:
                 c = urgencia_en(p, d)
@@ -2087,6 +2110,79 @@ def generar_estado(k):
                 fh = agendar(p, medico, d)
                 if fh:
                     nueva_cita(p, u, area, cid, medico, fh, tipo, 'programada', clin)
+    def casos_fijos():
+        """X11 (el paciente con 5 crónicos y todos los estatus y tipos de cita), X13 (sus recetas extremas), X16 (urgencia
+        extrema hasta la defunción) y X17 (azul sin Glasgow, triage en curso al corte, defunción en urgencias)."""
+        if k != 0:
+            return
+        vivos = [x for x, i in personas.items() if not i['muerte'] and calidad.get(x) == 'OR' and edad(i['nac'], HOY) >= 18
+                 and cubierto(x, date(2026, 1, 15)) and cubierto(x, HOY - timedelta(days=1))]
+        if vivos:
+            p = min(vivos, key=lambda x: (abs(edad(personas[x]['nac'], HOY) - 58), x))
+            info = personas[p]
+            por_nombre = {x[0]: i for i, x in enumerate(G.padec)}
+            idxs = [por_nombre[n] for n in ('Diabetes mellitus tipo 2', 'Hipertensión arterial sistémica', 'Dislipidemia',
+                                            'Enfermedad renal crónica', 'Cardiopatía isquémica')]
+            info['cronicos'] = [(i, date(2025, 1, 1)) for i in idxs]
+            for i in idxs:
+                info['claves'].update(G.padec_prefijos[i])
+
+            def habil(d):
+                while not es_habil(d):
+                    d += timedelta(days=1)
+                return d
+            e = edad(info['nac'], date(2026, 6, 1))
+            for m in range(1, 12):                              # controles mensuales
+                d = habil(date(2026, m, 8))
+                k_ = idxs[m % 5]
+                ops = [i for i in G.padec[k_][1] if apto_dx(i, info['sexo'], edad(info['nac'], d))]
+                if not ops or (p, d) in dia_consulta:
+                    continue
+                dx = info.setdefault('dx_control', {}).setdefault(k_, ops[0])
+                registrar_dx(info, dx, d)
+                u, (cid, pl) = adscrito(p, d)
+                medico = quien(pl, d)
+                fh = agendar(p, medico, d)
+                c = fh and nueva_cita(p, u, 1, cid, medico, fh, 'medicina_familiar', 'atendida', con_sintomas(dx, info, d, 'consulta', 'cronico'))
+                if c and m in (2, 3):
+                    c['x13'] = 'ocho' if m == 2 else 'vence'
+            d = habil(date(2026, 4, 20))                        # interconsulta de especialidad
+            u2 = R.choice(hospitales)
+            ops = [a for a in G.especialidades[u2] if permitida(a, info['sexo'], e)]
+            if ops:
+                cid, medico = medico_de(u2, ops[0], d)
+                fh = agendar(p, medico, d)
+                if fh:
+                    nueva_cita(p, u2, ops[0], cid, medico, fh, 'especialidad', 'atendida', clinica(info, d, 'consulta'))
+            for n_, color in enumerate(COLORES):                # una urgencia de cada color
+                c = urgencia_en(p, date(2026, 5 + n_, 14), clin=clinica(info, date(2026, 5 + n_, 14), 'urgencia'))
+                if c:
+                    c['color_forzado'] = color
+                    if color == 'azul':
+                        c['x17'] = 'sin_glasgow'
+            d = date(2026, 10, 3)                               # Atención Médica Continua en sábado
+            consulta_de_fin_de_semana(p, d) or urgencia_en(p, d, clin=clinica(info, d, 'urgencia'))
+            for estado_c, d in (('cancelada', habil(date(2026, 10, 12))), ('no_asistio', habil(date(2026, 10, 19))),
+                                ('programada', habil(HOY + timedelta(days=10)))):
+                tipo, u, area, cid, medico, clin = consulta(p, d)
+                fh = agendar(p, medico, d)
+                if fh:
+                    nueva_cita(p, u, area, cid, medico, fh, tipo, estado_c, clin)
+            d = HOY - timedelta(days=1)                         # en atención al corte (triage en curso)
+            c = urgencia_en(p, d, hora=23, clin=clinica(info, d, 'urgencia'))
+            if c:
+                c['x17'] = 'en_curso'
+        for q in sorted(terminal):                              # X16: la defunción tras hospitalización que ya existe
+            if terminal[q] == 'hospital':
+                for c in citas_de_p[q]:
+                    if c.get('terminal'):
+                        c['x16'] = True
+                break
+
+    citas_de_p = defaultdict(list)
+    for c in citas:
+        citas_de_p[c['p']].append(c)
+    casos_fijos()
     agenda = None
 
     citas.sort(key=lambda c: (c['fh'], c['p']))
@@ -2266,6 +2362,10 @@ def generar_estado(k):
             forzadas.add(c['id'])
         elif egreso > AHORA:                                    # sigue en urgencias a la fecha de corte
             c['estado'], egreso, destino = 'en_atencion', None, None
+        if c.get('color_forzado'):
+            color = c['color_forzado']
+        if c.get('x16'):                                        # X16: rojo, observación de más de 24 h, hospitalización y defunción
+            color, egreso = 'rojo', c['fh'] + timedelta(hours=27)
         c['egreso_urg'], c['destino'], c['color'] = egreso, destino, color
         niveles = [color]
         if color in ('amarillo', 'verde') and R.random() < 0.1:  # reclasificación: empeora
@@ -2274,8 +2374,12 @@ def generar_estado(k):
             ini = c['fh'] + timedelta(minutes=5 + n * 40)
             v = por_dx(vitales_triage(p, c['fh'].date(), col, c['dx'].split(' ', 1)[0]), c['dx'].split(' ', 1)[0],
                        edad(personas[p]['nac'], c['fh'].date()), True)
+            if c.get('x16'):
+                v['glasgow'] = (1, 1, 1)                        # Glasgow 3
+            elif c.get('x17') == 'sin_glasgow':
+                v['glasgow'] = (None, None, None)
             duracion = int(min(180, max(2, R.lognormvariate(1.9, 0.7))))        # mediana de 7 minutos, cola de hasta 3 horas
-            en_curso = c['estado'] == 'en_atencion' and n == len(niveles) - 1 and R.random() < 0.5
+            en_curso = c['estado'] == 'en_atencion' and n == len(niveles) - 1 and (c.get('x17') == 'en_curso' or R.random() < 0.5)
             filas['triage'].append((len(filas['triage']) + 1, c['id'], ini, None if en_curso else ini + timedelta(minutes=duracion),
                                     col, *v['glasgow']))
             registrar_signos(c['id'], ini, v)
@@ -2492,7 +2596,7 @@ def generar_estado(k):
 
     for c in citas:
         if c['estado'] != 'atendida' or c['u'] not in G.farmacia_de or c['u'] not in farm or c.get('destino') == 'defuncion' \
-                or R.random() > 0.57:
+                or (R.random() > 0.57 and not c.get('x13')):
             continue
         p, u = c['p'], c['u']
         fid = G.farmacia_de[u]
@@ -2549,13 +2653,15 @@ def generar_estado(k):
                 tabla = ([1, 2, 3], [65, 27, 8])
         elif cronico:
             n_cr = max(1, len(activos))
-            tabla = ([1, 2, 3, 4], [27, 40, 24, 9]) if n_cr == 1 else ([2, 3, 4, 5, 6], [5, 25, 35, 25, 10]) if n_cr == 2 \
-                else ([5, 6, 7, 8], [20, 35, 28, 17])
+            tabla = ([1, 2, 3, 4], [27, 40, 24, 9]) if n_cr == 1 else ([2, 3, 4, 5], [15, 40, 30, 15]) if n_cr == 2 \
+                else ([4, 5, 6, 7, 8], [25, 30, 25, 12, 8])
         elif c['plan'] in ('prenatal', 'nino') or c['cat'] == 'Factores que influyen':
             tabla = ([1, 2, 3], [65, 30, 5])
         else:
             tabla = {'Leve': ([1, 2, 3], [70, 25, 5]), 'Moderada': ([1, 2, 3, 4], [30, 40, 22, 8])}.get(c['grav'], ([2, 3, 4, 5], [25, 40, 25, 10]))
-        n_meta = R.choices(*tabla)[0]
+        n_meta = 8 if c.get('x13') == 'ocho' else R.choices(*tabla)[0]
+        if cronico and not erradicar and not c.get('x13'):
+            fijos = fijos[:max(n_meta, len([m for m in propio if m in fijos]))]   # en un control van el suyo y los que caben
 
         # 3. núcleo (el diagnóstico de la cita): en un control con su tratamiento de base solo si se intensifica; en una alta grave de
         # urgencias con crónicos van de 1 a 3 del núcleo y el resto es el tratamiento de base
@@ -2591,6 +2697,12 @@ def generar_estado(k):
                 if cand:
                     agregados.append(R.choice(cand))
             recetados += agregados
+            if c.get('x13') == 'ocho':                          # X13: la receta de 8 (tope de la pirámide)
+                for m in sorted(en_stock):
+                    if len(recetados) >= 8:
+                        break
+                    if G.med[m][2] == 'oral' and disponible(m) and apto(m, e, claves) and compatible(m, recetados):
+                        recetados.append(m)
         recetados = recetados[:8]
         if not recetados:                                       # control sin fármacos (p. ej. niño sano): sin receta
             continue
@@ -2612,7 +2724,10 @@ def generar_estado(k):
                 dur = 14 if 14 in G.med_dias.get(m, ()) else max(G.med_dias.get(m, [10]))
             if antibiotico.search(G.med[m][0].lower()):
                 duraciones_antibiotico.append(dur)
-            renglones.append((len(filas['detalle_receta']) + 1, m, cantidad_envases(dosis_txt, frec, dur)))
+            cant_m = cantidad_envases(dosis_txt, frec, dur)
+            if c.get('x13') and not renglones:                  # X13: el primer renglón se surte en tres partes o queda a medias
+                cant_m = 6 if c['x13'] == 'ocho' else 4
+            renglones.append((len(filas['detalle_receta']) + 1, m, cant_m))
             filas['detalle_receta'].append((renglones[-1][0], rid, m, dosis_txt, frec, dur, renglones[-1][2]))
         plazo = min(PLAZO_MAXIMO, max(5, max(duraciones_antibiotico))) if duraciones_antibiotico else PLAZO_RECETA
         vence = exp.date() + timedelta(days=plazo)
@@ -2626,13 +2741,24 @@ def generar_estado(k):
             u2 = adscrito(p, exp.date())[0]
             if u2 != u and u2 in farm and u2 in G.farmacia_de and all(m in G.surtido[G.farmacia_de[u2]] for m in recetados):
                 destino = farm[u2]
-        if R.random() < P_RECETA_SIN_SURTIR:
+        if R.random() < P_RECETA_SIN_SURTIR and not c.get('x13'):
             continue
         limite = min(AHORA, muerte_dt(p), datetime(vence.year, vence.month, vence.day, 23, 59))
         t0 = en_horario(destino, exp + timedelta(minutes=R.randrange(10, 2800)), R)
         if t0 is None or t0 > limite:
             continue
         for did, m, cant in renglones:
+            if c.get('x13') and did == renglones[0][0]:
+                if c['x13'] == 'ocho':                          # tres partes por desabasto, dentro del plazo
+                    ts = [t0]
+                    for _ in range(2):
+                        ts.append(en_horario(destino, ts[-1] + timedelta(days=3), R) or ts[-1])
+                    for q, t_ in zip((cant // 3, cant // 3, cant - 2 * (cant // 3)), ts):
+                        if t_ <= limite:
+                            filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t_, q))
+                else:                                           # vence con piezas sin surtir
+                    filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, cant // 2))
+                continue
             if semana_sin_abasto(destino[0], m, t0):
                 primera = R.randrange(1, cant) if cant > 1 else 0
                 if primera:
@@ -2867,6 +2993,8 @@ def generar_estado(k):
             if c['egreso_urg'] and fh > c['egreso_urg']:
                 break
             nota(p, t, c['medico'], fh, texto_sintomas(c), c['dx'], grav, e, c)
+        if c.get('x16') and c['egreso_urg']:
+            nota(p, 'observacion', c['medico'], c['fh'] + timedelta(hours=25), texto_sintomas(c), c['dx'], grav, e, c)
         if c['estado'] == 'atendida' and c['destino'] != 'defuncion':
             t = 'referencia_traslado' if c['destino'] in ('traslado', 'hospitalizacion') else 'egreso'
             fh = max(c['egreso_urg'] - timedelta(minutes=10), c['fh'] + timedelta(minutes=31))

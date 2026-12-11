@@ -11,6 +11,7 @@ las llaves o las columnas del modelo. Después de editar un CSV:  python3 datos/
 import csv
 import glob
 import os
+import re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, 'datos', 'reglas')
@@ -32,6 +33,49 @@ def _csv(carpeta, nombre):
         return list(csv.DictReader(f))
 
 
+def _regex(texto):
+    """Expresión que reconoce justo ese texto en minúsculas; las vocales acentuadas aceptan mayúscula o minúscula (como las reglas a mano)."""
+    t = re.sub(r'([.^$*+?{}\[\]\\|()])', r'\\\1', texto.lower())
+    for a, b in (('á', 'áÁ'), ('é', 'éÉ'), ('í', 'íÍ'), ('ó', 'óÓ'), ('ú', 'úÚ'), ('ñ', 'ñÑ')):
+        t = t.replace(a, f'[{b}]')
+    return f'^{t}$'
+
+
+def _extras():
+    """Filas de datos/reglas/medicamentos_extra_*.csv (R5: una fila por presentación del catálogo): de cada una salen su regla de
+    medicamentos.csv, su nivel, sus diagnósticos y, si es de urgencias sin diagnóstico, su lista de urgencias."""
+    filas = []
+    for ruta in sorted(glob.glob(os.path.join(CARPETA, 'medicamentos_extra_*.csv'))):
+        with open(ruta, newline='', encoding='utf-8') as f:
+            filas += list(csv.DictReader(f))
+    return filas
+
+
+def _de_extras(nombre):
+    ex = _extras()
+    if nombre == 'medicamentos':
+        return [dict(patron=_regex(x['nombre']), presentacion=_regex(x['presentacion']), edad_min=x['edad_min'], frecuencias=x['frecuencias'],
+                     requiere_dx='', excluye_dx='', familia='', dosis=x['dosis'], dosis_nino=x['dosis_nino'], dias=x['dias'], uso=x['uso'],
+                     dosis_maxima_dia=x['dosis_maxima_dia'], riesgo_embarazo=x['riesgo_embarazo'], fuente=x['fuente']) for x in ex]
+    if nombre == 'medicamentos_nivel':
+        return [dict(nombre=x['nombre'], presentacion=x['presentacion'], nivel=x['nivel']) for x in ex]
+    if nombre == 'medicamentos_diagnostico':
+        return [dict(clave=c, categoria='', medicamento=x['nombre'], presentacion=x['presentacion'], fuente=x['fuente'])
+                for x in ex for c in x['cie10'].split(';') if c]
+    if nombre == 'medicamentos_urgencias':
+        return [dict(categoria='', medicamento=x['nombre'], presentacion=x['presentacion'], fuente=x['fuente'])
+                for x in ex if x['uso'] == 'urgencias' and not x['cie10']]
+    return []
+
+
+def _csv_exencion():
+    filas = []
+    for ruta in sorted(glob.glob(os.path.join(CARPETA, 'medicamentos_exencion*.csv'))):
+        with open(ruta, newline='', encoding='utf-8') as f:
+            filas += list(csv.DictReader(f))
+    return filas
+
+
 def crudas(nombre):
     """Filas (diccionarios de texto) de una regla: su CSV en datos/reglas; en datos/catalogos/reglas, las copiadas;
     y las derivadas de ahí: qué registro admite cada modalidad (modalidad.csv) y qué modalidades de registro admite cada
@@ -45,7 +89,9 @@ def crudas(nombre):
         return [dict(registro=m, grupo=g['grupo'], razon_social=g['razon_social'], rfc=g['rfc'])
                 for g in sorted(_csv(CATALOGO, 'registro_grupo'), key=lambda g: int(g['orden']))
                 for m in g['modalidades'].split(';')]
-    return _csv(CATALOGO if nombre in COPIADAS else CARPETA, nombre)
+    if nombre == 'medicamentos_exencion':
+        return _csv_exencion()
+    return _csv(CATALOGO if nombre in COPIADAS else CARPETA, nombre) + _de_extras(nombre)
 
 
 def leer(nombre):
@@ -76,7 +122,8 @@ def _vista(nombre):
 
 
 def main():
-    nombres = [os.path.basename(r)[:-4] for r in glob.glob(os.path.join(CARPETA, '*.csv'))]
+    nombres = [os.path.basename(r)[:-4] for r in glob.glob(os.path.join(CARPETA, '*.csv'))
+               if not re.match(r'medicamentos_(extra|exencion)_', os.path.basename(r))]
     vistas = [_vista(n) for n in sorted(set(nombres) | set(COPIADAS) | {'modalidad_registro', 'registros', 'puestos'})]
     with open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
         f.write('-- ARCHIVO GENERADO por datos/reglas.py a partir de datos/reglas/*.csv y datos/catalogos/reglas: no editar aquí.\n'

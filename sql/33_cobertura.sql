@@ -84,6 +84,8 @@ SELECT 'medicamento (con regla)', count(*), count(*) FILTER (WHERE medicamento_i
   FROM medicamento m
  WHERE EXISTS (SELECT 1 FROM regla_medicamentos x WHERE x.dosis_maxima_dia IS NOT NULL AND lower(m.nombre) ~ x.patron
                   AND (x.presentacion IS NULL OR lower(m.presentacion) ~ x.presentacion))
+   -- las exentas (datos/reglas/medicamentos_exencion*.csv: no se recetan en consulta externa) no cuentan
+   AND NOT EXISTS (SELECT 1 FROM regla_medicamentos_exencion e WHERE lower(e.nombre) = lower(m.nombre) AND lower(e.presentacion) = lower(m.presentacion))
 UNION ALL
 SELECT 'estudio', count(*), count(*) FILTER (WHERE estudio_id NOT IN (SELECT estudio_id FROM detalle_solicitud))
   FROM estudio

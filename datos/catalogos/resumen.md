@@ -33,6 +33,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `laboratorio/detalle_estudio.csv` | 684 |
 | `clinica/especialidad.csv` | 75 |
 | `clinica/medicamento.csv` | 1,864 |
+| `clinica/medicamento_zip.csv` | 1,847 |
 | `clinica/farmacia.csv` | 1,472 |
 | `clinica/diagnostico.csv` | 1,004 |
 | `clinica/sintoma.csv` | 1,000 |
@@ -56,14 +57,14 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `apartados/direccion.csv` | 1 |
 | `bitacora.csv` | 9,659 |
 | `observaciones.csv` | 15 |
-| `manifiesto.csv` | 59 |
+| `manifiesto.csv` | 60 |
 
 ## Para qué sirve cada archivo (manifiesto.csv)
 
 | Uso | Archivos |
 |---|---:|
 | apartado | 4 |
-| apoyo | 10 |
+| apoyo | 11 |
 | carga | 17 |
 | control | 2 |
 | referencia | 11 |

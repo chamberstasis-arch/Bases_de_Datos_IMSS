@@ -1,0 +1,179 @@
+nombre,presentacion,motivo
+Isoflurano,Líquido o solución 100 mL,Anestésico inhalado de uso exclusivo en quirófano
+Sevoflurano,Líquido o solución 250 mL,Anestésico inhalado de uso exclusivo en quirófano
+Desflurano,Líquido 240 mL,Anestésico inhalado de uso exclusivo en quirófano
+Propofol,Emulsion inyectable 200 mg,Inductor anestésico de uso en quirófano y cuidados intensivos
+Propofol,Emulsion inyectable 500 mg,Inductor anestésico de uso en quirófano y cuidados intensivos
+Dexmedetomidina,Solución inyectable 200 µg,Sedación intrahospitalaria en cuidados intensivos y quirófano
+"Suxametonio, cloruro de",Solución inyectable 40 mg,Relajante neuromuscular de uso en quirófano
+Vecuronio,Solución inyectable 4 mg,Relajante neuromuscular de uso en quirófano
+Ropivacaina,Solucion inyectable 40 mg,Anestésico local epidural de uso en quirófano
+Ropivacaina,Solucion inyectable 150 mg,Anestésico local epidural de uso en quirófano
+Bupivacaína,Solución inyectable 5 mg,Anestésico local epidural y raquídeo de uso en quirófano
+Neostigmina,Solución inyectable 0.5 mg,"Reversión del bloqueo neuromuscular, de uso en quirófano"
+Dextrán,Solución inyectable al 10% 10 g / 5 g,Solución intravenosa de uso exclusivo intrahospitalario
+Sulfato de cobre,Polvo 177.0 mg / 619.5 mg / 26.5 mg,"Oligoelemento de nutrición parenteral, de uso hospitalario"
+Metronidazol,Solución inyectable 200 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Bencilpenicilina sódica cristalina,Solución inyectable 1 000 000 UI,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Dicloxacilina,Solución inyectable 250 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Bencilpenicilina sódica cristalina,Solución inyectable 5 000 000 UI,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Cloranfenicol,Solución inyectable 1 g,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Amfotericina b o anfotericina b,Solución inyectable 50 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Amoxicilina / ácido clavulánico,Solución inyectable 100 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Fluconazol,Solución inyectable 100 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Oxitetraciclina,Solución inyectable 100 mg,Presentación inyectable de uso veterinario en el listado; sin uso en consulta externa humana
+Proximetacaína,Solución oftálmica 5 mg,Anestésico tópico de uso en la exploración oftalmológica
+"Acetilcolina, cloruro de",Solución oftálmica 20 mg,Miótico de uso intraoperatorio
+Flupentixol,Solucion inyectable Decanoato de flupentixol 20,Depósito aplicado en la unidad por enfermería
+Poligelina,Solución inyectable 3.5 g,Solución intravenosa de uso exclusivo intrahospitalario
+Seroalbúmina humana o albúmina humana,Solución inyectable 12.5 g,Hemoderivado de uso hospitalario
+Almidón,Solución inyectable al 10%. 10 g,Solución intravenosa de uso exclusivo intrahospitalario
+N: polimerizado de gelatina succinilada degradada,Solución inyectable 4.0 g,Expansor de volumen intravenoso de uso intrahospitalario
+Almidón,"Solución inyectable al 6 % n: Poli (o-2 hidroxietil)-almidón (130,0",Solución intravenosa de uso exclusivo intrahospitalario
+Agua inyectable,Solución inyectable 5 mL,"Vehículo para diluir medicamentos, no se receta"
+Agua inyectable,Solución inyectable 10 mL,"Vehículo para diluir medicamentos, no se receta"
+Agua inyectable,Solución inyectable 500 mL,"Vehículo para diluir medicamentos, no se receta"
+Bupivacaína,Solución inyectable 15 mg / 240 mg,Anestésico local epidural y raquídeo de uso en quirófano
+"Rocuronio, bromuro de",Solución inyectable 50 mg,Relajante neuromuscular de uso en quirófano
+"Cisatracurio, besilato de",Solución inyectable 2 mg,Relajante neuromuscular de uso en quirófano y terapia intensiva
+Complejo coagulante anti-inhibidor del factor viii,Solucion inyectable 500 U / 600 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Complejo coagulante anti-inhibidor del factor viii,Solucion inyectable 1000 U / 1200 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Globulina equina antitimocítica humana,Solucion inyectable 50 mg,Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Eptacog alfa (factor de coagulación vii alfa recombinante,Solución inyectable 60 000 UI / 1.2 mg / 1 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor antihemofílico humano,Solucion inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Eptacog alfa (factor de coagulación vii alfa recombinante,Solución inyectable 120 000 UI / 2.4 mg / 2 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Abciximab,Solucion inyectable 10 mg,Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Concentrado de proteínas humanas coagulables,Solución 120 mg / 2200 UI / 12.4 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Levofloxacino,Solucion inyectable 500 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Eptacog alfa (factor de coagulación vii alfa recombinante,Solución inyectable 240 000 UI / 4.8 mg / 5 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Moxifloxacino,Solucion inyectable 160 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Concentrado de proteínas humanas coagulables,Solución 300 mg / 5500 UI / 31 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Gentamicina-colágeno,Implante 1.3 mg / 2.8 mg,Implante de uso quirúrgico en hospital
+Gentamicina-colágeno,Implante 1.3 mg / 2.8 mg (010.000.4281),Implante de uso quirúrgico en hospital
+Concentrado de proteínas humanas coagulables,Solución 116 mg / 57.5 mg / 40 UI / 0.5 mL,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno,Envase con los frascos ámpula 1 y los frascos ámpula 3 y 4 unidos a través de un,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno,Ui; un frasco ámpula con liofilizado trombina de 500 ui; un frasco ámpula con cl,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno,Solucion 110 mg / 9 mg / 50 UI / 120 µg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno,Solución 110 mg / 9 mg / 50 UI / 120 µg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Concentrado de proteínas humanas coagulables,Solucion 233 mg / 115 mg / 80 UI / 1.0 mL,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Concentrado de proteínas humanas coagulables,Solución 698 mg / 345 mg / 240 UI / 3.0 mL,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Linezolid,Solucion inyectable 200 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Palivizumab,Solución inyectable 50 mg,Profilaxis estacional aplicada en la unidad de segundo nivel
+Palivizumab,Solución inyectable 100 mg,Profilaxis estacional aplicada en la unidad de segundo nivel
+Factor viii de la coagulación humano,Solucion inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Tetracaína,Solución oftálmica 5.0 mg,Anestésico tópico de uso en la exploración oftalmológica
+Verteporfina,Solución inyectable 15 mg,Terapia fotodinámica de uso hospitalario
+Olanzapina,Solución inyectable 10 mg,Presentación intramuscular de uso en urgencias psiquiátricas
+Dextrán,Solución inyectable al 6% 6 g / 7.5 g,Solución intravenosa de uso exclusivo intrahospitalario
+Seroalbúmina humana o albúmina humana,Solución inyectable 10 g,Hemoderivado de uso hospitalario
+Tigeciclina,Solución inyectable 50 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Piperacilina-tazobactam,Solucion inyectable 500 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Factor ix ó nonacog alfa,Solución inyectable 600 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Aprotinina,Solucion inyectable Aprotinina 10 000 UIK.,Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Factor viii recombinante,Solucion inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor viii recombinante,Solucion inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Trimetoprima y sulfametoxazol,Solución inyectable 160 mg / 800 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Cefalotina,Solución inyectable Cefalotina sódica equivalente a 1 de cef,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Ganciclovir,Solución inyectable 500 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Imipenem y cilastatina,Solucion inyectable 250 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Sulfato de cefpiroma,Solucion inyectable Sulfato de cefpiroma equivalente de cefp,Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Sulfato de cefpiroma,Solucion inyectable Sulfato de cefpiroma equivalente de cefp (010.000.5311),Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Quinupristina-dalfopristina,Solucion inyectable 150 mg / 350 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Caspofungina,Solucion inyectable 50 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Caspofungina,Solucion inyectable 70 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Voriconazol,Solucion inyectable 200 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Pentamidina,Solución inyectable 300 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Beractant,Suspensión inyectable 25 mg,Surfactante de uso exclusivo en terapia intensiva neonatal
+Fosfolípidos de pulmón porcino,Suspension Fosfolípidos de pulmón porcino 80,Surfactante de uso exclusivo en terapia intensiva neonatal
+Antitrombina iii,Solución inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Antitrombina iii,Solución inyectable 1000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor ix ó nonacog alfa,Solución inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor ix ó nonacog alfa,Solución inyectable Factor IX de coagulación recombinante o,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Zuclopentixol,Solución inyectable 200 mg,Depósito aplicado en la unidad por enfermería
+"Factor viii antihemofilico humano, factor de von willebrand",Solución inyectable 450 UI / 400 UI / 7.5 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+"Factor viii antihemofilico humano, factor de von willebrand",Solución inyectable 900 UI / 800 UI / 15 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor viii de la coagulación sanguínea humano/factor de von willebrand,Solución inyectable 250 UI / 600 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor viii de la coagulación sanguínea humano/factor de von willebrand,Solución inyectable 500 UI / 1200 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Anidulafungina,Solución inyectable 122 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Moroctocog alfa,Solución inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Moroctocog alfa,Solución inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Octocog alfa (factor viii de la coagulación sanguínea humana recombinante adnr),Solución inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Octocog alfa (factor viii de la coagulación sanguínea humana recombinante adnr),Solución inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Colistimetato,Solución inyectable 150 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Moroctocog alfa,Solución inyectable 1000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Moroctocog alfa,Solución inyectable 2000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno humano,Solución 91 mg / 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno humano,"Fibrinógeno (91 mg), un frasco ámpula con 1 ml de solución de aprotinina bovina","Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno humano,"Fibrinógeno (182 mg), un frasco ámpula con 2 ml de solución de aprotinina bovina","Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Complejo de protrombina humana,Solución inyectable 760 UI / 480 UI / 500 UI / 600 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+"Factor viii antihemofilico, factor de von willebrand",Solución inyectable 500 UI / 7.5 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+"Factor viii antihemofilico, factor de von willebrand",Solución inyectable 1 000 UI / 15 mg,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Turoctocog alfa (factor viii de coagulación humano de origen adn recombinante),Solución inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Turoctocog alfa (factor viii de coagulación humano de origen adn recombinante),Solución inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Turoctocog alfa (factor viii de coagulación humano de origen adn recombinante),Solución inyectable 1 000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Turoctocog alfa (factor viii de coagulación humano de origen adn recombinante),Solución inyectable 1 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Turoctocog alfa (factor viii de coagulación humano de origen adn recombinante),Solución inyectable 2 000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Turoctocog alfa (factor viii de coagulación humano de origen adn recombinante),Solución inyectable 3000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Fibrinógeno humano,Solución inyectable 1.50 g,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Citrato de cafeína,Solución inyectable solución oral 20 mg / 10 mg,Estimulante respiratorio de uso exclusivo en terapia intensiva neonatal
+Complejo de protrombina humana,Solución inyectable 480 UI / 250 UI / 310 UI / 600 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Complejo de protrombina humana,Solución inyectable 960 UI / 500 UI / 620 UI / 1200 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Amfotericina b liposomal,Solución inyectable 50 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Anfotericina b (complejo fosfolípido o lipídico),Suspensión inyectable 100 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Idarucizumab,Solución inyectable 2.5 g,Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Sugammadex,Solución inyectable 200 mg,"Reversión del bloqueo neuromuscular, de uso en quirófano"
+Ceftolozano / tazobactam,Solución inyectable 1000.00 mg / 500.0 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Daratumumab,Solución inyectable 100.00 mg,Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Daratumumab,Solucion inyectable 400.00 mg,Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Simoctocog alfa,Solución inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Simoctocog alfa,Solución inyectable 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Simoctocog alfa,Solución inyectable 1000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Simoctocog alfa,Solución inyectable 2000 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Ustekinumab,Solución inyectable 130 mg,Infusión intravenosa de inducción en hospital de día
+Rurioctocog alfa pegol,Solución 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Treprostinil,Solución inyectable 1 mg,"Infusión subcutánea continua con bomba, indicada y vigilada por el servicio de hipertensión pulmonar"
+Treprostinil,Cada ml 2.5 mg,"Infusión subcutánea continua con bomba, indicada y vigilada por el servicio de hipertensión pulmonar"
+Treprostinil,Cada ml 5 mg / 20 mL,"Infusión subcutánea continua con bomba, indicada y vigilada por el servicio de hipertensión pulmonar"
+Treprostinil,Cada ml 10 mg / 20 mL,"Infusión subcutánea continua con bomba, indicada y vigilada por el servicio de hipertensión pulmonar"
+Dexmedetomidina,Solución inyectable 100 µg,Sedación intrahospitalaria en cuidados intensivos y quirófano
+Isatuximab,Solución inyectable 100 mg,Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Isatuximab,Solución inyectable 500 mg,Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Ceftazidima-avibactam,Solución inyectable: 500mg/2000mg 500 mg / 543.50 mg / 2000 mg / 2329.70 mg,Antimicrobiano intravenoso de uso exclusivo intrahospitalario
+Factor x de coagulación humano,Solución inyectable 250 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Factor x de coagulación humano,Cada frasco 500 UI,"Hemoderivado o factor de uso hospitalario, aplicado en la unidad hematológica"
+Polatuzumab vedotina,Solución inyectable Polatuzumab vedotina,Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Polatuzumab vedotina,Solución inyectable Polatuzumab vedotina (010.000.7145),Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Plasma humano congelado,Plasma humano 200 mL / 14.00 g,"Hemocomponente de uso hospitalario, previa prueba cruzada"
+Plasma humano congelado,Solución inyectable 14.00 g,"Hemocomponente de uso hospitalario, previa prueba cruzada"
+Plasma humano congelado,Solución inyectable 14.00 g (010.000.7151),"Hemocomponente de uso hospitalario, previa prueba cruzada"
+Espesolimab,Frasco ámpula 450 mg,Infusión intravenosa de hospital de día
+Andexanet alfa,Solución inyectable 200mg,Solución o fármaco intravenoso de uso exclusivo intrahospitalario
+Propofol,Emulsión inyectable 200 mg,Inductor anestésico de uso en quirófano y cuidados intensivos
+Daratumumab,"Solución inyectable 1,800 mg",Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Ravulizumab,Solución inyectable 300 mg,Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Ravulizumab,"Solución inyectable 1,100 mg",Anticuerpo monoclonal de infusión intravenosa en hospital de día
+Flunitrazepam,Solución inyectable 2 mg,Benzodiacepina de inducción anestésica
+Tiopental sódico,Solución inyectable 0.5 g,Inductor anestésico de uso en quirófano
+Ketamina,Solución inyectable 500 mg,Anestésico general de uso en quirófano y urgencias hospitalarias
+Fentanilo,Solución inyectable Citrato de fentanilo equivalente a de fe,Opioide intravenoso de uso anestésico e intrahospitalario
+Etomidato,Solución inyectable 20 mg,Inductor anestésico de uso en quirófano
+Remifentanilo,Solucion inyectable 2 mg,Opioide de uso anestésico intrahospitalario
+Morfina,Solución inyectable 2.5 mg,Opioide intravenoso de uso hospitalario
+Morfina,Solución inyectable 50 mg,Opioide intravenoso de uso hospitalario
+Efedrina,Solución inyectable 50 mg,Vasopresor de uso anestésico
+Midazolam,Solución inyectable 5 mg,Sedante de uso anestésico y de cuidados intensivos
+Risperidona,Suspensión inyectable de liberación prolongada 25 mg,Depósito aplicado en la unidad por enfermería
+Midazolam,Solución inyectable 50 mg,Sedante de uso anestésico y de cuidados intensivos
+Haloperidol,Solución inyectable 50 mg,Depósito (decanoato) aplicado en la unidad por enfermería
+Levomepromazina,Solución inyectable 25 mg,Presentación intramuscular de uso hospitalario
+Paliperidona,Suspension inyectable de liberacion prolongada 150 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspension inyectable de liberacion prolongada 100 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspension inyectable de liberacion prolongada 75 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspension inyectable de liberacion prolongada 50 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspensión inyectable de liberación prolongada 525 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspensión inyectable de liberación prolongada 350 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspensión inyectable de liberación prolongada 263 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Paliperidona,Suspensión inyectable de liberación prolongada 175 mg,Inyectable de depósito aplicado en la unidad por enfermería
+Morfina,Solución inyectable/infusión 20 mg/mL / 15.2 mg,Opioide intravenoso de uso hospitalario
+Fentanilo,Solución inyectable 0.05 mg/mL / 1 mL / 0.0785 mg / 0.005 mg,Opioide intravenoso de uso anestésico e intrahospitalario
+Esketamina,Solución para inhalación 28 mg,"Aplicación supervisada en unidad con monitoreo, no se surte para uso en casa"

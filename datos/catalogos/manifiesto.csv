@@ -18,6 +18,7 @@ afiliacion/puesto.csv,regla,,189,Parte-2.zip:Catalogos final v20/modulo_1/puesto
 afiliacion/modalidad.csv,carga,modalidad,15,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/06_modalidad.csv,modalidades de aseguramiento
 laboratorio/estudio.csv,carga,estudio,631,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,estudios de laboratorio y de gabinete
 laboratorio/estudio_area.csv,apoyo,,631,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,área médica que realiza cada estudio (apoya al generador)
+clinica/medicamento_zip.csv,apoyo,,1847,Parte-2.zip:Catalogos final v20/07_medicamentos_cbm/medicamento_clave_final.csv,"clave del catálogo, grupo terapéutico y nivel de atención (Estudios.zip) de cada medicamento (apoya a las reglas)"
 laboratorio/estudio_laboratorio.csv,carga,estudio_laboratorio,469,depuración,subtipo laboratorio: grupo y muestra
 laboratorio/estudio_gabinete.csv,carga,estudio_gabinete,162,depuración,"subtipo gabinete: modalidad, contraste y preparación"
 laboratorio/equivalencia_estudio.csv,apoyo,,74,depuración,cada estudio del proyecto (1–74) y los estudio_id oficiales en que se reparte (apoya al generador)

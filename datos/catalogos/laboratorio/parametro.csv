@@ -178,3 +178,7 @@ parametro_id,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref
 177,Tinción de Ziehl-Neelsen (BAAR),,A,0,,,,Negativo (No se observan bacilos ácido-alcohol resistentes en 100 campos)
 178,Clasificación Citológica Bethesda,,M,0,,,,Negativo para lesión intraepitelial o malignidad (NILM)
 179,Calidad de la Muestra Citológica,,M,0,,,,Satisfactoria para evaluación
+180,Microorganismo identificado,,A,0,,,,"Sin desarrollo (ningún microorganismo identificado); si hay desarrollo, género y especie"
+181,Cuenta de colonias,UFC/mL,A,0,,0,10000,"Sin desarrollo; en urocultivo ≥ 100,000 UFC/mL es bacteriuria significativa y < 10,000 UFC/mL no significativa"
+182,Mioglobina Sérica,ng/mL,H,18,,28,72,Hombres (>= 18 años): 28 - 72 ng/mL
+183,Mioglobina Sérica,ng/mL,M,18,,25,58,Mujeres (>= 18 años): 25 - 58 ng/mL

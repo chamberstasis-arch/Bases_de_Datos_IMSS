@@ -2205,7 +2205,7 @@ def generar_estado(k):
                 del terminal[p]
         if not d_muerte and cubierto(p, HOY) and R.random() < 0.22:  # una cita programada a futuro
             d = dia_habil(fecha_entre(HOY, HOY + timedelta(days=HORIZONTE)), HOY, HOY + timedelta(days=HORIZONTE))
-            if d is not None:
+            if d is not None and cubierto(p, d):                # con derecho ese día: la 32 vence, el HIJO cumple 16, el HEST 25…
                 tipo, u, area, cid, medico, clin = consulta(p, d)
                 fh = agendar(p, medico, d)
                 if fh:

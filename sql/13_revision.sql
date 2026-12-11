@@ -135,6 +135,9 @@ SELECT 'Arroja: estudio de laboratorio liberado al que le faltan resultados de s
    AND fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
    AND NOT EXISTS (SELECT 1 FROM resultado r
                     WHERE r.detalle_solicitud_id = d.detalle_solicitud_id AND r.parametro_id = de.parametro_id)
+   -- quien no tiene grupo sanguíneo registrado no puede tener resultado de grupo ni de Rh que coincida con su expediente
+   AND NOT (h.tipo_sangre IS NULL AND EXISTS (SELECT 1 FROM regla_resultados x WHERE x.parametro = p.nombre
+                                               AND x.regla IN ('grupo_sanguineo', 'factor_rh')))
 UNION ALL
 SELECT 'Arroja: resultado de un estudio que no se ha liberado', count(*)
   FROM detalle_solicitud d

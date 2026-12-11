@@ -1114,7 +1114,7 @@ HIJOS_POR_EDAD = {'menor de 25': {0: 66, 1: 24, 2: 8.5, 3: 1.5},
                   '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
                   '65 y más': {0: 95.5, 1: 4, 2: 0.5}}
 ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
-P_PAREJA = {True: 66, False: 90}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
+P_PAREJA = {True: 72, False: 95}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
 TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
@@ -1810,7 +1810,7 @@ def generar_estado(k):
             ultima = max(a[7] or HOY for a in afil[t])
             falta_40 = any(x in pend for x in del_registro('40'))  # masiva: registro 40 del estado sin afiliación
             # el primero de cada estado que puede, la toma y sigue en ella: el caso existe aun en la básica
-            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 0.6))
+            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 1.0))
                     and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
                 # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
                 # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
@@ -1904,7 +1904,7 @@ def generar_estado(k):
         prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
         if info['muerte'] is not None:
             continue                                            # defunción fija de un caso extremo
-        if info['rol'] != 'padre' and anio < 1971 and R.random() < 0.22:    # defunciones recientes, para que haya egresos por defunción
+        if info['rol'] != 'padre' and anio < 1971 and R.random() < 0.15:    # defunciones recientes, para que haya egresos por defunción
             info['muerte'] = fecha_entre(max(date(2026, 2, 1), info['nac'] + timedelta(days=365 * 55)), HOY - timedelta(days=5))
             continue
         if info['rol'] == 'padre':
@@ -2519,7 +2519,7 @@ def generar_estado(k):
     hospitales_con_cama = set(hospitales) | set(altas)
     for c in citas:
         if (c['tipo'] == 'especialidad' and c['estado'] == 'atendida' and c['u'] in hospitales_con_cama
-                and not G.re_ambulatorio.match(c['dx']) and R.random() < 0.70):
+                and not G.re_ambulatorio.match(c['dx']) and R.random() < 0.45):
             hosp_candidatas.append((c, c['fh'] + timedelta(hours=3)))
 
     # ------------------------------------------------------------------ hospitalización

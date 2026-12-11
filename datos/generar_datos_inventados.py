@@ -635,6 +635,9 @@ def preparar(n_total, cobertura=False):
             G.ref[(u, 'lab')] = lab
             G.ref[(u, 'img')] = img
             G.ref[(u, 'urg')] = cercana(u, [x for x in G.hgz_estado[e] if 9 in G.areas[x]])
+            # C2: hospital de zona fijo por UMF (el más cercano); el desvío va al siguiente más cercano
+            G.ref[(u, 'urg2')] = (cercana(u, [x for x in G.hgz_estado[e] if 9 in G.areas[x] and x != G.ref[(u, 'urg')]])
+                                  or G.ref[(u, 'urg')])
             for x in (lab, img):
                 if x not in G.hgz_estado[e] and x not in G.alta_estado.get(e, []) and x != u and x not in refs_umf[e]:
                     refs_umf[e].append(x)
@@ -1855,7 +1858,13 @@ def generar_estado(k):
         e = edad(info['nac'], d)
         clin = clinica(info, d, 'consulta')
         if R.random() < 0.18 and clin['plan'] != 'nino' and p in primera_mf and primera_mf[p].date() < d:
-            u2 = R.choice(altas) if altas and R.random() < 0.15 else R.choice(hospitales)
+            zona_h = G.ref.get((adscrito(p, d)[0], 'urg'))
+            if altas and R.random() < 0.15:
+                u2 = R.choice(altas)
+            elif zona_h and zona_h in G.especialidades:         # C2: hospital de zona de su UMF; 5 % al siguiente más cercano
+                u2 = G.ref[(adscrito(p, d)[0], 'urg2')] if R.random() < 0.05 else zona_h
+            else:
+                u2 = R.choice(hospitales)
             ops = [a for a in G.especialidades[u2] if permitida(a, info['sexo'], e)]
             if ops:
                 prefer = [a for a in ((14,) if e < 16 else G.area_esp.get(clin['cat'], (12,))) if a in ops]
@@ -1866,7 +1875,7 @@ def generar_estado(k):
 
     def urgencia_en(p, d, todo_el_dia=True, hora=None, clin=None):
         u0, _ = adscrito(p, d)
-        u = G.ref[(u0, 'urg')] if G.ref.get((u0, 'urg')) and R.random() < 0.85 else R.choice(hospitales)
+        u = (G.ref[(u0, 'urg2')] if R.random() < 0.04 else G.ref[(u0, 'urg')]) if G.ref.get((u0, 'urg')) else R.choice(hospitales)
         area = 10 if edad(personas[p]['nac'], d) < 15 and 10 in areas[u] else 9
         if hora is None and todo_el_dia:
             hora = R.randrange(24)
@@ -2285,6 +2294,7 @@ def generar_estado(k):
         return datetime.combine(personas[p]['muerte'], datetime.min.time()) if personas[p]['muerte'] else datetime.max
 
     sangre = {p: R.choices(*P.TIPOS_SANGRE)[0] for p in personas}
+    sin_sangre0 = {p for p in sorted(personas) if R2.random() < 0.2 or personas[p].get('x10')}   # sin grupo sanguíneo registrado
 
     # ------------------------------------------------------------------ farmacia
     def medicamentos(cie, cat, e, fid, urgente):
@@ -2546,6 +2556,8 @@ def generar_estado(k):
                 numero = palabra = None
                 regla, patron, marcador = G.resultado_regla.get(texto(par['nombre']), (None, None, None))
                 referencia = rango_referencia(par)
+                if regla in ('grupo_sanguineo', 'factor_rh') and p in sin_sangre0:
+                    continue                                    # sin grupo sanguíneo registrado, no hay resultado que coincida
                 if regla == 'grupo_sanguineo':
                     palabra = sangre[p][:-1]
                 elif regla == 'factor_rh':
@@ -2749,7 +2761,7 @@ def generar_estado(k):
             tiene_madre = any(r[3] == 'MADR' for r in reg_titular.get(p, ()))
             if R2.random() < 0.012 and not tiene_madre and info['rol'] in ('titular', 'pareja', 'padre'):
                 sin_ap2.add(p)
-            if R2.random() < 0.2 or info.get('x10'):
+            if p in sin_sangre0:
                 sin_sangre.add(p)
     for q, p in gemelo.items():
         if p in sin_ap2:

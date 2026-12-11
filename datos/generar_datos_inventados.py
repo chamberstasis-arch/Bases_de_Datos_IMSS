@@ -1112,9 +1112,9 @@ def en_estado(d, e):
 HIJOS_POR_EDAD = {'menor de 25': {0: 66, 1: 24, 2: 8.5, 3: 1.5},
                   '25 a 54': {0: 18, 1: 25, 2: 27, 3: 14.7, 4: 7, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
                   '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
-                  '65 y más': {0: 95.5, 1: 4, 2: 0.5}}
+                  '65 y más': {0: 92.7, 1: 6.3, 2: 1}}
 ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
-P_PAREJA = {True: 72, False: 95}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
+P_PAREJA = {True: 66, False: 97}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
 TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
@@ -1160,7 +1160,10 @@ def pesos_hijo(e, sexo):
             f = EDAD_AL_NACER[sexo].get(e - c, 0)
             if not f:
                 continue
-            if c < 16:
+            if e >= 65:
+                if c >= 16:                                     # a esa edad, casi solo un hijo incapacitado de por vida
+                    edades.append(c), tipos.append('HINC'), pesos.append(f)
+            elif c < 16:
                 edades.append(c), tipos.append('HIJO'), pesos.append(f * (1 - P_HINC))
             else:
                 if c <= 25:
@@ -1332,6 +1335,7 @@ def generar_estado(k):
     modalidad = G.modalidad
 
     siguiente = [0]
+    blindar = [False]                                           # los hogares de las celdas forzadas no pierden a nadie por defunción
 
     def persona(sexo, nac, ap1, ap2, hogar, rol):
         if len(personas) >= objetivo:
@@ -1340,7 +1344,7 @@ def generar_estado(k):
         pid = siguiente[0]
         nac = acotar_nacimiento(nac)
         personas[pid] = dict(id=pid, sexo=sexo, nac=nac, nom=nombre_para(sexo, nac), ap1=ap1, ap2=ap2, hogar=hogar,
-                             rol=rol, muerte=None, cronicos=[], claves=set())
+                             rol=rol, muerte=None, cronicos=[], claves=set(), fijo=bool(blindar[0]))
         return pid
 
     def afiliar(p, registro, mod, inicio, fin=None, baja=None):
@@ -1405,7 +1409,7 @@ def generar_estado(k):
             fin = t + timedelta(days=int(R.expovariate(1 / 2600)) + 180)
             if hasta and fin >= hasta:
                 fin = hasta
-            if fin >= HOY and R.random() < 0.93:                # empleo vigente: registro vigente, sin repetir
+            if fin >= HOY and (blindar[0] or R.random() < 0.93):                # empleo vigente: registro vigente, sin repetir
                 r = tomar([x for x in del_registro('10') if x not in abiertos] or del_registro('10'))
                 abiertos.add(r)
                 afiliar(p, r, diez, t)
@@ -1421,7 +1425,7 @@ def generar_estado(k):
             afiliar(p, tomar(del_registro('10', vigentes=False)), diez, t, baja=fin)
             if hasta and fin >= hasta:
                 return
-            t = fin + timedelta(days=0 if R.random() < 0.55 else R.randrange(30, 720))
+            t = fin + timedelta(days=0 if blindar[0] or R.random() < 0.55 else R.randrange(30, 720))
 
     def registrar(titular, b, clave_p, alta, fin=None):
         alta = max(alta, min(a[5] for a in afil[titular]))      # desde que el titular está afiliado
@@ -1446,31 +1450,57 @@ def generar_estado(k):
             return 0
 
     def calcular_zonas():
-        """Zonas por UMF (C1): cada dirección del catálogo pertenece a la UMF de su municipio con el código postal más
-        cercano (el catálogo no tiene coordenadas); con un piso de 5 direcciones por zona, que se completa con las más
-        cercanas de las zonas vecinas del mismo municipio."""
-        por_muni = defaultdict(list)
-        for x, r_ in G.unidades.items():                        # todas las UMF del estado: la misma definición que el medidor
-            if G.estado_u[x] == estado and texto(r_['tipo_unidad_medica_clave']) == 'UMF':
-                por_muni[plano(texto(r_['municipio']) or '')].append(x)
-        for muni, us in por_muni.items():
-            dirs = G.dir_muni.get((estado, muni), [])
-            if len(us) == 1:
-                zona[us[0]] = list(dirs)
+        """Zonas por UMF (C1), con la misma definición que el medidor: cada dirección del catálogo pertenece a la unidad con
+        medicina familiar de su municipio con el código postal más cercano (empate: menor código y menor ID); con un piso
+        de 5 direcciones por zona, que se completa con las más cercanas de las zonas vecinas. Luego, los domicilios válidos
+        de cada zona."""
+        def sa(x):
+            return unicodedata.normalize('NFD', x or '').encode('ascii', 'ignore').decode().lower().strip()
+        cat = os.path.join(RAIZ, 'datos', 'catalogos')
+        def leer(*ruta):
+            with open(os.path.join(cat, *ruta), encoding='utf-8', newline='') as f:
+                return list(csv.DictReader(f))
+        mf = {r['area_medica_id'] for r in leer('organizacion', 'area_medica.csv') if r['categoria'] == 'medicina_familiar'}
+        con_mf = {r['unidad_medica_id'] for r in leer('organizacion', 'area_unidad.csv') if r['area_medica_id'] in mf}
+        por_mun = defaultdict(list)
+        for r in leer('organizacion', 'unidad_medica.csv'):
+            if r['unidad_medica_id'] in con_mf and r['codigo_postal'].isdigit() and sa(r['estado']) == sa(estado):
+                por_mun[sa(r['municipio'])].append((int(r['codigo_postal']), int(r['unidad_medica_id'])))
+        dirs_mun = defaultdict(list)
+        for r in leer('geografia', 'direccion.csv'):
+            if sa(r['estado']) == sa(estado) and sa(r['municipio']) in por_mun and len(por_mun[sa(r['municipio'])]) > 1 \
+                    and r['codigo_postal'].isdigit():
+                dirs_mun[sa(r['municipio'])].append((int(r['codigo_postal']), r))
+        clave_zona = defaultdict(set)                           # llave de domicilio -> unidades de su zona
+        for m, us in por_mun.items():
+            if len(us) < 2:
                 continue
-            cpu = {x: numero_cp(G.unidades[x]['codigo_postal']) for x in us}
-            for x in us:
-                zona[x] = []
-            for d in dirs:
-                zona[min(us, key=lambda y: (abs(cpu[y] - numero_cp(d[2])), y))].append(d)
-            for x in sorted(us, key=lambda y: len(zona[y])):
-                while len(zona[x]) < 5:
-                    cand = [(abs(numero_cp(d[2]) - cpu[x]), i_, y) for y in us if y != x and len(zona[y]) > 5
-                            for i_, d in enumerate(zona[y])]
-                    if not cand:
-                        break
-                    _, i_, y = min(cand)
-                    zona[x].append(zona[y].pop(i_))
+            us = sorted(us, key=lambda x: x[1])
+            nz = {u: [] for _, u in us}
+            for cp_, r in dirs_mun[m]:
+                nz[min(us, key=lambda x: (abs(x[0] - cp_), x[0], x[1]))[1]].append((cp_, r))
+            for cp_u, u in us:
+                falta = 5 - len(nz[u])
+                if falta <= 0:
+                    continue
+                cand = sorted(((abs(cp_ - cp_u), cp_, r['direccion_id'], v) for v in nz if v != u and len(nz[v]) > 5
+                               for cp_, r in nz[v]))
+                for _, cp_, did, v in cand:
+                    if falta <= 0 or len(nz[v]) <= 5:
+                        continue
+                    par = next((x for x in nz[v] if x[1]['direccion_id'] == did), None)
+                    if par is None:
+                        continue
+                    nz[v].remove(par)
+                    nz[u].append(par)
+                    falta -= 1
+            for u in nz:
+                for cp_, r in nz[u]:
+                    clave_zona[(r['calle'], r['colonia'], r['codigo_postal'], sa(r['municipio']), sa(r['estado']))].add(u)
+        zona['_con_zona'] = set(u for v in clave_zona.values() for u in v)
+        for d in G.dir_estado.get(estado, []):
+            for u in clave_zona.get((d[0], d[1], d[2], sa(d[4]), sa(d[5])), ()):
+                zona.setdefault(u, []).append(d)
 
     def domicilio(u):
         """Domicilio dentro de la zona de su UMF (C1); si la zona no tiene direcciones, en el municipio de su UMF o, si no
@@ -1604,9 +1634,9 @@ def generar_estado(k):
             elif tipo_h == 'HINC' and anios(nh, 16) <= HOY:
                 registrar(t, hijo, 'HINC', anios(nh, 16))
         # hijos que ya no son beneficiarios: dejaron de estudiar o pasaron de los 25 (algunos ya cotizan)
-        if e_t >= 40 and R.random() * 100 < P_EXHIJOS and not fijos:
+        if e_t >= 44 and R.random() * 100 < P_EXHIJOS and not fijos:
             for _ in range(R.choices([1, 2, 3, 4], [30, 35, 25, 10])[0]):
-                nh = fecha_de_edad(R.randint(17, max(17, min(e_t - 18, 45))))
+                nh = fecha_de_edad(R.randint(26, max(26, min(e_t - 18, 50))))     # mayores de 25: ya no son beneficiarios
                 if fuera_de_ventana(anios(nh, 25)) or nh < anios(nac, 17) or nh > NAC_MAX or any(
                         abs((nh - x).days) < G.intervalo_hermanos for x in nacidos):
                     continue
@@ -1725,6 +1755,78 @@ def generar_estado(k):
             personas[t]['x6'], personas[hijo]['x6'] = 'madre', 'bebe'
             personas[t]['x6_hijo'] = hijo
 
+    def caso_X5():
+        """Tres generaciones: abuela pensionada con sus padres (de más de 85) como beneficiarios; su hijo fue HEST y se dio de
+        baja a los 25; ahora es asegurado y tiene esposa y 3 hijos."""
+        t, nac, sexo, ap1, ap2, hogar = caso_titular('X5', 'PE', 68, sexo='M')
+        armar_hogar(t, nac, sexo, ap1, ap2, hogar, 0, None, 'MP')
+        nh = fecha_de_edad(44)
+        hijo = persona('H', nh, apellido(), ap1, hogar, 'hijo')
+        if not hijo:
+            return
+        nh = personas[hijo]['nac']
+        registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1))
+        registrar(t, hijo, 'HEST', anios(nh, 16), anios(nh, 25))
+        calidad[hijo] = 'OR'
+        trabajar(hijo, max(anios(nh, 22), PRIMERA_AFILIACION))
+        if not afil[hijo]:
+            afiliar(hijo, tomar(del_registro('10')), modalidad['10'], anios(nh, 22))
+        armar_hogar(hijo, nh, 'H', personas[hijo]['ap1'], ap1, hogar, 3, ('CONY', False), '')
+
+    def caso_X7():
+        """Titular que fallece con su familia: todos sus beneficiarios con baja el día de la defunción; la viuda se pensiona
+        (PE) y registra a los hijos menores al día siguiente."""
+        muerte = date(2026, 3, 10)
+        hogar = hogar_nuevo()
+        nac = nacimiento_con_edad(55, 55)
+        ap1, ap2 = apellido(), apellido()
+        t = persona('H', nac, ap1, ap2, hogar, 'titular')
+        calidad[t] = 'OR'
+        trabajar(t, max(anios(nac, 22), PRIMERA_AFILIACION))
+        if not afil[t]:
+            afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
+        personas[t]['muerte'] = muerte
+        viuda = persona('M', fecha_de_edad(52), apellido(), apellido(), hogar, 'pareja')
+        if not viuda:
+            return
+        registrar(t, viuda, 'CONY', date(2000, 6, 1), muerte)
+        calidad[viuda] = 'PE'
+        afiliar(viuda, tomar(del_registro('33')), modalidad['PE'], muerte + timedelta(days=1))
+        for c_ in (8, 12):
+            nh = fecha_de_edad(c_)
+            hijo = persona(R.choice('HM'), nh, ap1, personas[viuda]['ap1'], hogar, 'hijo')
+            if hijo:
+                nh = personas[hijo]['nac']
+                registrar(t, hijo, 'HIJO', nh, muerte)
+                registrar(viuda, hijo, 'HIJO', muerte + timedelta(days=1), anios(nh, 16) - timedelta(days=1))
+
+    def caso_X8():
+        """Trayectoria máxima: estudiante (32), once empleos con rotación (10), campo (13), continuación voluntaria (40),
+        regreso a un empleo y pensión (PE): 16 afiliaciones."""
+        t, nac, sexo, ap1, ap2, hogar = caso_titular('X8', 'OR', 63)
+        for a_ in list(afil[t]):
+            afil[t].remove(a_)
+        calidad[t] = 'PE'
+        dia = anios(nac, 18)
+        afiliar(t, tomar(del_registro('32')), modalidad['32'], dia, fin=dia + timedelta(days=1400), baja=dia + timedelta(days=1400))
+        dia += timedelta(days=1500)
+        for k_ in range(11):
+            fin = dia + timedelta(days=R.randrange(500, 900))
+            afiliar(t, tomar(del_registro('10', vigentes=False)), modalidad['10'], dia, baja=fin)
+            dia = fin + timedelta(days=R.randrange(20, 200))
+        if G.reg_clave and del_registro('13', vigentes=False):
+            fin = dia + timedelta(days=700)
+            afiliar(t, tomar(del_registro('13', vigentes=False)), modalidad['13'], dia, baja=fin)
+            dia = fin + timedelta(days=30)
+        fin = dia + timedelta(days=900)
+        afiliar(t, tomar(del_registro('10', vigentes=False)), modalidad['10'], dia, baja=fin)
+        dia = fin + timedelta(days=1)
+        fin = dia + timedelta(days=500)
+        afiliar(t, tomar(del_registro('40', vigentes=False)), modalidad['40'], dia, baja=fin)
+        dia = fin + timedelta(days=60)
+        afiliar(t, tomar(del_registro('10', vigentes=False)), modalidad['10'], dia, baja=dia + timedelta(days=500))
+        afiliar(t, tomar(del_registro('33')), modalidad['PE'], max(anios(nac, 62), dia + timedelta(days=560)))
+
     def caso_modalidad_17():
         """Titular de la modalidad 17 (reversión de cuotas) con su esposa y un hijo vigentes."""
         hogar = hogar_nuevo()
@@ -1776,17 +1878,20 @@ def generar_estado(k):
             {'17': caso_modalidad_17, 'D2': caso_cambio_de_titular}[caso]()
 
     primero = G.pequena                                         # cargas chicas: el primer titular de cada estado, sin pareja y ordinario (sql/31 lo toma)
-    while len(personas) < objetivo:
+    while len(personas) < objetivo or celdas_pend:
         if celdas_pend and len(personas) >= 25:
             pa, k_, a_ = celdas_pend.pop()
-            e_ = 30 if k_ <= 2 else 38 if k_ <= 4 else 50
-            t_, nac_, sx_, a1_, a2_, h_ = caso_titular('celda', 'OR', e_)
-            armar_hogar(t_, nac_, sx_, a1_, a2_, h_, k_, (pa, False) if pa else None, a_)
+            blindar[0] = True
+            t_, nac_, sx_, a1_, a2_, h_ = caso_titular('celda', 'OR', 48)
+            edades_h = [1, 2, 4, 5, 7, 8, 10, 11, 13, 14][:k_]       # todos menores de 16: ninguno se va a su propia modalidad 32
+            armar_hogar(t_, nac_, sx_, a1_, a2_, h_, k_, (pa, False) if pa else None, a_,
+                        [(c_, 'HIJO' if c_ < 16 else 'HEST') for c_ in edades_h] or None)
+            blindar[0] = False
             continue
         if pendientes_x and len(personas) >= min(20, max(0, objetivo - 40)):
             caso = pendientes_x.pop()
             if objetivo - len(personas) >= 24:                  # en una carga muy chica no caben todos
-                {'X1': lambda: caso_X('X1'), 'X2': lambda: caso_X('X2'), 'X3': caso_X3, 'X4': caso_X4, 'X9': caso_X9,
+                {'X1': lambda: caso_X('X1'), 'X2': lambda: caso_X('X2'), 'X3': caso_X3, 'X4': caso_X4, 'X5': caso_X5, 'X7': caso_X7, 'X8': caso_X8, 'X9': caso_X9,
                  'X10': caso_X10, 'X6': caso_X6}[caso]()
             continue
         u = elegir(umfs, umf_acum)
@@ -1913,7 +2018,7 @@ def generar_estado(k):
             continue                                            # nadie deja beneficiarios sin titular
         anio = info['nac'].year
         prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
-        if info['muerte'] is not None:
+        if info['muerte'] is not None or info.get('fijo'):
             continue                                            # defunción fija de un caso extremo
         if info['rol'] != 'padre' and anio < 1971 and R.random() < 0.15:    # defunciones recientes, para que haya egresos por defunción
             desde = max(date(2026, 2, 1), info['nac'] + timedelta(days=365 * 55), *(r[4] + timedelta(days=30) for r in reg_de[p]),
@@ -1921,7 +2026,7 @@ def generar_estado(k):
             if desde < HOY - timedelta(days=5):
                 info['muerte'] = fecha_entre(desde, HOY - timedelta(days=5))
             continue
-        if info['rol'] == 'padre':
+        if info['rol'] in ('padre', 'pareja'):
             prob = 0.05                                         # su derecho se mantiene mientras viven
         if R.random() >= prob:
             continue
@@ -3724,6 +3829,7 @@ def main():
     G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
     G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
     G.casos_estado[por_poblacion[0]].append('X6')
+    G.casos_estado[por_poblacion[3]] = ['X5', 'X7', 'X8']
     if a.casos_minimos:
         G.casos_estado[por_poblacion[0]].append('D2')
         con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))

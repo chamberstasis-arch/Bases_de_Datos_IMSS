@@ -1109,9 +1109,9 @@ def en_estado(d, e):
 # ---------------------------------------------------------------------------------------------- un estado
 # ---- Población: hogares, edades y modalidades (plan de aleatorización §4.1 y §4.3; Desarrollo/nuevos-alcances/margenes.csv)
 # Hijos vigentes (0 a 10) y ascendientes (ninguno, solo MADR, solo PADR, ambos) según la edad del titular (D13)
-HIJOS_POR_EDAD = {'menor de 25': {0: 66, 1: 24, 2: 8.5, 3: 1.5},
-                  '25 a 54': {0: 18, 1: 25, 2: 27, 3: 14.7, 4: 7, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
-                  '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
+HIJOS_POR_EDAD = {'menor de 25': {0: 68, 1: 23, 2: 7.5, 3: 1.5},
+                  '25 a 54': {0: 12.5, 1: 25, 2: 30.5, 3: 16, 4: 7.5, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
+                  '55 a 64': {0: 63, 1: 25, 2: 8.5, 3: 2.5, 4: 0.7, 5: 0.3},
                   '65 y más': {0: 92.7, 1: 6.3, 2: 1}}
 ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
 P_PAREJA = {True: 66, False: 97}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
@@ -1157,7 +1157,7 @@ def pesos_hijo(e, sexo):
     if (e, sexo) not in _CACHE_HIJOS:
         edades, tipos, pesos = [], [], []
         for c in range(0, e - 16):
-            f = EDAD_AL_NACER[sexo].get(e - c, 0)
+            f = EDAD_AL_NACER[sexo].get(e - c, 0) * (1.5 if c >= 12 else 1)     # los hijos de 12 o más pesan más: baja la parte de 0 a 14 años
             if not f:
                 continue
             if e >= 65:

@@ -118,3 +118,21 @@ Otras cuotas cumplen antes y después: 4 de citas y 2 de incapacidades. «Primer
 15. **Domicilio propio UCIV 7.8 contra 5.** Son solo 9 casos: un caso mueve casi un punto.
 16. **Vencen con piezas sin surtir 3.6 contra 1.** El desabasto (P_DESABASTO = 0.15) deja piezas pendientes que no se completan antes del vencimiento; la coordinadora lo aceptó así.
 - R8 (20k): 60+ queda en ~16 % frente a la meta de 12: la meta contradice la de PE (13.1), porque casi todos los pensionados y sus parejas tienen 60 o más; se acepta.
+
+## Estado tras R7 y R8 (12 de diciembre, 20k masiva en CSV, mismo medidor)
+
+| Medida | Meta | Antes | Ahora |
+|---|---|---|---|
+| Médicos (plazas, entre todos los empleados) | 18 | 31.7 | **18.3** |
+| Enfermería (plazas) | 27 | 19.9 | **27.4** |
+| Ramo RT | 9 | 10.8 | **8.2** (la probabilidad queda en 0.058) |
+| Celdas de hogar | 176 | 175–176 | **176 de 176** |
+| Casos extremos X1 a X20 | todos | — | **✓ todos** (X6 con la incapacidad de maternidad de 42 días; el enlace de 84 es H10, fuera del parche) |
+| 0–14 años | 25 | 31.6 | 26.9 |
+| Pensionados (PE) entre vigentes | 13.1 | 13.6 | 14.0 |
+| Modalidad 13 (campo) | 3.33 | 0.58 | 3.34 |
+| Urgencias con destino hospitalización | 14 | 12.6 | 13.7 |
+| 60+ | 12 | 15.7 | 16.5 (aceptado: la meta contradice la de PE) |
+
+Con la plantilla de R7 en 20k quedan 258–268 mil empleados y los puestos que suben son administrativo, asistente médica y trabajo social. Las metas que siguen fuera, con su clasificación, están en `metas_fuera_r8.md`.
+

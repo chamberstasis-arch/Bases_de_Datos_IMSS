@@ -1052,6 +1052,22 @@ Por eso J2 va al final: se ajusta una sola vez, sobre los datos ya completos.
 
 R5 y R6 cambian el generador en zonas distintas: R5 en recetas y R6 en solicitudes. Se pueden hacer en paralelo con R4 y R7. Se funden en el orden R4 → R7 → R5 → R6, y cada fusión pasa por la chica.
 
+### 19.3 bis Estado final de las rondas (12 de diciembre)
+
+| Ronda | Hecho | Commit | Quedó fuera |
+|---|---|---|---|
+| R4 · Estudios a main | Módulo de estudios en main (40 tablas, 279 columnas, 52 llaves, 13 circuitos); catálogo de 631 estudios con parámetros reales; básica regenerada | `b10837e` (modelo), `b1380dc` (básica), `668503c` (parámetros) | Medicina Nuclear y Hemodinamia no estaban en ninguna unidad: se agregaron en R6 |
+| R5 · Medicamentos | Toda presentación con regla (1,541) o en la lista de exención (323); piso de cobertura por estado; 1,553 recetables | `a3d1138` (grupos del agente 3), `cdaad3b`, `baf3569` | La posología y los CIE-10 están escritos de memoria, sin revisión clínica |
+| R6 · Estudios pedibles | Los 631 se piden (200k: 631 de 631 y 0 parámetros sin resultado); diagnósticos por clave, plantillas de gabinete, X14, Medicina Nuclear (61) y Hemodinamia (62) en tercer nivel | `33b02ca`, `344e389`, `b107ca4`, `fec6ad2` | Intendencia y camilleros no son puestos del modelo |
+| R7 · Personal y casos | Plantilla (médicos 18.3 %, enfermería 27.4 %), X20, X12 con reingreso | `90957ba`, `48101cd` | El personal no clínico solo usa administrativo, asistente médica y trabajo social (este último queda en ~9 %) |
+| R8 · Distribución | De 17 metas fuera a 9 (20k), 176/176 celdas, RT 8.2 %, campo (13) 3.3 %, urgencias→hospitalización 13.7 % | `c8a3e4b`, `8e07058`, `405fcb5`, `d5079fe`, `d540b28` | 60+ (16.5 contra 12) aceptado: la meta contradice la de PE; ruido de muestra (<50 casos) en cuatro grupos |
+| R9 · J2 | Sin cierre registrado en este commit | — | Cifras fijas de `sql/31`, `sql/33` y `sql/36` dependen de la carga final |
+| R10 · Millón | Se monta en Docker; `validar_millon.sh` lo revisa al terminar | `e89db09` | Lo confirma el usuario |
+| R11 · Final | Diagrama v21 (estudio sin tipo, subtipos, `solicitud_estudio_id`), conteos 40/279/52/13, fichas de la guía y `docs/disparadores.md` | `4f362c6`, `c2101a5`, `647daaa` | Las fichas de las demás tablas siguen siendo las del v20 |
+| R12 · Agregado estático | El agregado médico y el NSS del beneficiario se capturan; la base solo los valida | `e661e6e` | — |
+| R13 · Vistas solo para validar | Disparadores sin vistas (`fn_regla_*`), `sql/32` sobre tablas, `sql/39` quita las vistas | `6e073b8` | — |
+| R14 · Excluye global | El excluye de antibióticos y AINE (dengue, exantemáticas, tuberculosis) aplica a toda presentación | `846cbdb`, `91b72e3`, `77f22ca` | — |
+
 ### 19.4 Distribución (R8)
 
 | Meta fuera | Hoy | Meta | Palanca |

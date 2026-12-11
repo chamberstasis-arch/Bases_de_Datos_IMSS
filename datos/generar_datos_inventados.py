@@ -1349,6 +1349,21 @@ def generar_estado(k):
                                    fecha_entre(max(anios(nac, 18), PRIMERA_AFILIACION), HOY - timedelta(days=60))):
             borrar(padre)
 
+    por_municipio = defaultdict(list)
+    for x in umfs:
+        por_municipio[plano(texto(G.unidades[x]['municipio']) or '')].append(x)
+
+    def vive_aparte(x, pct, hogar):
+        """D5: con probabilidad pct %, la persona x vive en otro domicilio del mismo estado (60 % en el municipio del hogar,
+        40 % en otro) y se adscribe a la UMF de su domicilio. Padres, madres y concubinos nunca (viven con su titular)."""
+        if x is None or R.random() * 100 >= pct:
+            return
+        u = hogar['periodos'][-1][0]
+        mismos = por_municipio[plano(texto(G.unidades[u]['municipio']) or '')]
+        u2 = R.choice(mismos) if R.random() < 0.6 else elegir(umfs, umf_acum)
+        personas[x]['hogar'] = dict(periodos=[[u2, R.choice(G.consultorios[(u2, 1)]), R.choice(['matutino', 'vespertino']), None]],
+                                    dir=domicilio(u2))
+
     def armar_hogar(t, nac, sexo, ap1, ap2, hogar, n_hijos, pareja, asc, fijos=None):
         """Pareja vigente (tipo, mismo sexo), n_hijos hijos vigentes (HIJO, HEST o HINC; fijos = [(edad, tipo)] los fuerza),
         ascendientes ('', 'M', 'P', 'MP') y, en los hogares con pareja y en los mayores, una pareja anterior (B2) o hijos
@@ -1373,6 +1388,7 @@ def generar_estado(k):
                         else:
                             borrar(antes)
                 if desde < HOY - timedelta(days=60) and registrar(t, par, tipo, fecha_entre(desde, HOY - timedelta(days=60))):
+                    vive_aparte(par, {'CONY': 5, 'UCIV': 7}.get(tipo, 0), hogar)
                     if R.random() < 0.03 and edad(np_) <= 64:
                         calidad[par] = 'OR'
                         trabajar(par, max(anios(np_, R.randint(18, 26)), PRIMERA_AFILIACION))
@@ -1404,6 +1420,7 @@ def generar_estado(k):
             if not registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1)):
                 borrar(hijo)
                 continue
+            vive_aparte(hijo, {'HIJO': 5, 'HEST': 15, 'HINC': 3}[tipo_h], hogar)
             if tipo_h == 'HEST' and anios(nh, 16) <= HOY < anios(nh, 25):
                 registrar(t, hijo, 'HEST', anios(nh, 16), anios(nh, 25))
                 if R.random() * 100 < P_HEST_CON_32 and del_registro('32'):     # B14: estudiante con Seguro Facultativo propio

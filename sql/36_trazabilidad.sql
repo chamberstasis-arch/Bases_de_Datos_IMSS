@@ -45,15 +45,29 @@ SELECT 'violación', x.regla, x.n FROM (
          (SELECT count(*) FROM beneficiario_vigente r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
             JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
            WHERE b.fecha_defuncion IS NOT NULL OR t.fecha_defuncion IS NOT NULL)
-  UNION ALL SELECT 'Beneficiario con otro domicilio que su titular (calle, código postal o estado)',
-         (SELECT count(*) FROM beneficiario r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
+  -- D5: domicilio por parentesco (plan_por_etapas §12.3); lo vigente al corte, porque el domicilio guardado es el actual
+  UNION ALL SELECT 'D5.1 Padre, madre o concubina(rio) vigente con otro domicilio que su titular',
+         (SELECT count(*) FROM beneficiario_vigente r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
             JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
-           WHERE (b.calle, b.codigo_postal, b.estado) IS DISTINCT FROM (t.calle, t.codigo_postal, t.estado))
-  UNION ALL SELECT 'Beneficiario vigente adscrito a otra UMF que su titular',
-         (SELECT count(*) FROM beneficiario_vigente r
+           WHERE r.parentesco IN ('PADR', 'MADR', 'CONC')
+             AND (b.calle, b.numero_exterior, b.numero_interior, b.colonia, b.codigo_postal, b.municipio, b.estado)
+                 IS DISTINCT FROM (t.calle, t.numero_exterior, t.numero_interior, t.colonia, t.codigo_postal, t.municipio, t.estado))
+  UNION ALL SELECT 'D5.2 Beneficiario vigente con domicilio en otro estado que su titular',
+         (SELECT count(*) FROM beneficiario_vigente r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
+            JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id WHERE b.estado <> t.estado)
+  UNION ALL SELECT 'D5.3 Beneficiario vigente que vive con su titular y está adscrito a otra UMF',
+         (SELECT count(*) FROM beneficiario_vigente r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
+            JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
             JOIN adscripcion_umf sb ON sb.derechohabiente_id = r.familiar_id AND sb.fecha_fin IS NULL
             JOIN adscripcion_umf st ON st.derechohabiente_id = r.titular_id AND st.fecha_fin IS NULL
-           WHERE sb.unidad_medica_id <> st.unidad_medica_id)
+           WHERE (b.calle, b.numero_exterior, b.numero_interior, b.colonia, b.codigo_postal, b.municipio, b.estado)
+                 IS NOT DISTINCT FROM (t.calle, t.numero_exterior, t.numero_interior, t.colonia, t.codigo_postal, t.municipio, t.estado)
+             AND sb.unidad_medica_id <> st.unidad_medica_id)
+  UNION ALL SELECT 'D5.4 Padre o madre beneficiario vigente con afiliación propia vigente (no depende económicamente del asegurado)',
+         (SELECT count(*) FROM beneficiario_vigente r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
+           WHERE r.parentesco IN ('PADR', 'MADR')
+             AND EXISTS (SELECT 1 FROM derechohabiente o JOIN afiliacion_vigente a ON a.derechohabiente_id = o.derechohabiente_id
+                          WHERE o.curp = b.curp))
   UNION ALL SELECT 'Hijo sin el primer apellido de su titular, padre sin el primero o madre sin el segundo',
          (SELECT count(*) FROM beneficiario r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
             JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
@@ -112,6 +126,16 @@ SELECT 'caso', 'Beneficiario con parentesco ' || p.clave || ' (' || p.nombre || 
   FROM (VALUES (1, 'CONY', 'cónyuge'), (2, 'CONC', 'concubina o concubino'), (3, 'UCIV', 'unión civil'),
                (4, 'HIJO', 'hijo menor de 16'), (5, 'HEST', 'hijo estudiante de 16 a 25'),
                (6, 'HINC', 'hijo mayor de 16 con incapacidad'), (7, 'PADR', 'padre'), (8, 'MADR', 'madre')) p (k, clave, nombre)
+ ORDER BY p.k;
+
+INSERT INTO t36 (tipo, regla, cantidad)
+SELECT 'caso', 'D5: beneficiario vigente con domicilio propio, ' || p.clave,
+       (SELECT count(*) FROM beneficiario_vigente r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
+          JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
+         WHERE r.parentesco = p.clave
+           AND (b.calle, b.numero_exterior, b.numero_interior, b.colonia, b.codigo_postal, b.municipio, b.estado)
+               IS DISTINCT FROM (t.calle, t.numero_exterior, t.numero_interior, t.colonia, t.codigo_postal, t.municipio, t.estado))
+  FROM (VALUES (1, 'CONY'), (2, 'UCIV'), (3, 'HIJO'), (4, 'HEST'), (5, 'HINC')) p (k, clave)
  ORDER BY p.k;
 
 -- =================================================================================== resultado

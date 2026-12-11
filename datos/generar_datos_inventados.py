@@ -3405,7 +3405,9 @@ def generar_estado(k):
         reglas = [G.regla_nuevo[n] for n in G.equiv[i] if n in G.regla_nuevo]       # la de cada clave del pedido
         lugares = [(unidad_de(u, n, urgente, referir), G.est_nuevo[n]['area']) for n in G.equiv[i]]
         return (all(ur is not None and area in areas[ur] and (ur, area) in G.liberadores for ur, area in lugares)
-                and all((r_[0] is None or r_[0] == sexo) and r_[1] <= e <= r_[2] for r_ in reglas))
+                and all((r_[0] is None or r_[0] == sexo) and r_[1] <= e <= r_[2] for r_ in reglas)
+                # un estudio de laboratorio lleva al menos un parámetro que aplique a esa persona (sexo y edad del parámetro)
+                and all(any(aplica_parametro(par_, sexo, e) for _, par_ in G.renglones[n]) for n in G.equiv[i] if G.renglones.get(n)))
 
     def estudios_para(cie, cat, sexo, e, u, urgente):
         clave = (cie, cat, sexo, min(e, 100), u, urgente)

@@ -188,8 +188,15 @@ def construir_base(base, recrear, carga):
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-5:]))
     paso('Correr las consultas de ejemplo', psql('-f', 'sql/32_consultas.sql'))
     if carga == 'masiva':
-        paso('Revisar que todo dato de catálogo se use (sql/33_cobertura.sql)', psql('-f', 'sql/33_cobertura.sql'),
-             mostrar=True)
+        # la cobertura se exige al millón completo: con menos personas (--derechohabientes) algún medicamento o AMC
+        # chica queda sin usar y no es un error
+        personas = int(paso('Contar las personas de la carga masiva',
+                            psql('-At', '-c', 'SELECT count(DISTINCT curp) FROM derechohabiente')).strip())
+        if personas >= 1_000_000:
+            paso('Revisar que todo dato de catálogo se use (sql/33_cobertura.sql)', psql('-f', 'sql/33_cobertura.sql'),
+                 mostrar=True)
+        else:
+            print(f'    (se omite sql/33_cobertura.sql: {personas:,} personas; la cobertura se exige con el millón)')
     salida = paso('Listar lo que falta por investigar (sql/34_pendientes.sql)', psql('-f', 'sql/34_pendientes.sql'))
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-8:]))
     print('    (el detalle de cada pendiente: psql -d imss -f sql/34_pendientes.sql)')

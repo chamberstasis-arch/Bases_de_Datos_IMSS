@@ -332,6 +332,8 @@ PERFORM pg_temp.debe_fallar('Segunda pareja vigente del mismo titular',
       FROM beneficiario b
       JOIN beneficiario o ON o.parentesco = 'CONY' AND o.titular_id <> b.titular_id AND o.familiar_id <> b.titular_id
      WHERE b.parentesco = 'CONY' AND b.fecha_baja IS NULL
+       AND o.fecha_baja < b.fecha_alta       -- la pareja de o ya terminó: solo choca la segunda pareja de b, no el único titular de o
+       AND NOT EXISTS (SELECT 1 FROM beneficiario v WHERE v.familiar_id = o.familiar_id AND v.fecha_baja IS NULL)
      ORDER BY b.beneficiario_id, o.beneficiario_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Dos padres vigentes del mismo titular',
   $q$INSERT INTO beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta)
@@ -350,6 +352,8 @@ PERFORM pg_temp.debe_fallar('Dos parejas del mismo titular con periodos que se t
       JOIN beneficiario o ON o.parentesco = 'CONY' AND o.titular_id <> b.titular_id AND o.familiar_id <> b.titular_id
       JOIN derechohabiente f ON f.derechohabiente_id = o.familiar_id
      WHERE b.parentesco = 'CONY' AND b.fecha_baja IS NULL AND f.fecha_nacimiento < b.fecha_alta - 400 - 6600
+       AND o.fecha_baja < b.fecha_alta - 400
+       AND NOT EXISTS (SELECT 1 FROM beneficiario v WHERE v.familiar_id = o.familiar_id AND v.fecha_baja IS NULL)
      ORDER BY b.beneficiario_id, o.beneficiario_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Dos médicos tratantes a la vez en el mismo ingreso',
   $q$INSERT INTO medico_trata (medico_trata_id, ingreso_id, empleado_id, rol, fecha_hora_inicio, fecha_hora_fin)
@@ -550,7 +554,8 @@ PERFORM pg_temp.debe_cumplir('Consulta: al empezar la atención se crea la nota 
   $q$DO $d$
     DECLARE c integer;
     BEGIN
-        SELECT min(cita_id) INTO c FROM v_cita WHERE estatus = 'programada' AND tipo IN ('medicina_familiar', 'especialidad') AND fecha_hora <= LOCALTIMESTAMP;
+        SELECT min(cita_id) INTO c FROM v_cita WHERE estatus = 'programada' AND tipo IN ('medicina_familiar', 'especialidad') AND fecha_hora <= LOCALTIMESTAMP
+                                    AND empleado_id IS NOT NULL;
         UPDATE cita SET motivo = 'PRUEBA consulta', estatus = 'en_atencion' WHERE cita_id = c;
         UPDATE nota_medica SET diagnostico = 'J00 Rinofaringitis aguda [resfriado común]' WHERE cita_id = c;
         UPDATE cita SET estatus = 'atendida' WHERE cita_id = c;
@@ -575,7 +580,10 @@ PERFORM pg_temp.debe_cumplir('Urgencia: al empezar se crea su nota inicial, y co
           JOIN empleado e ON e.puesto = 'medico' AND fn_unidad_empleado(e.empleado_id) = au.unidad_medica_id
          WHERE am.categoria = 'urgencias' ORDER BY 1, 2 LIMIT 1;
         SELECT d.derechohabiente_id INTO paciente FROM derechohabiente d
-         WHERE d.fecha_defuncion IS NULL AND fn_tiene_derecho(d.derechohabiente_id, t::date) ORDER BY 1 LIMIT 1;
+         WHERE d.fecha_defuncion IS NULL AND fn_tiene_derecho(d.derechohabiente_id, t::date)
+           AND NOT EXISTS (SELECT 1 FROM cita c WHERE c.derechohabiente_id = d.derechohabiente_id
+                              AND c.estatus <> 'programada' AND c.fecha_hora >= t::date)
+         ORDER BY 1 LIMIT 1;
         INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
         VALUES (paciente, area, medico, t, 'PRUEBA urgencia', 'en_atencion') RETURNING cita_id INTO c;
         UPDATE nota_medica SET diagnostico = 'R07.4 Dolor en el pecho, no especificado' WHERE cita_id = c;
@@ -653,9 +661,10 @@ PERFORM pg_temp.debe_cumplir('Una persona como asegurado y como beneficiario: do
          WHERE d.fecha_defuncion IS NULL AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
            AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL)
            AND NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.familiar_id = d.derechohabiente_id)
+           AND NOT EXISTS (SELECT 1 FROM derechohabiente y WHERE y.curp = d.curp AND y.derechohabiente_id <> d.derechohabiente_id)
          ORDER BY 1 LIMIT 1;
         SELECT d.* INTO t FROM derechohabiente d
-         WHERE d.fecha_defuncion IS NULL AND d.derechohabiente_id <> x.derechohabiente_id
+         WHERE d.fecha_defuncion IS NULL AND d.derechohabiente_id <> x.derechohabiente_id AND d.nss <> x.nss
            AND EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
                         WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios)
            AND NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.titular_id = d.derechohabiente_id
@@ -685,13 +694,17 @@ PERFORM pg_temp.debe_detectar('Registro de beneficiario sin el NSS del titular o
         SELECT d.* INTO f FROM derechohabiente d JOIN beneficiario b ON b.familiar_id = d.derechohabiente_id
          WHERE NOT fn_es_asegurado(d.agregado_medico) AND d.fecha_defuncion IS NULL AND b.fecha_baja IS NULL
            AND b.fecha_alta < CURRENT_DATE AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
+           AND NOT EXISTS (SELECT 1 FROM beneficiario o WHERE o.familiar_id = d.derechohabiente_id
+                            AND (o.fecha_alta >= CURRENT_DATE OR o.fecha_baja > CURRENT_DATE))
          ORDER BY 1 LIMIT 1;
         SELECT d.* INTO t FROM derechohabiente d
-         WHERE fn_es_asegurado(d.agregado_medico) AND d.fecha_defuncion IS NULL AND d.nss <> f.nss
+         WHERE fn_es_asegurado(d.agregado_medico) AND d.fecha_defuncion IS NULL AND d.nss <> f.nss AND d.curp <> f.curp
            AND EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
                         WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios)
            AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
                             WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND NOT m.permite_beneficiarios)
+           AND NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.titular_id = d.derechohabiente_id
+                            AND b.parentesco IN ('CONY', 'CONC', 'UCIV') AND coalesce(b.fecha_baja, 'infinity') > CURRENT_DATE)
          ORDER BY 1 LIMIT 1;
         UPDATE beneficiario SET fecha_baja = CURRENT_DATE WHERE familiar_id = f.derechohabiente_id AND fecha_baja IS NULL;
         INSERT INTO beneficiario (titular_id, familiar_id, parentesco) VALUES (t.derechohabiente_id, f.derechohabiente_id, 'CONC');
@@ -1157,7 +1170,8 @@ PERFORM pg_temp.carga_debe_fallar('Carga masiva: índice único parcial revisado
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: cardinalidad exigida antes del COMMIT (receta sin medicamentos)',
   'receta',
   $q$INSERT INTO receta (cita_id, fecha_expedicion, fecha_vencimiento)
-      SELECT cita_id, fecha_hora, fecha_hora::date + 15 FROM cita WHERE estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$,
+      SELECT cita_id, fecha_hora, fecha_hora::date + 15 FROM cita c WHERE estatus = 'atendida'
+        AND NOT EXISTS (SELECT 1 FROM receta r WHERE r.cita_id = c.cita_id) ORDER BY cita_id LIMIT 1$q$,
   'receta sin medicamentos');
 
 END $pruebas$;

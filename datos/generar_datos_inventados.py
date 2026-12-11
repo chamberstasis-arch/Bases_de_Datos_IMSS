@@ -2704,6 +2704,8 @@ def generar_estado(k):
             consulta_de_fin_de_semana(p, d) or urgencia_en(p, d, clin=clinica(info, d, 'urgencia'))
             for estado_c, d in (('cancelada', habil(date(2026, 10, 12))), ('no_asistio', habil(date(2026, 10, 19))),
                                 ('programada', habil(HOY + timedelta(days=10)))):
+                while (p, d) in dia_consulta:                   # una consulta al día: si ya tiene otra, el caso pasa al siguiente día hábil
+                    d = habil(d + timedelta(days=1))
                 tipo, u, area, cid, medico, clin = consulta(p, d)
                 fh = agendar(p, medico, d)
                 if fh:

@@ -2375,7 +2375,7 @@ def generar_estado(k):
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
         elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and con_embarazo(p, d) and R.random() < 0.7:
             tipo, ramo = 'INI', 'MAT'
-        elif obligatoria and R.random() < 0.066:
+        elif obligatoria and R.random() < 0.058:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
         else:
             tipo, ramo = 'INI', 'EG'

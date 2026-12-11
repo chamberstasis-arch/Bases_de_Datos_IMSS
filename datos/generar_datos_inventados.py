@@ -3146,11 +3146,17 @@ def generar_estado(k):
                 R.choice(cands) for cands in R.choices([o[0] for o in opciones], [o[1] for o in opciones])[0]]
         return esquema_de[(p, k)]
 
+    excl_global = {}
+
     def apto(m, e, claves):
         """Edad, diagnóstico que lo justifica y diagnósticos que lo contraindican (el de la cita y los crónicos del paciente)."""
         if e < G.med_edad.get(m, 0):
             return False
         if m in G.med_dx and not any(re.match(G.med_dx[m], x) for x in claves):
+            return False
+        if m not in excl_global:                                # antibióticos y AINE: nunca en dengue ni exantemáticas (y los antibióticos, en TB)
+            excl_global[m] = RG._excluye(G.med[m][0])
+        if excl_global[m] and any(re.match(excl_global[m], y) for y in claves):
             return False
         return not any(re.match(x, y) for x in G.med_excluye.get(m, ()) for y in claves)
 

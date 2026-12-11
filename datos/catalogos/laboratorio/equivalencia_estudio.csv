@@ -1,0 +1,75 @@
+estudio_proyecto_id,nombre_proyecto,estudio_ids,tipo_equivalencia
+1,Biometría Hemática Completa (BHC),49,uno a uno
+2,Velocidad de Sedimentación Globular (VSG),464,uno a uno
+3,Recuento de Reticulocitos,465,uno a uno
+4,Grupo Sanguíneo y Factor Rh,466,uno a uno
+5,"Tiempos de Coagulación (TP, TTPa e INR)",50;51,perfil: varias claves
+6,Dímero D Cuantitativo,69,uno a uno
+7,Fibrinógeno Plasmático,68,uno a uno
+8,Glucosa Sérica en Ayunas,17,uno a uno
+9,Química Sanguínea de 3 Elementos,17;2;3,perfil: varias claves
+10,Química Sanguínea de 6 Elementos,17;2;3;1;18;21,perfil: varias claves
+11,Hemoglobina Glucosilada (HbA1c),333,uno a uno
+12,Curva de Tolerancia a la Glucosa Oral (CTGO 75 g),17,uno a uno
+13,Perfil de Lípidos Completo,18;19;20;21,perfil: varias claves
+14,Pruebas de Función Hepática (PFH),8;9;10;11;12;13;5;7;14,perfil: varias claves
+15,Electrolitos Séricos,26;27;28;29;30;31,perfil: varias claves
+16,Pruebas de Función Renal,2;3;1;27;26,perfil: varias claves
+17,Enzimas Pancreáticas (Amilasa y Lipasa),15;16,perfil: varias claves
+18,Perfil de Hierro Completo,32;33;34;35,perfil: varias claves
+19,Proteínas Totales y Relación Albúmina/Globulina,5;7,perfil: varias claves
+20,Perfil de Enzimas Cardíacas y Biomarcadores,23;24;22;111;115,perfil: varias claves
+21,Gasometría Arterial,88,uno a uno
+22,Perfil Tiroideo Completo,119;120;121;122;123,perfil: varias claves
+23,Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),141,uno a uno
+24,Prolactina Sérica,133,uno a uno
+25,Cortisol Sérico Matutino,128,uno a uno
+26,Insulina Basal e Índice HOMA-IR,148;17,perfil: varias claves
+27,Examen General de Orina (EGO),87,uno a uno
+28,Microalbuminuria y Relación Albúmina/Creatinina en Orina,4;3,perfil: varias claves
+29,Depuración de Creatinina en Orina de 24 Horas,3,uno a uno
+30,Coproparasitoscópico Seriado (3 Muestras),467,uno a uno
+31,Coprológico General y Sangre Oculta en Heces,48,uno a uno
+32,Reacciones Febriles,110,uno a uno
+33,VDRL (Serología para Sífilis),303,uno a uno
+34,Serología para VIH 1 y 2 (Tamizaje),257,uno a uno
+35,Panel Viral de Hepatitis (VHB y VHC),247;253,perfil: varias claves
+36,"Perfil Reumático e Inflamatorio (PCR, FR, ASLO)",107;105;108;464,perfil: varias claves
+37,Antígeno Prostático Específico (APE Total y Libre),169;170,perfil: varias claves
+38,Prueba Inmunológica de Embarazo en Orina (PIE),140,uno a uno
+39,Perfil Prenatal Básico IMSS,49;17;87;303;257;466,perfil: varias claves
+40,Urocultivo con Antibiograma,91;92;93,perfil: varias claves
+41,Cultivo de Exudado Faríngeo con Antibiograma,91;92;93,perfil: varias claves
+42,Coprocultivo con Antibiograma,91;92;93,perfil: varias claves
+43,Baciloscopía en Expectoración (BAAR Seriada),468,uno a uno
+44,Citología Cervical (Papanicolaou),469,uno a uno
+45,Radiografía de Tórax (PA y Lateral),471,uno a uno
+46,Radiografía Simple de Abdomen,483,uno a uno
+47,Radiografía Ósea / Extremidades (AP y Lateral),489,uno a uno
+48,Ultrasonido Abdominal Total,511,uno a uno
+49,Ultrasonido Obstétrico,516,uno a uno
+50,Ultrasonido Pélvico / Ginecológico,514,uno a uno
+51,Mastografía Bilateral,508,uno a uno
+52,Tomografía Axial Computarizada (TAC),547,uno a uno
+53,Resonancia Magnética Nuclear (RMN),557,uno a uno
+54,Electrocardiograma en Reposo de 12 Derivaciones (ECG),590,uno a uno
+55,Espirometría Basal y Postbroncodilatador,605,uno a uno
+56,Radiografía de Columna Cervical (AP y Lateral),479,uno a uno
+57,Radiografía de Columna Lumbosacra (AP y Lateral),481,uno a uno
+58,Radiografía de Senos Paranasales (Waters y Caldwell),474,uno a uno
+59,Ultrasonido Renal y de Vías Urinarias,513,uno a uno
+60,Ultrasonido Mamario Bilateral,521,uno a uno
+61,Ultrasonido de Tiroides y Cuello,522,uno a uno
+62,Ultrasonido Doppler Venoso de Miembros Inferiores,529,uno a uno
+63,Ultrasonido de Tejidos Blandos / Musculoesquelético,524,uno a uno
+64,Densitometría Ósea (Columna Lumbar y Cadera DEXA),575,uno a uno
+65,Tomografía Axial Computarizada (TAC) de Cráneo Simple,537,uno a uno
+66,Tomografía Axial Computarizada (TAC) de Tórax,543,uno a uno
+67,Resonancia Magnética Nuclear (RMN) de Columna / Articulaciones,563,uno a uno
+68,Ecocardiograma Transtorácico (Doppler Color),594,uno a uno
+69,Prueba de Esfuerzo en Banda sin Fin (Ergometría),593,uno a uno
+70,Monitoreo Electrocardiográfico Ambulatorio (Holter 24 Horas),591,uno a uno
+71,Monitoreo Ambulatorio de Presión Arterial (MAPA 24 Horas),592,uno a uno
+72,Electroencefalograma (EEG) Estándar,599,uno a uno
+73,Electromiografía y Velocidades de Conducción Nerviosa (EMG),601,uno a uno
+74,Endoscopía Digestiva Alta (Panendoscopía),608,uno a uno

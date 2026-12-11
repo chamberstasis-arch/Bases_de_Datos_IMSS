@@ -1,0 +1,163 @@
+estudio_id,modalidad,medio_contraste
+470,Radiología simple,false
+471,Radiología simple,false
+472,Radiología simple,false
+473,Radiología simple,false
+474,Radiología simple,false
+475,Radiología simple,false
+476,Radiología simple,false
+477,Radiología simple,false
+478,Radiología simple,false
+479,Radiología simple,false
+480,Radiología simple,false
+481,Radiología simple,false
+482,Radiología simple,false
+483,Radiología simple,false
+484,Radiología simple,false
+485,Radiología simple,false
+486,Radiología simple,false
+487,Radiología simple,false
+488,Radiología simple,false
+489,Radiología simple,false
+490,Radiología simple,false
+491,Radiología simple,false
+492,Radiología simple,false
+493,Radiología contrastada / fluoroscopía,true
+494,Radiología contrastada / fluoroscopía,true
+495,Radiología contrastada / fluoroscopía,true
+496,Radiología contrastada / fluoroscopía,true
+497,Radiología contrastada / fluoroscopía,true
+498,Radiología contrastada / fluoroscopía,true
+499,Radiología contrastada / fluoroscopía,true
+500,Radiología contrastada / fluoroscopía,true
+501,Radiología contrastada / fluoroscopía,true
+502,Radiología contrastada / fluoroscopía,true
+503,Radiología contrastada / fluoroscopía,true
+504,Radiología contrastada / fluoroscopía,true
+505,Radiología contrastada / fluoroscopía,true
+506,Radiología contrastada / fluoroscopía,true
+507,Radiología contrastada / fluoroscopía,true
+508,Mastografía,false
+509,Mastografía,false
+510,Mastografía,false
+511,Ultrasonido,false
+512,Ultrasonido,false
+513,Ultrasonido,false
+514,Ultrasonido,false
+515,Ultrasonido,false
+516,Ultrasonido,false
+517,Ultrasonido,false
+518,Ultrasonido,false
+519,Ultrasonido,false
+520,Ultrasonido,false
+521,Ultrasonido,false
+522,Ultrasonido,false
+523,Ultrasonido,false
+524,Ultrasonido,false
+525,Ultrasonido,false
+526,Ultrasonido,false
+527,Ultrasonido,false
+528,Ultrasonido,false
+529,Ultrasonido Doppler,false
+530,Ultrasonido Doppler,false
+531,Ultrasonido Doppler,false
+532,Ultrasonido Doppler,false
+533,Ultrasonido Doppler,false
+534,Ultrasonido Doppler,false
+535,Ultrasonido Doppler,false
+536,Ultrasonido Doppler,false
+537,Tomografía computarizada,false
+538,Tomografía computarizada,true
+539,Tomografía computarizada,false
+540,Tomografía computarizada,false
+541,Tomografía computarizada,false
+542,Tomografía computarizada,true
+543,Tomografía computarizada,false
+544,Tomografía computarizada,true
+545,Tomografía computarizada,false
+546,Tomografía computarizada,false
+547,Tomografía computarizada,true
+548,Tomografía computarizada,true
+549,Tomografía computarizada,false
+550,Tomografía computarizada,false
+551,Tomografía computarizada,false
+552,Tomografía computarizada,false
+553,Tomografía computarizada,true
+554,Tomografía computarizada,true
+555,Tomografía computarizada,true
+556,Tomografía computarizada,true
+557,Resonancia magnética,false
+558,Resonancia magnética,true
+559,Resonancia magnética,true
+560,Resonancia magnética,false
+561,Resonancia magnética,false
+562,Resonancia magnética,false
+563,Resonancia magnética,false
+564,Resonancia magnética,false
+565,Resonancia magnética,false
+566,Resonancia magnética,false
+567,Resonancia magnética,true
+568,Resonancia magnética,true
+569,Resonancia magnética,true
+570,Resonancia magnética,false
+571,Resonancia magnética,true
+572,Resonancia magnética,true
+573,Resonancia magnética,true
+574,Resonancia magnética,false
+575,Densitometría ósea,false
+576,Medicina nuclear,true
+577,Medicina nuclear,true
+578,Medicina nuclear,true
+579,Medicina nuclear,true
+580,Medicina nuclear,true
+581,Medicina nuclear,true
+582,Medicina nuclear,true
+583,Medicina nuclear,true
+584,Medicina nuclear,true
+585,Angiografía / hemodinamia,true
+586,Angiografía / hemodinamia,true
+587,Angiografía / hemodinamia,true
+588,Angiografía / hemodinamia,true
+589,Angiografía / hemodinamia,true
+590,Cardiología no invasiva,false
+591,Cardiología no invasiva,false
+592,Cardiología no invasiva,false
+593,Cardiología no invasiva,false
+594,Cardiología no invasiva,false
+595,Cardiología no invasiva,false
+596,Cardiología no invasiva,false
+597,Cardiología no invasiva,false
+598,Cardiología no invasiva,false
+599,Neurofisiología,false
+600,Neurofisiología,false
+601,Neurofisiología,false
+602,Neurofisiología,false
+603,Neurofisiología,false
+604,Neurofisiología,false
+605,Función pulmonar,false
+606,Función pulmonar,false
+607,Función pulmonar,false
+608,Endoscopía,false
+609,Endoscopía,false
+610,Endoscopía,false
+611,Endoscopía,true
+612,Endoscopía,false
+613,Endoscopía,false
+614,Endoscopía,false
+615,Endoscopía,false
+616,Endoscopía,false
+617,Endoscopía,false
+618,Audiología / otorrino,false
+619,Audiología / otorrino,false
+620,Audiología / otorrino,false
+621,Audiología / otorrino,false
+622,Audiología / otorrino,false
+623,Oftalmología,false
+624,Oftalmología,true
+625,Oftalmología,false
+626,Oftalmología,false
+627,Oftalmología,false
+628,Ginecología,false
+629,Ginecología,false
+630,Urodinamia,false
+631,Urodinamia,false

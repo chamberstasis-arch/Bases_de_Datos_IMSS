@@ -15,7 +15,9 @@ BEGIN;
 \copy patron (patron_id, rfc, razon_social, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/catalogos/afiliacion/patron.csv' WITH (FORMAT csv, HEADER true)
 \copy subdelegacion (subdelegacion_id, ooad_id, nombre, municipio, telefono) FROM 'datos/catalogos/organizacion/subdelegacion.csv' WITH (FORMAT csv, HEADER true)
 \copy unidad_medica (unidad_medica_id, tipo_unidad_medica_clave, organo_id, numero_unidad, nombre, hora_apertura, hora_cierre, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono) FROM 'datos/catalogos/organizacion/unidad_medica.csv' WITH (FORMAT csv, HEADER true)
-\copy estudio (estudio_id, tipo, nombre, preparacion) FROM 'datos/catalogos/laboratorio/estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy estudio (estudio_id, clave, nombre, nivel_atencion_minimo, preparacion) FROM 'datos/catalogos/laboratorio/estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy estudio_laboratorio (estudio_id, grupo, muestra) FROM 'datos/catalogos/laboratorio/estudio_laboratorio.csv' WITH (FORMAT csv, HEADER true)
+\copy estudio_gabinete (estudio_id, modalidad, medio_contraste) FROM 'datos/catalogos/laboratorio/estudio_gabinete.csv' WITH (FORMAT csv, HEADER true)
 \copy area_unidad (area_unidad_id, unidad_medica_id, area_medica_id, piso_ala, estatus) FROM 'datos/catalogos/organizacion/area_unidad.csv' WITH (FORMAT csv, HEADER true)
 \copy detalle_estudio (detalle_estudio_id, estudio_id, parametro_id) FROM 'datos/catalogos/laboratorio/detalle_estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy registro_patronal (registro_patronal_id, patron_id, subdelegacion_id, numero_registro, clase, fraccion, prima, estatus) FROM 'datos/catalogos/afiliacion/registro_patronal.csv' WITH (FORMAT csv, HEADER true)
@@ -31,6 +33,8 @@ SELECT setval(pg_get_serial_sequence('patron', 'patron_id'), (SELECT max(patron_
 SELECT setval(pg_get_serial_sequence('subdelegacion', 'subdelegacion_id'), (SELECT max(subdelegacion_id) FROM subdelegacion)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('unidad_medica', 'unidad_medica_id'), (SELECT max(unidad_medica_id) FROM unidad_medica)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('estudio', 'estudio_id'), (SELECT max(estudio_id) FROM estudio)) \g /dev/null
+SELECT setval(pg_get_serial_sequence('estudio_laboratorio', 'estudio_id'), (SELECT max(estudio_id) FROM estudio_laboratorio)) \g /dev/null
+SELECT setval(pg_get_serial_sequence('estudio_gabinete', 'estudio_id'), (SELECT max(estudio_id) FROM estudio_gabinete)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('area_unidad', 'area_unidad_id'), (SELECT max(area_unidad_id) FROM area_unidad)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('detalle_estudio', 'detalle_estudio_id'), (SELECT max(detalle_estudio_id) FROM detalle_estudio)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('registro_patronal', 'registro_patronal_id'), (SELECT max(registro_patronal_id) FROM registro_patronal)) \g /dev/null

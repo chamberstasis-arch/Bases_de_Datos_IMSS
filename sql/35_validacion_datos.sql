@@ -102,8 +102,11 @@ SELECT 'violación', x.regla, x.n FROM (
    WHERE n.diagnostico ~ '^(A9[0-2]|B01|B05|B06|B08\.4|B26)'
      AND m.nombre ~* '(cilina|^cef|penem|micina|amikacina|floxacino|ciclina|trimetoprima|sulfametoxazol|metronidazol|nitrofuranto|linezolid|diclofenaco|naproxeno|ibuprofeno|ketorolaco|metamizol|acetilsalic|indometacina|meloxicam|piroxicam|celecoxib|ketoprofeno)'
   UNION ALL
-  SELECT 'Receta en una cita de tuberculosis (sus antifímicos no tienen regla: no se recetan)', count(*)
-    FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id WHERE n.diagnostico ~ '^A1[5-9]'
+  -- sin antifímicos con regla, la tuberculosis no lleva antibiótico; sí puede llevar el tratamiento de base de un crónico de la persona
+  SELECT 'Antibiótico o antiviral recetado en una cita de tuberculosis (sus antifímicos no tienen regla)', count(*)
+    FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id JOIN detalle_receta d ON d.receta_id = r.receta_id
+    JOIN medicamento m USING (medicamento_id)
+   WHERE n.diagnostico ~ '^A1[5-9]' AND m.nombre ~* 'cilina|cef|micina|floxacino|metronidazol|sulfametoxazol|nitrofurant|doxiciclina|clindamicina|penem|vir$'
   UNION ALL
   SELECT 'Úlcera o gastritis crónica (K25, K26, K29.5) con amoxicilina o claritromicina sin las dos y un inhibidor de la bomba de protones', count(*)
     FROM (SELECT r.folio, bool_or(m.nombre = 'Amoxicilina') AS amox, bool_or(m.nombre = 'Claritromicina') AS clari,

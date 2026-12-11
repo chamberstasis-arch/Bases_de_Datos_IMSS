@@ -2812,8 +2812,8 @@ def generar_estado(k):
         if c.get('amc'):                                        # la AMC de una UMF no hospitaliza
             color = R.choice(['verde', 'verde', 'azul'])
         destino = R.choices(['alta_domicilio', 'hospitalizacion', 'traslado', 'alta_voluntaria'],
-                            [40, 47, 11, 2] if color in ('rojo', 'naranja') else
-                            [80, 0 if ambulatorio or c.get('amc') else 14, 4, 2])[0]
+                            [38, 49, 11, 2] if color in ('rojo', 'naranja') else
+                            [78, 0 if ambulatorio or c.get('amc') else 16, 4, 2])[0]
         egreso = c['fh'] + timedelta(hours=R.randrange(2, 11) if not c.get('amc') else R.randrange(1, 3))
         if c.get('terminal') == 'urgencia':                     # fallece en urgencias al día siguiente de llegar
             color, destino = 'rojo', 'defuncion'

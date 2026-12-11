@@ -21,7 +21,7 @@ CREATE TABLE cita (
 COMMENT ON TABLE cita IS '[ENTIDAD] {consulta} Una atención a una persona en un servicio';
 CREATE INDEX ix_cita_derechohabiente_id ON cita (derechohabiente_id, fecha_hora);
 CREATE INDEX ix_cita_area_unidad_id ON cita (area_unidad_id, fecha_hora);
-CREATE INDEX ix_cita_empleado_matricula ON cita (empleado_matricula);
+CREATE INDEX ix_cita_empleado_matricula ON cita (empleado_matricula, fecha_hora);
 
 CREATE TABLE triage (
     triage_id         SERIAL CONSTRAINT pk_triage PRIMARY KEY,

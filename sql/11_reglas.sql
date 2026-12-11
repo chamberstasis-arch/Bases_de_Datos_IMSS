@@ -516,9 +516,12 @@ BEGIN
             PERFORM fn_rechazar(format('El derechohabiente %s no tiene derecho a servicio médico el %s',
                                        NEW.derechohabiente_id, NEW.fecha_hora::date));
         END IF;
-        IF EXISTS (SELECT 1 FROM cita c WHERE c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora
-                      AND (c.derechohabiente_id IN (SELECT o.derechohabiente_id FROM derechohabiente o WHERE o.curp = p.curp)
-                           OR c.empleado_matricula = NEW.empleado_matricula)) THEN
+        -- dos consultas separadas, cada una con su índice (derechohabiente_id, fecha_hora) y (empleado_matricula, fecha_hora)
+        IF EXISTS (SELECT 1 FROM derechohabiente o JOIN cita c ON c.derechohabiente_id = o.derechohabiente_id
+                    WHERE o.curp = p.curp AND c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora)
+           OR (NEW.empleado_matricula IS NOT NULL
+               AND EXISTS (SELECT 1 FROM cita c WHERE c.empleado_matricula = NEW.empleado_matricula
+                              AND c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora)) THEN
             PERFORM fn_rechazar(format('El paciente o el médico ya tiene otra cita el %s', NEW.fecha_hora));
         END IF;
     END IF;

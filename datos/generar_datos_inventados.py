@@ -3709,7 +3709,9 @@ def generar_estado(k):
         for k3, t in enumerate(pasos):
             fh = c['fh'] + timedelta(minutes=30 + 40 * k3)
             if c['egreso_urg'] and fh > c['egreso_urg']:
-                break
+                if k3 > 0:
+                    break
+                fh = c['egreso_urg']                            # una urgencia de menos de 30 minutos (defunción poco después de llegar): la nota inicial va al egreso
             nota(p, t, c['medico'], fh, texto_sintomas(c), c['dx'], grav, e, c)
         if c.get('x16') and c['egreso_urg']:
             nota(p, 'observacion', c['medico'], c['fh'] + timedelta(hours=25), texto_sintomas(c), c['dx'], grav, e, c)

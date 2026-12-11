@@ -3307,6 +3307,9 @@ def generar_estado(k):
                               None, None))
         return cid, cuando
 
+    # estudios cuyo resultado es el grupo sanguíneo o el Rh: a quien se le entregan, su tipo de sangre ya se conoce
+    ids_sangre = {n for n, renglones in G.renglones.items()
+                  if any(G.resultado_regla.get(texto(par['nombre']), (None,))[0] in ('grupo_sanguineo', 'factor_rh') for _, par in renglones)}
     for c in citas:
         if c['estado'] != 'atendida' or c.get('destino') == 'defuncion' or R.random() > (0.28 if c['tipo'] == 'urgencia' else 0.16):
             continue
@@ -3321,6 +3324,10 @@ def generar_estado(k):
         elegidos = R.sample(posibles, min(len(posibles), R.choices([1, 2, 3], [50, 32, 18])[0]))
         # cada pedido se reparte en sus claves oficiales (un perfil son varios renglones); una clave no se repite en la orden
         claves_orden = list(dict.fromkeys(n for i in elegidos for n in G.equiv[i]))
+        if personas[p].get('x10'):                              # sin tipo de sangre a propósito: no se le piden grupo ni Rh
+            claves_orden = [n for n in claves_orden if n not in ids_sangre]
+            if not claves_orden:
+                continue
         sid = len(filas['solicitud_estudio']) + 1
         orden = c['fh'] + timedelta(minutes=15)
         if urgente:
@@ -3402,8 +3409,8 @@ def generar_estado(k):
                     numero = str(R.randrange(10000, 1000000)) if crece else '0'     # UFC/mL; sin desarrollo, 0
                     filas['resultado'].append((len(filas['resultado']) + 1, did, par['parametro_id'], numero, None))
                     continue
-                if regla in ('grupo_sanguineo', 'factor_rh') and p in sin_sangre0:
-                    continue                                    # sin grupo sanguíneo registrado, no hay resultado que coincida
+                if regla in ('grupo_sanguineo', 'factor_rh'):
+                    sin_sangre0.discard(p)                      # el estudio entregado da su tipo de sangre: queda registrado
                 if regla == 'grupo_sanguineo':
                     palabra = sangre[p][:-1]
                 elif regla == 'factor_rh':

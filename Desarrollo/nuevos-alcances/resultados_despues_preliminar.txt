@@ -1,0 +1,150 @@
+# Resultados — datos/csv_etapas/mediana — corte 2026-12-02
+
+# Población (al corte 2026-12-02)
+  registros de derechohabiente: 21,371; personas por CURP: 20,000; con dos registros: 1,371
+  fallecidas (algún registro con fecha de defunción): 396; vivas: 19,604
+  vivas sin derecho vigente (ni afiliación ni beneficiario): 3,948 (20.1% de las vivas); con derecho vigente: 15,656
+  pirámide por decenio (vivas con derecho vigente): 0–9 19.2%, 10–19 18.0%, 20–29 17.8%, 30–39 11.3%, 40–49 9.1%, 60–69 9.1%, 50–59 8.5%, 70–79 5.1%, 80–89 1.7%, 90+ 0.2%
+  modalidad (afiliaciones vigentes): 10 53.8%, 32 25.4%, PE 15.4%, 38 1.2%, 13 0.8%, 33 0.7%, 42 0.5%, 17 0.4%, 14 0.4%, 30 0.3%, 40 0.2%, 43 0.2%, 35 0.2%, 44 0.1%, 36 0.1%
+
+# Hogares (titulares vigentes con derecho a beneficiarios, al corte)
+  titulares: 4,931; hogares con al menos un beneficiario: 3,993
+  celdas (pareja × hijos 0–10 × ascendientes) con al menos un titular: 105 de 176
+  hijos vigentes, titular menor de 25 (n=564): 0 82.1%, 1 14.9%, 2 2.5%, 3 0.5%
+  ascendientes, titular menor de 25: - 86.7%, MADR 6.4%, ambos 3.7%, PADR 3.2%
+  hijos vigentes, titular 25 a 54 (n=2,744): 2 26.1%, 1 24.7%, 0 20.7%, 3 14.0%, 4 6.7%, 5 4.2%, 6 1.7%, 7 0.9%, 9 0.4%, 10 0.3%, 8 0.3%
+  ascendientes, titular 25 a 54: - 84.7%, MADR 7.3%, ambos 4.4%, PADR 3.6%
+  hijos vigentes, titular 55 a 64 (n=791): 0 58.8%, 1 25.8%, 2 10.0%, 3 3.2%, 4 2.0%, 5 0.3%
+  ascendientes, titular 55 a 64: - 90.8%, MADR 4.9%, PADR 2.1%, ambos 2.1%
+  hijos vigentes, titular 65 y más (n=832): 0 84.6%, 1 13.3%, 2 1.8%, 3 0.2%
+  ascendientes, titular 65 y más: - 99.0%, MADR 1.0%
+  pareja vigente (todos los titulares): - 42.6%, CONY 39.3%, CONC 16.9%, UCIV 1.1%
+
+# UMF de la zona (C1)
+  unidades con medicina familiar: 1,270 en 781 municipios; 202 municipios con varias (691 unidades)
+  direcciones del catálogo en esos municipios: 18,337
+  UMF sin ninguna dirección en su zona: antes del piso 43, con 1 a 4: 86; después del piso de 5: sin direcciones 1, con menos de 5: 26
+  adscritos vigentes en municipios con varias UMF: 12,073; con domicilio fuera del catálogo: 0; sin UMF en consultorio: 0; domicilio en dos zonas: 0
+  en la UMF de la zona de su domicilio: 2,857 de 12,073 = 23.7% (criterio C1: ≥ 95 %)
+
+# Cuotas de margenes.csv
+  margen: ±max(1.0 punto, 10% de la cuota); pirámide de edades ±2.0 puntos; piso escalado = piso_millon × 19,604 personas vivas / 1,000,000 (solo cuenta si es de 1 o más)
+  tabla         variable                                                      cuota   medido     casos piso esc.  estado
+  afiliacion    modalidad 10 (ordinaria, PTI y hogar sin distinguir)        61.3029    63.54     3,691            cumple
+  afiliacion    pensionados (PE) entre los asegurados vigentes                 13.1    15.37     1,055            NO cumple
+  afiliacion    modalidad 32                                                     30    30.02     1,744            cumple
+  afiliacion    modalidad 13                                                 3.3311   0.9812        57       0.6  NO cumple
+  afiliacion    modalidad 38                                                 1.4933    1.463        85       0.6  cumple
+  afiliacion    modalidad 40                                                 1.4767   0.2926        17       0.6  NO cumple
+  afiliacion    modalidad 36                                                 0.8901   0.1549         9       0.6  cumple
+  afiliacion    modalidad 33                                                 0.7938   0.8779        51       0.6  cumple
+  afiliacion    modalidad 14                                                 0.1293   0.4648        27       0.6  cumple
+  afiliacion    modalidad 30                                                 0.1291   0.3959        23       0.6  cumple
+  afiliacion    modalidad 42                                                 0.2009   0.6369        37       0.6  cumple
+  afiliacion    modalidad 43                                                 0.1263   0.2926        17       0.6  cumple
+  afiliacion    modalidad 44                                                 0.0688   0.1721        10       0.6  cumple
+  afiliacion    modalidad 35                                                 0.0374   0.2238        13       0.6  cumple
+  afiliacion    modalidad 17                                                 0.0201    0.482        28       0.6  cumple
+  beneficiario  unión libre (CONC) entre parejas                                 30    29.76       886            cumple
+  beneficiario  pareja del mismo sexo                                             2    1.881        56      39.2  cumple
+  beneficiario  hijos vigentes 0 (titular 25 a 54)                               18    20.74       569            NO cumple
+  beneficiario  hijos vigentes 1 (titular 25 a 54)                               25    24.74       679            cumple
+  beneficiario  hijos vigentes 2 (titular 25 a 54)                               27    26.13       717            cumple
+  beneficiario  hijos vigentes 3 (titular 25 a 54)                               15    14.03       385            cumple
+  beneficiario  hijos vigentes 4 (titular 25 a 54)                                7    6.669       183            cumple
+  beneficiario  hijos vigentes 5 (titular 25 a 54)                                4    4.191       115      39.2  cumple
+  beneficiario  hijos vigentes 6 (titular 25 a 54)                                2    1.676        46      19.6  cumple
+  beneficiario  hijos vigentes 7 (titular 25 a 54)                                1   0.8746        24      11.8  cumple
+  beneficiario  hijos vigentes 8 (titular 25 a 54)                              0.5   0.2551         7       7.8  cumple
+  beneficiario  hijos vigentes 9 (titular 25 a 54)                              0.3   0.4009        11       4.9  cumple
+  beneficiario  hijos vigentes 10 (titular 25 a 54)                             0.2   0.2915         8       2.9  cumple
+  beneficiario  hijos vigentes 0 (titular menor de 25)                           70    82.09       463            NO cumple
+  beneficiario  hijos vigentes 1 (titular menor de 25)                           22    14.89        84            NO cumple
+  beneficiario  hijos vigentes 2 (titular menor de 25)                            7    2.482        14            NO cumple
+  beneficiario  hijos vigentes 3 (titular menor de 25)                            1   0.5319         3            cumple
+  beneficiario  hijos vigentes 0 (titular 55 a 64)                               60    58.79       465            cumple
+  beneficiario  hijos vigentes 1 (titular 55 a 64)                               25    25.79       204            cumple
+  beneficiario  hijos vigentes 2 (titular 55 a 64)                               10    9.987        79            cumple
+  beneficiario  hijos vigentes 3 (titular 55 a 64)                                3    3.161        25            cumple
+  beneficiario  hijos vigentes 4 (titular 55 a 64)                              1.5    2.023        16            cumple
+  beneficiario  hijos vigentes 5+ (titular 55 a 64)                             0.5   0.2528         2            cumple
+  beneficiario  hijos vigentes 0 (titular 65 y más)                              92    84.62       704            cumple
+  beneficiario  hijos vigentes 1 (titular 65 y más)                               7    13.34       111            NO cumple
+  beneficiario  hijos vigentes 2 (titular 65 y más)                               1    1.803        15            cumple
+  beneficiario  celda de hogar (pareja x hijos x ascendientes)                           105   105/176       0.6  n/a (muestra chica)
+  cita          primera vez                                                      16                               sin medidor
+  ingreso       vía urgencias                                                    55    96.12     2,999            NO cumple
+  egreso        mortalidad                                                        4    0.517        16            NO cumple
+  egreso        estancia promedio (días)                                        4.4     3.11         0            NO cumple
+  incapacidad   ramo EG                                                          88    77.84     1,412            NO cumple
+  incapacidad   ramo RT                                                           9    18.85       342            NO cumple
+  incapacidad   ramo MAT                                                          3    3.308        60            cumple
+  empleado      enfermería (plazas)                                              27    9.291       663            NO cumple
+  empleado      médicos (plazas)                                                 18    54.16     3,865            NO cumple
+  derechohabiente personas de 0 a 14 años                                          25    27.48     4,303            NO cumple
+  derechohabiente personas de 60 años y más                                        12    16.03     2,509            NO cumple
+  beneficiario  pareja vigente CONY                                              45    39.32     1,939            NO cumple
+  beneficiario  pareja vigente CONC                                              20    16.91       834            NO cumple
+  beneficiario  pareja vigente UCIV                                             1.5    1.115        55            cumple
+  beneficiario  sin pareja vigente                                             33.5    42.65     2,103            NO cumple
+  beneficiario  titular con hijos y sin pareja registrada                        23    22.33     1,101            cumple
+  beneficiario  monoparental de verdad (madre o padre solo)                      10                               sin medidor
+  beneficiario  ascendientes: ninguno (titular menor de 25)                      85     86.7       489            cumple
+  beneficiario  ascendientes: solo MADR (titular menor de 25)                     6    6.383        36            cumple
+  beneficiario  ascendientes: solo PADR (titular menor de 25)                     3    3.191        18            cumple
+  beneficiario  ascendientes: ambos (titular menor de 25)                         6    3.723        21            NO cumple
+  beneficiario  ascendientes: ninguno (titular 25 a 54)                          83    84.69     2,324            cumple
+  beneficiario  ascendientes: solo MADR (titular 25 a 54)                         8    7.289       200            cumple
+  beneficiario  ascendientes: solo PADR (titular 25 a 54)                       3.5    3.608        99            cumple
+  beneficiario  ascendientes: ambos (titular 25 a 54)                           5.5     4.41       121            NO cumple
+  beneficiario  ascendientes: ninguno (titular 55 a 64)                          90    90.77       718            cumple
+  beneficiario  ascendientes: solo MADR (titular 55 a 64)                         6     4.93        39            NO cumple
+  beneficiario  ascendientes: solo PADR (titular 55 a 64)                         2    2.149        17            cumple
+  beneficiario  ascendientes: ambos (titular 55 a 64)                             2    2.149        17            cumple
+  beneficiario  ascendientes: ninguno (titular 65 y más)                         98    99.04       824            cumple
+  beneficiario  ascendientes: solo MADR (titular 65 y más)                      1.5   0.9615         8            cumple
+  beneficiario  ascendientes: solo PADR (titular 65 y más)                      0.5        0         0            cumple
+  beneficiario  ascendientes: ambos (titular 65 y más)                            0        0         0            cumple
+  beneficiario  domicilio propio CONY                                             5     4.13        84      39.2  cumple
+  beneficiario  domicilio propio UCIV                                             5    1.754         1       3.9  NO cumple
+  beneficiario  domicilio propio HIJO                                             5    5.064       225      19.6  cumple
+  beneficiario  domicilio propio HEST                                            15    10.81       194      58.8  NO cumple
+  beneficiario  domicilio propio HINC                                             3    4.831        10       2.0  NO cumple
+  afiliacion    estudiantes 32 que son hijos de familias                         70    67.43     1,176            cumple
+  derechohabiente personas de 90 años y más (máximo)                              0.6    0.198        31            cumple
+  derechohabiente sin segundo apellido                                              1   0.6172       121            cumple
+  derechohabiente sin grupo sanguíneo registrado                                   20    20.33     3,985            cumple
+  receta        medicamentos por receta 1                                      34.5    32.56    11,554            cumple
+  receta        medicamentos por receta 2                                        25    28.41    10,080            NO cumple
+  receta        medicamentos por receta 3                                        16    16.99     6,029            cumple
+  receta        medicamentos por receta 4                                        10    10.07     3,575            cumple
+  receta        medicamentos por receta 5                                       6.5     6.29     2,232            cumple
+  receta        medicamentos por receta 6                                         4     3.59     1,274      58.8  cumple
+  receta        medicamentos por receta 7                                       2.5    1.491       529      39.2  NO cumple
+  receta        medicamentos por receta 8                                       1.5   0.5946       211      19.6  cumple
+  cita          no asistió                                                       12    12.07    11,107            cumple
+  cita          cancelada                                                         6    5.572     5,126            cumple
+  cita          programada al corte                                               4    3.819     3,513            cumple
+  cita          en atención al corte                                                 0.01957        18       3.9  cumple
+  cita          destino urgencias: alta a domicilio                           79.25    79.92    18,552            cumple
+  cita          destino urgencias: hospitalización                               14    12.92     2,999            cumple
+  cita          destino urgencias: traslado                                       4    5.023     1,166            NO cumple
+  cita          destino urgencias: alta voluntaria                                2    2.072       481            cumple
+  cita          destino urgencias: defunción                                   0.75  0.06031        14            cumple
+  receta        plazo de surtido por omisión (días naturales)                             15         0            cumple
+  receta        plazo de surtido en antibióticos                                                                  sin medidor
+  receta        plazo de surtido máximo (días)                                            30         0            cumple
+  receta        recetas que vencen con piezas sin surtir                          1    10.07     3,399            NO cumple
+
+  fuera de margen o bajo el piso: 30
+  C1: UMF sin domicilios en su zona = 1 (debe ser 0); en la UMF de su zona: 23.7 % de 12,073 (≥ 95 %)
+
+# Otras medidas
+  año de alta más repetido (2026)                                      7.0%   meta sin topes: ≤ 8 %             cumple
+  colonia más repetida (Centro)                                        9.8%   meta ≤ 5 %                        NO cumple
+  triage con Glasgow 15 (de los que tienen Glasgow)                   71.2%   meta el valor más común           cumple
+  triage sin Glasgow                                                   4.3%   meta ≈ 5 % (piso 300 en el millón) cumple
+  renglones surtidos en partes o a medias (surtido.csv)                2.7%   meta 5 a 10 %                     NO cumple
+  citas del 20 % de pacientes que más consulta                        72.5%   meta la mayoría (≥ 50 %)          cumple
+  pacientes sin ninguna cita                                          40.5%   meta informativo                  n/d
+  citas por paciente (máximo)                                            74   meta ≥ 20 en los frecuentadores   cumple

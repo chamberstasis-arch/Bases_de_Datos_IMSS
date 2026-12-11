@@ -1,0 +1,106 @@
+tabla,variable,valor,cuota_pct,piso_millon,fuente
+afiliacion,"modalidad 10 (ordinaria, PTI y hogar sin distinguir)",10,61.3029,,"Tabla del usuario: 58.1559 + 2.8130 + 0.3340; sin distinguir dentro de la 10 (G3, 11 dic)"
+afiliacion,pensionados (PE) entre los asegurados vigentes,PE,13.1,,margen actual del generador; no cuenta en los porcentajes de modalidades
+afiliacion,modalidad 32,32,30,,Tabla del usuario; bajada a 30 % el 11 dic (D10)
+afiliacion,modalidad 13,13,3.3311,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 38,38,1.4933,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 40,40,1.4767,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 36,36,0.8901,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 33,33,0.7938,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 14,14,0.1293,30,Tabla del usuario (14 y 30 partidas a la mitad); reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 30,30,0.1291,30,Tabla del usuario (14 y 30 partidas a la mitad); reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 42,42,0.2009,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 43,43,0.1263,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 44,44,0.0688,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 35,35,0.0374,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+afiliacion,modalidad 17,17,0.0201,30,Tabla del usuario; reparto proporcional tras D2 y D10 (×1.31403 y ×1.4160)
+beneficiario,unión libre (CONC) entre parejas,CONC,30,,Censo 2020 citado en Grupo Animal (no verificado en INEGI)
+beneficiario,pareja del mismo sexo,,2,2000,criterio
+beneficiario,hijos vigentes 0 (titular 25 a 54),0,18,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 1 (titular 25 a 54),1,25,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 2 (titular 25 a 54),2,27,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 3 (titular 25 a 54),3,15,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 4 (titular 25 a 54),4,7,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 5 (titular 25 a 54),5,4,2000,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 6 (titular 25 a 54),6,2,1000,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 7 (titular 25 a 54),7,1,600,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 8 (titular 25 a 54),8,0.5,400,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 9 (titular 25 a 54),9,0.3,250,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 10 (titular 25 a 54),10,0.2,150,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 0 (titular menor de 25),0,70,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 1 (titular menor de 25),1,22,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 2 (titular menor de 25),2,7,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 3 (titular menor de 25),3,1,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 0 (titular 55 a 64),0,60,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 1 (titular 55 a 64),1,25,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 2 (titular 55 a 64),2,10,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 3 (titular 55 a 64),3,3,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 4 (titular 55 a 64),4,1.5,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 5+ (titular 55 a 64),5+,0.5,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 0 (titular 65 y más),0,92,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 1 (titular 65 y más),1,7,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,hijos vigentes 2 (titular 65 y más),2,1,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,celda de hogar (pareja x hijos x ascendientes),,,30,176 celdas; todas deben existir
+cita,primera vez,,16,,IMSS consultas 2024 (primer nivel)
+ingreso,vía urgencias,urgencias,55,,Referencia de indicadores hospitalarios 50 % (Salud Edomex); fuera de este parche (plan_por_etapas §0)
+egreso,mortalidad,defuncion,4,,Referencia menor a 6 por 100 egresos (Salud Edomex); fuera de este parche (plan_por_etapas §0)
+egreso,estancia promedio (días),,4.4,,Salud Pública de México (egresos 2003); fuera de este parche (plan_por_etapas §0)
+incapacidad,ramo EG,EG,88,,Unidad IMSS 2012 (90.6 %) y criterio; fuera de este parche (plan_por_etapas §0)
+incapacidad,ramo RT,RT,9,,Unidad IMSS 2012 (7.5 %) y criterio; fuera de este parche (plan_por_etapas §0)
+incapacidad,ramo MAT,MAT,3,,Unidad IMSS 2012 (1.9 %) y criterio; fuera de este parche (plan_por_etapas §0)
+empleado,enfermería (plazas),enfermeria,27,,ConsultorSalud: Informe de Servicios Personales 2025 (139106 de 509703); fuera de este parche (plan_por_etapas §0)
+empleado,médicos (plazas),medico,18,,ConsultorSalud: Informe de Servicios Personales 2025 (92410 de 509703); fuera de este parche (plan_por_etapas §0)
+derechohabiente,personas de 0 a 14 años,0-14,25,,Censo 2020 (INEGI); ajustar a derechohabientes
+derechohabiente,personas de 60 años y más,60+,12,,Censo 2020 (INEGI); los derechohabientes tienen más por los pensionados
+beneficiario,pareja vigente CONY,CONY,45,,criterio (asegurados que admiten beneficiarios)
+beneficiario,pareja vigente CONC,CONC,20,,criterio; Censo 2020: 30.5 % de las parejas en unión libre
+beneficiario,pareja vigente UCIV,UCIV,1.5,,criterio
+beneficiario,sin pareja vigente,-,33.5,,criterio; incluye parejas que ambos cotizan (B15)
+beneficiario,titular con hijos y sin pareja registrada,,23,,"criterio (plan_por_etapas §14.1, P1)"
+beneficiario,monoparental de verdad (madre o padre solo),,10,,criterio; piso para madre y para padre
+beneficiario,ascendientes: ninguno (titular menor de 25),-,85,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo MADR (titular menor de 25),MADR,6,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo PADR (titular menor de 25),PADR,3,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ambos (titular menor de 25),ambos,6,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ninguno (titular 25 a 54),-,83,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo MADR (titular 25 a 54),MADR,8,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo PADR (titular 25 a 54),PADR,3.5,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ambos (titular 25 a 54),ambos,5.5,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ninguno (titular 55 a 64),-,90,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo MADR (titular 55 a 64),MADR,6,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo PADR (titular 55 a 64),PADR,2,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ambos (titular 55 a 64),ambos,2,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ninguno (titular 65 y más),-,98,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo MADR (titular 65 y más),MADR,1.5,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: solo PADR (titular 65 y más),PADR,0.5,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,ascendientes: ambos (titular 65 y más),ambos,0,,"criterio por edad del titular (D13, 11 dic)"
+beneficiario,domicilio propio CONY,CONY,5,2000,"D5 (usuario, 10 dic)"
+beneficiario,domicilio propio UCIV,UCIV,5,200,"D5 (usuario, 10 dic)"
+beneficiario,domicilio propio HIJO,HIJO,5,1000,"D5 (usuario, 10 dic)"
+beneficiario,domicilio propio HEST,HEST,15,3000,"D5 (usuario, 10 dic)"
+beneficiario,domicilio propio HINC,HINC,3,100,"D5 (usuario, 10 dic)"
+afiliacion,estudiantes 32 que son hijos de familias,HEST+32,70,,"D10 (usuario, 11 dic)"
+derechohabiente,personas de 90 años y más (máximo),90+,0.6,,criterio; hoy 1.7 %
+derechohabiente,sin segundo apellido,,1,,criterio (H3)
+derechohabiente,sin grupo sanguíneo registrado,,20,,criterio (H3)
+receta,medicamentos por receta 1,1,34.5,,criterio (plan de aleatorización §4.9)
+receta,medicamentos por receta 2,2,25,,
+receta,medicamentos por receta 3,3,16,,
+receta,medicamentos por receta 4,4,10,,
+receta,medicamentos por receta 5,5,6.5,,
+receta,medicamentos por receta 6,6,4,3000,
+receta,medicamentos por receta 7,7,2.5,2000,
+receta,medicamentos por receta 8,8,1.5,1000,
+cita,no asistió,no_asistio,12,,criterio (plan de aleatorización §4.5)
+cita,cancelada,cancelada,6,,criterio
+cita,programada al corte,programada,4,,
+cita,en atención al corte,en_atencion,,200,criterio: las del día de corte
+cita,destino urgencias: alta a domicilio,alta_domicilio,79.25,,
+cita,destino urgencias: hospitalización,hospitalizacion,14,,
+cita,destino urgencias: traslado,traslado,4,,
+cita,destino urgencias: alta voluntaria,alta_voluntaria,2,,
+cita,destino urgencias: defunción,defuncion,0.75,,
+receta,plazo de surtido por omisión (días naturales),15,,,"IMSS: la receta-vale tiene 15 días naturales (imss.gob.mx/vales); criterio (D12, M8)"
+receta,plazo de surtido en antibióticos,duración del tratamiento,,,"práctica de farmacias (fuente comercial, sin confirmar en el IMSS)"
+receta,plazo de surtido máximo (días),30,,,criterio
+receta,recetas que vencen con piezas sin surtir,,1,,criterio; por desabasto (C6)

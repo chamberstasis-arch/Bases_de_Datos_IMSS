@@ -1,0 +1,185 @@
+# Por columna
+
+== adscripcion (24,888 filas)
+  turno                        distintos=      2  top= 59.5% [matutino]  H=0.97 <<
+  fecha_inicio                 distintos= 10,903  top=  9.5% [1980-01-01]  H=0.91
+  fecha_fin                    distintos=  3,737  top= 76.5% []  H=0.30 <<
+
+== afiliacion (37,477 filas)
+  modalidad_clave              distintos=     15  top= 91.9% [10]  H=0.15 <<
+  puesto_trabajo               distintos=    131  top=  4.0% [Empacador]  H=0.91
+  fecha_alta                   distintos= 13,782  top=  2.9% [1980-01-01]  H=0.96
+  fecha_fin_vigencia           distintos=      2  top= 98.0% []  H=0.14 <<
+  fecha_baja                   distintos= 12,338  top= 28.3% []  H=0.77
+
+== asigna (2,682 filas)
+  fecha_hora_inicio            distintos=  2,543  top=  0.1% [2026-05-07 14:45:00]  H=1.00
+  fecha_hora_fin               distintos=  2,521  top=  0.8% []  H=1.00
+  motivo_cambio                distintos=      8  top= 93.3% []  H=0.18 <<
+
+== beneficiario (11,938 filas)
+  parentesco                   distintos=      8  top= 38.7% [HIJO]  H=0.71
+  fecha_alta                   distintos=  7,595  top=  6.8% [1980-01-01]  H=0.95
+  fecha_baja                   distintos=  6,635  top= 29.1% []  H=0.77
+
+== cama (406 filas)
+  numero                       distintos=      7  top= 49.8% [C-001]  H=0.58 <<
+  censable                     distintos=      2  top= 84.2% [True]  H=0.63 <<
+  estatus                      distintos=      3  top= 94.6% [disponible]  H=0.23 <<
+
+== cita (100,476 filas)
+  empleado_matricula           distintos=  4,759  top=  8.7% []  H=0.88
+  fecha_hora                   distintos= 23,350  top=  0.0% [2026-04-27 11:00:00]  H=0.97
+  motivo                       distintos=  1,117  top=  5.8% [Realización de estudios de laboratorio]  H=0.91
+  estatus                      distintos=      5  top= 89.7% [atendida]  H=0.28 <<
+  fecha_hora_egreso_urgencias  distintos= 14,053  top= 75.2% []  H=0.30 <<
+  destino_urgencias            distintos=      6  top= 75.2% []  H=0.40 <<
+
+== consultorio (24,121 filas)
+  numero                       distintos=     56  top=  6.1% [1]  H=0.85
+
+== derechohabiente (22,845 filas)
+  agregado_medico              distintos=  1,091  top=  0.6% [1F2001OR]  H=0.91
+  tipo_registro                distintos=      2  top= 52.3% [beneficiario]  H=1.00 <<
+  nombres                      distintos=    961  top=  0.8% [José]  H=0.96
+  primer_apellido              distintos=    435  top=  3.6% [Hernández]  H=0.88
+  segundo_apellido             distintos=    435  top=  3.4% [Hernández]  H=0.88
+  sexo                         distintos=      2  top= 50.1% [M]  H=1.00 <<
+  fecha_nacimiento             distintos= 14,328  top=  0.0% [2001-03-19]  H=0.99
+  lugar_nacimiento             distintos=     32  top=  8.1% [Veracruz de Ignacio de la Llave]  H=0.97
+  fecha_alta                   distintos= 10,723  top= 10.4% [1980-01-01]  H=0.91
+  fecha_defuncion              distintos=    646  top= 96.7% []  H=0.05 <<
+  tipo_sangre                  distintos=      8  top= 58.8% [O+]  H=0.57 <<
+  calle                        distintos=  4,248  top=  1.1% [Calle Hidalgo]  H=0.93
+  colonia                      distintos=  4,095  top= 10.1% [Centro]  H=0.90
+  ciudad                       distintos=  1,882  top=  2.0% [Guadalajara]  H=0.88
+  municipio                    distintos=    644  top=  2.0% [Guadalajara]  H=0.93
+  estado                       distintos=     32  top=  9.7% [Veracruz de Ignacio de la Llave]  H=0.94
+
+== detalle_receta (83,698 filas)
+  receta_folio                 distintos= 48,087  top=  0.0% [FIC-R00000072]  H=0.99
+  dosis                        distintos=     63  top= 46.7% [1 tableta]  H=0.52 <<
+  frecuencia                   distintos=     13  top= 30.9% [cada 24 horas]  H=0.68
+  duracion_dias                distintos=     10  top= 48.2% [30]  H=0.71
+  cantidad                     distintos=      3  top= 45.4% [1]  H=0.85
+  cantidad_surtida             distintos=      4  top= 40.1% [1]  H=0.89
+
+== detalle_solicitud (24,583 filas)
+  solicitud_estudio_folio      distintos= 15,822  top=  0.0% [FIC-S00000014]  H=0.99
+  empleado_realiza_matricula   distintos=  1,720  top=  5.9% []  H=0.86
+  empleado_libera_matricula    distintos=  1,706  top=  6.3% []  H=0.86
+  metodo                       distintos=     58  top= 11.9% [Citometría de flujo e impedancia (anal]  H=0.85
+  fecha_hora_realizacion       distintos= 20,698  top=  5.9% []  H=0.96
+  fecha_hora_liberacion        distintos= 22,124  top=  6.3% []  H=0.96
+  fecha_hora_entrega           distintos= 14,467  top=  6.3% []  H=0.95
+  interpretacion               distintos=     59  top= 66.5% []  H=0.44 <<
+  archivo                      distintos=  8,234  top= 66.5% []  H=0.41 <<
+
+== egreso (2,481 filas)
+  fecha_hora_egreso            distintos=  2,360  top=  0.1% [2026-10-11 22:30:00]  H=1.00
+  tipo_egreso                  distintos=      6  top= 52.8% [mejoria]  H=0.60 <<
+  diagnostico_egreso           distintos=    673  top=  1.7% [E66.0 Obesidad grado I debida a exceso]  H=0.96
+  condicion_clinica            distintos=      5  top= 49.5% [estable]  H=0.58 <<
+  indicaciones                 distintos=    852  top=  3.1% [Acudir a su UMF en 7 días]  H=0.86
+  persona_recibe               distintos=      3  top= 57.6% [Familiar responsable (ficticio)]  H=0.67 <<
+
+== empleado (84,265 filas)
+  nombres                      distintos=    961  top=  1.1% [José]  H=0.94
+  primer_apellido              distintos=    435  top=  3.7% [Hernández]  H=0.88
+  segundo_apellido             distintos=    435  top=  3.8% [Hernández]  H=0.88
+  puesto                       distintos=      9  top= 57.5% [medico]  H=0.67 <<
+  tipo_contrato                distintos=      4  top= 78.0% [base]  H=0.55 <<
+  turno                        distintos=      3  top= 88.2% [matutino]  H=0.34 <<
+  cedula_profesional           distintos= 63,119  top= 25.1% []  H=0.80
+  cedula_especialidad          distintos= 25,873  top= 69.3% []  H=0.37 <<
+
+== expediente (22,845 filas)
+  fecha_apertura               distintos=  9,700  top=  0.1% [2025-12-11]  H=0.97
+
+== incapacidad (3,572 filas)
+  ramo_seguro                  distintos=      3  top= 79.9% [EG]  H=0.53 <<
+  tipo                         distintos=      3  top= 75.0% [INI]  H=0.62 <<
+  fecha_expedicion             distintos=    333  top=  0.7% [2026-07-30]  H=0.98
+  fecha_inicio                 distintos=    333  top=  0.7% [2026-07-30]  H=0.98
+  dias_autorizados             distintos=     44  top= 20.5% [3]  H=0.70
+
+== ingreso (2,502 filas)
+  fecha_hora_ingreso           distintos=  2,374  top=  0.2% [2026-05-07 14:45:00]  H=1.00
+  via_procedencia              distintos=      4  top= 95.0% [urgencias]  H=0.18 <<
+  diagnostico_ingreso          distintos=    673  top=  1.7% [E66.0 Obesidad grado I debida a exceso]  H=0.96
+
+== medico_trata (4,950 filas)
+  empleado_matricula           distintos=    597  top=  0.9% [F0014879]  H=0.95
+  rol                          distintos=      3  top= 50.5% [tratante]  H=0.94 <<
+  fecha_hora_inicio            distintos=  2,374  top=  0.1% [2026-05-07 14:45:00]  H=0.99
+  fecha_hora_fin               distintos=  2,361  top=  0.9% []  H=0.98
+
+== nota_medica (114,232 filas)
+  empleado_matricula           distintos=  4,694  top=  2.0% [F0035419]  H=0.87
+  tipo                         distintos=     13  top= 30.0% [evolucion]  H=0.73
+  fecha_hora                   distintos= 42,024  top=  0.0% [2026-07-29 12:40:00]  H=0.97
+  sintomas                     distintos= 63,671  top=  2.8% [Control subsecuente; refiere apego par]  H=0.86
+  diagnostico                  distintos=    996  top=  2.3% [E66.0 Obesidad grado I debida a exceso]  H=0.94
+  pronostico                   distintos=     10  top= 26.2% [Bueno]  H=0.84
+  recomendaciones              distintos=  7,855  top=  2.5% [Reposo relativo.]  H=0.79
+
+== receta (48,087 filas)
+  fecha_expedicion             distintos= 39,621  top=  0.0% [2026-07-17 12:07:00]  H=0.99
+  fecha_surtido                distintos= 39,012  top= 15.1% []  H=0.89
+
+== resultado (109,395 filas)
+  valor_numerico               distintos=  5,680  top= 16.5% []  H=0.82
+  valor_texto                  distintos=     16  top= 83.5% []  H=0.25 <<
+
+== signos_vitales (83,524 filas)
+  fecha_hora                   distintos= 25,289  top=  0.0% [2026-10-22 10:40:00]  H=0.97
+  peso                         distintos= 11,548  top=  0.0% [64.09]  H=0.96
+  talla                        distintos=    137  top=  4.2% [1.64]  H=0.80
+  presion_sistolica            distintos=    188  top=  2.4% [106]  H=0.80
+  presion_diastolica           distintos=    172  top=  3.1% [64]  H=0.79
+  temperatura                  distintos=     79  top=  6.6% [37.1]  H=0.70
+  frecuencia_cardiaca          distintos=    179  top=  2.6% [94]  H=0.78
+  frecuencia_respiratoria      distintos=     51  top= 10.7% [20]  H=0.66
+  glucosa                      distintos=    515  top=  1.6% [120]  H=0.77
+  saturacion_oxigeno           distintos=     26  top= 14.8% [97]  H=0.66
+
+== solicitud_estudio (15,822 filas)
+  fecha_orden                  distintos=    335  top=  0.4% [2026-10-23]  H=1.00
+  diagnostico_presuntivo       distintos=    974  top=  2.6% [E66.0 Obesidad grado I debida a exceso]  H=0.93
+  fecha_hora_admision          distintos= 13,791  top=  5.8% []  H=0.96
+  fecha_hora_cancelacion       distintos=    632  top= 95.9% []  H=0.07 <<
+
+== triage (26,790 filas)
+  fecha_hora_inicio            distintos= 14,289  top=  0.1% [2026-05-03 12:20:00]  H=0.97
+  fecha_hora_fin               distintos= 23,396  top=  0.0% [2026-08-15 13:56:00]  H=0.99
+  color                        distintos=      5  top= 36.7% [amarillo]  H=0.84
+  apertura_ocular              distintos=      4  top= 78.4% [4]  H=0.52 <<
+  respuesta_verbal             distintos=      5  top= 78.6% [5]  H=0.46 <<
+  respuesta_motora             distintos=      6  top= 78.2% [6]  H=0.43 <<
+
+# Combinaciones
+  renglón de receta (medicamento, dosis, frecuencia, días): 785 combinaciones
+  medicamentos por receta: 1 46.7%, 2 34.7%, 3 16.3%, 4 2.3%
+  cantidad: 1 45.4%, 2 45.3%, 3 9.2%
+  duración (días): 30 48.2%, 5 12.5%, 1 10.4%, 3 9.6%, 7 8.9%, 14 4.0%, 2 3.5%, 10 2.7% … (10 distintos)
+  estudios por solicitud: 1 57.4%, 2 29.8%, 3 12.8%
+  citas por paciente: 3 12.0%, 4 11.0%, 2 10.9%, 5 10.0%, 6 8.9%, 1 8.3%, 7 7.4%, 8 6.4%, 9 4.7%, 10 4.4%, 11 3.5%, 12 2.7% … (33 distintos)
+  estatus de cita: atendida 89.7%, no_asistio 4.4%, cancelada 3.2%, programada 2.7%, en_atencion 0.0%
+  incapacidad (ramo, tipo, días): ('EG', 'INI', '3') 16.2%, ('EG', 'INI', '7') 8.4%, ('EG', 'INI', '5') 7.9%, ('EG', 'INI', '2') 7.7%, ('EG', 'INI', '14') 7.7%, ('EG', 'INI', '28') 7.5%, ('EG', 'INI', '1') 7.3%, ('EG', 'SUB', '7') 4.5% … (115 distintos)
+  incapacidad: inicio = expedición: True 100.0%
+  triage (color, Glasgow): ('verde', '4', '5', '6') 35.0%, ('azul', '4', '5', '6') 15.9%, ('amarillo', '4', '5', '6') 12.4%, ('amarillo', '4', '5', '5') 4.1%, ('amarillo', '3', '5', '6') 4.1%, ('amarillo', '4', '4', '6') 4.0%, ('amarillo', '4', '4', '5') 2.8%, ('amarillo', '3', '5', '5') 2.8% … (121 distintos)
+  vía de ingreso: urgencias 95.0%, consulta_externa 2.3%, programado 2.1%, traslado 0.6%
+  estancia (días): 1 29.3%, 2 26.7%, 3 19.0%, 5 14.3%, 8 7.1%, 12 3.3%, 4 0.1%, 9 0.1%, 7 0.0%, 11 0.0%
+  tipo de egreso: mejoria 52.8%, curacion 35.9%, alta_voluntaria 4.8%, traslado 4.6%, fuga 1.3%, defuncion 0.6%
+  puesto de empleado: medico 57.5%, asistente_medica 9.8%, tecnico_radiologo 8.1%, enfermeria 7.8%, administrativo 6.0%, farmaceutico 5.2%, quimico 4.1%, laboratorista 1.3% … (9 distintos)
+  turno de empleado: matutino 88.2%, vespertino 11.6%, nocturno 0.3%
+  modalidad (afiliaciones vigentes): 10 72.0%, PE 13.1%, 32 7.0%, 38 3.4%, 33 3.1%, 13 0.3%, 40 0.2%, 17 0.2%, 30 0.1%, 14 0.1%, 35 0.1%, 42 0.1%, 44 0.1%, 36 0.1%, 43 0.1%
+  pirámide por decenio (personas): 20–29 18.7%, 30–39 15.6%, 40–49 13.9%, 50–59 13.2%, 10–19 10.8%, 60–69 9.6%, 0–9 8.2%, 80–89 4.3%, 70–79 4.1%, 90+ 1.7%
+  año de alta (topes): 1980 11.0%, 2025 3.3%, 1985 3.1%, 2023 2.9%, 2022 2.7% … (47 distintos)
+  colonia: Centro 10.1%, Zona Centro 0.6%, Emiliano Zapata 0.5%, Francisco Villa 0.3% … (4095 distintos)
+  diagnóstico (CIE-10, 3 caracteres): E66 3.6%, I10 2.8%, E11 2.8%, E78 2.5%, S82 2.3%, J45 1.8%, S52 1.7%, S42 1.4%, N18 1.4%, Z00 1.2% … (541 distintos)
+  infecciones respiratorias agudas J00–J06: 4.0%
+
+# Hogares (beneficiarios vigentes al corte)
+  hijos vigentes por asegurado: 0 78.1%, 1 15.4%, 2 5.3%, 3 1.1%, 4 0.1%
+  celdas (pareja × hijos 0–10 × ascendientes) con al menos un titular: 43 de 176

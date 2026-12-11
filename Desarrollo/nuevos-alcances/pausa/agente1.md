@@ -1,0 +1,7 @@
+# Agente 1 (modelo y merges), pausa 2 del 11 de diciembre
+
+1. Último commit de main: `5c21a8b` (sql/35: la tuberculosis puede llevar el tratamiento de base de un crónico; antes, el merge de paquete-recetas ef3cd88 y paquete-poblacion 3ee55ff). Nada sin terminar mío; solo `Desarrollo/README.md` y esta nota quedan sin commit, y no son míos salvo la nota.
+2. Hacía: generar, cargar en `imss_mediana` y medir la mediana (20,000) con todo lo juntado; la cancelé (carga y medición): se repite. Ya corregí en main las dos causas de rechazo de la mediana anterior: cita programada sin derecho a esa fecha y estudio sin resultado de grupo/Rh en quien no tiene sangre registrada.
+3. Falta: mediana completa cargada sin rechazos, `resultados_despues.txt` con `medir_resultados.py`, merge de `ronda2-poblacion` (agente 3) y `ronda2-incapacidad` (agente 2), y regenerar la básica (5,000, un proceso) y commit.
+4. Primer paso al volver: `bash /tmp/claude-1000/s/595793178518/scratchpad/med.sh` (genera 20,000, carga en imss_mediana, mide; tarda unos 7 min; si el scratchpad no existe, repetir esos pasos a mano con `PGHOST=127.0.0.1 PGPORT=54330`); el servidor temporal está en el puerto 54330.
+5. Después de los merges de ronda 2, volver a correr la chica con `python3 probar_chica.py --sin-diagrama --completo` antes de la mediana, y avisar a la coordinadora en 3 líneas (commit, si cargó completa, filas «NO cumple»).

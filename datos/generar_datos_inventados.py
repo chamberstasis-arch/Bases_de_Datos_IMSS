@@ -1746,6 +1746,8 @@ def generar_estado(k):
 
     pendientes_x = []
     for caso in G.casos_estado.get(estado, ()):
+        if caso == 'X12':
+            continue                                            # lo toma la hospitalización
         if caso[0] == 'X':
             pendientes_x.append(caso)                           # después de las primeras familias: las pruebas de sql/31 toman al primer titular
         else:
@@ -2088,22 +2090,29 @@ def generar_estado(k):
             return any(x is not propio and x[0] <= fin and ini <= x[1] for x in episodios[p])
 
         previo = max((x for x in episodios[p] if x[1] < d), key=lambda x: x[1], default=None)
-        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.4
+        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.25
         if not recaida and R.random() > P_INCAPACIDAD:
             return
         obligatoria = any(a[3] in G.obligatorias for a in vigentes(p, d))
         if recaida:
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
-        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.15:
+        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.11:
             tipo, ramo = 'INI', 'MAT'
-        elif obligatoria and R.random() < 0.14:
+        elif obligatoria and R.random() < 0.085:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
         else:
             tipo, ramo = 'INI', 'EG'
         if ramo == 'EG' and G.re_sin_incapacidad.match(c['dx']):
             return
-        dias = R.choice([42, 84]) if ramo == 'MAT' else R.randrange(7, 46) if ramo == 'RT' else R.choice([1, 2, 3, 3, 5, 7, 14, 28])
-        if choca(d, dias) or (personas[p]['muerte'] and d + timedelta(days=dias) >= personas[p]['muerte']):
+        # días con cola larga: lognormal (EG: mediana 4; RT: mediana 14); maternidad: 84 días, 42 antes y 42 después del parto
+        dias = (42 if ramo == 'MAT' else min(120, max(7, round(R.lognormvariate(2.6, 0.7)))) if ramo == 'RT'
+                else min(90, max(1, round(R.lognormvariate(1.4, 0.9)))))
+        # inicio el mismo día casi siempre; a veces posterior (hasta 3 días) o retroactivo (hasta 3 días)
+        desfase = R.choices([0, -1, -2, -3, 1, 2, 3], [90, 3, 2, 1, 2, 1, 1])[0]
+        if desfase and not vigentes(p, d + timedelta(days=desfase)):
+            desfase = 0
+        ini = d + timedelta(days=desfase)
+        if choca(ini, dias) or (personas[p]['muerte'] and d + timedelta(days=dias) >= personas[p]['muerte']):
             return
         e = edad(personas[p]['nac'], d)
         if ramo == 'RT':                                        # el diagnóstico es la lesión del accidente
@@ -2112,15 +2121,17 @@ def generar_estado(k):
             c['plan'] = 'trabajo'
         elif ramo == 'MAT' and G.dx_prenatal:
             c.update(con_sintomas(R.choice(G.dx_prenatal), personas[p], d, 'consulta', 'prenatal'))
-        c['incap'] = (tipo, ramo, d, dias)
+        c['incap'] = (tipo, ramo, ini, dias)
         inicial = previo[3] if recaida else c                   # la recaída continúa la serie de su riesgo de trabajo
         if recaida:
             c['inicial'] = inicial
-        episodio = [d, d + timedelta(days=dias - 1), ramo, inicial]
+        episodio = [ini, ini + timedelta(days=dias - 1), ramo, inicial]
         episodios[p].append(episodio)
-        while ramo != 'MAT' and R.random() < 0.3:               # subsecuente: seguimiento al día siguiente del fin
+        seguir = ramo == 'MAT'                                  # maternidad: la segunda mitad (42 días) es la subsecuente
+        while seguir or (ramo != 'MAT' and R.random() < 0.3):
+            seguir = False               # subsecuente: seguimiento al día siguiente del fin
             dia = episodio[1] + timedelta(days=1)
-            dias = R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14])
+            dias = 42 if ramo == 'MAT' else R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14, 14, 21, 30])
             lo, hi = G.edad_dx[c['dx']]
             if (dia >= HOY or not es_habil(dia) or (p, dia) in dia_consulta or not cubierto(p, dia) or not vigentes(p, dia)
                     or choca(dia, dias, episodio)
@@ -2158,8 +2169,8 @@ def generar_estado(k):
         tope = HOY - timedelta(days=1)
         if d_muerte:
             tope = min(tope, d_muerte - timedelta(days=1))
-            if R.random() < 0.4 and d_muerte - timedelta(days=15) >= INICIO and cubierto(p, d_muerte - timedelta(days=14)):
-                terminal[p] = R.choice(['urgencia', 'hospital'])
+            if R.random() < 0.95 and d_muerte - timedelta(days=15) >= INICIO and cubierto(p, d_muerte - timedelta(days=14)):
+                terminal[p] = R.choice(['urgencia', 'hospital', 'hospital', 'hospital'])
                 tope = d_muerte - timedelta(days=15)            # nada más en sus últimas dos semanas
         # perfil oculto: decide cuántas citas tiene (binomial negativa: gamma-Poisson); el 20 % que más consulta genera la mayoría
         ncr = len(info['cronicos'])
@@ -2488,7 +2499,7 @@ def generar_estado(k):
     hospitales_con_cama = set(hospitales) | set(altas)
     for c in citas:
         if (c['tipo'] == 'especialidad' and c['estado'] == 'atendida' and c['u'] in hospitales_con_cama
-                and not G.re_ambulatorio.match(c['dx']) and R.random() < 0.025):
+                and not G.re_ambulatorio.match(c['dx']) and R.random() < 0.70):
             hosp_candidatas.append((c, c['fh'] + timedelta(hours=3)))
 
     # ------------------------------------------------------------------ hospitalización
@@ -2525,8 +2536,10 @@ def generar_estado(k):
         f = fin or datetime.max
         return all(f <= a or ini >= (b or datetime.max) for a, b in intervalos)
 
+    x12_pendiente = 'X12' in G.casos_estado.get(estado, ())
     for c, ingreso in sorted(hosp_candidatas, key=lambda x: (x[1], x[0]['id'])):
         u, p = c['u'], c['p']
+        x12 = False
         e = edad(personas[p]['nac'], ingreso.date())
         ops = [a for a in AREAS_HOSPITAL if a in areas[u] and permitida(a, personas[p]['sexo'], e)]
         if e < 16 and 14 in ops:
@@ -2534,7 +2547,12 @@ def generar_estado(k):
         if c['id'] in forzadas:                                 # termina en defunción
             fin = datetime.combine(personas[p]['muerte'], datetime.min.time()) + timedelta(hours=R.randrange(1, 23))
         else:
-            fin = ingreso + timedelta(days=R.choices([1, 2, 3, 5, 8, 12], [28, 25, 20, 15, 8, 4])[0], hours=R.randrange(8))
+            # estancia lognormal por diagnóstico: promedio de 4 a 5 días y cola de más de 60 (sepsis, EVC y neumonía, más largas)
+            largo = 1.8 if re.match(r'A4[01]|I6[0-4]|J1[2-8]|K65|N17', c['dx']) else 1.0
+            dias_e = min(90.0, max(0.5, R.lognormvariate(1.0, 0.95) * largo))
+            if x12_pendiente and c['tipo'] == 'urgencia':
+                dias_e, x12 = R.uniform(18, 30), True               # X12: estancia larga, 3 o más camas y los 3 roles de médico
+            fin = ingreso + timedelta(days=dias_e)
             if fin >= AHORA:
                 fin = None
             muere = personas[p]['muerte']
@@ -2552,29 +2570,39 @@ def generar_estado(k):
         if c['tipo'] == 'urgencia':
             via = 'urgencias'
         else:                                                   # traslado: llega referido de otra unidad
-            via = R.choices(['programado', 'consulta_externa', 'traslado'], [45, 40, 15])[0]
+            via = R.choices(['programado', 'consulta_externa', 'traslado'], [60, 29, 11])[0]
         filas['ingreso'].append((iid, c['id'], ingreso, via, c['dx']))
         au = areas[u][area_h]
-        if fin and fin - ingreso > timedelta(days=3) and R.random() < 0.2:      # cambio de cama
-            medio = (ingreso + (fin - ingreso) / 2).replace(second=0, microsecond=0)
-            c1 = ocupar(au, ingreso, medio)
-            asignar(iid, c1, ingreso, medio, R.choice(P.MOTIVOS_CAMBIO_CAMA))
-            asignar(iid, ocupar(au, medio, fin, excluir=c1), medio, fin)
+        n_camas = 1 + min(5, int((fin - ingreso).days // 4)) if fin and R.random() < 0.8 else 1   # cambios de cama según la estancia
+        if x12:
+            n_camas = max(n_camas, 3)
+        if fin and n_camas > 1:
+            cortes = [ingreso] + [(ingreso + (fin - ingreso) * k3 / n_camas).replace(second=0, microsecond=0)
+                                  for k3 in range(1, n_camas)] + [fin]
+            previa = None
+            for k3 in range(n_camas):
+                cama = ocupar(au, cortes[k3], cortes[k3 + 1], excluir=previa)
+                asignar(iid, cama, cortes[k3], cortes[k3 + 1], R.choice(P.MOTIVOS_CAMBIO_CAMA) if k3 < n_camas - 1 else None)
+                previa = cama
         else:
             asignar(iid, ocupar(au, ingreso, fin), ingreso, fin)
-        equipo = R.sample(G.plazas_medico[u], min(len(G.plazas_medico[u]), R.randrange(1, 4)))
+        equipo = R.sample(G.plazas_medico[u], min(len(G.plazas_medico[u]), 3 if x12 else R.randrange(1, 4)))
         for k3, pl in enumerate(equipo):
-            filas['medico_trata'].append((len(filas['medico_trata']) + 1, iid, quien(pl, ingreso.date()),
-                                          'tratante' if k3 == 0 else R.choice(['residente', 'interconsultante']), ingreso, fin))
+            rol = ['tratante', 'residente', 'interconsultante'][k3] if x12 else (
+                'tratante' if k3 == 0 else R.choice(['residente', 'interconsultante']))
+            filas['medico_trata'].append((len(filas['medico_trata']) + 1, iid, quien(pl, ingreso.date()), rol, ingreso, fin))
+        if x12:
+            x12_pendiente = False
         if fin:
             if c['id'] in forzadas:
                 tipo, condicion, indicaciones, recibe = 'defuncion', None, None, 'Familiar responsable (ficticio)'
             elif R.random() < 0.015:
                 tipo, condicion, indicaciones, recibe = 'fuga', R.choice(['estable', 'delicado']), None, None
             else:
-                tipo = R.choices(['curacion', 'mejoria', 'alta_voluntaria', 'traslado'], [35, 55, 5, 5])[0]
+                tipo = R.choices(['curacion', 'mejoria', 'alta_voluntaria', 'traslado'], [35, 52, 8, 5])[0]
                 condicion = (R.choice(['delicado', 'grave']) if tipo == 'traslado'
-                             else 'estable' if tipo == 'alta_voluntaria' else R.choice(['mejorado', 'estable']))
+                             else R.choices(['estable', 'delicado', 'grave'], [60, 28, 12])[0] if tipo == 'alta_voluntaria'
+                             else R.choice(['mejorado', 'estable']))
                 indicaciones = '; '.join(R.sample([x for x in P.INDICACIONES_EGRESO if procede(x, p, e, c['dx'])],
                                                   R.randrange(1, 4)))
                 recibe = 'El propio paciente' if e >= 18 and R.random() < 0.5 else 'Familiar responsable (ficticio)'
@@ -3506,7 +3534,7 @@ def main():
     G.pequena = n < 20_000                                      # cargas chicas: más 33 y 40, para que las pruebas de sql/31 tengan caso
     G.casos_estado = {}                                         # estado -> casos que se generan ahí
     por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
-    G.casos_estado[por_poblacion[0]] = ['X1', 'X3']             # los casos extremos de población (plan_por_etapas §13): siempre
+    G.casos_estado[por_poblacion[0]] = ['X1', 'X3', 'X12']             # los casos extremos de población (plan_por_etapas §13): siempre
     G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
     G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
     if a.casos_minimos:

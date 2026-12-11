@@ -1,16 +1,21 @@
 estudio,sexo,edad_min,edad_max
-Antígeno Prostático Específico (APE Total y Libre),H,40,120
-Citología Cervical (Papanicolaou),M,21,120
-Mastografía Bilateral,M,40,120
-Ultrasonido Mamario Bilateral,M,15,120
-Ultrasonido Pélvico / Ginecológico,M,12,120
-Fracción Beta de Gonadotropina Coriónica Humana (Beta-hCG),,12,120
-Prueba Inmunológica de Embarazo en Orina (PIE),M,12,55
-Perfil Prenatal Básico IMSS,M,15,45
-Ultrasonido Obstétrico,M,15,45
-Densitometría Ósea (Columna Lumbar y Cadera DEXA),,45,120
-Prolactina Sérica,,12,120
-Curva de Tolerancia a la Glucosa Oral (CTGO 75 g),,12,120
-Prueba de Esfuerzo en Banda sin Fin (Ergometría),,18,120
-Espirometría Basal y Postbroncodilatador,,6,120
-Insulina Basal e Índice HOMA-IR,,12,120
+Antígeno Prostático Específico Total,H,40,120
+Antígeno Prostático Específico Libre,H,40,120
+Citología cervical (Papanicolaou),M,21,120
+Mastografía de tamizaje bilateral,M,40,120
+Ultrasonido mamario bilateral,M,15,120
+Ultrasonido pélvico ginecológico (suprapúbico),M,12,120
+"Gonadotropina Coriónica, cuantitativa",,12,120
+"Prueba rápida de embarazo, fracción beta de la HGC",M,12,55
+Citometría Hemática,M,15,45
+Glucosa,M,15,45
+Examen General de Orina,M,15,45
+Anticuerpos contra Reaginas (R.P.R./V.D.R.L.),M,15,45
+Anticuerpos contra VIH 1 y 2,M,15,45
+Grupo sanguíneo y factor Rh,M,15,45
+Ultrasonido obstétrico,M,15,45
+Densitometría ósea de columna lumbar y cadera (DXA),,45,120
+Prolactina,,12,120
+Prueba de esfuerzo en banda sin fin (ergometría),,18,120
+Espirometría simple y con broncodilatador,,6,120
+Insulina,,12,120

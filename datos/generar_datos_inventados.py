@@ -1419,10 +1419,47 @@ def generar_estado(k):
     con_umf = {plano(texto(G.unidades[x]['municipio']) or '') for x in umfs}
     sin_umf = [d for d in G.dir_estado.get(estado, []) if plano(d[4]) not in con_umf]
 
+    zona = {}
+
+    def numero_cp(x):
+        try:
+            return int(str(x).strip())
+        except ValueError:
+            return 0
+
+    def calcular_zonas():
+        """Zonas por UMF (C1): cada dirección del catálogo pertenece a la UMF de su municipio con el código postal más
+        cercano (el catálogo no tiene coordenadas); con un piso de 5 direcciones por zona, que se completa con las más
+        cercanas de las zonas vecinas del mismo municipio."""
+        por_muni = defaultdict(list)
+        for x in umfs:
+            por_muni[plano(texto(G.unidades[x]['municipio']) or '')].append(x)
+        for muni, us in por_muni.items():
+            dirs = G.dir_muni.get((estado, muni), [])
+            if len(us) == 1:
+                zona[us[0]] = list(dirs)
+                continue
+            cpu = {x: numero_cp(G.unidades[x]['codigo_postal']) for x in us}
+            for x in us:
+                zona[x] = []
+            for d in dirs:
+                zona[min(us, key=lambda y: (abs(cpu[y] - numero_cp(d[2])), y))].append(d)
+            for x in sorted(us, key=lambda y: len(zona[y])):
+                while len(zona[x]) < 5:
+                    cand = [(abs(numero_cp(d[2]) - cpu[x]), i_, y) for y in us if y != x and len(zona[y]) > 5
+                            for i_, d in enumerate(zona[y])]
+                    if not cand:
+                        break
+                    _, i_, y = min(cand)
+                    zona[x].append(zona[y].pop(i_))
+
     def domicilio(u):
-        """Domicilio en el municipio de su UMF (hoy toda UMF tiene domicilios de su municipio en el catálogo); si no
+        """Domicilio dentro de la zona de su UMF (C1); si la zona no tiene direcciones, en el municipio de su UMF o, si no
         hubiera, en un municipio del mismo estado sin UMF. Nunca en otro estado (regla de sql/13)."""
-        ops = G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or ''))) or sin_umf or G.dir_estado.get(estado)
+        if not zona:
+            calcular_zonas()
+        ops = (zona.get(u) or G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or '')))
+               or sin_umf or G.dir_estado.get(estado))
         calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
         numero = 'S/N' if R.random() < 0.03 else str(min(int(R.expovariate(1 / 350)) + 1, 9999))
         interior = (R.choice(['A', 'B', 'C', '1', '2', '3', '4', '101', '102', '201', '202', '301']) if R.random() < 0.12

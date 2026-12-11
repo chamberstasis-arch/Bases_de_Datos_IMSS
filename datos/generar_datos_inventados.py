@@ -1171,7 +1171,7 @@ TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
 P_EXHIJOS = 80                               # % de los titulares de 45 o más con hijos que ya no son beneficiarios
-P_HEST_CON_32 = 68                           # % de los HEST con Seguro Facultativo propio (70 % de los estudiantes son de familias)
+P_HEST_CON_32 = 58                           # % de los HEST con Seguro Facultativo propio (70 % de los estudiantes son de familias)
 BANDAS_EDAD = {'OR': ((18, 24, 14), (25, 34, 30), (35, 44, 25), (45, 54, 17), (55, 64, 14)),
                'PE': ((55, 59, 4), (60, 64, 20), (65, 69, 27), (70, 74, 22), (75, 79, 14), (80, 84, 8), (85, 89, 4.5), (90, 94, 0.5)),
                'ES': ((16, 19, 30), (20, 24, 50), (25, 30, 20)),

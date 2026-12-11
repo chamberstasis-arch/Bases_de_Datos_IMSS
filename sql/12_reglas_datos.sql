@@ -1278,6 +1278,28 @@ SELECT n, clave::text AS clave, texto::text AS texto, edad_min::numeric AS edad_
     (102, 'Z95.1', NULL, '30', '120')
   ) AS t (n, clave, texto, edad_min, edad_max);
 
+CREATE VIEW public.regla_diagnosticos_frecuentes AS
+SELECT n, claves::text AS claves, peso::numeric AS peso, edad_min::numeric AS edad_min, edad_max::numeric AS edad_max, sexo::text AS sexo, meses::text AS meses, factor_meses::numeric AS factor_meses, fuente::text AS fuente
+  FROM (VALUES
+    (1, 'I10;I11', '13', '25', NULL, NULL, NULL, NULL, 'IMSS: primera causa en medicina familiar (enfermedades del corazón, sobre todo hipertensión)'),
+    (2, 'E11', '11', '25', NULL, NULL, NULL, NULL, 'IMSS: segunda causa en medicina familiar (diabetes)'),
+    (3, 'J00;J01;J02;J03;J04;J06', '8', NULL, NULL, NULL, NULL, NULL, 'IMSS: infecciones respiratorias agudas, tercera causa'),
+    (4, 'J00;J02;J06;J20', '7', '0', '14', NULL, NULL, NULL, 'IRA dominan en niños'),
+    (5, 'J00;J01;J02;J03;J06;J20;J21', '6', NULL, NULL, NULL, '11;12;1;2', '3', 'IRA en invierno'),
+    (6, 'A09;K52', '3.5', NULL, NULL, NULL, '5;6;7;8;9', '1.8', 'diarreas, más en calor'),
+    (7, 'N39', '3.5', NULL, NULL, 'M', NULL, NULL, 'infección de vías urinarias'),
+    (8, 'N39', '1.2', NULL, NULL, 'H', NULL, NULL, 'infección de vías urinarias'),
+    (9, 'M54', '3.5', '18', NULL, NULL, NULL, NULL, 'lumbalgia'),
+    (10, 'E66', '3', '6', NULL, NULL, NULL, NULL, 'obesidad'),
+    (11, 'E78', '3', '20', NULL, NULL, NULL, NULL, 'dislipidemia'),
+    (12, 'K29;K21', '2.5', '15', NULL, NULL, NULL, NULL, 'gastritis y reflujo'),
+    (13, 'R51;G43', '1.5', '10', NULL, NULL, NULL, NULL, 'cefalea y migraña'),
+    (14, 'J45', '1.2', NULL, NULL, NULL, NULL, NULL, 'asma'),
+    (15, 'J30;L20;L30', '1.5', NULL, NULL, NULL, NULL, NULL, 'alergias y dermatitis'),
+    (16, 'H10;H66', '1.5', '0', NULL, NULL, NULL, NULL, 'conjuntivitis y otitis'),
+    (17, 'F41;F32', '1.2', '15', NULL, NULL, NULL, NULL, 'ansiedad y depresión')
+  ) AS t (n, claves, peso, edad_min, edad_max, sexo, meses, factor_meses, fuente);
+
 CREATE VIEW public.regla_diagnosticos_sexo AS
 SELECT n, sexo::text AS sexo, clave::text AS clave, texto::text AS texto, fuente::text AS fuente
   FROM (VALUES

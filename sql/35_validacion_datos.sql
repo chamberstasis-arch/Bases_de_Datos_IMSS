@@ -86,21 +86,13 @@ SELECT 'violación', x.regla, x.n FROM (
      AND NOT EXISTS (SELECT 1 FROM vc o JOIN derechohabiente d2 ON d2.derechohabiente_id = o.pac
                       WHERE d2.curp = dc.curp AND o.categoria = 'medicina_familiar' AND o.estatus = 'atendida'
                         AND o.fecha_hora < c.fecha_hora)
-  -- recetas: surtido en 72 horas, o resurtible de tres recetas de la misma cita con surtidos de unos 30 días
+  -- recetas: plazo de a lo más 30 días (M8) y sin recetas resurtibles (D12: ni una cita con dos recetas iguales)
   UNION ALL
-  SELECT 'Receta surtida después de 72 horas que no es parte de un resurtible', count(*)
-    FROM receta r WHERE r.fecha_surtido - r.fecha_expedicion > interval '72 hours'
-     AND NOT EXISTS (SELECT 1 FROM receta o WHERE o.cita_id = r.cita_id AND o.fecha_expedicion = r.fecha_expedicion
-                                              AND o.folio <> r.folio)
+  SELECT 'Receta con un plazo de más de 30 días', count(*)
+    FROM receta r WHERE r.fecha_vencimiento - r.fecha_expedicion::date > 30
   UNION ALL
-  SELECT 'Resurtible que no tiene tres recetas', count(*) FROM (
-         SELECT cita_id, fecha_expedicion FROM receta GROUP BY 1, 2 HAVING count(*) > 1 AND count(*) <> 3) t
-  UNION ALL
-  SELECT 'Resurtible con surtidos que no están a 28 a 32 días uno del otro', count(*) FROM (
-         SELECT fecha_surtido - lag(fecha_surtido) OVER (PARTITION BY cita_id, fecha_expedicion ORDER BY folio) AS dif,
-                count(*) OVER (PARTITION BY cita_id, fecha_expedicion) AS n_grupo
-           FROM receta) t
-   WHERE n_grupo > 1 AND dif IS NOT NULL AND NOT (dif BETWEEN interval '28 days' AND interval '32 days')
+  SELECT 'Cita con más de una receta expedida a la misma hora (resurtible)', count(*) FROM (
+         SELECT cita_id, fecha_expedicion FROM receta GROUP BY 1, 2 HAVING count(*) > 1) t
   -- medicamentos: nada de antibióticos ni AINE en dengue, exantemáticas y parotiditis; la tuberculosis sin receta;
   -- H. pylori con el esquema completo
   UNION ALL
@@ -110,7 +102,7 @@ SELECT 'violación', x.regla, x.n FROM (
    WHERE n.diagnostico ~ '^(A9[0-2]|B01|B05|B06|B08\.4|B26)'
      AND m.nombre ~* '(cilina|^cef|penem|micina|amikacina|floxacino|ciclina|trimetoprima|sulfametoxazol|metronidazol|nitrofuranto|linezolid|diclofenaco|naproxeno|ibuprofeno|ketorolaco|metamizol|acetilsalic|indometacina|meloxicam|piroxicam|celecoxib|ketoprofeno)'
   UNION ALL
-  SELECT 'Receta en una cita de tuberculosis (los antifímicos no están en el catálogo)', count(*)
+  SELECT 'Receta en una cita de tuberculosis (sus antifímicos no tienen regla: no se recetan)', count(*)
     FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id WHERE n.diagnostico ~ '^A1[5-9]'
   UNION ALL
   SELECT 'Úlcera o gastritis crónica (K25, K26, K29.5) con amoxicilina o claritromicina sin las dos y un inhibidor de la bomba de protones', count(*)
@@ -175,10 +167,7 @@ SELECT 'caso', x.regla, x.n FROM (
                                     AND fecha_hora >= '2027-02-01' AND fecha_hora < '2027-03-01')
   UNION ALL SELECT 'Consulta de especialidad después de una consulta de medicina familiar',
          (SELECT count(*) FROM vc WHERE categoria IN ('consulta_externa', 'hospitalizacion') AND empleado_matricula IS NOT NULL)
-  UNION ALL SELECT 'Receta resurtible (tres recetas de la misma cita)',
-         (SELECT count(*) FROM (SELECT 1 FROM receta GROUP BY cita_id, fecha_expedicion HAVING count(*) = 3) t)
-  UNION ALL SELECT 'Receta surtida en menos de 72 horas',
-         (SELECT count(*) FROM receta WHERE fecha_surtido - fecha_expedicion <= interval '72 hours')
+  UNION ALL SELECT 'Receta con al menos un surtido', (SELECT count(DISTINCT d.receta_id) FROM surtido s JOIN detalle_receta d USING (detalle_receta_id))
   UNION ALL SELECT 'Dengue con receta de paracetamol',
          (SELECT count(*) FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id
             JOIN detalle_receta d ON d.receta_id = r.receta_id JOIN medicamento m USING (medicamento_id)

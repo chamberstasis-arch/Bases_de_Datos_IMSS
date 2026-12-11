@@ -1,0 +1,1473 @@
+farmacia_id,area_unidad_id,nombre
+1,35,Farmacia HGZ 2 Aguascalientes
+2,73,Farmacia HGZ 1 Aguascalientes
+3,87,Farmacia UMF 1 Aguascalientes
+4,101,Farmacia UMF 10 Aguascalientes
+5,115,Farmacia UMF 7 San Marcos
+6,129,Farmacia UMF 8 Aguascalientes
+7,143,Farmacia UMF 9 Aguascalientes
+8,157,Farmacia UMF 5 Asientos
+9,171,Farmacia UMF 4 Calvillo
+10,185,Farmacia UMF 6 Jesús María
+11,199,Farmacia UMF 3 Pabellón Arteaga
+12,213,Farmacia UMF 2 Rincón de Romos
+13,227,Farmacia UMF 11 Aguascalientes
+14,243,Farmacia UMAA 1 Aguascalientes (AUT)
+15,281,Farmacia HGZ 3 Jesús María
+16,295,Farmacia UMF 12 Aguascalientes
+17,339,Farmacia HGZMF 8 Ensenada
+18,353,Farmacia UMF 25 Ensenada
+19,367,Farmacia UMF 32 Ensenada
+20,387,Farmacia UMFH 13 San Quintín
+21,401,Farmacia UMF 29 Rosario
+22,415,Farmacia UMF 22 San Vicente
+23,429,Farmacia UMF 11 El Sauzal
+24,443,Farmacia UMF 14 Valle Guadalupe
+25,469,Farmacia HGPMF 31 Mexicali
+26,520,Farmacia Hospital General Regional No. 30
+27,535,Farmacia UMF 16 Mexicali
+28,549,Farmacia UMF 26 Mexicali
+29,563,Farmacia UMF 28 Mexicali
+30,577,Farmacia UMF 37 Palmar
+31,597,Farmacia UMFH 2 Benito Juárez
+32,617,Farmacia UMFH 3 C. Morelos
+33,637,Farmacia UMFH 5 E. Nuevo León
+34,657,Farmacia UMFH 15 E. Hermosillo
+35,677,Farmacia UMFH 10 Guadalupe Victoria
+36,697,Farmacia UMFH 24 San Felipe
+37,717,Farmacia UMFH 4 E. Durango
+38,741,Farmacia HGOMF 7 Tijuana
+39,791,Farmacia HGR 20 Tijuana
+40,806,Farmacia UMF 19 Tijuana
+41,820,Farmacia UMF 27 Tijuana
+42,834,Farmacia UMF 33 Tijuana
+43,848,Farmacia UMF 34 El Florido
+44,862,Farmacia UMF 35 Los Lobos
+45,876,Farmacia UMF-UMAA 36 Mesa de Otay
+46,890,Farmacia UMF 17 Rosarito
+47,940,Farmacia HGR 1 Tijuana
+48,955,Farmacia UMF 39 Tecate
+49,969,Farmacia UMF 18 Tijuana
+50,983,Farmacia UMF 40 Villas del Rey
+51,1003,Farmacia HGS 6 Tecate
+52,1011,Farmacia UDDX CAMA Tijuana
+53,1025,Farmacia UMF 21 Rosarito
+54,1075,Farmacia Hospital General Regional No. 23
+55,1102,Farmacia HGSMF 2 Cd. Constitución
+56,1116,Farmacia UMF 10 Adolfo López Mateos
+57,1130,Farmacia UMF 3 Villa Insurgentes
+58,1144,Farmacia UMF 4 San Carlos
+59,1158,Farmacia UMF 8 Santa Rosalía
+60,1172,Farmacia UMF 14 B. Tortugas
+61,1192,Farmacia HGS 5 Guerrero Negro
+62,1206,Farmacia UMF 35 Guerrero Negro
+63,1220,Farmacia UMF 15 B. Asunción
+64,1234,Farmacia UMF 16 La Bocana
+65,1278,Farmacia HGZMF 1 La Paz
+66,1292,Farmacia UMF-UMAA 34 La Paz
+67,1306,Farmacia UMF 6 San José del Cabo
+68,1332,Farmacia HGSMF 26 Cabo San Lucas
+69,1346,Farmacia UMF 11 Loreto
+70,1360,Farmacia UMF 7 Cabo San Lucas
+71,1374,Farmacia UMF 12 Isla de Cedros
+72,1400,Farmacia HGSMF 13 Isla de Cedros
+73,1420,Farmacia HGS 38 San José del Cabo
+74,1434,Farmacia UMF 19 Vizcaíno
+75,1448,Farmacia UMF 39 Cabo San Lucas
+76,1462,Farmacia Unidad de Medicina Familiar No. 40
+77,1506,Farmacia HGZMF 1 Campeche
+78,1520,Farmacia UMF 10 Santa Lucía
+79,1534,Farmacia UMF 11 Ah Kim Pech
+80,1578,Farmacia HGZMF 4 Cd. del Carmen
+81,1598,Farmacia UMFH 2 Champotón
+82,1612,Farmacia UMF 3 La Joya
+83,1626,Farmacia UMF 8 Hopelchen
+84,1640,Farmacia UMF 9 Palizada
+85,1654,Farmacia UMF 5 Escarcega
+86,1668,Farmacia UMF 12 Cd. del Carmen
+87,1682,Farmacia UMF 13 Campeche
+88,1698,Farmacia UMAA Campeche (AUT)
+89,1717,Farmacia Hospital de Gineco Pediatría No. 15
+90,1731,Farmacia UMF 10 V. Ahumada
+91,1745,Farmacia UMF 3 Villa Aldama
+92,1759,Farmacia UMF 28 Fco. Portillo
+93,1773,Farmacia UMF 37 Ascención
+94,1787,Farmacia UMF 45 Rodrigo M. Quevedo
+95,1801,Farmacia UMF 55 Valle Buenaventura
+96,1815,Farmacia UMF 40 Ricardo Flores
+97,1835,Farmacia UMFH 21 C. Camargo
+98,1879,Farmacia HGZMF 16 Cd. Cuauhtémoc
+99,1905,Farmacia HGSMF 17 Anáhuac
+100,1919,Farmacia UMF 27 Lázaro Cárdenas
+101,1938,Farmacia HGO 15 Chihuahua
+102,1988,Farmacia HGR 1 Chihuahua
+103,2003,Farmacia UMF 2 Nombre de Dios
+104,2017,Farmacia UMF 4 Ávalos
+105,2031,Farmacia UMF 29 Chihuahua
+106,2052,Farmacia UMF-UMAA 33 Chihuahua
+107,2066,Farmacia UMF 44 Chihuahua
+108,2080,Farmacia UMF 58 Chihuahua
+109,2124,Farmacia HGZMF 11 Cd. Delicias
+110,2138,Farmacia UMF 20 Delicias
+111,2152,Farmacia UMF 57 Delicias
+112,2166,Farmacia UMF 41 Gómez Farias
+113,2180,Farmacia UMF 43 Gpe Distrito
+114,2194,Farmacia UMF 38 Guerrero
+115,2214,Farmacia UMFH 31 La Junta
+116,2258,Farmacia HGZMF 23 Hidalgo Parral
+117,2278,Farmacia UMFH 24 C. Jiménez
+118,2316,Farmacia HGZ 6 Cd. Juárez
+119,2354,Farmacia HGZ-UMAA 35 Cd. Juárez
+120,2368,Farmacia UMF 34 Cd. Juárez
+121,2382,Farmacia UMF 46 Cd. Juárez
+122,2396,Farmacia UMF 47 Cd. Juárez
+123,2410,Farmacia UMF 48 Cd. Juárez
+124,2424,Farmacia UMF 50 Cd. Juárez
+125,2438,Farmacia UMF 56 Cd. Juárez
+126,2452,Farmacia UMF 61 Cd. Juárez
+127,2466,Farmacia UMF 62 Cd. Juárez
+128,2480,Farmacia UMF 63 Cd. Juárez
+129,2494,Farmacia UMF 64 Cd. Juárez
+130,2514,Farmacia UMFH 5 C. Madera
+131,2534,Farmacia UMFH 7 Mesa Huracán
+132,2548,Farmacia UMF 12 Meoqui
+133,2562,Farmacia UMF 39 El Molino
+134,2582,Farmacia HGS 22 N. Casas Grandes
+135,2596,Farmacia UMF 42 Casas Grandes
+136,2610,Farmacia UMF 54 N. Casas Grandes
+137,2630,Farmacia UMFH 30 Ojinaga
+138,2644,Farmacia UMF 14 Rosales
+139,2658,Farmacia UMF 9 S. Fco. del Oro
+140,2672,Farmacia UMF 8 Sta. Barbara
+141,2686,Farmacia UMF 13 Saucillo
+142,2706,Farmacia UMFH 25 Naica
+143,2720,Farmacia UMF 32 E. Creel
+144,2734,Farmacia UMF 65 Cd. Juárez
+145,2784,Farmacia HGR 66 Cd. Juárez
+146,2799,Farmacia UMF 67 Cd. Juárez
+147,2813,Farmacia UMF 70 Cd. Juárez
+148,2827,Farmacia UMF 69 Chihuahua
+149,2835,Farmacia UDDX CAMA Chihuahua
+150,2885,Farmacia Hospital General Regional No. 2
+151,2906,Farmacia HGS 13 Cd. Acuña
+152,2920,Farmacia UMF 81 Cd. Acuña
+153,2934,Farmacia UMF 87 INFONAVIT
+154,2948,Farmacia UMF 12 Allende
+155,2962,Farmacia UMF 4 Arteaga
+156,2976,Farmacia UMF 8 Castaños
+157,2990,Farmacia UMF 50 Cuatro Ciénegas
+158,3016,Farmacia HGSMF 20 Fco. I. Madero
+159,3030,Farmacia UMF 9 Villa Frontera
+160,3044,Farmacia UMF 62 Gral. Cepeda
+161,3088,Farmacia HGZMF 7 Monclova
+162,3102,Farmacia UMF 84 Monclova
+163,3116,Farmacia UMF 86 Monclova
+164,3130,Farmacia UMF 64 Morelos
+165,3144,Farmacia UMF 83 Matamoros
+166,3158,Farmacia UMF 25 Melchor Muz
+167,3172,Farmacia UMF 29 Esperanzas
+168,3186,Farmacia UMF 31 Barroteran
+169,3200,Farmacia UMF 28 Rancherías
+170,3226,Farmacia HGSMF 27 Palau
+171,3240,Farmacia UMF 74 Nadadores
+172,3254,Farmacia UMF 60 Nava
+173,3280,Farmacia HGSMF 6 Parras
+174,3318,Farmacia HGZ 11 Piedras Negras
+175,3332,Farmacia UMF 79 Piedras Negras
+176,3346,Farmacia UMF 32 San José Aura
+177,3360,Farmacia UMF 3 Ramos Arizpe
+178,3374,Farmacia UMF 88 Ramos Arizpe
+179,3388,Farmacia UMF 67 E. Hipólito
+180,3402,Farmacia UMF 85 Roma
+181,3440,Farmacia HGZ 1 Saltillo
+182,3484,Farmacia HGZMF 2 Saltillo
+183,3498,Farmacia UMF 70 Saltillo
+184,3512,Farmacia UMF 73 Saltillo
+185,3526,Farmacia UMF 82 Urdiñola
+186,3540,Farmacia UMF 10 S. Buenaventura
+187,3554,Farmacia UMF 23 Sabinas
+188,3598,Farmacia HGZMF 24 Nueva Rosita
+189,3612,Farmacia UMF 26 Agujita
+190,3638,Farmacia HGSMF 21 S. Pedro Colonias
+191,3652,Farmacia UMF 61 Laguna del Rey
+192,3696,Farmacia HGZMF 16 Torreón
+193,3740,Farmacia HGZMF 18 Torreón
+194,3754,Farmacia UMF 66 Torreón
+195,3768,Farmacia UMF 80 Torreón
+196,3782,Farmacia UMF 15 Villa Unión
+197,3796,Farmacia UMF 14 Zaragoza
+198,3838,Farmacia HES 71 Torreón
+199,3859,Farmacia UMF-UMAA 89 Saltillo
+200,3875,Farmacia UMAA 90 Torreón (AUT)
+201,3889,Farmacia UMF 91 Saltillo
+202,3897,Farmacia UDDX CAMA Saltillo
+203,3935,Farmacia HGZ 92 Coahuila
+204,3949,Farmacia Unidad de Medicina Familiar 93 La Joya
+205,3963,Farmacia UMF 3 Armería
+206,4001,Farmacia HGZ 1 Colima
+207,4015,Farmacia UMF 16 Colima
+208,4029,Farmacia UMF 5 Cuauhtémoc
+209,4043,Farmacia UMF 6 Quesería
+210,4057,Farmacia UMF 17 Manzanillo
+211,4071,Farmacia UMF 2 Manzanillo
+212,4085,Farmacia UMF 9 Minatitlán
+213,4111,Farmacia HGSMF 4 Tecomán
+214,4125,Farmacia UMF 11 Colima
+215,4139,Farmacia UMF 19 Colima
+216,4177,Farmacia HGZ 10 Manzanillo
+217,4191,Farmacia UMF 18 Colima
+218,4229,Farmacia HGZ 1 Villa de Álvarez
+219,4243,Farmacia UMF 22 Acapetahua
+220,4257,Farmacia UMF 16 Arriaga
+221,4271,Farmacia UMF 12 Cacahoatan
+222,4285,Farmacia UMF 24 Cintalapa
+223,4299,Farmacia UMF 18 Comitan
+224,4313,Farmacia UMF 21 Chicoasen
+225,4327,Farmacia UMF 26 Escuintla
+226,4341,Farmacia UMF 27 Frontera
+227,4367,Farmacia HGSMF 19 Huixtla
+228,4381,Farmacia UMF 44 E. Juárez
+229,4395,Farmacia UMF 29 Mapastepec
+230,4409,Farmacia UMF 7 Mazatan
+231,4423,Farmacia UMF 42 Peñitas
+232,4437,Farmacia UMF 45 Palenque
+233,4451,Farmacia UMF 43 Pichucalco
+234,4465,Farmacia UMF 33 Pijijiapan
+235,4479,Farmacia UMF 40 C. Reforma
+236,4493,Farmacia UMF 17 S. Cristóbal
+237,4507,Farmacia UMF 5 Cd. Hidalgo
+238,4521,Farmacia UMF 11 Tapachula
+239,4535,Farmacia UMF 6 F. Chapultepec
+240,4549,Farmacia UMF 41 Mal Paso
+241,4575,Farmacia HGSMF 15 Tonalá
+242,4613,Farmacia HGZ 2 Tuxtla Gutiérrez
+243,4627,Farmacia UMF 13 Tuxtla Gutiérrez
+244,4641,Farmacia UMF 4 E. Sto. Domingo
+245,4655,Farmacia UMF 14 I. Pujiltic
+246,4669,Farmacia UMF 20 Angostura
+247,4683,Farmacia UMF 34 V. Flores
+248,4697,Farmacia UMF 23 Tuxtla Gutiérrez
+249,4711,Farmacia UMF 25 Tuxtla Gutiérrez
+250,4749,Farmacia Hospital General de Zona 1 Tapachula
+251,4763,Farmacia Unidad de Medicina Familiar No. 1 Tapachula
+252,4813,Farmacia Hospital General Regional No. 13 XIV de Septiembre
+253,4859,Farmacia HES CMN La Raza
+254,4873,Farmacia UMF 13 Azcapotzalco
+255,4897,Farmacia HGO 3 CMN La Raza
+256,4916,Farmacia HINF CMN La Raza
+257,4957,Farmacia HG CMN La Raza
+258,4985,Farmacia C Externa CMN La Raza
+259,4999,Farmacia UMF 11 Peralvillo
+260,5013,Farmacia UMF 33 Rosario
+261,5027,Farmacia UMF 36 C. Atzacoalco
+262,5041,Farmacia UMF 40 Azcapotzalco
+263,5079,Farmacia Hospital General de Zona No. 32
+264,5093,Farmacia UMF 15 Ermita Iztapalapa
+265,5107,Farmacia UMF 19 Coyoacán
+266,5121,Farmacia UMF 46 Soriano
+267,5128,Farmacia UMFR Villa Coapa
+268,5149,Farmacia UMF-UMAA 42 Cuajimalpa
+269,5170,Farmacia HGP 3A Magdalena Salinas
+270,5189,Farmacia HORTO Magdalena de las Salinas
+271,5204,Farmacia HPSIQ Morelos
+272,5225,Farmacia HTO Magdalena de las Salinas
+273,5263,Farmacia HGZ 24 Insurgentes
+274,5307,Farmacia HGZMF 29 S. Juan Aragón
+275,5321,Farmacia UMF 20 Vallejo
+276,5335,Farmacia UMF 23 Unidad Morelos
+277,5349,Farmacia UMF 3 La Joya
+278,5363,Farmacia UMF 41 Fortuna
+279,5377,Farmacia UMF 44 La Escalera
+280,5391,Farmacia UMF 94 San Juan Aragón
+281,5398,Farmacia UMFR Magdalena de las Salinas
+282,5436,Farmacia HGZ 2A Pasotroncoso
+283,5474,Farmacia HGZ 30 Iztacalco
+284,5488,Farmacia UMF 34 C. Pantitlán
+285,5502,Farmacia UMF 35 C. 7 Zaragoza
+286,5516,Farmacia UMF 45 Iztacalco
+287,5554,Farmacia HGZ 47 Vicente Guerrero
+288,5568,Farmacia UMF 120 Zaragoza
+289,5582,Farmacia UMF 160 El Vergel
+290,5596,Farmacia UMF 31 Iztapalapa
+291,5610,Farmacia UMF 43 Rojo Gómez
+292,5624,Farmacia UMF 140 La Teja
+293,5638,Farmacia UMF 18 Contreras
+294,5652,Farmacia Unidad de Medicina Familiar No. 22
+295,5676,Farmacia HGO 4 CMN Siglo XXI San Ángel
+296,5720,Farmacia HGZMF 8 San Ángel
+297,5734,Farmacia UMF 12 Santa Fe
+298,5749,Farmacia HPSIQ San Fernando
+299,5763,Farmacia UMF 7 Calz. Tlalpan
+300,5801,Farmacia HGZ 1A Venados
+301,5851,"Farmacia Hospital General Regional 1 ""Dr. Carlos Mac Gregor Sanchez Navarro"""
+302,5866,Farmacia UMF 28 del Valle
+303,5880,Farmacia UMF 9 San Pedro Pinos
+304,5906,Farmacia HC CMN Siglo XXI
+305,5948,Farmacia HES CMN Siglo XXI
+306,5972,Farmacia HONCO CMN Siglo XXI
+307,6009,Farmacia HP CMN Siglo XXI
+308,6048,Farmacia HGZ 27 Tlatelolco
+309,6062,Farmacia UMF 1 Col. Roma
+310,6076,Farmacia UMF 16 Col. Guerrero
+311,6090,Farmacia UMF 2 Sta. María
+312,6104,Farmacia UMF 37 CFE Alameda
+313,6118,Farmacia UMF 38 CFE Parque España
+314,6132,Farmacia UMF 39 CFE Xola
+315,6146,Farmacia UMF 4 Doctores
+316,6160,Farmacia UMF 6 Merced
+317,6167,Farmacia UMFR Conjunto Colonia
+318,6181,Farmacia UMF 17 Legaria
+319,6195,Farmacia UMF 5 C. Anahuac
+320,6209,Farmacia UMF 14 Aeropuerto
+321,6223,Farmacia UMF 21 Fco. del Paso
+322,6237,Farmacia UMF 49 El Arbolillo
+323,6256,Farmacia HPSIQ MF 10 Postal
+324,6277,Farmacia UMF-UMAA 161 Av. Toluca
+325,6327,Farmacia HGR 2 Villa Coapa
+326,6349,Farmacia UMF-UMAA 162 Tláhuac
+327,6387,Farmacia HGZ 48 San Pedro Xalpa
+328,6401,Farmacia UMF 163 Villa Coapa
+329,6409,Farmacia UDDX CAMA Condesa
+330,6417,Farmacia UDDX CAMA D.F. Norte
+331,6431,Farmacia UMF 164
+332,6439,Farmacia UDDX CAMA Tláhuac
+333,6453,Farmacia UMF 26 Condesa
+334,6491,Farmacia HGZ 20 Tláhuac
+335,6541,"Farmacia Hospital General Regional No. 25 ""General Ignacio Zaragoza"""
+336,6562,Farmacia UMFH 6 Canatlán
+337,6576,Farmacia UMF 14 Cuencame
+338,6590,Farmacia UMF 35 Pedriceña
+339,6628,Farmacia HGZ 1 Durango
+340,6642,Farmacia UMF 44 Durango
+341,6656,Farmacia UMF 49 Durango
+342,6694,Farmacia HGZ 46 Gómez Palacio
+343,6732,Farmacia HGZ 51 Chapala
+344,6746,Farmacia UMF 10 Gómez Palacio
+345,6760,Farmacia UMF 29 Gómez Palacio
+346,6774,Farmacia UMF 43 Gómez Palacio
+347,6788,Farmacia UMF 34 A. Mtz. Adame
+348,6808,Farmacia UMFH 24 Pueblo Nuevo
+349,6822,Farmacia UMF 31 Sta. Cruz Lujan
+350,6836,Farmacia UMF 32 El Vergel
+351,6850,Farmacia UMF 5 Guanacevi
+352,6864,Farmacia UMF 11 Cd. Lerdo
+353,6878,Farmacia UMF 33 Picardías
+354,6892,Farmacia UMF 45 Mapimi
+355,6906,Farmacia UMF 30 Bermejillo
+356,6920,Farmacia UMF 20 Ceballos
+357,6934,Farmacia UMF 48 Nazas
+358,6948,Farmacia UMF 52 Nombre de Dios
+359,6962,Farmacia UMF 4 Villa Unión
+360,6988,Farmacia HGSZMF 2 El Salto
+361,7002,Farmacia UMF 19 La Ciudad
+362,7016,Farmacia UMF 40 Sn. Juan Río
+363,7030,Farmacia UMF 41 Santiago
+364,7044,Farmacia UMF 42 Tepehuanes
+365,7064,Farmacia UMFH 13 Tlahuallilo
+366,7078,Farmacia UMF 7 Nuevo Ideal
+367,7098,Farmacia UMFH 3 Sn. Miguel Cruces
+368,7119,Farmacia UMF-UMAA 53 Gómez Palacio
+369,7133,Farmacia UMF 1 Durango
+370,7147,Farmacia UMF 50 Durango
+371,7197,Farmacia HGR 1 Vicente Guerrero
+372,7212,Farmacia UMF 2 La Garita
+373,7226,Farmacia UMF 26 Acapulco
+374,7240,Farmacia UMF 27 Petacalco
+375,7254,Farmacia UMF 28 El Coloso
+376,7268,Farmacia UMF 9 Acapulco
+377,7282,Farmacia UMF 20 Coyuca
+378,7296,Farmacia UMF 21 Cutzamala
+379,7310,Farmacia UMF 23 Chilapa
+380,7336,Farmacia HGSMF 3 Chilpancingo
+381,7380,Farmacia HGZMF 4 Iguala
+382,7424,Farmacia HGZMF 8 Zihuatanejo
+383,7438,Farmacia UMF 7 Tierra Colorada
+384,7452,Farmacia UMF 25 Ometepec
+385,7466,Farmacia UMF 15 Petatlan
+386,7492,Farmacia HGSMF 19 Cd. Altamirano
+387,7506,Farmacia UMF 12 S. Marcos
+388,7532,Farmacia HGSMF 5 Taxco
+389,7546,Farmacia UMF 17 La Unión
+390,7567,Farmacia UMF-UMAA 29 Diamante
+391,7581,Farmacia UMF 31 Mezcala
+392,7595,Farmacia UMF 22 Abasolo
+393,7621,Farmacia HGSMF 13 Acambaro
+394,7641,Farmacia UMFH 11 S. Miguel Allende
+395,7655,Farmacia UMF 18 Apaseo el Alto
+396,7669,Farmacia UMF 23 Apaseo Grande
+397,7707,Farmacia HGZ 4 Celaya
+398,7721,Farmacia UMF 49 Celaya
+399,7735,Farmacia UMF 24 Manuel Doblado
+400,7749,Farmacia UMF 5 Comonfort
+401,7763,Farmacia UMF 17 Soria
+402,7783,Farmacia UMFH 6 Cortazar
+403,7809,Farmacia HGSMF 15 Moroleón
+404,7823,Farmacia UMF 32 Cueramaro
+405,7843,Farmacia UMFH 12 Dolores Hidalgo
+406,7863,Farmacia HGS 10 Guanajuato
+407,7877,Farmacia UMF 46 Guanajuato
+408,7891,Farmacia UMF 50 Guanajuato
+409,7935,Farmacia HGZMF 2 Irapuato
+410,7949,Farmacia UMF 44 Irapuato
+411,7963,Farmacia UMF 45 Irapuato
+412,7977,Farmacia UMF 34 Jaral Progreso
+413,8019,Farmacia HES 1 CMN del Bajío
+414,8042,Farmacia HGP 48 CMN del Bajío
+415,8087,Farmacia HGZMF 21 León
+416,8101,Farmacia UMF 47 León
+417,8115,Farmacia UMF 51 León
+418,8129,Farmacia UMF 53 León
+419,8143,Farmacia UMF 26 Ocampo
+420,8163,Farmacia UMFH 9 Penjamo
+421,8177,Farmacia UMF 35 Pueblo Nuevo
+422,8191,Farmacia UMF 27 Purísima
+423,8205,Farmacia UMF 28 Romita
+424,8249,Farmacia HGZMF 3 Salamanca
+425,8269,Farmacia UMFH 8 Salvatierra
+426,8283,Farmacia UMF 30 S. Felipe
+427,8309,Farmacia HGSMF 7 Sn. Fco. del Rincón
+428,8323,Farmacia UMF 38 S. José Iturbide
+429,8349,Farmacia HGSMF 20 S. Luis Paz
+430,8363,Farmacia UMF 16 S. Cruz Juventino
+431,8377,Farmacia UMF 14 Silao
+432,8391,Farmacia UMF 41 Tarimoro
+433,8405,Farmacia UMF 19 V. Santiago
+434,8419,Farmacia UMF 40 Villagran
+435,8433,Farmacia UMF 36 Yuriria
+436,8447,Farmacia UMF 25 Jaral de Berrios
+437,8467,Farmacia HGS 54 Silao
+438,8483,Farmacia UMAA 55 León (AUT)
+439,8497,Farmacia UMF 56 Las Mandarinas
+440,8511,Farmacia UMF 57 Irapuato
+441,8525,Farmacia UMF 59 Celaya
+442,8575,Farmacia HGR 58 León
+443,8590,Farmacia UMF No. 60 Los Naranjos
+444,8604,Farmacia Unidad de Medicina Familiar No. 29 San Diego de la Unión
+445,8642,Farmacia Hospital General de Zona No. 10
+446,8656,Farmacia UMF 16 Actopan
+447,8670,Farmacia UMF 15 Apan
+448,8690,Farmacia UMFH 7 Atotonilco
+449,8710,Farmacia UMFH 3 Cuautepec
+450,8724,Farmacia UMF 29 Huichapan
+451,8738,Farmacia UMF 25 Mineral Monte
+452,8782,Farmacia HGZMF 1 Pachuca
+453,8796,Farmacia UMF 32 Pachuca
+454,8810,Farmacia UMF 4 Santiagotulant
+455,8854,Farmacia HGZMF 8 Cd. Sahagún
+456,8898,Farmacia HGZMF 6 Tepeji del Río
+457,8918,Farmacia HGS 33 Tizayuca
+458,8932,Farmacia UMF 27 Tlaxcoapan
+459,8976,Farmacia HGZMF 5 Tula de Hidalgo
+460,9014,Farmacia HGZ 2 Tulancingo
+461,9028,Farmacia UMF 31 Zimapan
+462,9042,Farmacia UMF 34 Tulancingo
+463,9056,Farmacia UMF 35 La Colonia
+464,9070,Farmacia UMF 18 Tizayuca
+465,9108,Farmacia HGZ 36 Pachuca
+466,9122,Farmacia UMF 9 Cruz Azul
+467,9136,Farmacia UMF 26 Mixquiahuala
+468,9150,Farmacia UMF No. 37 Doxey
+469,9188,"Farmacia Hospital General de Zona N° 5, Tula de Allende"
+470,9202,Farmacia UMF 128 Acatic
+471,9216,Farmacia UMF 56 Acatlán
+472,9230,Farmacia UMF 30 Bella Vista
+473,9250,Farmacia UMFH 31 Ahualulco
+474,9264,Farmacia UMF 11 Amatitan
+475,9284,Farmacia UMFH 24 Ameca
+476,9298,Farmacia UMF 44 Arandas
+477,9312,Farmacia UMF 12 El Arenal
+478,9332,Farmacia UMFH 22 Atotonilco
+479,9376,Farmacia HGZMF 20 Autlán Navarro
+480,9390,Farmacia UMF 37 Ing. Melchor
+481,9404,Farmacia UMF 66 Ayotlán
+482,9418,Farmacia UMF 71 Ayutla
+483,9438,Farmacia UMFH 23 La Barca
+484,9452,Farmacia UMF 68 Bolaños
+485,9478,Farmacia HGSMF 28 Casimiro Castillo
+486,9492,Farmacia UMF 80 Cihuatlán
+487,9506,Farmacia UMF 162 Melaque
+488,9550,Farmacia HGZMF 9 Cd. Guzmán
+489,9564,Farmacia UMF 72 Cocula
+490,9578,Farmacia UMF 25 La Sauceda
+491,9592,Farmacia UMF 60 Colotlán
+492,9612,Farmacia UMFH 40 Chapala
+493,9626,Farmacia UMF 50 Atotonilquillo
+494,9640,Farmacia UMF 165 Degollado
+495,9654,Farmacia UMF 84 Encarnación de Díaz
+496,9668,Farmacia UMF 69 Etzatlán
+497,9682,Farmacia UMF 81 Grullo
+498,9727,Farmacia HES CMN Occidente
+499,9751,Farmacia HGO CMN Occidente
+500,9788,Farmacia HP CMN Occidente
+501,9827,Farmacia HGZ 14 Guadalajara
+502,9865,Farmacia HGZ 89 Guadalajara
+503,9915,Farmacia HGR 110 Oblatos
+504,9966,Farmacia HGR 45 Guadalajara
+505,10017,Farmacia HGR 46 Guadalajara
+506,10036,Farmacia UMF 1 Guadalajara
+507,10050,Farmacia UMF 167 H. Provincia
+508,10064,Farmacia UMF 2 Guadalajara
+509,10078,Farmacia UMF 3 Guadalajara
+510,10092,Farmacia UMF 34 Guadalajara
+511,10106,Farmacia UMF 4 Atemajac
+512,10120,Farmacia UMF 48 Guadalajara
+513,10134,Farmacia UMF 49 Guadalajara
+514,10148,Farmacia UMF 51 Guadalajara
+515,10169,Farmacia UMF-UMAA 52 Guadalajara
+516,10183,Farmacia UMF 55 Guadalajara
+517,10197,Farmacia UMF 78 Guadalajara
+518,10211,Farmacia UMF 79 Guadalajara
+519,10225,Farmacia UMF 88 Guadalajara
+520,10239,Farmacia UMF 91 El Fresno
+521,10253,Farmacia UMF 92 Miravalle
+522,10267,Farmacia UMF 83 La Huerta
+523,10281,Farmacia UMF 70 Careyes
+524,10295,Farmacia UMF 57 Ixtlahuacan
+525,10309,Farmacia UMF 85 Jalostitlán
+526,10323,Farmacia UMF 100 Jamay
+527,10337,Farmacia UMF 58 Jocotepec
+528,10351,Farmacia UMF 177 Lagos de Moreno
+529,10365,Farmacia UMF 97 Magdalena
+530,10379,Farmacia UMF 96 Mascota
+531,10393,Farmacia UMF 61 Masamitla
+532,10437,Farmacia HGZMF 6 Ocotlán
+533,10451,Farmacia UMF 169 Ocotlán
+534,10471,Farmacia UMFH 13 Pihuamo
+535,10485,Farmacia UMF 95 Poncitlán
+536,10523,Farmacia HGZ 42 Pto. Vallarta
+537,10537,Farmacia UMF 170 del Mar
+538,10557,Farmacia UMFH 5 El Salto
+539,10571,Farmacia UMF 41 S. Juan Lagos
+540,10585,Farmacia UMF 106 San Martín
+541,10599,Farmacia UMF 73 Martín Hidalgo
+542,10613,Farmacia UMF 38 Buena Vista
+543,10627,Farmacia UMF 86 S. Miguel Alto
+544,10641,Farmacia UMF 114 Gómez Farías
+545,10655,Farmacia UMF 62 Sayula
+546,10699,Farmacia HGZMF 26 Tala
+547,10713,Farmacia UMF 74 Talpa Allende
+548,10739,Farmacia HGSMF 15 Tamazula
+549,10753,Farmacia UMF 36 La Garita
+550,10767,Farmacia UMF 35 Vista Hermosa
+551,10781,Farmacia UMF 64 Tapalapa
+552,10801,Farmacia UMFH 16 Tecalitlán
+553,10815,Farmacia UMF 75 Tecolotlán
+554,10829,Farmacia UMF 87 Teocaltiche
+555,10843,Farmacia UMF 76 Teocuitatlán
+556,10881,Farmacia HGZ 21 Tepatitlán
+557,10895,Farmacia UMF 159 Jesús María
+558,10909,Farmacia UMF 168 Tepatitlán
+559,10929,Farmacia UMFH 10 Tequila
+560,10943,Farmacia UMF 59 Tlajomulco
+561,10957,Farmacia UMF 54 Tlaquepaque
+562,10971,Farmacia UMF 39 Tlaquepaque
+563,10985,Farmacia UMF 43 Tomatlán
+564,10999,Farmacia UMF 93 Tonalá
+565,11013,Farmacia UMF 33 S. Marcos
+566,11027,Farmacia UMF 67 Tototlán
+567,11047,Farmacia UMFH 19 Tuxpan
+568,11061,Farmacia UMF 82 Unión de Tula
+569,11075,Farmacia UMF 63 San Gabriel
+570,11101,Farmacia HGSMF 27 Villa Corona
+571,11115,Farmacia UMF 29 Estipac
+572,11129,Farmacia UMF 94 Yahualica
+573,11143,Farmacia UMF 77 Zacoalco
+574,11150,Farmacia CCSM 1 Oblatos
+575,11164,Farmacia UMF 171 Zapopan
+576,11178,Farmacia UMF 53 Zapopan
+577,11192,Farmacia UMF 8 Experiencia
+578,11212,Farmacia UMFH 18 Zapotiltic
+579,11226,Farmacia UMF 47 Zapotlanejo
+580,11240,Farmacia UMF 137 Antonio
+581,11254,Farmacia UMF 160 Capilla Gpe.
+582,11292,Farmacia HGZ-UMAA 7 Lagos de Moreno
+583,11306,Farmacia UMF 178 Guadalupe
+584,11320,Farmacia UMF 133 Unión
+585,11340,Farmacia UMFH 17 Atentique
+586,11354,Farmacia UMF 155 Tizapan Alto
+587,11368,Farmacia UMF 132 San Julián
+588,11382,Farmacia UMF 130 Ojuelos
+589,11396,Farmacia UMF 98 Teuchitlán
+590,11410,Farmacia UMF 179 Las Parotas
+591,11460,Farmacia HGR 180 Tlajomulco
+592,11475,Farmacia UMF 181 Los Sabinos
+593,11489,Farmacia UMF 182 Tesistán
+594,11497,Farmacia UDDX CAMA Jalisco
+595,11511,Farmacia UMF 184 Cerro de la Reina
+596,11525,Farmacia UMF 65 Techaluta
+597,11545,Farmacia Hospital General de Subzona Arandas No. 185 Jalisco
+598,11559,Farmacia UMF 245 Aculco
+599,11573,Farmacia UMF 73 Amecameca
+600,11587,Farmacia UMF 54 Apaxco
+601,11601,Farmacia UMF 82 Atenco
+602,11615,Farmacia UMF 235 Atlacomulco
+603,11653,Farmacia HGZ 98 Coacalco
+604,11667,Farmacia UMF 91 Villa de las Flores
+605,11681,Farmacia UMF 184 INFONAVIT Sur
+606,11695,Farmacia UMF 188 Tepalcapa
+607,11709,Farmacia UMF 52 Cuautitlán Izcalli
+608,11723,Farmacia UMF 62 Cuautitlán
+609,11761,Farmacia HGZ 71 Chalco
+610,11775,Farmacia UMF-UMAA 180 Chalco I
+611,11789,Farmacia UMF 181 Chalco II
+612,11803,Farmacia UMF 193 Chalco
+613,11817,Farmacia UMF 195 Chalco
+614,11831,Farmacia UMF 83 Chicoloapan
+615,11845,Farmacia UMF 189 Chimalhuacán
+616,11859,Farmacia UMF 84 Chimalhuacán
+617,11903,Farmacia HGZMF 76 Xalostoc
+618,11953,Farmacia HGR 196 Fidel Velázquez
+619,11968,Farmacia UMF 191 Ecatepec
+620,11982,Farmacia UMF 67 Santa Clara
+621,11996,Farmacia UMF 68 Tulpetlac
+622,12010,Farmacia UMF 77 San Agustín
+623,12024,Farmacia UMF 92 Cd. Azteca
+624,12038,Farmacia UMF 93 Cerro Gordo
+625,12052,Farmacia UMF 190 Huixquilucan
+626,12090,Farmacia HGZ 194 El Molinito
+627,12104,Farmacia UMF 247 Zictepec
+628,12118,Farmacia UMF 70 Ayotla
+629,12132,Farmacia UMF 86 Ixtapaluca
+630,12152,Farmacia UMFH 227 Ixtapan Sal
+631,12166,Farmacia UMF 226 Ixtlahuaca
+632,12180,Farmacia UMF 56 Jilotepec
+633,12194,Farmacia UMF 88 Sta. Anita
+634,12208,Farmacia UMF 246 Jocotitlán
+635,12222,Farmacia UMF 81 Juchitepec
+636,12236,Farmacia UMF 223 Lerma
+637,12250,Farmacia UMF 237 Malinalco
+638,12271,Farmacia UMF-UMAA 231 Metepec
+639,12292,Farmacia HTO Lomas Verdes
+640,12306,Farmacia UMF 61 Naucalpan
+641,12320,Farmacia UMF 65 Río Hondo
+642,12334,Farmacia UMF 80 Satélite
+643,12348,Farmacia UMF 97 San Bartolo
+644,12362,Farmacia UMF 182 El Sol
+645,12376,Farmacia UMF 183 Rey Neza
+646,12390,Farmacia UMF 75 Netzahualcoyotl
+647,12404,Farmacia UMF 78 Netzahualcoyotl
+648,12418,Farmacia UMF 96 Tepozanes
+649,12432,Farmacia UMF 63 San Ildefonso
+650,12446,Farmacia UMF 66 Progreso
+651,12460,Farmacia UMF 236 El Oro
+652,12474,Farmacia UMF 89 Otumba
+653,12488,Farmacia UMF 87 Ozumba
+654,12502,Farmacia UMF 238 Sultepec
+655,12516,Farmacia UMF 239 Tejupilco
+656,12530,Farmacia UMF 240 Temascaltepec
+657,12544,Farmacia UMF 241 Temoaya
+658,12558,Farmacia UMF 229 Tenancingo
+659,12572,Farmacia UMF 242 Tenango
+660,12586,Farmacia UMF 69 Texcoco
+661,12624,Farmacia HGZ 53 Los Reyes Paz
+662,12638,Farmacia UMF 186 Iztacala
+663,12652,Farmacia UMF 74 San Rafael
+664,12666,Farmacia UMF 85 Tezoyuca
+665,12680,Farmacia UMF 228 Santiago
+666,12704,Farmacia HGOMF 60 Tlanepantla
+667,12742,Farmacia HGZ 58 Las Margaritas
+668,12792,Farmacia HGR 72 Gustavo Baz
+669,12807,Farmacia UMF 51 Sta. Mónica
+670,12821,Farmacia UMF 58 Las Margaritas
+671,12835,Farmacia UMF 64 Tequesquinahuac
+672,12849,Farmacia UMF 79 Valle de Ceylan
+673,12863,Farmacia UMF 95 Pantaco
+674,12882,Farmacia HGO 221 Toluca
+675,12932,Farmacia HGR 220 Toluca
+676,12947,Farmacia UMF 220 Toluca
+677,12961,Farmacia UMF 222 Toluca
+678,12975,Farmacia UMF 225 Toluca
+679,12989,Farmacia UMF 230 Toluca
+680,13003,Farmacia UMF 244 Toluca
+681,13041,Farmacia HGZ 57 La Quebrada
+682,13055,Farmacia UMF 185 Lomas de Cartagena
+683,13069,Farmacia UMF 59 Lechería
+684,13083,Farmacia UMF 233 Valle Bravo
+685,13097,Farmacia UMF 234 Colorínes
+686,13111,Farmacia UMF 232 Villa Gro
+687,13125,Farmacia UMF 243 V. Victoria
+688,13139,Farmacia UMF 224 Zinacatepec
+689,13153,Farmacia UMF 55 Zumpango
+690,13191,Farmacia HGZ 197 Texcoco
+691,13205,Farmacia UMF 248 Sn Mateo Atenco
+692,13243,Farmacia HGZ 68 Tulpetlac
+693,13264,Farmacia UMF-UMAA 198 San Rafael
+694,13278,Farmacia UMF 249 Santiago Tlaxomulco
+695,13292,Farmacia UMF 187 La Higuera
+696,13308,Farmacia UMAA 199 Tlalnepantla (AUT)
+697,13322,Farmacia UMF 250 La Magdalena
+698,13372,Farmacia HGR 200 Tecamac
+699,13423,Farmacia HGR 251 Metepec
+700,13462,Farmacia HGZ 252 Atlacomulco
+701,13470,Farmacia UDDX CAMA Coacalco
+702,13484,Farmacia UMF 37 Mineral Angangeo
+703,13510,Farmacia HGSMF 9 Apatzingán
+704,13524,Farmacia UMF 23 Infiernillo
+705,13538,Farmacia UMF 40 Coalcomán
+706,13558,Farmacia UMFH 19 Cd. Hidalgo
+707,13572,Farmacia UMF 13 Cotija
+708,13586,Farmacia UMF 42 Cuitzeo
+709,13600,Farmacia UMF 43 Churumuco
+710,13614,Farmacia UMF 46 La Huacana
+711,13628,Farmacia UMF 48 Huetamo
+712,13642,Farmacia UMF 21 Jacona
+713,13656,Farmacia UMF 6 Jiquilpan
+714,13670,Farmacia UMF 10 Jungapeo
+715,13684,Farmacia UMF 65 Villa Madero
+716,13698,Farmacia UMF 50 Maravatío
+717,13742,Farmacia HGZMF 12 Lázaro Cárdenas
+718,13756,Farmacia UMF 78 Lázaro Cárdenas
+719,13770,Farmacia UMF 31 Guacamayas
+720,13784,Farmacia UMF 71 Morelia
+721,13805,Farmacia UMF-UMAA 75 Morelia
+722,13819,Farmacia UMF 80 Morelia
+723,13833,Farmacia UMF 11 Nva. Italia
+724,13847,Farmacia UMF 52 Nvo. Urecho
+725,13867,Farmacia UMFH 20 Pátzcuaro
+726,13887,Farmacia HGS 7 La Piedad
+727,13901,Farmacia UMF 77 La Piedad
+728,13915,Farmacia UMF 54 Purépero
+729,13935,Farmacia UMFH 64 Puruandiro
+730,13949,Farmacia UMF 3 Quiroga
+731,13975,Farmacia HGSMF 17 Los Reyes
+732,13995,Farmacia UMFH 5 Sahuayo
+733,14009,Farmacia UMF 74 Tacámbaro
+734,14035,Farmacia HGSMF 24 Pedernales
+735,14049,Farmacia UMF 57 Tancítaro
+736,14069,Farmacia UMFH 26 Taretán
+737,14083,Farmacia UMF 58 Tepalcatepec
+738,14097,Farmacia UMF 79 Tlalpujahua
+739,14111,Farmacia UMF 28 Sta. Clara
+740,14131,Farmacia UMFH 25 Puruarán
+741,14145,Farmacia UMF 61 Tuzantla
+742,14183,Farmacia HGZ 8 Uruapan
+743,14197,Farmacia UMF 73 Uruapan
+744,14211,Farmacia UMF 76 Uruapan
+745,14225,Farmacia UMF 66 Villa Mar
+746,14239,Farmacia UMF 68 Vista Hermosa
+747,14253,Farmacia UMF 72 Yurécuaro
+748,14297,Farmacia HGZMF 2 Zacapu
+749,14335,Farmacia HGZ 4 Zamora
+750,14349,Farmacia UMF 70 Zinapécuaro
+751,14369,Farmacia UMFH 18 Zitácuaro
+752,14383,Farmacia UMF 27 La Mira
+753,14397,Farmacia UMF 81 Uruapan
+754,14411,Farmacia UMF 82 Zamora
+755,14449,Farmacia HGZ 83 Morelia
+756,14499,Farmacia HGR 1 Charo
+757,14514,Farmacia UMF 84 Tacícuaro
+758,14528,Farmacia UMF 85 Tarímbaro
+759,14566,Farmacia Hospital General de Zona 86
+760,14580,Farmacia UMF 8 Villa Ayala
+761,14594,Farmacia UMF 10 Chinameca
+762,14638,Farmacia HGZMF 7 Cuautla
+763,14652,Farmacia UMF 15 Casasano
+764,14708,Farmacia HGRMF 1 Cuernavaca
+765,14723,Farmacia UMF 20 Cuernavaca
+766,14737,Farmacia UMF 18 E. Zapata
+767,14751,Farmacia UMF 17 Tezoyuca
+768,14765,Farmacia UMF 21 Jantetelco
+769,14779,Farmacia UMF 3 Jiutepec
+770,14793,Farmacia UMF 4 Jojutla
+771,14807,Farmacia UMF 13 Miacatlán
+772,14821,Farmacia UMF 6 Puente Ixtla
+773,14835,Farmacia UMF 16 Temixco
+774,14849,Farmacia UMF 23 Civac
+775,14863,Farmacia UMF 22 Tepalcingo
+776,14877,Farmacia UMF 19 Tepoztlán
+777,14891,Farmacia UMF 9 Tlaltizapán
+778,14905,Farmacia UMF 11 Tlaquiltenango
+779,14919,Farmacia UMF 2 Xochitepec
+780,14933,Farmacia UMF 12 Yautepec
+781,14947,Farmacia UMF 14 Oacalco
+782,14991,Farmacia HGZMF 5 Zacatepec
+783,15005,Farmacia UMF 24 Yecapixtla
+784,15019,Farmacia UMF 49 Agualeguas
+785,15039,Farmacia UMFH 16 Allende
+786,15053,Farmacia UMF 48 Cd. Anáhuac
+787,15067,Farmacia UMF 19 Apodaca
+788,15081,Farmacia UMF 58 S. Pedro Garza
+789,15095,Farmacia UMF 54 Aramberri
+790,15109,Farmacia UMF 56 La Ascención
+791,15129,Farmacia UMFH 14 Cadereyta
+792,15143,Farmacia UMF 42 El Carmen
+793,15157,Farmacia UMF 50 Cerralvo
+794,15171,Farmacia UMF 44 Ciénega Flores
+795,15185,Farmacia UMF 51 China
+796,15199,Farmacia UMF 55 Dr. Arroyo
+797,15213,Farmacia UMF 53 Galeana
+798,15227,Farmacia UMF 52 San Rafael
+799,15241,Farmacia UMF 24 Villa García
+800,15262,Farmacia UMF-UMAA 7 San Pedro Garza
+801,15282,Farmacia UMFH 13 Gral. Teran
+802,15320,Farmacia HGZ 4 Villa Guadalupe
+803,15334,Farmacia UMF 27 V. Guadalupe
+804,15348,Farmacia UMF 29 V. Guadalupe
+805,15362,Farmacia UMF 30 Pino
+806,15376,Farmacia UMF 32 V. Guadalupe
+807,15390,Farmacia UMF 18 Hualahuises
+808,15404,Farmacia UMF 20 V. Juárez
+809,15418,Farmacia UMF 47 Lampazos
+810,15444,Farmacia HGSMF 12 Linares
+811,15470,Farmacia HGSMF 11 Montemorelos
+812,15512,Farmacia HES 25 Monterrey
+813,15535,Farmacia HC 34 Monterrey
+814,15559,Farmacia HGO 23 Monterrey
+815,15574,Farmacia HPSIQ 22 Monterrey
+816,15595,Farmacia HTO 21 Monterrey
+817,15633,Farmacia HGZ 17 Monterrey
+818,15683,Farmacia Hospital General Regional 33
+819,15728,Farmacia HGZMF 2 Monterrey
+820,15742,Farmacia UMF 15 Monterrey
+821,15756,Farmacia UMF 26 Monterrey
+822,15770,Farmacia UMF 28 Monterrey
+823,15784,Farmacia UMF 3 Monterrey
+824,15798,Farmacia UMF 35 Monterrey
+825,15812,Farmacia UMF 36 Monterrey
+826,15826,Farmacia UMF 37 Monterrey
+827,15840,Farmacia UMF 38 Monterrey
+828,15854,Farmacia UMF 39 Monterrey
+829,15868,Farmacia UMF 5 Monterrey
+830,15882,Farmacia UMF 64 Sta. Catarina
+831,15889,Farmacia UMFR 1 Monterrey
+832,15915,Farmacia HGSMF 10 Sabinas HGO.
+833,15929,Farmacia UMF 9 Salinas Victoria
+834,15973,Farmacia HGZMF 6 S. Nicolas Garza
+835,15987,Farmacia UMF 31 S. Nicolas Garza
+836,16001,Farmacia UMF 41 Dr. González
+837,16015,Farmacia UMF 43 Escobedo
+838,16029,Farmacia UMF 45 Hidalgo
+839,16043,Farmacia UMF 8 El Cercado
+840,16057,Farmacia UMF 46 Villa Aldama
+841,16073,Farmacia UMAA 65 Sto Domingo (AUT)
+842,16087,Farmacia UMF 66 Pueblo Nuevo
+843,16125,Farmacia HGZ 67 Apodaca
+844,16139,Farmacia UMF 68 Rincón de la Sierra
+845,16153,Farmacia UMF 69 Lincoln
+846,16167,Farmacia UMF 70 Zuazua
+847,16178,Farmacia UCMA
+848,16192,Farmacia UMF 71 Metroplex
+849,16206,Farmacia UMF 72 Buena Vista
+850,16220,Farmacia Unidad de Medicina Familiar No. 73
+851,16234,Farmacia Unidad de Medicina Familiar No. 74
+852,16260,Farmacia HGSMF 6 Acaponeta
+853,16274,Farmacia UMF 17 Ahuacatlán
+854,16288,Farmacia UMF 14 Compostela
+855,16302,Farmacia UMF 19 Mezcales
+856,16316,Farmacia UMF 16 La Peñita
+857,16342,Farmacia HGSMF 15 Las Varas
+858,16356,Farmacia UMF 22 San Juan Abajo
+859,16370,Farmacia UMF 18 Ixtlán Río
+860,16384,Farmacia UMF 26 Xalisco
+861,16398,Farmacia UMF 21 Pimientillo
+862,16412,Farmacia UMF 9 Ruiz
+863,16426,Farmacia UMF 13 San Blas
+864,16440,Farmacia UMF 12 Aután
+865,16484,Farmacia HGZMF 10 S. Ixcuintla
+866,16498,Farmacia UMF 4 Villa Hidalgo
+867,16512,Farmacia UMF 11 Yago
+868,16526,Farmacia UMF 7 Tecuala
+869,16564,Farmacia HGZ 1 Tepic
+870,16578,Farmacia UMF 20 Tepic
+871,16592,Farmacia UMF 24 Tepic
+872,16606,Farmacia UMF 25 Tepic
+873,16620,Farmacia UMF 5 Tepic
+874,16634,Farmacia UMF 2 Fco. Madero
+875,16660,Farmacia HGSMF 8 Tuxpan
+876,16674,Farmacia UMF 3 Cora
+877,16688,Farmacia UMF 27 San José del Valle
+878,16704,Farmacia UMAA 28 Tepic (AUT)
+879,16742,Farmacia HGZ 33 Bahía de Banderas
+880,16762,Farmacia UMRM 21 Tamazulapan
+881,16776,Farmacia UMF 23 Cd. Ixtpepec
+882,16790,Farmacia UMF 40 Ixtlán de Juárez
+883,16804,Farmacia UMF 6 Juchitan
+884,16818,Farmacia UMF 59 Loma Bonita
+885,16832,Farmacia UMF 17 Magdalena
+886,16846,Farmacia UMF 29 Barrio La Soledad
+887,16860,Farmacia UMF 26 Pinotepa
+888,16898,Farmacia HGZ-UMAA 1 Oaxaca
+889,16912,Farmacia UMF 1 Oaxaca
+890,16926,Farmacia UMF 38 FF.CC.
+891,16940,Farmacia UMF 27 Ocotlán
+892,16984,Farmacia HGZMF 2 Salina Cruz
+893,17022,Farmacia HGZ 3 Tuxtepec
+894,17036,Farmacia UMF 64 Tuxtepec
+895,17050,Farmacia UMF 13 Cuicatlán
+896,17064,Farmacia UMF 56 San Pablo Huitzo
+897,17078,Farmacia UMF 32 Puerto Escondido
+898,17092,Farmacia UMF 33 Pedro Pochutla
+899,17106,Farmacia UMF 30 San Pedro Tapanatepec
+900,17120,Farmacia UMF 57 San Pablo Villa de Etla
+901,17146,Farmacia HGSMF 41 Huatulco
+902,17160,Farmacia UMF 12 Sto. Domingo
+903,17174,Farmacia UMF 5 Sto. Domingo
+904,17188,Farmacia UMF 58 Teotitlán
+905,17202,Farmacia UMF 31 Zimatlán de Álvarez
+906,17216,Farmacia UMF 65 Sta Lucía del
+907,17230,Farmacia UMF 31 Temazcal
+908,17244,Farmacia UMF 21 Vicente Oax
+909,17258,Farmacia UMF 27 Estación El Refugio
+910,17284,Farmacia HGSMF 19 Cosolapa
+911,17298,Farmacia UMF 20 Acatlán
+912,17312,Farmacia UMF 50 Acatlán Osorio
+913,17326,Farmacia UMF 27 V. Ajalpan
+914,17340,Farmacia UMF 34 Atlixco
+915,17378,Farmacia HGZ 5 Metepec
+916,17398,Farmacia UMFH 28 Calipan
+917,17418,Farmacia UMFH 29 S. José Tilapa
+918,17432,Farmacia UMF 43 Cd. Serdán
+919,17452,Farmacia UMFH 31 Chietla
+920,17472,Farmacia UMFH 26 Atencingo
+921,17486,Farmacia UMF 32 Lagunillas
+922,17500,Farmacia UMF 19 Huauchinango
+923,17514,Farmacia UMF 41 Huejotzingo
+924,17534,Farmacia UMFH 24 Izucar Matamor
+925,17554,Farmacia HGS 10 Nuevo Necaxa
+926,17568,Farmacia UMF 18 Nuevo Necaxa
+927,17582,Farmacia UMF 37 Los Libres
+928,17596,Farmacia UMF 40 Oriental
+929,17610,Farmacia UMF 38 Palmar Bravo
+930,17652,Farmacia HES CMN Puebla
+931,17673,Farmacia HTO CMN Puebla
+932,17687,Farmacia UMF 1 Puebla
+933,17701,Farmacia UMF 13 Puebla
+934,17715,Farmacia UMF 2 Puebla
+935,17729,Farmacia UMF 21 Puebla
+936,17743,Farmacia UMF 55 Puebla
+937,17757,Farmacia UMF 57 La Margarita
+938,17771,Farmacia UMF 6 Puebla
+939,17785,Farmacia UMF 7 Sn Bartolo
+940,17799,Farmacia UMF 8 El Mayorazgo
+941,17813,Farmacia UMF 14 Pueblo Nuevo
+942,17827,Farmacia UMF 3 San Felipe
+943,17841,Farmacia UMF 4 Constancia
+944,17861,Farmacia UMFH 33 Villa Rafael
+945,17881,Farmacia UMFH 11 S. Martín Texme
+946,17895,Farmacia UMF 47 S. Miguel Xoxtla
+947,17909,Farmacia UMF 12 S. Pedro Cholula
+948,17929,Farmacia UMFH 16 Tecamachalco
+949,17967,Farmacia HGZ 15 Tehuacán
+950,17981,Farmacia UMF 30 Tehuacán
+951,17995,Farmacia UMF 42 Tepeaca
+952,18009,Farmacia UMF 49 Tetela Ocampo
+953,18047,Farmacia HGZ 23 Teziutlán
+954,18061,Farmacia UMF 22 Teziutlán
+955,18075,Farmacia UMF 25 Aire Libre
+956,18089,Farmacia UMF 44 Tlacotepec
+957,18103,Farmacia UMF 56 Mazatepec
+958,18117,Farmacia UMF 17 Xicotepec
+959,18131,Farmacia UMF 39 Zacatlán
+960,18145,Farmacia UMF 9 Santa María
+961,18159,Farmacia UMF 46 Tlatlauquitepec
+962,18197,Farmacia HGZ 20 La Margarita
+963,18211,Farmacia UMF 58 San José Chiapa
+964,18249,Farmacia HGZ 35 Cuautlancingo
+965,18299,Farmacia Hospital General Regional No. 36
+966,18326,Farmacia HGSMF 2 Cozumel
+967,18340,Farmacia UMF 6 F. Carrillo Puerto
+968,18384,Farmacia HGZMF 1 Chetumal
+969,18405,Farmacia HGP 7 Puerto Juárez
+970,18444,Farmacia HGZ 3 Cancún
+971,18458,Farmacia UMF 13 Cancún Norte
+972,18472,Farmacia UMF 14 Cancún Sur
+973,18486,Farmacia UMF 15 Cancún
+974,18500,Farmacia UMF 4 Isla Mujeres
+975,18514,Farmacia UMF 11 Playa Carmen
+976,18528,Farmacia UMF 5 Pucte Río Hondo
+977,18542,Farmacia UMF 16 Cancún
+978,18592,Farmacia HGR 17 Cancún
+979,18631,Farmacia HGZ 18 Playa del Carmen
+980,18645,Farmacia UMF 19 Los Héroes de la Salud
+981,18659,Farmacia UMF 56 Amealco
+982,18673,Farmacia UMF 12 Cadereyta
+983,18687,Farmacia UMF 66 Maconi
+984,18701,Farmacia UMF 57 Colón
+985,18715,Farmacia UMF 14 El Pueblito
+986,18729,Farmacia UMF 58 E. Montes
+987,18743,Farmacia UMF 59 Huimilpan
+988,18757,Farmacia UMF 5 P. Escobedo
+989,18807,Farmacia HGR 1 Querétaro
+990,18822,Farmacia UMF 10 S. Gregorio
+991,18836,Farmacia UMF 13 Querétaro
+992,18850,Farmacia UMF 15 Querétaro
+993,18864,Farmacia UMF 16 Querétaro
+994,18878,Farmacia UMF 2 San Cayetano
+995,18892,Farmacia UMF 11 S. R. Jaúregui
+996,18906,Farmacia UMF 9 del Tintero
+997,18920,Farmacia UMF 63 S. Joaquín
+998,18958,Farmacia HGZ 3 S. Juan del Río
+999,18972,Farmacia UMF 6 S. Juan del Río
+1000,18992,Farmacia UMFH 4 Tequisquiapan
+1001,19006,Farmacia UMF 64 Toliman
+1002,19020,Farmacia UMF 7 S. Juan del Río
+1003,19036,Farmacia UMAA 1 Querétaro (AUT)
+1004,19050,Farmacia UMF 8 El Marqués
+1005,19064,Farmacia UMF 17 Corregidora
+1006,19114,Farmacia HGR 2 El Marqués
+1007,19136,Farmacia HGP 2 Los Mochis
+1008,19175,Farmacia HGZ 49 Los Mochis
+1009,19189,Farmacia UMF 37 Los Mochis
+1010,19209,Farmacia UMFH 6 Ahome
+1011,19229,Farmacia UMFH 18 El Colorado
+1012,19249,Farmacia UMFH 7 Higuera
+1013,19269,Farmacia UMFH 13 San Miguel
+1014,19283,Farmacia UMF 5 Topolobampo
+1015,19297,Farmacia UMF 51 La Angostura
+1016,19317,Farmacia UMFH 23 La Reforma
+1017,19331,Farmacia UMF 38 La Concordia
+1018,19345,Farmacia UMF 50 Cosala
+1019,19395,Farmacia HGR 1 Culiacán
+1020,19410,Farmacia UMF 35 Culiacán
+1021,19424,Farmacia UMF 36 Culiacán
+1022,19438,Farmacia UMF 46 Culiacán
+1023,19452,Farmacia UMF 52 Culiacán
+1024,19496,Farmacia HGZMF 28 Costa Rica
+1025,19516,Farmacia UMFH 22 El Dorado
+1026,19530,Farmacia UMF 53 Inf. Barran
+1027,19544,Farmacia UMF 17 Choix
+1028,19558,Farmacia UMF 21 La Cruz
+1029,19578,Farmacia UMFH 29 Escuinapa
+1030,19592,Farmacia UMF 40 Jahuara
+1031,19612,Farmacia UMFH 8 Mochicahui
+1032,19626,Farmacia UMF 14 Santa Rosa
+1033,19670,Farmacia HGZMF 32 Guasave
+1034,19690,Farmacia UMFH 9 Ruíz Cortínez
+1035,19704,Farmacia UMF 41 Bamoa
+1036,19718,Farmacia UMF 19 Cabezón
+1037,19738,Farmacia UMFH 15 Juan José Ríos
+1038,19752,Farmacia UMF 25 Tamazula
+1039,19766,Farmacia UMF 26 La Entrada
+1040,19810,Farmacia HGZMF 3 Mazatlán
+1041,19824,Farmacia UMF 45 Mazatlán
+1042,19838,Farmacia UMF 34 E. Marmol
+1043,19852,Farmacia UMF 54 Mocorito
+1044,19866,Farmacia UMF 20 Pericos
+1045,19886,Farmacia UMFH 31 El Rosario
+1046,19912,Farmacia HGSMF 30 Guamuchil
+1047,19926,Farmacia UMF 27 San Ignacio
+1048,19952,Farmacia HGSMF 4 Navolato
+1049,19972,Farmacia UMFH 11 Villa Juárez
+1050,19986,Farmacia UMF 10 Villa Ángel
+1051,20000,Farmacia UMF 24 Bachoco
+1052,20020,Farmacia UMFH 33 El Carrizo
+1053,20034,Farmacia UMF 39 Chávez Talaman
+1054,20048,Farmacia UMF 43 San Blas
+1055,20069,Farmacia UMF-UMAA 55 Culiacán
+1056,20083,Farmacia UMF 56 Prados
+1057,20097,Farmacia UMF 29 Aquismon
+1058,20111,Farmacia UMF 26 Cárdenas
+1059,20125,Farmacia UMF 43 Cedral
+1060,20139,Farmacia UMF 23 Cerritos
+1061,20153,Farmacia UMF 8 Cd. Maíz
+1062,20167,Farmacia UMF 31 Cd. Santos
+1063,20205,Farmacia HGZ 6 Cd. Valles
+1064,20219,Farmacia UMF 3 Cd. Valles
+1065,20233,Farmacia UMF 48 La Hincada
+1066,20253,Farmacia UMFH 11 Rascon
+1067,20267,Farmacia UMF 24 Ebano
+1068,20281,Farmacia UMF 22 Guadalcazar
+1069,20295,Farmacia UMF 10 Matehuala
+1070,20309,Farmacia UMF 42 Moctezuma
+1071,20335,Farmacia HGSMF 9 Río Verde
+1072,20349,Farmacia UMF 16 S. Hidalgo
+1073,20393,Farmacia HGZMF 1 San Luis Potosí
+1074,20437,Farmacia HGZMF 2 San Luis Potosí
+1075,20451,Farmacia UMF 45 San Luis Potosí
+1076,20465,Farmacia UMF 47 San Luis Potosí
+1077,20479,Farmacia UMF 49 San Luis Potosí
+1078,20493,Farmacia UMF 7 Morales
+1079,20507,Farmacia UMF 19 S. María Río
+1080,20521,Farmacia UMF 5 Soledad Graciano
+1081,20541,Farmacia UMFH 12 Tamasopo
+1082,20555,Farmacia UMF 37 Tamazunchale
+1083,20569,Farmacia UMF 34 Tampamolon
+1084,20583,Farmacia UMF 13 El Tamuin
+1085,20597,Farmacia UMF 30 Tanlajas
+1086,20611,Farmacia UMF 46 Venegas
+1087,20625,Farmacia UMF 40 Venado
+1088,20639,Farmacia UMF 20 V. Reyes
+1089,20653,Farmacia UMF 35 V. Alfredo M.
+1090,20667,Farmacia UMF 21 V. Zaragoza
+1091,20693,Farmacia HGSMF 4 El Naranjo
+1092,20731,Farmacia HGZ 50 Tangamanga
+1093,20745,Farmacia Unidad de Medicina Familiar No. 51 María Cecilia
+1094,20759,Farmacia UMF 47 Aconchi
+1095,20785,Farmacia HGSMF 12 Aguaprieta
+1096,20799,Farmacia UMF 42 Álamos
+1097,20813,Farmacia UMF 38 Altar
+1098,20827,Farmacia UMF 28 Bácum
+1099,20841,Farmacia UMF 29 E. Fco. J. Mina
+1100,20855,Farmacia UMF 31 1o. de Mayo
+1101,20869,Farmacia UMF 30 José Bácum
+1102,20883,Farmacia UMF 13 Palma
+1103,20903,Farmacia UMFH 10 Benjamín Hill
+1104,20941,Farmacia HGZ 8 Caborca
+1105,20955,Farmacia UMF 8 Caborca
+1106,20969,Farmacia UMF 32 El Coyote
+1107,21019,Farmacia HGR 1 Cd. Obregón
+1108,21062,Farmacia HES 2 CMN Noroeste Obregón
+1109,21076,Farmacia UMF 1 Obregón
+1110,21090,Farmacia UMF 34 Cuauhtémoc
+1111,21104,Farmacia UMF 33 Cócorit
+1112,21118,Farmacia UMF 53 Marte R. Gómez
+1113,21132,Farmacia UMF 36 Quetchehueca
+1114,21146,Farmacia UMF 35 Pueblo Yaqui
+1115,21160,Farmacia UMF 55 Cananea
+1116,21174,Farmacia UMF 49 Cumpas
+1117,21200,Farmacia HGSMF 54 Empalme
+1118,21214,Farmacia UMF 15 Etchojoa
+1119,21228,Farmacia UMF 17 Villa Juárez
+1120,21242,Farmacia UMF 14 Bacobampo
+1121,21256,Farmacia UMF 41 P. Colorado
+1122,21270,Farmacia UMF 50 Esqueda
+1123,21308,Farmacia HGZ 4 Guaymas
+1124,21322,Farmacia UMF 18 C. Militar
+1125,21336,Farmacia UMF 4 Guaymas
+1126,21350,Farmacia UMF 27 Potam
+1127,21370,Farmacia UMFH 11 Vicam
+1128,21384,Farmacia UMF 39 Atotonilco
+1129,21398,Farmacia UMF 45 Bahía Lobos
+1130,21412,Farmacia UMF 56 E. Ortíz
+1131,21433,Farmacia HGP Hermosillo
+1132,21460,Farmacia HGSMF 6 Valle Hermosillo
+1133,21498,Farmacia HGZ 2 Hermosillo
+1134,21512,Farmacia UMF 2 Hermosillo
+1135,21526,Farmacia UMF 37 Hermosillo
+1136,21540,Farmacia UMF 63 Hermosillo
+1137,21554,Farmacia UMF 65 Hermosillo
+1138,21580,Farmacia HGSMF 7 Huatabampo
+1139,21594,Farmacia UMF 40 F. Sarabia
+1140,21608,Farmacia UMF 20 Jupare
+1141,21622,Farmacia UMF 26 Yavaros
+1142,21636,Farmacia UMF 21 Magdalena
+1143,21650,Farmacia UMF 48 Moctezuma
+1144,21664,Farmacia UMF 44 Naco
+1145,21690,Farmacia HGSMF 23 Nacozari
+1146,21728,Farmacia HGZ 3 Navojoa
+1147,21742,Farmacia UMF 16 San Pedro
+1148,21756,Farmacia UMF 57 Navojoa
+1149,21770,Farmacia UMF 59 Navojoa
+1150,21784,Farmacia UMF 60 Navojoa
+1151,21798,Farmacia UMF 62 Navojoa
+1152,21812,Farmacia Unidad de Medicina Familiar (UMF) 5
+1153,21826,Farmacia UMF 64 Nogales
+1154,21840,Farmacia UMF 22 Pitiquito
+1155,21860,Farmacia UMFH 51 C. Libertad
+1156,21880,Farmacia HGS 9 Puerto Peñasco
+1157,21894,Farmacia UMF 43 Rosario
+1158,21908,Farmacia UMF 46 Sahuaripa
+1159,21922,Farmacia UMF 24 Santa Ana
+1160,21936,Farmacia UMF 25 Ures
+1161,21950,Farmacia UMF 52 Sonoita
+1162,21964,Farmacia UMF 61 Navojoa
+1163,21984,Farmacia UMFH 9 Luis B. Sánchez
+1164,21998,Farmacia UMF 38 S. Luis Río Colorado
+1165,22012,Farmacia UMF 67 Obregón
+1166,22026,Farmacia UMF 9 Puerto Peñasco
+1167,22047,Farmacia UMF-UMAA 68 Hermosillo
+1168,22085,Farmacia HGZ 14 Hermosillo C/u Quemados
+1169,22105,Farmacia HGS 12 S. Luis Río Colorado
+1170,22143,Farmacia HGZ 5 Nogales
+1171,22157,Farmacia UMF 19 Agua Prieta
+1172,22171,Farmacia UMF 66 Cd Obregón
+1173,22198,Farmacia Centro de Atención Inmediata de Casos Especiales
+1174,22236,Farmacia Hospital General de Zona No. 15
+1175,22274,Farmacia Hospital General de Zona No. 16
+1176,22288,Farmacia UMF 36 Balancan
+1177,22326,Farmacia HGZ 2 Cárdenas
+1178,22340,Farmacia UMF 45 Cárdenas
+1179,22354,Farmacia UMF 41 Benito Juárez
+1180,22368,Farmacia UMF 7 Plutarco Elías
+1181,22382,Farmacia UMF 25 Sánchez Magallanes
+1182,22396,Farmacia UMF 8 Emiliano Zapata
+1183,22410,Farmacia UMF 9 Benito Juárez
+1184,22424,Farmacia UMF 5 I. Sta. Rosalía
+1185,22438,Farmacia UMF 10 Vicente Guerrero
+1186,22452,Farmacia UMF 20 Frontera
+1187,22490,Farmacia HGZ 46 Villahermosa
+1188,22504,Farmacia UMF 38 Villahermosa
+1189,22518,Farmacia UMF 39 Villahermosa
+1190,22532,Farmacia UMF 43 Villahermosa
+1191,22546,Farmacia UMF 44 Villahermosa
+1192,22560,Farmacia UMF 11 Comalcalco
+1193,22574,Farmacia UMF 22 Cunduacan
+1194,22588,Farmacia UMF 33 Emiliano Zapata
+1195,22602,Farmacia UMF 23 Huimanguillo
+1196,22616,Farmacia UMF 32 La Venta
+1197,22630,Farmacia UMF 13 Francisco Villa
+1198,22644,Farmacia UMF 12 Pedro Colorado
+1199,22658,Farmacia UMF 14 20 de Noviembre
+1200,22672,Farmacia UMF 26 Jalpa Méndez
+1201,22686,Farmacia UMF 30 Jonuta
+1202,22700,Farmacia UMF 27 Macuspana
+1203,22714,Farmacia UMF 15 Cd. PEMEX
+1204,22728,Farmacia UMF 21 Paraíso
+1205,22742,Farmacia UMF 3 Tacotalpa
+1206,22756,Farmacia UMF 18 Teapa
+1207,22782,Farmacia HGSMF 4 Tenosique
+1208,22796,Farmacia UMF 47 Villahermosa
+1209,22810,Farmacia UMF 48 Pomoca
+1210,22848,Farmacia HGZ 2A
+1211,22862,Farmacia UMF 17 S. Bernabé
+1212,22876,Farmacia UMF 10 San Pablo
+1213,22920,Farmacia HGZMF 2 Apizaco
+1214,22934,Farmacia UMF 19 Apizaco
+1215,22948,Farmacia UMF 37 Calpulalpan
+1216,22962,Farmacia UMF 9 Santa Ana
+1217,22976,Farmacia UMF 20 Huamantla
+1218,22990,Farmacia UMF 35 Nanacamilpa
+1219,23004,Farmacia UMF 22 San Pablo Monte
+1220,23018,Farmacia UMF 18 Santa Cruz
+1221,23032,Farmacia UMF 51 Teolocholco
+1222,23070,Farmacia HGZ 1 Tlaxcala
+1223,23084,Farmacia UMF 48 Tlaxco
+1224,23098,Farmacia UMF 5 Santo Toribio
+1225,23112,Farmacia UMF 6 Panzacola
+1226,23126,Farmacia UMF 7 Santa Inés
+1227,23152,Farmacia HGSMF 8 Tlaxcala
+1228,23166,Farmacia UMF 69 Abasolo
+1229,23180,Farmacia UMF 30 Villa Aldama
+1230,23194,Farmacia UMF 10 Altamira
+1231,23208,Farmacia UMF 8 E. Cuauhtémoc
+1232,23222,Farmacia UMF 34 Antiguo Morelos
+1233,23236,Farmacia UMF 20 Ciudad Camargo
+1234,23286,Farmacia HGR 6 Ciudad Madero
+1235,23301,Farmacia UMF 77 Ciudad Madero
+1236,23315,Farmacia UMF 26 Loma Alta
+1237,23329,Farmacia UMF 25 E. González
+1238,23343,Farmacia UMF 29 E. Manuel
+1239,23357,Farmacia UMF 31 Guemez
+1240,23371,Farmacia UMF 21 Nueva Cd. Guerrero
+1241,23385,Farmacia UMF 23 Ciudad Gustavo Díaz Ordaz
+1242,23399,Farmacia UMF 72 Hidalgo
+1243,23413,Farmacia UMF 68 Jiménez
+1244,23427,Farmacia UMF 28 Villa Llera
+1245,23465,Farmacia HGZ 3 Mante
+1246,23479,Farmacia UMF 2 Ciudad Limón
+1247,23493,Farmacia UMF 14 Nva. Apoloria
+1248,23531,Farmacia HGZ 13 Matamoros
+1249,23545,Farmacia UMF 36 Matamoros
+1250,23559,Farmacia UMF 79 Matamoros
+1251,23573,Farmacia UMF 12 E. Ramírez
+1252,23587,Farmacia UMF 22 Ciudad Mier
+1253,23601,Farmacia UMF 19 C. Miguel Aleman
+1254,23639,Farmacia HGZ 11 Nuevo Laredo
+1255,23653,Farmacia UMF 78 Nuevo Laredo
+1256,23667,Farmacia UMF 35 Nuevo Morelos
+1257,23681,Farmacia UMF 27 Ocampo
+1258,23719,Farmacia HGZ-UMAA 15 Ciudad Reynosa
+1259,23733,Farmacia UMF 33 Ciudad Reynosa
+1260,23747,Farmacia UMF 17 Río Bravo
+1261,23761,Farmacia UMF 66 San Fernando
+1262,23775,Farmacia UMF 70 Soto la Marina
+1263,23789,Farmacia UMF 38 Tampico
+1264,23803,Farmacia UMF 18 Valle Hermoso
+1265,23847,Farmacia HGZMF 1 Ciudad Victoria
+1266,23861,Farmacia UMF 73 Villagran Hidalgo
+1267,23875,Farmacia UMF 5 Xicotencatl
+1268,23889,Farmacia UMF 4 I. Guayalejo
+1269,23903,Farmacia UMF 24 Mante
+1270,23917,Farmacia UMF 40 Jarachina
+1271,23931,Farmacia UMF 16 Altamira
+1272,23952,Farmacia UMF-UMAA 76 Nuevo Laredo
+1273,23966,Farmacia UMF 67 Ciudad Victoria C/Rehab
+1274,23986,Farmacia HGS 17 Miguel Alemán
+1275,24007,Farmacia UMF-UMAA 39 y Rehab
+1276,24057,Farmacia HGR 270 Reynosa
+1277,24072,Farmacia UMF 41 Balcones de Alcalá
+1278,24086,Farmacia UMF 62 Medias Aguas
+1279,24100,Farmacia UMF 56 Actopan
+1280,24114,Farmacia UMF 63 El Farallón
+1281,24128,Farmacia UMF 46 Gutiérrez
+1282,24142,Farmacia UMF 22 Palmas
+1283,24156,Farmacia UMF 43 Altotonga
+1284,24170,Farmacia UMF 32 Alvarado
+1285,24184,Farmacia UMF 52 Naranjos
+1286,24198,Farmacia UMF 14 Amatlán
+1287,24212,Farmacia UMF 11 Paraje Nuevo
+1288,24226,Farmacia UMF 51 Ángel R. Cabada
+1289,24270,Farmacia HGZMF 36 José Cardel
+1290,24296,Farmacia Hospital General de Subzona con Medicina Familiar No. 12
+1291,24310,Farmacia UMF 19 Banderilla
+1292,24324,Farmacia UMF 4 Cd. Mendoza
+1293,24338,Farmacia UMF 34 Catemaco
+1294,24352,Farmacia UMF 49 Cerro Azul
+1295,24366,Farmacia UMF 17 Coatepec
+1296,24380,Farmacia UMF 54 Mahuixtlán
+1297,24394,Farmacia UMF 18 Tuzamapan
+1298,24432,Farmacia HGZ 36 Coatzacoalos
+1299,24446,Farmacia UMF 60 Coatzacoalcos
+1300,24460,Farmacia UMF 65 Congregación
+1301,24474,Farmacia UMF 66 Jalapa
+1302,24488,Farmacia UMF 67 Revolución
+1303,24526,Farmacia HGZ 8 Córdoba
+1304,24540,Farmacia UMF 61 Córdoba
+1305,24554,Farmacia UMF 64 Córdoba
+1306,24568,Farmacia UMF 23 S. José Tapia
+1307,24582,Farmacia UMF 24 S. Miguel
+1308,24626,Farmacia HGZMF 35 Cosamaloapan
+1309,24640,Farmacia UMF 40 Manlio Fabio Altamirano
+1310,24654,Farmacia UMF 42 Paraiso Nuevo
+1311,24668,Farmacia UMF 29 Los Naranjos
+1312,24682,Farmacia UMF 25 Cotaxtla
+1313,24696,Farmacia UMF 15 Cuichapa
+1314,24710,Farmacia UMF 26 I. Providencia
+1315,24724,Farmacia UMF 10 Cuitlahuac
+1316,24738,Farmacia UMF 25 S. José Abajo
+1317,24752,Farmacia UMF 59 Choapas
+1318,24766,Farmacia UMF 37 Rinconada
+1319,24780,Farmacia UMF 58 Huatusco
+1320,24794,Farmacia UMF 50 Cuatotolapan
+1321,24808,Farmacia UMF 56 V. Islas
+1322,24822,Farmacia UMF 6 Ixhuatlancillo
+1323,24836,Farmacia UMF 54 Ixmatlahuaca
+1324,24850,Farmacia UMF 5 Ixtaczoquitlán
+1325,24864,Farmacia UMF 22 Cuatlapan
+1326,24902,Farmacia HGZ 11 Jalapa
+1327,24916,Farmacia UMF 10 Jalapa
+1328,24930,Farmacia UMF 58 Jalapa
+1329,24944,Farmacia UMF 67 Jalapa
+1330,24958,Farmacia UMF 57 Jáltipan
+1331,24972,Farmacia UMF 12 La Concepción
+1332,25016,Farmacia HGZMF 50 Lerdo Tejada
+1333,25060,Farmacia HGZMF 28 Martínez de la Torre
+1334,25074,Farmacia UMF 23 S. Rafael
+1335,25088,Farmacia UMF 31 Los Robles
+1336,25132,Farmacia HGZMF 32 Minatitlán
+1337,25146,Farmacia UMF 52 Cosoleacaque
+1338,25160,Farmacia UMF 45 Misantla
+1339,25174,Farmacia UMF 3 Nogales
+1340,25200,Farmacia HGSMF 16 Omealca
+1341,25250,Farmacia HGR Orizaba
+1342,25265,Farmacia UMF 1 Orizaba
+1343,25279,Farmacia UMF 7 Orizaba
+1344,25293,Farmacia UMF 41 Otatitlán
+1345,25307,Farmacia UMF 27 Papantla
+1346,25321,Farmacia UMF 13 Paso del Macho
+1347,25335,Farmacia UMF 39 Paso Ovejas
+1348,25349,Farmacia UMF 30 Perote
+1349,25387,Farmacia HGZ 24 Poza Rica
+1350,25401,Farmacia UMF 2 Río Blanco
+1351,25415,Farmacia UMF 20 Saltabarranca
+1352,25441,Farmacia HGSMF 33 S. Andrés Tuxtla
+1353,25455,Farmacia UMF 35 Santiago Tuxtla
+1354,25469,Farmacia UMF 70 Tres Zapotes
+1355,25483,Farmacia UMF 48 Tamiahua
+1356,25497,Farmacia UMF 59 Tantoyuca
+1357,25511,Farmacia UMF 47 Alamo
+1358,25525,Farmacia UMF 38 Tenejapan
+1359,25539,Farmacia UMF 55 Texistepec
+1360,25553,Farmacia UMF 17 Laguna Chica
+1361,25567,Farmacia UMF 18 Motzorongo
+1362,25587,Farmacia HGS 33 Tierra Blanca
+1363,25601,Farmacia UMF 63 Tierra Blanca
+1364,25615,Farmacia UMF 28 Joachin
+1365,25629,Farmacia UMF 45 Tlacojalpan
+1366,25643,Farmacia UMF 30 Piedras Negras
+1367,25657,Farmacia UMF 44 Tlapacoyan
+1368,25683,Farmacia HGSMF 26 Tuxpan
+1369,25697,Farmacia UMF 38 I. Gloria
+1370,25711,Farmacia UMF 21 Zempoala
+1371,25753,Farmacia HES 14 Veracruz
+1372,25791,Farmacia HGZ 71 Veracruz
+1373,25805,Farmacia UMF-UMAA 15 Tejería
+1374,25819,Farmacia UMF 57 Veracruz
+1375,25833,Farmacia UMF 61 Veracruz
+1376,25847,Farmacia UMF 68 Veracruz
+1377,25861,Farmacia UMF 9 Yanga
+1378,25875,Farmacia UMF 53 Aguadulce
+1379,25889,Farmacia UMF 43 Tres Valles
+1380,25903,Farmacia UMF 48 Carlos Carrillo
+1381,25917,Farmacia UMF 9 El Higo
+1382,25943,Farmacia HGSMF 7 Panuco
+1383,25957,Farmacia UMF 37 Ciudad Cuauhtémoc
+1384,25971,Farmacia UMF 75 Pueblo Viejo
+1385,25985,Farmacia UMF 74 Tampico Alto
+1386,25999,Farmacia UMF 49 Gabino Barreda
+1387,26013,Farmacia UMF 66 Nanchital
+1388,26027,Farmacia UMF 44 Tuxtilla
+1389,26041,Farmacia UMF 60 Platón Sánchez
+1390,26055,Farmacia UMF 34 Juan Díaz
+1391,26069,Farmacia UMF 39 Chacaltianguis
+1392,26083,Farmacia UMF 40 Nopaltepec
+1393,26097,Farmacia UMF 47 Amatitlan
+1394,26111,Farmacia UMF 46 Acula
+1395,26125,Farmacia UMF 51 Acayucan
+1396,26139,Farmacia UMF 73 Poza Rica
+1397,26153,Farmacia UMF 74 Coatzintla
+1398,26167,Farmacia UMF 37 Coatzacoalcos
+1399,26181,Farmacia UMF 69 Coatzacoalcos
+1400,26189,Farmacia UDDX CAMA Veracruz Norte
+1401,26203,Farmacia UMF 41 Acanceh
+1402,26217,Farmacia UMF 50 Conkal
+1403,26231,Farmacia Unidad de Medicina Familiar No. 19
+1404,26245,Farmacia UMF 31 Izamal
+1405,26259,Farmacia UMF 14 Kanasin
+1406,26273,Farmacia UMF 17 Maxcanu
+1407,26315,Farmacia HES CMN Mérida
+1408,26365,Farmacia HGR 1 Mérida
+1409,26416,Farmacia HGR 12 Mérida
+1410,26431,Farmacia UMF 52 Mérida
+1411,26445,Farmacia UMF 56 Mérida
+1412,26459,Farmacia UMF 58 Mérida
+1413,26473,Farmacia UMF 59 Mérida
+1414,26487,Farmacia UMF 60 Poniente
+1415,26501,Farmacia UMF 20 Caucel
+1416,26515,Farmacia UMF 16 Komchen
+1417,26529,Farmacia UMF 57 La Ceiba
+1418,26543,Farmacia UMF 13 Chuburna
+1419,26569,Farmacia HGSMF 3 Motul
+1420,26583,Farmacia Unidad de Medicina Familiar No. 02
+1421,26597,Farmacia UMF 7 Coloradas
+1422,26611,Farmacia UMF 21 Samahil
+1423,26625,Farmacia UMF 55 Tekax
+1424,26639,Farmacia UMF 54 Ticul
+1425,26653,Farmacia UMF 49 Tixkokob
+1426,26679,Farmacia HGSMF 5 Tizimin
+1427,26693,Farmacia UMF 6 Col. Yucatán
+1428,26707,Farmacia UMF 8 Tzucacab
+1429,26733,Farmacia HGSMF 46 Uman
+1430,26753,Farmacia UMFH 4 Valladolid
+1431,26769,Farmacia UMAA 1 Mérida (AUT)
+1432,26777,Farmacia UDDX CAMA Mérida
+1433,26791,Farmacia UMF 61 Los Héroes de la Salud
+1434,26805,Farmacia UMF 18 Halachó
+1435,26819,Farmacia UMF 22 Kinchil
+1436,26833,Farmacia UMF 22 Florencia
+1437,26847,Farmacia UMF 21 Víctor Rosales
+1438,26861,Farmacia UMF 52 Cañitas de F. Pescador
+1439,26875,Farmacia UMF 9 Concepción
+1440,26889,Farmacia UMF 16 Chalchihuetes
+1441,26903,Farmacia UMF 17 Colorada
+1442,26941,Farmacia Hospital General de Zona No. 02
+1443,26955,Farmacia UMF 55 Fresnillo
+1444,26969,Farmacia UMF 3 Guadalupe
+1445,26983,Farmacia UMF 4 Guadalupe
+1446,26997,Farmacia UMF 25 Huanusco
+1447,27011,Farmacia UMF 10 Jalpa
+1448,27025,Farmacia UMF 5 Jerez
+1449,27039,Farmacia UMF 26 Juan Aldama
+1450,27053,Farmacia UMF 28 Loreto
+1451,27067,Farmacia UMF 29 Luis Moya
+1452,27081,Farmacia UMF 15 Terminal
+1453,27095,Farmacia UMF 13 Noche Buena
+1454,27109,Farmacia UMF 31 Momax
+1455,27123,Farmacia UMF 33 Morelos
+1456,27137,Farmacia UMF 11 Nochistan
+1457,27151,Farmacia UMF 35 Noria Ángeles
+1458,27165,Farmacia UMF 36 Ojocaliente
+1459,27179,Farmacia UMF 6 Río Grande
+1460,27193,Farmacia UMF 49 Sain Alto
+1461,27207,Farmacia UMF 7 Sombrerete
+1462,27221,Farmacia UMF 18 S. Martín
+1463,27235,Farmacia UMF 39 Tabasco
+1464,27249,Farmacia UMF 42 Teul González
+1465,27263,Farmacia UMF 43 Tlaltenango
+1466,27277,Farmacia UMF 44 Valparaiso
+1467,27315,Farmacia HGZ 1 Zacatecas
+1468,27329,Farmacia UMF 1 Zacatecas
+1469,27343,Farmacia UMF 14 Salaverna
+1470,27357,Farmacia UMF 27 Juchipila
+1471,27371,Farmacia UMF 57 Zacatecas
+1472,27385,Farmacia Unidad de Medicina Familiar No. 58

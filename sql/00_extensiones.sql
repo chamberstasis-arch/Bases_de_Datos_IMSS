@@ -10,6 +10,11 @@ CREATE FUNCTION fn_curp_digito(curp text) RETURNS text LANGUAGE sql IMMUTABLE PA
 SELECT ((10 - sum((strpos('0123456789ABCDEFGHIJKLMNÑOPQRSTUVWXYZ', substr(curp, i, 1)) - 1) * (19 - i)) % 10) % 10)::text
   FROM generate_series(1, 17) i
 $$;
+-- Clase de un registro (M4): el agregado médico termina en el tipo de asegurado (OR, ES, PE, FA, VO) o en el parentesco
+-- (CONY, CONC, UCIV, HIJO, HEST, HINC, PADR, MADR). Así no hace falta una columna que lo repita.
+CREATE FUNCTION fn_es_asegurado(agregado_medico text) RETURNS boolean LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
+SELECT right(agregado_medico, 2) IN ('OR', 'ES', 'PE', 'FA', 'VO')
+$$;
 -- NSS: algoritmo de Luhn sobre los 10 primeros dígitos (se duplica uno sí y uno no, empezando por el segundo).
 CREATE FUNCTION fn_nss_digito(nss text) RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$
 SELECT ((10 - sum(d / 10 + d % 10) % 10) % 10)::text

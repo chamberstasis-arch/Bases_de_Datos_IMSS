@@ -1,0 +1,450 @@
+sustancia,via,confianza,nota
+ABATACEPT,intravenosa,revisar,las dos claves son frasco ámpula (intravenosa) y jeringa (subcutánea); ficha no leída
+ABCIXIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ACETATO DE GLATIRAMER,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ACETAZOLAMIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ACETILCISTEÍNA,inhalada,revisar,se instila en la tráquea o se inhala; ficha no leída
+ACICLOVIR,intravenosa,alta,ficha del IMSS: intravenosa
+ÁCIDO AMINOCAPROICO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ÁCIDO FOLÍNICO,intravenosa,revisar,intravenosa o intramuscular; ficha no leída
+ÁCIDO TRANEXÁMICO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ÁCIDO VALPROICO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ÁCIDO ZOLEDRÓNICO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ADALIMUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+ADENOSINA,intravenosa,alta,ficha del IMSS: intravenosa
+AFLIBERCEPT,oftalmica,revisar,"se inyecta en el ojo (intravítrea), que la CHECK no tiene; «oftalmica» es lo más cercano"
+AGALSIDASA ALFA,intravenosa,alta,ficha del IMSS: intravenosa
+AGALSIDASA BETA,intravenosa,alta,ficha del IMSS: intravenosa
+AGUA INYECTABLE,intravenosa,revisar,diluyente; no es un medicamento con vía propia (se mezcla con otro para cualquier vía parenteral)
+ALEMTUZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ALGLUCOSIDASA ALFA,intravenosa,alta,ficha del IMSS: intravenosa
+ALIROCUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ALMIDÓN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ALPROSTADIL,intravenosa,alta,ficha: intravenosa
+ALTEPLASA,intravenosa,alta,ficha del IMSS: intravenosa
+AMFOTERICINA B LIPOSOMAL,intravenosa,alta,ficha del IMSS: intravenosa
+AMFOTERICINA B O ANFOTERICINA B,intravenosa,alta,ficha del IMSS: intravenosa
+AMIFOSTINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+AMIKACINA,intramuscular,alta,ficha del IMSS: intramuscular
+AMINOFILINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+AMIODARONA,intravenosa,alta,ficha del IMSS: intravenosa
+AMIVANTAMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+AMOXICILINA / ÁCIDO CLAVULÁNICO,intravenosa,alta,ficha del IMSS: intravenosa
+AMPICILINA,intramuscular,alta,ficha del IMSS: intramuscular
+ANDEXANET ALFA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ANFOTERICINA B (COMPLEJO FOSFOLÍPIDO O LIPÍDICO),intravenosa,alta,ficha del IMSS: intravenosa
+ANIDULAFUNGINA,intravenosa,alta,ficha del IMSS: intravenosa
+ANIFROLUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ANTICUERPOS MONOCLONALES CD3,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ANTITROMBINA III,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+APROTININA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ASFOTASA ALFA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ATEZOLIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ATOSIBÁN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ATROPINA,intravenosa,revisar,la ficha del IMSS pone intramuscular primero; el catálogo de hoy usa intravenosa (id 173): decidir cuál
+AUROTIOMALATO SÓDICO,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+AVELUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+AZACITIDINA,subcutanea,revisar,se aplica subcutánea o intravenosa; ficha no leída
+BASILIXIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BCG INMUNOTERAPÉUTICO,topica,revisar,"se instila en la vejiga (intravesical), que la CHECK no tiene; «topica» es lo más cercano"
+BELIMUMAB,intravenosa,revisar,intravenosa; existe presentación subcutánea; ficha no leída
+BEMIPARINA DE SODIO,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+BENCILPENICILINA BENZATÍNICA COMPUESTA,intramuscular,alta,ficha del IMSS: intramuscular
+BENCILPENICILINA PROCAÍNICA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+BENCILPENICILINA PROCAÍNICA CON BENCILPENICILINA CRISTALINA,intramuscular,alta,ficha del IMSS: intramuscular
+BENCILPENICILINA SÓDICA CRISTALINA,intramuscular,alta,ficha del IMSS: intramuscular
+BENDAMUSTINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BENRALIZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+BENZATINA BENCILPENICILINA,intramuscular,alta,ficha del IMSS: intramuscular
+BERACTANT,inhalada,revisar,se instila en la tráquea o se inhala; ficha no leída
+BETAMETASONA,intramuscular,alta,ficha del IMSS: intramuscular
+BETAMETASONA ACETATO DE Y BETAMETASONA FOSFATO DISÓDICO DE,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+BEVACIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BICARBONATO DE SODIO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BIMEKIZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+BIPERIDENO,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+BLEOMICINA,intravenosa,revisar,"admite intramuscular, intravenosa, subcutánea e intrapleural; ficha no leída"
+BLINATUMOMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BORTEZOMIB,intravenosa,revisar,intravenosa o subcutánea; ficha no leída
+BRENTUXIMAB VEDOTIN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BRIVARACETAM,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+BUPIVACAÍNA,intratecal,revisar,"ficha: epidural primero; la CHECK no tiene epidural, intratecal es la más cercana (neuroaxial)"
+BUPRENORFINA,intramuscular,alta,ficha del IMSS: intramuscular
+BUROSUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+BUSULFÁN,intravenosa,revisar,la clave junta tableta e inyectable; para la parte inyectable
+BUTILHIOSCINA O HIOSCINA,intramuscular,alta,ficha del IMSS: intramuscular
+BUTILHIOSCINA-METAMIZOL,intramuscular,revisar,ficha del IMSS lee «intravenosa» primero
+CABAZITAXEL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CALCITONINA,subcutanea,revisar,subcutánea o intramuscular; ficha no leída
+CARBETOCINA,intravenosa,revisar,intravenosa o intramuscular; ficha no leída
+CARBOPLATINO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CARBOXIMALTOSA FÉRRICA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CARFILZOMIB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CARMUSTINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CASPOFUNGINA,intravenosa,alta,ficha del IMSS: intravenosa
+CEFALOTINA,intramuscular,alta,ficha del IMSS: intramuscular
+CEFIXIMA,intramuscular,revisar,"la columna sustancia del zip está mal: son cefalosporinas inyectables (cefotaxima, ceftazidima, cefepima, etc.); ficha: intramuscular e intravenosa, la primera es intramuscular, pero el catálogo de hoy pone intravenosa a cefotaxima, ceftriaxona y ceftazidima"
+CEFTAZIDIMA-AVIBACTAM,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CEFTOLOZANO / TAZOBACTAM,intramuscular,revisar,"la columna sustancia del zip está mal: son ceftriaxona y cefuroxima inyectables; ficha: intramuscular e intravenosa, la primera es intramuscular; el catálogo de hoy pone intravenosa a ceftriaxona"
+CEREBROLYSIN,intravenosa,revisar,intravenosa o intramuscular; ficha no leída
+CERLIPONASA ALFA,intratecal,revisar,vía neuroaxial (nusinersen e intratecal; cerliponasa es intraventricular); ficha no leída
+CERTOLIZUMAB PEGOL,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+CETROELIX,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+CETUXIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CICLOFOSFAMIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CICLOSPORINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CIPROFLOXACINO,intravenosa,alta,ficha del IMSS: intravenosa
+"CISATRACURIO, BESILATO DE",intravenosa,alta,ficha del IMSS: intravenosa
+CISPLATINO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CITARABINA,intravenosa,revisar,también subcutánea e intratecal; ficha no leída
+CITRATO DE CAFEÍNA,intravenosa,revisar,la clave trae solución inyectable y solución oral; se toma la inyectable (ver mixtas)
+CLARITROMICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CLINDAMICINA,intravenosa,alta,ficha del IMSS: intravenosa
+CLOFARABINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CLONAZEPAM,intravenosa,revisar,la ampolleta se da intramuscular o intravenosa; ficha no leída (el catálogo de hoy solo tiene clonazepam oral)
+CLONIXINATO DE LISINA,intramuscular,alta,ficha del IMSS: intramuscular
+CLORANFENICOL,intramuscular,alta,ficha del IMSS: intramuscular
+CLORFENAMINA,intramuscular,revisar,"intramuscular, intravenosa o subcutánea; ficha no leída"
+CLORHIDRATO DE APOMORFINA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+CLORODIAZEPÓXIDO,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+CLOROPIRAMINA,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+CLORURO DE POTASIO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CLORURO DE RADIO 223,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CLORURO DE SODIO,intravenosa,alta,coincide con el catálogo de hoy (id 169)
+CLORURO DE SODIO Y GLUCOSA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+COLÁGENA-POLIVINILPIRROLIDONA,subdermica,alta,relleno inyectable en la dermis; ideal intradérmica
+COLISTIMETATO,intravenosa,alta,ficha: intravenosa
+COMPLEJO COAGULANTE ANTI-INHIBIDOR DEL FACTOR VIII,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+COMPLEJO DE PROTROMBINA HUMANA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+CONCENTRADO DE PROTEÍNAS HUMANAS COAGULABLES,topica,revisar,"sellador de fibrina: se aplica sobre la herida, no se inyecta"
+CORIOGONADOTROPINA ALFA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+CORTICOTROPINA,intramuscular,revisar,intramuscular o subcutánea; ficha no leída
+CULTIVO BCG,subdermica,revisar,BCG de 30 mg: parece la vacuna (intradérmica) y quedó fuera del grupo 22; ideal intradérmica; decidir si se excluye como vacuna
+DACARBAZINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DACLIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DACTINOMICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DAMOCTOCOG ALFA PEGOL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DARATUMUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DARBEPOETINA ALFA,subcutanea,revisar,subcutánea o intravenosa; ficha no leída
+DAUNORUBICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DEFIBROTIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DEGARELIX,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+DENOSUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+DESMOPRESINA,intravenosa,alta,ficha: intravenosa
+DEXAMETASONA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DEXMEDETOMIDINA,intravenosa,alta,ficha del IMSS: intravenosa
+DEXRAZOXANO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DEXTRÁN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DIAZEPAM,intravenosa,revisar,la ficha del IMSS pone intramuscular primero; el catálogo de hoy usa intravenosa (id 157): decidir cuál
+DIAZÓXIDO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DICLOFENACO,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+DICLOXACILINA,intravenosa,alta,ficha: intravenosa
+DIFENHIDRAMINA,intramuscular,alta,ficha del IMSS: intramuscular
+DIFENIDOL,intramuscular,alta,ficha del IMSS: intramuscular
+DIGOXINA,intravenosa,alta,ficha del IMSS: intravenosa
+DIMENHIDRINATO,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+DIPIRIDAMOL,intravenosa,alta,ficha del IMSS: intravenosa
+DOBUTAMINA,intravenosa,alta,ficha del IMSS: intravenosa
+DOCETAXEL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DOPAMINA,intravenosa,alta,ficha del IMSS: intravenosa
+DOXICICLINA,intravenosa,revisar,"solución de 20 mg en ampolleta de 5 mL, sin la palabra «inyectable»; podría ser de uso intrapleural; ficha no leída"
+DOXORUBICINA O DOXORRUBICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+DULAGLUTIDA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+DUPILUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+DURVALUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+EFEDRINA,intramuscular,alta,ficha del IMSS: intramuscular
+ELOSULFASA ALFA,intravenosa,alta,ficha del IMSS: intravenosa
+EMICIZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ENFORTUMAB VEDOTINA,intravenosa,alta,anticuerpo conjugado de infusión intravenosa
+ENFUVIRTIDA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ENOXAPARINA,subcutanea,alta,coincide con el catálogo de hoy (id 92)
+ENOXAPARINA SÓDICA,subcutanea,alta,coincide con el catálogo de hoy (id 92)
+ENTECAVIR,intravenosa,alta,ficha del IMSS: intravenosa
+EPINEFRINA,intravenosa,revisar,la ficha del IMSS pone subcutánea primero; el catálogo de hoy usa intravenosa (id 172): decidir cuál
+EPIRUBICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+EPTACOG ALFA (FACTOR DE COAGULACIÓN VII ALFA RECOMBINANTE,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ERGOMETRINA,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+ERITROPOYETINA,subcutanea,alta,coincide con el catálogo de hoy (id 168); también admite intravenosa
+ERITROPOYETINA THETA O EPOETINA THETA,subcutanea,revisar,subcutánea o intravenosa; ficha no leída
+ESMOLOL,intravenosa,alta,ficha del IMSS: intravenosa
+ESPESOLIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ESTRADIOL VALERATO DE,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+ESTREPTOMICINA,intramuscular,alta,ficha del IMSS: intramuscular
+ESTREPTOQUINASA,intravenosa,alta,ficha del IMSS: intravenosa
+ETANERCEPT,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ETOFENAMATO,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+ETOMIDATO,intravenosa,alta,ficha del IMSS: intravenosa
+ETOPÓSIDO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+EVOLOCUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+EXENATIDA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+FACTOR ANTIHEMOFÍLICO HUMANO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FACTOR DE CRECIMIENTO EPIDÉRMICO HUMANO RECOMBINANTE (FCEhr),subcutanea,revisar,"ficha: intralesional (alrededor de la úlcera del pie diabético), que la CHECK no tiene"
+FACTOR IX Ó NONACOG ALFA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+"FACTOR VIII ANTIHEMOFILICO HUMANO, FACTOR DE VON WILLEBRAND",intravenosa,alta,vía habitual; ficha del IMSS no consultada
+"FACTOR VIII ANTIHEMOFILICO, FACTOR DE VON WILLEBRAND",intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FACTOR VIII DE LA COAGULACIÓN HUMANO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FACTOR VIII DE LA COAGULACIÓN SANGUÍNEA HUMANO/FACTOR DE VON WILLEBRAND,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FACTOR VIII RECOMBINANTE,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FACTOR X DE COAGULACIÓN HUMANO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FARICIMAB,oftalmica,revisar,"se inyecta en el ojo (intravítrea), que la CHECK no tiene; «oftalmica» es lo más cercano"
+FENITOÍNA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FENTANILO,intravenosa,revisar,la lectura de la ficha dio «local» (error de lectura); ampolleta de uso intravenoso o epidural
+FIBRINÓGENO HUMANO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FILGRASTIM,subcutanea,revisar,subcutánea o intravenosa; ficha no leída
+FITOMENADIONA,intramuscular,revisar,"intramuscular, intravenosa o subcutánea; ficha no leída"
+FLUCONAZOL,intravenosa,alta,ficha del IMSS: intravenosa
+FLUDARABINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FLUMAZENIL,intravenosa,alta,ficha del IMSS: intravenosa
+FLUNITRAZEPAM,intravenosa,revisar,intravenosa o intramuscular; ficha no leída
+FLUOROURACILO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FLUPENTIXOL,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+FOLITROPINA ALFA O FOLITROPINA BETA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+FOLITROPINA ALFA/ LUTROPINA ALFA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+FOLITROPINA BETA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+FONDAPARINUX,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+FOSAPREPITANT,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FOSFATO DE POTASIO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+FOSFOLÍPIDOS DE PULMÓN PORCINO,inhalada,revisar,se instila en la tráquea o se inhala; ficha no leída
+FULVESTRANT,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+FUROSEMIDA,intravenosa,alta,coincide con el catálogo de hoy (id 77); la clave junta tableta e inyectable y aquí cuenta la inyectable
+GALSULFASA,intravenosa,alta,ficha del IMSS: intravenosa
+GANCICLOVIR,intravenosa,alta,ficha del IMSS: intravenosa
+GEMCITABINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+GENTAMICINA,intramuscular,alta,ficha del IMSS: intramuscular
+GLOBULINA EQUINA ANTITIMOCÍTICA HUMANA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+GLUCAGON,subcutanea,revisar,"subcutánea, intramuscular o intravenosa; ficha no leída"
+GLUCONATO DE CALCIO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+GLUCOSA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+GOLIMUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+GONADOTROFINA CORIÓNICA,intramuscular,alta,ficha del IMSS: intramuscular
+GONADOTROFINAS POSTMENOPÁUSICAS HUMANAS,intramuscular,revisar,intramuscular o subcutánea; ficha no leída
+GRANISETRÓN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+GUSELKUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+HALOPERIDOL,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+HEMINA HUMANA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+HEPARINA,intravenosa,alta,coincide con el catálogo de hoy (id 91); también admite subcutánea
+HIALURONATO DE SODIO,subcutanea,revisar,"jeringa prellenada de uso intraarticular, que la CHECK no tiene; ninguna vía de la CHECK la describe"
+HIDRALAZINA,intravenosa,revisar,la ficha lee intramuscular; uso habitual intravenoso en urgencia hipertensiva
+HIDROCORTISONA,intravenosa,alta,ficha del IMSS: intravenosa
+HIDROXIPROGESTERONA CAPROATO DE,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+HIDROXOCOBALAMINA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+HIERRO DEXTRÁN,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+IBUPROFENO,intravenosa,alta,ficha del IMSS: intravenosa
+ICATIBANT,subcutanea,alta,ficha del IMSS: subcutanea
+IDARUBICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+IDARUCIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+IDURSULFASA,intravenosa,alta,ficha del IMSS: intravenosa
+IFOSFAMIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+IMIGLUCERASA,intravenosa,alta,ficha del IMSS: intravenosa
+IMIPENEM Y CILASTATINA,intravenosa,alta,ficha del IMSS: intravenosa
+INCLISIRAN,subcutanea,alta,ficha del IMSS: subcutanea
+INDOMETACINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+INFLIXIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+INHIBIDOR DE LA ESTERASA C1 HUMANO,intravenosa,alta,ficha del IMSS: intravenosa
+INMUNOGLOBULINA ANTI D,intramuscular,alta,"vía habitual; ficha del IMSS no consultada; inmunoglobulina fuera del grupo 22: D7 la deja entrar, decidir si se excluye"
+INMUNOGLOBULINA ANTILINFOCITOS T HUMANOS,intravenosa,alta,"vía habitual; ficha del IMSS no consultada; inmunoglobulina fuera del grupo 22: D7 la deja entrar, decidir si se excluye"
+INMUNOGLOBULINA G NO MODIFICADA,intravenosa,alta,"ficha del IMSS: intravenosa; inmunoglobulina fuera del grupo 22: D7 la deja entrar, decidir si se excluye"
+INMUNOGLOBULINA HUMANA,intravenosa,alta,"ficha del IMSS: intravenosa; inmunoglobulina fuera del grupo 22: D7 la deja entrar, decidir si se excluye"
+INMUNOGLOBULINA HUMANA NORMAL SUBCUTÁNEA,subcutanea,alta,"ficha: subcutánea (lo dice el nombre); inmunoglobulina fuera del grupo 22: D7 la deja entrar, decidir si se excluye"
+INOTERSEN,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+INOTUZUMAB OZOGAMICINA,intravenosa,alta,anticuerpo conjugado de infusión intravenosa
+INSULINA ASPARTA / INSULINA ASPARTA PROTAMINA,subcutanea,alta,ficha del IMSS: subcutanea
+INSULINA ASPÁRTICA Y/O ASPARTA,subcutanea,revisar,la lectura dio intravenosa en una clave (uso hospitalario de la insulina rápida); la vía principal es subcutánea
+INSULINA DEGLUDEC,subcutanea,alta,ficha del IMSS: subcutanea
+INSULINA DETEMIR,subcutanea,alta,ficha del IMSS: subcutanea
+INSULINA GLARGINA,subcutanea,alta,ficha del IMSS: subcutanea
+INSULINA GLULISINA,subcutanea,alta,ficha del IMSS: subcutanea
+INSULINA HUMANA,subcutanea,alta,ficha del IMSS: subcutanea
+INSULINA LISPRO,subcutanea,alta,ficha del IMSS: subcutanea
+"INSULINA LISPRO, LISPRO PROTAMINA",subcutanea,alta,ficha del IMSS: subcutanea
+INTERFERÓN,subcutanea,revisar,"interferón alfa: subcutánea, intramuscular o intravenosa; ficha no leída"
+INTERFERÓN (BETA),subcutanea,revisar,subcutánea o intramuscular según el producto; ficha no leída
+IPILIMUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+IRINOTECAN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ISATUXIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ISOPRENALINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+"ISOSORBIDA, DINITRATO DE",intravenosa,alta,ficha del IMSS: intravenosa
+IXEKIZUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+KETAMINA,intravenosa,alta,ficha del IMSS: intravenosa
+KETOROLACO,intramuscular,alta,ficha del IMSS: intramuscular
+L-ASPARAGINASA,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+L-ORNITINA-L-ASPARTATO,intravenosa,alta,ficha del IMSS: intravenosa
+LABETALOL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+LACOSAMIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+LANADELUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+LANREOTIDA,subcutanea,alta,ficha del IMSS: subcutanea
+LARONIDASA,intravenosa,alta,ficha del IMSS: intravenosa
+LEUPRORELINA,intramuscular,revisar,intramuscular o subcutánea según presentación; ficha no leída
+LEVOFLOXACINO,intravenosa,alta,ficha del IMSS: intravenosa
+LEVOMEPROMAZINA,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+LEVOSIMENDAN,intravenosa,alta,ficha del IMSS: intravenosa
+LIDOCAÍNA,subcutanea,revisar,ficha: infiltración (y la ampolleta antiarrítmica es intravenosa); el catálogo de hoy usa subcutánea para la lidocaína (id 174)
+"LIDOCAÍNA, EPINEFRINA",subcutanea,revisar,"ficha: infiltración; vía ideal infiltración, que la CHECK no tiene"
+LINEZOLID,intravenosa,alta,ficha del IMSS: intravenosa
+LIPEGFILGRASTIM,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+LIRAGLUTIDA,subcutanea,alta,ficha del IMSS: subcutanea
+LIXISENATIDA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+LURBINECTEDINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+LUTROPINA ALFA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+MAGNESIO SULFATO DE,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+MANITOL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+MARAVIROC,intravenosa,alta,ficha del IMSS: intravenosa
+MECLORETAMINA,intravenosa,revisar,también se usa por vía intracavitaria; ficha no leída
+MEDROXIPROGESTERONA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+MEDROXIPROGESTERONA Y CIPIONATO DE ESTRADIOL,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+MEPOLIZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+MESILATO DE ERIBULINA,intravenosa,alta,antineoplásico de infusión intravenosa
+MESNA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+METAMIZOL SÓDICO,intramuscular,alta,ficha del IMSS: intramuscular
+METENOLONA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+METILPREDNISOLONA,intravenosa,revisar,la ficha del IMSS pone intramuscular primero; el catálogo de hoy usa intravenosa (id 112): decidir cuál
+"METILTIONINO, CLORURO DE (Azul de metileno)",intravenosa,alta,vía habitual; ficha del IMSS no consultada
+METOCLOPRAMIDA,intravenosa,revisar,la ficha del IMSS pone intramuscular primero; el catálogo de hoy usa intravenosa (id 121): decidir cuál
+METOTREXATO,intravenosa,revisar,"intramuscular, intravenosa o intratecal; ficha no leída (el catálogo de hoy solo tiene el oral, id 185)"
+METOXI-POLIETILENGLICOL ERITROPOYETINA BETA,subcutanea,revisar,subcutánea o intravenosa; ficha no leída
+METRONIDAZOL,intravenosa,alta,ficha: intravenosa; coincide con el catálogo de hoy (id 49)
+MIDAZOLAM,intravenosa,revisar,la ficha del IMSS pone intramuscular primero; el catálogo de hoy usa intravenosa (id 158): decidir cuál
+MIFAMURTIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+MILRINONA,intravenosa,alta,ficha del IMSS: intravenosa
+MITOMICINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+MITOXANTRONA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+MOLGRAMOSTIM,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+MORFINA,intravenosa,alta,"ficha: intravenosa (coincide con el catálogo de hoy, id 20)"
+MOROCTOCOG ALFA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+MOXIFLOXACINO,intravenosa,alta,ficha del IMSS: intravenosa
+NADROPARINA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+NALBUFINA,intramuscular,revisar,"intramuscular, intravenosa o subcutánea; ficha no leída"
+NALOXONA,intramuscular,alta,ficha del IMSS: intramuscular
+NATALIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+NAXITAMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+NEOSTIGMINA,intramuscular,alta,ficha del IMSS: intramuscular
+NESIRITIDA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+NIMODIPINO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+NITROPRUSIATO DE SODIO,intravenosa,alta,ficha del IMSS: intravenosa
+NIVOLUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+NOREPINEFRINA,intravenosa,alta,ficha del IMSS: intravenosa
+NORETISTERONA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+NORETISTERONA Y ESTRADIOL,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+NUSINERSEN,intratecal,revisar,vía neuroaxial (nusinersen e intratecal; cerliponasa es intraventricular); ficha no leída
+OBINUTUZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+OCRELIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+OCTOCOG ALFA (FACTOR VIII DE LA COAGULACIÓN SANGUÍNEA HUMANA RECOMBINANTE ADNr),intravenosa,alta,vía habitual; ficha del IMSS no consultada
+OCTREOTIDA,subcutanea,revisar,la ficha dice intramuscular o subcutánea según presentación (la suspensión de liberación prolongada es intramuscular)
+OFATUMUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+OLANZAPINA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+OMALIZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+OMEPRAZOL O PANTOPRAZOL,intravenosa,alta,ficha del IMSS: intravenosa
+ONASEMNOGENE ABEPARVOVEC,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+ONDANSETRÓN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+OPRELVEKINA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ORCIPRENALINA,intravenosa,revisar,"intravenosa, intramuscular o subcutánea; ficha no leída"
+ORFENADRINA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+OXALIPLATINO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+OXITETRACICLINA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+OXITOCINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PACLITAXEL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PACLITAXEL UNIDO A ALBÚMINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PALIPERIDONA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+PALIVIZUMAB,intramuscular,alta,ficha del IMSS: intramuscular
+PALONOSETRÓN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PANITUMUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PARACETAMOL,intravenosa,alta,ficha del IMSS: intravenosa
+PARICALCITOL,intravenosa,alta,ficha del IMSS: intravenosa
+PEGASPARGASA,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+PEGFILGRASTIM,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+PEGINTERFERÓN ALFA,subcutanea,alta,ficha del IMSS: subcutanea
+PEMBROLIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PEMETREXED,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PENTAMIDINA,intramuscular,alta,ficha del IMSS: intramuscular
+PENTOXIFILINA,intravenosa,alta,ficha del IMSS: intravenosa
+PERFENAZINA,intramuscular,revisar,ficha no leída
+PERTUZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PERTUZUMAB / TRASTUZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+PIPERACILINA-TAZOBACTAM,intravenosa,alta,ficha del IMSS: intravenosa
+PLASMA HUMANO CONGELADO,intravenosa,alta,hemoderivado de transfusión; la clave no trae descripción
+PLERIXAFOR,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+POLATUZUMAB VEDOTINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+POLIDOCANOL,intravenosa,revisar,escleroterapia: inyección intravenosa en la várice; la ficha dice «local»
+POLIGELINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PRALATREXATO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+"PRILOCAÍNA, FELIPRESINA",subcutanea,revisar,"cartucho dental, infiltración; ninguna vía de la CHECK la describe"
+PROPOFOL,intravenosa,alta,ficha del IMSS: intravenosa
+PROPRANOLOL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+PROTAMINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+QUINUPRISTINA-DALFOPRISTINA,intravenosa,alta,ficha del IMSS: intravenosa
+r-L-ASPARAGINASA,intramuscular,revisar,intramuscular o intravenosa; ficha no leída
+RALTITREXED,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+RANIBIZUMAB,oftalmica,revisar,"se inyecta en el ojo (intravítrea), que la CHECK no tiene; «oftalmica» es lo más cercano"
+RANITIDINA,intravenosa,revisar,intravenosa o intramuscular; ficha no leída
+RAVULIZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+REMIFENTANILO,intravenosa,alta,ficha del IMSS: intravenosa
+RISANKIZUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+RISPERIDONA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+RITUXIMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+"ROCURONIO, BROMURO DE",intravenosa,alta,ficha del IMSS: intravenosa
+ROMIPLOSTIM,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ROMOSOZUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+ROPIVACAINA,subcutanea,revisar,ficha: infiltración y epidural; ninguna está en la CHECK
+RURIOCTOCOG ALFA PEGOL,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SACITUZUMAB GOVITECÁN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SATRALIZUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+SEBELIPASA ALFA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SECUKINUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+SEMAGLUTIDA,subcutanea,alta,ficha del IMSS: subcutanea
+SEROALBÚMINA HUMANA O ALBÚMINA HUMANA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SIMOCTOCOG ALFA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SOLUCIÓN HARTMANN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SOMATOSTATINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+SOMATROPINA,subcutanea,revisar,la lectura dio intramuscular en algunas claves; la hormona de crecimiento se aplica subcutánea
+SUGAMMADEX,intravenosa,alta,ficha del IMSS: intravenosa
+SUMATRIPTÁN,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+"SUXAMETONIO, CLORURO DE",intravenosa,alta,ficha del IMSS: intravenosa
+TACROLIMUS,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TALIDOMIDA,intramuscular,revisar,la columna sustancia del zip está mal: las dos claves son teicoplanina inyectable; ficha: intramuscular e intravenosa
+TALIGLUCERASA ALFA,intravenosa,alta,ficha del IMSS: intravenosa
+TECLISTAMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+TENECTEPLASA,intravenosa,alta,ficha del IMSS: intravenosa
+TERBUTALINA,subcutanea,revisar,subcutánea o intravenosa; ficha no leída
+TERIPARATIDA,subcutanea,alta,ficha del IMSS: subcutanea
+TERLIPRESINA,intravenosa,alta,ficha del IMSS: intravenosa
+TESTOSTERONA,intramuscular,alta,ficha del IMSS: intramuscular
+TEZEPELUMAB,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+TIGECICLINA,intravenosa,alta,ficha del IMSS: intravenosa
+TINZAPARINA SÓDICA,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+TIOPENTAL SÓDICO,intravenosa,alta,ficha del IMSS: intravenosa
+TIOTEPA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TIROFIBAN,intravenosa,alta,ficha del IMSS: intravenosa
+TIROTROPINA ALFA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+TOCILIZUMAB,intravenosa,revisar,las cuatro claves mezclan frasco ámpula (intravenosa) y jeringa o pluma (subcutánea); ficha no leída
+TOPOTECÁN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TOXINA BOTULÍNICA TIPO A,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+TRABECTEDINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TRAMADOL,intramuscular,alta,ficha del IMSS: intramuscular
+TRASTUZUMAB,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TRASTUZUMAB DERUXTECAN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TRASTUZUMAB EMTANSINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TREPROSTINIL,subcutanea,revisar,subcutánea o intravenosa en infusión; ficha no leída
+TRIMETOPRIMA Y SULFAMETOXAZOL,intravenosa,alta,ficha del IMSS: intravenosa
+TRINITRATO DE GLICERILO,intravenosa,alta,ficha del IMSS: intravenosa
+TRIÓXIDO DE ARSÉNICO,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TRIPTORELINA,intramuscular,alta,vía habitual; ficha del IMSS no consultada
+TROPISETRÓN,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+TUROCTOCOG ALFA (FACTOR VIII DE COAGULACIÓN HUMANO DE ORIGEN ADN RECOMBINANTE),intravenosa,alta,vía habitual; ficha del IMSS no consultada
+UROFOLITROPINA,subcutanea,revisar,subcutánea o intramuscular; ficha no leída
+USTEKINUMAB,subcutanea,alta,ficha del IMSS: subcutanea
+VALGANCICLOVIR,intravenosa,alta,ficha del IMSS: intravenosa
+VASOPRESINA,intramuscular,alta,ficha del IMSS: intramuscular
+VECURONIO,intravenosa,alta,ficha del IMSS: intravenosa
+VEDOLIZUMAB,intravenosa,alta,ficha del IMSS: intravenosa
+VELAGLUCERASA ALFA,intravenosa,alta,ficha del IMSS: intravenosa
+VERAPAMILO,intravenosa,alta,ficha del IMSS: intravenosa
+VERTEPORFINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+VESTRONIDASA ALFA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+VINBLASTINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+VINCRISTINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+VINORELBINA,intravenosa,alta,vía habitual; ficha del IMSS no consultada
+VOLANESORSÉN,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+VORICONAZOL,intravenosa,alta,ficha del IMSS: intravenosa
+VUTRISIRÁN,subcutanea,alta,vía habitual; ficha del IMSS no consultada
+ZIDOVUDINA,intravenosa,alta,ficha del IMSS: intravenosa
+ZUCLOPENTIXOL,intramuscular,alta,vía habitual; ficha del IMSS no consultada

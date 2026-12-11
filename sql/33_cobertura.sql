@@ -78,8 +78,12 @@ SELECT 'patron', count(*),
        count(*) FILTER (WHERE patron_id NOT IN (SELECT r.patron_id FROM registro_patronal r JOIN registro_usado USING (registro_patronal_id)))
   FROM patron
 UNION ALL
-SELECT 'medicamento', count(*), count(*) FILTER (WHERE medicamento_id NOT IN (SELECT medicamento_id FROM detalle_receta))
-  FROM medicamento
+-- solo los que tienen su posología en datos/reglas/medicamentos.csv (vista regla_medicamentos): el catálogo ampliado (M5) trae
+-- unas 1,700 claves más que no se recetan
+SELECT 'medicamento (con regla)', count(*), count(*) FILTER (WHERE medicamento_id NOT IN (SELECT medicamento_id FROM detalle_receta))
+  FROM medicamento m
+ WHERE EXISTS (SELECT 1 FROM regla_medicamentos x WHERE x.dosis_maxima_dia IS NOT NULL AND lower(m.nombre) ~ x.patron
+                  AND (x.presentacion IS NULL OR lower(m.presentacion) ~ x.presentacion))
 UNION ALL
 SELECT 'estudio', count(*), count(*) FILTER (WHERE estudio_id NOT IN (SELECT estudio_id FROM detalle_solicitud))
   FROM estudio

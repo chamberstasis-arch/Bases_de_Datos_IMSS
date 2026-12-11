@@ -4,9 +4,7 @@ CREATE TABLE derechohabiente (
     derechohabiente_id SERIAL CONSTRAINT pk_derechohabiente PRIMARY KEY,
     nss                CHAR(11)    NOT NULL CONSTRAINT ck_derechohabiente_nss CHECK (nss ~ '^[0-9]{11}$'),
     agregado_medico    VARCHAR(10) NOT NULL,
-    tipo_registro      VARCHAR(12) NOT NULL CONSTRAINT ck_derechohabiente_tipo_registro CHECK (tipo_registro IN
-                       ('asegurado', 'beneficiario')),
-    curp               CHAR(18)    NOT NULL       -- sin UNIQUE: hasta dos registros por persona, uno de cada tipo
+    curp               CHAR(18)    NOT NULL       -- sin UNIQUE: hasta dos registros por persona, uno de cada clase
                        CONSTRAINT ck_derechohabiente_curp CHECK (curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'),
     nombres            VARCHAR(80) NOT NULL,
     primer_apellido    VARCHAR(60) NOT NULL,
@@ -29,7 +27,6 @@ CREATE TABLE derechohabiente (
     telefono           VARCHAR(15)  CONSTRAINT ck_derechohabiente_telefono CHECK (telefono ~ '^[0-9]{10}$'),
     correo_electronico VARCHAR(100) CONSTRAINT ck_derechohabiente_correo CHECK (correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
     CONSTRAINT uq_derechohabiente_nss_agregado UNIQUE (nss, agregado_medico),
-    CONSTRAINT uq_derechohabiente_curp_tipo_registro UNIQUE (curp, tipo_registro),
     CONSTRAINT ck_derechohabiente_nss_digito CHECK (right(nss, 1) = fn_nss_digito(nss)),
     CONSTRAINT ck_derechohabiente_curp_digito CHECK (right(curp, 1) = fn_curp_digito(curp)),
     -- la CURP lleva la fecha de nacimiento (AAMMDD) y el sexo de la persona
@@ -44,11 +41,13 @@ CREATE TABLE derechohabiente (
     CONSTRAINT ck_derechohabiente_defuncion CHECK (fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento)
 );
 COMMENT ON TABLE derechohabiente IS '[ENTIDAD] {derechohabiencia} Persona con derecho a atención médica';
--- Una persona física (CURP) tiene a lo más dos registros, uno de cada tipo_registro: 'asegurado' (su NSS; el agregado
--- médico termina en OR, ES, PE, FA o VO y no cambia) y 'beneficiario' (el NSS de su titular; el agregado termina en
+-- Una persona física (CURP) tiene a lo más dos registros, uno de cada clase: asegurado (su NSS; el agregado
+-- médico termina en OR, ES, PE, FA o VO y no cambia) y beneficiario (el NSS de su titular; el agregado termina en
 -- su parentesco). El agregado médico vive solo aquí: en un registro de beneficiario se recalcula, junto con el NSS,
 -- cada vez que se da de alta un registro nuevo en beneficiario (disparador); el historial queda en beneficiario.
--- Cada registro tiene su expediente: una persona llega a tener dos. Sus datos personales coinciden (disparador).
+-- La clase la dice el agregado médico (fn_es_asegurado), por eso no hay una columna aparte (M4) y el índice único va sobre
+-- la CURP y esa clase. Cada registro tiene su expediente: una persona llega a tener dos. Sus datos personales coinciden (disparador).
+CREATE UNIQUE INDEX uq_derechohabiente_curp_clase ON derechohabiente (curp, fn_es_asegurado(agregado_medico));
 
 -- parentesco del familiar con su titular: CONY cónyuge, CONC concubina(o), UCIV unión civil, HIJO menor de 16 años,
 -- HEST estudiante de 16 a 25, HINC mayor de 16 con incapacidad, PADR padre, MADR madre.
@@ -68,7 +67,10 @@ CREATE TABLE beneficiario (
     CONSTRAINT ex_beneficiario_una_pareja EXCLUDE USING gist
                (titular_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('CONY', 'CONC', 'UCIV')),
     CONSTRAINT ex_beneficiario_un_padre EXCLUDE USING gist
-               (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR'))
+               (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR')),
+    -- D1: un familiar tiene un titular a la vez; la baja con uno y el alta con otro el mismo día no se traslapan
+    CONSTRAINT ex_beneficiario_un_titular EXCLUDE USING gist
+               (familiar_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&)
 );
 COMMENT ON TABLE beneficiario IS '[ASOCIATIVA] {derechohabiencia} Quién es beneficiario de quién y con qué parentesco, con historial';
 CREATE UNIQUE INDEX uq_beneficiario_vigente ON beneficiario (titular_id, familiar_id) WHERE fecha_baja IS NULL;

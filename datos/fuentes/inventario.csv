@@ -91,3 +91,6 @@ Estudios,medicamento_catalogo_completo.csv,f50cfe222e1ae648fc22004535c7a782897dc
 Estudios,medicamento_primer_nivel.csv,58641e26866d38e6502317b9e6ccbc9434543fc72e01ea1059bad5be9c2e5550,Estudios.zip,"catálogo de medicamentos (M5, paso H3)"
 Estudios,nivel_atencion.csv,c96a0876a25e871272eb6df49a738888650211cfbc805954dc9c864dce0d3108,Estudios.zip,"catálogo de medicamentos (M5, paso H3)"
 Farmacia,farmacia.csv,9854bc2399e4fc848b01cff6a2558031768ca4ce8287dacff2b495dc7c58ebf7,datos/fuentes/farmacia.csv,"catálogo de farmacias (M2, paso B5); 1,472 filas; se depura en datos/depurar_catalogos.py"
+Medicamentos,medicamento_via.csv,78907ab010c0bb8d91084f920d4ed6913f055001486c6aa863bd21b7d5245b2a,datos/fuentes/medicamento_via.csv,"vía principal de cada sustancia con presentación inyectable o parenteral (M5, H3; preparación del 11 de diciembre)"
+Medicamentos,vias_por_forma.csv,56e85b321ed5875c909b3b6be252ca13cc992356aabdf8cdff366e6aed37871e,datos/fuentes/vias_por_forma.csv,"vía de cada forma farmacéutica y las claves que caen en ella (M5, H3)"
+Medicamentos,claves_17.csv,cc1246d15067bdea583c280d658e1f511beee501ac88447b08958da7f37b37df,datos/fuentes/claves_17.csv,"clave de los 17 medicamentos del proyecto que el zip no empareja; 6 la tienen (M5, H3)"

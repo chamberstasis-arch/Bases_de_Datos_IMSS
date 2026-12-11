@@ -190,3 +190,23 @@ insulina,,,,^(E1[0-4]|O24),,,,,,,,,CNIS 2025
 ^metotrexato$,^tableta 2\.5 mg$,,cada 7 días,^(M05|M06|L40),^(O|Z3[2-6]),,3 tabletas;4 tabletas,,30,ambulatorio,25 mg por semana,D,CNIS 2025
 ^ciprofloxacino$,^soluci[óÓ]n [óÓ]tica 3 mg/ml \(frasco gotero 10 ml\)$,1,cada 12 horas,,,,3 gotas en el oído afectado,3 gotas en el oído afectado,7,ambulatorio,uso ótico,C,CNIS 2025
 ^fluocinolona / neomicina / polimixina b / lidoca[íÍ]na$,^soluci[óÓ]n [óÓ]tica \(frasco gotero 5 ml\)$,,cada 12 horas;cada 24 horas,,,,3 gotas en el oído afectado,3 gotas en el oído afectado,7,ambulatorio,uso ótico,B,CNIS 2025
+atorvastatina|pravastatina,,,,,,estatina,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^enalapril$|^captopril$,,,,,,IECA,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^losartán$|^telmisartán$,,,,,,ARA II,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^omeprazol$|^pantoprazol$,,,,,,IBP,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^clonazepam$|^diazepam$|^midazolam$,,,,,,benzodiacepina,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^glibenclamida$|^glimepirida$,,,,,,sulfonilurea,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^fluoxetina$|^sertralina$|^amitriptilina$,,,,,,antidepresivo,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^metoprolol$|^propranolol$,,,,,,betabloqueador,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^amlodipino$|^nifedipino$,,,,,,calcioantagonista,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^hidroclorotiazida$|^clortalidona$,,,,,,tiazida,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^sitagliptina$|^linagliptina$,,,,,,iDPP4,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^dapagliflozina$|^empagliflozina$,,,,,,iSGLT2,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^acenocumarol$|^warfarina$,,,,,,anticoagulante oral,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^tramadol$|^morfina$|^buprenorfina$,,,,,,opioide,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^prednisona$|^dexametasona$|^metilprednisolona$,,,,,,corticoide sistémico,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^cefalexina$|^cefuroxima$|^cefotaxima$|^ceftriaxona$|^ceftazidima$,,,,,,cefalosporina,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^amoxicilina|^ampicilina$|^dicloxacilina$|^bencilpenicilina,,,,,,penicilina,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^ciprofloxacino$|^levofloxacino$,,,,,,quinolona,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^azitromicina$|^claritromicina$|^eritromicina$,,,,,,macrólido,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"
+^loratadina$|^clorfenamina$|^difenhidramina$,,,,,,antihistamínico,,,,,,,"Familia terapéutica: una receta no lleva dos de la misma (plan de aleatorización §4.9)"

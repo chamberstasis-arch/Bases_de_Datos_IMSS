@@ -161,18 +161,17 @@ CREATE FUNCTION fn_derechohabiente_validar() RETURNS trigger LANGUAGE plpgsql AS
 BEGIN
     -- agregado médico: número, sexo (M/F), año de nacimiento y tipo de asegurado (registro de asegurado) o
     -- parentesco (registro de beneficiario)
-    IF NEW.agregado_medico !~ (CASE NEW.tipo_registro WHEN 'asegurado' THEN '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO)$'
-                                   ELSE '^[0-9][MF][0-9]{4}(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$' END)
+    IF NEW.agregado_medico !~ '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO|CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'
        OR substr(NEW.agregado_medico, 2, 1) <> (CASE NEW.sexo WHEN 'H' THEN 'M' ELSE 'F' END)
        OR substr(NEW.agregado_medico, 3, 4) <> to_char(NEW.fecha_nacimiento, 'YYYY') THEN
-        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo, al año de nacimiento o al registro de %s',
-                                   NEW.agregado_medico, NEW.tipo_registro));
+        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo ni al año de nacimiento, o no termina en un tipo de asegurado ni en un parentesco',
+                                   NEW.agregado_medico));
     END IF;
     IF NOT fn_cp_del_estado(NEW.codigo_postal, NEW.estado) THEN
         PERFORM fn_rechazar(format('El código postal %s no es del estado %s', NEW.codigo_postal, NEW.estado));
     END IF;
-    IF TG_OP = 'UPDATE' AND NEW.tipo_registro <> OLD.tipo_registro THEN
-        PERFORM fn_rechazar('El tipo de registro no cambia: la persona puede tener otro registro del otro tipo');
+    IF TG_OP = 'UPDATE' AND fn_es_asegurado(NEW.agregado_medico) <> fn_es_asegurado(OLD.agregado_medico) THEN
+        PERFORM fn_rechazar('Un registro de asegurado no pasa a beneficiario ni al revés: la persona puede tener otro registro de la otra clase');
     END IF;
     -- el segundo registro de una persona (CURP) lleva sus mismos datos personales; al cambiarlos en uno, el
     -- automático los copia al otro
@@ -260,7 +259,7 @@ BEGIN
     IF baja > LEAST(b.fecha_defuncion, t.fecha_defuncion) THEN
         PERFORM fn_rechazar('El beneficiario sigue vigente después de la defunción del titular o del familiar');
     END IF;
-    IF t.tipo_registro <> 'asegurado' THEN
+    IF NOT fn_es_asegurado(t.agregado_medico) THEN
         PERFORM fn_rechazar(format('El titular %s es un registro de beneficiario: el titular es un registro de asegurado',
                                    NEW.titular_id));
     END IF;
@@ -291,7 +290,7 @@ BEGIN
     SELECT nss INTO numero FROM derechohabiente WHERE derechohabiente_id = r.titular_id;
     UPDATE derechohabiente
        SET nss = numero, agregado_medico = fn_agregado_medico(derechohabiente_id, numero, r.parentesco)
-     WHERE derechohabiente_id = NEW.familiar_id AND tipo_registro = 'beneficiario'
+     WHERE derechohabiente_id = NEW.familiar_id AND NOT fn_es_asegurado(agregado_medico)
        AND (nss, right(agregado_medico, 4)) IS DISTINCT FROM (numero, r.parentesco);
     RETURN NULL;
 END $$;
@@ -400,7 +399,7 @@ DECLARE p derechohabiente; reg registro_patronal; fin date := fn_fin_afiliacion(
 BEGIN
     SELECT * INTO p FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id;
     SELECT * INTO reg FROM registro_patronal WHERE registro_patronal_id = NEW.registro_patronal_id;
-    IF p.tipo_registro <> 'asegurado' THEN
+    IF NOT fn_es_asegurado(p.agregado_medico) THEN
         PERFORM fn_rechazar(format('El derechohabiente %s es un registro de beneficiario: la afiliación va en su registro de asegurado',
                                    NEW.derechohabiente_id));
     END IF;
@@ -721,17 +720,69 @@ CREATE TRIGGER tg_documento BEFORE INSERT OR UPDATE ON ingreso FOR EACH ROW EXEC
 CREATE TRIGGER tg_documento BEFORE INSERT OR UPDATE ON incapacidad FOR EACH ROW EXECUTE FUNCTION fn_documento_validar();
 
 -- ======================================== Farmacia
--- Al entregar piezas, la receta queda surtida en ese momento
-CREATE FUNCTION fn_detalle_receta_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
+-- La farmacia de una unidad es su área de categoría 'farmacia' (M2)
+CREATE FUNCTION fn_farmacia_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF NOT fn_en_carga() AND NEW.cantidad_surtida > 0 THEN
-        UPDATE receta SET fecha_surtido = GREATEST(LOCALTIMESTAMP(0), fecha_expedicion)
-         WHERE receta_id = NEW.receta_id AND fecha_surtido IS NULL;
+    IF NOT EXISTS (SELECT 1 FROM area_unidad au JOIN area_medica m USING (area_medica_id)
+                    WHERE au.area_unidad_id = NEW.area_unidad_id AND m.categoria = 'farmacia') THEN
+        PERFORM fn_rechazar(format('El área %s no es de categoría farmacia', NEW.area_unidad_id));
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON farmacia FOR EACH ROW EXECUTE FUNCTION fn_farmacia_validar();
+
+-- Un surtido (M7): no entrega más de lo recetado entre todos los de su renglón; cae dentro del plazo de la receta (M8:
+-- desde que se expide hasta su vencimiento) y no después de la defunción del paciente; es de una cita atendida; y la
+-- farmacia es la de la unidad de la cita o la de la UMF de adscripción vigente del paciente ese día. El horario de la
+-- farmacia y la regla de nivel del medicamento se revisan en bloque (sql/13).
+CREATE FUNCTION fn_surtido_validar() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE x record; unidad_farmacia integer; dia date := NEW.fecha_hora::date;
+BEGIN
+    SELECT dr.cantidad, r.fecha_expedicion, r.fecha_vencimiento, c.estatus, c.derechohabiente_id AS paciente,
+           au.unidad_medica_id AS unidad_cita, p.fecha_defuncion
+      INTO x
+      FROM detalle_receta dr JOIN receta r USING (receta_id) JOIN cita c USING (cita_id)
+      JOIN area_unidad au ON au.area_unidad_id = c.area_unidad_id
+      JOIN derechohabiente p ON p.derechohabiente_id = c.derechohabiente_id
+     WHERE dr.detalle_receta_id = NEW.detalle_receta_id;
+    IF NEW.cantidad + coalesce((SELECT sum(s.cantidad) FROM surtido s WHERE s.detalle_receta_id = NEW.detalle_receta_id
+                                   AND s.surtido_id IS DISTINCT FROM NEW.surtido_id), 0) > x.cantidad THEN
+        PERFORM fn_rechazar('Los surtidos de un renglón no pueden entregar más piezas de las recetadas');
+    END IF;
+    IF NEW.fecha_hora < x.fecha_expedicion THEN
+        PERFORM fn_rechazar('Surtido anterior a la expedición de la receta');
+    END IF;
+    IF dia > x.fecha_vencimiento THEN
+        PERFORM fn_rechazar('Surtido después del vencimiento de la receta');
+    END IF;
+    IF dia > x.fecha_defuncion THEN
+        PERFORM fn_rechazar('Surtido después de la defunción del paciente');
+    END IF;
+    IF x.estatus <> 'atendida' THEN
+        PERFORM fn_rechazar('Solo se surte la receta de una cita atendida');
+    END IF;
+    SELECT au.unidad_medica_id INTO unidad_farmacia
+      FROM farmacia f JOIN area_unidad au USING (area_unidad_id) WHERE f.farmacia_id = NEW.farmacia_id;
+    IF unidad_farmacia <> x.unidad_cita AND NOT EXISTS (
+           SELECT 1 FROM adscripcion s JOIN consultorio k USING (consultorio_id) JOIN area_unidad a2 ON a2.area_unidad_id = k.area_unidad_id
+            WHERE s.derechohabiente_id = x.paciente AND a2.unidad_medica_id = unidad_farmacia
+              AND s.fecha_inicio <= dia AND coalesce(s.fecha_fin, 'infinity') >= dia) THEN
+        PERFORM fn_rechazar('La farmacia que surte es la de la unidad de la cita o la de la UMF de adscripción del paciente');
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON surtido FOR EACH ROW EXECUTE FUNCTION fn_surtido_validar();
+
+-- Cambiar el vencimiento de una receta no deja fuera del plazo un surtido ya hecho
+CREATE FUNCTION fn_receta_vencimiento() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM surtido s JOIN detalle_receta d USING (detalle_receta_id)
+                WHERE d.receta_id = NEW.receta_id AND s.fecha_hora::date > NEW.fecha_vencimiento) THEN
+        PERFORM fn_rechazar('El nuevo vencimiento deja fuera del plazo un surtido ya hecho');
     END IF;
     RETURN NULL;
 END $$;
-CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF cantidad_surtida ON detalle_receta
-    FOR EACH ROW EXECUTE FUNCTION fn_detalle_receta_automatico();
+CREATE TRIGGER tg_vencimiento AFTER UPDATE OF fecha_vencimiento ON receta FOR EACH ROW EXECUTE FUNCTION fn_receta_vencimiento();
 
 -- ======================================== Laboratorio y gabinete
 -- Realizar un estudio admite la solicitud si aún no lo estaba
@@ -957,10 +1008,10 @@ BEGIN
     SELECT c.derechohabiente_id, d.fecha_defuncion INTO paciente, muerte
       FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.cita_id = NEW.cita_id;
     IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
-                    WHERE a.derechohabiente_id = paciente AND m.clave NOT IN ('PE', '40') AND a.fecha_alta <= NEW.fecha_inicio
+                    WHERE a.derechohabiente_id = paciente AND m.clave NOT IN ('PE', '40', '32', '33') AND a.fecha_alta <= NEW.fecha_inicio
                       AND (a.fecha_baja IS NULL OR a.fecha_baja > NEW.fecha_inicio)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= NEW.fecha_inicio)) THEN
-        PERFORM fn_rechazar('Solo un asegurado con empleo vigente al iniciar recibe incapacidad');
+        PERFORM fn_rechazar('Solo un asegurado con empleo vigente al iniciar recibe incapacidad (ni pensionados, ni 40, ni 32 ni 33: sin subsidio, D4)');
     END IF;
     IF NEW.fecha_inicio > muerte THEN
         PERFORM fn_rechazar('La incapacidad empieza después de la defunción');

@@ -19,6 +19,7 @@ BEGIN;
 \copy area_unidad (area_unidad_id, unidad_medica_id, area_medica_id, piso_ala, estatus) FROM 'datos/catalogos/organizacion/area_unidad.csv' WITH (FORMAT csv, HEADER true)
 \copy detalle_estudio (detalle_estudio_id, estudio_id, parametro_id) FROM 'datos/catalogos/laboratorio/detalle_estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy registro_patronal (registro_patronal_id, patron_id, subdelegacion_id, numero_registro, clase, fraccion, prima, estatus) FROM 'datos/catalogos/afiliacion/registro_patronal.csv' WITH (FORMAT csv, HEADER true)
+\copy farmacia (farmacia_id, area_unidad_id, nombre) FROM 'datos/catalogos/clinica/farmacia.csv' WITH (FORMAT csv, HEADER true)
 
 -- Los IDs se insertaron explícitos: avanzar las secuencias.
 SELECT setval(pg_get_serial_sequence('organo_desconcentrado', 'organo_id'), (SELECT max(organo_id) FROM organo_desconcentrado)) \g /dev/null
@@ -33,6 +34,7 @@ SELECT setval(pg_get_serial_sequence('estudio', 'estudio_id'), (SELECT max(estud
 SELECT setval(pg_get_serial_sequence('area_unidad', 'area_unidad_id'), (SELECT max(area_unidad_id) FROM area_unidad)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('detalle_estudio', 'detalle_estudio_id'), (SELECT max(detalle_estudio_id) FROM detalle_estudio)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('registro_patronal', 'registro_patronal_id'), (SELECT max(registro_patronal_id) FROM registro_patronal)) \g /dev/null
+SELECT setval(pg_get_serial_sequence('farmacia', 'farmacia_id'), (SELECT max(farmacia_id) FROM farmacia)) \g /dev/null
 
 COMMIT;
 ANALYZE;

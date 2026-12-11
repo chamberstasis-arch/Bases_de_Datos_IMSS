@@ -76,7 +76,7 @@ Todo esto espera al profesor o al equipo; el modelo no se tocó para no adelanta
 | v17 | 36 | 266 | 47 | 12 |
 | v18 | 36 | 262 | 47 | 12 |
 | v19 | 36 | 263 | 48 | 13 |
-| **v20** | **36** | **265** | **47** | **12** |
+| **v20** | **36** | **264** | **47** | **12** |
 <!-- /CONTEO -->
 
 ## Tablas
@@ -255,8 +255,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `derechohabiente_id` | SERIAL | PK | no |  |
 | `nss` | CHAR(11) |  | no | el beneficiario lleva el NSS de su titular |
 | `agregado_medico` | VARCHAR(10) |  | no | solo aquí; en un registro de beneficiario se recalcula con cada registro nuevo en beneficiario |
-| `tipo_registro` | VARCHAR(12) |  | no | asegurado o beneficiario; no cambia |
-| `curp` | CHAR(18) |  | no | sin UNIQUE: hasta dos registros por persona, uno de cada tipo_registro |
+| `curp` | CHAR(18) |  | no | sin UNIQUE de la columna: hasta dos registros por persona, uno de cada clase (el índice único usa la clase del agregado médico) |
 | `nombres` | VARCHAR(80) |  | no |  |
 | `primer_apellido` | VARCHAR(60) |  | no |  |
 | `segundo_apellido` | VARCHAR(60) |  | sí |  |
@@ -277,9 +276,9 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `telefono` | VARCHAR(15) |  | sí |  |
 | `correo_electronico` | VARCHAR(100) |  | sí |  |
 
-Restricciones: `UNIQUE (nss, agregado_medico)` · `UNIQUE (curp, tipo_registro)  (a lo más un registro de asegurado y uno de beneficiario por persona)` · `nss ~ '^[0-9]{11}$'` · `tipo_registro IN ('asegurado', 'beneficiario')` · `curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'` · `sexo IN ('H', 'M')` · `fecha_nacimiento <= CURRENT_DATE` · `fecha_alta >= fecha_nacimiento` · `fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento` · `tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')` · `codigo_postal ~ '^[0-9]{5}$'` · `telefono ~ '^[0-9]{10}$'` · `correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'` · `right(nss, 1) = fn_nss_digito(nss)  (Luhn)` · `right(curp, 1) = fn_curp_digito(curp)` · `substr(curp, 5, 6) = to_char(fecha_nacimiento, 'YYMMDD') AND substr(curp, 11, 1) = sexo` · `(substr(curp, 17, 1) ~ '[0-9]') = (fecha_nacimiento < DATE '2000-01-01')  (la posición 17 es dígito antes del 2000 y letra desde el 2000)` · `btrim(nombres) <> '' AND btrim(primer_apellido) <> '' AND btrim(calle) <> '' AND btrim(numero_exterior) <> '' AND btrim(colonia) <> '' AND btrim(municipio) <> '' AND btrim(estado) <> ''`
+Restricciones: `UNIQUE (nss, agregado_medico)` · `UNIQUE (curp, fn_es_asegurado(agregado_medico))  (índice con expresión: a lo más un registro de asegurado y uno de beneficiario por persona)` · `nss ~ '^[0-9]{11}$'` · `curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'` · `sexo IN ('H', 'M')` · `fecha_nacimiento <= CURRENT_DATE` · `fecha_alta >= fecha_nacimiento` · `fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento` · `tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')` · `codigo_postal ~ '^[0-9]{5}$'` · `telefono ~ '^[0-9]{10}$'` · `correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'` · `right(nss, 1) = fn_nss_digito(nss)  (Luhn)` · `right(curp, 1) = fn_curp_digito(curp)` · `substr(curp, 5, 6) = to_char(fecha_nacimiento, 'YYMMDD') AND substr(curp, 11, 1) = sexo` · `(substr(curp, 17, 1) ~ '[0-9]') = (fecha_nacimiento < DATE '2000-01-01')  (la posición 17 es dígito antes del 2000 y letra desde el 2000)` · `btrim(nombres) <> '' AND btrim(primer_apellido) <> '' AND btrim(calle) <> '' AND btrim(numero_exterior) <> '' AND btrim(colonia) <> '' AND btrim(municipio) <> '' AND btrim(estado) <> ''`
 
-Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de diciembre): los dígitos verificadores del NSS (Luhn) y de la CURP, la CURP con la fecha de nacimiento, el siglo (posición 17) y el sexo de la persona, y nombre y domicilio no vacíos.
+Cambios: M4 (11 de diciembre): se quita `tipo_registro`. Era redundante: el final del agregado médico ya dice si el registro es de asegurado (OR, ES, PE, FA, VO) o de beneficiario (el parentesco). La UNIQUE (curp, tipo_registro) pasa a un índice único sobre la CURP y esa clase (`fn_es_asegurado(agregado_medico)`), así que sigue habiendo a lo más dos registros por persona, uno de cada clase. Restricciones nuevas (PR del equipo, 10 de diciembre): los dígitos verificadores del NSS (Luhn) y de la CURP, la CURP con la fecha de nacimiento, el siglo (posición 17) y el sexo de la persona, y nombre y domicilio no vacíos.
 
 #### `beneficiario`
 

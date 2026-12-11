@@ -29,7 +29,8 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `laboratorio/parametro.csv` | 179 |
 | `laboratorio/detalle_estudio.csv` | 229 |
 | `clinica/especialidad.csv` | 75 |
-| `clinica/medicamento.csv` | 187 |
+| `clinica/medicamento.csv` | 1,864 |
+| `clinica/farmacia.csv` | 1,472 |
 | `clinica/diagnostico.csv` | 1,004 |
 | `clinica/sintoma.csv` | 1,000 |
 | `clinica/triage_color.csv` | 5 |
@@ -50,9 +51,9 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `apartados/registro_patronal.csv` | 4 |
 | `apartados/afiliacion.csv` | 31 |
 | `apartados/direccion.csv` | 1 |
-| `bitacora.csv` | 9,164 |
+| `bitacora.csv` | 9,165 |
 | `observaciones.csv` | 14 |
-| `manifiesto.csv` | 55 |
+| `manifiesto.csv` | 56 |
 
 ## Para qué sirve cada archivo (manifiesto.csv)
 
@@ -60,7 +61,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 |---|---:|
 | apartado | 4 |
 | apoyo | 9 |
-| carga | 14 |
+| carga | 15 |
 | control | 2 |
 | referencia | 11 |
 | regla | 15 |
@@ -71,6 +72,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 |---|---|---:|
 | amc_b_con_laboratorio | area_unidad | 306 |
 | amc_c_mayor_capacidad | area_unidad | 49 |
+| catalogo_ampliado_M5 | medicamento | 1 |
 | clave_en_minusculas | triage_gravedad | 3 |
 | clave_no_vacia | obesidad | 1 |
 | columna_renombrada | obesidad | 1 |

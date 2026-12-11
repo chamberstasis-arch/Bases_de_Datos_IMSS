@@ -205,21 +205,20 @@ SELECT 'Registro de beneficiario sin el NSS del titular o el parentesco de su re
   LEFT JOIN LATERAL (SELECT t.nss, b.parentesco FROM beneficiario b JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id
                       WHERE b.familiar_id = d.derechohabiente_id
                       ORDER BY b.fecha_alta DESC, b.beneficiario_id DESC LIMIT 1) u ON true
- WHERE d.tipo_registro = 'beneficiario'
+ WHERE NOT fn_es_asegurado(d.agregado_medico)
    AND (u.nss IS NULL OR u.nss <> d.nss OR right(d.agregado_medico, 4) <> u.parentesco)
 UNION ALL
 SELECT 'Agregado médico que no corresponde al sexo, al año de nacimiento o al tipo de registro', count(*)
   FROM derechohabiente d
- WHERE d.agregado_medico !~ CASE d.tipo_registro WHEN 'asegurado' THEN '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO)$'
-                              ELSE '^[0-9][MF][0-9]{4}(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$' END
+ WHERE d.agregado_medico !~ '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO|CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'
     OR substr(d.agregado_medico, 2, 1) <> CASE d.sexo WHEN 'H' THEN 'M' ELSE 'F' END
     OR substr(d.agregado_medico, 3, 4) <> to_char(d.fecha_nacimiento, 'YYYY')
 UNION ALL
 SELECT 'Afiliación de un registro de beneficiario', count(*)
-  FROM afiliacion a JOIN derechohabiente d USING (derechohabiente_id) WHERE d.tipo_registro <> 'asegurado'
+  FROM afiliacion a JOIN derechohabiente d USING (derechohabiente_id) WHERE NOT fn_es_asegurado(d.agregado_medico)
 UNION ALL
 SELECT 'Titular que no es un registro de asegurado', count(*)
-  FROM beneficiario b JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id WHERE t.tipo_registro <> 'asegurado'
+  FROM beneficiario b JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id WHERE NOT fn_es_asegurado(t.agregado_medico)
 UNION ALL
 SELECT 'Derechohabiente con afiliación vigente a la fecha de corte y sin adscripción vigente', count(*)
   FROM derechohabiente d, corte
@@ -426,9 +425,29 @@ SELECT 'Triage o nota de urgencias fuera del periodo de la urgencia', count(*)
  WHERE c.tipo = 'urgencia' AND (t.cuando < c.fecha_hora OR t.cuando > c.fecha_hora_egreso_urgencias)
 -- ---- Farmacia y laboratorio
 UNION ALL
-SELECT 'Receta surtida sin piezas entregadas, o no surtida con piezas', count(*)
-  FROM receta r
- WHERE (r.fecha_surtido IS NOT NULL) <> EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_id = r.receta_id AND d.cantidad_surtida > 0)
+SELECT 'Renglón de receta con más piezas surtidas que recetadas', count(*)
+  FROM detalle_receta d
+ WHERE (SELECT sum(s.cantidad) FROM surtido s WHERE s.detalle_receta_id = d.detalle_receta_id) > d.cantidad
+UNION ALL
+SELECT 'Surtido anterior a la expedición de su receta, posterior a su vencimiento o a la defunción del paciente, o de una cita no atendida', count(*)
+  FROM surtido s JOIN detalle_receta d USING (detalle_receta_id) JOIN receta r USING (receta_id) JOIN cita c USING (cita_id)
+  JOIN derechohabiente p ON p.derechohabiente_id = c.derechohabiente_id
+ WHERE s.fecha_hora < r.fecha_expedicion OR s.fecha_hora::date > r.fecha_vencimiento OR s.fecha_hora::date > p.fecha_defuncion
+    OR c.estatus <> 'atendida'
+UNION ALL
+SELECT 'Surtido en una farmacia que no es la de la unidad de la cita ni la de la UMF de adscripción del paciente', count(*)
+  FROM surtido s JOIN detalle_receta d USING (detalle_receta_id) JOIN receta r USING (receta_id) JOIN cita c USING (cita_id)
+  JOIN area_unidad ac ON ac.area_unidad_id = c.area_unidad_id
+  JOIN farmacia f ON f.farmacia_id = s.farmacia_id JOIN area_unidad af ON af.area_unidad_id = f.area_unidad_id
+ WHERE af.unidad_medica_id <> ac.unidad_medica_id
+   AND NOT EXISTS (SELECT 1 FROM adscripcion a JOIN consultorio k USING (consultorio_id) JOIN area_unidad a2 ON a2.area_unidad_id = k.area_unidad_id
+                    WHERE a.derechohabiente_id = c.derechohabiente_id AND a2.unidad_medica_id = af.unidad_medica_id
+                      AND a.fecha_inicio <= s.fecha_hora::date AND coalesce(a.fecha_fin, 'infinity') >= s.fecha_hora::date)
+UNION ALL
+SELECT 'Surtido fuera del horario de la unidad de su farmacia', count(*)
+  FROM surtido s JOIN farmacia f USING (farmacia_id) JOIN area_unidad af ON af.area_unidad_id = f.area_unidad_id
+  JOIN unidad_medica u ON u.unidad_medica_id = af.unidad_medica_id
+ WHERE s.fecha_hora::time < u.hora_apertura OR s.fecha_hora::time > u.hora_cierre
 UNION ALL
 SELECT 'Estudio realizado o liberado por quien no puede', count(*)
   FROM detalle_solicitud d

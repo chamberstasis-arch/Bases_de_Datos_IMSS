@@ -36,7 +36,7 @@ SELECT 'violación', x.regla, x.n FROM (
   SELECT 'Beneficiario cuyo familiar no es un registro de beneficiario, o que es la misma persona (CURP) que su titular' AS regla,
          (SELECT count(*) FROM beneficiario r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
             JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
-           WHERE b.tipo_registro <> 'beneficiario' OR b.curp = t.curp) AS n
+           WHERE fn_es_asegurado(b.agregado_medico) OR b.curp = t.curp) AS n
   UNION ALL SELECT 'Beneficiario dado de alta antes de nacer o antes de la primera afiliación de su titular',
          (SELECT count(*) FROM beneficiario r JOIN derechohabiente b ON b.derechohabiente_id = r.familiar_id
            WHERE r.fecha_alta < b.fecha_nacimiento
@@ -76,7 +76,7 @@ SELECT 'violación', x.regla, x.n FROM (
               OR (r.parentesco = 'MADR' AND b.primer_apellido IS DISTINCT FROM t.segundo_apellido))
   -- titular → afiliación → registro patronal → subdelegación → OOAD
   UNION ALL SELECT 'Registro de asegurado sin ninguna afiliación',
-         (SELECT count(*) FROM derechohabiente d WHERE d.tipo_registro = 'asegurado'
+         (SELECT count(*) FROM derechohabiente d WHERE fn_es_asegurado(d.agregado_medico)
              AND NOT EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id))
   UNION ALL SELECT 'Afiliación vigente en un registro patronal de otro estado que el domicilio (salvo los registros del IMSS: 33, 40 y pensionados)',
          (SELECT count(*) FROM afiliacion_vigente a JOIN derechohabiente d USING (derechohabiente_id)
@@ -112,11 +112,11 @@ SELECT 'violación', x.regla, x.n FROM (
               OR s.frecuencia_respiratoria NOT BETWEEN 5 AND 80 OR s.presion_sistolica <= s.presion_diastolica
               OR s.peso NOT BETWEEN 0.4 AND 300 OR s.talla NOT BETWEEN 0.25 AND 2.3 OR s.glucosa NOT BETWEEN 20 AND 800
               OR (s.imc IS NOT NULL AND abs(s.imc - s.peso / (s.talla * s.talla)) > 0.15))
-  UNION ALL SELECT 'Hospitalización de más de un año, incapacidad con un fin que no da sus días, o receta con más piezas surtidas que recetadas',
+  UNION ALL SELECT 'Hospitalización de más de un año, incapacidad con un fin que no da sus días, o renglón de receta con más piezas surtidas que recetadas',
          (SELECT count(*) FROM v_ingreso WHERE dias_estancia > 365)
        + (SELECT count(*) FROM incapacidad WHERE fecha_fin <> fecha_inicio + dias_autorizados - 1)
-       + (SELECT count(*) FROM receta r WHERE r.fecha_surtido < r.fecha_expedicion
-             OR EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_id = r.receta_id AND d.cantidad_surtida > d.cantidad))
+       + (SELECT count(*) FROM detalle_receta d
+           WHERE (SELECT sum(s.cantidad) FROM surtido s WHERE s.detalle_receta_id = d.detalle_receta_id) > d.cantidad)
 ) x;
 
 -- =================================================================================== casos (al menos uno)
@@ -188,7 +188,7 @@ WITH vale AS (SELECT a.derechohabiente_id FROM afiliacion a, corte36 c
      con_derecho AS (SELECT derechohabiente_id FROM vale
                      UNION SELECT r.familiar_id FROM beneficiario r JOIN vale v ON v.derechohabiente_id = r.titular_id, corte36 c
                             WHERE r.fecha_baja IS NULL OR r.fecha_baja >= c.d)
-SELECT d.tipo_registro, k.derechohabiente_id IS NOT NULL AS con_derecho, count(*) AS registros, count(*) FILTER (WHERE x.n > 0) AS con_citas,
+SELECT CASE WHEN fn_es_asegurado(d.agregado_medico) THEN 'asegurado' ELSE 'beneficiario' END AS clase, k.derechohabiente_id IS NOT NULL AS con_derecho, count(*) AS registros, count(*) FILTER (WHERE x.n > 0) AS con_citas,
        round(avg(coalesce(x.n, 0)), 1) AS promedio,
        percentile_disc(0.5) WITHIN GROUP (ORDER BY coalesce(x.n, 0)) AS mediana,
        percentile_disc(0.95) WITHIN GROUP (ORDER BY coalesce(x.n, 0)) AS p95,

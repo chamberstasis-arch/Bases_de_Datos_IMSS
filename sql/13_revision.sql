@@ -141,8 +141,16 @@ SELECT 'Arroja: estudio de laboratorio liberado al que le faltan resultados de s
 UNION ALL
 SELECT 'Arroja: estudio de laboratorio liberado sin ningún resultado (todo estudio de laboratorio lleva parámetros)', count(*)
   FROM detalle_solicitud d JOIN estudio_laboratorio l ON l.estudio_id = d.estudio_id
+  JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
+  JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente h ON h.derechohabiente_id = c.derechohabiente_id
  WHERE d.fecha_hora_liberacion IS NOT NULL
    AND NOT EXISTS (SELECT 1 FROM resultado r WHERE r.detalle_solicitud_id = d.detalle_solicitud_id)
+   -- quien no tiene grupo sanguíneo registrado no lleva resultado de grupo ni de Rh (misma excepción de arriba)
+   AND NOT (h.tipo_sangre IS NULL AND NOT EXISTS (
+              SELECT 1 FROM detalle_estudio de JOIN parametro p ON p.parametro_id = de.parametro_id
+               WHERE de.estudio_id = d.estudio_id
+                 AND NOT EXISTS (SELECT 1 FROM regla_resultados x WHERE x.parametro = p.nombre
+                                  AND x.regla IN ('grupo_sanguineo', 'factor_rh'))))
 UNION ALL
 SELECT 'Arroja: resultado de un estudio que no se ha liberado', count(*)
   FROM detalle_solicitud d

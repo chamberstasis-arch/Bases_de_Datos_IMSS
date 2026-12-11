@@ -1,0 +1,188 @@
+nombre,presentacion,nivel
+Paracetamol,Tableta 500 mg,1
+Paracetamol,Solución oral 100 mg/mL,1
+Paracetamol,Supositorio 300 mg,1
+Ibuprofeno,Tableta o cápsula 400 mg,2
+Naproxeno,Tableta 250 mg,1
+Naproxeno,Tableta 500 mg,1
+Diclofenaco,Cápsula o gragea 100 mg,1
+Diclofenaco,Solución inyectable 75 mg/3 mL,1
+Ketorolaco trometamina,Tableta 10 mg,2
+Ketorolaco trometamina,Solución inyectable 30 mg/1 mL,2
+Metamizol sódico,Comprimido 500 mg,1
+Metamizol sódico,Solución inyectable 1 g/2 mL,1
+Ácido acetilsalicílico,Tableta 500 mg,1
+Ácido acetilsalicílico,Tableta 100 mg,2
+Indometacina,Cápsula 25 mg,2
+Celecoxib,Cápsula 200 mg,2
+Tramadol,Cápsula 50 mg,2
+Tramadol,Solución inyectable 100 mg/2 mL,2
+Buprenorfina,Solución inyectable 0.3 mg/1 mL,2
+Morfina,Solución inyectable 10 mg/1 mL,2
+Amoxicilina,Cápsula 500 mg,1
+Amoxicilina,Suspensión oral 250 mg/5 mL,1
+Amoxicilina / Ácido clavulánico,Tableta 500 mg / 125 mg,1
+Amoxicilina / Ácido clavulánico,Suspensión oral 250 mg / 62.5 mg / 5 mL,1
+Ampicilina,Cápsula 500 mg,1
+Ampicilina,Solución inyectable 500 mg,2
+Bencilpenicilina benzatínica,"Suspensión inyectable 1,200,000 UI",1
+Bencilpenicilina procaínica con cristalina,"Suspensión inyectable 800,000 UI",1
+Dicloxacilina,Cápsula 500 mg,1
+Dicloxacilina,Suspensión oral 250 mg/5 mL,1
+Cefalexina,Tableta o cápsula 500 mg,1
+Cefuroxima,Tableta 500 mg,2
+Cefotaxima,Solución inyectable 1 g,2
+Ceftriaxona,Solución inyectable 1 g,2
+Ceftazidima,Solución inyectable 1 g,2
+Azitromicina,Tableta 500 mg,2
+Claritromicina,Tableta 500 mg,2
+Eritromicina,Cápsula o tableta 500 mg,1
+Ciprofloxacino,Tableta 250 mg,1
+Ciprofloxacino,Solución inyectable 200 mg/100 mL,2
+Levofloxacino,Tableta 500 mg,2
+Trimetoprima / Sulfametoxazol,Comprimido o tableta 80 mg / 400 mg,1
+Trimetoprima / Sulfametoxazol,Suspensión oral 40 mg / 200 mg / 5 mL,1
+Nitrofurantoína,Cápsula 100 mg,1
+Clindamicina,Cápsula 300 mg,1
+Clindamicina,Solución inyectable 300 mg/2 mL,2
+Metronidazol,Tableta 500 mg,1
+Metronidazol,Gel tópico 0.75% (tubo 30 g),1
+Metronidazol,Solución inyectable 500 mg/100 mL,2
+Gentamicina,Solución inyectable 80 mg/2 mL,1
+Amikacina,Solución inyectable 500 mg/2 mL,2
+Doxiciclina,Cápsula o tableta 100 mg,1
+Vancomicina,Solución inyectable 500 mg,2
+Meropenem,Solución inyectable 1 g,2
+Imipenem / Cilastatina,Solución inyectable 500 mg / 500 mg,2
+Aciclovir,Comprimido o tableta 400 mg,2
+Oseltamivir,Cápsula 75 mg,2
+Fluconazol,Cápsula 100 mg,2
+Itraconazol,Cápsula 100 mg,1
+Nistatina,"Suspensión oral 100,000 UI/mL",1
+Ketoconazol,Crema 2%,1
+Miconazol,Crema 2%,1
+Albendazol,Tableta 200 mg,1
+Albendazol,Suspensión oral 400 mg/20 mL,1
+Ivermectina,Tableta 6 mg,2
+Losartán,Gragea o comprimido 50 mg,2
+Telmisartán,Tableta 40 mg,2
+Enalapril,Tableta 10 mg,1
+Captopril,Tableta 25 mg,1
+Amlodipino,Tableta o cápsula 5 mg,1
+Nifedipino,Comprimido de liberación prolongada 30 mg,1
+Metoprolol,Tableta 100 mg,1
+Propranolol,Tableta 40 mg,1
+Hidroclorotiazida,Tableta 25 mg,1
+Clortalidona,Tableta 50 mg,1
+Furosemida,Tableta 40 mg,1
+Furosemida,Solución inyectable 20 mg/2 mL,1
+Espironolactona,Tableta 25 mg,1
+Prazosina,Cápsula o comprimido 1 mg,2
+Hidralazina,Tableta 10 mg,1
+Metildopa,Tableta 250 mg,2
+Atorvastatina,Tableta 20 mg,2
+Pravastatina,Tableta 10 mg,2
+Bezafibrato,Tableta 200 mg,2
+Ezetimiba,Tableta 10 mg,2
+Clopidogrel,Tableta 75 mg,2
+Isosorbida,Tableta 10 mg,1
+Isosorbida,Tableta sublingual 5 mg,1
+Digoxina,Tableta 0.25 mg,1
+Amiodarona,Tableta 200 mg,2
+Heparina sódica,"Solución inyectable 10,000 UI/10 mL",2
+Enoxaparina sódica,Solución inyectable 40 mg/0.4 mL,2
+Acenocumarol,Tableta 4 mg,1
+Warfarina,Tableta 5 mg,2
+Metformina,Tableta 850 mg,1
+Glibenclamida,Tableta 5 mg,1
+Glimepirida,Tableta 2 mg,2
+Sitagliptina,Comprimido 100 mg,2
+Linagliptina,Tableta 5 mg,2
+Dapagliflozina,Tableta 10 mg,2
+Empagliflozina,Tableta 10 mg,2
+Insulina humana isófana (NPH),Suspensión inyectable 100 UI/mL,1
+Insulina humana acción rápida (regular),Solución inyectable 100 UI/mL,1
+Insulina glargina,Solución inyectable 100 UI/mL,2
+Insulina lispro,Solución inyectable 100 UI/mL,2
+Levotiroxina sódica,Tableta 100 mcg,2
+Tiamazol,Tableta 5 mg,2
+Prednisona,Tableta 5 mg,1
+Prednisona,Tableta 50 mg,1
+Dexametasona,Solución inyectable 8 mg/2 mL,2
+Hidrocortisona,Solución inyectable 100 mg,1
+Metilprednisolona,Solución inyectable 500 mg,2
+Alopurinol,Tableta 300 mg,1
+Colchicina,Tableta 1 mg,1
+Omeprazol,Cápsula 20 mg,2
+Omeprazol,Solución inyectable 40 mg,2
+Pantoprazol,Tableta o gragea 40 mg,2
+Sucralfato,Tableta 1 g,2
+Hidróxido de aluminio y magnesio,Suspensión oral 3.7 g / 4 g / 100 mL,1
+Metoclopramida,Tableta 10 mg,1
+Metoclopramida,Solución inyectable 10 mg/2 mL,1
+Ondansetrón,Solución inyectable 8 mg/4 mL,2
+Butilhioscina,Tableta o gragea 10 mg,1
+Butilhioscina,Solución inyectable 20 mg/1 mL,1
+Loperamida,Comprimido o tableta 2 mg,1
+Senósidos A-B,Tableta 187 mg,1
+Plantago psyllium,Polvo 49.7 g/100 g,1
+Lactulosa,Jarabe 66.7 g/100 mL,2
+Sales de rehidratación oral,Polvo para solución oral 20.5 g,1
+Mesalazina,Gragea o tableta 500 mg,2
+Salbutamol,Suspensión en aerosol 100 mcg/dosis,1
+Salbutamol,Solución para nebulizar 5 mg/mL,2
+Bromuro de ipratropio,Suspensión en aerosol 20 mcg/dosis,2
+Salbutamol / Bromuro de ipratropio,Solución para nebulizar 2.5 mg / 0.5 mg,2
+Budesonida,Suspensión para nebulizar 0.5 mg/2 mL,2
+Beclometasona,Suspensión en aerosol 250 mcg/dosis,1
+Fluticasona / Salmeterol,Polvo para inhalación 250 mcg / 50 mcg,2
+Montelukast,Tableta 10 mg,2
+Ambroxol,Comprimido 30 mg,1
+Ambroxol,Solución oral 300 mg/100 mL,1
+Dextrometorfano,Jarabe 300 mg/100 mL,1
+Loratadina,Tableta 10 mg,1
+Loratadina,Jarabe 100 mg/100 mL,2
+Clorfenamina,Tableta 4 mg,1
+Difenhidramina,Solución inyectable 10 mg/1 mL,1
+Carbamazepina,Tableta 200 mg,1
+Valproato de magnesio,Tableta 200 mg,1
+Fenitoína sódica,Tableta o cápsula 100 mg,1
+Fenitoína sódica,Solución inyectable 250 mg/5 mL,1
+Levetiracetam,Tableta 500 mg,2
+Gabapentina,Cápsula 300 mg,2
+Pregabalina,Cápsula 75 mg,2
+Fluoxetina,Cápsula o tableta 20 mg,1
+Sertralina,Cápsula o tableta 50 mg,2
+Amitriptilina,Tableta 25 mg,1
+Clonazepam,Tableta 2 mg,2
+Diazepam,Solución inyectable 10 mg/2 mL,2
+Midazolam,Solución inyectable 15 mg/3 mL,2
+Haloperidol,Tableta 5 mg,2
+Risperidona,Tableta 2 mg,2
+Levodopa / Carbidopa,Tableta 250 mg / 25 mg,2
+Ácido fólico,Tableta 5 mg,1
+Ácido fólico,Tableta 0.4 mg,1
+Sulfato ferroso,Tableta 200 mg,1
+"Complejo B (Tiamina, Piridoxina, Cianocobalamina)",Tableta,1
+Carbonato de calcio,Comprimido 500 mg,2
+Calcitriol,Cápsula 0.25 mcg,2
+Eritropoyetina humana recombinante,"Solución inyectable 4,000 UI/mL",2
+Cloruro de sodio 0.9%,"Solución inyectable 1,000 mL",2
+Solución Hartmann,"Solución inyectable 1,000 mL",1
+Glucosa 5%,Solución inyectable 500 mL,1
+Epinefrina,Solución inyectable 1 mg/1 mL,1
+Atropina,Solución inyectable 1 mg/1 mL,1
+Lidocaína 2%,Solución inyectable 20 mg/mL,1
+Propofol,Emulsión inyectable 200 mg/20 mL,2
+Oxitocina,Solución inyectable 5 UI/1 mL,2
+Sulfato de magnesio,Solución inyectable 1 g/10 mL,2
+Cloranfenicol,Solución oftálmica 5 mg/mL,1
+Hipromelosa 0.5%,Solución oftálmica 5 mg/mL,1
+Timolol,Solución oftálmica 5 mg/mL,2
+Óxido de zinc,Pasta 25%,1
+Sulfadiazina de plata,Crema 1%,2
+Hidrocortisona,Crema 1%,1
+Tamsulosina,Cápsula de liberación prolongada 0.4 mg,2
+Metotrexato,Tableta 2.5 mg,2
+Ciprofloxacino,Solución ótica 3 mg/mL (frasco gotero 10 mL),1
+Fluocinolona / Neomicina / Polimixina B / Lidocaína,Solución ótica (frasco gotero 5 mL),2

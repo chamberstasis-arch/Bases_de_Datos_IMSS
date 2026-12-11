@@ -72,6 +72,7 @@ import shutil
 import sys
 import time
 import unicodedata
+import zlib
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 
@@ -121,7 +122,11 @@ P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estud
                                         # una incapacidad (HINC)
 P_ERRADICACION = 0.3                    # de las recetas de úlcera o gastritis crónica (K25, K26, K29.5), las que
                                         # erradican H. pylori: siempre el esquema completo
-P_RESURTIBLE = 0.35                     # de las recetas de un control crónico, las que son resurtibles (tres surtidos)
+P_RECETA_SIN_SURTIR = 0.06              # de las recetas, las que el paciente nunca recoge (vencen sin surtirse)
+P_DESABASTO = 0.08                      # de los renglones, los que caen en una semana de desabasto de su medicamento en la unidad
+P_COMPLEMENTO = 0.85                    # de los surtidos parciales por desabasto, los que se completan dentro del plazo
+P_SURTE_EN_SU_UMF = 0.08                # de las recetas con puros medicamentos de nivel 1, las que se surten en la UMF del paciente
+PLAZO_RECETA, PLAZO_MAXIMO = 15, 30     # días naturales para surtir una receta (IMSS: receta-vale); en antibióticos, su duración
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
 P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
 P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida de un asegurado abra una incapacidad
@@ -168,9 +173,9 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
              'destino_urgencias', True),
     ('triage', 'triage_id cita_id fecha_hora_inicio fecha_hora_fin color apertura_ocular respuesta_verbal '
                'respuesta_motora', True),
-    ('receta', 'receta_id cita_id folio fecha_expedicion fecha_surtido', True),
-    ('detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad '
-                       'cantidad_surtida', True),
+    ('receta', 'receta_id cita_id folio fecha_expedicion fecha_vencimiento', True),
+    ('detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad', True),
+    ('surtido', 'surtido_id detalle_receta_id farmacia_id fecha_hora cantidad', True),
     ('solicitud_estudio', 'solicitud_estudio_id cita_id folio fecha_orden diagnostico_presuntivo fecha_hora_admision '
                           'fecha_hora_cancelacion', True),
     ('detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id cita_id empleado_realiza_id empleado_libera_id '
@@ -227,6 +232,7 @@ DESPLAZA = {
     'triage': {'triage_id': 'triage', 'cita_id': 'cita'},
     'receta': {'receta_id': 'receta', 'cita_id': 'cita'},
     'detalle_receta': {'detalle_receta_id': 'detalle_receta', 'receta_id': 'receta'},
+    'surtido': {'surtido_id': 'surtido', 'detalle_receta_id': 'detalle_receta'},
     'solicitud_estudio': {'solicitud_estudio_id': 'solicitud_estudio', 'cita_id': 'cita'},
     'detalle_solicitud': {'detalle_solicitud_id': 'detalle_solicitud', 'solicitud_estudio_id': 'solicitud_estudio',
                           'cita_id': 'cita'},
@@ -249,6 +255,94 @@ R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el gener
 # Segundo generador por estado, solo para el correo y las fechas de realización y validación de estudios: así R
 # sigue la misma secuencia y el resto de los datos no cambia.
 R2 = random.Random(SEMILLA)
+
+
+# ---------------------------------------------------------------------------------------------- recetas: cantidad y farmacias
+def tomas_por_dia(frecuencia):
+    """Tomas al día de una frecuencia («cada 8 horas» → 3; «cada 7 días» → 1/7); None si es una dosis única."""
+    f = frecuencia.lower()
+    if 'dosis única' in f or 'dolor torácico' in f:
+        return None
+    m = re.search(r'cada (\d+) horas', f)
+    if m:
+        return 24 / int(m.group(1))
+    m = re.search(r'cada (\d+) días', f)
+    if m:
+        return 1 / int(m.group(1))
+    if 'tres veces por semana' in f:
+        return 3 / 7
+    if 'por semana' in f:
+        return 1 / 7
+    if 'evacuación' in f:
+        return 3
+    return 1
+
+
+def piezas_por_toma(dosis):
+    """(piezas por toma, unidad): «2 tabletas» → (2, 'tableta'); «1/2 tableta» → (0.5, 'tableta'); «10 mL» → (10, 'ml')."""
+    m = re.match(r'(\d+)/(\d+)', dosis)
+    n = int(m.group(1)) / int(m.group(2)) if m else None
+    if n is None:
+        m = re.match(r'(\d+(?:\.\d+)?)', dosis)
+        n = float(m.group(1)) if m else 1
+    d = dosis.lower()
+    for clave, unidad in (('ml', 'ml'), ('gota', 'gota'), ('disparo', 'disparo'), ('inhalaci', 'disparo'), ('nebuliz', 'nebulizacion'),
+                          (' ui', 'ui'), ('capa', 'aplicacion'), ('sobre', 'sobre'), ('ampolleta', 'ampolleta'),
+                          ('supositorio', 'supositorio'), ('bolsa', 'bolsa')):
+        if clave in d:
+            return (1 if clave == 'capa' else n), unidad
+    if 'mg' in d:
+        return 1, 'tableta'
+    return n, 'tableta'
+
+
+# piezas (o mL, gotas, disparos, UI, aplicaciones) que trae un envase de cada unidad
+ENVASE = {'tableta': 30, 'ml': 120, 'gota': 200, 'disparo': 200, 'nebulizacion': 15, 'ui': 1000, 'aplicacion': 60,
+          'sobre': 1, 'ampolleta': 1, 'supositorio': 6, 'bolsa': 1}
+
+
+def cantidad_envases(dosis, frecuencia, dias):
+    """Cantidad = dosis × tomas al día × días ÷ lo que trae la presentación, hacia arriba (mínimo 1, máximo 20)."""
+    por_toma, unidad = piezas_por_toma(dosis)
+    tomas = tomas_por_dia(frecuencia)
+    total = por_toma * (1 if tomas is None else max(tomas * dias, 1))
+    return max(1, min(20, math.ceil(total / ENVASE[unidad] - 1e-9)))
+
+
+def cargar_farmacias():
+    """unidad_medica_id -> (farmacia_id, apertura, cierre, solo entre semana) de datos/fuentes/farmacia.csv."""
+    r = {}
+    with open(os.path.join(RAIZ, 'datos', 'fuentes', 'farmacia.csv'), newline='', encoding='utf-8') as f:
+        for x in csv.DictReader(f):
+            if x['estatus'] == 'activa':
+                r[int(x['unidad_medica_id'])] = (int(x['farmacia_id']), datetime.strptime(x['hora_apertura'], '%H:%M:%S').time(),
+                                                 datetime.strptime(x['hora_cierre'], '%H:%M:%S').time(),
+                                                 x['dias'] != 'lunes a domingo')
+    return r
+
+
+def en_horario(farmacia, t, azar):
+    """La primera fecha y hora desde t en que la farmacia atiende (su horario y, si es entre semana, día hábil)."""
+    _, abre, cierra, entre_semana = farmacia
+    for _ in range(14):
+        d = t.date()
+        if entre_semana and not HABIL.get(d, d.weekday() < 5):
+            t = datetime.combine(d + timedelta(days=1), abre)
+            continue
+        if t.time() < abre:
+            t = datetime.combine(d, abre) + timedelta(minutes=azar.randrange(0, 90))
+        if t.time() >= cierra or t.time() < abre:
+            t = datetime.combine(d + timedelta(days=1), abre)
+            continue
+        return t.replace(second=0, microsecond=0)
+    return None
+
+
+def semana_sin_abasto(farmacia_id, m, t):
+    """Desabasto por unidad, medicamento y semana (determinista: no depende del orden de las recetas)."""
+    iso = t.isocalendar()
+    return zlib.crc32(f'{farmacia_id}|{m}|{iso[0]}|{iso[1]}'.encode()) % 1000 < P_DESABASTO * 1000
+
 
 
 class G:
@@ -896,6 +990,28 @@ def preparar_reglas(h, con_prefijo):
     area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('area_medica')}
     G.area_regla = {area_id[x['area']]: (x['edad_min'], x['edad_max'], x['sexo']) for x in RG.leer('areas')}
     G.intervalo_hermanos = RG.parametro('intervalo_hermanos_dias') + 30
+
+    # tratamiento de base de cada padecimiento crónico, coadyuvantes y nivel de cada medicamento (datos/reglas)
+    def candidatos(token):
+        nombre_re, _, pres_re = token.partition('@')
+        r = [m for m, x in G.med.items() if re.search(nombre_re, x[0].lower()) and (not pres_re or re.search(pres_re, x[1].lower()))
+             and x[2] != 'intravenosa' and m not in G.med_urgencias]
+        if not r:
+            raise SystemExit(f'datos/reglas: ningún medicamento de los 187 coincide con «{token}»')
+        return r
+    por_nombre = {x[0]: i for i, x in enumerate(G.padec)}
+    G.trat_base = defaultdict(list)                             # padecimiento -> [(esquema: lista de listas de candidatos, peso)]
+    for x in RG.leer('tratamiento_base'):
+        k = por_nombre[x['padecimiento']]
+        esquema = [candidatos(t) for t in x['esquema'].split(';')] if x['esquema'] else []
+        for a in range(len(esquema)):
+            for b in range(a + 1, len(esquema)):
+                if any(G.activos[i] & G.activos[j] for i in esquema[a] for j in esquema[b]):
+                    raise SystemExit(f'tratamiento_base: «{x["esquema"]}» junta dos de la misma familia o principio activo')
+        G.trat_base[k].append((esquema, x['peso']))
+    G.coadyuvantes = [dict(x, medicamentos=candidatos(x['medicamento']), prob=x['prob']) for x in RG.leer('medicamentos_coadyuvantes')]
+    nivel = {(x['nombre'].lower(), x['presentacion'].lower()): x['nivel'] for x in RG.leer('medicamentos_nivel')}
+    G.med_nivel = {m: nivel[(x[0].lower(), x[1].lower())] for m, x in G.med.items()}
 
 
 def preparar_listas(h):
@@ -2073,24 +2189,49 @@ def generar_estado(k):
             return R.choice(['cada 8 horas', 'cada 6 horas', 'cada 12 horas en caso de dolor']), R.choice([3, 5, 5, 7])
         return R.choice(['cada 8 horas', 'cada 12 horas', 'cada 24 horas', 'por la noche']), R.choice([5, 7, 10, 14, 30])
 
+    # ------------------------------------------------------------------ recetas, renglones y surtidos (plan de aleatorización §4.9, M7 y M8)
+    farm = cargar_farmacias()                                   # unidad -> (farmacia_id, apertura, cierre, solo entre semana)
+    esquema_de, dosis_de = {}, {}
+    antibiotico = re.compile(r'cilina|cef|micina|floxacino|metronidazol|sulfametoxazol|nitrofurant|doxiciclina|clindamicina|vancomicina|meropenem|imipenem')
+
+    def esquema(p, k):
+        """Tratamiento de base del paciente p para el padecimiento k: se sortea una vez y se repite en cada control."""
+        if (p, k) not in esquema_de:
+            opciones = G.trat_base.get(k)
+            esquema_de[(p, k)] = [] if not opciones else [
+                R.choice(cands) for cands in R.choices([o[0] for o in opciones], [o[1] for o in opciones])[0]]
+        return esquema_de[(p, k)]
+
+    def apto(m, e, claves):
+        """Edad, diagnóstico que lo justifica y diagnósticos que lo contraindican (el de la cita y los crónicos del paciente)."""
+        if e < G.med_edad.get(m, 0):
+            return False
+        if m in G.med_dx and not any(re.match(G.med_dx[m], x) for x in claves):
+            return False
+        return not any(re.match(x, y) for x in G.med_excluye.get(m, ()) for y in claves)
+
+    def compatible(m, lista):
+        return not any(G.activos[m] & G.activos[x] for x in lista)
+
     for c in citas:
-        if c['estado'] != 'atendida' or c['u'] not in G.farmacia_de or c.get('destino') == 'defuncion' or R.random() > 0.57:
+        if c['estado'] != 'atendida' or c['u'] not in G.farmacia_de or c['u'] not in farm or c.get('destino') == 'defuncion' \
+                or R.random() > 0.57:
             continue
-        rid = len(filas['receta']) + 1
+        p, u = c['p'], c['u']
+        fid = G.farmacia_de[u]
         exp = c['fh'] + timedelta(minutes=R.randrange(15, 45))
-        fs = exp + timedelta(minutes=R.randrange(10, 2800))
-        fid = G.farmacia_de[c['u']]
-        if R.random() > 0.85 or fs > min(AHORA, muerte_dt(c['p'])):
-            fs = None
-        fid_s = None if fs is None else fid                     # sin fecha de surtido, nada se entregó
-        filas['receta'].append((rid, c['id'], '', exp, fs))
-        e = edad(personas[c['p']]['nac'], exp.date())
-        cronico = c['plan'] == 'cronico'
-        ops = medicamentos(c['dx'].split(' ', 1)[0], c['cat'], e, fid, c['tipo'] == 'urgencia')
+        e = edad(personas[p]['nac'], exp.date())
         cie = c['dx'].split(' ', 1)[0]
-        ops = [m for m in ops                                   # nada fuera de su edad, sin su diagnóstico ni contraindicado
-               if e >= G.med_edad.get(m, 0) and (m not in G.med_dx or re.match(G.med_dx[m], cie))
-               and not any(re.match(x, cie) for x in G.med_excluye.get(m, ()))]
+        urgente = c['tipo'] == 'urgencia'
+        cronico = c['plan'] == 'cronico'
+        color = c.get('color')
+        activos = [k for k, d in sorted(personas[p]['cronicos']) if d <= exp.date()]
+        claves = [cie] + [x for k in activos for x in G.padec_prefijos[k]]
+        en_stock = G.surtido[fid]
+
+        def disponible(m):
+            return m in en_stock and (urgente or (G.med[m][2] != 'intravenosa' and m not in G.med_urgencias))
+        ops = [m for m in medicamentos(cie, c['cat'], e, fid, urgente) if apto(m, e, claves)]
         erradicar = None
         if re.match(r'K2[56]|K29\.5', cie):
             # úlcera o gastritis crónica: o se erradica H. pylori con el esquema completo (inhibidor de la bomba de
@@ -2102,39 +2243,132 @@ def generar_estado(k):
             if amox and clari and ibp and R.random() < P_ERRADICACION:
                 erradicar = [R.choice(ibp), R.choice(amox), R.choice(clari)]
             ops = [m for m in ops if m not in amox and m not in clari]
-        if not ops and not erradicar:                           # control sin fármacos (p. ej. niño sano): sin receta
-            filas['receta'].pop()
+
+        # 1. tratamiento de base: el esquema fijo del paciente (control crónico) más el de sus otros padecimientos
+        # (multimórbido); en una alta grave de urgencias con crónicos, el de todos sus padecimientos
+        k_cita = next((k for k, pref in enumerate(G.padec_prefijos) if cie.startswith(pref)), None)
+        grave_urg = bool(urgente and activos and (color in ('amarillo', 'naranja', 'rojo') or c['grav'] == 'Grave'))
+        propio, otros = [], []
+        if (cronico and not erradicar) or grave_urg:
+            if cronico and k_cita is not None:
+                propio = esquema(p, k_cita)
+            for kp in activos:
+                if kp != k_cita:
+                    otros += esquema(p, kp)
+        fijos = []
+        for m in propio + otros:
+            if disponible(m) and apto(m, e, claves) and compatible(m, fijos):
+                fijos.append(m)
+
+        # 2. cuántos medicamentos: la pirámide de cada situación
+        if urgente:
+            if grave_urg:
+                tabla = ([4, 5, 6, 7, 8], [15, 25, 28, 20, 12])
+            elif color in ('amarillo', 'naranja', 'rojo'):
+                tabla = ([2, 3, 4, 5], [20, 40, 28, 12])
+            else:
+                tabla = ([1, 2, 3], [65, 27, 8])
+        elif cronico:
+            n_cr = max(1, len(activos))
+            tabla = ([1, 2, 3, 4], [27, 40, 24, 9]) if n_cr == 1 else ([2, 3, 4, 5, 6], [5, 25, 35, 25, 10]) if n_cr == 2 \
+                else ([5, 6, 7, 8], [20, 35, 28, 17])
+        elif c['plan'] in ('prenatal', 'nino') or c['cat'] == 'Factores que influyen':
+            tabla = ([1, 2, 3], [65, 30, 5])
+        else:
+            tabla = {'Leve': ([1, 2, 3], [70, 25, 5]), 'Moderada': ([1, 2, 3, 4], [30, 40, 22, 8])}.get(c['grav'], ([2, 3, 4, 5], [25, 40, 25, 10]))
+        n_meta = R.choices(*tabla)[0]
+
+        # 3. núcleo (el diagnóstico de la cita): en un control con su tratamiento de base solo si se intensifica; en una alta grave de
+        # urgencias con crónicos van de 1 a 3 del núcleo y el resto es el tratamiento de base
+        if erradicar:
+            recetados = list(erradicar)
+        else:
+            cupo = max(0, n_meta - len(fijos)) if (fijos and cronico) else min(3, max(1, n_meta - len(fijos))) if grave_urg else n_meta
+            nuc = []
+            for m in R.sample(ops, len(ops)):
+                if len(nuc) >= cupo:
+                    break
+                if compatible(m, nuc + fijos):
+                    nuc.append(m)
+            recetados = (nuc + fijos[:max(0, n_meta - len(nuc))]) if grave_urg else (fijos + nuc)
+
+        # 4. coadyuvantes por regla (0 a 2), sin pasar de 8 en total
+        if not erradicar:
+            agregados = []
+            for x in G.coadyuvantes:
+                if len(agregados) >= 2 or len(recetados) + len(agregados) >= 8:
+                    break
+                if x['dx'] and not re.match(x['dx'], cie):
+                    continue
+                if x['con_medicamento'] and not any(re.search(x['con_medicamento'], G.med[m][0].lower()) for m in recetados):
+                    continue
+                if (x['edad_min'] is not None and e < x['edad_min']) or (x['edad_max'] is not None and e > x['edad_max']):
+                    continue
+                if x['sexo'] and x['sexo'] != personas[p]['sexo']:
+                    continue
+                if R.random() >= x['prob']:
+                    continue
+                cand = [m for m in x['medicamentos'] if disponible(m) and apto(m, e, claves) and compatible(m, recetados + agregados)]
+                if cand:
+                    agregados.append(R.choice(cand))
+            recetados += agregados
+        recetados = recetados[:8]
+        if not recetados:                                       # control sin fármacos (p. ej. niño sano): sin receta
             continue
-        cuantos = R.choices([1, 2, 3, 4], [40, 33, 20, 7] if cronico else [45, 35, 18, 2])[0]
-        recetados = list(erradicar or [])
-        for m in R.sample(ops, len(ops)) if not erradicar else ():   # sin repetir principio activo ni juntar dos AINEs
-            if len(recetados) < cuantos and not any(G.activos[m] & G.activos[x] for x in recetados):
-                recetados.append(m)
-        for k3, m in enumerate(recetados):
-            frec, dur = frecuencia_y_dias(m, cronico)
+
+        # 5. la receta y sus renglones: cantidad = dosis × tomas al día × días ÷ lo que trae la presentación
+        rid = len(filas['receta']) + 1
+        renglones, duraciones_antibiotico = [], []
+        base = set(propio) | set(otros)
+        for m in recetados:
+            if m in base:                                       # el mismo esquema, con la misma dosis y frecuencia, en cada control
+                if (p, m) not in dosis_de:
+                    dosis_de[(p, m)] = (dosis(m, e), frecuencia_y_dias(m, True)[0])
+                dosis_txt, frec = dosis_de[(p, m)]
+                dur = frecuencia_y_dias(m, True)[1]
+            else:
+                frec, dur = frecuencia_y_dias(m, cronico)
+                dosis_txt = dosis(m, e)
             if erradicar:                                       # el mismo curso: antibióticos 10 días, el inhibidor 14
                 dur = 14 if 14 in G.med_dias.get(m, ()) else max(G.med_dias.get(m, [10]))
-            cant = R.randrange(1, 4) if cronico else R.randrange(1, 3)
-            if fid_s is None:
-                dada = 0
-            elif R.random() < 0.9:
-                dada = cant
-            else:                                               # surtido parcial; el primero siempre se entrega
-                dada = R.randrange(1 if k3 == 0 else 0, cant) if cant > 1 else (1 if k3 == 0 else 0)
-            filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid, m, dosis(m, e), frec, dur, cant, dada))
-        if cronico and fs is not None and not erradicar and R.random() < P_RESURTIBLE:
-            # receta resurtible: tres recetas de la misma cita, con la misma fecha de expedición y los mismos
-            # medicamentos, que se surten con unos 30 días de diferencia (las que aún no llegan, sin surtir)
-            propios = filas['detalle_receta'][-len(recetados):]
-            fs_k = fs
-            for k4 in (1, 2):
-                fs_k = fs_k + timedelta(days=30 + R.randrange(-2, 3))     # a 28-32 días del surtido anterior
-                surtida = fs_k <= min(AHORA, muerte_dt(c['p']))
-                rid2 = len(filas['receta']) + 1
-                filas['receta'].append((rid2, c['id'], '', exp, fs_k if surtida else None))
-                for x in propios:
-                    filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid2, x[2], x[3], x[4], x[5], x[6],
-                                                    x[6] if surtida else 0))
+            if antibiotico.search(G.med[m][0].lower()):
+                duraciones_antibiotico.append(dur)
+            renglones.append((len(filas['detalle_receta']) + 1, m, cantidad_envases(dosis_txt, frec, dur)))
+            filas['detalle_receta'].append((renglones[-1][0], rid, m, dosis_txt, frec, dur, renglones[-1][2]))
+        plazo = min(PLAZO_MAXIMO, max(5, max(duraciones_antibiotico))) if duraciones_antibiotico else PLAZO_RECETA
+        vence = exp.date() + timedelta(days=plazo)
+        filas['receta'].append((rid, c['id'], '', exp, vence))
+
+        # 6. surtidos: casi siempre completos y en la farmacia de la unidad; algunos en la UMF del paciente (si todo es de
+        # nivel 1); un 8 % de los renglones, parciales por desabasto (unidad, medicamento y semana) con su complemento
+        # dentro del plazo; algunas recetas vencen con piezas sin surtir
+        destino = farm[u]
+        if all(G.med_nivel[m] == '1' for m in recetados) and R.random() < P_SURTE_EN_SU_UMF:
+            u2 = adscrito(p, exp.date())[0]
+            if u2 != u and u2 in farm and u2 in G.farmacia_de and all(m in G.surtido[G.farmacia_de[u2]] for m in recetados):
+                destino = farm[u2]
+        if R.random() < P_RECETA_SIN_SURTIR:
+            continue
+        limite = min(AHORA, muerte_dt(p), datetime(vence.year, vence.month, vence.day, 23, 59))
+        t0 = en_horario(destino, exp + timedelta(minutes=R.randrange(10, 2800)), R)
+        if t0 is None or t0 > limite:
+            continue
+        for did, m, cant in renglones:
+            if semana_sin_abasto(destino[0], m, t0):
+                primera = R.randrange(1, cant) if cant > 1 else 0
+                if primera:
+                    filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, primera))
+                if R.random() < P_COMPLEMENTO:
+                    t2 = en_horario(destino, t0 + timedelta(days=R.randrange(2, 10), hours=R.randrange(0, 6)), R)
+                    for _ in range(3):
+                        if t2 is None or t2 > limite:
+                            break
+                        if not semana_sin_abasto(destino[0], m, t2):
+                            filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t2, cant - primera))
+                            break
+                        t2 = en_horario(destino, t2 + timedelta(days=7), R)
+            else:
+                filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, cant))
 
     # ------------------------------------------------------------------ estudios
     def unidad_de(u, i, urgente):

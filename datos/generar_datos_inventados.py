@@ -3269,7 +3269,11 @@ def generar_estado(k):
         candidatas = [u] if urgente or (u, 'lab') not in G.ref or e['area'] in G.areas[u] else []
         if not urgente and (u, 'lab') in G.ref:
             candidatas.append(G.ref[(u, 'lab' if e['clase'] == 'laboratorio' else 'img')])
-        return next((x for x in candidatas if x is not None and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
+        sirve = next((x for x in candidatas if x is not None and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
+        if sirve is None and not urgente:                      # referencia a un hospital o UMAE del estado del nivel que pide
+            sirve = next((x for x in sorted(hospitales + altas) if e['area'] in G.areas[x] and (x, e['area']) in G.liberadores
+                          and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
+        return sirve
 
     def apto_est(i, sexo, e, u, urgente):
         """¿Se puede pedir el pedido i a una persona de ese sexo y edad en la unidad u? (unidad de nivel suficiente, con el área
@@ -3316,21 +3320,67 @@ def generar_estado(k):
 
     # X14: en la cita marcada, dos solicitudes: una de 12 estudios de laboratorio con todos los estados (entregado, liberado sin
     # entregar, realizado sin liberar y pendiente) y otra cancelada
-    for c, modo in [(c, 'x14a' if c.get('x14') else None) for c in citas] + [(c, 'x14b') for c in citas if c.get('x14')]:
+    trabajos = [(c, 'x14a' if c.get('x14') else None, None) for c in citas] + [(c, 'x14b', None) for c in citas if c.get('x14')]
+    cola_piso = {}
+    if G.cobertura:
+        # Piso de la masiva (sql/33): cada estudio se pide al menos 3 veces, y cada renglón de parámetro recibe un resultado. Cada
+        # estado cubre los estudios que le tocan (id módulo número de estados), con pacientes de su sexo y edad, en una unidad
+        # del nivel que pide, prefiriendo una cita con un diagnóstico de los suyos (estudios_diagnostico.csv).
+        dx_de_pedido = defaultdict(set)
+        for clave_dx, lista in G.est_clave.items():
+            for i_ in lista:
+                dx_de_pedido[i_].add(clave_dx)
+        barajadas = [c for c in citas if c['estado'] == 'atendida' and c.get('destino') != 'defuncion' and c['tipo'] != 'urgencia'
+                     and c['fh'].date() <= HOY - timedelta(days=45) and muerte_dt(c['p']) > c['fh'] + timedelta(days=30)]
+        R.shuffle(barajadas)
+        for n_ in sorted(G.est_nuevo):
+            pid = -n_ if -n_ in G.equiv else n_
+            # el estado que lo cubre: de los que tienen una unidad del nivel que pide con el área, el de su turno
+            donde = [e_ for e_ in G.estados if any(G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= G.est_nuevo[n_]['nivel']
+                                                   and G.est_nuevo[n_]['area'] in G.areas[x] for x in G.hgz_estado[e_] + G.alta_estado.get(e_, []))]
+            if not donde or donde[n_ % len(donde)] != estado or G.equiv.get(pid) != [n_] or not barajadas:
+                continue
+            candidatas, inicio = [], R.randrange(len(barajadas))
+            for paso in range(min(len(barajadas), 6000)):
+                c_ = barajadas[(inicio + paso) % len(barajadas)]
+                sx_, ed_ = personas[c_['p']]['sexo'], edad(personas[c_['p']]['nac'], c_['fh'].date())
+                if apto_est(pid, sx_, ed_, c_['u'], False):
+                    candidatas.append((c_, sx_, ed_))
+                    if len(candidatas) >= 60:
+                        break
+            candidatas.sort(key=lambda x: not any(x[0]['dx'].startswith(d_) for d_ in dx_de_pedido.get(pid, ())))   # primero los de su diagnóstico
+            elegidas = []
+            for _, par_ in G.renglones.get(n_, ()):               # cada renglón de parámetro, con alguien a quien aplique
+                if not any(aplica_parametro(par_, x[1], x[2]) for x in elegidas):
+                    x = next((x for x in candidatas if x not in elegidas and aplica_parametro(par_, x[1], x[2])), None)
+                    if x:
+                        elegidas.append(x)
+            while len(elegidas) < 3:                              # hasta tres, alternando el sexo
+                resto = [x for x in candidatas if x not in elegidas]
+                if not resto:
+                    break
+                previo = elegidas[-1][1] if elegidas else None
+                elegidas.append(next((x for x in resto if x[1] != previo), resto[0]))
+            cola_piso[pid] = [x for x in candidatas if x not in elegidas]      # reemplazos, por si una cita no sirve
+            trabajos += [(x[0], 'piso', pid) for x in elegidas]
+    for c, modo, forzado in trabajos:
         if not modo and (c['estado'] != 'atendida' or c.get('destino') == 'defuncion' or R.random() > (0.28 if c['tipo'] == 'urgencia' else 0.16)):
             continue
         u, p = c['u'], c['p']
         urgente = c['tipo'] == 'urgencia'
         sexo_p, edad_p = personas[p]['sexo'], edad(personas[p]['nac'], c['fh'].date())
         posibles = estudios_para(c['dx'].split(' ', 1)[0], c['cat'], sexo_p, edad_p, u, urgente)
-        if modo:
+        if modo == 'piso':
+            posibles = [forzado]
+        elif modo:
             posibles = list({G.equiv[i][0]: i for i in sorted(G.equiv) if len(G.equiv[i]) == 1 and G.est_nuevo[G.equiv[i][0]]['clase'] == 'laboratorio'
                              and apto_est(i, sexo_p, edad_p, u, urgente)}.values())     # una sola vez cada estudio
         if not posibles:
             continue
-        clase_ = 'laboratorio' if modo else G.estudios[R.choice(posibles)][1]     # cada solicitud es de un solo tipo
+        clase_ = (G.est_nuevo[G.equiv[forzado][0]]['clase'] if modo == 'piso' else 'laboratorio' if modo else G.estudios[R.choice(posibles)][1])     # cada solicitud es de un solo tipo
         posibles = [i for i in posibles if G.estudios[i][1] == clase_]
-        elegidos = R.sample(posibles, min(len(posibles), 12 if modo == 'x14a' else 2 if modo else R.choices([1, 2, 3], [50, 32, 18])[0]))
+        elegidos = ([forzado] if modo == 'piso' else
+                    R.sample(posibles, min(len(posibles), 12 if modo == 'x14a' else 2 if modo else R.choices([1, 2, 3], [50, 32, 18])[0])))
         # cada pedido se reparte en sus claves oficiales (un perfil son varios renglones); una clave no se repite en la orden
         claves_orden = list(dict.fromkeys(n for i in elegidos for n in G.equiv[i]))
         sid = len(filas['solicitud_estudio']) + 1
@@ -3344,7 +3394,7 @@ def generar_estado(k):
             cita_lab = d.replace(hour=R.randrange(8, 12), minute=R.choice([0, 20, 40]))
         admision = cita_lab + timedelta(minutes=R.randrange(0, 25))
         entrega = admision + timedelta(hours=R.randrange(2, 6) if urgente else R.randrange(20, 74))
-        if modo == 'x14b' or (not modo and (R.random() < 0.04 or entrega > muerte_dt(p))):
+        if modo == 'x14b' or (not modo and (R.random() < 0.04 or entrega > muerte_dt(p))) or (modo == 'piso' and entrega > muerte_dt(p)):
             estado_s, admision, entrega = 'cancelada', None, None
         elif modo == 'x14a' and entrega > AHORA:
             estado_s = 'en_proceso'
@@ -3354,6 +3404,14 @@ def generar_estado(k):
             estado_s, entrega = R.choice(['recibida', 'en_proceso']), None
         else:
             estado_s, admision, entrega = 'solicitada', None, None
+        if modo == 'piso' and (estado_s != 'completada' or not puede_ir(p, cita_lab)):
+            resto = cola_piso[forzado]                          # no sirvió esta cita: otra candidata del mismo sexo y de la misma etapa
+            mismo = next((x for x in resto if x[1] == sexo_p and (x[2] >= 18) == (edad_p >= 18)), None)
+            siguiente = mismo or (resto[0] if resto else None)
+            if siguiente:
+                resto.remove(siguiente)
+                trabajos.append((siguiente[0], 'piso', forzado))
+            continue
         if not modo and not urgente and estado_s != 'cancelada' and not puede_ir(p, cita_lab):
             estado_s, admision, entrega = 'cancelada', None, None
         if estado_s == 'recibida' and not urgente and cita_lab < AHORA - timedelta(days=1):

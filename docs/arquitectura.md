@@ -6,12 +6,25 @@ en `Desarrollo/12_guia_relacional_v20.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**36 tablas, 265 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**40 tablas, 279 columnas, 52 llaves foráneas y 13 circuitos**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
 El diagrama v20 no trae el E-R. El último, el del v15 (página 3 de `modelo/IMSS_relacional_v15.drawio`), quedó en el
 historial de git (hasta el commit 6f46c72) y no está actualizado.
+
+### Cambios del módulo de estudios (R11)
+
+`estudio` pierde `tipo` y gana `clave` (única), `nivel_atencion_minimo` (1 a 3) y `preparacion` (obligatoria). El tipo ahora
+lo da la tabla en que está el estudio: `estudio_laboratorio` (`grupo`, `muestra`) o `estudio_gabinete` (`modalidad`,
+`medio_contraste`), cada una con `estudio_id` como PK y FK a `estudio`. `detalle_estudio` (los parámetros) apunta a
+`estudio_laboratorio`, porque solo el laboratorio lleva parámetros; `detalle_solicitud` sigue apuntando a `estudio`, porque
+una orden mezcla los dos tipos. `solicitud_estudio` pasa a `solicitud_estudio_id` (SERIAL) como PK y el `folio` queda
+`UNIQUE`; `detalle_solicitud.solicitud_estudio_id` lo reemplaza como FK. Son 4 tablas y llaves más: 40 tablas, 279
+columnas, 52 llaves y 13 circuitos. Como sin `tipo` la estructura ya no impide que un estudio esté en los dos subtipos o en
+ninguno, lo cuidan los disparadores (exclusividad y totalidad diferida; ver [`disparadores.md`](disparadores.md)). Un
+estudio solo se realiza en una unidad cuyo `tipo_unidad_medica.nivel_atencion` sea mayor o igual que su
+`nivel_atencion_minimo`. El catálogo trae los 631 estudios oficiales (469 de laboratorio y 162 de gabinete).
 
 ### Cambios de v20
 
@@ -19,7 +32,7 @@ Una columna por otra en `estudio`: se quita `area_medica_id` y vuelve `tipo` (`l
 (observación del profesor, «este no va aquí»: el estudio no pertenece a un área). El área que lo pide sale de la cita de
 la solicitud, y la que lo realiza, de su cita de realización. Se va una llave foránea (47) y dos circuitos (12), y el
 disparador de `estudio`, que cubre el `CHECK`. El diagrama se dibuja con líneas pegadas a las filas, ortogonales y con su
-cardinalidad, con el acomodo del v19 y puntos fijos solo en 10 de las 47 líneas (ver la guía).
+cardinalidad, con el acomodo del v19 y puntos fijos solo en unas pocas de las 52 líneas (ver la guía).
 Detalle y lo que sigue abierto: [`Desarrollo/12_guia_relacional_v20.md`](../Desarrollo/12_guia_relacional_v20.md).
 
 ### Cambios de v19

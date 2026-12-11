@@ -14,12 +14,14 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Laboratorio y gabinete
 
-- **solicitud_estudio** [ENTIDAD] (folio `PK`, cita_id `FK→cita`, fecha_orden, diagnostico_presuntivo, fecha_hora_admision ?, fecha_hora_cancelacion ?)
-- **detalle_solicitud** [ASOCIATIVA] (detalle_solicitud_id `PK`, solicitud_estudio_folio `FK→solicitud_estudio`, estudio_id `FK→estudio`, cita_id `FK→cita` ?, empleado_realiza_matricula `FK→empleado` ?, empleado_libera_matricula `FK→empleado` ?, metodo ?, fecha_hora_realizacion ?, fecha_hora_liberacion ?, fecha_hora_entrega ?, interpretacion ?, archivo ?)
+- **solicitud_estudio** [ENTIDAD] (solicitud_estudio_id `PK`, folio, cita_id `FK→cita`, fecha_orden, diagnostico_presuntivo, fecha_hora_admision ?, fecha_hora_cancelacion ?)
+- **detalle_solicitud** [ASOCIATIVA] (detalle_solicitud_id `PK`, solicitud_estudio_id `FK→solicitud_estudio`, estudio_id `FK→estudio`, cita_id `FK→cita` ?, empleado_realiza_matricula `FK→empleado` ?, empleado_libera_matricula `FK→empleado` ?, metodo ?, fecha_hora_realizacion ?, fecha_hora_liberacion ?, fecha_hora_entrega ?, interpretacion ?, archivo ?)
 - **resultado** [ASOCIATIVA] (resultado_id `PK`, detalle_solicitud_id `FK→detalle_solicitud`, parametro_id `FK→parametro`, valor_numerico ?, valor_texto ?)
-- **estudio** [ENTIDAD] (estudio_id `PK`, tipo, nombre, preparacion ?)
-- **detalle_estudio** [ASOCIATIVA] (detalle_estudio_id `PK`, estudio_id `FK→estudio`, parametro_id `FK→parametro`)
+- **estudio** [ENTIDAD] (estudio_id `PK`, clave, nombre, nivel_atencion_minimo, preparacion)
+- **detalle_estudio** [ASOCIATIVA] (detalle_estudio_id `PK`, estudio_id `FK→estudio_laboratorio`, parametro_id `FK→parametro`)
 - **parametro** [ENTIDAD] (parametro_id `PK`, nombre, unidad_medida ?, sexo, edad_min, edad_max ?, valor_ref_min ?, valor_ref_max ?, valor_ref_texto ?)
+- **estudio_laboratorio** [ENTIDAD] (estudio_id `PK` `FK→estudio`, grupo, muestra)
+- **estudio_gabinete** [ENTIDAD] (estudio_id `PK` `FK→estudio`, modalidad, medio_contraste)
 
 ## Afiliación
 
@@ -30,7 +32,7 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 
 ## Derechohabiencia
 
-- **derechohabiente** [ENTIDAD] (derechohabiente_id `PK`, nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido ?, sexo, fecha_nacimiento, lugar_nacimiento ?, fecha_alta, fecha_defuncion ?, tipo_sangre ?, calle, numero_exterior, numero_interior ?, colonia, codigo_postal, ciudad ?, municipio, estado, telefono ?, correo_electronico ?)
+- **derechohabiente** [ENTIDAD] (derechohabiente_id `PK`, nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido ?, sexo, fecha_nacimiento, lugar_nacimiento ?, fecha_alta, fecha_defuncion ?, tipo_sangre ?, calle, numero_exterior, numero_interior ?, colonia, codigo_postal, ciudad ?, municipio, estado, telefono ?, correo_electronico ?)
 - **beneficiario** [ASOCIATIVA] (beneficiario_id `PK`, titular_id `FK→derechohabiente`, familiar_id `FK→derechohabiente`, parentesco, fecha_alta, fecha_baja ?)
 - **adscripcion** [ASOCIATIVA] (adscripcion_id `PK`, derechohabiente_id `FK→derechohabiente`, consultorio_id `FK→consultorio`, turno, fecha_inicio, fecha_fin ?)
 
@@ -42,8 +44,10 @@ Notación: **PK** subrayada como `PK`, `FK→tabla`, `?` admite nulo.
 ## Farmacia
 
 - **medicamento** [ENTIDAD] (medicamento_id `PK`, nombre, presentacion, via_administracion)
-- **receta** [ENTIDAD] (receta_id `PK`, folio, cita_id `FK→cita`, fecha_expedicion, fecha_surtido ?)
-- **detalle_receta** [ASOCIATIVA] (detalle_receta_id `PK`, receta_id `FK→receta`, medicamento_id `FK→medicamento`, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
+- **farmacia** [ENTIDAD] (farmacia_id `PK`, area_unidad_id `FK→area_unidad`, nombre)
+- **receta** [ENTIDAD] (receta_id `PK`, folio, cita_id `FK→cita`, fecha_expedicion, fecha_vencimiento)
+- **detalle_receta** [ASOCIATIVA] (detalle_receta_id `PK`, receta_id `FK→receta`, medicamento_id `FK→medicamento`, dosis, frecuencia, duracion_dias, cantidad)
+- **surtido** [ASOCIATIVA] (surtido_id `PK`, detalle_receta_id `FK→detalle_receta`, farmacia_id `FK→farmacia`, fecha_hora, cantidad)
 
 ## Personal
 

@@ -3078,6 +3078,18 @@ def generar_estado(k):
             return False
         return True
 
+    cache_piso = {}
+
+    def piso_de(cie, urgente):
+        """Presentaciones que la regla (requiere_dx) liga a este diagnóstico aunque no estén en medicamentos_diagnostico, y, en
+        urgencias, las intravenosas sin diagnóstico propio."""
+        r = cache_piso.get((cie, urgente))
+        if r is None:
+            r = cache_piso[(cie, urgente)] = sorted(
+                m for m in G.med if (m in G.med_dx and re.match(G.med_dx[m], cie))
+                or (urgente and m not in G.med_dx and G.med[m][2] == 'intravenosa'))
+        return r
+
     conocidos = defaultdict(list)                               # persona -> [(día, padecimiento)] de sus citas atendidas
     for x in citas:
         if x['estado'] == 'atendida':
@@ -3197,7 +3209,7 @@ def generar_estado(k):
                         recetados.append(m)
         if piso_pend and not erradicar and not c.get('x13') and len(recetados) < 8 and P.por_clave(G.med_clave, cie) != []:   # sin lista vacía (sin receta)
             # R5: piso de cobertura: una presentación que aún no sale en el estado y que es de un diagnóstico de esta cita
-            lista = ops                                         # lo que ya cumple las reglas del diagnóstico de esta cita
+            lista = [m for m in piso_de(cie, urgente) if m in piso_pend and m not in ops] + ops   # + lo que su regla liga a este diagnóstico
             puestos = 0
             for m in lista:
                 if m in piso_pend and disponible(m) and apto(m, e, claves) and compatible(m, recetados) \

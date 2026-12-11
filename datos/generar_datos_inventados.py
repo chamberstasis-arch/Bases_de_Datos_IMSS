@@ -123,9 +123,9 @@ P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estud
                                         # una incapacidad (HINC)
 P_ERRADICACION = 0.3                    # de las recetas de úlcera o gastritis crónica (K25, K26, K29.5), las que
                                         # erradican H. pylori: siempre el esquema completo
-P_RECETA_SIN_SURTIR = 0.008              # de las recetas, las que el paciente nunca recoge (vencen sin surtirse)
+P_RECETA_SIN_SURTIR = 0.007              # de las recetas, las que el paciente nunca recoge (vencen sin surtirse)
 P_DESABASTO = 0.15                      # de los renglones, los que caen en una semana de desabasto de su medicamento en la unidad
-P_COMPLEMENTO = 0.985                    # de los surtidos parciales por desabasto, los que se completan dentro del plazo
+P_COMPLEMENTO = 0.998                    # de los surtidos parciales por desabasto, los que se completan dentro del plazo
 P_SURTE_EN_SU_UMF = 0.08                # de las recetas con puros medicamentos de nivel 1, las que se surten en la UMF del paciente
 P_COMUN = 0.62                          # de las consultas sin padecimiento crónico, niño sano ni prenatal, las que salen de los diagnósticos más frecuentes
 P_TRIAGE_SIN_GLASGOW = 0.05             # de los triages amarillo, verde y azul, los que no llevan Glasgow (ck_triage_glasgow_completo lo permite)
@@ -3191,16 +3191,18 @@ def generar_estado(k):
                     filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, primera))
                 if R.random() < P_COMPLEMENTO:
                     t2 = en_horario(destino, t0 + timedelta(days=R.randrange(2, 6), hours=R.randrange(0, 6)), R)
+                    entregado = False
                     for _ in range(4):
                         if t2 is None or t2 > limite:
                             break
                         if not semana_sin_abasto(destino[0], m, t2):
                             filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t2, cant - primera))
+                            entregado = True
                             break
                         t2 = en_horario(destino, t2 + timedelta(days=2), R)
-                    else:                                           # el medicamento llega: se entrega en cuanto abre
+                    if not entregado:                                       # el medicamento llega: se entrega en cuanto abre
                         t3 = en_horario(destino, t0 + timedelta(days=1), R)
-                        if t3 is not None and t3 <= limite and R.random() < 0.9:
+                        if t3 is not None and t3 <= limite and R.random() < 0.98:
                             filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t3, cant - primera))
             else:
                 filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, cant))

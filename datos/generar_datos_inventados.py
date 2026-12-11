@@ -648,6 +648,7 @@ def preparar(n_total, cobertura=False):
     # sus claves la tienen
     por_nuevo = {n: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')
                  for n in nuevos_de(x['estudio'], 'datos/reglas/estudios.csv')}
+    G.regla_nuevo = por_nuevo                                    # estudio_id nuevo -> (sexo, edad mín., máx.)
     G.estudio_regla = {p: por_nuevo[ns[0]] for p, ns in G.equiv.items()
                        if ns and all(n in por_nuevo and por_nuevo[n] == por_nuevo[ns[0]] for n in ns)}
     # método de cada estudio de laboratorio (datos/reglas/metodos.csv, por clave o por nombre del estudio)
@@ -3401,10 +3402,10 @@ def generar_estado(k):
     def apto_est(i, sexo, e, u, urgente, referir=False):
         """¿Se puede pedir el pedido i a una persona de ese sexo y edad en la unidad u? (unidad de nivel suficiente, con el área
         y con quién libere; regla de sexo y edad)"""
-        regla = G.estudio_regla.get(i)
+        reglas = [G.regla_nuevo[n] for n in G.equiv[i] if n in G.regla_nuevo]       # la de cada clave del pedido
         lugares = [(unidad_de(u, n, urgente, referir), G.est_nuevo[n]['area']) for n in G.equiv[i]]
         return (all(ur is not None and area in areas[ur] and (ur, area) in G.liberadores for ur, area in lugares)
-                and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
+                and all((r_[0] is None or r_[0] == sexo) and r_[1] <= e <= r_[2] for r_ in reglas))
 
     def estudios_para(cie, cat, sexo, e, u, urgente):
         clave = (cie, cat, sexo, min(e, 100), u, urgente)

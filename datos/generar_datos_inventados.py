@@ -1474,6 +1474,75 @@ def generar_estado(k):
                  (22, 'HEST'), (28, 'HINC')]
         armar_hogar(t, nac, sexo, ap1, ap2, hogar, 10, ('CONY', False) if tag == 'X1' else ('CONC', True), 'MP', fijos)
 
+    def caso_titular(tag, calid, edad_, **kw):
+        """Un titular de empleo (modalidad 10) o pensionado (PE) para los casos fijos."""
+        hogar = kw.pop('hogar', None) or hogar_nuevo()
+        sexo = kw.pop('sexo', None) or R.choice('HM')
+        nac = nacimiento_con_edad(edad_, edad_)
+        ap1, ap2 = kw.pop('ap1', None) or apellido(), kw.pop('ap2', 0)
+        ap2 = apellido() if ap2 == 0 else ap2
+        t = persona(sexo, nac, ap1, ap2, hogar, 'titular')
+        calidad[t] = calid
+        if calid == 'PE':
+            retiro = min(anios(nac, 62), HOY - timedelta(days=30))
+            trabajar(t, max(anios(nac, 20), PRIMERA_AFILIACION), retiro)
+            afiliar(t, tomar(del_registro('33')), modalidad['PE'], retiro)
+        else:
+            trabajar(t, max(anios(nac, 22), PRIMERA_AFILIACION))
+            if not afil[t]:
+                afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
+        return t, nac, sexo, ap1, ap2, hogar
+
+    def caso_X3():
+        """Pensionado de 68 años con concubina, hijo HINC de 42, madre de 92 y padre fallecido (baja por defunción)."""
+        t, nac, sexo, ap1, ap2, hogar = caso_titular('X3', 'PE', 68, sexo='H')
+        armar_hogar(t, nac, sexo, ap1, ap2, hogar, 1, ('CONC', False), '', [(42, 'HINC')])
+        madre = persona('M', fecha_de_edad(92), ap2, apellido(), hogar, 'padre')
+        if madre and not registrar(t, madre, 'MADR', fecha_entre(date(2005, 1, 1), date(2012, 12, 31))):
+            borrar(madre)
+        padre = persona('H', fecha_de_edad(95), ap1, apellido(), hogar, 'padre')
+        if padre:
+            muerte = fecha_entre(date(2016, 1, 1), date(2024, 6, 30))
+            personas[padre]['muerte'] = muerte
+            if not registrar(t, padre, 'PADR', fecha_entre(date(2005, 1, 1), date(2012, 12, 31)), muerte):
+                borrar(padre)
+
+    def caso_X4():
+        """Unión civil del mismo sexo con familia: titular mujer, pareja mujer (UCIV), un HIJO, un HEST, padre y madre."""
+        t, nac, sexo, ap1, ap2, hogar = caso_titular('X4', 'OR', 45, sexo='M')
+        armar_hogar(t, nac, sexo, ap1, ap2, hogar, 2, ('UCIV', True), 'MP', [(6, 'HIJO'), (19, 'HEST')])
+
+    def caso_X9():
+        """Cuatro UMF en su vida: tres mudanzas (una a otro municipio) y un cambio de turno."""
+        if len(umfs) < 4:
+            return                                              # el estado no tiene cuatro UMF
+        u1 = elegir(umfs, umf_acum)
+        muni = plano(texto(G.unidades[u1]['municipio']) or '')
+        distintas = [x for x in umfs if x != u1]
+        otro_muni = [x for x in distintas if plano(texto(G.unidades[x]['municipio']) or '') != muni]
+        u2 = R.choice(distintas)
+        u3 = R.choice(otro_muni or [x for x in distintas if x != u2] or distintas)
+        u4 = R.choice([x for x in distintas if x not in (u2, u3)] or distintas)
+        us = [u1, u2, u3, u4]
+        fechas = [None, date(2011, 3, 1), date(2016, 8, 15), date(2021, 5, 3)]
+        turnos = ['matutino', 'matutino', 'vespertino', 'vespertino']      # el cambio de turno, con la tercera mudanza
+        hogar = dict(periodos=[[u, R.choice(G.consultorios[(u, 1)]), tn, f] for u, tn, f in zip(us, turnos, fechas)],
+                     dir=domicilio(u4))
+        caso_titular('X9', 'OR', 41, hogar=hogar)
+
+    def caso_X10():
+        """Datos personales en el límite: un solo apellido, nombre compuesto con Ñ y diéresis, nacido el 29 de febrero, sin
+        grupo sanguíneo, sin teléfono ni correo; y un homónimo exacto con otra CURP."""
+        hogar = hogar_nuevo()
+        for nac in (date(1996, 2, 29), date(1990, 5, 5)):
+            t = persona('M', nac, 'Muñoz', None, hogar if nac.year == 1996 else hogar_nuevo(), 'titular')
+            personas[t]['nom'] = 'Begoña Argüello'
+            personas[t]['x10'] = nac.year == 1996
+            calidad[t] = 'OR'
+            trabajar(t, max(anios(nac, 22), PRIMERA_AFILIACION))
+            if not afil[t]:
+                afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
+
     def caso_modalidad_17():
         """Titular de la modalidad 17 (reversión de cuotas) con su esposa y un hijo vigentes."""
         hogar = hogar_nuevo()
@@ -1511,15 +1580,18 @@ def generar_estado(k):
 
     pendientes_x = []
     for caso in G.casos_estado.get(estado, ()):
-        if caso in ('X1', 'X2'):
+        if caso[0] == 'X':
             pendientes_x.append(caso)                           # después de las primeras familias: las pruebas de sql/31 toman al primer titular
         else:
             {'17': caso_modalidad_17, 'D2': caso_cambio_de_titular}[caso]()
 
     primero = G.pequena                                         # cargas chicas: el primer titular de cada estado, sin pareja y ordinario (sql/31 lo toma)
     while len(personas) < objetivo:
-        if pendientes_x and len(personas) >= min(30, max(0, objetivo - 20)):
-            caso_X(pendientes_x.pop())
+        if pendientes_x and len(personas) >= min(20, max(0, objetivo - 40)):
+            caso = pendientes_x.pop()
+            if objetivo - len(personas) >= 24:                  # en una carga muy chica no caben todos
+                {'X1': lambda: caso_X('X1'), 'X2': lambda: caso_X('X2'), 'X3': caso_X3, 'X4': caso_X4, 'X9': caso_X9,
+                 'X10': caso_X10}[caso]()
             continue
         u = elegir(umfs, umf_acum)
         i = R.randrange(len(G.consultorios[(u, 1)]))
@@ -1645,6 +1717,8 @@ def generar_estado(k):
             continue                                            # nadie deja beneficiarios sin titular
         anio = info['nac'].year
         prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
+        if info['muerte'] is not None:
+            continue                                            # defunción fija de un caso extremo
         if info['rol'] == 'padre':
             prob = 0.05                                         # su derecho se mantiene mientras viven
         if R.random() >= prob:
@@ -2675,7 +2749,7 @@ def generar_estado(k):
             tiene_madre = any(r[3] == 'MADR' for r in reg_titular.get(p, ()))
             if R2.random() < 0.012 and not tiene_madre and info['rol'] in ('titular', 'pareja', 'padre'):
                 sin_ap2.add(p)
-            if R2.random() < 0.2:
+            if R2.random() < 0.2 or info.get('x10'):
                 sin_sangre.add(p)
     for q, p in gemelo.items():
         if p in sin_ap2:
@@ -2696,6 +2770,8 @@ def generar_estado(k):
             anios_corte = edad(info['nac'])
             mail = (correo(info['nom'], info['ap1'], R2.randrange(10, 1000), R2.choice(['example.com', 'example.net']))
                     if R2.random() < (0.65 if anios_corte >= 18 else 0.35 if anios_corte >= 12 else 0) else None)
+            if info.get('x10'):
+                tel = mail = None
             contacto[p] = (nacio, tel, mail)
         # el NSS y el agregado médico se completan al unir (el NSS es único nacional): quien cotiza (registro de
         # asegurado) lleva sus años de alta y nacimiento; su familiar (registro de beneficiario), '=' y el ID del
@@ -2938,8 +3014,9 @@ def main():
     G.pequena = n < 20_000                                      # cargas chicas: más 33 y 40, para que las pruebas de sql/31 tengan caso
     G.casos_estado = {}                                         # estado -> casos que se generan ahí
     por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
-    G.casos_estado[por_poblacion[0]] = ['X1']                   # los hogares que lo tienen todo (X1, X2): siempre
-    G.casos_estado[por_poblacion[1]] = ['X2']
+    G.casos_estado[por_poblacion[0]] = ['X1', 'X3']             # los casos extremos de población (plan_por_etapas §13): siempre
+    G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
+    G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
     if a.casos_minimos:
         G.casos_estado[por_poblacion[0]].append('D2')
         con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))

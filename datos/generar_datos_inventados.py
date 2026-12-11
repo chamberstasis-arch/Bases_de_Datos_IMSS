@@ -599,11 +599,12 @@ def preparar(n_total, cobertura=False):
         G.equiv = {i: [i] for i in est}
         viejo = {texto(r['nombre']): i for i, r in est.items()}
     else:
-        c_viejo, c_nuevos = list(filas_eq[0])[:2]
+        c_viejo, c_nuevos = list(filas_eq[0])[0], 'estudio_ids'
+        c_nombre = 'nombre_proyecto' if 'nombre_proyecto' in filas_eq[0] else 'nombre'
         for r in filas_eq:
             G.equiv[entero(r[c_viejo])] = [int(x) for x in re.findall(r'\d+', r[c_nuevos] or '')]
-            if texto(r.get('nombre')):
-                viejo[texto(r['nombre'])] = entero(r[c_viejo])
+            if texto(r.get(c_nombre)):
+                viejo[texto(r[c_nombre])] = entero(r[c_viejo])
         for i, r in est.items():                                # una clave o nombre nuevo también se puede pedir: pedido -i
             G.equiv[-i] = [i]
             viejo.setdefault(texto(r['nombre']), -i)

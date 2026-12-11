@@ -54,11 +54,31 @@ def _extras():
     return filas
 
 
+# Antibióticos y AINE de las reglas nuevas: no van en dengue, chikungunya, varicela, sarampión, rubéola, mano-pie-boca ni parotiditis,
+# y los antibióticos tampoco en tuberculosis (igual que la fila de AINE de medicamentos.csv y que sql/35)
+_ANTIBIOTICO = re.compile(r'(?i)cilina|^cef|penem|micina|amikacina|floxacino|ciclina|trimetoprima|sulfametoxazol|metronidazol|nitrofuranto|linezolid|'
+                          r'clindamicina|vancomicina|colistina|tigeciclina|aztreonam|fosfomicina|rifamp|vir$')
+_AINE = re.compile(r'(?i)diclofenaco|naproxeno|ibuprofeno|ketorolaco|metamizol|acetilsalic|indometacina|meloxicam|piroxicam|celecoxib|ketoprofeno|'
+                   r'parecoxib|etoricoxib|nimesulida|sulindaco|dexketoprofeno')
+_VIRALES = r'A9[0-2]|B0[156]|B08\.4|B26'
+
+
+def _excluye(nombre):
+    n = nombre.lower()
+    if re.search(r'estreptomicina|kanamicina', n):
+        return ''
+    if _ANTIBIOTICO.search(n):
+        return rf'^({_VIRALES}|A1[5-9])'
+    if _AINE.search(n):
+        return rf'^({_VIRALES})'
+    return ''
+
+
 def _de_extras(nombre):
     ex = _extras()
     if nombre == 'medicamentos':
         return [dict(patron=_regex(x['nombre']), presentacion=_regex(x['presentacion']), edad_min=x['edad_min'], frecuencias=x['frecuencias'],
-                     requiere_dx='', excluye_dx='', familia='', dosis=x['dosis'], dosis_nino=x['dosis_nino'], dias=x['dias'], uso=x['uso'],
+                     requiere_dx='', excluye_dx=_excluye(x['nombre']), familia='', dosis=x['dosis'], dosis_nino=x['dosis_nino'], dias=x['dias'], uso=x['uso'],
                      dosis_maxima_dia=x['dosis_maxima_dia'], riesgo_embarazo=x['riesgo_embarazo'], fuente=x['fuente']) for x in ex]
     if nombre == 'medicamentos_nivel':
         return [dict(nombre=x['nombre'], presentacion=x['presentacion'], nivel=x['nivel']) for x in ex]

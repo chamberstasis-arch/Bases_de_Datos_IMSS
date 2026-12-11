@@ -2865,7 +2865,8 @@ def generar_estado(k):
     en_cons = [i for i, f in enumerate(sv) if f[1] not in urgencia_de and f[3] is not None]
     tomados = set()
     for caso, lista in (('peso', en_cons), ('glu', en_urg), ('sat', en_urg), ('temp', en_urg)):
-        for i in R.sample([x for x in lista if x not in tomados], 3):
+        libres = [x for x in lista if x not in tomados]
+        for i in R.sample(libres, min(3, len(libres))):          # un estado chico puede no tener tres tomas de la situación
             tomados.add(i)
             f = list(sv[i])
             if caso == 'peso':

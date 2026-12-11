@@ -157,6 +157,7 @@ ESPECIALIDAD_DEL_AREA = {'Pediatría Médica': 'Pediatría', 'Oncología Quirúr
                          'Angiología y Cirugía Vascular': 'Angiología, Cirugía Vascular y Endovascular',
                          'Medicina Física y Rehabilitación': 'Medicina de Rehabilitación'}
 # quién libera los estudios de cada área (la regla admite laboratorista, técnico radiólogo o químico)
+CAMAS_POR_ENFERMERA, ENF_BASE_X, NO_CLINICO_X = 2, 19, 4.2     # plantilla: médicos ~18 %, enfermería ~27 % de los empleados
 LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: ('quimico', 1),
           46: ('tecnico_radiologo', 2), 50: ('tecnico_radiologo', 1), 52: ('tecnico_radiologo', 1),
           53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1), 61: ('tecnico_radiologo', 1), 62: ('tecnico_radiologo', 2)}
@@ -882,7 +883,7 @@ def preparar(n_total, cobertura=False):
         """El personal que atiende con cada médico (plantilla real: médicos 18 %, enfermería 27 %): una enfermera en su
         consultorio y su turno (dos en tres de cada diez), una asistente médica y uno o dos administrativos del área (admisión y archivo) que
         comparten el cuarto de trabajo del servicio."""
-        for _ in range(1 + (cid % 10 < 3)):                     # una enfermera por médico y una segunda en tres de cada diez
+        for _ in range(1 + cid % 2):                            # una o dos enfermeras por consultorio (1.5 en promedio)
             plaza(u, area, 'enfermeria', cons=cid, turno=turno, cedula=R.random() < 0.5)
         plaza(u, area, 'asistente_medica', cons=cid, turno=turno, cedula=False)
         for _ in range(1 + cid % 2):
@@ -935,15 +936,17 @@ def preparar(n_total, cobertura=False):
         # atendidas, se reparten entre las áreas de internamiento de la unidad), en el cuarto de trabajo del área
         areas_hosp = [a for a in AREAS_HOSPITAL if a in G.areas[u]]
         if areas_hosp and not es_umf:
-            por_turno = -(-max(8, round(pob / 2000)) // 8)
+            por_turno = -(-max(8, round(pob / 2000)) // CAMAS_POR_ENFERMERA)
             for turno_h in ('matutino', 'vespertino', 'nocturno'):
                 for k_h in range(por_turno):
                     plaza(u, areas_hosp[k_h % len(areas_hosp)], 'enfermeria', cedula=R.random() < 0.5, turno=turno_h)
         base = next(a for a in (1, 9, 8, *CONSULTA_AREAS, *sorted(G.areas[u])) if a in G.areas[u])
-        for _ in range(2 * extra + (G.cons_mf.get(u, 0) // 3)):
+        for _ in range(2 * extra + (G.cons_mf.get(u, 0) * ENF_BASE_X // 3)):
             plaza(u, base, 'enfermeria', cedula=R.random() < 0.5)
         plaza(u, 58 if 58 in G.areas[u] else base, 'asistente_medica', cedula=False)
         plaza(u, 55 if 55 in G.areas[u] else base, 'farmaceutico', cedula=False)
+        for k_nc in range(int(len(G.plazas_medico[u]) * NO_CLINICO_X)):       # personal no clínico por unidad, en proporción a sus médicos
+            plaza(u, 56 if 56 in G.areas[u] else base, ('administrativo', 'asistente_medica', 'trabajo_social')[k_nc % 3], cedula=False)
         if not es_umf:
             plaza(u, 5 if 5 in G.areas[u] else base, 'trabajo_social', cedula=False)
             plaza(u, 56 if 56 in G.areas[u] else base, 'administrativo', cedula=False)
@@ -2372,7 +2375,7 @@ def generar_estado(k):
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
         elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and con_embarazo(p, d) and R.random() < 0.7:
             tipo, ramo = 'INI', 'MAT'
-        elif obligatoria and R.random() < 0.076:
+        elif obligatoria and R.random() < 0.066:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
         else:
             tipo, ramo = 'INI', 'EG'

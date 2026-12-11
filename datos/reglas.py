@@ -27,6 +27,10 @@ NUMERICAS = {'edad_min', 'edad_max', 'inicio_min', 'inicio_max', 'p_menor_15', '
              'imc_mas1de', 'imc_mas2de', 'imc_mas3de', 'hora_inicio', 'hora_fin', 'nivel', 'prob', 'factor_meses'}
 
 
+# columnas que en SQL son enteros en una regla concreta: la modalidad es el ID de la tabla modalidad (cambio_ids.md)
+ENTERAS = {('modalidad_registro', 'modalidad'), ('puestos', 'modalidad')}
+
+
 CATALOGO = os.path.join(RAIZ, 'datos', 'catalogos', 'reglas')   # reglas de afiliación y calendario depuradas
 COPIADAS = ('metodos', 'resultados', 'calendario_laboral', 'dias_festivos')   # CSV de datos/catalogos/reglas, tal cual
 
@@ -104,7 +108,7 @@ def crudas(nombre):
     y las derivadas de ahí: qué registro admite cada modalidad (modalidad.csv) y qué modalidades de registro admite cada
     grupo de patrones (registro_grupo.csv); y los puestos (afiliacion/puesto.csv)."""
     if nombre == 'modalidad_registro':
-        return [dict(modalidad=m['clave'], registro=m['registro']) for m in _csv(CATALOGO, 'modalidad')]
+        return [dict(modalidad=m['modalidad_id'], registro=m['registro']) for m in _csv(CATALOGO, 'modalidad')]
     if nombre == 'puestos':
         return [dict(modalidad=m['modalidad'], actividad=m['actividad'], puesto=m['puesto'])
                 for m in _csv(os.path.join(CATALOGO, '..', 'afiliacion'), 'puesto')]
@@ -133,13 +137,17 @@ def parametro(nombre):
     return next(x['valor'] for x in leer('parametros') if x['nombre'] == nombre)
 
 
+def _tipo(nombre, columna):
+    return 'integer' if (nombre, columna) in ENTERAS else 'numeric' if columna in NUMERICAS else 'text'
+
+
 def _vista(nombre):
     filas = crudas(nombre)
     columnas = list(filas[0])
     valores = ',\n'.join(
         f"    ({n}, " + ', '.join('NULL' if f[c] == '' else "'" + f[c].replace("'", "''") + "'" for c in columnas) + ')'
         for n, f in enumerate(filas, 1))
-    campos = ', '.join(f'{c}::{"numeric" if c in NUMERICAS else "text"} AS {c}' for c in columnas)
+    campos = ', '.join(f'{c}::{_tipo(nombre, c)} AS {c}' for c in columnas)
     return (f'CREATE VIEW public.regla_{nombre} AS\nSELECT n, {campos}\n  FROM (VALUES\n{valores}\n'
             f'  ) AS t (n, {", ".join(columnas)});\n')
 
@@ -150,8 +158,8 @@ def _funcion(nombre):
     valores = ',\n'.join(
         f"    ({n}, " + ', '.join('NULL' if f[c] == '' else "'" + f[c].replace("'", "''") + "'" for c in columnas) + ')'
         for n, f in enumerate(filas, 1))
-    tipos = ', '.join(f'{c} {"numeric" if c in NUMERICAS else "text"}' for c in columnas)
-    campos = ', '.join(f'{c}::{"numeric" if c in NUMERICAS else "text"}' for c in columnas)
+    tipos = ', '.join(f'{c} {_tipo(nombre, c)}' for c in columnas)
+    campos = ', '.join(f'{c}::{_tipo(nombre, c)}' for c in columnas)
     return (f'CREATE FUNCTION public.fn_regla_{nombre}() RETURNS TABLE (n integer, {tipos}) LANGUAGE sql IMMUTABLE AS $$\n'
             f'SELECT t.n, {campos}\n  FROM (VALUES\n{valores}\n  ) AS t (n, {", ".join(columnas)})\n$$;\n')
 

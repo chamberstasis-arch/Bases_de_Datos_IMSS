@@ -1,7 +1,7 @@
 -- Módulo 1: Organización y unidades médicas
 
 CREATE TABLE organo_desconcentrado (
-    organo_id              SERIAL CONSTRAINT pk_organo_desconcentrado PRIMARY KEY,
+    organo_desconcentrado_id SERIAL CONSTRAINT pk_organo_desconcentrado PRIMARY KEY,
     tipo                   VARCHAR(4)   NOT NULL CONSTRAINT ck_organo_desconcentrado_tipo CHECK (tipo IN ('OOAD', 'UMAE')),
     nombre                 VARCHAR(120) NOT NULL CONSTRAINT uq_organo_desconcentrado_nombre UNIQUE,
     nombre_director        VARCHAR(120),
@@ -13,19 +13,19 @@ CREATE TABLE organo_desconcentrado (
 );
 COMMENT ON TABLE organo_desconcentrado IS '[ENTIDAD] {organizacion} De quién depende una unidad médica: una delegación (OOAD) o una UMAE';
 
--- ooad_id apunta a un órgano de tipo OOAD; que lo sea lo cuida la aplicación
+-- organo_desconcentrado_id apunta a un órgano de tipo OOAD; que lo sea lo cuida la aplicación
 CREATE TABLE subdelegacion (
     subdelegacion_id SERIAL CONSTRAINT pk_subdelegacion PRIMARY KEY,
-    ooad_id          INTEGER      NOT NULL CONSTRAINT fk_subdelegacion_organo_desconcentrado REFERENCES organo_desconcentrado,
+    organo_desconcentrado_id INTEGER NOT NULL CONSTRAINT fk_subdelegacion_organo_desconcentrado REFERENCES organo_desconcentrado,
     nombre           VARCHAR(120) NOT NULL,
     municipio        VARCHAR(80)  NOT NULL,
     telefono         VARCHAR(15)  CONSTRAINT ck_subdelegacion_telefono CHECK (telefono ~ '^[0-9]{10}$')
 );
 COMMENT ON TABLE subdelegacion IS '[ENTIDAD] {organizacion} Oficina de trámites de una delegación';
-CREATE INDEX ix_subdelegacion_ooad_id ON subdelegacion (ooad_id);
+CREATE INDEX ix_subdelegacion_organo_desconcentrado_id ON subdelegacion (organo_desconcentrado_id);
 
 CREATE TABLE tipo_unidad_medica (
-    clave          VARCHAR(10) CONSTRAINT pk_tipo_unidad_medica PRIMARY KEY,
+    tipo_unidad_medica_id SERIAL CONSTRAINT pk_tipo_unidad_medica PRIMARY KEY,
     nombre         VARCHAR(80) NOT NULL,
     nivel_atencion SMALLINT    NOT NULL CONSTRAINT ck_tipo_unidad_medica_nivel CHECK (nivel_atencion IN (1, 2, 3))
 );
@@ -33,8 +33,8 @@ COMMENT ON TABLE tipo_unidad_medica IS '[ENTIDAD] {organizacion} Clase de unidad
 
 CREATE TABLE unidad_medica (
     unidad_medica_id      SERIAL CONSTRAINT pk_unidad_medica PRIMARY KEY,
-    tipo_unidad_medica_clave VARCHAR(10) NOT NULL CONSTRAINT fk_unidad_medica_tipo_unidad_medica REFERENCES tipo_unidad_medica,
-    organo_id             INTEGER      NOT NULL CONSTRAINT fk_unidad_medica_organo_desconcentrado REFERENCES organo_desconcentrado,
+    tipo_unidad_medica_id INTEGER      NOT NULL CONSTRAINT fk_unidad_medica_tipo_unidad_medica REFERENCES tipo_unidad_medica,
+    organo_desconcentrado_id INTEGER   NOT NULL CONSTRAINT fk_unidad_medica_organo_desconcentrado REFERENCES organo_desconcentrado,
     numero_unidad         VARCHAR(10)  NOT NULL CONSTRAINT uq_unidad_medica_numero_unidad UNIQUE,
     nombre                VARCHAR(120) NOT NULL,
     hora_apertura         TIME,
@@ -50,8 +50,8 @@ CREATE TABLE unidad_medica (
     CONSTRAINT ck_unidad_medica_horario CHECK (hora_cierre IS NULL OR hora_cierre > hora_apertura)
 );
 COMMENT ON TABLE unidad_medica IS '[ENTIDAD] {organizacion} Un lugar del IMSS que atiende pacientes';
-CREATE INDEX ix_unidad_medica_tipo_unidad_medica_clave ON unidad_medica (tipo_unidad_medica_clave);
-CREATE INDEX ix_unidad_medica_organo_id ON unidad_medica (organo_id);
+CREATE INDEX ix_unidad_medica_tipo_unidad_medica_id ON unidad_medica (tipo_unidad_medica_id);
+CREATE INDEX ix_unidad_medica_organo_desconcentrado_id ON unidad_medica (organo_desconcentrado_id);
 
 CREATE TABLE area_medica (
     area_medica_id SERIAL CONSTRAINT pk_area_medica PRIMARY KEY,

@@ -98,7 +98,7 @@ def combinaciones():
     reparto('puesto de empleado', collections.Counter(r['puesto'] for r in filas('empleado')))
     reparto('turno de empleado', collections.Counter(r['turno'] for r in filas('empleado')))
     vig = [r for r in filas('afiliacion') if not r['fecha_baja']]
-    reparto('modalidad (afiliaciones vigentes)', collections.Counter(r['modalidad_clave'] for r in vig), 16)
+    reparto('modalidad (afiliaciones vigentes)', collections.Counter(r.get('modalidad_id', r.get('modalidad_clave')) for r in vig), 16)
     dh = list(filas('derechohabiente'))
     personas = {r['curp']: r for r in dh}                  # una persona puede tener dos registros
     edades = collections.Counter(min((int(CORTE[:4]) - int(r['fecha_nacimiento'][:4])) // 10 * 10, 90)

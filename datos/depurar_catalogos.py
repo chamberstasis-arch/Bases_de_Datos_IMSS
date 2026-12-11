@@ -123,18 +123,21 @@ SALIDAS = {
     'geografia/codigo_postal': 'codigo_postal,municipio_clave',
     'geografia/direccion': FUENTES['direcciones'][1],
     'organizacion/area_medica': 'area_medica_id,nombre,descripcion,categoria,admite_camas',
-    'organizacion/organo_desconcentrado': FUENTES['organo_desconcentrado'][1],
-    'organizacion/subdelegacion': FUENTES['subdelegacion'][1],
-    'organizacion/tipo_unidad_medica': FUENTES['tipo_unidad_medica'][1],
-    'organizacion/unidad_medica': FUENTES['unidad_medica'][1],
+    'organizacion/organo_desconcentrado': 'organo_desconcentrado_id,tipo,nombre,nombre_director,telefono,estado,'
+                                          'especialidad_principal',
+    'organizacion/subdelegacion': 'subdelegacion_id,organo_desconcentrado_id,nombre,municipio,telefono',
+    'organizacion/tipo_unidad_medica': 'tipo_unidad_medica_id,nombre,nivel_atencion',
+    'organizacion/unidad_medica': 'unidad_medica_id,tipo_unidad_medica_id,organo_desconcentrado_id,numero_unidad,nombre,'
+                                  'hora_apertura,hora_cierre,calle,numero_exterior,colonia,codigo_postal,ciudad,municipio,'
+                                  'estado,telefono',
     'organizacion/area_unidad': FUENTES['area_unidad'][1],
     'afiliacion/patron': FUENTES['patron'][1],
     'afiliacion/registro_patronal': FUENTES['registro_patronal'][1],
     'afiliacion/fraccion': 'fraccion,clase',
-    'afiliacion/afiliacion': FUENTES['afiliacion'][1],
+    'afiliacion/afiliacion': FUENTES['afiliacion'][1].replace('modalidad_clave', 'modalidad_id'),
     'afiliacion/ocupacion_sinco': 'codigo,descripcion',
     'afiliacion/puesto': 'puesto,modalidad,actividad,codigo_sinco,alternativas_sinco,origen',
-    'afiliacion/modalidad': FUENTES['modalidad'][1],
+    'afiliacion/modalidad': 'modalidad_id,regimen,descripcion,permite_beneficiarios',
     'laboratorio/estudio': 'estudio_id,clave,nombre,nivel_atencion_minimo,preparacion',
     'laboratorio/estudio_area': 'estudio_id,area_medica_id',
     'clinica/medicamento_zip': 'medicamento_id,clave,grupo,nivel_atencion,riesgo_cbm',
@@ -155,7 +158,7 @@ SALIDAS = {
     'clinica/crecimiento': FUENTES['crecimiento'][1],
     'clinica/imc_menores': FUENTES['imc_menores'][1],
     'clinica/obesidad': 'grado,imc_min,imc_max,porcentaje',
-    'reglas/modalidad': 'clave,regimen,registro,servicio_medico',
+    'reglas/modalidad': 'modalidad_id,regimen,registro,servicio_medico',
     'reglas/registro_grupo': 'orden,grupo,rfc,razon_social,modalidades',
     'reglas/parametros': 'nombre,valor,descripcion',
     'reglas/metodos': 'clave,estudio,metodo,fuente',
@@ -164,7 +167,7 @@ SALIDAS = {
     'reglas/dias_festivos': FUENTES['dias_festivos'][1],
     'apartados/patron': 'motivo,' + FUENTES['patron'][1],
     'apartados/registro_patronal': 'motivo,' + FUENTES['registro_patronal'][1],
-    'apartados/afiliacion': 'motivo,' + FUENTES['afiliacion'][1],
+    'apartados/afiliacion': 'motivo,' + FUENTES['afiliacion'][1].replace('modalidad_clave', 'modalidad_id'),
     'apartados/direccion': 'motivo,' + FUENTES['direcciones'][1],
     'bitacora': 'archivo,llave,columna,antes,despues,regla',
     'observaciones': 'tipo,archivo,llave,detalle',
@@ -378,6 +381,63 @@ def leer_csv(ruta, encabezado=None):
     return leer_texto(ruta.read_text(encoding='utf-8-sig'), str(ruta.relative_to(RAIZ)), encabezado)
 
 
+# Llaves: las fuentes identifican la modalidad y el tipo de unidad por una clave, y el órgano desconcentrado por organo_id;
+# en la base toda llave primaria es <tabla>_id entera. La depuración y el validador trabajan con los nombres de las fuentes
+# y la conversión se hace aquí, al escribir (a_ids) y al leer (de_ids).
+# tipo_unidad_medica_id = posición de la clave en esta lista: un tipo nuevo va al final para no mover los demás IDs.
+TIPOS_UNIDAD = ('BS', 'CCSM', 'CEXT', 'HCARD', 'HESP', 'HGO', 'HGOMF', 'HGO_UMAE', 'HGP', 'HGPMF', 'HGP_UMAE', 'HGR',
+                'HGRMF', 'HGS', 'HGSMF', 'HGZ', 'HGZMF', 'HG_UMAE', 'HINF', 'HONCO', 'HORTO', 'HPED', 'HPSIQ', 'HPSIQMF',
+                'HTO', 'LRCE', 'UCMA', 'UDDX', 'UMAA', 'UMF', 'UMF/UMAA', 'UMFH', 'UMFR')
+ID_TIPO = {c: str(n) for n, c in enumerate(TIPOS_UNIDAD, 1)}
+ID_MODALIDAD = {'PE': '45'}                         # las demás modalidades ya son su número oficial
+
+# salida → {columna de la salida: (columna interna, conversión del valor)}
+LLAVES = {
+    'organizacion/tipo_unidad_medica': {'tipo_unidad_medica_id': ('clave', 'tipo')},
+    'organizacion/unidad_medica': {'tipo_unidad_medica_id': ('tipo_unidad_medica_clave', 'tipo'),
+                                   'organo_desconcentrado_id': ('organo_id', None)},
+    'organizacion/organo_desconcentrado': {'organo_desconcentrado_id': ('organo_id', None)},
+    'organizacion/subdelegacion': {'organo_desconcentrado_id': ('ooad_id', None)},
+    'afiliacion/modalidad': {'modalidad_id': ('clave', 'modalidad')},
+    'afiliacion/afiliacion': {'modalidad_id': ('modalidad_clave', 'modalidad')},
+    'apartados/afiliacion': {'modalidad_id': ('modalidad_clave', 'modalidad')},
+    'reglas/modalidad': {'modalidad_id': ('clave', 'modalidad')},
+    'afiliacion/puesto': {'modalidad': ('modalidad', 'modalidad')},
+    'reglas/registro_grupo': {'modalidades': ('modalidades', 'modalidades')},
+}
+
+
+def convertir_valor(valor, tipo, a_id):
+    if tipo == 'modalidades':
+        return ';'.join(convertir_valor(v, 'modalidad', a_id) for v in valor.split(';'))
+    if tipo == 'modalidad':
+        mapa = ID_MODALIDAD if a_id else {i: c for c, i in ID_MODALIDAD.items()}
+        return mapa.get(valor, valor)
+    if tipo == 'tipo':
+        if a_id:
+            if valor not in ID_TIPO:
+                raise SystemExit(f'✗ tipo de unidad médica «{valor}» sin ID: agrégalo al final de TIPOS_UNIDAD')
+            return ID_TIPO[valor]
+        return {i: c for c, i in ID_TIPO.items()}.get(valor, valor)
+    return valor
+
+
+def convertir(nombre, filas, a_id):
+    cols = LLAVES.get(nombre)
+    if not cols:
+        return filas
+    pares = [((interna, salida) if a_id else (salida, interna), tipo) for salida, (interna, tipo) in cols.items()]
+    nuevas = []
+    for fila in filas:
+        otra = {k: v for k, v in fila.items() if k not in {de for (de, _), _ in pares}}
+        for (de, a), tipo in pares:
+            otra[a] = convertir_valor(fila[de], tipo, a_id)
+        nuevas.append(otra)
+    if nombre == 'organizacion/tipo_unidad_medica' and a_id:
+        nuevas.sort(key=lambda r: int(r['tipo_unidad_medica_id']))
+    return nuevas
+
+
 def escribir(tablas):
     if SALIDA.exists():
         if not (SALIDA / MARCA).exists():
@@ -390,12 +450,12 @@ def escribir(tablas):
         with open(ruta, 'w', encoding='utf-8', newline='') as f:
             w = csv.writer(f, lineterminator='\n')
             w.writerow(columnas)
-            w.writerows([fila[c] for c in columnas] for fila in filas)
-    (SALIDA / MARCA).write_text('Carpeta generada por datos/depurar_catalogos.py: no se edita a mano, se regenera.\n', encoding='utf-8')
+            w.writerows([fila[c] for c in columnas] for fila in convertir(nombre, filas, a_id=True))
+    (SALIDA / MARCA).write_text('Carpeta generada por datos/depurar_catalogos.py: no se edita a mano, se regenera.\n', encoding='utf-8', newline='\n')
 
 
 def leer_salida():
-    return {n: leer_csv(SALIDA / f'{n}.csv', SALIDAS[n]) for n in SALIDAS}
+    return {n: convertir(n, leer_csv(SALIDA / f'{n}.csv', SALIDAS[n]), a_id=False) for n in SALIDAS}
 
 
 # ------------------------------------------------------------------------------------------------ utilidades de dominio
@@ -2031,7 +2091,7 @@ def resumen(tablas, sin_procesar):
     lineas += [f'| {k} | {n:,} |' for k, n in sorted(Counter(o['tipo'] for o in tablas['observaciones']).items())]
     if sin_procesar:
         lineas += ['', '## CSV de los zip que este script todavía no procesa', ''] + [f'- `{n}`' for n in sin_procesar]
-    (SALIDA / 'resumen.md').write_text('\n'.join(lineas) + '\n', encoding='utf-8')
+    (SALIDA / 'resumen.md').write_text('\n'.join(lineas) + '\n', encoding='utf-8', newline='\n')
 
 
 # De qué archivo de los zip (clave de FUENTES) sale cada salida; lo demás sale de complementos o de la depuración
@@ -2244,7 +2304,7 @@ def main():
         tablas = Depuracion(datos, precedencia, origen).correr()
         tablas['manifiesto'] = manifiesto(tablas, origen, REFERENCIA)
         escribir(tablas)
-        SQL_CARGA.write_text(carga_sql(tablas), encoding='utf-8')
+        SQL_CARGA.write_text(carga_sql(tablas), encoding='utf-8', newline='\n')
         resumen(tablas, sin_procesar)
         b = tablas['bitacora']
         apartados = sum(len(tablas[f'apartados/{n}']) for n in ('patron', 'registro_patronal', 'afiliacion', 'direccion'))

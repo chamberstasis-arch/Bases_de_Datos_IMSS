@@ -3,7 +3,6 @@
 -- Los empleos que ampara no se guardan: son las afiliaciones vigentes en fecha_inicio (vista v_incapacidad_empleo)
 CREATE TABLE incapacidad (
     incapacidad_id           SERIAL      CONSTRAINT pk_incapacidad PRIMARY KEY,
-    serie_folio              VARCHAR(20) NOT NULL CONSTRAINT uq_incapacidad_serie_folio UNIQUE,
     cita_id                  INTEGER     NOT NULL CONSTRAINT fk_incapacidad_cita REFERENCES cita,
     ramo_seguro              VARCHAR(3)  NOT NULL CONSTRAINT ck_incapacidad_ramo CHECK (ramo_seguro IN ('EG', 'RT', 'MAT')),
     tipo                     VARCHAR(3)  NOT NULL CONSTRAINT ck_incapacidad_tipo CHECK (tipo IN ('INI', 'SUB', 'REC')),

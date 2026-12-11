@@ -36,21 +36,21 @@ $$;
 -- sus propios medios (D11).
 CREATE FUNCTION fn_tiene_derecho(paciente integer, dia date) RETURNS boolean LANGUAGE sql STABLE AS $$
 SELECT EXISTS (SELECT 1 FROM afiliacion a
-                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_clave NOT IN ('40', '17')
+                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_id NOT IN (40, 17)
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
     OR EXISTS (SELECT 1 FROM beneficiario r JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
                 WHERE r.familiar_id = paciente AND (r.fecha_baja IS NULL OR r.fecha_baja >= dia)
-                  AND a.fecha_alta <= dia AND a.modalidad_clave NOT IN ('40', '17')
+                  AND a.fecha_alta <= dia AND a.modalidad_id NOT IN (40, 17)
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
 $$;
 
 -- Unidad médica donde trabaja un empleado: la del área de su consultorio (NULL si no tiene consultorio)
-CREATE FUNCTION fn_unidad_empleado(empleado varchar) RETURNS integer LANGUAGE sql STABLE AS $$
+CREATE FUNCTION fn_unidad_empleado(empleado integer) RETURNS integer LANGUAGE sql STABLE AS $$
     SELECT a.unidad_medica_id
       FROM empleado e JOIN consultorio k USING (consultorio_id) JOIN area_unidad a ON a.area_unidad_id = k.area_unidad_id
-     WHERE e.matricula = empleado
+     WHERE e.empleado_id = empleado
 $$;
 
 -- Modalidad de un registro patronal: sus posiciones 9 y 10. El número tiene 11: letra y dos dígitos del municipio,
@@ -92,7 +92,7 @@ $$;
 -- ellos (vacío = sin puesto: Seguro de Salud para la Familia y continuación voluntaria); si es un empleo, uno general
 -- o uno de la actividad del patrón: la regla da el inicio de la fracción del registro (Catálogo de Actividades del
 -- RACERF, art. 196: un dígito es la división económica, dos el grupo, tres la fracción).
-CREATE FUNCTION fn_puesto_valido(modalidad text, fraccion text, puesto text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+CREATE FUNCTION fn_puesto_valido(modalidad integer, fraccion text, puesto text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
 BEGIN
     IF EXISTS (SELECT 1 FROM fn_regla_puestos() x WHERE x.modalidad = fn_puesto_valido.modalidad) THEN
         RETURN EXISTS (SELECT 1 FROM fn_regla_puestos() x
@@ -112,25 +112,25 @@ BEGIN
     SELECT valor INTO semanas FROM fn_regla_parametros() WHERE nombre = 'continuacion_semanas_minimas';
     SELECT valor INTO anios FROM fn_regla_parametros() WHERE nombre = 'continuacion_anios';
     SELECT max(a.fecha_baja) INTO baja
-      FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
-     WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_clave <> 'PE'
+      FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
+     WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_id <> 45  /* pensionados */
        AND a.fecha_baja <= alta;
     IF baja IS NULL THEN
         RETURN false;
     END IF;
     RETURN (SELECT count(DISTINCT d)
-              FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave,
+              FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id,
                    generate_series(GREATEST(a.fecha_alta, (baja - make_interval(years => anios::int))::date),
                                    LEAST(a.fecha_baja, baja) - 1, INTERVAL '1 day') d
-             WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_clave <> 'PE'
+             WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_id <> 45  /* pensionados */
                AND a.fecha_alta < baja) >= semanas * 7;
 END $$;
 
 -- ======================================== Organización
 CREATE FUNCTION fn_subdelegacion_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF (SELECT tipo FROM organo_desconcentrado WHERE organo_id = NEW.ooad_id) <> 'OOAD' THEN
-        PERFORM fn_rechazar(format('La subdelegación depende de una delegación (OOAD); el órgano %s es una UMAE', NEW.ooad_id));
+    IF (SELECT tipo FROM organo_desconcentrado WHERE organo_desconcentrado_id = NEW.organo_desconcentrado_id) <> 'OOAD' THEN
+        PERFORM fn_rechazar(format('La subdelegación depende de una delegación (OOAD); el órgano %s es una UMAE', NEW.organo_desconcentrado_id));
     END IF;
     RETURN NEW;
 END $$;
@@ -252,7 +252,7 @@ BEGIN
     END IF;
     IF NEW.fecha_baja IS NULL
        AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = NEW.titular_id AND a.fecha_baja IS NULL)
-       AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
+       AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
                         WHERE a.derechohabiente_id = NEW.titular_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios) THEN
         PERFORM fn_rechazar(format('La modalidad del titular %s no admite beneficiarios', NEW.titular_id));
     END IF;
@@ -321,7 +321,7 @@ DECLARE pat patron; otra smallint; sub integer;
 BEGIN
     -- número: letra y dos dígitos del municipio, consecutivo de cinco, modalidad de dos y dígito verificador
     IF NEW.numero_registro !~ '^[A-Z][0-9]{10}$'
-       OR NOT EXISTS (SELECT 1 FROM modalidad WHERE clave = fn_modalidad_registro(NEW.numero_registro)) THEN
+       OR NOT EXISTS (SELECT 1 FROM modalidad WHERE modalidad_id::text = fn_modalidad_registro(NEW.numero_registro)) THEN
         PERFORM fn_rechazar(format('El registro patronal %s no tiene el formato del IMSS (letra, 10 dígitos y, en las '
                                    'posiciones 9 y 10, una modalidad del catálogo)', NEW.numero_registro));
     END IF;
@@ -359,8 +359,8 @@ BEGIN
        AND EXISTS (SELECT 1 FROM afiliacion a
                     WHERE a.registro_patronal_id = NEW.registro_patronal_id
                       AND (NOT EXISTS (SELECT 1 FROM fn_regla_modalidad_registro() x
-                                        WHERE x.modalidad = a.modalidad_clave AND x.registro = fn_modalidad_registro(NEW.numero_registro))
-                           OR NOT fn_puesto_valido(a.modalidad_clave, NEW.fraccion, a.puesto_trabajo))) THEN
+                                        WHERE x.modalidad = a.modalidad_id AND x.registro = fn_modalidad_registro(NEW.numero_registro))
+                           OR NOT fn_puesto_valido(a.modalidad_id, NEW.fraccion, a.puesto_trabajo))) THEN
         PERFORM fn_rechazar(format('El registro %s tiene afiliaciones de otra modalidad o con puestos de otra actividad',
                                    NEW.numero_registro));
     END IF;
@@ -389,35 +389,35 @@ BEGIN
     -- la modalidad es la del registro patronal (posiciones 9 y 10 de su número); los registros del IMSS (33) también
     -- admiten pensionados (PE) y continuación voluntaria (40)
     IF NOT EXISTS (SELECT 1 FROM fn_regla_modalidad_registro() x
-                    WHERE x.modalidad = NEW.modalidad_clave AND x.registro = fn_modalidad_registro(reg.numero_registro)) THEN
+                    WHERE x.modalidad = NEW.modalidad_id AND x.registro = fn_modalidad_registro(reg.numero_registro)) THEN
         PERFORM fn_rechazar(format('La modalidad %s no corresponde al registro patronal %s, que es de la modalidad %s',
-                                   NEW.modalidad_clave, reg.numero_registro, fn_modalidad_registro(reg.numero_registro)));
+                                   NEW.modalidad_id, reg.numero_registro, fn_modalidad_registro(reg.numero_registro)));
     END IF;
-    IF NOT fn_puesto_valido(NEW.modalidad_clave, reg.fraccion, NEW.puesto_trabajo) THEN
+    IF NOT fn_puesto_valido(NEW.modalidad_id, reg.fraccion, NEW.puesto_trabajo) THEN
         PERFORM fn_rechazar(format('El puesto «%s» no corresponde a la modalidad %s ni a la actividad del patrón (fracción %s)',
-                                   coalesce(NEW.puesto_trabajo, '(sin puesto)'), NEW.modalidad_clave, reg.fraccion));
+                                   coalesce(NEW.puesto_trabajo, '(sin puesto)'), NEW.modalidad_id, reg.fraccion));
     END IF;
     -- seguro facultativo: vence con el ciclo escolar y es para quien no tiene otra seguridad social propia
-    IF NEW.modalidad_clave = '32' AND NEW.fecha_fin_vigencia IS NULL THEN
+    IF NEW.modalidad_id = 32 AND NEW.fecha_fin_vigencia IS NULL THEN
         PERFORM fn_rechazar('El seguro facultativo vence con el ciclo escolar: falta la fecha de fin de vigencia');
     END IF;
-    IF NEW.modalidad_clave <> '40' AND EXISTS (
+    IF NEW.modalidad_id <> 40 AND EXISTS (
            SELECT 1 FROM afiliacion a
             WHERE a.derechohabiente_id = NEW.derechohabiente_id AND a.afiliacion_id <> NEW.afiliacion_id
-              AND a.modalidad_clave <> '40' AND '32' IN (a.modalidad_clave, NEW.modalidad_clave)
+              AND a.modalidad_id <> 40 AND 32 IN (a.modalidad_id, NEW.modalidad_id)
               AND a.fecha_alta < fin AND NEW.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)) THEN
         PERFORM fn_rechazar(format('El seguro facultativo es para quien no tiene otra seguridad social: el asegurado %s '
                                    'tendría el facultativo y otra afiliación a la vez', NEW.derechohabiente_id));
     END IF;
     -- continuación voluntaria (LSS art. 218): después de la baja del régimen obligatorio, sin traslaparse con él
-    IF NEW.modalidad_clave = '40' AND NOT fn_continuacion_permitida(NEW.derechohabiente_id, NEW.fecha_alta) THEN
+    IF NEW.modalidad_id = 40 AND NOT fn_continuacion_permitida(NEW.derechohabiente_id, NEW.fecha_alta) THEN
         PERFORM fn_rechazar(format('Continuación voluntaria sin 52 semanas en el régimen obligatorio en los cinco años '
                                    'anteriores a la baja (asegurado %s)', NEW.derechohabiente_id));
     END IF;
-    IF EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
+    IF EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
                 WHERE a.derechohabiente_id = NEW.derechohabiente_id AND a.afiliacion_id <> NEW.afiliacion_id
-                  AND ((NEW.modalidad_clave = '40' AND m.regimen = 'obligatorio')
-                       OR (a.modalidad_clave = '40' AND (SELECT regimen FROM modalidad WHERE clave = NEW.modalidad_clave) = 'obligatorio'))
+                  AND ((NEW.modalidad_id = 40 AND m.regimen = 'obligatorio')
+                       OR (a.modalidad_id = 40 AND (SELECT regimen FROM modalidad WHERE modalidad_id = NEW.modalidad_id) = 'obligatorio'))
                   AND a.fecha_alta < fin AND NEW.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)) THEN
         PERFORM fn_rechazar(format('La continuación voluntaria es para quien dejó el régimen obligatorio: el asegurado %s '
                                    'la tendría junto con un empleo o una pensión', NEW.derechohabiente_id));
@@ -462,39 +462,39 @@ BEGIN
         PERFORM fn_rechazar(format('Una cita %s no puede pasar a %s', OLD.estatus, NEW.estatus));
     END IF;
     -- cita de laboratorio o gabinete: no la atiende un médico; quién realiza cada estudio queda en detalle_solicitud
-    IF categoria IN ('laboratorio', 'gabinete') AND NEW.empleado_matricula IS NOT NULL THEN
+    IF categoria IN ('laboratorio', 'gabinete') AND NEW.empleado_id IS NOT NULL THEN
         PERFORM fn_rechazar('Una cita de laboratorio o gabinete no lleva médico: quién realiza cada estudio va en detalle_solicitud');
     END IF;
-    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_matricula IS NULL
+    IF NEW.estatus IN ('en_atencion', 'atendida') AND NEW.empleado_id IS NULL
        AND categoria NOT IN ('laboratorio', 'gabinete') THEN
         PERFORM fn_rechazar('Una cita en atención o atendida necesita al médico que la atiende');
     END IF;
     IF NEW.estatus IN ('en_atencion', 'atendida', 'no_asistio') AND NEW.fecha_hora > LOCALTIMESTAMP THEN
         PERFORM fn_rechazar('Una cita futura no puede estar en atención, atendida ni con inasistencia');
     END IF;
-    IF NEW.empleado_matricula IS NOT NULL THEN
-        SELECT e.puesto INTO puesto FROM empleado e WHERE e.matricula = NEW.empleado_matricula;
+    IF NEW.empleado_id IS NOT NULL THEN
+        SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
         IF puesto <> 'medico' THEN
-            PERFORM fn_rechazar(format('La cita la atiende un médico: el empleado %s es %s', NEW.empleado_matricula, puesto));
+            PERFORM fn_rechazar(format('La cita la atiende un médico: el empleado %s es %s', NEW.empleado_id, puesto));
         END IF;
-        IF fn_unidad_empleado(NEW.empleado_matricula) <> unidad THEN
-            PERFORM fn_rechazar(format('El médico %s trabaja en otra unidad médica', NEW.empleado_matricula));
+        IF fn_unidad_empleado(NEW.empleado_id) <> unidad THEN
+            PERFORM fn_rechazar(format('El médico %s trabaja en otra unidad médica', NEW.empleado_id));
         END IF;
     END IF;
     IF NEW.fecha_hora::date < p.fecha_nacimiento OR NEW.fecha_hora::date > p.fecha_defuncion THEN
         PERFORM fn_rechazar('La cita es anterior al nacimiento o posterior a la defunción del paciente');
     END IF;
     IF TG_OP = 'INSERT' OR NEW.fecha_hora <> OLD.fecha_hora OR NEW.derechohabiente_id <> OLD.derechohabiente_id
-       OR NEW.empleado_matricula IS DISTINCT FROM OLD.empleado_matricula THEN
+       OR NEW.empleado_id IS DISTINCT FROM OLD.empleado_id THEN
         IF NOT fn_tiene_derecho(NEW.derechohabiente_id, NEW.fecha_hora::date) THEN
             PERFORM fn_rechazar(format('El derechohabiente %s no tiene derecho a servicio médico el %s',
                                        NEW.derechohabiente_id, NEW.fecha_hora::date));
         END IF;
-        -- dos consultas separadas, cada una con su índice (derechohabiente_id, fecha_hora) y (empleado_matricula, fecha_hora)
+        -- dos consultas separadas, cada una con su índice (derechohabiente_id, fecha_hora) y (empleado_id, fecha_hora)
         IF EXISTS (SELECT 1 FROM derechohabiente o JOIN cita c ON c.derechohabiente_id = o.derechohabiente_id
                     WHERE o.curp = p.curp AND c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora)
-           OR (NEW.empleado_matricula IS NOT NULL
-               AND EXISTS (SELECT 1 FROM cita c WHERE c.empleado_matricula = NEW.empleado_matricula
+           OR (NEW.empleado_id IS NOT NULL
+               AND EXISTS (SELECT 1 FROM cita c WHERE c.empleado_id = NEW.empleado_id
                               AND c.cita_id <> NEW.cita_id AND c.fecha_hora = NEW.fecha_hora)) THEN
             PERFORM fn_rechazar(format('El paciente o el médico ya tiene otra cita el %s', NEW.fecha_hora));
         END IF;
@@ -520,8 +520,8 @@ BEGIN
     IF NEW.estatus IN ('en_atencion', 'atendida') AND categoria NOT IN ('laboratorio', 'gabinete')
        AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = NEW.cita_id) THEN
         SELECT x.expediente_id INTO expediente FROM expediente x WHERE x.derechohabiente_id = NEW.derechohabiente_id;
-        INSERT INTO nota_medica (expediente_id, cita_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico)
-        VALUES (expediente, NEW.cita_id, NEW.empleado_matricula,
+        INSERT INTO nota_medica (expediente_id, cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
+        VALUES (expediente, NEW.cita_id, NEW.empleado_id,
                 CASE WHEN categoria = 'urgencias' THEN 'inicial'
                      WHEN NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.expediente_id = expediente) THEN 'historia_clinica'
                      ELSE 'evolucion' END,
@@ -623,9 +623,9 @@ BEGIN
     IF dueno <> c.derechohabiente_id THEN
         PERFORM fn_rechazar(format('La nota va al expediente del paciente de la cita %s, no al de otra persona', c.cita_id));
     END IF;
-    SELECT e.puesto INTO puesto FROM empleado e WHERE e.matricula = NEW.empleado_matricula;
+    SELECT e.puesto INTO puesto FROM empleado e WHERE e.empleado_id = NEW.empleado_id;
     IF puesto <> 'medico' THEN
-        PERFORM fn_rechazar(format('La nota médica la firma un médico: el empleado %s es %s', NEW.empleado_matricula, puesto));
+        PERFORM fn_rechazar(format('La nota médica la firma un médico: el empleado %s es %s', NEW.empleado_id, puesto));
     END IF;
     IF c.estatus NOT IN ('en_atencion', 'atendida') THEN
         PERFORM fn_rechazar(format('La cita %s está %s: solo una cita en atención o atendida lleva nota', c.cita_id, c.estatus));
@@ -640,14 +640,14 @@ BEGIN
         IF NEW.fecha_hora::date <> c.fecha_hora::date THEN
             PERFORM fn_rechazar('La nota de consulta se escribe el día de la cita');
         END IF;
-        IF NEW.empleado_matricula IS DISTINCT FROM c.empleado_matricula THEN
+        IF NEW.empleado_id IS DISTINCT FROM c.empleado_id THEN
             PERFORM fn_rechazar('La nota de consulta la firma el médico que atendió la cita');
         END IF;
         IF NEW.tipo IN ('choque_reanimacion', 'observacion', 'egreso') THEN
             PERFORM fn_rechazar(format('El tipo de nota %s es solo de urgencias', NEW.tipo));
         END IF;
     ELSE
-        IF fn_unidad_empleado(NEW.empleado_matricula) <> c.unidad_medica_id THEN
+        IF fn_unidad_empleado(NEW.empleado_id) <> c.unidad_medica_id THEN
             PERFORM fn_rechazar('La nota de urgencias la firma un médico de la misma unidad');
         END IF;
         IF NEW.tipo NOT IN ('inicial', 'evolucion', 'referencia_traslado', 'choque_reanimacion', 'observacion', 'egreso') THEN
@@ -835,11 +835,11 @@ CREATE TRIGGER tg_automatico BEFORE INSERT OR UPDATE ON detalle_solicitud
 CREATE FUNCTION fn_detalle_solicitud_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE categoria text; s record; r record;
 BEGIN
-    IF (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_realiza_matricula) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico')
-       OR (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_libera_matricula) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico') THEN
+    IF (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_realiza_id) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico')
+       OR (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_libera_id) NOT IN ('laboratorista', 'tecnico_radiologo', 'quimico') THEN
         PERFORM fn_rechazar('Un estudio lo realizan y liberan laboratoristas, técnicos radiólogos o químicos');
     END IF;
-    IF fn_unidad_empleado(NEW.empleado_realiza_matricula) <> fn_unidad_empleado(NEW.empleado_libera_matricula) THEN
+    IF fn_unidad_empleado(NEW.empleado_realiza_id) <> fn_unidad_empleado(NEW.empleado_libera_id) THEN
         PERFORM fn_rechazar('Quien realiza y quien libera un estudio trabajan en la misma unidad');
     END IF;
     IF NEW.fecha_hora_realizacion < (SELECT fecha_hora_admision FROM solicitud_estudio
@@ -886,11 +886,11 @@ BEGIN
             IF NEW.fecha_hora_realizacion < r.fecha_hora THEN
                 PERFORM fn_rechazar('El estudio se realizó antes de la hora de su cita');
             END IF;
-            IF fn_unidad_empleado(NEW.empleado_realiza_matricula) <> r.unidad_medica_id THEN
+            IF fn_unidad_empleado(NEW.empleado_realiza_id) <> r.unidad_medica_id THEN
                 PERFORM fn_rechazar('Quien realiza el estudio trabaja en otra unidad que la de su cita');
             END IF;
             -- nivel de atención: el primer nivel no hace tomografía ni resonancia
-            IF (SELECT t.nivel_atencion FROM unidad_medica u JOIN tipo_unidad_medica t ON t.clave = u.tipo_unidad_medica_clave
+            IF (SELECT t.nivel_atencion FROM unidad_medica u JOIN tipo_unidad_medica t ON t.tipo_unidad_medica_id = u.tipo_unidad_medica_id
                  WHERE u.unidad_medica_id = r.unidad_medica_id)
                < (SELECT nivel_atencion_minimo FROM estudio WHERE estudio_id = NEW.estudio_id) THEN
                 PERFORM fn_rechazar('La unidad de la cita no tiene el nivel de atención que pide el estudio');
@@ -992,10 +992,10 @@ DECLARE i ingreso; salida timestamp;
 BEGIN
     SELECT * INTO i FROM ingreso WHERE ingreso_id = NEW.ingreso_id;
     SELECT fecha_hora_egreso INTO salida FROM egreso WHERE ingreso_id = NEW.ingreso_id;
-    IF (SELECT puesto FROM empleado WHERE matricula = NEW.empleado_matricula) <> 'medico' THEN
-        PERFORM fn_rechazar(format('El empleado %s no es médico', NEW.empleado_matricula));
+    IF (SELECT puesto FROM empleado WHERE empleado_id = NEW.empleado_id) <> 'medico' THEN
+        PERFORM fn_rechazar(format('El empleado %s no es médico', NEW.empleado_id));
     END IF;
-    IF fn_unidad_empleado(NEW.empleado_matricula)
+    IF fn_unidad_empleado(NEW.empleado_id)
        <> (SELECT a.unidad_medica_id FROM cita c JOIN area_unidad a USING (area_unidad_id) WHERE c.cita_id = i.cita_id) THEN
         PERFORM fn_rechazar('El médico tratante es de otra unidad que la del ingreso');
     END IF;
@@ -1049,8 +1049,8 @@ BEGIN
     IF TG_OP = 'UPDATE' THEN propia := OLD.incapacidad_id; END IF;
     SELECT c.derechohabiente_id, d.fecha_defuncion INTO paciente, muerte
       FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.cita_id = NEW.cita_id;
-    IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
-                    WHERE a.derechohabiente_id = paciente AND m.clave NOT IN ('PE', '40', '32', '33') AND a.fecha_alta <= NEW.fecha_inicio
+    IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
+                    WHERE a.derechohabiente_id = paciente AND m.modalidad_id NOT IN (45, 40, 32, 33) AND a.fecha_alta <= NEW.fecha_inicio
                       AND (a.fecha_baja IS NULL OR a.fecha_baja > NEW.fecha_inicio)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= NEW.fecha_inicio)) THEN
         PERFORM fn_rechazar('Solo un asegurado con empleo vigente al iniciar recibe incapacidad (ni pensionados, ni 40, ni 32 ni 33: sin subsidio, D4)');

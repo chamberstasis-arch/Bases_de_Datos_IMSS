@@ -69,7 +69,7 @@ def nombres(columnas):
 
 def leer():
     salida = subprocess.run(['psql', '-XAtq', '-v', 'ON_ERROR_STOP=1', '-c', CONSULTA],
-                            check=True, capture_output=True, text=True).stdout
+                            check=True, capture_output=True, text=True, encoding='utf-8').stdout
     tablas = {}
     for t in json.loads(salida):
         nombre = t['tabla']

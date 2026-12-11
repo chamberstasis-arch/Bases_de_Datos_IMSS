@@ -38,7 +38,8 @@ def correr(titulo, orden, cwd=RAIZ, mostrar=False, tolerar=False, entorno=None):
     """Corre un paso; si falla, muestra el final de su salida y termina (salvo tolerar, que devuelve el resultado)."""
     print(f'→ {titulo}', flush=True)
     t0 = time.time()
-    r = subprocess.run(orden, cwd=cwd, capture_output=True, text=True, env={**os.environ, 'LC_ALL': 'C.UTF-8', **(entorno or {})})
+    r = subprocess.run(orden, cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                       env={**os.environ, 'LC_ALL': 'C.UTF-8', 'PGCLIENTENCODING': 'UTF8', 'PYTHONUTF8': '1', **(entorno or {})})
     if r.returncode and not tolerar:
         print((r.stdout + r.stderr)[-3000:])
         raise SystemExit(f'✗ Falló «{titulo}»')
@@ -112,7 +113,7 @@ def revisar_31(base):
 
 
 def consulta(base, sql):
-    r = subprocess.run(['psql', '-XAtq', '-d', base, '-c', sql], capture_output=True, text=True)
+    r = subprocess.run(['psql', '-XAtq', '-d', base, '-c', sql], capture_output=True, text=True, encoding='utf-8')
     if r.returncode:
         raise SystemExit(f'✗ {r.stderr}')
     return r.stdout.strip()
@@ -173,7 +174,7 @@ def main():
 CASOS_MINIMOS = {
     'titular de la modalidad 17 con un beneficiario':
         "SELECT count(*) FROM afiliacion a JOIN beneficiario b ON b.titular_id = a.derechohabiente_id "
-        "WHERE a.modalidad_clave = '17'",
+        "WHERE a.modalidad_id = 17",
     'hijo que cambia de titular el mismo día':
         "SELECT count(*) FROM beneficiario x JOIN beneficiario y ON y.familiar_id = x.familiar_id AND y.titular_id <> x.titular_id "
         "AND y.fecha_alta = x.fecha_baja WHERE x.parentesco IN ('HIJO', 'HEST', 'HINC')",
@@ -181,10 +182,10 @@ CASOS_MINIMOS = {
 
 
 # Lo que los casos mínimos no deben tener: B3 (D11), citas de quien solo tiene la modalidad 17 o es su beneficiario
-SIN_CITAS_17 = ("SELECT count(*) FROM cita c WHERE EXISTS (SELECT 1 FROM afiliacion a WHERE a.modalidad_clave = '17' AND "
+SIN_CITAS_17 = ("SELECT count(*) FROM cita c WHERE EXISTS (SELECT 1 FROM afiliacion a WHERE a.modalidad_id = 17 AND "
                 "(a.derechohabiente_id = c.derechohabiente_id OR EXISTS (SELECT 1 FROM beneficiario b WHERE b.familiar_id = "
                 "c.derechohabiente_id AND b.titular_id = a.derechohabiente_id))) AND NOT EXISTS (SELECT 1 FROM afiliacion o "
-                "WHERE o.modalidad_clave NOT IN ('40', '17') AND (o.derechohabiente_id = c.derechohabiente_id OR EXISTS "
+                "WHERE o.modalidad_id NOT IN (40, 17) AND (o.derechohabiente_id = c.derechohabiente_id OR EXISTS "
                 "(SELECT 1 FROM beneficiario b2 WHERE b2.familiar_id = c.derechohabiente_id AND b2.titular_id = o.derechohabiente_id)))")
 
 

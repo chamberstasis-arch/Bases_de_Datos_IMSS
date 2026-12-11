@@ -1,4 +1,4 @@
-clave,regimen,registro,servicio_medico
+modalidad_id,regimen,registro,servicio_medico
 10,obligatorio,10,true
 13,obligatorio,13,true
 14,obligatorio,14,true
@@ -13,4 +13,4 @@ clave,regimen,registro,servicio_medico
 42,voluntario,42,true
 43,voluntario,43,true
 44,voluntario,44,true
-PE,obligatorio,33,true
+45,obligatorio,33,true

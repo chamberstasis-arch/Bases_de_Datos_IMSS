@@ -38,6 +38,18 @@ repite un archivo esperado, o si `sql/20` no corresponde al manifiesto. **Para c
 `complementos/`; si es una corrección mecánica, en el script con una regla con nombre. Cada cambio queda en
 `bitacora.csv` con el valor anterior, el nuevo y la regla.
 
+## Llaves
+
+Las fuentes identifican la modalidad y el tipo de unidad por una clave (`PE`, `UMF`) y el órgano desconcentrado por
+`organo_id`. La base usa en todas las tablas `<tabla>_id` entero, así que `depurar_catalogos.py` trabaja con las claves
+y las convierte al escribir (y de regreso al validar):
+
+| Catálogo | Llave |
+|---|---|
+| `organizacion/tipo_unidad_medica` | `tipo_unidad_medica_id`: la posición de la clave en `TIPOS_UNIDAD` (UMF = 30); un tipo nuevo va al final. El CSV ya no lleva la sigla |
+| `afiliacion/modalidad` | `modalidad_id`: el número oficial de la modalidad; pensionados (`PE`) = 45. La misma conversión en `afiliacion`, `puesto` y `reglas/*` |
+| `organizacion/organo_desconcentrado` | `organo_desconcentrado_id`, también en `subdelegacion` y `unidad_medica` |
+
 ## Qué hace cada archivo (`manifiesto.csv`)
 
 | Uso | Archivos | Para qué |

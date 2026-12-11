@@ -1,2 +1,13 @@
-# Los scripts de shell corren dentro del contenedor (Linux): siempre con fin de línea LF, aunque se clone en Windows
+# Fin de línea LF en todo el texto, también al clonar en Windows (aunque git tenga core.autocrlf=true): los scripts de
+# shell corren dentro del contenedor (Linux), y los CSV, .sql y .py generados se escriben con LF, así que un clon con
+# CRLF los vería modificados después de cada construcción.
+* text=auto eol=lf
 *.sh text eol=lf
+
+# Entregas y fuentes tal como llegaron (algunas traen CRLF): sin conversión, byte por byte
+datos/fuentes/** -text
+*.zip binary
+*.png binary
+*.pdf binary
+*.xlsx binary
+*.docx binary

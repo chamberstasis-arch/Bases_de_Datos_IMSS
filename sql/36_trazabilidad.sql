@@ -15,7 +15,7 @@ CREATE TEMP TABLE corte36 AS SELECT max(fecha_hora)::date AS d FROM cita WHERE e
 -- estado de cada registro patronal: el del OOAD de su subdelegación
 CREATE TEMP VIEW registro_estado AS
 SELECT r.registro_patronal_id, o.estado
-  FROM registro_patronal r JOIN subdelegacion s USING (subdelegacion_id) JOIN organo_desconcentrado o ON o.organo_id = s.ooad_id;
+  FROM registro_patronal r JOIN subdelegacion s USING (subdelegacion_id) JOIN organo_desconcentrado o ON o.organo_desconcentrado_id = s.organo_desconcentrado_id;
 -- vigente al corte: ya empezó y su baja (si la tiene) no ha llegado; un HIJO trae de baja la víspera de sus 16 años
 CREATE TEMP VIEW beneficiario_vigente AS
 SELECT r.* FROM beneficiario r, corte36 c WHERE r.fecha_alta <= c.d AND coalesce(r.fecha_baja, 'infinity') >= c.d;
@@ -24,7 +24,7 @@ SELECT a.* FROM afiliacion a, corte36 c
  WHERE a.fecha_alta <= c.d AND coalesce(a.fecha_baja, 'infinity') >= c.d AND coalesce(a.fecha_fin_vigencia, 'infinity') >= c.d;
 -- UMF de cada adscripción
 CREATE TEMP VIEW adscripcion_umf AS
-SELECT s.adscripcion_id, s.derechohabiente_id, s.fecha_inicio, s.fecha_fin, u.unidad_medica_id, u.tipo_unidad_medica_clave,
+SELECT s.adscripcion_id, s.derechohabiente_id, s.fecha_inicio, s.fecha_fin, u.unidad_medica_id, u.tipo_unidad_medica_id,
        u.estado, m.nombre AS area
   FROM adscripcion s JOIN consultorio k USING (consultorio_id) JOIN area_unidad au USING (area_unidad_id)
   JOIN area_medica m USING (area_medica_id) JOIN unidad_medica u USING (unidad_medica_id);
@@ -78,13 +78,13 @@ SELECT 'violación', x.regla, x.n FROM (
   UNION ALL SELECT 'Registro de asegurado sin ninguna afiliación',
          (SELECT count(*) FROM derechohabiente d WHERE fn_es_asegurado(d.agregado_medico)
              AND NOT EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id))
-  UNION ALL SELECT 'Afiliación vigente en un registro patronal de otro estado que el domicilio (salvo los registros del IMSS: 33, 40 y pensionados)',
+  UNION ALL SELECT 'Afiliación vigente en un registro patronal de otro estado que el domicilio (salvo los registros del IMSS: 33, 40 y 45, pensionados)',
          (SELECT count(*) FROM afiliacion_vigente a JOIN derechohabiente d USING (derechohabiente_id)
             JOIN registro_estado e USING (registro_patronal_id)
-           WHERE a.modalidad_clave NOT IN ('33', '40', 'PE') AND e.estado <> d.estado)
+           WHERE a.modalidad_id NOT IN (33, 40, 45) AND e.estado <> d.estado)
   -- adscripción → consultorio → UMF
   UNION ALL SELECT 'Adscripción en un consultorio que no es de Medicina Familiar de una UMF',
-         (SELECT count(*) FROM adscripcion_umf WHERE area <> 'Medicina Familiar' OR tipo_unidad_medica_clave <> 'UMF')
+         (SELECT count(*) FROM adscripcion_umf WHERE area <> 'Medicina Familiar' OR tipo_unidad_medica_id <> 30 /* UMF */)
   UNION ALL SELECT 'Adscripción vigente en una UMF de otro estado que el domicilio',
          (SELECT count(*) FROM adscripcion_umf s JOIN derechohabiente d USING (derechohabiente_id)
            WHERE s.fecha_fin IS NULL AND s.estado <> d.estado)
@@ -158,9 +158,9 @@ SELECT r.parentesco,
        t.nombres || ' ' || t.primer_apellido AS titular,
        t.nss,
        b.estado,
-       u.tipo_unidad_medica_clave || ' ' || u.numero_unidad AS umf,
+       'UMF ' || u.numero_unidad AS umf,
        ou.nombre AS organo_umf,
-       a.modalidad_clave AS modalidad,
+       a.modalidad_id AS modalidad,
        rp.numero_registro AS registro,
        left(pa.razon_social, 30) AS patron,
        orr.nombre AS ooad_registro,
@@ -171,19 +171,19 @@ SELECT r.parentesco,
   JOIN derechohabiente t ON t.derechohabiente_id = r.titular_id
   JOIN adscripcion_umf s ON s.derechohabiente_id = b.derechohabiente_id AND s.fecha_fin IS NULL
   JOIN unidad_medica u ON u.unidad_medica_id = s.unidad_medica_id
-  JOIN organo_desconcentrado ou ON ou.organo_id = u.organo_id
+  JOIN organo_desconcentrado ou ON ou.organo_desconcentrado_id = u.organo_desconcentrado_id
   CROSS JOIN LATERAL (SELECT * FROM afiliacion_vigente a WHERE a.derechohabiente_id = t.derechohabiente_id
                        ORDER BY a.fecha_alta DESC LIMIT 1) a
   JOIN registro_patronal rp ON rp.registro_patronal_id = a.registro_patronal_id
   JOIN patron pa ON pa.patron_id = rp.patron_id
   JOIN subdelegacion sd ON sd.subdelegacion_id = rp.subdelegacion_id
-  JOIN organo_desconcentrado orr ON orr.organo_id = sd.ooad_id
+  JOIN organo_desconcentrado orr ON orr.organo_desconcentrado_id = sd.organo_desconcentrado_id
  ORDER BY r.parentesco;
 
 \echo 'Citas por derechohabiente (de enero de 2026 a febrero de 2027, incluidas las programadas), según su derecho al corte'
 -- con derecho: lo mismo que fn_tiene_derecho(persona, corte), en una sola pasada (llamarla un millón de veces tarda)
 WITH vale AS (SELECT a.derechohabiente_id FROM afiliacion a, corte36 c
-               WHERE a.fecha_alta <= c.d AND a.modalidad_clave NOT IN ('40', '17') AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.d)
+               WHERE a.fecha_alta <= c.d AND a.modalidad_id NOT IN (40, 17) AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.d)
                  AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.d)),
      con_derecho AS (SELECT derechohabiente_id FROM vale
                      UNION SELECT r.familiar_id FROM beneficiario r JOIN vale v ON v.derechohabiente_id = r.titular_id, corte36 c
@@ -200,7 +200,7 @@ SELECT CASE WHEN fn_es_asegurado(d.agregado_medico) THEN 'asegurado' ELSE 'benef
 
 \echo 'Unidades que atiende el OOAD de un estado vecino (así viene en el catálogo del IMSS; no es error)'
 SELECT u.estado AS estado_unidad, o.nombre AS ooad, count(*) AS unidades
-  FROM unidad_medica u JOIN organo_desconcentrado o USING (organo_id)
+  FROM unidad_medica u JOIN organo_desconcentrado o USING (organo_desconcentrado_id)
  WHERE o.tipo = 'OOAD' AND u.estado <> o.estado GROUP BY 1, 2 ORDER BY 1, 2;
 
 SELECT count(*) FILTER (WHERE tipo = 'violación') AS reglas, count(*) FILTER (WHERE tipo = 'violación' AND cantidad = 0) AS sin_violaciones,

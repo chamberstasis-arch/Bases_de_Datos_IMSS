@@ -1,4 +1,4 @@
-subdelegacion_id,ooad_id,nombre,municipio,telefono
+subdelegacion_id,organo_desconcentrado_id,nombre,municipio,telefono
 1,1,Subdelegación Aguascalientes Norte,Aguascalientes,4499120803
 2,1,Subdelegación Aguascalientes Sur,Aguascalientes,4499187263
 3,2,Subdelegación Ensenada,Ensenada,6461788701

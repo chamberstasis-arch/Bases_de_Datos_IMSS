@@ -8,12 +8,12 @@ laboratorio, hospitalización e incapacidades), con datos ficticios y un servido
 
 | | |
 |---|---|
-| Modelo | 40 tablas en el esquema `public`, 279 columnas y 52 llaves foráneas, 13 circuitos (relacional v20, con el módulo de estudios de laboratorio y gabinete) |
+| Modelo | 40 tablas en el esquema `public`, 276 columnas y 52 llaves foráneas, 13 circuitos (relacional v20, con el módulo de estudios de laboratorio y gabinete) |
 | Motor | PostgreSQL 18 (en Docker) |
-| Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 25,779 filas de los catálogos depurados (`datos/catalogos/`). Dos cargas con las mismas reglas: |
-| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,713 registros: quien cotiza y fue beneficiario tiene dos), 193,296 filas, unas 5 citas por persona |
-| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (1,144,715 registros; unos 35 millones de filas ficticias), con todos los datos de los catálogos en uso |
-| Comprobaciones | 127 verificaciones de consistencia, la validación de los datos generados (`sql/35`), 15 reglas de consistencia, sentido común y trazabilidad del derechohabiente (`sql/36`) y 204 pruebas de reglas, en cada construcción |
+| Datos | afiliaciones desde 2000 y datos clínicos de enero de 2026 a febrero de 2027, sobre 31,099 filas de los catálogos depurados (17 tablas) (`datos/catalogos/`). Dos cargas con las mismas reglas: |
+| · carga básica (por omisión) | 5,000 derechohabientes ficticios (5,420 registros: quien cotiza y fue beneficiario tiene dos), 274,907 filas, unas 5 citas por persona |
+| · carga masiva | `python3 montar_completa.py`: un millón de derechohabientes (1,079,371 registros; unos 38 millones de filas ficticias), con todos los datos de los catálogos en uso |
+| Comprobaciones | 134 verificaciones de consistencia, la validación de los datos generados (`sql/35`), 17 reglas de consistencia, sentido común y trazabilidad del derechohabiente (`sql/36`) y 203 pruebas de reglas, en cada construcción |
 
 ## Requisitos
 
@@ -51,12 +51,12 @@ lista.
 docker compose exec bd psql -U imss -d imss -c "SELECT count(DISTINCT curp) FROM derechohabiente"
 ```
 
-Debe responder `5000` (personas; son 5,713 registros, porque quien cotiza y fue beneficiario tiene dos).
+Debe responder `5000` (personas; son 5,420 registros, porque quien cotiza y fue beneficiario tiene dos).
 
 **4. Conéctate con tu cliente.** Usa los datos de la sección siguiente.
 
 **5. (Opcional) Monta la base completa, con el millón de derechohabientes.** Por omisión el servidor trae la base
-pequeña (5,000). Para la completa (unos 35 millones de filas ficticias), con Docker abierto:
+pequeña (5,000). Para la completa (unos 38 millones de filas ficticias), con Docker abierto:
 
 ```
 python3 montar_completa.py
@@ -183,6 +183,18 @@ Requiere Python 3 (solo biblioteca estándar) y PostgreSQL 15 o posterior con la
 
 Al terminar, `construir.py` muestra los datos de conexión de tu servidor (normalmente puerto `5432`).
 
+**En Windows** los mismos comandos funcionan con `py` en lugar de `python3` (por ejemplo, `py construir.py --temporal`),
+desde PowerShell o CMD:
+
+- Si `psql` no está en el PATH, `construir.py` busca la versión más reciente en `C:\Program Files\PostgreSQL\<versión>\bin`.
+  Si PostgreSQL está en otra carpeta, agrega su `bin` al PATH.
+- La contraseña del usuario `postgres` es la que se eligió al instalar PostgreSQL. Puedes ponerla antes en la
+  terminal (PowerShell: `$env:PGPASSWORD = "…"`; CMD: `set PGPASSWORD=…`) o escribirla cuando `construir.py` la pida.
+  En ese caso agrega `--usuario postgres`.
+- `--temporal` levanta su propio servidor en un puerto libre de `localhost`, así que no choca con el PostgreSQL ya instalado.
+- La carga masiva necesita unos 16 GB libres en el disco del proyecto.
+- Todo se lee y se escribe en UTF-8 y con fin de línea LF (`.gitattributes`), aunque git tenga `core.autocrlf=true`.
+
 ## Estructura del repositorio
 
 | Ruta | Contenido |
@@ -210,5 +222,5 @@ Al terminar, `construir.py` muestra los datos de conexión de tu servidor (norma
 
 ## Datos ficticios
 
-Los datos son ficticios y reconocibles como tales: CURP con entidad `XX`, NSS de la subdelegación `00`, folios `FIC-`,
+Los datos son ficticios y reconocibles como tales: CURP con entidad `XX`, NSS de la subdelegación `00`,
 teléfonos `000` y correos en `example.com`, `.net` y `.org`.

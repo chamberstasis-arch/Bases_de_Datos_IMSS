@@ -10,7 +10,7 @@ CREATE TEMP VIEW pendiente AS
 -- IMSS, Informe de Gestión Gubernamental 2018-2024: 1,262 UMF de primer nivel, 282 unidades de segundo y 33 de tercero
 WITH oficial (nivel, unidades) AS (VALUES (1, 1262), (2, 282), (3, 33)),
      catalogo AS (SELECT t.nivel_atencion AS nivel, count(*) AS unidades
-                    FROM unidad_medica u JOIN tipo_unidad_medica t ON t.clave = u.tipo_unidad_medica_clave GROUP BY 1),
+                    FROM unidad_medica u JOIN tipo_unidad_medica t ON t.tipo_unidad_medica_id = u.tipo_unidad_medica_id GROUP BY 1),
      antifimico AS (SELECT 1 FROM medicamento WHERE nombre ~* 'isoniazida|rifampicina|pirazinamida|etambutol')
 SELECT 1 AS seccion, format('Unidades de nivel %s que faltan frente al Informe de Gestión (%s oficiales)', o.nivel,
                             to_char(o.unidades, 'FM9,999')) AS pendiente,
@@ -32,7 +32,7 @@ SELECT 2, 'Medicamentos de nivel B por agregar (≈ 690 claves del CNIS 2025)', 
        'CNIS 2025 (DOF 26-04-2025)', 'datos/fuentes/complementos/medicamentos_nuevos.csv, con su posología y fuente'
 UNION ALL
 SELECT 3, 'Modalidad 34 (personas trabajadoras del hogar) sin confirmar: apartada',
-       CASE WHEN EXISTS (SELECT 1 FROM modalidad WHERE clave = '34') THEN 0 ELSE 3 END,
+       CASE WHEN EXISTS (SELECT 1 FROM modalidad WHERE modalidad_id = 34) THEN 0 ELSE 3 END,
        '3 registros patronales y 3 patrones apartados; el «34» no está en la LSS ni en el RACERF',
        'datos/catalogos/apartados (regla modalidad_34_sin_confirmar)';
 

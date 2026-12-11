@@ -5,16 +5,16 @@
 SET client_encoding = 'UTF8';
 BEGIN;
 
-\copy organo_desconcentrado (organo_id, tipo, nombre, nombre_director, telefono, estado, especialidad_principal) FROM 'datos/catalogos/organizacion/organo_desconcentrado.csv' WITH (FORMAT csv, HEADER true)
-\copy tipo_unidad_medica (clave, nombre, nivel_atencion) FROM 'datos/catalogos/organizacion/tipo_unidad_medica.csv' WITH (FORMAT csv, HEADER true)
+\copy organo_desconcentrado (organo_desconcentrado_id, tipo, nombre, nombre_director, telefono, estado, especialidad_principal) FROM 'datos/catalogos/organizacion/organo_desconcentrado.csv' WITH (FORMAT csv, HEADER true)
+\copy tipo_unidad_medica (tipo_unidad_medica_id, nombre, nivel_atencion) FROM 'datos/catalogos/organizacion/tipo_unidad_medica.csv' WITH (FORMAT csv, HEADER true)
 \copy area_medica (area_medica_id, nombre, descripcion, categoria, admite_camas) FROM 'datos/catalogos/organizacion/area_medica.csv' WITH (FORMAT csv, HEADER true)
 \copy especialidad (especialidad_id, nombre) FROM 'datos/catalogos/clinica/especialidad.csv' WITH (FORMAT csv, HEADER true)
 \copy parametro (parametro_id, nombre, unidad_medida, sexo, edad_min, edad_max, valor_ref_min, valor_ref_max, valor_ref_texto) FROM 'datos/catalogos/laboratorio/parametro.csv' WITH (FORMAT csv, HEADER true)
-\copy modalidad (clave, regimen, descripcion, permite_beneficiarios) FROM 'datos/catalogos/afiliacion/modalidad.csv' WITH (FORMAT csv, HEADER true)
+\copy modalidad (modalidad_id, regimen, descripcion, permite_beneficiarios) FROM 'datos/catalogos/afiliacion/modalidad.csv' WITH (FORMAT csv, HEADER true)
 \copy medicamento (medicamento_id, nombre, presentacion, via_administracion) FROM 'datos/catalogos/clinica/medicamento.csv' WITH (FORMAT csv, HEADER true)
 \copy patron (patron_id, rfc, razon_social, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/catalogos/afiliacion/patron.csv' WITH (FORMAT csv, HEADER true)
-\copy subdelegacion (subdelegacion_id, ooad_id, nombre, municipio, telefono) FROM 'datos/catalogos/organizacion/subdelegacion.csv' WITH (FORMAT csv, HEADER true)
-\copy unidad_medica (unidad_medica_id, tipo_unidad_medica_clave, organo_id, numero_unidad, nombre, hora_apertura, hora_cierre, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono) FROM 'datos/catalogos/organizacion/unidad_medica.csv' WITH (FORMAT csv, HEADER true)
+\copy subdelegacion (subdelegacion_id, organo_desconcentrado_id, nombre, municipio, telefono) FROM 'datos/catalogos/organizacion/subdelegacion.csv' WITH (FORMAT csv, HEADER true)
+\copy unidad_medica (unidad_medica_id, tipo_unidad_medica_id, organo_desconcentrado_id, numero_unidad, nombre, hora_apertura, hora_cierre, calle, numero_exterior, colonia, codigo_postal, ciudad, municipio, estado, telefono) FROM 'datos/catalogos/organizacion/unidad_medica.csv' WITH (FORMAT csv, HEADER true)
 \copy estudio (estudio_id, clave, nombre, nivel_atencion_minimo, preparacion) FROM 'datos/catalogos/laboratorio/estudio.csv' WITH (FORMAT csv, HEADER true)
 \copy estudio_laboratorio (estudio_id, grupo, muestra) FROM 'datos/catalogos/laboratorio/estudio_laboratorio.csv' WITH (FORMAT csv, HEADER true)
 \copy estudio_gabinete (estudio_id, modalidad, medio_contraste) FROM 'datos/catalogos/laboratorio/estudio_gabinete.csv' WITH (FORMAT csv, HEADER true)
@@ -24,10 +24,12 @@ BEGIN;
 \copy farmacia (farmacia_id, area_unidad_id, nombre) FROM 'datos/catalogos/clinica/farmacia.csv' WITH (FORMAT csv, HEADER true)
 
 -- Los IDs se insertaron explícitos: avanzar las secuencias.
-SELECT setval(pg_get_serial_sequence('organo_desconcentrado', 'organo_id'), (SELECT max(organo_id) FROM organo_desconcentrado)) \g /dev/null
+SELECT setval(pg_get_serial_sequence('organo_desconcentrado', 'organo_desconcentrado_id'), (SELECT max(organo_desconcentrado_id) FROM organo_desconcentrado)) \g /dev/null
+SELECT setval(pg_get_serial_sequence('tipo_unidad_medica', 'tipo_unidad_medica_id'), (SELECT max(tipo_unidad_medica_id) FROM tipo_unidad_medica)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('area_medica', 'area_medica_id'), (SELECT max(area_medica_id) FROM area_medica)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('especialidad', 'especialidad_id'), (SELECT max(especialidad_id) FROM especialidad)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('parametro', 'parametro_id'), (SELECT max(parametro_id) FROM parametro)) \g /dev/null
+SELECT setval(pg_get_serial_sequence('modalidad', 'modalidad_id'), (SELECT max(modalidad_id) FROM modalidad)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('medicamento', 'medicamento_id'), (SELECT max(medicamento_id) FROM medicamento)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('patron', 'patron_id'), (SELECT max(patron_id) FROM patron)) \g /dev/null
 SELECT setval(pg_get_serial_sequence('subdelegacion', 'subdelegacion_id'), (SELECT max(subdelegacion_id) FROM subdelegacion)) \g /dev/null

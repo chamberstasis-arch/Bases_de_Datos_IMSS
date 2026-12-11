@@ -1,4 +1,4 @@
-organo_id,tipo,nombre,nombre_director,telefono,estado,especialidad_principal
+organo_desconcentrado_id,tipo,nombre,nombre_director,telefono,estado,especialidad_principal
 1,OOAD,OOAD Aguascalientes,Dr. Misael Ley Mejía,4499752200,Aguascalientes,
 2,OOAD,OOAD Baja California,Dra. Desirée Sagarnaga Durante,6865647700,Baja California,
 3,OOAD,OOAD Baja California Sur,Dr. Juan Gilberto Pérez Soltero,6121251242,Baja California Sur,

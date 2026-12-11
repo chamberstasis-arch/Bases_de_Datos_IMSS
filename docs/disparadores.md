@@ -44,7 +44,7 @@ INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres,
 VALUES ('12345678903', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN07', 'Juan', 'Pérez', 'H', '1990-01-01', CURRENT_DATE,
         'Reforma', '10', 'Centro', '06000', 'Cuauhtémoc', 'Ciudad de México');
 -- automático: se abre su expediente, con fecha de apertura igual a la de alta
-INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta) VALUES (…);
+INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta) VALUES (…);
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio) VALUES (…, CURRENT_DATE);
 ```
 
@@ -67,9 +67,9 @@ la subdelegación, dos de la **modalidad** (posiciones 9 y 10) y el dígito veri
 
 | Regla | Qué exige | Fuente de la regla |
 |---|---|---|
-| Modalidad de la afiliación | la que admite el registro: `10`, `13`, `14`, `30`, `35`, `43` y `44` en el registro de su número; `32` en uno de `32`, `36` en uno de `36`, `38` en uno de `38`, `42` en uno de `42`, `17` en uno de `17`. Los registros del IMSS (`33`) admiten `33` (Seguro de Salud para la Familia) y `PE` (pensionados), que administra el propio Instituto; los de `40`, la continuación voluntaria | `datos/catalogos/reglas/modalidad.csv` (vista `regla_modalidad_registro`) |
+| Modalidad de la afiliación | la que admite el registro: `10`, `13`, `14`, `30`, `35`, `43` y `44` en el registro de su número; `32` en uno de `32`, `36` en uno de `36`, `38` en uno de `38`, `42` en uno de `42`, `17` en uno de `17`. Los registros del IMSS (`33`) admiten `33` (Seguro de Salud para la Familia) y `45` (pensionados), que administra el propio Instituto; los de `40`, la continuación voluntaria | `datos/catalogos/reglas/modalidad.csv` (vista `regla_modalidad_registro`) |
 | Patrón del registro | la razón social o el RFC del patrón corresponden al grupo que admite la modalidad del registro: el IMSS (RFC `IMS421231I45`) tiene registros `33` y `40`; las universidades, tecnológicos, el IPN y colegios de bachilleres, `32` y `17`; las secretarías, gobiernos y poderes judiciales, `36`, `38` y `42`; las empresas, `10`, `13`, `14`, `17`, `30`, `35`, `43` y `44` | `datos/catalogos/reglas/registro_grupo.csv` (vista `regla_registros`) |
-| Puesto de trabajo | el propio de la modalidad (`Estudiante` en el 32, `Pensionado` en PE, ninguno en 33 y 40) o, en un empleo, uno general (auxiliar administrativo, contador…) o uno de la actividad del patrón: la regla da el inicio de la fracción (división, grupo o fracción del Catálogo de Actividades, RACERF art. 196). Un docente en una constructora se rechaza | `datos/reglas/puestos.csv` |
+| Puesto de trabajo | el propio de la modalidad (`Estudiante` en el 32, `Pensionado` en 45, ninguno en 33 y 40) o, en un empleo, uno general (auxiliar administrativo, contador…) o uno de la actividad del patrón: la regla da el inicio de la fracción (división, grupo o fracción del Catálogo de Actividades, RACERF art. 196). Un docente en una constructora se rechaza | `datos/reglas/puestos.csv` |
 | Seguro facultativo (32) | lleva fecha de fin de vigencia (ciclo escolar) y no se traslapa con otra afiliación propia de la persona, salvo la continuación voluntaria: es para estudiantes sin otra seguridad social | `fn_afiliacion_validar` |
 | Continuación voluntaria (40) | después de una baja del régimen obligatorio con al menos 52 semanas cotizadas en los cinco años previos (LSS art. 218), sin traslaparse con un empleo ni con una pensión. Los días con dos empleos cuentan una vez | `fn_continuacion_permitida`; umbrales en `datos/reglas/parametros.csv` |
 | Registro patronal | número con el formato del IMSS y una modalidad del catálogo en las posiciones 9 y 10; fracción de tres dígitos; la misma fracción siempre con la misma clase de riesgo; un prefijo de municipio pertenece a una sola subdelegación | `fn_registro_patronal_validar` |
@@ -86,14 +86,14 @@ v18 es de ellas: no se pueden usar hasta que se capture un registro de esa modal
 ### Consulta
 
 ```sql
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
 VALUES (…, …, …, '2026-12-10 09:00', 'Tos y fiebre', 'programada');
 UPDATE cita SET estatus = 'en_atencion' WHERE cita_id = 900;
 -- automático: nota médica en el expediente del paciente, del médico de la cita, con los síntomas del motivo
 --             y diagnóstico «Pendiente de diagnóstico»
 UPDATE nota_medica SET diagnostico = 'J00 Rinofaringitis aguda', recomendaciones = '…' WHERE cita_id = 900;
 UPDATE cita SET estatus = 'atendida' WHERE cita_id = 900;
-INSERT INTO receta (cita_id, folio, fecha_expedicion) VALUES (900, 'R-000123', LOCALTIMESTAMP);
+INSERT INTO receta (cita_id, fecha_expedicion) VALUES (900, LOCALTIMESTAMP);   -- su folio es receta_id
 INSERT INTO detalle_receta (…) VALUES (…);
 ```
 
@@ -133,7 +133,7 @@ atendida. El triage (cero o más por cita) solo se registra en citas de urgencia
 INSERT INTO ingreso (cita_id, fecha_hora_ingreso, via_procedencia, diagnostico_ingreso) VALUES (901, …, 'urgencias', '…');
 -- automático: si la urgencia seguía abierta, se cierra con destino hospitalización a la hora del ingreso
 INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio) VALUES (…);
-INSERT INTO medico_trata (ingreso_id, empleado_matricula, rol, fecha_hora_inicio) VALUES (…, 'tratante', …);
+INSERT INTO medico_trata (ingreso_id, empleado_id, rol, fecha_hora_inicio) VALUES (…, 'tratante', …);
 INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio, motivo_cambio) VALUES (…, 'Cambio de cama');
 -- automático: la cama anterior se libera a la hora del cambio
 INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egreso, condicion_clinica) VALUES (…);
@@ -143,14 +143,14 @@ INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egre
 ### Laboratorio y gabinete
 
 ```sql
-INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo) VALUES (…);   -- solicitud_estudio_id es SERIAL
+INSERT INTO solicitud_estudio (cita_id, fecha_orden, diagnostico_presuntivo) VALUES (…);   -- su folio es solicitud_estudio_id
 INSERT INTO detalle_solicitud (solicitud_estudio_id, estudio_id) VALUES (…);   -- un perfil son varias claves, una por renglón
 -- se agenda: una cita en el área de laboratorio o gabinete, sin médico; en ella pueden ir varios estudios
 INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus) VALUES (…, 'programada');
 UPDATE detalle_solicitud SET cita_id = … WHERE …;
 -- el día de la cita: se atiende (sin médico ni nota médica) y se realiza cada estudio en ella
 UPDATE cita SET estatus = 'atendida' WHERE cita_id = …;
-UPDATE detalle_solicitud SET empleado_realiza_matricula = …, fecha_hora_realizacion = … WHERE …;
+UPDATE detalle_solicitud SET empleado_realiza_id = …, fecha_hora_realizacion = … WHERE …;
 -- automático: si la solicitud no estaba admitida, se admite a esa hora
 ```
 
@@ -219,7 +219,7 @@ sobre todas las filas. La carga masiva la usa porque copia sin disparadores.
 | `adscripcion` | V | sin dos adscripciones en el mismo periodo; no sigue después de la defunción | Se adscribe: dos adscripciones… |
 | | A | la nueva cierra la vigente el día anterior | — |
 | `registro_patronal` | V | número con el formato del IMSS y modalidad del catálogo en las posiciones 9 y 10; fracción de tres dígitos con la misma clase que sus demás registros; prefijo de municipio de una sola subdelegación; modalidad que corresponde al patrón; no se suspende ni se da de baja con afiliaciones vigentes; un cambio de número o fracción no deja afiliaciones de otra modalidad o con puestos de otra actividad | Registro patronal con un número que no es del formato…; Fracción con registros patronales de distinta clase…; Prefijo de registro patronal…; Registro patronal de una modalidad que no corresponde a su patrón…; Afiliación vigente en un registro patronal no vigente |
-| `afiliacion` | V | solo en un registro de asegurado; desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción; modalidad del registro patronal (los del IMSS admiten 33, 40 y PE); puesto de la modalidad o de la actividad del patrón; facultativo con fin de vigencia y sin otra afiliación a la vez; continuación voluntaria tras 52 semanas en cinco años y sin empleo ni pensión a la vez | Afiliación de un registro de beneficiario; Afiliación antes de los 15 años…; Afiliación vigente en un registro…; Afiliación con una modalidad que no corresponde…; Puesto de trabajo que no corresponde… (clínica); Seguro facultativo sin fin de vigencia…; Continuación voluntaria (40) sin 52 semanas… |
+| `afiliacion` | V | solo en un registro de asegurado; desde los 15 años; vigente solo en un registro vigente; no sigue después de la defunción; modalidad del registro patronal (los del IMSS admiten 33, 40 y 45); puesto de la modalidad o de la actividad del patrón; facultativo con fin de vigencia y sin otra afiliación a la vez; continuación voluntaria tras 52 semanas en cinco años y sin empleo ni pensión a la vez | Afiliación de un registro de beneficiario; Afiliación antes de los 15 años…; Afiliación vigente en un registro…; Afiliación con una modalidad que no corresponde…; Puesto de trabajo que no corresponde… (clínica); Seguro facultativo sin fin de vigencia…; Continuación voluntaria (40) sin 52 semanas… |
 | `cita` | V | estatus solo hacia adelante (programada → en atención → atendida; programada → cancelada o no asistió); en atención o atendida con médico, salvo las de laboratorio o gabinete, que no llevan médico; nada futuro en atención, atendido ni con inasistencia; la atiende un médico de la misma unidad (la de su consultorio); entre el nacimiento y la defunción; con derecho a servicio ese día; sin otra cita del paciente ni del médico a la misma hora; con notas ya registradas no cambia de paciente. Egreso y destino de urgencias solo en citas de urgencias, no antes de sus triages ni de sus notas; una defunción coincide con la fecha registrada (que vayan juntos, no antes de la cita y solo en una atendida lo exigen los `CHECK`) | Cita en atención o atendida sin médico; Cita atendida por alguien que no es médico; …de otra unidad; Cita en una fecha sin derecho…; Médico o paciente con dos citas…; Egreso o destino de urgencias en una cita que no es de urgencias; Triage o nota de urgencias fuera del periodo… |
 | | A (`tg_egreso_urgencias`, antes de escribir) | al registrar el egreso de urgencias, la cita en atención queda atendida | Cita de urgencias: sin egreso solo mientras sigue en atención |
 | | A | al pasar a en atención o atendida, crea la nota médica pendiente (no en las de laboratorio o gabinete); con destino de urgencias defunción, la registra en la persona | Genera / Describe; Defunción en urgencias o en el egreso distinta… |

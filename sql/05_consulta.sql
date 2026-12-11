@@ -5,7 +5,7 @@ CREATE TABLE cita (
     cita_id            SERIAL CONSTRAINT pk_cita PRIMARY KEY,
     derechohabiente_id INTEGER     NOT NULL CONSTRAINT fk_cita_derechohabiente REFERENCES derechohabiente,
     area_unidad_id     INTEGER     NOT NULL CONSTRAINT fk_cita_area_unidad REFERENCES area_unidad,
-    empleado_matricula VARCHAR(12) CONSTRAINT fk_cita_empleado REFERENCES empleado,
+    empleado_id        INTEGER     CONSTRAINT fk_cita_empleado REFERENCES empleado,
     fecha_hora         TIMESTAMP   NOT NULL,
     motivo             TEXT,
     estatus            VARCHAR(12) NOT NULL CONSTRAINT ck_cita_estatus CHECK (estatus IN
@@ -21,7 +21,7 @@ CREATE TABLE cita (
 COMMENT ON TABLE cita IS '[ENTIDAD] {consulta} Una atención a una persona en un servicio';
 CREATE INDEX ix_cita_derechohabiente_id ON cita (derechohabiente_id, fecha_hora);
 CREATE INDEX ix_cita_area_unidad_id ON cita (area_unidad_id, fecha_hora);
-CREATE INDEX ix_cita_empleado_matricula ON cita (empleado_matricula, fecha_hora);
+CREATE INDEX ix_cita_empleado_id ON cita (empleado_id, fecha_hora);
 
 CREATE TABLE triage (
     triage_id         SERIAL CONSTRAINT pk_triage PRIMARY KEY,

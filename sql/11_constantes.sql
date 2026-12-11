@@ -23,8 +23,8 @@ SELECT t.n, registro::text, grupo::text, razon_social::text, rfc::text
   ) AS t (n, registro, grupo, razon_social, rfc)
 $$;
 
-CREATE FUNCTION public.fn_regla_puestos() RETURNS TABLE (n integer, modalidad text, actividad text, puesto text) LANGUAGE sql IMMUTABLE AS $$
-SELECT t.n, modalidad::text, actividad::text, puesto::text
+CREATE FUNCTION public.fn_regla_puestos() RETURNS TABLE (n integer, modalidad integer, actividad text, puesto text) LANGUAGE sql IMMUTABLE AS $$
+SELECT t.n, modalidad::integer, actividad::text, puesto::text
   FROM (VALUES
     (1, NULL, NULL, 'Abogado'),
     (2, NULL, NULL, 'Almacenista'),
@@ -214,7 +214,7 @@ SELECT t.n, modalidad::text, actividad::text, puesto::text
     (186, '44', NULL, 'Artesano'),
     (187, '44', NULL, 'Oficio familiar'),
     (188, '44', NULL, 'Trabajador independiente'),
-    (189, 'PE', NULL, 'Pensionado')
+    (189, '45', NULL, 'Pensionado')
   ) AS t (n, modalidad, actividad, puesto)
 $$;
 
@@ -256,8 +256,8 @@ SELECT t.n, estado::text, cp_min::numeric, cp_max::numeric
   ) AS t (n, estado, cp_min, cp_max)
 $$;
 
-CREATE FUNCTION public.fn_regla_modalidad_registro() RETURNS TABLE (n integer, modalidad text, registro text) LANGUAGE sql IMMUTABLE AS $$
-SELECT t.n, modalidad::text, registro::text
+CREATE FUNCTION public.fn_regla_modalidad_registro() RETURNS TABLE (n integer, modalidad integer, registro text) LANGUAGE sql IMMUTABLE AS $$
+SELECT t.n, modalidad::integer, registro::text
   FROM (VALUES
     (1, '10', '10'),
     (2, '13', '13'),
@@ -273,7 +273,7 @@ SELECT t.n, modalidad::text, registro::text
     (12, '42', '42'),
     (13, '43', '43'),
     (14, '44', '44'),
-    (15, 'PE', '33')
+    (15, '45', '33')
   ) AS t (n, modalidad, registro)
 $$;
 

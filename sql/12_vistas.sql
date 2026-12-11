@@ -34,7 +34,7 @@ SELECT a.*,
 CREATE VIEW v_derechohabiente AS
 WITH cubre AS NOT MATERIALIZED (
          SELECT derechohabiente_id FROM afiliacion a
-          WHERE a.modalidad_clave NOT IN ('40', '17')
+          WHERE a.modalidad_id NOT IN (40, 17)
             AND (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
             AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56)),
      con_derecho AS (
@@ -106,18 +106,18 @@ SELECT c.*, EXISTS (SELECT 1 FROM asigna a WHERE a.cama_id = c.cama_id AND a.fec
   FROM cama c;
 
 CREATE VIEW v_incapacidad AS
-SELECT i.*, c.derechohabiente_id, c.empleado_matricula AS empleado_autoriza_matricula
+SELECT i.*, c.derechohabiente_id, c.empleado_id AS empleado_autoriza_id
   FROM incapacidad i
   JOIN cita c USING (cita_id);
 
--- Una pensión (modalidad PE) no es un empleo, ni la continuación voluntaria (40)
+-- Una pensión (modalidad 45, pensionados) no es un empleo, ni la continuación voluntaria (40)
 CREATE VIEW v_incapacidad_empleo AS
-SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_clave
+SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_id
   FROM incapacidad i
   JOIN cita c USING (cita_id)
   JOIN afiliacion a ON a.derechohabiente_id = c.derechohabiente_id
-  JOIN modalidad m ON m.clave = a.modalidad_clave
- WHERE m.clave NOT IN ('PE', '40', '32', '33')
+  JOIN modalidad m ON m.modalidad_id = a.modalidad_id
+ WHERE m.modalidad_id NOT IN (45, 40, 32, 33)
    AND a.fecha_alta <= i.fecha_inicio
    AND (a.fecha_baja IS NULL OR a.fecha_baja > i.fecha_inicio)
    AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= i.fecha_inicio);

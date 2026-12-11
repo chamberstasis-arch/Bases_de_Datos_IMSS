@@ -2,11 +2,11 @@
 """Genera datos FICTICIOS para las tablas que los catálogos depurados no cubren: derechohabientes con su historia de 2000
 a la fecha de corte (afiliaciones, citas, urgencias, hospitalizaciones, recetas, estudios, expediente, notas médicas
 e incapacidades). Dos cargas con las mismas reglas y la misma plantilla:
-  · básica:  5,000 derechohabientes (5,713 registros, unas 193 mil filas). Se versiona en git y se carga fila por fila con todo activo.
-  · masiva:  1,000,000 (unos 35 millones de filas, 3.6 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
+  · básica:  5,000 derechohabientes (5,420 registros, unas 275 mil filas). Se versiona en git y se carga fila por fila con todo activo.
+  · masiva:  1,000,000 (unos 38 millones de filas, 3.6 GB de CSV). Se carga como pg_restore (sql/14_carga_masiva.sql).
 
 Todo es reproducible (semilla fija por estado) y reconocible como inventado:
-  CURP con entidad 'XX' (no existe) · NSS de la subdelegación '00' · matrícula 'F…' · folios 'FIC-…'
+  CURP con entidad 'XX' (no existe) · NSS de la subdelegación '00' · las llaves de cada tabla son enteras y consecutivas
   teléfonos que inician con '000' (10 dígitos) · correos con los dominios reservados example.com/.net/.org
 Las reglas clínicas y de negocio están en datos/reglas/*.csv (ver datos/reglas.py); los valores, en la plantilla
 datos/plantilla.py (nombres por generación, apellidos, puestos, padecimientos, textos
@@ -150,6 +150,10 @@ CONSULTA_AREAS = {1: 'Medicina Familiar', 3: None, 8: None, 9: 'Medicina de Urge
                   14: 'Pediatría', 16: 'Ginecología y Obstetricia', 17: 'Traumatología y Ortopedia',
                   18: 'Cardiología', 25: 'Nefrología', 26: 'Neumología', 32: 'Dermatología', 33: 'Oftalmología'}
 AREAS_HOSPITAL = (12, 13, 14, 16, 17, 18)
+PENSIONADOS_ID = 45             # modalidad_id de los pensionados, que no tienen número oficial (clave interna 'PE')
+# sigla de cada tipo_unidad_medica_id, en el orden del catálogo (tipo_unidad_medica ya solo tiene el nombre)
+SIGLAS_UNIDAD = ('BS CCSM CEXT HCARD HESP HGO HGOMF HGO_UMAE HGP HGPMF HGP_UMAE HGR HGRMF HGS HGSMF HGZ HGZMF HG_UMAE '
+                 'HINF HONCO HORTO HPED HPSIQ HPSIQMF HTO LRCE UCMA UDDX UMAA UMF UMF/UMAA UMFH UMFR').split()
 # nombre de un área de especialidad que no es el de su especialidad
 ESPECIALIDAD_DEL_AREA = {'Pediatría Médica': 'Pediatría', 'Oncología Quirúrgica': 'Cirugía Oncológica',
                          'Cirugía Cardiovascular y Torácica': 'Cirugía Cardiotorácica',
@@ -171,7 +175,7 @@ MEDICAMENTO = re.compile(r'(?i)medicamento|tratamiento indicado|apego estricto a
 DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
 PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); en orden de carga
     ('consultorio', 'consultorio_id area_unidad_id numero', False),
-    ('empleado', 'empleado_id consultorio_id especialidad_id matricula curp nombres primer_apellido segundo_apellido '
+    ('empleado', 'empleado_id consultorio_id especialidad_id matricula_interna curp nombres primer_apellido segundo_apellido '
                  'puesto tipo_contrato turno cedula_profesional cedula_especialidad telefono correo_electronico', False),
     ('derechohabiente', 'derechohabiente_id nss agregado_medico curp nombres primer_apellido segundo_apellido sexo '
                         'fecha_nacimiento lugar_nacimiento fecha_alta fecha_defuncion tipo_sangre ' + DOMICILIO +
@@ -184,10 +188,10 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
              'destino_urgencias', True),
     ('triage', 'triage_id cita_id fecha_hora_inicio fecha_hora_fin color apertura_ocular respuesta_verbal '
                'respuesta_motora', True),
-    ('receta', 'receta_id cita_id folio fecha_expedicion fecha_vencimiento', True),
+    ('receta', 'receta_id cita_id folio_interno fecha_expedicion fecha_vencimiento', True),
     ('detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad', True),
     ('surtido', 'surtido_id detalle_receta_id farmacia_id fecha_hora cantidad', True),
-    ('solicitud_estudio', 'solicitud_estudio_id cita_id folio fecha_orden diagnostico_presuntivo fecha_hora_admision '
+    ('solicitud_estudio', 'solicitud_estudio_id cita_id folio_interno fecha_orden diagnostico_presuntivo fecha_hora_admision '
                           'fecha_hora_cancelacion', True),
     ('detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id cita_id empleado_realiza_id empleado_libera_id '
                           'metodo fecha_hora_realizacion fecha_hora_liberacion fecha_hora_entrega interpretacion '
@@ -204,24 +208,28 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
                     'recomendaciones', True),
     ('signos_vitales', 'signos_vitales_id cita_id fecha_hora peso talla presion_sistolica presion_diastolica '
                        'temperatura frecuencia_cardiaca frecuencia_respiratoria glucosa saturacion_oxigeno', True),
-    ('incapacidad', 'incapacidad_id cita_id serie_folio ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados',
+    ('incapacidad', 'incapacidad_id cita_id serie_folio_interna ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados',
      True),
 ]
-# Llaves que en la base son un código y no un número (v18; receta, incapacidad y solicitud de estudio ya tienen ID propio, M1). El generador trabaja por dentro con consecutivos (PLAN) y
-# publicar() los cambia al escribir cada CSV: el ID propio de estas tablas desaparece y quien las referencia lleva el código.
-SIN_ID = {'empleado': 'empleado_id'}
-CODIGOS = {   # columna interna -> (columna en la base, consecutivo -> código)
-    'empleado_id': ('empleado_matricula', lambda n: f'F{n:07d}'),
-    'empleado_realiza_id': ('empleado_realiza_matricula', lambda n: f'F{n:07d}'),
-    'empleado_libera_id': ('empleado_libera_matricula', lambda n: f'F{n:07d}'),
-    'modalidad_id': ('modalidad_clave', lambda n: next(c for c, i in G.modalidad.items() if i == n)),
-}
+# Toda llave de la base es un entero «tabla_id». PLAN lleva además la matrícula y los folios, que ya no son columnas:
+# se quedan en las filas internas (columnas *_interna) y publicar() no las escribe (el folio de una receta, solicitud o incapacidad es su ID).
+NO_SE_ESCRIBE = {'empleado': {'matricula_interna'}, 'receta': {'folio_interno'}, 'solicitud_estudio': {'folio_interno'},
+                'incapacidad': {'serie_folio_interna'}}
+
+
+def modalidad_oficial(n):
+    """modalidad_id de la base (el número del IMSS; pensionados = 45) a partir del consecutivo interno."""
+    clave = next(c for c, i in G.modalidad.items() if i == n)
+    return PENSIONADOS_ID if clave == 'PE' else int(clave)
+
+
+CODIGOS = {'modalidad_id': modalidad_oficial}   # columna -> (consecutivo interno -> valor en la base)
 
 
 def publicar(tabla, columnas):
     """(columnas del CSV, función que convierte una fila interna en la fila que se carga)."""
-    quedan = [(i, c) for i, c in enumerate(columnas) if c != SIN_ID.get(tabla)]
-    cambia = [(k, CODIGOS[c][1]) for k, (_, c) in enumerate(quedan) if c in CODIGOS]
+    quedan = [(i, c) for i, c in enumerate(columnas) if c not in NO_SE_ESCRIBE.get(tabla, ())]
+    cambia = [(k, CODIGOS[c]) for k, (_, c) in enumerate(quedan) if c in CODIGOS]
 
     def fila(x):
         y = [x[i] for i, _ in quedan]
@@ -229,7 +237,7 @@ def publicar(tabla, columnas):
             if y[k] not in (None, ''):
                 y[k] = codigo(int(y[k]))
         return y
-    return [CODIGOS[c][0] if c in CODIGOS else c for _, c in quedan], fila
+    return [c for _, c in quedan], fila
 
 
 # Columnas con IDs generados por estado: al unir se les suma lo que ocupan los estados anteriores.
@@ -259,7 +267,7 @@ DESPLAZA = {
 }
 ENTIDADES = sorted({e for cols in DESPLAZA.values() for e in cols.values()} - {'P'})   # = nombre de su tabla
 # secuencias que hay que avanzar después de insertar con IDs explícitos
-IDENTIDADES = [(t, c.split()[0]) for t, c, _ in PLAN if t not in SIN_ID]
+IDENTIDADES = [(t, c.split()[0]) for t, c, _ in PLAN]
 
 R = random.Random(SEMILLA)              # cada proceso lo reemplaza por el generador de su estado
 # Segundo generador por estado, solo para el correo y las fechas de realización y validación de estudios: así R
@@ -544,6 +552,11 @@ def apellido():
 
 
 # ---------------------------------------------------------------------------------------------- preparación
+def clave_de_id(v):
+    """Clave interna de una modalidad ('10', 'PE'…) a partir de su modalidad_id (número o texto)."""
+    return 'PE' if entero(v) == PENSIONADOS_ID else str(entero(v))
+
+
 def preparar(n_total, cobertura=False):
     """Catálogos depurados, unidades activas, personal, farmacias y población objetivo por estado.
     Con cobertura (la carga masiva), todo servicio de toda unidad tiene su cuarto de trabajo y su personal, y entre
@@ -560,15 +573,18 @@ def preparar(n_total, cobertura=False):
     G.n_m_act = (P.MUJERES_ACTUALES, acumular(P.pesos_por_rango(P.MUJERES_ACTUALES, s=0.5)))
     G.ap_acum = acumular(P.pesos_por_rango(P.APELLIDOS, s=1.0, desfase=6))
 
-    G.tipos = {texto(r['clave']): entero(r['nivel_atencion']) for r in h('tipo_unidad_medica')}
-    G.unidades = {entero(r['unidad_medica_id']): r for r in h('unidad_medica')}
+    # por dentro, el tipo de unidad se sigue llamando por su sigla y la modalidad por su clave
+    G.tipos = {SIGLAS_UNIDAD[entero(r['tipo_unidad_medica_id']) - 1]: entero(r['nivel_atencion'])
+               for r in h('tipo_unidad_medica')}
+    G.unidades = {entero(r['unidad_medica_id']): dict(r, sigla=SIGLAS_UNIDAD[entero(r['tipo_unidad_medica_id']) - 1])
+                  for r in h('unidad_medica')}
     G.areas = defaultdict(dict)                                 # unidad -> {area_medica: area_unidad}
     for r in h('area_unidad'):
         G.areas[entero(r['unidad_medica_id'])][entero(r['area_medica_id'])] = entero(r['area_unidad_id'])
     organos = h('organo_desconcentrado')
-    umaes = {entero(r['organo_id']) for r in organos if r['tipo'] == 'UMAE'}
-    G.estado_ooad = {entero(r['organo_id']): texto(r['estado']) for r in organos if r['tipo'] == 'OOAD'}
-    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['ooad_id']) for r in h('subdelegacion')}
+    umaes = {entero(r['organo_desconcentrado_id']) for r in organos if r['tipo'] == 'UMAE'}
+    G.estado_ooad = {entero(r['organo_desconcentrado_id']): texto(r['estado']) for r in organos if r['tipo'] == 'OOAD'}
+    ooad_de_sub = {entero(r['subdelegacion_id']): entero(r['organo_desconcentrado_id']) for r in h('subdelegacion')}
     G.especialidad = {texto(r['nombre']): entero(r['especialidad_id']) for r in h('especialidad')}
     # M5: el catálogo trae unas 1,800 presentaciones y solo se recetan las que tienen su posología en datos/reglas/medicamentos.csv
     propias = [x for x in RG.leer('medicamentos') if x['dosis_maxima_dia']]
@@ -658,17 +674,17 @@ def preparar(n_total, cobertura=False):
                          if G.est_nuevo[n]['clase'] == 'laboratorio' and G.renglones.get(n) and n not in G.metodo})
     if sin_metodo:
         raise SystemExit(f'✗ estudios de laboratorio con parámetros y sin método en datos/reglas/metodos.csv: {sin_metodo}')
-    # la modalidad se lleva por dentro con un consecutivo; publicar() escribe su clave
+    # la modalidad se lleva por dentro con un consecutivo; publicar() escribe su modalidad_id
     modalidades = h('modalidad')
-    G.modalidad = {texto(r['clave']): k for k, r in enumerate(modalidades, 1)}
-    G.obligatorias = {G.modalidad[texto(r['clave'])] for r in modalidades if texto(r['regimen']) == 'obligatorio'}
+    G.modalidad = {clave_de_id(r['modalidad_id']): k for k, r in enumerate(modalidades, 1)}
+    G.obligatorias = {G.modalidad[clave_de_id(r['modalidad_id'])] for r in modalidades if texto(r['regimen']) == 'obligatorio'}
     # sin servicio médico (continuación voluntaria, 40, y reversión de cuotas, 17: D11) y sin beneficiarios (la 40 y el
     # seguro facultativo, 32), según el catálogo; el generador trata esas modalidades aparte
     with open(os.path.join(RG.CATALOGO, 'modalidad.csv'), newline='', encoding='utf-8') as f:
-        G.sin_servicio = {G.modalidad[x['clave']] for x in csv.DictReader(f) if x['servicio_medico'] == 'false'}
+        G.sin_servicio = {G.modalidad[clave_de_id(x['modalidad_id'])] for x in csv.DictReader(f) if x['servicio_medico'] == 'false'}
     # sin subsidio, y por eso sin incapacidad: pensionados, continuación voluntaria, facultativo y Seguro de Salud para la Familia (D4)
     G.sin_incapacidad = {G.modalidad[c] for c in ('PE', '40', '32', '33')}
-    sin_benef = {texto(r['clave']) for r in modalidades if texto(r['permite_beneficiarios']) == 'false'}
+    sin_benef = {clave_de_id(r['modalidad_id']) for r in modalidades if texto(r['permite_beneficiarios']) == 'false'}
     assert G.sin_servicio == {G.modalidad['40'], G.modalidad['17']} and sin_benef == {'32', '40'}, (G.sin_servicio, sin_benef)
 
     # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
@@ -736,10 +752,10 @@ def preparar(n_total, cobertura=False):
 
     # ------------------------------------------------------------------ unidades y población por estado
     def nivel(u):
-        return G.tipos[G.unidades[u]['tipo_unidad_medica_clave']]
+        return G.tipos[G.unidades[u]['sigla']]
 
     def clave_u(u):
-        return G.unidades[u]['tipo_unidad_medica_clave']
+        return G.unidades[u]['sigla']
 
     G.nivel = {u: nivel(u) for u in G.unidades}
     G.estado_u = {u: texto(G.unidades[u]['estado']) for u in G.unidades}
@@ -750,7 +766,7 @@ def preparar(n_total, cobertura=False):
             umf_e[e].append(u)
         if G.nivel[u] == 2 and all(x in a for x in (9, 12, 45)):
             hosp_e[e].append(u)
-        if entero(G.unidades[u]['organo_id']) in umaes and any(x in a for x in AREAS_HOSPITAL):
+        if entero(G.unidades[u]['organo_desconcentrado_id']) in umaes and any(x in a for x in AREAS_HOSPITAL):
             umae_e[e].append(u)
     estados = sorted(e for e in umf_e if hosp_e.get(e))
     pesos = {e: len(umf_e[e]) for e in estados}               # IMSS: más UMF donde hay más derechohabientes
@@ -793,9 +809,9 @@ def preparar(n_total, cobertura=False):
     # UMF o la UMF con laboratorio más cercana y, si no hay (Colima), ese hospital; imagenología, igual: la propia UMF,
     # la UMF más cercana que la tiene o, si no hay, el hospital más cercano que la tiene.
     def cercana(u, candidatas):
-        m, o, e = G.unidades[u]['municipio'], G.unidades[u]['organo_id'], G.estado_u[u]
+        m, o, e = G.unidades[u]['municipio'], G.unidades[u]['organo_desconcentrado_id'], G.estado_u[u]
         return min((x for x in candidatas if x != u and G.estado_u[x] == e),
-                   key=lambda x: (G.unidades[x]['municipio'] != m, G.unidades[x]['organo_id'] != o, x), default=None)
+                   key=lambda x: (G.unidades[x]['municipio'] != m, G.unidades[x]['organo_desconcentrado_id'] != o, x), default=None)
 
     G.ref = {}
     refs_umf = defaultdict(list)                                # estado -> UMF de laboratorio que sirven de referencia
@@ -989,7 +1005,7 @@ def preparar(n_total, cobertura=False):
         G.reg_todos[mod_reg][e].append(rid)
         if texto(r['estatus']) == 'vigente':
             G.reg_vigente[mod_reg][e].append(rid)
-    G.mod_registro = {(G.modalidad[x['modalidad']], x['registro']) for x in RG.leer('modalidad_registro')}
+    G.mod_registro = {(G.modalidad[clave_de_id(x['modalidad'])], x['registro']) for x in RG.leer('modalidad_registro')}
     # las demás modalidades con registros (campo, cañeros, reversión de cuotas, incorporación voluntaria de patrones,
     # gobiernos, ejidatarios e independientes): pocos titulares, en un registro de su modalidad
     G.otras_mod = sorted(c for c in G.modalidad if c not in ('10', '32', '33', '38', '40', 'PE')
@@ -1109,7 +1125,7 @@ def preparar_reglas(h, con_prefijo):
     G.puestos_mod, G.puestos_act, G.puestos_gen = defaultdict(list), [], []
     for x in RG.leer('puestos'):
         if x['modalidad']:
-            G.puestos_mod[G.modalidad[x['modalidad']]].append(x['puesto'])
+            G.puestos_mod[G.modalidad[clave_de_id(x['modalidad'])]].append(x['puesto'])
         elif x['actividad']:
             G.puestos_act.append((x['actividad'], x['puesto']))
         else:
@@ -3403,10 +3419,10 @@ def generar_estado(k):
         candidatas = [u] if urgente or (u, 'lab') not in G.ref or e['area'] in G.areas[u] else []
         if not urgente and (u, 'lab') in G.ref:
             candidatas.append(G.ref[(u, 'lab' if e['clase'] == 'laboratorio' else 'img')])
-        sirve = next((x for x in candidatas if x is not None and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
+        sirve = next((x for x in candidatas if x is not None and G.tipos[G.unidades[x]['sigla']] >= e['nivel']), None)
         if sirve is None and referir and not urgente:         # referencia a un hospital o UMAE del estado del nivel que pide
             sirve = next((x for x in sorted(hospitales + altas) if e['area'] in G.areas[x] and (x, e['area']) in G.liberadores
-                          and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
+                          and G.tipos[G.unidades[x]['sigla']] >= e['nivel']), None)
         return sirve
 
     def apto_est(i, sexo, e, u, urgente, referir=False):
@@ -3476,7 +3492,7 @@ def generar_estado(k):
         for n_ in sorted(G.est_nuevo):
             pid = -n_ if -n_ in G.equiv else n_
             # el estado que lo cubre: de los que tienen una unidad del nivel que pide con el área, el de su turno
-            donde = [e_ for e_ in G.estados if any(G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= G.est_nuevo[n_]['nivel']
+            donde = [e_ for e_ in G.estados if any(G.tipos[G.unidades[x]['sigla']] >= G.est_nuevo[n_]['nivel']
                                                    and G.est_nuevo[n_]['area'] in G.areas[x] for x in G.hgz_estado[e_] + G.alta_estado.get(e_, []))]
             if not donde or donde[n_ % len(donde)] != estado or G.equiv.get(pid) != [n_] or not barajadas:
                 continue
@@ -4030,12 +4046,6 @@ def unir_tabla(args):
                             n += 1
                         agregados.add((fila[i_nss], n, fila[i_agregado]))
                         fila[i_agregado] = f'{n}{fila[i_agregado]}'
-                    elif tabla == 'receta':
-                        fila[2] = f'FIC-R{int(fila[0]):08d}'
-                    elif tabla == 'solicitud_estudio':
-                        fila[2] = f'FIC-S{int(fila[0]):08d}'
-                    elif tabla == 'incapacidad':
-                        fila[2] = f'FIC-I{int(fila[0]):08d}'
                     elif tabla == 'detalle_solicitud' and fila[11]:
                         fila[11] = f'ficticio/gabinete/{int(fila[0]):08d}.{fila[11]}'
                     w.writerow(convertir(fila))
@@ -4106,6 +4116,45 @@ def escribir_sql(carga, n, salida=None):
         f.write('\n'.join(sql))
 
 
+def iniciar(n, cobertura, casos_minimos):
+    """Preparación determinista (catálogos, personal, casos por estado). Main la corre una vez y, donde no existe fork
+    (Windows), cada proceso del Pool la repite con el mismo resultado: no borra archivos ni imprime."""
+    globales = preparar(n, cobertura=cobertura)
+    G.pequena = n < 20_000                                      # cargas chicas: más 33 y 40, para que las pruebas de sql/31 tengan caso
+    G.casos_estado = {}                                         # estado -> casos que se generan ahí
+    por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
+    G.casos_estado[por_poblacion[0]] = ['X1', 'X3', 'X12']             # los casos extremos de población (plan_por_etapas §13): siempre
+    G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
+    G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
+    G.casos_estado[por_poblacion[0]].append('X6')
+    G.casos_estado[por_poblacion[3]] = ['X5', 'X7', 'X8']
+    if G.x20:
+        G.casos_estado[G.x20[0][0]] = G.casos_estado.get(G.x20[0][0], []) + ['X20']
+    if casos_minimos:
+        G.casos_estado[por_poblacion[0]].append('D2')
+        con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))
+        G.casos_estado.setdefault(con_17, []).append('17')
+    return globales
+
+
+def _iniciar_proceso(n, cobertura, casos_minimos, carpeta):
+    """Initializer del Pool con 'spawn': el proceso nuevo no hereda G ni las carpetas."""
+    global CARPETA, PARTES
+    CARPETA = carpeta
+    PARTES = os.path.join(CARPETA, '.partes')
+    iniciar(n, cobertura, casos_minimos)
+
+
+def contexto_pool(n, cobertura, casos_minimos):
+    """(contexto, argumentos del Pool): fork donde existe (los procesos heredan G); si no, spawn con su initializer.
+    IMSS_GEN_SPAWN=1 fuerza spawn (pruebas en Linux)."""
+    if 'fork' in multiprocessing.get_all_start_methods() and not os.environ.get('IMSS_GEN_SPAWN'):
+        return multiprocessing.get_context('fork'), {}
+    os.environ.setdefault('PYTHONHASHSEED', '0')                # el orden de los conjuntos de texto debe ser el mismo en cada proceso
+    return (multiprocessing.get_context('spawn'),
+            {'initializer': _iniciar_proceso, 'initargs': (n, cobertura, casos_minimos, CARPETA)})
+
+
 def main():
     global CARPETA, PARTES
     ap = argparse.ArgumentParser(description='Genera los datos ficticios de una carga (CSV y su script en sql/).')
@@ -4123,21 +4172,7 @@ def main():
     CARPETA = os.path.abspath(a.salida) if a.salida else os.path.join(RAIZ, 'datos', CARGAS[a.carga]['carpeta'])
     PARTES = os.path.join(CARPETA, '.partes')
     t0 = time.time()
-    globales = preparar(n, cobertura=a.carga == 'masiva')
-    G.pequena = n < 20_000                                      # cargas chicas: más 33 y 40, para que las pruebas de sql/31 tengan caso
-    G.casos_estado = {}                                         # estado -> casos que se generan ahí
-    por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
-    G.casos_estado[por_poblacion[0]] = ['X1', 'X3', 'X12']             # los casos extremos de población (plan_por_etapas §13): siempre
-    G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
-    G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
-    G.casos_estado[por_poblacion[0]].append('X6')
-    G.casos_estado[por_poblacion[3]] = ['X5', 'X7', 'X8']
-    if G.x20:
-        G.casos_estado[G.x20[0][0]] = G.casos_estado.get(G.x20[0][0], []) + ['X20']
-    if a.casos_minimos:
-        G.casos_estado[por_poblacion[0]].append('D2')
-        con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))
-        G.casos_estado.setdefault(con_17, []).append('17')
+    globales = iniciar(n, a.carga == 'masiva', a.casos_minimos)
     os.makedirs(CARPETA, exist_ok=True)
     for viejo in os.listdir(CARPETA):                           # todo lo de la carpeta es generado
         if viejo.endswith('.csv'):
@@ -4146,10 +4181,10 @@ def main():
     print(f'  {len(G.estados)} estados, {len(G.activas)} unidades activas, {len(globales["empleado"]):,} empleados '
           f'({time.time() - t0:.0f} s)', flush=True)
 
-    ctx = multiprocessing.get_context('fork')                   # los procesos heredan G (catálogos y personal)
+    ctx, args_pool = contexto_pool(n, a.carga == 'masiva', a.casos_minimos)
     orden = sorted(range(len(G.estados)), key=lambda x: -G.objetivo[G.estados[x]])
     conteos = {}
-    with ctx.Pool(a.procesos) as pool:
+    with ctx.Pool(a.procesos, **args_pool) as pool:
         for k, conteo in pool.imap_unordered(generar_estado, orden):
             conteos[k] = conteo
             print(f'  {G.estados[k]:34} {conteo["P"]:>9,} derechohabientes {conteo.get("cita", 0):>10,} citas '
@@ -4170,7 +4205,7 @@ def main():
     tareas = [(t, desplazamientos, len(G.estados)) for t, _, por_estado in PLAN if por_estado]
     tareas.sort(key=lambda x: -sum(os.path.getsize(os.path.join(PARTES, f'{k:02d}', x[0] + '.csv'))
                                    for k in range(len(G.estados))))
-    with ctx.Pool(a.procesos) as pool:
+    with ctx.Pool(a.procesos, **args_pool) as pool:
         totales = dict(pool.imap_unordered(unir_tabla, tareas))
     shutil.rmtree(PARTES, ignore_errors=True)
     escribir_sql(a.carga, n, CARPETA if a.salida else None)  # personas (con su segundo registro hay más filas)

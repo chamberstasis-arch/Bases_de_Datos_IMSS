@@ -32,6 +32,7 @@ import glob
 import hashlib
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -46,7 +47,7 @@ HUELLA = os.path.join(RAIZ, 'datos', 'csv_masiva.sha256')     # SHA-256 de cada 
 def paso(titulo, orden, mostrar=False):
     print(f'→ {titulo}', flush=True)
     inicio = time.time()
-    r = subprocess.run(orden, cwd=RAIZ, capture_output=True, text=True)
+    r = subprocess.run(orden, cwd=RAIZ, capture_output=True, text=True, encoding='utf-8', errors='replace')
     with open(REGISTRO, 'a', encoding='utf-8') as f:
         f.write(f'\n===== {titulo}\n$ {" ".join(orden)}\n{r.stdout}{r.stderr}')
     if r.returncode:
@@ -60,6 +61,31 @@ def paso(titulo, orden, mostrar=False):
 
 def script(nombre):
     return [sys.executable, '-B', os.path.join(RAIZ, nombre)]
+
+
+def preparar_entorno():
+    """Igual en Windows que en Linux: todo se lee y se escribe en UTF-8, y se encuentran los programas de PostgreSQL."""
+    for flujo in (sys.stdout, sys.stderr):   # en Windows, con la salida redirigida, Python usa cp1252 y no imprime «→»
+        flujo.reconfigure(encoding='utf-8', errors='replace')
+    os.environ['PGCLIENTENCODING'] = 'UTF8'  # psql: los .sql y los CSV son UTF-8, sea cual sea la página de códigos
+    os.environ['PYTHONUTF8'] = '1'           # los scripts de datos/ y modelo/ leen y escriben en UTF-8
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    if os.name == 'nt' and not shutil.which('psql'):
+        # el instalador de PostgreSQL para Windows no lo agrega al PATH: se usa la versión más reciente instalada
+        raiz = os.environ.get('ProgramFiles', r'C:\Program Files')
+        versiones = [d for d in glob.glob(os.path.join(raiz, 'PostgreSQL', '*', 'bin'))
+                     if os.path.exists(os.path.join(d, 'psql.exe'))]
+        if versiones:
+            def numero(d):
+                v = os.path.basename(os.path.dirname(d))
+                return int(v) if v.isdigit() else 0
+            os.environ['PATH'] = max(versiones, key=numero) + os.pathsep + os.environ.get('PATH', '')
+
+
+def puerto_libre():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
 
 
 def psql(*args):
@@ -106,7 +132,8 @@ def conectar(base):
         # -w: nunca preguntar; LC_ALL=C: mensajes en inglés, para reconocer el de contraseña
         return subprocess.run(['psql', '-XAtqw', '-d', 'postgres', '-c',
                                f"SELECT 1 FROM pg_database WHERE datname = '{base}'"],
-                              capture_output=True, text=True, env={**os.environ, 'LC_ALL': 'C'})
+                              capture_output=True, text=True, encoding='utf-8', errors='replace',
+                              env={**os.environ, 'LC_ALL': 'C'})
     r = probar()
     if r.returncode and 'password' in r.stderr and not os.environ.get('PGPASSWORD') and sys.stdin.isatty():
         usuario = os.environ.get('PGUSER') or getpass.getuser()
@@ -122,7 +149,8 @@ def conectar(base):
 def mostrar_conexion(base):
     """Los datos que pide cualquier cliente de PostgreSQL para abrir la base."""
     usuario, puerto = subprocess.run(['psql', '-XAtq', '-d', base, '-c', "SELECT current_user, current_setting('port')"],
-                                     capture_output=True, text=True, check=True).stdout.strip().split('|')
+                                     capture_output=True, text=True, encoding='utf-8', errors='replace',
+                                     check=True).stdout.strip().split('|')
     host = os.environ.get('PGHOST', '')
     servidor = 'localhost' if not host or host.startswith('/') else host     # un socket Unix se ve como localhost
     if host and not host.startswith('/'):
@@ -185,6 +213,7 @@ def main():
     p.add_argument('--puerto', help='puerto (por omisión: PGPORT, o 5432)')
     p.add_argument('--usuario', help='usuario (por omisión: PGUSER, o el de tu sesión)')
     a = p.parse_args()
+    preparar_entorno()
     for opcion, variable in ((a.host, 'PGHOST'), (a.puerto, 'PGPORT'), (a.usuario, 'PGUSER')):
         if opcion:
             os.environ[variable] = opcion
@@ -219,9 +248,12 @@ def main():
     if a.solo_archivos:
         return
 
-    faltan = [x for x in ('psql', 'createdb', 'dropdb') if not shutil.which(x)]
+    faltan = [x for x in ('psql', 'createdb', 'dropdb') + (('initdb', 'pg_ctl') if a.temporal else ())
+              if not shutil.which(x)]
     if faltan:
-        raise SystemExit(f'✗ Faltan programas de PostgreSQL en el PATH: {", ".join(faltan)}')
+        raise SystemExit(f'✗ Faltan programas de PostgreSQL en el PATH: {", ".join(faltan)}\n'
+                         '  Agrega la carpeta bin de PostgreSQL al PATH (en Windows, por ejemplo,\n'
+                         r'  C:\Program Files\PostgreSQL\18\bin) o usa Docker: docker compose up -d --build --wait')
     if not a.temporal:
         construir_base(a.base, a.recrear, a.carga)
         print(f'\n✓ Base «{a.base}» construida y verificada (carga {a.carga}).')
@@ -231,16 +263,25 @@ def main():
     # el socket va en /tmp (ruta corta, sin espacios); los datos, en disco: la base ocupa varios GB y /tmp suele ser RAM
     carpeta = tempfile.mkdtemp(prefix='imss_pg_')
     datos = tempfile.mkdtemp(prefix='servidor_temporal_', dir=RAIZ)
-    ajustes = ("-c listen_addresses='' -c fsync=off -c synchronous_commit=off -c full_page_writes=off "
+    ajustes = ("-c fsync=off -c synchronous_commit=off -c full_page_writes=off "
                "-c wal_level=minimal -c max_wal_senders=0 -c max_wal_size=16GB -c checkpoint_timeout=30min "
                "-c shared_buffers=2GB -c maintenance_work_mem=2GB -c work_mem=64MB -c max_parallel_maintenance_workers=4")
+    if os.name == 'nt':
+        # Windows: sin socket Unix; por TCP, solo desde esta computadora y en un puerto libre (no choca con un
+        # PostgreSQL ya instalado en el 5432). Sin comillas: pg_ctl no pasa por un shell que las quite.
+        puerto = str(puerto_libre())
+        escucha = f'-c listen_addresses=localhost -p {puerto}'
+        conexion = {'PGHOST': 'localhost', 'PGPORT': puerto}
+    else:
+        escucha = f"-c listen_addresses='' -k {carpeta}"
+        conexion = {'PGHOST': carpeta, 'PGPORT': '5432'}
     try:
         paso('Preparar un servidor desechable', ['initdb', '-D', datos, '-A', 'trust', '-E', 'UTF8', '--no-locale'])
-        os.environ.update(PGHOST=carpeta, PGPORT='5432')
+        os.environ.update(conexion)
         os.environ.pop('PGUSER', None)
         # sin capturar la salida: el servidor queda en segundo plano y retendría la tubería
         subprocess.run(['pg_ctl', '-D', datos, '-l', os.path.join(carpeta, 'servidor.log'),
-                        '-o', f"-k {carpeta} {ajustes}", '-w', 'start'],
+                        '-o', f'{escucha} {ajustes}', '-w', 'start'],
                        check=True, stdout=subprocess.DEVNULL)
         try:
             construir_base(a.base, False, a.carga)

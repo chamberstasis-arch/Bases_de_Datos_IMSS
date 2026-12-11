@@ -14,7 +14,7 @@ SET LOCAL imss.carga = 'on';
 \echo '  consultorio'
 \copy consultorio (consultorio_id, area_unidad_id, numero) FROM 'datos/csv_basica/consultorio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  empleado'
-\copy empleado (consultorio_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, turno, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_basica/empleado.csv' WITH (FORMAT csv, HEADER true)
+\copy empleado (empleado_id, consultorio_id, especialidad_id, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, turno, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_basica/empleado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiente'
 \copy derechohabiente (derechohabiente_id, nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, fecha_defuncion, tipo_sangre, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_basica/derechohabiente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  beneficiario'
@@ -22,21 +22,21 @@ SET LOCAL imss.carga = 'on';
 \echo '  adscripcion'
 \copy adscripcion (adscripcion_id, derechohabiente_id, consultorio_id, turno, fecha_inicio, fecha_fin) FROM 'datos/csv_basica/adscripcion.csv' WITH (FORMAT csv, HEADER true)
 \echo '  afiliacion'
-\copy afiliacion (afiliacion_id, derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta, fecha_fin_vigencia, fecha_baja) FROM 'datos/csv_basica/afiliacion.csv' WITH (FORMAT csv, HEADER true)
+\copy afiliacion (afiliacion_id, derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta, fecha_fin_vigencia, fecha_baja) FROM 'datos/csv_basica/afiliacion.csv' WITH (FORMAT csv, HEADER true)
 \echo '  cita'
-\copy cita (cita_id, derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus, fecha_hora_egreso_urgencias, destino_urgencias) FROM 'datos/csv_basica/cita.csv' WITH (FORMAT csv, HEADER true)
+\copy cita (cita_id, derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus, fecha_hora_egreso_urgencias, destino_urgencias) FROM 'datos/csv_basica/cita.csv' WITH (FORMAT csv, HEADER true)
 \echo '  triage'
 \copy triage (triage_id, cita_id, fecha_hora_inicio, fecha_hora_fin, color, apertura_ocular, respuesta_verbal, respuesta_motora) FROM 'datos/csv_basica/triage.csv' WITH (FORMAT csv, HEADER true)
 \echo '  receta'
-\copy receta (receta_id, cita_id, folio, fecha_expedicion, fecha_vencimiento) FROM 'datos/csv_basica/receta.csv' WITH (FORMAT csv, HEADER true)
+\copy receta (receta_id, cita_id, fecha_expedicion, fecha_vencimiento) FROM 'datos/csv_basica/receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_receta'
 \copy detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad) FROM 'datos/csv_basica/detalle_receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  surtido'
 \copy surtido (surtido_id, detalle_receta_id, farmacia_id, fecha_hora, cantidad) FROM 'datos/csv_basica/surtido.csv' WITH (FORMAT csv, HEADER true)
 \echo '  solicitud_estudio'
-\copy solicitud_estudio (solicitud_estudio_id, cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_basica/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
+\copy solicitud_estudio (solicitud_estudio_id, cita_id, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_basica/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_solicitud'
-\copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_id, estudio_id, cita_id, empleado_realiza_matricula, empleado_libera_matricula, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_basica/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
+\copy detalle_solicitud (detalle_solicitud_id, solicitud_estudio_id, estudio_id, cita_id, empleado_realiza_id, empleado_libera_id, metodo, fecha_hora_realizacion, fecha_hora_liberacion, fecha_hora_entrega, interpretacion, archivo) FROM 'datos/csv_basica/detalle_solicitud.csv' WITH (FORMAT csv, HEADER true)
 \echo '  resultado'
 \copy resultado (resultado_id, detalle_solicitud_id, parametro_id, valor_numerico, valor_texto) FROM 'datos/csv_basica/resultado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  cama'
@@ -46,22 +46,23 @@ SET LOCAL imss.carga = 'on';
 \echo '  asigna'
 \copy asigna (asigna_id, ingreso_id, cama_id, fecha_hora_inicio, fecha_hora_fin, motivo_cambio) FROM 'datos/csv_basica/asigna.csv' WITH (FORMAT csv, HEADER true)
 \echo '  medico_trata'
-\copy medico_trata (medico_trata_id, ingreso_id, empleado_matricula, rol, fecha_hora_inicio, fecha_hora_fin) FROM 'datos/csv_basica/medico_trata.csv' WITH (FORMAT csv, HEADER true)
+\copy medico_trata (medico_trata_id, ingreso_id, empleado_id, rol, fecha_hora_inicio, fecha_hora_fin) FROM 'datos/csv_basica/medico_trata.csv' WITH (FORMAT csv, HEADER true)
 \echo '  egreso'
 \copy egreso (egreso_id, ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egreso, condicion_clinica, indicaciones, persona_recibe) FROM 'datos/csv_basica/egreso.csv' WITH (FORMAT csv, HEADER true)
 \echo '  expediente'
 \copy expediente (expediente_id, derechohabiente_id, fecha_apertura) FROM 'datos/csv_basica/expediente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  nota_medica'
-\copy nota_medica (nota_medica_id, cita_id, expediente_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico, pronostico, recomendaciones) FROM 'datos/csv_basica/nota_medica.csv' WITH (FORMAT csv, HEADER true)
+\copy nota_medica (nota_medica_id, cita_id, expediente_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico, pronostico, recomendaciones) FROM 'datos/csv_basica/nota_medica.csv' WITH (FORMAT csv, HEADER true)
 \echo '  signos_vitales'
 \copy signos_vitales (signos_vitales_id, cita_id, fecha_hora, peso, talla, presion_sistolica, presion_diastolica, temperatura, frecuencia_cardiaca, frecuencia_respiratoria, glucosa, saturacion_oxigeno) FROM 'datos/csv_basica/signos_vitales.csv' WITH (FORMAT csv, HEADER true)
 \echo '  incapacidad'
-\copy incapacidad (incapacidad_id, cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados) FROM 'datos/csv_basica/incapacidad.csv' WITH (FORMAT csv, HEADER true)
+\copy incapacidad (incapacidad_id, cita_id, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados) FROM 'datos/csv_basica/incapacidad.csv' WITH (FORMAT csv, HEADER true)
 
 -- Los IDs se insertaron explícitos: avanzar las secuencias.
 DO $$
 BEGIN
     PERFORM setval(pg_get_serial_sequence('consultorio', 'consultorio_id'), (SELECT max(consultorio_id) FROM consultorio));
+    PERFORM setval(pg_get_serial_sequence('empleado', 'empleado_id'), (SELECT max(empleado_id) FROM empleado));
     PERFORM setval(pg_get_serial_sequence('derechohabiente', 'derechohabiente_id'), (SELECT max(derechohabiente_id) FROM derechohabiente));
     PERFORM setval(pg_get_serial_sequence('beneficiario', 'beneficiario_id'), (SELECT max(beneficiario_id) FROM beneficiario));
     PERFORM setval(pg_get_serial_sequence('adscripcion', 'adscripcion_id'), (SELECT max(adscripcion_id) FROM adscripcion));

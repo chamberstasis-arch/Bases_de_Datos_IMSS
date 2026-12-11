@@ -14002,7 +14002,7 @@ SELECT n, clave::text AS clave, estudio::text AS estudio, metodo::text AS metodo
   ) AS t (n, clave, estudio, metodo, fuente);
 
 CREATE VIEW public.regla_modalidad_registro AS
-SELECT n, modalidad::text AS modalidad, registro::text AS registro
+SELECT n, modalidad::integer AS modalidad, registro::text AS registro
   FROM (VALUES
     (1, '10', '10'),
     (2, '13', '13'),
@@ -14018,7 +14018,7 @@ SELECT n, modalidad::text AS modalidad, registro::text AS registro
     (12, '42', '42'),
     (13, '43', '43'),
     (14, '44', '44'),
-    (15, 'PE', '33')
+    (15, '45', '33')
   ) AS t (n, modalidad, registro);
 
 CREATE VIEW public.regla_obesidad AS
@@ -14071,7 +14071,7 @@ SELECT n, nombre::text AS nombre, valor::numeric AS valor
   ) AS t (n, nombre, valor);
 
 CREATE VIEW public.regla_puestos AS
-SELECT n, modalidad::text AS modalidad, actividad::text AS actividad, puesto::text AS puesto
+SELECT n, modalidad::integer AS modalidad, actividad::text AS actividad, puesto::text AS puesto
   FROM (VALUES
     (1, NULL, NULL, 'Abogado'),
     (2, NULL, NULL, 'Almacenista'),
@@ -14261,7 +14261,7 @@ SELECT n, modalidad::text AS modalidad, actividad::text AS actividad, puesto::te
     (186, '44', NULL, 'Artesano'),
     (187, '44', NULL, 'Oficio familiar'),
     (188, '44', NULL, 'Trabajador independiente'),
-    (189, 'PE', NULL, 'Pensionado')
+    (189, '45', NULL, 'Pensionado')
   ) AS t (n, modalidad, actividad, puesto);
 
 CREATE VIEW public.regla_registros AS

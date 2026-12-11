@@ -8,11 +8,12 @@ el [esquema relacional](esquema-relacional.md).
 
 ## 0. Antes de empezar
 
-- **No escribas los `*_id`.** Esas llaves son `SERIAL`: la base pone el número. Para usar después la fila recién
-  creada, búscala por un dato propio, como la CURP. Así lo hacen todos los ejemplos.
-- **Cuatro llaves son un código que sí escribes tú:** `empleado.matricula`, `modalidad.clave`,
-  `tipo_unidad_medica.clave` y `solicitud_estudio.folio`. `receta` e `incapacidad` tienen su ID (`receta_id`,
-  `incapacidad_id`) y además un folio (`receta.folio`, `incapacidad.serie_folio`) que escribes tú y no se repite.
+- **No escribas los `*_id`.** Toda llave primaria es `tabla_id`, entera y `SERIAL`: la base pone el número. Para usar
+  después la fila recién creada, búscala por un dato propio, como la CURP, o con `currval` en la misma sesión. Así lo
+  hacen los ejemplos.
+- **El folio de la receta, la solicitud de estudios y la incapacidad es su ID** (`receta_id`, `solicitud_estudio_id`,
+  `incapacidad_id`), y el número del empleado es `empleado_id`.
+- **La modalidad es su número oficial** (`modalidad_id`: 10, 13… 44; pensionados, 45).
 - **La base completa sola lo que el negocio exige siempre.** No lo insertes tú:
 
   | Al hacer… | La base crea o cambia… |
@@ -57,19 +58,19 @@ SELECT k.consultorio_id, u.nombre AS unidad, k.numero
    AND EXISTS (SELECT 1 FROM empleado e WHERE e.consultorio_id = k.consultorio_id AND e.puesto = 'medico')
  ORDER BY 1;
 
--- Los médicos de un consultorio, con su turno (el de mayor matrícula es el titular más reciente de la plaza)
-SELECT matricula, nombres, primer_apellido, turno
-  FROM empleado WHERE consultorio_id = 25 AND puesto = 'medico' ORDER BY turno, matricula DESC;   -- ← cámbialo
+-- Los médicos de un consultorio, con su turno (el de mayor `empleado_id` es el titular más reciente de la plaza)
+SELECT empleado_id, nombres, primer_apellido, turno
+  FROM empleado WHERE consultorio_id = 25 AND puesto = 'medico' ORDER BY turno, empleado_id DESC;   -- ← cámbialo
 
 -- Registros patronales vigentes con su modalidad (posiciones 9 y 10 del número) y el giro del patrón (fracción).
 -- La afiliación lleva la modalidad de su registro: 10 en una empresa, 32 (estudiantes) en una institución
--- educativa, 38 en un gobierno; los del IMSS (33) admiten 33, 40 y PE.
+-- educativa, 38 en un gobierno; los del IMSS (33) admiten 33, 40 y 45 (pensionados).
 SELECT r.registro_patronal_id, r.numero_registro, fn_modalidad_registro(r.numero_registro) AS modalidad, r.fraccion,
        p.razon_social
   FROM registro_patronal r JOIN patron p USING (patron_id)
  WHERE r.estatus = 'vigente' ORDER BY 1 LIMIT 20;
 SELECT modalidad, registro FROM regla_modalidad_registro ORDER BY 1;      -- qué registro admite cada modalidad
--- Puestos admitidos: los de la modalidad (32 Estudiante, PE Pensionado, 33 y 40 sin puesto) o, en un empleo,
+-- Puestos admitidos: los de la modalidad (32 Estudiante, 45 Pensionado, 33 y 40 sin puesto) o, en un empleo,
 -- los generales (actividad vacía) y los de la actividad del patrón (inicio de su fracción)
 SELECT modalidad, actividad, puesto FROM regla_puestos ORDER BY 1, 2, 3;
 
@@ -79,8 +80,8 @@ SELECT a.area_unidad_id, m.nombre, m.categoria
  WHERE a.unidad_medica_id = 186 ORDER BY m.categoria, m.nombre;                    -- ← cámbialo
 
 -- Personal de una unidad por puesto, con su consultorio, área y turno
-SELECT matricula, puesto, turno, consultorio_id, area_unidad_id
-  FROM v_empleado WHERE unidad_medica_id = 186 ORDER BY puesto, matricula;     -- ← cámbialo
+SELECT empleado_id, puesto, turno, consultorio_id, area_unidad_id
+  FROM v_empleado WHERE unidad_medica_id = 186 ORDER BY puesto, empleado_id;     -- ← cámbialo
 
 -- Medicamentos, estudios y camas libres
 SELECT medicamento_id, nombre, presentacion FROM medicamento WHERE nombre ILIKE '%paracetamol%';
@@ -110,8 +111,8 @@ VALUES ('12345678903', '1M1990OR', 'asegurado', 'PELJ900101HDFRPN07', 'Juan', 'P
         '5512345678', 'juan.perez@example.com');
 -- automático: se abre su expediente
 
-INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_clave, puesto_trabajo, fecha_alta)
-SELECT d.derechohabiente_id, r.registro_patronal_id, '10',                         -- ← registro de una empresa y modalidad
+INSERT INTO afiliacion (derechohabiente_id, registro_patronal_id, modalidad_id, puesto_trabajo, fecha_alta)
+SELECT d.derechohabiente_id, r.registro_patronal_id, 10,                         -- ← registro de una empresa y modalidad
        'Auxiliar administrativo', CURRENT_DATE                                     -- ← puesto general o de su actividad
   FROM derechohabiente d,
        (SELECT min(registro_patronal_id) AS registro_patronal_id FROM registro_patronal
@@ -201,11 +202,11 @@ beneficiario, con el NSS de su titular y su parentesco en el agregado médico. C
 El médico es el del consultorio y turno de la adscripción del paciente.
 
 ```sql
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
 SELECT a.derechohabiente_id, k.area_unidad_id,
-       (SELECT m.matricula FROM empleado m
+       (SELECT m.empleado_id FROM empleado m
          WHERE m.consultorio_id = a.consultorio_id AND m.turno = a.turno AND m.puesto = 'medico'
-         ORDER BY m.matricula DESC LIMIT 1),
+         ORDER BY m.empleado_id DESC LIMIT 1),
        TIMESTAMP '2026-12-15 09:00', 'Tos y fiebre', 'programada'                 -- ← cámbialo
   FROM adscripcion a
   JOIN consultorio k USING (consultorio_id)
@@ -268,8 +269,8 @@ UPDATE cita SET estatus = 'cancelada' WHERE cita_id = 123;                      
 ### Una nota adicional (por ejemplo, de interconsulta)
 
 ```sql
-INSERT INTO nota_medica (cita_id, empleado_matricula, tipo, fecha_hora, sintomas, diagnostico)
-VALUES (123, 'F0000456', 'evolucion', LOCALTIMESTAMP(0), '…', 'J00 Rinofaringitis aguda');   -- ← cita y médico
+INSERT INTO nota_medica (cita_id, empleado_id, tipo, fecha_hora, sintomas, diagnostico)
+VALUES (123, 456, 'evolucion', LOCALTIMESTAMP(0), '…', 'J00 Rinofaringitis aguda');   -- ← cita y médico
 -- expediente_id se toma solo del paciente de la cita
 ```
 
@@ -281,8 +282,8 @@ Es igual a la §4, pero en un área de especialidad de un hospital del estado de
 unidad.
 
 ```sql
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
-SELECT d.derechohabiente_id, 812, 'F0004321', TIMESTAMP '2026-12-20 10:00', 'Dolor de rodilla', 'programada'
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
+SELECT d.derechohabiente_id, 812, 4321, TIMESTAMP '2026-12-20 10:00', 'Dolor de rodilla', 'programada'
   FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';                   -- ← área y médico de §1
 ```
 
@@ -294,18 +295,19 @@ insértalos en la misma transacción.
 ```sql
 BEGIN;
 
-INSERT INTO receta (cita_id, folio, fecha_expedicion)
-SELECT max(c.cita_id), 'R-000123', LOCALTIMESTAMP(0)                               -- folio único
+INSERT INTO receta (cita_id, fecha_expedicion)
+SELECT max(c.cita_id), LOCALTIMESTAMP(0)                                           -- su folio es receta_id
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
 INSERT INTO detalle_receta (receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
-VALUES ((SELECT receta_id FROM receta WHERE folio = 'R-000123'), 1, '500 mg', 'cada 8 horas', 3, 1, 0);                       -- ← medicamento de §1
+VALUES (currval('receta_receta_id_seq'), 1, '500 mg', 'cada 8 horas', 3, 1, 0);                       -- ← medicamento de §1
 
 COMMIT;
 
 -- En farmacia: al surtir piezas, la receta queda surtida (automático)
+-- 900 = folio (receta_id) de la receta
 UPDATE detalle_receta SET cantidad_surtida = cantidad
- WHERE receta_id = (SELECT receta_id FROM receta WHERE folio = 'R-000123');
+ WHERE receta_id = 900;                                                           -- ← cámbialo
 ```
 
 `cantidad_surtida` va de 0 a `cantidad`, y un medicamento no se repite en la misma receta.
@@ -316,13 +318,13 @@ UPDATE detalle_receta SET cantidad_surtida = cantidad
 BEGIN;
 
 -- La orden, en una cita en atención o atendida
-INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo)
-SELECT max(c.cita_id), 'S-000123', CURRENT_DATE, 'J00 Rinofaringitis aguda'
+INSERT INTO solicitud_estudio (cita_id, fecha_orden, diagnostico_presuntivo)
+SELECT max(c.cita_id), CURRENT_DATE, 'J00 Rinofaringitis aguda'
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
 -- Los estudios pedidos (al menos uno; ninguno se repite)
-INSERT INTO detalle_solicitud (solicitud_estudio_folio, estudio_id)
-VALUES ('S-000123', 10);                                                          -- ← estudio de §1
+INSERT INTO detalle_solicitud (solicitud_estudio_id, estudio_id)
+VALUES (currval('solicitud_estudio_solicitud_estudio_id_seq'), 10);               -- ← estudio de §1
 
 COMMIT;
 ```
@@ -338,7 +340,7 @@ INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatu
 SELECT d.derechohabiente_id, 1234, CURRENT_DATE + 3 + TIME '07:30', 'Toma de muestras', 'programada'   -- ← área de laboratorio de §1
   FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';
 UPDATE detalle_solicitud SET cita_id = (SELECT max(cita_id) FROM cita WHERE motivo = 'Toma de muestras')
- WHERE solicitud_estudio_folio = 'S-000123';
+ WHERE solicitud_estudio_id = 500;                                                -- ← folio de la solicitud
 COMMIT;
 -- el día de la cita, al llegar el paciente:
 UPDATE cita SET estatus = 'atendida' WHERE cita_id = (SELECT max(cita_id) FROM cita WHERE motivo = 'Toma de muestras');
@@ -359,26 +361,26 @@ hora real puede ser posterior a la agendada.
 
 ```sql
 -- Realizar. Automático: si la solicitud no estaba admitida, se admite a esa hora
-UPDATE detalle_solicitud SET empleado_realiza_matricula = 'F0000789', fecha_hora_realizacion = LOCALTIMESTAMP(0),   -- ← técnico
+UPDATE detalle_solicitud SET empleado_realiza_id = 789, fecha_hora_realizacion = LOCALTIMESTAMP(0),   -- ← técnico
                              metodo = 'Espectrofotometría'
- WHERE solicitud_estudio_folio = 'S-000123';
+ WHERE solicitud_estudio_id = 500;
 
 -- Resultados de laboratorio: un renglón por cada parámetro del estudio que corresponda al sexo y a la edad del
 -- paciente (aquí solo la hemoglobina; repite con los demás parámetros antes de liberar)
 INSERT INTO resultado (detalle_solicitud_id, parametro_id, valor_numerico)
 SELECT ds.detalle_solicitud_id, p.parametro_id, 14.2                               -- ← valor
   FROM detalle_solicitud ds
-  JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+  JOIN solicitud_estudio s USING (solicitud_estudio_id)
   JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente h USING (derechohabiente_id)
   JOIN detalle_estudio de ON de.estudio_id = ds.estudio_id
   JOIN parametro p ON p.parametro_id = de.parametro_id
- WHERE s.folio = 'S-000123' AND p.nombre = 'Hemoglobina'                           -- ← parámetro
+ WHERE s.solicitud_estudio_id = 500 AND p.nombre = 'Hemoglobina'                           -- ← parámetro
    AND fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden);
 
 -- Liberar y entregar
-UPDATE detalle_solicitud SET empleado_libera_matricula = 'F0000790', fecha_hora_liberacion = LOCALTIMESTAMP(0),   -- ← técnico
+UPDATE detalle_solicitud SET empleado_libera_id = 790, fecha_hora_liberacion = LOCALTIMESTAMP(0),   -- ← técnico
                              fecha_hora_entrega = LOCALTIMESTAMP(0)
- WHERE solicitud_estudio_folio = 'S-000123';
+ WHERE solicitud_estudio_id = 500;
 ```
 
 - **Resultados completos.** Antes de liberar un estudio de laboratorio, registra todos sus parámetros. Para ver
@@ -386,25 +388,25 @@ UPDATE detalle_solicitud SET empleado_libera_matricula = 'F0000790', fecha_hora_
 
   ```sql
   SELECT p.parametro_id, p.nombre, p.unidad_medida
-    FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+    FROM detalle_solicitud ds JOIN solicitud_estudio s USING (solicitud_estudio_id)
     JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente h USING (derechohabiente_id)
     JOIN detalle_estudio de ON de.estudio_id = ds.estudio_id JOIN parametro p ON p.parametro_id = de.parametro_id
-   WHERE s.folio = 'S-000123'
+   WHERE s.solicitud_estudio_id = 500
      AND fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden);
   ```
 
 - **Gabinete.** Un estudio de gabinete (rayos X, ultrasonido…) se libera con `interpretacion`, y si tiene imagen,
   con `archivo`. Uno de laboratorio no los lleva.
 - **Cancelar una solicitud.** Se cancela llenando `fecha_hora_cancelacion`. Solo se permite si aún no se admite y
-  la fecha no es anterior a la orden. La `S-000123` ya se admitió, así que el ejemplo es otra solicitud, que sigue
+  la fecha no es anterior a la orden. La 500 ya se admitió, así que el ejemplo es otra solicitud, que sigue
   necesitando al menos un estudio:
 
   ```sql
-  UPDATE solicitud_estudio SET fecha_hora_cancelacion = LOCALTIMESTAMP(0) WHERE folio = 'S-000124';   -- ← sin admitir
+  UPDATE solicitud_estudio SET fecha_hora_cancelacion = LOCALTIMESTAMP(0) WHERE solicitud_estudio_id = 501;   -- ← sin admitir
   ```
 
 - **Estatus de la solicitud.** No se escribe: se consulta con
-  `SELECT folio, estatus FROM v_solicitud_estudio WHERE folio = 'S-000123';`.
+  `SELECT solicitud_estudio_id, estatus FROM v_solicitud_estudio WHERE solicitud_estudio_id = 500;`.
 
 ## 8. Urgencia
 
@@ -413,8 +415,8 @@ Una urgencia es una cita en un área de urgencias de un hospital. No se programa
 
 ```sql
 -- Llega el paciente. Automático: nota médica de tipo «inicial»
-INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_matricula, fecha_hora, motivo, estatus)
-SELECT d.derechohabiente_id, 700, 'F0005555', date_trunc('minute', LOCALTIMESTAMP) - INTERVAL '2 hours',   -- ← área y médico
+INSERT INTO cita (derechohabiente_id, area_unidad_id, empleado_id, fecha_hora, motivo, estatus)
+SELECT d.derechohabiente_id, 700, 5555, date_trunc('minute', LOCALTIMESTAMP) - INTERVAL '2 hours',   -- ← área y médico
        'Dolor torácico', 'en_atencion'
   FROM derechohabiente d WHERE d.curp = 'PELJ900101HDFRPN07';
 
@@ -459,8 +461,8 @@ INSERT INTO asigna (ingreso_id, cama_id, fecha_hora_inicio)
 SELECT max(i.ingreso_id), 300, max(i.fecha_hora_ingreso)                          -- ← cama de §1
   FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
  WHERE d.curp = 'PELJ900101HDFRPN07';
-INSERT INTO medico_trata (ingreso_id, empleado_matricula, rol, fecha_hora_inicio)
-SELECT max(i.ingreso_id), 'F0005555', 'tratante', max(i.fecha_hora_ingreso)            -- ← médico
+INSERT INTO medico_trata (ingreso_id, empleado_id, rol, fecha_hora_inicio)
+SELECT max(i.ingreso_id), 5555, 'tratante', max(i.fecha_hora_ingreso)            -- ← médico
   FROM ingreso i JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
  WHERE d.curp = 'PELJ900101HDFRPN07';
 
@@ -490,8 +492,8 @@ Solo para un asegurado con empleo vigente al iniciar; un pensionado no recibe in
 atención o atendida.
 
 ```sql
-INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
-SELECT max(c.cita_id), 'INC-000123', 'EG', 'INI', CURRENT_DATE, CURRENT_DATE, 3
+INSERT INTO incapacidad (cita_id, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
+SELECT max(c.cita_id), 'EG', 'INI', CURRENT_DATE, CURRENT_DATE, 3
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 -- fecha_fin se calcula sola
 ```
@@ -564,5 +566,5 @@ de 2026). Si capturas una cita atendida posterior, la fecha de corte avanza. Ent
 | `violates check constraint "ck_cita_egreso_con_destino"` | `fecha_hora_egreso_urgencias` y `destino_urgencias` van juntos |
 | `violates check constraint "ck_solicitud_estudio_cancelacion"` | una solicitud admitida ya no se cancela |
 | `El agregado médico … no corresponde` | revisar sexo (`M`/`F`) y año de nacimiento en el agregado |
-| `violates unique constraint` | folio, NSS con agregado o número ya usados; o un segundo registro del mismo tipo para la misma CURP (`uq_derechohabiente_curp_tipo_registro`) |
+| `violates unique constraint` | NSS con agregado o número ya usados; o un segundo registro del mismo tipo para la misma CURP (`uq_derechohabiente_curp_tipo_registro`) |
 | `La CURP … ya está registrada con otros datos personales` | el segundo registro de una persona debe traer su mismo nombre, sexo, nacimiento y tipo de sangre |

@@ -177,7 +177,7 @@ class Poblacion:
         permite = {}
         ruta = os.path.join(ARGS.catalogos, 'afiliacion', 'modalidad.csv')
         if os.path.exists(ruta):
-            permite = {r['clave']: r['permite_beneficiarios'].lower() == 'true' for r in leer(ruta)}
+            permite = {r.get('modalidad_id', r.get('clave')): r['permite_beneficiarios'].lower() == 'true' for r in leer(ruta)}
         self.permite = permite
         # afiliaciones vigentes al corte
         self.afil = [r for r in filas('afiliacion') if r['fecha_alta'] <= CORTE and (not r['fecha_baja'] or r['fecha_baja'] > CORTE)
@@ -208,7 +208,7 @@ def poblacion_resumen(P):
     edades = collections.Counter(min(P.edad_persona(c) // 10 * 10, 90) for c in P.con_derecho)
     reparto('pirámide por decenio (vivas con derecho vigente)', collections.Counter(
         {f'{k}–{k + 9}' if k < 90 else '90+': v for k, v in sorted(edades.items())}), 10)
-    reparto('modalidad (afiliaciones vigentes)', collections.Counter(r['modalidad_clave'] for r in P.afil), 16)
+    reparto('modalidad (afiliaciones vigentes)', collections.Counter(r.get('modalidad_id', r.get('modalidad_clave')) for r in P.afil), 16)
 
 
 def hogares(P):
@@ -219,7 +219,7 @@ def hogares(P):
     titulares = {}
     for r in P.afil:
         i = r['derechohabiente_id']
-        if P.dh[i]['curp'] not in P.vivas or (P.permite and not P.permite.get(r['modalidad_clave'], True)):
+        if P.dh[i]['curp'] not in P.vivas or (P.permite and not P.permite.get(r.get('modalidad_id', r.get('modalidad_clave')), True)):
             continue
         titulares[i] = r
     celdas, filas_h = collections.Counter(), []
@@ -370,7 +370,7 @@ def umf_resumen(P):
 def medir_cuotas(P, H, umf):
     titulares, celdas, filas_h, fam = H
     nt = len(titulares)
-    mod = collections.Counter(r['modalidad_clave'] for r in P.afil if P.dh[r['derechohabiente_id']]['curp'] in P.vivas)
+    mod = collections.Counter(r.get('modalidad_id', r.get('modalidad_clave')) for r in P.afil if P.dh[r['derechohabiente_id']]['curp'] in P.vivas)
     t_mod, t_sinpe = sum(mod.values()), sum(v for k, v in mod.items() if k != 'PE')
     por_pareja = collections.Counter(b['parentesco'] for b in P.ben if b['parentesco'] in PAREJA)
     sexo_igual = sum(1 for b in P.ben if b['parentesco'] in PAREJA and P.dh[b['titular_id']]['sexo'] == P.dh[b['familiar_id']]['sexo'])
@@ -381,7 +381,7 @@ def medir_cuotas(P, H, umf):
         if domicilio(P.dh[b['titular_id']]) != domicilio(P.dh[b['familiar_id']]):
             propio[k] += 1
     hest = {P.dh[b['familiar_id']]['curp'] for b in P.ben if b['parentesco'] == 'HEST'}
-    e32 = [r for r in P.afil if r['modalidad_clave'] == '32' and P.dh[r['derechohabiente_id']]['curp'] in P.vivas]
+    e32 = [r for r in P.afil if r.get('modalidad_id', r.get('modalidad_clave')) == '32' and P.dh[r['derechohabiente_id']]['curp'] in P.vivas]
     e32_fam = sum(1 for r in e32 if P.dh[r['derechohabiente_id']]['curp'] in hest)
     vcd = P.con_derecho
     edades = [P.edad_persona(c) for c in vcd]

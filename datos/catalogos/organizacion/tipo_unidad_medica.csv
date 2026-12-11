@@ -1,34 +1,34 @@
-clave,nombre,nivel_atencion
-BS,Banco de Sangre,1
-CCSM,Centro Comunitario de Salud Mental,1
-CEXT,Unidad de Consulta Externa de Especialidades,2
-HCARD,Hospital de Cardiología (UMAE),3
-HESP,Hospital de Especialidades (UMAE),3
-HGO,Hospital de Gineco-Obstetricia (Segundo Nivel),2
-HGOMF,Hospital de Gineco-Obstetricia con Medicina Familiar,2
-HGO_UMAE,Hospital de Gineco-Obstetricia de Alta Especialidad (UMAE),3
-HGP,Hospital de Gineco-Pediatría (Segundo Nivel),2
-HGPMF,Hospital de Gineco-Pediatría con Medicina Familiar,2
-HGP_UMAE,Hospital de Gineco-Pediatría de Alta Especialidad (UMAE),3
-HGR,Hospital General Regional,2
-HGRMF,Hospital General Regional con Medicina Familiar,2
-HGS,Hospital General de Subzona,2
-HGSMF,Hospital General de Subzona con Medicina Familiar,2
-HGZ,Hospital General de Zona,2
-HGZMF,Hospital General de Zona con Medicina Familiar,2
-HG_UMAE,Hospital General de Alta Especialidad (UMAE),3
-HINF,Hospital de Infectología (Tercer Nivel),3
-HONCO,Hospital de Oncología (UMAE),3
-HORTO,Hospital de Ortopedia (Tercer Nivel),3
-HPED,Hospital de Pediatría (UMAE),3
-HPSIQ,Hospital de Psiquiatría (Tercer Nivel),3
-HPSIQMF,Hospital de Psiquiatría con Medicina Familiar,2
-HTO,Hospital de Traumatología y Ortopedia (UMAE),3
-LRCE,Laboratorio Regional de Citología Exfoliativa,1
-UCMA,Unidad de Control Metabólico Ambulatorio,1
-UDDX,Unidad de Detección y Diagnóstico de Cáncer de Mama,1
-UMAA,Unidad Médica de Atención Ambulatoria,2
-UMF,Unidad de Medicina Familiar,1
-UMF/UMAA,Unidad de Medicina Familiar con Unidad Médica de Atención Ambulatoria,1
-UMFH,Unidad de Medicina Familiar con Hospitalización,1
-UMFR,Unidad de Medicina Física y Rehabilitación,1
+tipo_unidad_medica_id,nombre,nivel_atencion
+1,Banco de Sangre,1
+2,Centro Comunitario de Salud Mental,1
+3,Unidad de Consulta Externa de Especialidades,2
+4,Hospital de Cardiología (UMAE),3
+5,Hospital de Especialidades (UMAE),3
+6,Hospital de Gineco-Obstetricia (Segundo Nivel),2
+7,Hospital de Gineco-Obstetricia con Medicina Familiar,2
+8,Hospital de Gineco-Obstetricia de Alta Especialidad (UMAE),3
+9,Hospital de Gineco-Pediatría (Segundo Nivel),2
+10,Hospital de Gineco-Pediatría con Medicina Familiar,2
+11,Hospital de Gineco-Pediatría de Alta Especialidad (UMAE),3
+12,Hospital General Regional,2
+13,Hospital General Regional con Medicina Familiar,2
+14,Hospital General de Subzona,2
+15,Hospital General de Subzona con Medicina Familiar,2
+16,Hospital General de Zona,2
+17,Hospital General de Zona con Medicina Familiar,2
+18,Hospital General de Alta Especialidad (UMAE),3
+19,Hospital de Infectología (Tercer Nivel),3
+20,Hospital de Oncología (UMAE),3
+21,Hospital de Ortopedia (Tercer Nivel),3
+22,Hospital de Pediatría (UMAE),3
+23,Hospital de Psiquiatría (Tercer Nivel),3
+24,Hospital de Psiquiatría con Medicina Familiar,2
+25,Hospital de Traumatología y Ortopedia (UMAE),3
+26,Laboratorio Regional de Citología Exfoliativa,1
+27,Unidad de Control Metabólico Ambulatorio,1
+28,Unidad de Detección y Diagnóstico de Cáncer de Mama,1
+29,Unidad Médica de Atención Ambulatoria,2
+30,Unidad de Medicina Familiar,1
+31,Unidad de Medicina Familiar con Unidad Médica de Atención Ambulatoria,1
+32,Unidad de Medicina Familiar con Hospitalización,1
+33,Unidad de Medicina Física y Rehabilitación,1

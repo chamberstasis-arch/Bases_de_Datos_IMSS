@@ -1,4 +1,4 @@
-afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_trabajo,fecha_alta,fecha_fin_vigencia,fecha_baja
+afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_id,puesto_trabajo,fecha_alta,fecha_fin_vigencia,fecha_baja
 1,1,217,10,Supervisor de obra,2026-07-14,,
 2,2,217,10,Soporte técnico,2019-09-20,,2021-08-13
 3,2,663,10,Velador,2022-12-08,,
@@ -10,7 +10,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 9,8,216,10,Auxiliar contable,2022-02-26,,
 10,11,217,10,Operador de grúa,1966-05-23,,1992-09-08
 11,11,145,10,Ejecutivo de ventas,1993-05-10,,2004-05-23
-12,11,669,PE,Pensionado,2004-05-23,,
+12,11,669,45,Pensionado,2004-05-23,,
 13,16,145,10,Ejecutivo de ventas,2018-09-12,,2019-12-16
 14,16,145,10,Auxiliar administrativo,2019-12-16,,2024-05-10
 15,16,216,10,Albañil,2025-12-04,,
@@ -43,7 +43,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 42,53,217,10,Jefe de turno,1983-03-06,,1996-11-28
 43,53,217,10,Archivista,1997-06-01,,2003-01-31
 44,53,217,10,Albañil,2003-01-31,,2009-02-23
-45,53,669,PE,Pensionado,2009-08-21,,
+45,53,669,45,Pensionado,2009-08-21,,
 46,55,137,10,Ingeniero de procesos,2013-11-16,,2021-07-03
 47,55,217,10,Arquitecto,2021-07-03,,2023-06-08
 48,55,663,10,Psicólogo,2023-06-08,,
@@ -129,7 +129,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 128,151,127,10,Intendente,1998-10-31,,2001-11-21
 129,151,235,10,Asistente de dirección,2003-06-14,,2009-09-07
 130,151,529,10,Capturista de datos,2009-09-07,,2025-10-27
-131,151,670,PE,Pensionado,2025-10-27,,
+131,151,670,45,Pensionado,2025-10-27,,
 132,156,704,13,Trabajador de campo,2007-10-09,,
 133,172,490,10,Pintor,2016-06-14,,2017-12-22
 134,172,491,10,Albañil,2019-10-03,,2022-08-22
@@ -142,7 +142,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 141,174,557,10,Contador,2000-01-03,,2004-04-22
 142,174,315,10,Ayudante general,2005-11-29,,2021-11-26
 143,174,557,10,Almacenista,2023-04-10,,2026-07-15
-144,174,671,PE,Pensionado,2026-11-02,,
+144,174,671,45,Pensionado,2026-11-02,,
 145,176,50,32,Estudiante,2023-03-27,2027-07-31,
 146,179,755,38,Gerente de recursos humanos,2012-10-14,,
 147,182,491,10,Operador de grúa,2023-09-17,,
@@ -156,7 +156,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 155,185,490,10,Plomero,2009-09-08,,2016-03-06
 156,185,628,10,Arquitecto,2016-03-06,,2021-06-13
 157,185,424,10,Promotor,2021-07-14,,2021-07-27
-158,185,671,PE,Pensionado,2021-07-27,,
+158,185,671,45,Pensionado,2021-07-27,,
 159,188,755,38,Ayudante general,2003-04-25,,
 160,195,491,10,Operador de grúa,2001-09-06,,2014-11-27
 161,195,424,10,Vendedor,2014-11-27,,2020-06-19
@@ -166,7 +166,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 165,199,315,10,Inspector de calidad,1978-10-11,,1981-03-06
 166,199,490,10,Operador de grúa,1981-09-20,,1987-02-23
 167,199,557,10,Operador de maquinaria,1987-02-23,,2016-04-30
-168,199,671,PE,Pensionado,2016-04-30,,
+168,199,671,45,Pensionado,2016-04-30,,
 169,201,557,10,Fresador,2008-04-05,,2008-10-17
 170,201,424,10,Encargado de almacén,2008-10-17,,2025-05-20
 171,201,628,10,Despachador,2026-03-03,,
@@ -199,7 +199,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 198,236,424,10,Capturista de datos,2001-12-14,,2008-04-08
 199,236,490,10,Auxiliar contable,2008-04-08,,2010-05-15
 200,236,491,10,Pintor,2010-05-15,,2010-10-24
-201,236,671,PE,Pensionado,2010-10-24,,
+201,236,671,45,Pensionado,2010-10-24,,
 202,245,201,10,Albañil,2022-07-10,,2023-09-12
 203,245,309,10,Ingeniero de calidad,2023-09-12,,2026-09-01
 204,245,363,10,Ayudante general,2026-09-01,,
@@ -244,7 +244,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 243,282,600,10,Mecánico automotriz,1994-04-10,,1996-02-24
 244,282,362,10,Jefe de producción,1997-01-13,,2005-08-18
 245,282,363,10,Empacador,2006-05-23,,2008-09-15
-246,282,672,PE,Pensionado,2008-09-15,,2021-03-05
+246,282,672,45,Pensionado,2008-09-15,,2021-03-05
 247,286,657,10,Velador,2000-07-04,,2014-05-03
 248,286,534,10,Gestor de cobranza,2014-05-03,,2016-02-16
 249,286,658,10,Velador,2017-03-21,,2018-06-21
@@ -279,7 +279,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 278,309,319,10,Operador de producción,1988-02-04,,1998-04-02
 279,309,535,10,Gerente de recursos humanos,1998-11-10,,2018-02-02
 280,309,319,10,Operador de maquinaria,2018-02-02,,2018-04-23
-281,309,673,PE,Pensionado,2018-04-23,,
+281,309,673,45,Pensionado,2018-04-23,,
 282,313,657,10,Técnico en refrigeración,2014-09-08,,2019-11-01
 283,313,610,10,Empacador,2019-11-01,,2026-07-02
 284,317,534,10,Velador,2019-05-20,,
@@ -293,7 +293,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 292,323,658,10,Jardinero,1991-10-21,,1995-01-03
 293,323,534,10,Agente de call center,1995-07-30,,1997-05-26
 294,323,535,10,Capturista de datos,1997-05-26,,2001-12-28
-295,323,673,PE,Pensionado,2001-12-28,,
+295,323,673,45,Pensionado,2001-12-28,,
 296,326,748,43,Ejidatario,2008-11-22,,
 297,328,54,32,Estudiante,2026-07-23,2027-07-31,
 298,331,800,32,Estudiante,2026-03-27,2027-07-31,
@@ -350,7 +350,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 349,388,534,10,Jardinero,1998-02-21,,2002-06-04
 350,388,610,10,Jefe de turno,2003-12-20,,2009-05-12
 351,388,535,10,Reclutador,2009-05-12,,2011-07-28
-352,388,673,PE,Pensionado,2011-07-28,,
+352,388,673,45,Pensionado,2011-07-28,,
 353,390,610,10,Jefe de producción,2026-04-08,,
 354,391,610,10,Jefe de producción,2026-03-12,,
 355,396,748,43,Pequeño propietario agrícola,2014-01-31,,
@@ -383,7 +383,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 382,418,610,10,Carnicero,1996-12-18,,2002-11-26
 383,418,319,10,Contador,2002-11-26,,2018-10-15
 384,418,534,10,Mensajero,2019-08-04,,2023-10-26
-385,418,673,PE,Pensionado,2023-10-26,,
+385,418,673,45,Pensionado,2023-10-26,,
 386,422,385,10,Operador de maquinaria,1983-06-13,,1987-08-09
 387,422,610,10,Soporte técnico,1987-08-09,,1991-03-01
 388,422,658,10,Técnico en refrigeración,1992-08-20,,1997-05-09
@@ -427,7 +427,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 426,468,302,10,Intendente,2015-11-20,,2019-11-03
 427,468,272,10,Gestor de cobranza,2020-05-12,,2024-06-08
 428,468,334,10,Jefe de turno,2025-09-04,,2026-03-16
-429,468,674,PE,Pensionado,2026-11-02,,
+429,468,674,45,Pensionado,2026-11-02,,
 430,470,611,10,Diseñador gráfico,1998-12-07,,2000-07-13
 431,470,294,10,Camarista,2002-06-28,,2011-10-04
 432,470,351,10,Auxiliar administrativo,2011-10-04,,2021-04-08
@@ -439,11 +439,11 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 438,475,302,10,Montacarguista,2004-09-26,,2006-06-16
 439,475,611,10,Capturista de datos,2006-06-16,,2026-01-07
 440,475,536,10,Enfermero,2026-01-07,,2026-07-22
-441,475,674,PE,Pensionado,2026-11-02,,
+441,475,674,45,Pensionado,2026-11-02,,
 442,482,477,10,Psicólogo,1983-08-12,,1997-10-21
 443,482,278,10,Arquitecto,1997-10-21,,2010-09-01
 444,482,573,10,Estibador,2012-02-26,,2025-08-12
-445,482,674,PE,Pensionado,2025-08-12,,
+445,482,674,45,Pensionado,2025-08-12,,
 446,485,459,10,Promotor,2023-07-26,,
 447,487,706,13,Supervisor de cultivo,2012-04-19,,
 448,490,706,13,Jornalero agrícola,2015-02-18,,
@@ -463,7 +463,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 462,503,312,10,Nutriólogo,1969-06-22,,1974-11-04
 463,503,333,10,Albañil,1975-10-16,,1995-05-07
 464,503,573,10,Montacarguista,1997-03-13,,2002-02-18
-465,503,674,PE,Pensionado,2002-02-18,,
+465,503,674,45,Pensionado,2002-02-18,,
 466,508,459,10,Ejecutivo de ventas,2020-09-10,,
 467,511,706,13,Supervisor de cultivo,2014-04-14,,
 468,513,58,32,Estudiante,2021-06-16,2027-07-31,
@@ -476,7 +476,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 475,516,348,10,Contador,2006-04-27,,2012-10-09
 476,516,601,10,Promotor,2014-04-13,,2017-06-05
 477,516,477,10,Auxiliar contable,2017-06-05,,2023-03-05
-478,516,674,PE,Pensionado,2023-03-05,,
+478,516,674,45,Pensionado,2023-03-05,,
 479,518,706,13,Operador de maquinaria agrícola,2022-11-17,,
 480,520,706,13,Operador de maquinaria agrícola,2008-05-07,,
 481,521,58,32,Estudiante,2026-10-23,2027-07-31,
@@ -492,7 +492,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 491,537,339,10,Jefe de producción,2003-02-07,,2011-06-16
 492,537,313,10,Enfermero,2012-10-23,,2013-09-19
 493,537,666,10,Ayudante general,2013-09-19,,2026-05-20
-494,537,674,PE,Pensionado,2026-11-02,,
+494,537,674,45,Pensionado,2026-11-02,,
 495,542,348,10,Auxiliar administrativo,2011-03-26,,
 496,544,294,10,Archivista,1990-03-23,,1997-01-11
 497,544,334,10,Plomero,1997-11-11,,2005-12-06
@@ -523,7 +523,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 522,563,214,10,Recamarista,2008-11-23,,2023-10-11
 523,563,499,10,Jefe de producción,2023-10-11,,2026-04-25
 524,563,302,10,Jefe de producción,2026-04-25,,2026-09-26
-525,563,674,PE,Pensionado,2026-11-02,,
+525,563,674,45,Pensionado,2026-11-02,,
 526,566,56,32,Estudiante,2021-11-19,2027-07-31,
 527,567,58,32,Estudiante,2024-02-23,2027-07-31,
 528,570,706,13,Operador de maquinaria agrícola,2020-01-17,,
@@ -585,7 +585,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 584,657,328,10,Repartidor,1981-04-01,,2003-05-22
 585,657,634,10,Repartidor,2003-08-12,,2005-05-07
 586,657,328,10,Capacitador,2005-05-07,,2011-06-07
-587,657,678,PE,Pensionado,2011-06-07,,
+587,657,678,45,Pensionado,2011-06-07,,
 588,663,353,10,Gerente de tienda,1970-05-14,,1972-11-18
 589,663,368,10,Cajero,1972-11-18,,1981-11-21
 590,663,368,10,Despachador,1981-11-21,,1991-11-27
@@ -594,7 +594,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 593,663,185,10,Operador de producción,2006-05-19,,2011-08-29
 594,663,135,10,Operador de planta,2011-08-29,,2012-03-05
 595,663,149,10,Operador de producción,2013-07-30,,2015-05-14
-596,663,677,PE,Pensionado,2015-05-14,,
+596,663,677,45,Pensionado,2015-05-14,,
 597,666,643,10,Estibador,2026-01-02,,
 598,668,707,13,Operador de maquinaria agrícola,2023-07-25,,
 599,669,321,10,Auxiliar administrativo,2023-04-15,,2026-01-26
@@ -612,7 +612,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 611,678,211,10,Almacenista,2003-03-17,,2005-03-29
 612,678,412,10,Jefe de producción,2005-03-29,,2020-07-06
 613,678,562,10,Cajero,2020-07-06,,2025-06-03
-614,678,677,PE,Pensionado,2025-06-03,,
+614,678,677,45,Pensionado,2025-06-03,,
 615,680,435,10,Fresador,2013-08-10,,
 616,681,761,38,Docente,2016-06-01,,
 617,682,788,32,Estudiante,2025-03-04,2027-07-31,
@@ -620,7 +620,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 619,684,146,10,Capacitador,1991-12-07,,2003-05-27
 620,684,605,10,Auxiliar administrativo,2004-10-11,,2006-06-20
 621,684,548,10,Gerente de recursos humanos,2006-06-20,,2022-03-27
-622,684,677,PE,Pensionado,2022-03-27,,
+622,684,677,45,Pensionado,2022-03-27,,
 623,688,439,10,Instalador de redes,2013-11-05,,2026-01-21
 624,688,643,10,Chofer,2026-01-21,,
 625,690,661,10,Soporte técnico,2020-06-07,,
@@ -644,7 +644,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 643,710,634,10,Estibador,2006-06-24,,2008-04-18
 644,710,123,10,Agente de call center,2008-04-18,,2019-03-29
 645,710,328,10,Despachador,2019-03-29,,2021-02-12
-646,710,678,PE,Pensionado,2021-02-12,,
+646,710,678,45,Pensionado,2021-02-12,,
 647,716,429,10,Cajero,1998-09-16,,2006-08-16
 648,716,321,10,Técnico en refrigeración,2006-08-16,,2015-03-08
 649,716,546,10,Inspector de calidad,2015-03-08,,2021-11-13
@@ -661,7 +661,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 660,728,177,10,Cajero,2005-09-19,,2009-02-17
 661,728,508,10,Supervisor de obra,2009-02-17,,2012-03-06
 662,728,344,10,Estibador,2012-07-14,,2022-03-09
-663,728,677,PE,Pensionado,2022-03-09,,
+663,728,677,45,Pensionado,2022-03-09,,
 664,733,305,10,Velador,2006-05-24,,2019-10-28
 665,733,634,10,Empacador,2019-10-28,,
 666,737,787,32,Estudiante,2026-06-01,2027-07-31,
@@ -696,7 +696,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 695,776,13,32,Estudiante,2023-05-01,2027-07-31,
 696,777,321,10,Técnico en refrigeración,1978-09-17,,2002-01-27
 697,777,515,10,Operador de maquinaria,2002-01-27,,2016-09-17
-698,777,677,PE,Pensionado,2016-09-17,,
+698,777,677,45,Pensionado,2016-09-17,,
 699,782,707,13,Supervisor de cultivo,2013-06-20,,
 700,784,790,32,Estudiante,2026-10-27,2027-07-31,
 701,785,8,32,Estudiante,2024-09-04,2027-07-31,2026-11-05
@@ -709,7 +709,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 708,795,158,10,Ingeniero de procesos,1989-02-21,,1998-03-10
 709,795,577,10,Soporte técnico,1998-03-10,,2001-08-18
 710,795,167,10,Dependiente de farmacia,2001-08-18,,2018-02-04
-711,795,678,PE,Pensionado,2019-03-12,,
+711,795,678,45,Pensionado,2019-03-12,,
 712,799,167,10,Gerente de tienda,1980-01-24,,1995-02-26
 713,799,328,10,Mecánico automotriz,1996-01-08,,2002-10-26
 714,799,382,10,Soporte técnico,2002-10-26,,2005-03-28
@@ -732,12 +732,12 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 731,808,605,10,Archivista,2004-03-13,,2011-02-13
 732,808,246,10,Operador de producción,2011-02-13,,2014-10-14
 733,808,643,10,Contador,2015-03-06,,2022-12-21
-734,808,678,PE,Pensionado,2022-12-21,,
+734,808,678,45,Pensionado,2022-12-21,,
 735,813,707,13,Operador de maquinaria agrícola,2022-01-07,,
 736,817,382,10,Velador,1983-04-03,,2011-11-15
 737,817,368,10,Vendedor,2011-11-15,,2018-05-28
 738,817,209,10,Programador,2020-01-18,,2026-03-21
-739,817,677,PE,Pensionado,2026-04-03,,
+739,817,677,45,Pensionado,2026-04-03,,
 740,819,707,13,Supervisor de cultivo,2003-12-24,,
 741,820,9,32,Estudiante,2025-10-09,2027-07-31,
 742,823,438,10,Jardinero,1978-11-27,,1985-04-16
@@ -746,7 +746,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 745,823,177,10,Contador,2001-11-15,,2006-01-22
 746,823,192,10,Abogado,2007-08-20,,2014-06-08
 747,823,353,10,Ayudante general,2015-08-29,,2016-11-27
-748,823,678,PE,Pensionado,2016-11-27,,
+748,823,678,45,Pensionado,2016-11-27,,
 749,825,121,10,Pintor,2001-08-02,,2005-10-12
 750,825,185,10,Jefe de producción,2007-03-08,,2007-09-27
 751,825,369,10,Reclutador,2007-09-27,,2010-08-02
@@ -762,7 +762,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 761,834,546,10,Operador de montacargas,1983-09-06,,1987-10-19
 762,834,368,10,Abogado,1989-01-11,,2026-07-08
 763,834,605,10,Intendente,2026-07-08,,2026-10-27
-764,834,677,PE,Pensionado,2026-11-02,,
+764,834,677,45,Pensionado,2026-11-02,,
 765,838,707,13,Jornalero agrícola,2007-06-26,,
 766,840,14,32,Estudiante,2022-03-05,2027-07-31,
 767,842,677,33,,2009-05-23,,
@@ -779,7 +779,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 778,884,124,10,Empacador,1995-03-16,,2000-12-22
 779,884,501,10,Pescador,2002-04-10,,2003-10-24
 780,884,245,10,Secretaria,2004-07-01,,2005-12-30
-781,884,675,PE,Pensionado,2005-12-30,,
+781,884,675,45,Pensionado,2005-12-30,,
 782,888,391,10,Agrónomo,1992-02-07,,1992-12-12
 783,888,563,10,Auxiliar administrativo,1993-10-12,,2004-08-26
 784,888,589,10,Empacador,2004-12-09,,2012-01-06
@@ -793,13 +793,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 792,892,336,10,Guardia de seguridad,1992-11-01,,1999-03-19
 793,892,122,10,Montacarguista,1999-04-26,,2005-03-29
 794,892,659,10,Gestor de cobranza,2006-10-21,,2008-08-26
-795,892,675,PE,Pensionado,2008-08-26,,
+795,892,675,45,Pensionado,2008-08-26,,
 796,898,418,10,Gestor de cobranza,1967-12-09,,1968-10-12
 797,898,593,10,Electricista,1968-10-12,,1973-09-12
 798,898,418,10,Arquitecto,1973-09-12,,1997-01-15
 799,898,418,10,Topógrafo,1997-07-25,,2007-02-03
 800,898,395,10,Velador,2007-04-12,,2015-12-09
-801,898,675,PE,Pensionado,2015-12-09,,
+801,898,675,45,Pensionado,2015-12-09,,
 802,903,395,10,Estibador,2019-06-03,,
 803,903,593,10,Camarista,2026-02-24,,
 804,907,593,10,Barista,2015-09-24,,2021-06-20
@@ -835,7 +835,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 834,952,336,10,Guardia de seguridad,1999-02-06,,2005-02-14
 835,952,563,10,Jefe de producción,2005-02-14,,2017-07-20
 836,952,255,10,Ingeniero de calidad,2018-09-23,,2020-02-09
-837,952,675,PE,Pensionado,2020-02-09,,
+837,952,675,45,Pensionado,2020-02-09,,
 838,955,709,13,Trabajador de campo,2022-06-26,,
 839,958,759,38,Especialista técnico,2024-11-16,,
 840,961,186,10,Despachador,2019-09-30,,
@@ -845,7 +845,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 844,966,213,10,Químico de laboratorio,2001-08-09,,2003-05-09
 845,966,124,10,Supervisor,2003-10-16,,2009-06-04
 846,966,391,10,Empacador,2011-03-01,,2015-01-23
-847,966,675,PE,Pensionado,2015-01-23,,
+847,966,675,45,Pensionado,2015-01-23,,
 848,968,467,10,Contador,2025-01-06,,
 849,970,376,10,Asistente de dirección,1993-06-29,,1995-05-02
 850,970,122,10,Diseñador gráfico,1995-09-27,,2010-01-20
@@ -881,7 +881,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 880,1013,186,10,Gerente de tienda,1998-02-19,,2009-08-06
 881,1013,376,10,Asesor inmobiliario,2009-08-06,,2010-08-08
 882,1013,301,10,Chofer,2010-08-08,,2014-08-31
-883,1013,675,PE,Pensionado,2014-08-31,,
+883,1013,675,45,Pensionado,2014-08-31,,
 884,1015,709,13,Jornalero agrícola,2018-11-10,,
 885,1018,709,13,Trabajador de campo,2014-07-02,,
 886,1022,275,10,Recepcionista,2014-01-11,,2018-02-26
@@ -892,7 +892,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 891,1024,664,10,Operador de maquinaria,1986-12-04,,2008-08-02
 892,1024,662,10,Supervisor,2010-07-11,,2015-03-31
 893,1024,659,10,Comprador,2015-06-26,,2017-08-25
-894,1024,675,PE,Pensionado,2017-08-25,,
+894,1024,675,45,Pensionado,2017-08-25,,
 895,1028,186,10,Ayudante general,1993-11-15,,1996-10-10
 896,1028,589,10,Capturista de datos,1997-10-18,,2005-07-25
 897,1028,245,10,Agente de call center,2007-04-05,,2008-10-11
@@ -925,7 +925,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 924,1061,256,10,Asistente de dirección,1978-02-12,,1981-08-02
 925,1061,325,10,Técnico en refrigeración,1981-08-02,,2000-07-25
 926,1061,417,10,Asesor financiero,2000-07-25,,2021-02-12
-927,1061,676,PE,Pensionado,2021-02-12,,
+927,1061,676,45,Pensionado,2021-02-12,,
 928,1066,417,10,Instalador de redes,1987-06-13,,1997-05-18
 929,1066,354,10,Guardia de seguridad,1997-05-18,,2005-02-26
 930,1066,638,10,Ingeniero de procesos,2005-02-26,,2008-02-05
@@ -933,7 +933,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 932,1066,345,10,Velador,2014-01-20,,2021-03-10
 933,1066,638,10,Operador de producción,2021-03-10,,2024-12-11
 934,1066,639,10,Operador de maquinaria,2024-12-11,,2026-03-16
-935,1066,676,PE,Pensionado,2026-11-02,,
+935,1066,676,45,Pensionado,2026-11-02,,
 936,1067,639,10,Mensajero,1985-11-26,,2014-03-25
 937,1067,345,10,Costurera,2014-03-25,,2026-04-18
 938,1067,416,10,Asesor financiero,2026-04-18,,
@@ -973,18 +973,18 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 972,1092,168,10,Capturista de datos,2007-08-29,,2014-04-24
 973,1092,168,10,Inspector de calidad,2014-04-24,,2020-10-02
 974,1092,325,10,Instalador de redes,2020-10-02,,2021-02-10
-975,1092,676,PE,Pensionado,2021-02-10,,
+975,1092,676,45,Pensionado,2021-02-10,,
 976,1096,638,10,Jefe de producción,1968-02-08,,1991-06-07
 977,1096,417,10,Diseñador gráfico,1991-06-07,,2002-07-16
 978,1096,256,10,Soporte técnico,2003-06-29,,2016-02-08
-979,1096,676,PE,Pensionado,2016-02-08,,
+979,1096,676,45,Pensionado,2016-02-08,,
 980,1099,639,10,Electricista,1958-12-11,,1959-08-11
 981,1099,256,10,Panadero,1960-05-28,,1963-10-20
 982,1099,448,10,Camarista,1963-10-20,,1968-02-21
 983,1099,354,10,Encargado de almacén,1968-09-18,,1980-08-08
 984,1099,345,10,Capturista de datos,1980-08-08,,1995-07-19
 985,1099,416,10,Asesor financiero,1997-05-06,,1999-12-11
-986,1099,676,PE,Pensionado,1999-12-11,,
+986,1099,676,45,Pensionado,1999-12-11,,
 987,1104,638,10,Jefe de producción,2020-10-20,,
 988,1111,629,10,Supervisor,2012-02-27,,2013-07-21
 989,1111,629,10,Agente de call center,2013-07-21,,
@@ -994,7 +994,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 993,1119,128,10,Contador,1998-02-10,,2000-02-11
 994,1119,492,10,Operador de montacargas,2000-02-11,,2024-07-19
 995,1119,630,10,Técnico en refrigeración,2026-04-03,,2026-05-20
-996,1119,679,PE,Pensionado,2026-11-02,,
+996,1119,679,45,Pensionado,2026-11-02,,
 997,1123,567,10,Almacenista,2008-05-20,,2012-09-14
 998,1123,426,10,Despachador,2012-09-14,,2016-06-17
 999,1123,629,10,Técnico en refrigeración,2016-06-17,,2023-01-26
@@ -1015,7 +1015,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1014,1138,630,10,Técnico en refrigeración,2000-09-03,,2004-11-15
 1015,1138,492,10,Operador de montacargas,2004-11-15,,2011-03-21
 1016,1138,426,10,Repartidor,2012-01-06,,2018-06-02
-1017,1138,679,PE,Pensionado,2018-06-02,,
+1017,1138,679,45,Pensionado,2018-06-02,,
 1018,1141,567,10,Topógrafo,1991-08-08,,2006-11-11
 1019,1141,630,10,Gestor de cobranza,2006-11-11,,2017-05-04
 1020,1141,492,10,Operador de maquinaria,2017-05-04,,2022-09-20
@@ -1026,7 +1026,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1025,1144,630,10,Asistente de dirección,1994-06-18,,2002-06-15
 1026,1144,199,10,Operador de producción,2004-02-15,,2022-09-22
 1027,1144,128,10,Gestor de cobranza,2022-09-22,,2026-05-04
-1028,1144,679,PE,Pensionado,2026-11-02,,
+1028,1144,679,45,Pensionado,2026-11-02,,
 1029,1147,630,10,Agente de call center,2023-04-30,,
 1030,1150,426,10,Cajero,2014-03-29,,2015-05-06
 1031,1150,567,10,Laboratorista industrial,2015-05-06,,2016-06-22
@@ -1085,7 +1085,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1084,1213,630,10,Jardinero,1990-02-11,,2002-10-12
 1085,1213,566,10,Laboratorista industrial,2003-03-17,,2012-07-21
 1086,1213,199,10,Recepcionista,2012-07-21,,2026-06-20
-1087,1213,679,PE,Pensionado,2026-11-02,,
+1087,1213,679,45,Pensionado,2026-11-02,,
 1088,1216,567,10,Topógrafo,2011-05-18,,2018-07-13
 1089,1216,629,10,Jardinero,2018-07-13,,
 1090,1218,67,32,Estudiante,2026-01-29,2027-07-31,
@@ -1095,7 +1095,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1094,1220,128,10,Empacador,2000-09-21,,2003-01-17
 1095,1220,128,10,Supervisor,2003-01-17,,2023-05-06
 1096,1220,426,10,Mensajero,2023-05-06,,2023-08-27
-1097,1220,679,PE,Pensionado,2023-08-27,,
+1097,1220,679,45,Pensionado,2023-08-27,,
 1098,1224,630,10,Técnico en refrigeración,2005-04-28,,2007-07-17
 1099,1224,567,10,Ingeniero de procesos,2007-07-17,,
 1100,1228,68,32,Estudiante,2025-08-18,2027-07-31,
@@ -1114,7 +1114,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1113,1251,181,10,Soldador,2006-02-10,,2011-12-25
 1114,1251,596,10,Promotor,2011-12-25,,2015-01-23
 1115,1251,150,10,Psicólogo,2015-07-18,,2019-03-01
-1116,1251,682,PE,Pensionado,2019-03-01,,
+1116,1251,682,45,Pensionado,2019-03-01,,
 1117,1256,682,33,,2022-11-29,,
 1118,1260,151,10,Trabajador social,2002-04-07,,2005-04-27
 1119,1260,332,10,Soldador,2005-04-27,,2015-03-10
@@ -1130,12 +1130,12 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1129,1269,151,10,Nutriólogo,2002-07-24,,2006-06-27
 1130,1269,620,10,Asistente de dirección,2007-04-25,,2009-09-26
 1131,1269,596,10,Empacador,2010-03-13,,2022-03-10
-1132,1269,682,PE,Pensionado,2022-03-10,,
+1132,1269,682,45,Pensionado,2022-03-10,,
 1133,1271,735,38,Bibliotecario,2020-12-03,,
 1134,1274,401,10,Auxiliar administrativo,1968-08-16,,1979-11-29
 1135,1274,564,10,Empacador,1979-11-29,,1983-07-15
 1136,1274,627,10,Gerente de recursos humanos,1983-07-15,,2008-03-05
-1137,1274,682,PE,Pensionado,2008-08-16,,
+1137,1274,682,45,Pensionado,2008-08-16,,
 1138,1276,627,10,Montacarguista,2000-05-31,,2010-09-16
 1139,1276,627,10,Técnico electrónico,2012-08-28,,2014-04-14
 1140,1276,297,10,Empacador,2014-04-14,,2022-11-21
@@ -1149,13 +1149,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1148,1285,401,10,Agente de call center,1968-11-07,,1975-01-10
 1149,1285,500,10,Abogado,1975-01-10,,1990-09-29
 1150,1285,274,10,Recepcionista,1992-03-23,,2003-07-13
-1151,1285,682,PE,Pensionado,2003-07-13,,
+1151,1285,682,45,Pensionado,2003-07-13,,
 1152,1290,425,10,Despachador,1984-12-27,,1992-02-12
 1153,1290,332,10,Montacarguista,1993-03-02,,1995-09-30
 1154,1290,265,10,Inspector de calidad,1995-09-30,,1997-11-22
 1155,1290,150,10,Asistente de dirección,1997-11-22,,2019-03-18
 1156,1290,596,10,Despachador,2019-03-18,,2026-02-26
-1157,1290,682,PE,Pensionado,2026-11-02,,
+1157,1290,682,45,Pensionado,2026-11-02,,
 1158,1293,37,32,Estudiante,2024-08-25,2027-07-31,
 1159,1294,401,10,Agente de call center,2026-01-28,,
 1160,1295,198,10,Pintor,2009-03-18,,2010-11-28
@@ -1191,7 +1191,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1190,1325,195,10,Instalador de redes,2002-02-04,,2016-05-06
 1191,1325,198,10,Carpintero,2016-05-06,,2019-06-26
 1192,1325,297,10,Operador de maquinaria,2019-06-26,,2026-03-12
-1193,1325,682,PE,Pensionado,2026-11-02,,
+1193,1325,682,45,Pensionado,2026-11-02,,
 1194,1328,198,10,Secretaria,2025-12-21,,
 1195,1329,297,10,Inspector de calidad,2020-07-21,,
 1196,1332,735,38,Promotor comunitario,2024-08-06,,
@@ -1232,11 +1232,11 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1231,1356,274,10,Gerente de recursos humanos,1982-01-07,,1989-06-09
 1232,1356,590,10,Soldador,1991-03-19,,2012-04-16
 1233,1356,620,10,Panadero,2012-04-16,,2017-01-29
-1234,1356,682,PE,Pensionado,2017-01-29,,
+1234,1356,682,45,Pensionado,2017-01-29,,
 1235,1360,198,10,Arquitecto,2026-01-07,,
 1236,1362,620,10,Operador de producción,1985-02-19,,1993-11-15
 1237,1362,212,10,Instalador de redes,1995-06-14,,2024-02-19
-1238,1362,682,PE,Pensionado,2024-02-19,,
+1238,1362,682,45,Pensionado,2024-02-19,,
 1239,1368,195,10,Instalador de redes,2000-07-15,,2003-03-06
 1240,1368,654,10,Auditor,2004-12-02,,2007-09-21
 1241,1368,627,10,Montacarguista,2008-01-26,,2022-01-29
@@ -1247,7 +1247,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1246,1371,212,10,Técnico en refrigeración,1989-03-10,,2006-01-07
 1247,1371,655,10,Psicólogo,2006-01-07,,2009-05-21
 1248,1371,150,10,Recepcionista,2009-05-21,,2012-02-16
-1249,1371,682,PE,Pensionado,2012-02-16,,
+1249,1371,682,45,Pensionado,2012-02-16,,
 1250,1375,195,10,Encargado de almacén,2003-04-04,,2005-05-07
 1251,1375,274,10,Ingeniero de calidad,2005-08-10,,2007-12-14
 1252,1375,274,10,Tornero,2007-12-14,,2019-03-21
@@ -1273,7 +1273,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1272,1401,642,10,Empacador,2011-09-21,,2017-04-14
 1273,1401,500,10,Agrónomo,2018-05-13,,2026-07-28
 1274,1401,290,10,Operador de maquinaria,2026-07-28,,2026-07-30
-1275,1401,682,PE,Pensionado,2026-11-02,,
+1275,1401,682,45,Pensionado,2026-11-02,,
 1276,1411,482,10,Operador de maquinaria,2015-03-26,,
 1277,1415,341,10,Inspector de calidad,2026-09-24,,
 1278,1417,133,10,Topógrafo,2015-10-09,,2026-05-22
@@ -1313,7 +1313,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1312,1457,134,10,Albañil,2004-01-09,,2005-09-07
 1313,1457,134,10,Carpintero,2005-09-07,,2013-07-19
 1314,1457,133,10,Soldador,2014-06-04,,2018-02-19
-1315,1457,683,PE,Pensionado,2018-02-19,,
+1315,1457,683,45,Pensionado,2018-02-19,,
 1316,1463,481,10,Jefe de producción,1976-09-22,,1981-03-18
 1317,1463,341,10,Inspector de calidad,1982-05-18,,1988-11-04
 1318,1463,388,10,Operador de maquinaria,1988-11-04,,1995-12-19
@@ -1321,13 +1321,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1320,1463,341,10,Intendente,2005-02-01,,2006-03-26
 1321,1463,481,10,Auxiliar administrativo,2006-03-26,,2018-09-27
 1322,1463,134,10,Auditor,2018-09-27,,2021-09-22
-1323,1463,683,PE,Pensionado,2021-09-22,,
+1323,1463,683,45,Pensionado,2021-09-22,,
 1324,1465,388,10,Almacenista,1971-08-25,,1991-05-29
 1325,1465,134,10,Pintor,1993-04-09,,2000-06-29
 1326,1465,388,10,Ingeniero de procesos,2000-08-04,,2005-12-17
 1327,1465,480,10,Operador de planta,2005-12-17,,2009-11-08
 1328,1465,133,10,Carpintero,2009-11-08,,2013-08-25
-1329,1465,683,PE,Pensionado,2013-08-25,,
+1329,1465,683,45,Pensionado,2013-08-25,,
 1330,1468,576,10,Gerente de recursos humanos,2014-06-24,,2015-11-17
 1331,1468,388,10,Ingeniero de calidad,2015-11-17,,2017-12-14
 1332,1468,293,10,Soldador,2017-12-14,,2019-10-31
@@ -1352,7 +1352,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1351,1493,506,10,Soldador,1968-11-19,,1993-11-05
 1352,1493,520,10,Operador de montacargas,1993-11-05,,1996-10-28
 1353,1493,203,10,Asesor financiero,1996-10-28,,2011-11-19
-1354,1493,684,PE,Pensionado,2011-11-19,,
+1354,1493,684,45,Pensionado,2011-11-19,,
 1355,1497,204,10,Instalador de redes,2013-10-15,,
 1356,1502,584,10,Cortador,2001-11-01,,2022-06-06
 1357,1502,520,10,Ingeniero de procesos,2022-06-06,,2023-03-28
@@ -1383,7 +1383,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1382,1542,584,10,Jefe de producción,2007-03-09,,2008-09-01
 1383,1542,520,10,Jefe de turno,2008-09-01,,2016-01-10
 1384,1542,507,10,Operador de grúa,2017-01-10,,2018-08-25
-1385,1542,684,PE,Pensionado,2018-08-25,,
+1385,1542,684,45,Pensionado,2018-08-25,,
 1386,1548,705,13,Trabajador de campo,2005-06-08,,
 1387,1557,575,10,Gerente de tienda,2006-08-10,,2020-08-28
 1388,1557,208,10,Operador de producción,2021-09-12,,2024-01-04
@@ -1507,7 +1507,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1506,1685,618,10,Trabajador social,2011-10-26,,2014-11-07
 1507,1685,228,10,Empacador,2015-12-23,,2016-12-17
 1508,1685,420,10,Ingeniero de procesos,2016-12-17,,2017-06-02
-1509,1685,685,PE,Pensionado,2017-06-02,,
+1509,1685,685,45,Pensionado,2017-06-02,,
 1510,1689,296,10,Operador de montacargas,2003-04-17,,2025-05-04
 1511,1689,479,10,Secretaria,2025-05-04,,
 1512,1693,685,33,,2002-04-28,,
@@ -1527,7 +1527,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1526,1713,504,10,Velador,1995-03-25,,2021-06-25
 1527,1713,287,10,Almacenista,2021-06-25,,2022-09-11
 1528,1713,298,10,Instalador de redes,2024-05-30,,2026-04-08
-1529,1713,685,PE,Pensionado,2026-11-02,,
+1529,1713,685,45,Pensionado,2026-11-02,,
 1530,1716,24,32,Estudiante,2023-05-28,2027-07-31,
 1531,1717,561,10,Operador de producción,1999-06-07,,2002-11-16
 1532,1717,615,10,Pintor,2002-11-16,,2007-11-04
@@ -1564,14 +1564,14 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1563,1765,606,10,Cortador,1983-05-31,,1992-01-02
 1564,1765,560,10,Operador de producción,1992-01-02,,1996-02-02
 1565,1765,606,10,Capturista de datos,1996-10-20,,2017-10-05
-1566,1765,685,PE,Pensionado,2017-10-05,,
+1566,1765,685,45,Pensionado,2017-10-05,,
 1567,1767,561,10,Jefe de turno,2025-03-24,,
 1568,1771,228,10,Operador de maquinaria,1973-01-17,,1985-04-30
 1569,1771,286,10,Jefe de turno,1986-04-29,,1993-08-17
 1570,1771,287,10,Operador de producción,1993-08-17,,2000-10-09
 1571,1771,565,10,Asistente de dirección,2000-10-09,,2005-11-11
 1572,1771,631,10,Gerente de recursos humanos,2006-05-08,,2015-09-18
-1573,1771,685,PE,Pensionado,2017-01-17,,
+1573,1771,685,45,Pensionado,2017-01-17,,
 1574,1776,125,10,Montacarguista,1989-01-03,,1991-02-18
 1575,1776,286,10,Jefe de turno,1992-07-09,,2003-05-25
 1576,1776,619,10,Asesor inmobiliario,2004-08-09,,2013-02-03
@@ -1628,7 +1628,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1627,1829,631,10,Jefe de turno,1983-02-13,,1986-09-02
 1628,1829,228,10,Empacador,1987-02-23,,1994-01-09
 1629,1829,331,10,Almacenista,1994-01-09,,2009-09-06
-1630,1829,685,PE,Pensionado,2009-09-06,,
+1630,1829,685,45,Pensionado,2009-09-06,,
 1631,1833,560,10,Programador,2004-08-06,,2005-08-09
 1632,1833,561,10,Inspector de calidad,2006-01-05,,2009-10-26
 1633,1833,505,10,Programador,2009-10-26,,2019-12-17
@@ -1655,7 +1655,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1654,1856,287,10,Pintor,2005-01-16,,2018-12-09
 1655,1856,222,10,Pintor,2019-10-18,,2026-02-01
 1656,1856,645,10,Inspector de calidad,2026-02-01,,2026-04-17
-1657,1856,685,PE,Pensionado,2026-11-02,,
+1657,1856,685,45,Pensionado,2026-11-02,,
 1658,1860,327,10,Ejecutivo de ventas,2024-09-02,,
 1659,1867,125,10,Montacarguista,2026-07-02,,
 1660,1868,22,32,Estudiante,2023-02-16,2027-07-31,
@@ -1681,13 +1681,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1680,1892,227,10,Electricista,1987-12-12,,1989-04-30
 1681,1892,298,10,Capturista de datos,1989-04-30,,1994-05-27
 1682,1892,296,10,Montacarguista,1995-05-18,,2025-01-17
-1683,1892,685,PE,Pensionado,2025-12-11,,
+1683,1892,685,45,Pensionado,2025-12-11,,
 1684,1896,575,10,Chofer,1985-12-10,,1987-02-02
 1685,1896,298,10,Instalador de redes,1987-09-04,,1994-08-18
 1686,1896,125,10,Fresador,1994-08-18,,2017-12-16
 1687,1896,326,10,Gerente de tienda,2019-07-27,,2021-06-07
 1688,1896,296,10,Soporte técnico,2021-06-07,,2023-12-10
-1689,1896,685,PE,Pensionado,2023-12-10,,
+1689,1896,685,45,Pensionado,2023-12-10,,
 1690,1899,22,32,Estudiante,2026-02-26,2027-07-31,
 1691,1903,572,10,Recepcionista,2001-06-02,,2005-03-30
 1692,1903,618,10,Auxiliar de enfermería,2005-05-06,,
@@ -1720,7 +1720,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1719,1933,165,10,Almacenista,1990-08-16,,1991-07-20
 1720,1933,619,10,Estibador,1991-07-20,,1993-01-19
 1721,1933,420,10,Almacenista,1995-01-04,,2015-11-04
-1722,1933,685,PE,Pensionado,2015-11-04,,
+1722,1933,685,45,Pensionado,2015-11-04,,
 1723,1935,227,10,Operador de maquinaria,2015-11-26,,2018-01-06
 1724,1935,125,10,Operador de maquinaria,2018-01-06,,2019-11-27
 1725,1935,644,10,Auditor,2021-05-09,,2022-01-25
@@ -1738,7 +1738,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1737,1949,331,10,Jefe de producción,1999-08-28,,2004-03-05
 1738,1949,644,10,Empacador,2004-03-05,,2008-06-21
 1739,1949,631,10,Recepcionista,2010-02-23,,2013-07-06
-1740,1949,685,PE,Pensionado,2014-07-05,,
+1740,1949,685,45,Pensionado,2014-07-05,,
 1741,1954,228,10,Ingeniero de procesos,2002-12-21,,2011-07-17
 1742,1954,560,10,Empacador,2012-03-18,,2014-05-15
 1743,1954,616,10,Jefe de producción,2014-05-15,,2017-09-12
@@ -1763,7 +1763,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1762,1978,298,10,Instalador de redes,2008-07-31,,2010-05-17
 1763,1978,494,10,Encargado de almacén,2012-01-30,,2014-11-20
 1764,1978,494,10,Reclutador,2015-10-06,,2025-09-07
-1765,1978,685,PE,Pensionado,2025-09-07,,
+1765,1978,685,45,Pensionado,2025-09-07,,
 1766,1981,561,10,Montacarguista,2007-01-27,,2019-05-08
 1767,1981,644,10,Operador de maquinaria,2020-04-13,,
 1768,1984,331,10,Operador de producción,2020-09-10,,
@@ -1794,7 +1794,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1793,2050,387,10,Mesero,1992-03-07,,1994-09-05
 1794,2050,156,10,Enfermero,1994-09-05,,1999-05-06
 1795,2050,335,10,Repartidor,2000-10-18,,2012-02-24
-1796,2050,686,PE,Pensionado,2012-02-24,,
+1796,2050,686,45,Pensionado,2012-02-24,,
 1797,2054,387,10,Capturista de datos,1984-09-05,,1994-07-11
 1798,2054,379,10,Operador de producción,1994-07-11,,1995-03-10
 1799,2054,156,10,Auxiliar contable,1996-12-21,,1998-02-09
@@ -1810,7 +1810,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1809,2057,387,10,Recamarista,1999-08-11,,2013-03-13
 1810,2057,156,10,Trabajador social,2014-09-03,,2019-02-05
 1811,2057,379,10,Operador de montacargas,2019-10-27,,2022-01-31
-1812,2057,686,PE,Pensionado,2022-01-31,,
+1812,2057,686,45,Pensionado,2022-01-31,,
 1813,2063,686,33,,2016-02-07,,
 1814,2065,792,32,Estudiante,2026-05-27,2027-07-31,
 1815,2067,76,32,Estudiante,2025-07-17,2027-07-31,
@@ -1819,7 +1819,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1818,2070,387,10,Botones,1979-11-06,,1989-05-18
 1819,2070,284,10,Chofer,1990-12-08,,1995-10-12
 1820,2070,268,10,Empacador,1995-10-12,,2018-06-13
-1821,2070,686,PE,Pensionado,2018-06-13,,
+1821,2070,686,45,Pensionado,2018-06-13,,
 1822,2073,409,10,Estibador,2014-05-03,,2023-12-24
 1823,2073,592,10,Soldador,2023-12-24,,
 1824,2076,77,32,Estudiante,2026-11-22,2027-07-31,
@@ -1828,7 +1828,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1827,2079,379,10,Velador,1989-11-26,,1994-12-28
 1828,2079,650,10,Inspector de calidad,1994-12-28,,2000-04-09
 1829,2079,387,10,Supervisor,2001-09-06,,2001-12-28
-1830,2079,686,PE,Pensionado,2001-12-28,,
+1830,2079,686,45,Pensionado,2001-12-28,,
 1831,2081,335,10,Ejecutivo de ventas,2012-10-11,,2014-01-08
 1832,2081,284,10,Intendente,2014-01-08,,2018-09-21
 1833,2081,156,10,Químico de laboratorio,2018-09-21,,2020-01-15
@@ -1850,13 +1850,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1849,2097,387,10,Botones,1978-02-26,,1993-12-29
 1850,2097,592,10,Ingeniero de procesos,1994-05-07,,2014-04-11
 1851,2097,387,10,Camarista,2015-03-30,,2019-01-29
-1852,2097,686,PE,Pensionado,2019-02-26,,
+1852,2097,686,45,Pensionado,2019-02-26,,
 1853,2101,379,10,Operador de montacargas,1990-07-13,,1997-10-18
 1854,2101,156,10,Auxiliar de enfermería,1998-08-29,,2003-05-26
 1855,2101,592,10,Supervisor,2003-05-26,,2004-01-31
 1856,2101,592,10,Operador de maquinaria,2005-12-02,,2010-08-14
 1857,2101,405,10,Barista,2012-01-08,,2026-02-18
-1858,2101,686,PE,Pensionado,2026-11-02,,
+1858,2101,686,45,Pensionado,2026-11-02,,
 1859,2104,75,32,Estudiante,2024-04-07,2027-07-31,
 1860,2107,650,10,Operador de producción,1997-02-12,,2001-01-18
 1861,2107,268,10,Velador,2002-08-08,,2015-08-20
@@ -1936,7 +1936,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1935,2186,405,10,Hostess,1986-03-01,,2001-08-04
 1936,2186,592,10,Tornero,2002-03-01,,2005-11-27
 1937,2186,650,10,Soldador,2005-11-27,,2016-05-22
-1938,2186,686,PE,Pensionado,2017-10-01,,
+1938,2186,686,45,Pensionado,2017-10-01,,
 1939,2190,268,10,Jefe de turno,2017-04-23,,2020-02-11
 1940,2190,379,10,Operador de producción,2020-02-11,,
 1941,2196,335,10,Repartidor,1988-02-08,,1990-09-01
@@ -1954,14 +1954,14 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1953,2198,650,10,Comprador,2008-05-01,,2010-07-18
 1954,2198,379,10,Operador de montacargas,2010-07-18,,2013-06-19
 1955,2198,408,10,Asesor financiero,2013-10-17,,2016-06-28
-1956,2198,686,PE,Pensionado,2016-06-28,,
+1956,2198,686,45,Pensionado,2016-06-28,,
 1957,2202,405,10,Electricista,1978-11-24,,1981-03-22
 1958,2202,156,10,Enfermero,1981-03-22,,1984-01-08
 1959,2202,650,10,Ingeniero de procesos,1984-11-25,,2003-01-15
 1960,2202,387,10,Hostess,2003-01-15,,2006-10-12
 1961,2202,408,10,Velador,2006-10-12,,2013-09-16
 1962,2202,405,10,Lavaplatos,2013-09-16,,2019-01-31
-1963,2202,686,PE,Pensionado,2019-11-24,,
+1963,2202,686,45,Pensionado,2019-11-24,,
 1964,2206,156,10,Farmacéutico,2008-01-24,,2013-09-30
 1965,2206,405,10,Cocinero,2014-11-29,,2016-10-30
 1966,2206,268,10,Capacitador,2017-11-14,,
@@ -1982,7 +1982,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 1981,2240,668,10,Botones,2007-07-05,,2008-08-10
 1982,2240,295,10,Químico de laboratorio,2010-01-19,,2019-06-04
 1983,2240,554,10,Promotor,2020-07-25,,2020-12-03
-1984,2240,687,PE,Pensionado,2020-12-03,,
+1984,2240,687,45,Pensionado,2020-12-03,,
 1985,2243,295,10,Asistente de dirección,2014-07-08,,2017-07-20
 1986,2243,295,10,Enfermero,2017-08-23,,
 1987,2248,78,32,Estudiante,2026-04-06,2027-07-31,
@@ -2010,7 +2010,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2009,2271,517,10,Gerente de tienda,2005-08-22,,2016-01-29
 2010,2271,558,10,Empacador,2016-01-29,,2023-01-03
 2011,2271,516,10,Estibador,2024-07-17,,2026-02-18
-2012,2271,687,PE,Pensionado,2026-11-02,,
+2012,2271,687,45,Pensionado,2026-11-02,,
 2013,2276,554,10,Empacador,2002-01-28,,2005-02-24
 2014,2276,166,10,Mecánico automotriz,2005-02-24,,2006-04-23
 2015,2276,668,10,Barista,2007-06-17,,
@@ -2021,7 +2021,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2020,2280,544,10,Ingeniero de procesos,2014-06-01,,2018-01-06
 2021,2280,295,10,Encargado de almacén,2018-01-06,,2023-07-24
 2022,2280,517,10,Estibador,2023-11-21,,2025-07-16
-2023,2280,687,PE,Pensionado,2025-07-16,,
+2023,2280,687,45,Pensionado,2025-07-16,,
 2024,2285,166,10,Repartidor,2026-06-08,,
 2025,2288,558,10,Despachador,1980-03-21,,1986-02-05
 2026,2288,555,10,Encargado de almacén,1987-05-04,,1988-02-11
@@ -2033,7 +2033,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2032,2288,558,10,Operador de transporte,2018-03-02,,2021-04-01
 2033,2288,555,10,Estibador,2021-04-01,,2024-05-07
 2034,2288,516,10,Repartidor,2024-05-07,,2025-03-21
-2035,2288,687,PE,Pensionado,2025-03-21,,
+2035,2288,687,45,Pensionado,2025-03-21,,
 2036,2292,713,14,Jornalero cañero,2019-07-21,,
 2037,2295,79,32,Estudiante,2024-05-08,2027-07-31,
 2038,2296,78,32,Estudiante,2016-06-15,2027-07-31,
@@ -2053,7 +2053,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2052,2310,668,10,Programador,1984-08-22,,1997-01-12
 2053,2310,166,10,Auxiliar contable,1998-10-11,,2015-03-19
 2054,2310,558,10,Operador de grúa,2015-03-19,,2025-06-05
-2055,2310,687,PE,Pensionado,2025-06-05,,
+2055,2310,687,45,Pensionado,2025-06-05,,
 2056,2312,295,10,Auxiliar de enfermería,1998-11-07,,2003-12-27
 2057,2312,555,10,Repartidor,2005-02-25,,2009-06-02
 2058,2312,295,10,Electricista,2009-11-02,,2019-04-12
@@ -2075,7 +2075,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2074,2321,349,10,Instalador de redes,1988-04-28,,1991-02-22
 2075,2321,516,10,Cajero,1991-02-22,,1999-06-28
 2076,2321,558,10,Estibador,1999-09-26,,2002-06-30
-2077,2321,687,PE,Pensionado,2002-06-30,,
+2077,2321,687,45,Pensionado,2002-06-30,,
 2078,2323,349,10,Mensajero,2016-10-08,,
 2079,2327,554,10,Vendedor,1978-10-07,,1981-01-27
 2080,2327,166,10,Empacador,1981-01-27,,1983-09-26
@@ -2087,7 +2087,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2086,2327,295,10,Psicólogo,2013-03-23,,2013-11-07
 2087,2327,349,10,Supervisor,2015-01-11,,2016-07-31
 2088,2327,166,10,Despachador,2018-04-07,,2020-10-07
-2089,2327,687,PE,Pensionado,2020-10-07,,
+2089,2327,687,45,Pensionado,2020-10-07,,
 2090,2341,196,10,Gerente de tienda,2015-05-16,,2015-11-15
 2091,2341,262,10,Repartidor,2015-11-15,,2016-07-02
 2092,2341,502,10,Inspector de calidad,2016-07-02,,2017-04-02
@@ -2097,7 +2097,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2096,2343,384,10,Gestor de cobranza,1995-08-02,,1999-07-25
 2097,2343,231,10,Capturista de datos,1999-07-25,,2008-11-06
 2098,2343,653,10,Secretaria,2008-11-06,,2017-06-29
-2099,2343,681,PE,Pensionado,2017-06-29,,
+2099,2343,681,45,Pensionado,2017-06-29,,
 2100,2347,732,36,Abogado,2019-06-16,,
 2101,2350,10,32,Estudiante,2024-04-28,2027-07-31,
 2102,2351,231,10,Repartidor,2017-03-25,,2019-05-09
@@ -2110,7 +2110,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2109,2355,533,10,Contador,2001-11-01,,2004-12-20
 2110,2355,170,10,Operador de maquinaria,2004-12-20,,2012-11-30
 2111,2355,169,10,Secretaria,2013-11-01,,2014-06-28
-2112,2355,680,PE,Pensionado,2014-06-28,,
+2112,2355,680,45,Pensionado,2014-06-28,,
 2113,2357,732,36,Profesor de educación física,2023-07-21,,
 2114,2361,196,10,Despachador,2018-02-28,,2023-05-20
 2115,2361,585,10,Guardia de seguridad,2023-05-20,,2024-02-07
@@ -2144,15 +2144,15 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2143,2386,242,10,Programador,2004-01-01,,2005-04-24
 2144,2386,231,10,Vendedor,2005-04-24,,2006-02-23
 2145,2386,242,10,Auxiliar administrativo,2006-02-23,,2025-12-07
-2146,2386,680,PE,Pensionado,2025-12-07,,
+2146,2386,680,45,Pensionado,2025-12-07,,
 2147,2390,542,10,Ayudante general,1974-02-26,,1992-09-12
 2148,2390,234,10,Camarista,1992-09-12,,1997-03-18
 2149,2390,653,10,Asesor financiero,1997-03-18,,1998-08-28
 2150,2390,450,10,Auxiliar contable,2000-02-03,,2017-02-26
-2151,2390,681,PE,Pensionado,2017-02-26,,
+2151,2390,681,45,Pensionado,2017-02-26,,
 2152,2392,542,10,Promotor,1989-08-23,,2026-06-06
 2153,2392,585,10,Agente de call center,2026-06-06,,2026-09-27
-2154,2392,681,PE,Pensionado,2026-11-02,,
+2154,2392,681,45,Pensionado,2026-11-02,,
 2155,2399,734,38,Inspector municipal,2006-04-13,,
 2156,2402,32,32,Estudiante,2026-04-20,2027-07-31,
 2157,2403,798,32,Estudiante,2021-07-16,2027-07-31,
@@ -2191,7 +2191,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2190,2446,652,10,Diseñador gráfico,1996-02-07,,1999-11-14
 2191,2446,542,10,Vendedor,2001-10-11,,2018-04-12
 2192,2446,533,10,Ejecutivo de ventas,2018-04-12,,2026-04-10
-2193,2446,681,PE,Pensionado,2026-11-02,,
+2193,2446,681,45,Pensionado,2026-11-02,,
 2194,2449,585,10,Guardia de seguridad,2016-09-15,,
 2195,2451,242,10,Soporte técnico,1987-05-04,,1988-12-03
 2196,2451,652,10,Chofer,1990-04-04,,1992-12-25
@@ -2210,7 +2210,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2209,2456,450,10,Operador de maquinaria agrícola,2020-11-15,,2023-03-10
 2210,2456,652,10,Asesor financiero,2023-03-10,,2023-10-24
 2211,2456,242,10,Ingeniero de procesos,2024-01-04,,2025-02-20
-2212,2456,681,PE,Pensionado,2025-02-20,,
+2212,2456,681,45,Pensionado,2025-02-20,,
 2213,2460,665,10,Asesor inmobiliario,2003-06-30,,2004-05-13
 2214,2460,502,10,Operador de producción,2004-10-18,,2015-03-15
 2215,2460,652,10,Recepcionista,2015-03-15,,2019-09-27
@@ -2235,7 +2235,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2234,2484,31,32,Estudiante,2026-10-07,2027-07-31,
 2235,2485,797,32,Estudiante,2026-09-09,2027-07-31,
 2236,2487,653,10,Diseñador gráfico,1970-02-02,,2012-02-02
-2237,2487,680,PE,Pensionado,2012-02-02,,
+2237,2487,680,45,Pensionado,2012-02-02,,
 2238,2492,451,10,Ordeñador,2007-02-11,,2023-10-06
 2239,2492,234,10,Hostess,2024-11-03,,
 2240,2492,170,10,Operador de montacargas,2025-06-18,,
@@ -2264,14 +2264,14 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2263,2514,637,10,Supervisor,1985-11-13,,1986-05-12
 2264,2514,262,10,Gerente de tienda,1986-05-12,,2001-12-11
 2265,2514,367,10,Gerente de tienda,2002-07-18,,2021-05-07
-2266,2514,681,PE,Pensionado,2021-05-07,,
+2266,2514,681,45,Pensionado,2021-05-07,,
 2267,2519,571,10,Inspector de calidad,1979-08-14,,1981-07-26
 2268,2519,652,10,Agente de call center,1981-07-26,,1996-07-18
 2269,2519,665,10,Capturista de datos,1996-07-18,,2005-08-17
 2270,2519,542,10,Vendedor,2005-08-17,,2015-09-03
 2271,2519,652,10,Instalador de redes,2015-11-04,,2022-03-26
 2272,2519,170,10,Empacador,2022-10-31,,2026-06-16
-2273,2519,681,PE,Pensionado,2026-08-14,,
+2273,2519,681,45,Pensionado,2026-08-14,,
 2274,2521,680,33,,2022-03-22,,
 2275,2523,316,10,Encargado de almacén,1993-12-17,,1996-07-06
 2276,2523,337,10,Instalador de redes,1996-07-06,,2022-09-01
@@ -2282,7 +2282,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2281,2530,585,10,Auxiliar contable,2007-04-06,,2009-08-18
 2282,2530,316,10,Intendente,2009-08-18,,2019-05-07
 2283,2530,384,10,Intendente,2019-05-07,,2019-10-15
-2284,2530,681,PE,Pensionado,2019-10-15,,
+2284,2530,681,45,Pensionado,2019-10-15,,
 2285,2534,732,36,Docente,2002-09-09,,
 2286,2536,798,32,Estudiante,2022-07-03,2027-07-31,
 2287,2539,33,32,Estudiante,2018-07-16,2027-07-31,
@@ -2304,7 +2304,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2303,2547,665,10,Ejecutivo de ventas,2000-01-13,,2004-12-11
 2304,2547,495,10,Comprador,2004-12-11,,2009-12-14
 2305,2547,262,10,Despachador,2011-11-06,,2012-12-16
-2306,2547,680,PE,Pensionado,2012-12-16,,
+2306,2547,680,45,Pensionado,2012-12-16,,
 2307,2550,169,10,Archivista,2013-04-08,,2026-08-09
 2308,2550,196,10,Electricista,2026-08-09,,
 2309,2554,384,10,Auditor,2025-12-09,,2026-02-25
@@ -2363,7 +2363,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2362,2596,660,10,Mensajero,1998-06-20,,2007-02-27
 2363,2596,196,10,Técnico de mantenimiento,2007-11-07,,2012-07-14
 2364,2596,242,10,Operador de montacargas,2012-07-14,,2015-03-21
-2365,2596,680,PE,Pensionado,2015-03-21,,
+2365,2596,680,45,Pensionado,2015-03-21,,
 2366,2598,242,10,Operador de maquinaria,2002-06-06,,2006-12-20
 2367,2598,337,10,Técnico en refrigeración,2006-12-20,,2025-04-28
 2368,2598,450,10,Velador,2025-08-14,,
@@ -2429,7 +2429,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2428,2647,316,10,Reclutador,1995-05-19,,2015-09-28
 2429,2647,495,10,Gestor de cobranza,2015-09-28,,2016-11-10
 2430,2647,337,10,Instalador de redes,2016-11-10,,2019-04-09
-2431,2647,680,PE,Pensionado,2019-04-09,,
+2431,2647,680,45,Pensionado,2019-04-09,,
 2432,2651,680,33,,2023-07-06,,
 2433,2652,665,10,Electricista,2001-05-02,,2003-01-03
 2434,2652,316,10,Lavaplatos,2003-01-03,,2004-07-14
@@ -2464,7 +2464,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2463,2681,169,10,Operador de montacargas,2012-11-15,,2013-09-16
 2464,2681,243,10,Agente de call center,2013-09-16,,2014-09-15
 2465,2681,571,10,Operador de producción,2015-05-24,,2022-01-28
-2466,2681,680,PE,Pensionado,2022-01-28,,
+2466,2681,680,45,Pensionado,2022-01-28,,
 2467,2683,169,10,Operador de producción,2006-02-20,,2008-04-10
 2468,2683,337,10,Instalador de redes,2009-04-25,,2017-01-25
 2469,2683,495,10,Gerente de tienda,2017-01-25,,2022-07-28
@@ -2487,7 +2487,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2486,2702,367,10,Gerente de tienda,2012-01-27,,2017-02-21
 2487,2702,231,10,Cajero,2017-02-21,,2021-07-24
 2488,2702,450,10,Operador de maquinaria agrícola,2021-07-24,,2024-06-27
-2489,2702,680,PE,Pensionado,2024-06-27,,
+2489,2702,680,45,Pensionado,2024-06-27,,
 2490,2704,495,10,Despachador,2024-11-27,,
 2491,2706,170,10,Operador de producción,1961-05-08,,1966-05-13
 2492,2706,495,10,Repartidor,1968-03-13,,1975-10-30
@@ -2497,13 +2497,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2496,2706,169,10,Ingeniero de calidad,1994-01-12,,1996-02-29
 2497,2706,665,10,Vendedor,1996-02-29,,1998-06-18
 2498,2706,502,10,Gerente de recursos humanos,1998-06-18,,2004-05-08
-2499,2706,681,PE,Pensionado,2004-05-08,,
+2499,2706,681,45,Pensionado,2004-05-08,,
 2500,2711,451,10,Avicultor,1984-04-02,,1986-09-15
 2501,2711,337,10,Chofer,1987-01-15,,2008-08-12
 2502,2711,169,10,Operador de montacargas,2009-09-11,,2014-05-08
 2503,2711,585,10,Agente de call center,2014-05-08,,2019-12-25
 2504,2711,170,10,Auxiliar administrativo,2019-12-25,,2020-04-02
-2505,2711,681,PE,Pensionado,2020-04-02,,
+2505,2711,681,45,Pensionado,2020-04-02,,
 2506,2714,242,10,Operador de montacargas,2017-08-26,,2018-07-21
 2507,2714,242,10,Asistente de dirección,2018-07-21,,2019-04-29
 2508,2714,316,10,Lavaplatos,2019-04-29,,2020-02-03
@@ -2529,7 +2529,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2528,2775,130,10,Agente de call center,2009-06-07,,2017-11-14
 2529,2775,129,10,Instalador de redes,2017-11-14,,2024-02-01
 2530,2775,189,10,Operador de transporte,2025-01-25,,2025-07-19
-2531,2775,701,PE,Pensionado,2025-07-19,,
+2531,2775,701,45,Pensionado,2025-07-19,,
 2532,2776,81,32,Estudiante,2024-03-16,2027-07-31,
 2533,2778,189,10,Montacarguista,2017-06-08,,2024-09-28
 2534,2778,267,10,Agente de call center,2024-09-28,,
@@ -2539,7 +2539,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2538,2783,129,10,Asesor financiero,1989-06-26,,1990-07-07
 2539,2783,640,10,Jefe de producción,1991-12-30,,2000-05-27
 2540,2783,374,10,Operador de maquinaria agrícola,2002-05-03,,2019-09-05
-2541,2783,690,PE,Pensionado,2019-09-05,,
+2541,2783,690,45,Pensionado,2019-09-05,,
 2542,2785,129,10,Instalador de redes,2006-12-25,,
 2543,2787,374,10,Gestor de cobranza,2010-10-16,,2013-07-05
 2544,2787,267,10,Contador,2015-02-09,,
@@ -2572,7 +2572,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2571,2810,130,10,Asesor financiero,1984-06-04,,2001-01-07
 2572,2810,304,10,Repartidor,2001-01-07,,2011-05-09
 2573,2810,304,10,Gestor de cobranza,2011-05-09,,2020-04-12
-2574,2810,669,PE,Pensionado,2020-04-12,,
+2574,2810,669,45,Pensionado,2020-04-12,,
 2575,2814,677,33,,2006-12-06,,
 2576,2815,640,10,Abogado,1984-05-05,,1996-09-24
 2577,2815,640,10,Inspector de calidad,1996-09-24,,2004-09-29
@@ -2600,7 +2600,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2599,2830,267,10,Agente de call center,1985-02-20,,1987-01-17
 2600,2830,597,10,Soldador,1988-11-15,,2011-05-21
 2601,2830,540,10,Comprador,2011-07-06,,2012-09-21
-2602,2830,685,PE,Pensionado,2012-09-21,,
+2602,2830,685,45,Pensionado,2012-09-21,,
 2603,2835,82,32,Estudiante,2025-06-17,2027-07-31,
 2604,2836,189,10,Operador de grúa,2019-03-13,,
 2605,2839,540,10,Ayudante general,1995-02-07,,2017-10-21
@@ -2633,7 +2633,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2632,2876,261,10,Mensajero,2006-11-18,,2011-09-29
 2633,2876,427,10,Jardinero,2013-02-25,,2015-08-02
 2634,2876,599,10,Albañil,2015-08-02,,2017-03-20
-2635,2876,689,PE,Pensionado,2017-03-20,,
+2635,2876,689,45,Pensionado,2017-03-20,,
 2636,2880,427,10,Instalador de redes,1986-07-10,,1987-12-20
 2637,2880,442,10,Estibador,1987-12-20,,1989-02-27
 2638,2880,136,10,Cajero,1990-10-06,,1997-01-29
@@ -2644,7 +2644,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2643,2880,136,10,Repartidor,2021-09-11,,2022-11-24
 2644,2880,532,10,Ingeniero de procesos,2024-05-15,,2026-05-23
 2645,2880,266,10,Abogado,2026-05-23,,2026-10-09
-2646,2880,689,PE,Pensionado,2026-11-02,,
+2646,2880,689,45,Pensionado,2026-11-02,,
 2647,2881,117,10,Soporte técnico,1987-09-29,,1997-03-14
 2648,2881,141,10,Programador,1999-01-01,,2000-06-16
 2649,2881,599,10,Arquitecto,2000-06-16,,2006-03-19
@@ -2655,7 +2655,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2654,2884,378,10,Operador de maquinaria,1999-01-31,,2000-02-12
 2655,2884,484,10,Mensajero,2000-02-12,,2009-05-03
 2656,2884,210,10,Inspector de calidad,2010-01-10,,2025-12-22
-2657,2884,689,PE,Pensionado,2026-11-02,,
+2657,2884,689,45,Pensionado,2026-11-02,,
 2658,2889,117,10,Jefe de turno,2013-01-04,,2025-01-06
 2659,2889,141,10,Topógrafo,2025-01-06,,
 2660,2891,26,32,Estudiante,2022-10-23,2027-07-31,
@@ -2689,11 +2689,11 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2688,2916,484,10,Ingeniero de procesos,1986-07-07,,1988-08-14
 2689,2916,582,10,Operador de grúa,1988-08-14,,1989-05-15
 2690,2916,366,10,Programador,1991-04-09,,2000-11-10
-2691,2916,689,PE,Pensionado,2000-11-10,,
+2691,2916,689,45,Pensionado,2000-11-10,,
 2692,2921,281,10,Jefe de producción,1982-05-10,,2002-04-06
 2693,2921,532,10,Auditor,2002-04-06,,2021-02-22
 2694,2921,236,10,Fresador,2021-02-22,,2024-05-10
-2695,2921,689,PE,Pensionado,2024-05-10,,
+2695,2921,689,45,Pensionado,2024-05-10,,
 2696,2925,519,10,Operador de maquinaria,2010-10-23,,2013-09-21
 2697,2925,141,10,Plomero,2013-10-21,,2017-03-11
 2698,2925,599,10,Supervisor,2018-11-10,,2021-02-25
@@ -2710,7 +2710,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2709,2936,136,10,Asesor inmobiliario,1993-04-08,,1997-01-30
 2710,2936,635,10,Avicultor,1997-01-30,,2001-02-14
 2711,2936,635,10,Pescador,2001-02-14,,2026-04-15
-2712,2936,689,PE,Pensionado,2026-11-02,,
+2712,2936,689,45,Pensionado,2026-11-02,,
 2713,2942,29,32,Estudiante,2016-03-15,2027-07-31,
 2714,2943,599,10,Topógrafo,2012-11-20,,2018-08-08
 2715,2943,419,10,Operador de montacargas,2018-08-08,,2020-08-25
@@ -2727,7 +2727,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2726,2957,377,10,Reclutador,2009-06-18,,2013-04-30
 2727,2957,236,10,Jefe de producción,2014-09-14,,2022-04-16
 2728,2957,519,10,Montacarguista,2022-04-16,,2025-10-10
-2729,2957,689,PE,Pensionado,2025-10-10,,
+2729,2957,689,45,Pensionado,2025-10-10,,
 2730,2959,355,10,Ingeniero de calidad,2000-02-12,,2002-10-07
 2731,2959,519,10,Ingeniero de procesos,2002-10-07,,2014-11-06
 2732,2959,261,10,Inspector de calidad,2016-10-12,,2022-04-01
@@ -2739,7 +2739,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2738,2962,141,10,Supervisor de obra,2008-03-12,,2015-02-25
 2739,2962,519,10,Intendente,2015-04-30,,2020-06-05
 2740,2962,532,10,Capacitador,2020-06-05,,2021-12-22
-2741,2962,689,PE,Pensionado,2021-12-22,,
+2741,2962,689,45,Pensionado,2021-12-22,,
 2742,2966,793,32,Estudiante,2024-06-05,2027-07-31,
 2743,2967,378,10,Panadero,2019-02-09,,
 2744,2972,117,10,Promotor,2026-04-11,,
@@ -2753,13 +2753,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2752,2984,599,10,Plomero,1981-07-29,,1998-05-14
 2753,2984,427,10,Encargado de almacén,1998-05-14,,2005-03-22
 2754,2984,462,10,Gestor de cobranza,2006-04-29,,2012-09-15
-2755,2984,689,PE,Pensionado,2012-09-15,,
+2755,2984,689,45,Pensionado,2012-09-15,,
 2756,2986,117,10,Recepcionista,1975-07-01,,1990-12-30
 2757,2986,427,10,Instalador de redes,1990-12-30,,2003-04-19
 2758,2986,187,10,Operador de montacargas,2003-04-19,,2009-03-09
 2759,2986,355,10,Mensajero,2009-03-09,,2011-01-26
 2760,2986,187,10,Encargado de almacén,2012-03-31,,2014-07-01
-2761,2986,689,PE,Pensionado,2014-07-01,,
+2761,2986,689,45,Pensionado,2014-07-01,,
 2762,2990,377,10,Montacarguista,2013-02-28,,
 2763,2994,583,10,Programador,2015-05-23,,2021-02-21
 2764,2994,142,10,Electricista,2023-01-30,,2026-01-26
@@ -2774,7 +2774,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2773,2996,141,10,Arquitecto,2001-12-15,,2006-12-30
 2774,2996,266,10,Cajero,2007-02-10,,2009-09-13
 2775,2996,377,10,Carnicero,2010-07-26,,2023-02-24
-2776,2996,689,PE,Pensionado,2023-02-24,,
+2776,2996,689,45,Pensionado,2023-02-24,,
 2777,2999,261,10,Electricista,2022-03-21,,
 2778,3001,26,32,Estudiante,2015-02-11,2027-07-31,
 2779,3002,355,10,Programador,1984-02-04,,1989-02-19
@@ -2813,7 +2813,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2812,3047,463,10,Ingeniero de calidad,2005-09-21,,2018-03-16
 2813,3047,463,10,Montacarguista,2018-03-16,,2019-01-07
 2814,3047,462,10,Agente de call center,2019-01-07,,2026-08-27
-2815,3047,689,PE,Pensionado,2026-11-02,,
+2815,3047,689,45,Pensionado,2026-11-02,,
 2816,3052,187,10,Fresador,2005-01-10,,2005-07-18
 2817,3052,141,10,Operador de grúa,2006-12-31,,2020-05-11
 2818,3052,266,10,Empacador,2020-05-11,,
@@ -2826,7 +2826,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2825,3067,355,10,Inspector de calidad,2005-02-01,,2006-01-13
 2826,3067,366,10,Gerente de tienda,2006-09-03,,2017-08-29
 2827,3067,210,10,Inspector de calidad,2019-05-21,,2026-06-07
-2828,3067,689,PE,Pensionado,2026-11-02,,
+2828,3067,689,45,Pensionado,2026-11-02,,
 2829,3070,261,10,Montacarguista,2008-08-28,,2014-02-21
 2830,3070,266,10,Auxiliar contable,2014-02-21,,2017-06-27
 2831,3070,463,10,Ingeniero de procesos,2017-06-27,,2022-06-04
@@ -2845,7 +2845,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2844,3076,355,10,Inspector de calidad,2017-01-13,,2017-11-02
 2845,3076,281,10,Auxiliar contable,2017-11-02,,2019-02-06
 2846,3076,355,10,Supervisor,2020-05-04,,2021-12-01
-2847,3076,689,PE,Pensionado,2021-12-01,,
+2847,3076,689,45,Pensionado,2021-12-01,,
 2848,3079,689,33,,2013-11-24,,
 2849,3090,440,10,Almacenista,2017-05-11,,2022-07-17
 2850,3090,614,10,Asistente de dirección,2022-11-29,,
@@ -2911,7 +2911,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2910,3165,152,10,Ejecutivo de ventas,1984-12-16,,1996-06-06
 2911,3165,182,10,Inspector de calidad,1996-06-06,,2017-07-12
 2912,3165,143,10,Operador de producción,2017-09-01,,2021-12-10
-2913,3165,690,PE,Pensionado,2021-12-10,,
+2913,3165,690,45,Pensionado,2021-12-10,,
 2914,3169,749,44,Trabajador independiente,2008-03-01,,
 2915,3173,440,10,Instalador de redes,1989-03-11,,1993-08-06
 2916,3173,182,10,Jefe de producción,1994-06-09,,1997-08-17
@@ -2921,7 +2921,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2920,3173,143,10,Analista,2013-10-08,,2017-01-28
 2921,3173,414,10,Inspector de calidad,2017-01-28,,2026-01-28
 2922,3173,215,10,Operador de producción,2026-01-28,,2026-10-01
-2923,3173,690,PE,Pensionado,2026-11-02,,
+2923,3173,690,45,Pensionado,2026-11-02,,
 2924,3176,614,10,Auxiliar de enfermería,1993-07-10,,2015-05-21
 2925,3176,415,10,Fresador,2016-09-10,,2026-05-01
 2926,3176,440,10,Asesor financiero,2026-05-01,,
@@ -2963,7 +2963,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2962,3209,182,10,Carnicero,2004-06-30,,2007-04-17
 2963,3209,552,10,Instalador de redes,2007-04-17,,2016-06-09
 2964,3209,215,10,Auxiliar administrativo,2016-11-23,,2020-05-08
-2965,3209,690,PE,Pensionado,2020-05-08,,
+2965,3209,690,45,Pensionado,2020-05-08,,
 2966,3211,690,33,,2024-01-16,,
 2967,3219,218,10,Operador de maquinaria,1996-06-13,,2007-09-20
 2968,3219,237,10,Ingeniero de calidad,2008-08-27,,2016-11-25
@@ -2984,7 +2984,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2983,3239,119,10,Operador de producción,2008-06-20,,2014-05-25
 2984,3239,649,10,Electricista,2014-05-25,,2018-11-11
 2985,3239,144,10,Auditor,2018-11-11,,2021-08-04
-2986,3239,691,PE,Pensionado,2022-03-01,,
+2986,3239,691,45,Pensionado,2022-03-01,,
 2987,3243,771,38,Contador,2006-12-11,,
 2988,3246,174,10,Hostess,1961-12-14,,1971-04-26
 2989,3246,289,10,Agente de call center,1971-04-26,,1977-07-31
@@ -2996,7 +2996,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 2995,3246,641,10,Intendente,1996-02-27,,1997-05-10
 2996,3246,118,10,Supervisor,1997-05-10,,2005-08-16
 2997,3246,373,10,Instalador de redes,2005-08-16,,2005-12-14
-2998,3246,691,PE,Pensionado,2005-12-14,,
+2998,3246,691,45,Pensionado,2005-12-14,,
 2999,3248,299,10,Comprador,1999-11-29,,2005-01-02
 3000,3248,641,10,Operador de grúa,2005-01-02,,2017-05-27
 3001,3248,648,10,Jefe de producción,2017-05-27,,2026-02-01
@@ -3018,7 +3018,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3017,3268,115,10,Repartidor,1993-12-20,,2003-06-04
 3018,3268,493,10,Instalador de redes,2004-07-22,,2013-07-09
 3019,3268,119,10,Operador de maquinaria,2013-07-09,,2024-07-08
-3020,3268,691,PE,Pensionado,2024-07-08,,
+3020,3268,691,45,Pensionado,2024-07-08,,
 3021,3272,745,42,Analista administrativo,2023-11-11,,
 3022,3274,745,42,Especialista técnico,2023-10-08,,
 3023,3276,174,10,Encargado de almacén,1992-05-09,,2018-04-14
@@ -3035,7 +3035,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3034,3290,300,10,Capacitador,1977-10-12,,1992-06-20
 3035,3290,289,10,Gestor de cobranza,1993-04-12,,1996-03-16
 3036,3290,607,10,Empacador,1996-03-16,,2014-10-04
-3037,3290,691,PE,Pensionado,2014-10-12,,
+3037,3290,691,45,Pensionado,2014-10-12,,
 3038,3292,607,10,Supervisor,2000-10-01,,2006-07-01
 3039,3292,237,10,Electricista,2006-07-01,,
 3040,3292,641,10,Repartidor,2018-12-13,,
@@ -3065,7 +3065,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3064,3321,299,10,Instalador de redes,2000-08-17,,2010-12-11
 3065,3321,607,10,Jefe de producción,2011-07-13,,2012-03-21
 3066,3321,193,10,Secretaria,2012-03-21,,2025-01-22
-3067,3321,691,PE,Pensionado,2025-01-22,,
+3067,3321,691,45,Pensionado,2025-01-22,,
 3068,3327,373,10,Archivista,2021-08-05,,
 3069,3329,691,33,,2017-11-07,,
 3070,3332,373,10,Electricista,2018-12-29,,
@@ -3094,7 +3094,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3093,3360,144,10,Carpintero,1964-06-23,,1984-06-28
 3094,3360,237,10,Inspector de calidad,1986-01-06,,2000-05-17
 3095,3360,119,10,Operador de maquinaria,2000-05-17,,2005-08-19
-3096,3360,691,PE,Pensionado,2005-08-19,,
+3096,3360,691,45,Pensionado,2005-08-19,,
 3097,3364,119,10,Ayudante general,1986-08-12,,2024-11-14
 3098,3364,300,10,Instalador de redes,2024-11-14,,2026-09-13
 3099,3368,537,10,Técnico electrónico,2006-04-04,,2022-11-01
@@ -3104,7 +3104,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3103,3371,144,10,Operador de grúa,1975-12-27,,1977-03-13
 3104,3371,483,10,Supervisor,1978-12-30,,2001-10-08
 3105,3371,373,10,Abogado,2001-10-08,,2012-09-22
-3106,3371,691,PE,Pensionado,2012-09-22,,
+3106,3371,691,45,Pensionado,2012-09-22,,
 3107,3374,649,10,Despachador,2008-06-07,,2010-05-15
 3108,3374,193,10,Mensajero,2011-01-08,,2015-09-09
 3109,3374,119,10,Ingeniero de calidad,2017-02-05,,2019-05-04
@@ -3190,7 +3190,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3189,3457,372,10,Cortador,1996-06-14,,2010-07-08
 3190,3457,503,10,Capacitador,2010-07-08,,2016-05-21
 3191,3457,447,10,Plomero,2016-05-21,,2016-11-08
-3192,3457,692,PE,Pensionado,2016-11-08,,
+3192,3457,692,45,Pensionado,2016-11-08,,
 3193,3461,163,10,Lavaplatos,2016-08-25,,
 3194,3464,248,10,Velador,1999-10-05,,2001-01-06
 3195,3464,371,10,Empacador,2002-09-05,,2006-11-17
@@ -3222,7 +3222,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3221,3493,372,10,Operador de producción,2010-03-21,,2010-11-15
 3222,3493,503,10,Ordeñador,2012-09-08,,2014-11-27
 3223,3493,447,10,Gestor de cobranza,2014-11-27,,2015-07-20
-3224,3493,692,PE,Pensionado,2015-07-20,,
+3224,3493,692,45,Pensionado,2015-07-20,,
 3225,3497,163,10,Lavaplatos,2022-03-04,,
 3226,3501,163,10,Auditor,1977-01-05,,1989-07-28
 3227,3501,248,10,Agente de call center,1990-06-09,,1996-11-15
@@ -3231,7 +3231,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3230,3501,518,10,Supervisor,2012-12-06,,2015-07-30
 3231,3501,163,10,Técnico de mantenimiento,2015-07-30,,2016-04-21
 3232,3501,372,10,Técnico de mantenimiento,2016-04-21,,2017-01-05
-3233,3501,692,PE,Pensionado,2017-01-05,,
+3233,3501,692,45,Pensionado,2017-01-05,,
 3234,3504,248,10,Capacitador,2020-02-24,,
 3235,3507,163,10,Camarista,2026-07-30,,
 3236,3515,421,10,Estibador,2023-10-04,,
@@ -3256,7 +3256,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3255,3529,153,10,Auxiliar administrativo,2007-04-27,,2013-07-06
 3256,3529,421,10,Ayudante general,2013-07-06,,2014-02-13
 3257,3529,159,10,Ayudante general,2014-02-13,,2023-01-21
-3258,3529,693,PE,Pensionado,2023-01-21,,
+3258,3529,693,45,Pensionado,2023-01-21,,
 3259,3532,421,10,Estibador,2025-10-25,,
 3260,3533,437,10,Lavaplatos,2003-11-16,,2007-09-03
 3261,3533,159,10,Operador de montacargas,2009-01-29,,2013-03-10
@@ -3343,7 +3343,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3342,3621,472,10,Agente de call center,1971-08-18,,1983-10-26
 3343,3621,132,10,Secretaria,1983-10-26,,2001-06-09
 3344,3621,393,10,Ingeniero de procesos,2002-11-06,,2012-08-18
-3345,3621,694,PE,Pensionado,2012-08-18,,
+3345,3621,694,45,Pensionado,2012-08-18,,
 3346,3623,329,10,Encargado de almacén,2016-11-22,,2022-08-05
 3347,3623,202,10,Archivista,2024-02-01,,
 3348,3629,164,10,Jardinero,2019-11-16,,2023-12-19
@@ -3360,7 +3360,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3359,3636,621,10,Mensajero,2010-03-07,,2011-07-21
 3360,3636,263,10,Inspector de calidad,2011-07-21,,2015-02-13
 3361,3636,621,10,Operador de maquinaria,2016-10-18,,2021-10-14
-3362,3636,694,PE,Pensionado,2021-10-14,,
+3362,3636,694,45,Pensionado,2021-10-14,,
 3363,3640,551,10,Operador de producción,1984-07-14,,1995-10-06
 3364,3640,656,10,Encargado de almacén,1996-11-12,,2006-02-11
 3365,3640,164,10,Analista,2006-02-11,,
@@ -3373,7 +3373,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3372,3644,621,10,Operador de producción,2009-03-07,,2025-11-10
 3373,3644,621,10,Auxiliar administrativo,2025-11-10,,2025-12-06
 3374,3644,551,10,Montacarguista,2025-12-06,,2026-06-02
-3375,3644,694,PE,Pensionado,2026-06-02,,
+3375,3644,694,45,Pensionado,2026-06-02,,
 3376,3647,361,10,Barista,1996-07-21,,1999-04-13
 3377,3647,263,10,Jefe de producción,1999-04-13,,2026-02-24
 3378,3647,263,10,Operador de maquinaria,2026-02-24,,
@@ -3383,7 +3383,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3382,3659,472,10,Instalador de redes,2006-03-11,,2022-09-29
 3383,3659,140,10,Operador de montacargas,2022-09-29,,2025-12-12
 3384,3659,472,10,Agente de call center,2026-04-12,,2026-05-05
-3385,3659,694,PE,Pensionado,2026-11-02,,
+3385,3659,694,45,Pensionado,2026-11-02,,
 3386,3662,202,10,Empacador,1999-10-26,,2020-06-01
 3387,3662,263,10,Jefe de producción,2020-07-09,,2021-11-04
 3388,3662,656,10,Operador de maquinaria,2021-11-04,,
@@ -3402,7 +3402,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3401,3673,472,10,Chofer,1988-09-17,,1992-02-20
 3402,3673,446,10,Analista,1992-02-20,,1994-08-24
 3403,3673,132,10,Montacarguista,1996-04-13,,2015-07-19
-3404,3673,694,PE,Pensionado,2015-07-19,,
+3404,3673,694,45,Pensionado,2015-07-19,,
 3405,3676,202,10,Jefe de producción,1999-11-04,,2002-10-15
 3406,3676,361,10,Camarista,2002-10-15,,2009-12-22
 3407,3676,392,10,Técnico en refrigeración,2010-10-14,,2012-09-23
@@ -3418,7 +3418,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3417,3683,361,10,Programador,2001-11-12,,2005-10-31
 3418,3683,656,10,Abogado,2005-10-31,,2017-01-26
 3419,3683,472,10,Electricista,2017-01-26,,2019-03-23
-3420,3683,694,PE,Pensionado,2019-03-23,,
+3420,3683,694,45,Pensionado,2019-03-23,,
 3421,3686,656,10,Fresador,2001-12-21,,2012-11-03
 3422,3686,132,10,Asistente de dirección,2014-05-19,,2019-04-09
 3423,3686,132,10,Montacarguista,2020-05-26,,2022-11-20
@@ -3428,7 +3428,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3427,3692,132,10,Diseñador gráfico,2005-11-01,,2008-07-11
 3428,3692,621,10,Archivista,2008-07-11,,2018-09-29
 3429,3692,164,10,Secretaria,2019-07-30,,2026-04-21
-3430,3692,694,PE,Pensionado,2026-04-21,,
+3430,3692,694,45,Pensionado,2026-04-21,,
 3431,3706,270,10,Velador,1985-07-17,,1990-04-15
 3432,3706,219,10,Auxiliar contable,1990-07-09,,1995-01-26
 3433,3706,270,10,Supervisor,1995-01-26,,2007-08-27
@@ -3472,7 +3472,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3471,3746,581,10,Instalador de redes,1977-03-22,,2008-07-06
 3472,3746,522,10,Promotor,2008-07-06,,2018-10-10
 3473,3746,220,10,Inspector de calidad,2018-10-10,,2020-03-22
-3474,3746,695,PE,Pensionado,2020-03-22,,
+3474,3746,695,45,Pensionado,2020-03-22,,
 3475,3748,93,32,Estudiante,2021-03-01,2027-07-31,
 3476,3749,522,10,Promotor,2003-06-09,,2018-01-07
 3477,3749,139,10,Ayudante general,2018-06-10,,2024-06-20
@@ -3513,7 +3513,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3512,3790,497,10,Gerente de tienda,2013-08-05,,2022-06-11
 3513,3790,139,10,Recepcionista,2022-06-11,,2025-12-28
 3514,3790,445,10,Asesor financiero,2025-12-28,,2026-01-17
-3515,3790,695,PE,Pensionado,2026-11-02,,
+3515,3790,695,45,Pensionado,2026-11-02,,
 3516,3792,581,10,Archivista,2004-02-10,,2011-12-24
 3517,3792,522,10,Auxiliar administrativo,2011-12-24,,2018-04-14
 3518,3792,139,10,Jefe de producción,2018-04-14,,
@@ -3542,7 +3542,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3541,3813,522,10,Promotor,1989-05-27,,1992-02-18
 3542,3813,139,10,Programador,1992-02-18,,1996-05-03
 3543,3813,138,10,Jefe de producción,1996-05-03,,2003-04-10
-3544,3813,695,PE,Pensionado,2003-04-10,,
+3544,3813,695,45,Pensionado,2003-04-10,,
 3545,3818,219,10,Costurera,1996-10-29,,2009-10-01
 3546,3818,444,10,Mensajero,2009-10-01,,2013-04-25
 3547,3818,521,10,Reclutador,2013-04-25,,2015-08-29
@@ -3559,7 +3559,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3558,3824,581,10,Abogado,2007-10-12,,2011-07-20
 3559,3824,497,10,Empacador,2011-07-20,,2013-10-19
 3560,3824,522,10,Auxiliar contable,2015-04-14,,2016-08-16
-3561,3824,695,PE,Pensionado,2016-08-16,,
+3561,3824,695,45,Pensionado,2016-08-16,,
 3562,3830,774,38,Reclutador,2023-02-01,,
 3563,3834,138,10,Operador de maquinaria,1993-10-21,,1994-12-06
 3564,3834,220,10,Costurera,1996-06-27,,2007-05-05
@@ -3577,7 +3577,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3576,3857,317,10,Capturista de datos,2012-03-04,,2016-06-24
 3577,3857,317,10,Velador,2018-06-09,,2021-02-05
 3578,3857,513,10,Soporte técnico,2021-02-05,,2025-01-07
-3579,3857,696,PE,Pensionado,2025-01-07,,
+3579,3857,696,45,Pensionado,2025-01-07,,
 3580,3863,94,32,Estudiante,2025-03-26,2027-07-31,
 3581,3864,176,10,Instalador de redes,1998-07-25,,2010-11-18
 3582,3864,545,10,Ejecutivo de ventas,2010-11-18,,2016-11-09
@@ -3604,19 +3604,19 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3603,3871,547,10,Cajero,2012-11-06,,2015-04-25
 3604,3871,740,40,,2015-04-26,,2016-09-07
 3605,3871,514,10,Agente de call center,2016-11-06,,2018-03-21
-3606,3871,696,PE,Pensionado,2025-02-05,,2026-05-29
+3606,3871,696,45,Pensionado,2025-02-05,,2026-05-29
 3607,3872,471,10,Soldador,1993-08-27,,1994-06-28
 3608,3872,114,10,Auxiliar de enfermería,1995-10-15,,2007-02-19
 3609,3872,114,10,Velador,2007-04-06,,2014-05-17
 3610,3872,317,10,Repartidor,2014-05-17,,2016-10-03
 3611,3872,568,10,Agente de call center,2016-10-03,,2026-03-10
-3612,3873,696,PE,Pensionado,2026-03-11,,
+3612,3873,696,45,Pensionado,2026-03-11,,
 3613,3876,207,10,Inspector de calidad,1978-06-02,,1987-02-08
 3614,3876,260,10,Jardinero,1987-02-08,,1990-05-07
 3615,3876,207,10,Técnico de mantenimiento,1991-04-03,,1994-02-02
 3616,3876,545,10,Repartidor,1996-01-16,,2008-06-09
 3617,3876,207,10,Supervisor,2008-06-09,,2019-12-01
-3618,3876,696,PE,Pensionado,2020-06-02,,
+3618,3876,696,45,Pensionado,2020-06-02,,
 3619,3882,545,10,Despachador,2004-08-09,,2016-12-06
 3620,3882,545,10,Cajero,2016-12-06,,2021-05-29
 3621,3882,311,10,Empacador,2021-05-29,,2026-08-15
@@ -3637,7 +3637,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3636,3911,259,10,Técnico en refrigeración,1994-04-11,,1999-02-23
 3637,3911,547,10,Empacador,2000-05-30,,2007-01-09
 3638,3911,207,10,Contador,2007-01-09,,2026-04-18
-3639,3911,696,PE,Pensionado,2026-11-02,,
+3639,3911,696,45,Pensionado,2026-11-02,,
 3640,3912,94,32,Estudiante,2025-12-29,2027-07-31,
 3641,3914,94,32,Estudiante,2024-03-07,2027-07-31,
 3642,3917,588,10,Montacarguista,1975-07-11,,1977-06-14
@@ -3648,7 +3648,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3647,3917,569,10,Agente de call center,1994-09-29,,2010-10-25
 3648,3917,358,10,Empacador,2012-01-21,,2012-10-28
 3649,3917,587,10,Inspector de calidad,2014-05-23,,2018-07-11
-3650,3917,696,PE,Pensionado,2018-07-11,,
+3650,3917,696,45,Pensionado,2018-07-11,,
 3651,3921,696,33,,2019-06-05,,
 3652,3923,524,10,Agente de call center,1986-08-27,,1989-06-20
 3653,3923,259,10,Electricista,1990-02-24,,1990-12-26
@@ -3693,13 +3693,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3692,3949,310,10,Empacador,1996-12-21,,1999-07-12
 3693,3949,311,10,Estibador,2000-03-10,,2013-04-21
 3694,3949,259,10,Secretaria,2014-09-05,,2014-12-04
-3695,3949,696,PE,Pensionado,2014-12-04,,
+3695,3949,696,45,Pensionado,2014-12-04,,
 3696,3952,547,10,Cajero,2018-05-29,,
 3697,3954,358,10,Ingeniero de calidad,1972-08-31,,1981-05-25
 3698,3954,260,10,Instalador de redes,1981-05-25,,1982-07-24
 3699,3954,260,10,Auditor,1983-10-31,,1996-07-22
 3700,3954,259,10,Técnico en refrigeración,1996-10-13,,2018-08-31
-3701,3954,696,PE,Pensionado,2018-08-31,,
+3701,3954,696,45,Pensionado,2018-08-31,,
 3702,3959,207,10,Operador de producción,2010-08-04,,2019-05-11
 3703,3959,569,10,Agente de call center,2019-05-11,,2023-09-13
 3704,3959,587,10,Pintor,2023-09-13,,2025-10-08
@@ -3742,7 +3742,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3741,3997,569,10,Agente de call center,1976-02-10,,1986-06-22
 3742,3997,260,10,Agente de call center,1986-06-22,,2016-02-01
 3743,3997,259,10,Gerente de recursos humanos,2016-02-01,,2017-02-10
-3744,3997,696,PE,Pensionado,2017-02-10,,
+3744,3997,696,45,Pensionado,2017-02-10,,
 3745,4000,514,10,Diseñador gráfico,2013-05-15,,2018-01-07
 3746,4000,547,10,Despachador,2018-01-07,,2020-04-04
 3747,4000,514,10,Gestor de cobranza,2020-04-04,,2024-06-05
@@ -3774,7 +3774,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3773,4017,311,10,Ejecutivo de ventas,1995-10-29,,1999-11-11
 3774,4017,311,10,Asesor inmobiliario,1999-11-11,,2001-04-24
 3775,4017,311,10,Repartidor,2001-04-24,,2012-10-23
-3776,4017,696,PE,Pensionado,2012-10-23,,
+3776,4017,696,45,Pensionado,2012-10-23,,
 3777,4020,310,10,Ayudante general,2020-04-17,,
 3778,4022,568,10,Agente de call center,1999-12-13,,2001-09-05
 3779,4022,587,10,Operador de producción,2001-09-05,,2015-10-17
@@ -3806,7 +3806,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3805,4045,602,10,Despachador,1997-07-07,,2002-12-30
 3806,4045,114,10,Psicólogo,2003-10-07,,2005-04-17
 3807,4045,514,10,Instalador de redes,2005-04-17,,2021-10-02
-3808,4045,696,PE,Pensionado,2021-10-02,,
+3808,4045,696,45,Pensionado,2021-10-02,,
 3809,4047,569,10,Agente de call center,2016-06-12,,2018-07-27
 3810,4047,524,10,Guardia de seguridad,2020-01-27,,
 3811,4050,696,33,,2023-09-23,,
@@ -3867,14 +3867,14 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3866,4103,602,10,Programador,2014-09-30,,2017-11-08
 3867,4103,317,10,Cajero,2019-07-08,,2022-06-19
 3868,4103,260,10,Agente de call center,2023-06-11,,2026-06-05
-3869,4103,696,PE,Pensionado,2026-06-05,,
+3869,4103,696,45,Pensionado,2026-06-05,,
 3870,4107,95,32,Estudiante,2019-09-02,2027-07-31,
 3871,4108,524,10,Chofer,1982-09-26,,1986-02-28
 3872,4108,556,10,Jefe de producción,1986-02-28,,2010-02-27
 3873,4108,543,10,Comprador,2010-06-19,,2014-02-13
 3874,4108,568,10,Guardia de seguridad,2014-02-13,,2020-01-03
 3875,4108,547,10,Soporte técnico,2021-02-05,,2024-09-26
-3876,4108,696,PE,Pensionado,2024-09-26,,
+3876,4108,696,45,Pensionado,2024-09-26,,
 3877,4113,545,10,Ayudante general,1994-06-09,,1995-02-04
 3878,4113,556,10,Ingeniero de procesos,1995-02-04,,2003-11-29
 3879,4113,612,10,Operador de producción,2003-11-29,,2022-03-07
@@ -3901,7 +3901,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3900,4159,154,10,Vendedor,1996-09-08,,2012-08-10
 3901,4159,225,10,Auxiliar administrativo,2012-08-10,,2017-07-01
 3902,4159,155,10,Cajero,2017-10-25,,2022-08-19
-3903,4159,697,PE,Pensionado,2022-08-19,,
+3903,4159,697,45,Pensionado,2022-08-19,,
 3904,4160,43,32,Estudiante,2024-08-16,2027-07-31,
 3905,4162,44,32,Estudiante,2022-03-13,2027-07-31,
 3906,4166,249,10,Analista,2026-08-17,,
@@ -3959,12 +3959,12 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3958,4202,131,10,Operador de maquinaria,2021-05-20,,2026-05-05
 3959,4202,250,10,Empacador,2026-05-05,,2026-08-21
 3960,4202,250,10,Comprador,2026-08-21,,2026-08-26
-3961,4202,697,PE,Pensionado,2026-11-02,,
+3961,4202,697,45,Pensionado,2026-11-02,,
 3962,4205,43,32,Estudiante,2018-02-27,2027-07-31,
 3963,4206,155,10,Auxiliar administrativo,1966-12-08,,1974-09-05
 3964,4206,226,10,Auxiliar administrativo,1975-09-13,,1976-11-01
 3965,4206,249,10,Empacador,1977-01-22,,2007-12-08
-3966,4206,697,PE,Pensionado,2007-12-08,,
+3966,4206,697,45,Pensionado,2007-12-08,,
 3967,4209,226,10,Recepcionista,1989-11-25,,1994-07-26
 3968,4209,131,10,Operador de planta,1994-07-26,,1996-03-08
 3969,4209,226,10,Gerente de tienda,1996-03-08,,2016-08-08
@@ -3994,7 +3994,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 3993,4231,250,10,Operador de maquinaria,1985-08-27,,2000-07-08
 3994,4231,225,10,Gerente de tienda,2000-07-08,,2010-10-30
 3995,4231,249,10,Montacarguista,2010-10-30,,2013-01-05
-3996,4231,697,PE,Pensionado,2013-01-05,,
+3996,4231,697,45,Pensionado,2013-01-05,,
 3997,4235,226,10,Promotor,1969-04-01,,1970-08-27
 3998,4235,225,10,Repartidor,1971-10-08,,1989-02-25
 3999,4235,155,10,Gerente de tienda,1989-04-23,,2001-09-02
@@ -4002,7 +4002,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4001,4235,226,10,Chofer,2005-01-16,,2006-08-20
 4002,4235,250,10,Operador de montacargas,2006-08-20,,2008-06-30
 4003,4235,249,10,Ingeniero de calidad,2008-06-30,,2014-04-01
-4004,4235,697,PE,Pensionado,2014-04-01,,
+4004,4235,697,45,Pensionado,2014-04-01,,
 4005,4239,155,10,Auxiliar contable,1967-06-03,,1970-03-14
 4006,4239,131,10,Ingeniero de procesos,1970-03-14,,1970-11-27
 4007,4239,131,10,Archivista,1970-11-27,,1972-12-10
@@ -4013,7 +4013,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4012,4239,225,10,Empacador,2008-02-09,,2009-07-22
 4013,4239,131,10,Topógrafo,2010-09-07,,2011-08-09
 4014,4239,155,10,Ejecutivo de ventas,2012-04-04,,2012-06-03
-4015,4239,697,PE,Pensionado,2012-06-03,,
+4015,4239,697,45,Pensionado,2012-06-03,,
 4016,4243,226,10,Encargado de almacén,2025-10-09,,2026-07-28
 4017,4243,225,10,Vendedor,2026-07-28,,
 4018,4244,155,10,Estibador,2012-08-11,,2024-07-27
@@ -4022,7 +4022,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4021,4246,249,10,Empacador,1975-12-28,,1986-08-06
 4022,4246,155,10,Supervisor,1986-08-06,,1996-09-17
 4023,4246,131,10,Ingeniero de procesos,1997-12-14,,2011-08-12
-4024,4246,697,PE,Pensionado,2011-08-12,,
+4024,4246,697,45,Pensionado,2011-08-12,,
 4025,4248,155,10,Promotor,2017-05-20,,2020-07-26
 4026,4248,155,10,Reclutador,2020-09-17,,
 4027,4253,44,32,Estudiante,2018-12-21,2027-07-31,
@@ -4037,7 +4037,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4036,4263,154,10,Repartidor,2004-11-07,,2005-10-13
 4037,4263,154,10,Contador,2005-10-13,,2006-05-15
 4038,4263,226,10,Analista,2006-05-15,,2021-10-08
-4039,4263,697,PE,Pensionado,2021-10-08,,
+4039,4263,697,45,Pensionado,2021-10-08,,
 4040,4268,249,10,Ingeniero de procesos,2012-09-20,,2023-01-29
 4041,4268,249,10,Soldador,2023-01-29,,2026-03-11
 4042,4268,226,10,Despachador,2026-03-11,,
@@ -4056,7 +4056,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4055,4286,131,10,Reclutador,1989-08-16,,2003-02-16
 4056,4286,155,10,Despachador,2003-11-16,,2004-06-15
 4057,4286,131,10,Recepcionista,2004-06-15,,2018-11-26
-4058,4286,697,PE,Pensionado,2018-11-26,,
+4058,4286,697,45,Pensionado,2018-11-26,,
 4059,4289,43,32,Estudiante,2025-10-03,2027-07-31,
 4060,4290,250,10,Asistente de dirección,2008-08-20,,2021-02-06
 4061,4290,155,10,Gerente de tienda,2021-02-06,,2025-04-20
@@ -4084,7 +4084,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4083,4324,470,10,Repartidor,1966-05-06,,1981-09-14
 4084,4324,282,10,Instalador de redes,1983-08-18,,1999-02-18
 4085,4324,283,10,Asesor financiero,2001-01-18,,2009-05-06
-4086,4324,698,PE,Pensionado,2009-05-06,,
+4086,4324,698,45,Pensionado,2009-05-06,,
 4087,4328,347,10,Ingeniero de procesos,1994-03-17,,1998-09-07
 4088,4328,347,10,Comprador,1998-09-07,,2002-06-15
 4089,4328,406,10,Operador de grúa,2004-03-06,,2015-02-09
@@ -4099,12 +4099,12 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4098,4333,443,10,Despachador,2015-01-31,,2019-06-13
 4099,4333,280,10,Agente de call center,2019-06-13,,2025-01-21
 4100,4333,433,10,Operador de maquinaria,2025-12-23,,2026-04-10
-4101,4333,698,PE,Pensionado,2026-04-10,,
+4101,4333,698,45,Pensionado,2026-04-10,,
 4102,4337,470,10,Cajero,1982-08-06,,1990-04-30
 4103,4337,464,10,Gerente de tienda,1990-07-10,,1992-01-23
 4104,4337,157,10,Empacador,1992-01-23,,2000-08-03
 4105,4337,240,10,Montacarguista,2000-08-03,,2018-08-06
-4106,4337,698,PE,Pensionado,2018-08-06,,
+4106,4337,698,45,Pensionado,2018-08-06,,
 4107,4342,464,10,Ejecutivo de ventas,2002-05-06,,2012-08-27
 4108,4342,428,10,Vendedor,2013-08-05,,2016-05-07
 4109,4342,469,10,Ejecutivo de ventas,2017-11-20,,2020-09-01
@@ -4145,7 +4145,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4144,4389,407,10,Ingeniero civil,1975-07-11,,1979-03-22
 4145,4389,282,10,Agente de call center,1980-07-05,,1982-06-29
 4146,4389,464,10,Ejecutivo de ventas,1983-08-04,,2012-07-11
-4147,4389,698,PE,Pensionado,2012-07-11,,
+4147,4389,698,45,Pensionado,2012-07-11,,
 4148,4392,433,10,Supervisor,2016-11-01,,2018-08-12
 4149,4392,469,10,Repartidor,2019-07-10,,2026-02-03
 4150,4400,251,10,Agente de call center,2018-02-27,,
@@ -4223,7 +4223,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4222,4486,282,10,Instalador de redes,2014-08-31,,2018-07-27
 4223,4486,347,10,Abogado,2018-07-27,,2020-02-05
 4224,4486,595,10,Archivista,2021-07-05,,2025-12-06
-4225,4486,698,PE,Pensionado,2025-12-06,,
+4225,4486,698,45,Pensionado,2025-12-06,,
 4226,4490,306,10,Empacador,2026-01-08,,
 4227,4493,97,32,Estudiante,2025-09-26,2027-07-31,2026-10-20
 4228,4505,487,10,Reclutador,2007-09-07,,
@@ -4239,7 +4239,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4238,4517,487,10,Empacador,2005-10-13,,2014-07-01
 4239,4517,625,10,Ejecutivo de ventas,2014-07-01,,2015-09-01
 4240,4517,625,10,Comprador,2015-09-01,,2017-08-02
-4241,4517,699,PE,Pensionado,2017-08-02,,
+4241,4517,699,45,Pensionado,2017-08-02,,
 4242,4522,625,10,Promotor,1984-10-22,,1989-02-27
 4243,4522,487,10,Vendedor,1989-02-27,,1996-07-23
 4244,4522,487,10,Empacador,1996-07-23,,2016-04-19
@@ -4263,7 +4263,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4262,4536,625,10,Reclutador,2014-02-07,,2017-03-22
 4263,4536,625,10,Técnico de mantenimiento,2018-03-15,,2019-11-15
 4264,4536,625,10,Vendedor,2019-11-15,,2023-07-28
-4265,4536,699,PE,Pensionado,2023-07-28,,
+4265,4536,699,45,Pensionado,2023-07-28,,
 4266,4539,101,32,Estudiante,2021-11-23,2027-07-31,
 4267,4543,487,10,Vendedor,2025-09-21,,
 4268,4546,487,10,Ejecutivo de ventas,2020-04-24,,
@@ -4276,7 +4276,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4275,4555,625,10,Promotor,1990-04-29,,2007-09-29
 4276,4555,625,10,Estibador,2007-09-29,,2009-12-23
 4277,4555,625,10,Repartidor,2010-04-29,,2010-10-22
-4278,4555,699,PE,Pensionado,2010-10-22,,
+4278,4555,699,45,Pensionado,2010-10-22,,
 4279,4558,487,10,Chofer,2021-10-21,,2024-09-16
 4280,4558,487,10,Empacador,2024-09-16,,2026-01-30
 4281,4558,625,10,Recepcionista,2026-01-30,,
@@ -4289,7 +4289,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4288,4563,487,10,Despachador,2010-10-08,,2025-06-28
 4289,4563,487,10,Despachador,2025-06-28,,2026-01-15
 4290,4563,625,10,Cajero,2026-01-15,,2026-09-28
-4291,4563,699,PE,Pensionado,2026-11-02,,
+4291,4563,699,45,Pensionado,2026-11-02,,
 4292,4568,778,38,Gerente de recursos humanos,2022-04-29,,
 4293,4575,179,10,Estibador,2003-10-09,,2006-01-14
 4294,4575,383,10,Nutriólogo,2006-01-14,,2009-08-18
@@ -4320,7 +4320,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4319,4599,323,10,Almacenista,1986-02-25,,1998-07-08
 4320,4599,194,10,Operador de montacargas,2000-02-26,,2015-12-08
 4321,4599,307,10,Ejecutivo de ventas,2016-08-13,,2020-04-21
-4322,4599,700,PE,Pensionado,2020-04-21,,
+4322,4599,700,45,Pensionado,2020-04-21,,
 4323,4604,486,10,Chofer,1996-07-06,,1999-12-02
 4324,4604,320,10,Estibador,1999-12-02,,2001-01-17
 4325,4604,383,10,Auxiliar contable,2002-08-16,,2003-07-20
@@ -4358,7 +4358,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4357,4656,244,10,Soldador,1996-11-25,,2004-12-26
 4358,4656,485,10,Almacenista,2004-12-26,,2012-06-07
 4359,4656,160,10,Operador de producción,2012-06-07,,2026-05-05
-4360,4656,701,PE,Pensionado,2026-11-02,,
+4360,4656,701,45,Pensionado,2026-11-02,,
 4361,4661,320,10,Capturista de datos,2026-01-06,,
 4362,4663,172,10,Almacenista,2026-08-05,,
 4363,4664,617,10,Soldador,1964-07-06,,1977-08-26
@@ -4366,7 +4366,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4365,4664,603,10,Operador de maquinaria,1987-10-15,,1988-12-14
 4366,4664,579,10,Empacador,1990-05-23,,1994-09-23
 4367,4664,399,10,Diseñador gráfico,1996-02-21,,2007-07-06
-4368,4664,700,PE,Pensionado,2007-07-06,,
+4368,4664,700,45,Pensionado,2007-07-06,,
 4369,4668,453,10,Jardinero,2008-05-23,,2011-09-17
 4370,4668,468,10,Estibador,2011-09-17,,
 4371,4670,106,32,Estudiante,2024-11-29,2027-07-31,
@@ -4376,7 +4376,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4375,4673,178,10,Operador de producción,1987-07-01,,2000-09-07
 4376,4673,120,10,Analista,2002-05-18,,2006-04-16
 4377,4673,323,10,Gerente de tienda,2007-10-15,,2017-10-01
-4378,4673,701,PE,Pensionado,2018-03-09,,
+4378,4673,701,45,Pensionado,2018-03-09,,
 4379,4676,526,10,Arquitecto,2019-02-18,,
 4380,4676,468,10,Ejecutivo de ventas,2021-07-25,,
 4381,4681,105,32,Estudiante,2024-01-27,2027-07-31,
@@ -4390,7 +4390,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4389,4695,509,10,Ingeniero de calidad,1982-04-07,,1985-10-04
 4390,4695,307,10,Repartidor,1985-10-04,,2014-12-13
 4391,4695,423,10,Fresador,2016-09-19,,2024-04-07
-4392,4695,700,PE,Pensionado,2024-04-07,,
+4392,4695,700,45,Pensionado,2024-04-07,,
 4393,4700,742,42,Jefe de turno,2023-06-15,,
 4394,4702,106,32,Estudiante,2026-01-14,2027-07-31,
 4395,4703,323,10,Gerente de tienda,1984-09-22,,1987-07-09
@@ -4402,7 +4402,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4401,4703,257,10,Carpintero,2016-12-13,,2021-12-23
 4402,4703,623,10,Gestor de cobranza,2023-04-25,,2026-01-20
 4403,4703,399,10,Auxiliar administrativo,2026-01-20,,2026-07-09
-4404,4703,700,PE,Pensionado,2026-11-02,,
+4404,4703,700,45,Pensionado,2026-11-02,,
 4405,4708,188,10,Auxiliar contable,2001-08-12,,2005-09-11
 4406,4708,526,10,Soldador,2005-11-07,,2019-04-17
 4407,4708,180,10,Empacador,2020-04-11,,2023-02-04
@@ -4422,14 +4422,14 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4421,4729,257,10,Secretaria,2001-12-06,,2006-05-27
 4422,4729,394,10,Empacador,2006-05-27,,2018-06-02
 4423,4729,423,10,Programador,2019-08-31,,2025-05-22
-4424,4729,701,PE,Pensionado,2025-05-22,,
+4424,4729,701,45,Pensionado,2025-05-22,,
 4425,4735,320,10,Despachador,1965-06-23,,1969-11-19
 4426,4735,476,10,Agrónomo,1969-11-19,,1971-05-28
 4427,4735,623,10,Operador de montacargas,1971-05-28,,1975-09-27
 4428,4735,423,10,Auxiliar contable,1976-12-17,,1985-04-22
 4429,4735,394,10,Secretaria,1985-06-25,,2008-06-11
 4430,4735,578,10,Operador de producción,2008-06-11,,2009-06-23
-4431,4735,700,PE,Pensionado,2009-06-23,,
+4431,4735,700,45,Pensionado,2009-06-23,,
 4432,4738,701,33,,2005-04-21,,
 4433,4742,285,10,Jefe de turno,2011-08-27,,2013-04-09
 4434,4742,632,10,Reclutador,2013-04-09,,2019-12-14
@@ -4442,7 +4442,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4441,4749,453,10,Agente de call center,1990-09-03,,2006-06-08
 4442,4749,525,10,Almacenista,2006-06-08,,2013-07-04
 4443,4749,452,10,Agente de call center,2014-12-21,,2017-11-10
-4444,4749,700,PE,Pensionado,2017-11-10,,
+4444,4749,700,45,Pensionado,2017-11-10,,
 4445,4754,578,10,Auditor,2012-12-07,,2026-08-02
 4446,4756,806,32,Estudiante,2026-06-06,2027-07-31,
 4447,4758,784,32,Estudiante,2026-08-26,2027-07-31,
@@ -4455,7 +4455,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4454,4760,526,10,Carpintero,2002-12-30,,2016-01-04
 4455,4760,525,10,Operador de montacargas,2016-01-04,,2017-02-07
 4456,4760,178,10,Recepcionista,2018-01-22,,2018-08-24
-4457,4760,701,PE,Pensionado,2018-08-24,,
+4457,4760,701,45,Pensionado,2018-08-24,,
 4458,4763,730,36,Especialista técnico,2005-07-12,,
 4459,4768,107,32,Estudiante,2018-11-20,2027-07-31,
 4460,4769,485,10,Velador,2018-10-24,,2024-09-10
@@ -4505,7 +4505,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4504,4826,178,10,Empacador,1984-02-04,,1985-09-24
 4505,4826,617,10,Supervisor de obra,1987-03-15,,2003-11-13
 4506,4826,383,10,Auxiliar de enfermería,2004-04-05,,2020-03-19
-4507,4826,700,PE,Pensionado,2020-03-19,,
+4507,4826,700,45,Pensionado,2020-03-19,,
 4508,4830,252,10,Capacitador,2025-11-30,,
 4509,4831,432,10,Hostess,1998-03-22,,2000-05-11
 4510,4831,285,10,Supervisor,2001-07-22,,2013-02-17
@@ -4521,7 +4521,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4520,4836,257,10,Recepcionista,2001-01-20,,2017-02-06
 4521,4836,485,10,Ayudante general,2018-02-01,,2019-05-21
 4522,4836,633,10,Gerente de tienda,2020-08-19,,2026-01-13
-4523,4836,701,PE,Pensionado,2026-11-02,,
+4523,4836,701,45,Pensionado,2026-11-02,,
 4524,4841,188,10,Auxiliar administrativo,2026-07-02,,
 4525,4843,257,10,Operador de grúa,2022-08-18,,
 4526,4846,720,30,Parcelario de caña,2009-07-08,,
@@ -4531,7 +4531,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4530,4848,633,10,Velador,2006-07-15,,2009-03-11
 4531,4848,229,10,Supervisor de obra,2010-08-07,,2018-01-30
 4532,4848,244,10,Soldador,2018-01-30,,2018-11-16
-4533,4848,700,PE,Pensionado,2018-11-16,,
+4533,4848,700,45,Pensionado,2018-11-16,,
 4534,4850,179,10,Gerente de tienda,1967-11-04,,1968-09-03
 4535,4850,252,10,Montacarguista,1968-09-03,,1973-06-05
 4536,4850,633,10,Asistente de dirección,1973-06-05,,1978-08-16
@@ -4541,7 +4541,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4540,4850,489,10,Recepcionista,1997-10-20,,2010-05-18
 4541,4850,194,10,Analista,2010-05-18,,2012-02-16
 4542,4850,509,10,Ayudante general,2012-08-08,,2013-11-04
-4543,4850,701,PE,Pensionado,2013-11-04,,
+4543,4850,701,45,Pensionado,2013-11-04,,
 4544,4852,108,32,Estudiante,2020-08-04,2027-07-31,
 4545,4853,453,10,Abogado,2004-10-25,,2026-04-22
 4546,4853,632,10,Supervisor de obra,2026-04-22,,
@@ -4560,13 +4560,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4559,4864,486,10,Empacador,1984-08-01,,1996-10-24
 4560,4864,475,10,Empacador,1996-10-24,,2003-09-18
 4561,4864,476,10,Agrónomo,2003-09-18,,2005-03-04
-4562,4864,701,PE,Pensionado,2005-03-04,,
+4562,4864,701,45,Pensionado,2005-03-04,,
 4563,4868,509,10,Gestor de cobranza,1990-09-12,,1997-05-09
 4564,4868,229,10,Pintor,1997-05-09,,2005-09-02
 4565,4868,476,10,Jefe de turno,2005-09-02,,2009-06-23
 4566,4868,623,10,Soldador,2009-06-23,,2011-07-09
 4567,4868,180,10,Secretaria,2012-01-07,,2026-08-18
-4568,4868,700,PE,Pensionado,2026-11-02,,
+4568,4868,700,45,Pensionado,2026-11-02,,
 4569,4870,6,32,Estudiante,2026-09-20,2027-07-31,
 4570,4871,784,32,Estudiante,2025-01-03,2027-07-31,
 4571,4874,485,10,Electricista,1991-01-01,,2009-04-14
@@ -4589,7 +4589,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4588,4888,432,10,Camarista,1979-05-22,,1984-03-22
 4589,4888,476,10,Jefe de turno,1984-03-22,,1990-02-16
 4590,4888,468,10,Intendente,1991-06-17,,2001-08-03
-4591,4888,700,PE,Pensionado,2001-08-03,,
+4591,4888,700,45,Pensionado,2001-08-03,,
 4592,4893,6,32,Estudiante,2023-09-20,2027-07-31,
 4593,4894,394,10,Operador de montacargas,1972-10-07,,1976-04-03
 4594,4894,432,10,Capturista de datos,1976-09-22,,1987-08-07
@@ -4599,7 +4599,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4598,4894,221,10,Capturista de datos,2004-10-02,,2009-02-28
 4599,4894,160,10,Jefe de producción,2010-10-26,,2015-09-05
 4600,4894,399,10,Secretaria,2015-09-05,,2018-03-29
-4601,4894,700,PE,Pensionado,2019-10-07,,
+4601,4894,700,45,Pensionado,2019-10-07,,
 4602,4897,632,10,Albañil,2003-11-18,,2014-07-12
 4603,4897,180,10,Estibador,2016-01-25,,2019-09-27
 4604,4897,633,10,Gestor de cobranza,2019-09-27,,
@@ -4621,7 +4621,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4620,4912,633,10,Cajero,1995-06-02,,2002-01-19
 4621,4912,525,10,Jefe de producción,2002-01-19,,2007-09-23
 4622,4912,603,10,Tornero,2009-02-01,,2017-08-07
-4623,4912,701,PE,Pensionado,2017-08-07,,
+4623,4912,701,45,Pensionado,2017-08-07,,
 4624,4914,257,10,Pintor,2005-08-27,,2008-04-29
 4625,4914,307,10,Capacitador,2008-04-29,,2009-05-14
 4626,4914,399,10,Agente de call center,2009-05-14,,2013-12-08
@@ -4644,7 +4644,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4643,4929,160,10,Empacador,2004-03-19,,2010-03-03
 4644,4929,194,10,Ingeniero de calidad,2011-01-30,,2017-06-08
 4645,4929,512,10,Montacarguista,2019-05-08,,2020-05-15
-4646,4929,701,PE,Pensionado,2020-05-15,,
+4646,4929,701,45,Pensionado,2020-05-15,,
 4647,4933,323,10,Ejecutivo de ventas,2015-02-18,,2021-07-03
 4648,4933,258,10,Pintor,2021-07-03,,
 4649,4935,120,10,Empacador,1999-09-20,,2005-02-12
@@ -4660,7 +4660,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4659,4944,320,10,Operador de grúa,1996-04-08,,1999-03-23
 4660,4944,578,10,Técnico de mantenimiento,2000-03-15,,2011-10-27
 4661,4944,230,10,Encargado de almacén,2011-10-27,,2026-08-23
-4662,4944,700,PE,Pensionado,2026-08-23,,
+4662,4944,700,45,Pensionado,2026-08-23,,
 4663,4947,468,10,Empacador,2006-06-25,,2023-06-08
 4664,4947,509,10,Analista,2024-04-17,,
 4665,4948,489,10,Técnico en refrigeración,2002-08-18,,2010-04-07
@@ -4680,7 +4680,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4679,4965,488,10,Jefe de turno,1993-08-29,,1995-10-13
 4680,4965,383,10,Trabajador social,1996-03-02,,2006-08-11
 4681,4965,179,10,Despachador,2007-01-25,,2026-08-23
-4682,4965,701,PE,Pensionado,2026-11-02,,
+4682,4965,701,45,Pensionado,2026-11-02,,
 4683,4968,307,10,Despachador,2015-08-13,,2019-08-10
 4684,4968,188,10,Supervisor,2019-12-08,,
 4685,4971,579,10,Mensajero,1993-08-04,,2000-03-17
@@ -4706,7 +4706,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4705,4980,511,10,Secretaria,2012-10-03,,2013-04-14
 4706,4980,423,10,Mensajero,2013-11-12,,2015-05-17
 4707,4980,460,10,Jefe de turno,2016-09-19,,2018-01-11
-4708,4980,701,PE,Pensionado,2018-01-11,,
+4708,4980,701,45,Pensionado,2018-01-11,,
 4709,4982,244,10,Gestor de cobranza,1987-06-18,,1993-08-28
 4710,4982,525,10,Técnico electrónico,1993-08-28,,2007-10-08
 4711,4982,252,10,Operador de maquinaria,2007-10-08,,2021-02-20
@@ -4723,7 +4723,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4722,4990,230,10,Supervisor de obra,1999-06-15,,2008-02-19
 4723,4990,526,10,Soldador,2008-07-10,,2011-12-30
 4724,4990,511,10,Inspector de calidad,2011-12-30,,2019-08-25
-4725,4990,701,PE,Pensionado,2019-08-25,,
+4725,4990,701,45,Pensionado,2019-08-25,,
 4726,4995,383,10,Enfermero,2012-01-25,,2025-08-02
 4727,4995,432,10,Recamarista,2025-08-02,,
 4728,4997,730,36,Secretaria,2013-03-28,,
@@ -4757,7 +4757,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4756,5030,525,10,Mensajero,1983-03-12,,1989-03-10
 4757,5030,320,10,Coordinador de logística,1991-01-20,,2004-05-09
 4758,5030,307,10,Estibador,2004-09-05,,2022-09-18
-4759,5030,700,PE,Pensionado,2022-09-18,,
+4759,5030,700,45,Pensionado,2022-09-18,,
 4760,5035,285,10,Coordinador de logística,2009-03-14,,2024-04-29
 4761,5035,324,10,Soporte técnico,2024-12-18,,
 4762,5036,623,10,Intendente,2006-03-26,,2011-11-10
@@ -4795,7 +4795,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4794,5116,570,10,Estibador,2014-09-15,,2019-04-22
 4795,5116,200,10,Tornero,2021-02-20,,2021-08-23
 4796,5116,200,10,Ingeniero de procesos,2021-08-23,,2026-06-24
-4797,5116,702,PE,Pensionado,2026-06-27,,
+4797,5116,702,45,Pensionado,2026-06-27,,
 4798,5121,527,10,Soporte técnico,2024-06-07,,2026-08-02
 4799,5124,357,10,Auxiliar contable,2016-01-01,,2016-07-22
 4800,5124,403,10,Empacador,2018-07-05,,2019-08-15
@@ -4807,7 +4807,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4806,5129,403,10,Soporte técnico,1980-07-08,,1990-05-06
 4807,5129,574,10,Soldador,1990-11-17,,1999-09-20
 4808,5129,527,10,Pescador,2000-11-29,,2022-08-15
-4809,5129,702,PE,Pensionado,2022-08-15,,
+4809,5129,702,45,Pensionado,2022-08-15,,
 4810,5133,403,10,Montacarguista,1990-12-05,,1991-07-08
 4811,5133,357,10,Capacitador,1992-10-02,,1996-10-01
 4812,5133,570,10,Cajero,1996-10-01,,2011-11-12
@@ -4829,7 +4829,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4828,5162,403,10,Gerente de recursos humanos,1999-12-01,,2001-05-26
 4829,5162,574,10,Mensajero,2001-05-26,,2025-02-20
 4830,5162,357,10,Auditor,2025-02-20,,2025-07-28
-4831,5162,702,PE,Pensionado,2025-07-28,,
+4831,5162,702,45,Pensionado,2025-07-28,,
 4832,5166,570,10,Despachador,1997-11-22,,2001-03-07
 4833,5166,402,10,Asistente de dirección,2002-05-24,,2013-06-03
 4834,5166,357,10,Contador,2013-11-21,,
@@ -4845,13 +4845,13 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4844,5176,357,10,Montacarguista,1987-02-18,,1987-10-06
 4845,5176,200,10,Operador de montacargas,1989-02-17,,1993-11-20
 4846,5176,527,10,Pescador,1994-04-06,,2000-07-22
-4847,5176,702,PE,Pensionado,2000-07-22,,
+4847,5176,702,45,Pensionado,2000-07-22,,
 4848,5180,570,10,Encargado de almacén,1978-12-17,,2008-07-10
 4849,5180,574,10,Operador de montacargas,2008-07-10,,2013-10-07
 4850,5180,403,10,Operador de producción,2014-11-28,,2016-08-13
 4851,5180,403,10,Panadero,2016-08-13,,2020-02-13
 4852,5180,570,10,Repartidor,2020-11-12,,2021-12-17
-4853,5180,702,PE,Pensionado,2021-12-17,,
+4853,5180,702,45,Pensionado,2021-12-17,,
 4854,5183,570,10,Vendedor,1986-07-03,,1988-03-21
 4855,5183,403,10,Panadero,1988-06-21,,1990-12-28
 4856,5183,570,10,Repartidor,1992-10-27,,1993-08-19
@@ -4869,11 +4869,11 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4868,5199,570,10,Ejecutivo de ventas,1983-11-27,,2000-04-15
 4869,5199,527,10,Operador de maquinaria agrícola,2002-03-27,,2011-09-05
 4870,5199,357,10,Analista,2011-09-05,,2019-01-22
-4871,5199,702,PE,Pensionado,2019-01-22,,
+4871,5199,702,45,Pensionado,2019-01-22,,
 4872,5202,574,10,Inspector de calidad,1988-02-06,,2010-01-10
 4873,5202,200,10,Montacarguista,2010-01-10,,2012-07-21
 4874,5202,402,10,Montacarguista,2013-08-06,,2025-02-06
-4875,5202,702,PE,Pensionado,2025-02-06,,
+4875,5202,702,45,Pensionado,2025-02-06,,
 4876,5206,570,10,Cajero,2016-07-10,,2022-12-08
 4877,5206,386,10,Agente de call center,2024-02-19,,
 4878,5208,574,10,Montacarguista,2015-12-27,,2019-12-18
@@ -4883,7 +4883,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4882,5211,357,10,Almacenista,1965-06-06,,1973-03-01
 4883,5211,200,10,Fresador,1973-03-01,,1976-03-03
 4884,5211,527,10,Avicultor,1976-11-03,,2004-01-07
-4885,5211,702,PE,Pensionado,2004-01-07,,
+4885,5211,702,45,Pensionado,2004-01-07,,
 4886,5213,527,10,Operador de maquinaria agrícola,2026-04-25,,
 4887,5214,402,10,Inspector de calidad,2024-02-21,,
 4888,5214,200,10,Velador,2026-08-27,,
@@ -4935,7 +4935,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4934,5288,171,10,Camarista,1995-02-04,,2015-02-01
 4935,5288,398,10,Jardinero,2015-02-01,,2017-07-31
 4936,5288,364,10,Cajero,2017-07-31,,2024-03-13
-4937,5288,703,PE,Pensionado,2024-03-13,,
+4937,5288,703,45,Pensionado,2024-03-13,,
 4938,5292,531,10,Encargado de almacén,1991-04-03,,1994-01-23
 4939,5292,531,10,Enfermero,1994-01-23,,1994-10-20
 4940,5292,171,10,Recamarista,1994-10-20,,1995-09-02
@@ -4989,7 +4989,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4988,5352,171,10,Hostess,1974-09-12,,1995-05-23
 4989,5352,549,10,Ayudante general,1995-05-23,,2000-01-23
 4990,5352,364,10,Encargado de almacén,2000-07-04,,2016-09-12
-4991,5352,703,PE,Pensionado,2016-09-12,,
+4991,5352,703,45,Pensionado,2016-09-12,,
 4992,5354,531,10,Trabajador social,2009-05-25,,2011-04-23
 4993,5354,171,10,Botones,2012-08-17,,
 4994,5358,530,10,Nutriólogo,1981-06-26,,1990-03-13
@@ -4999,7 +4999,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 4998,5358,398,10,Reclutador,1998-10-25,,2006-12-31
 4999,5358,398,10,Jardinero,2006-12-31,,2013-09-10
 5000,5358,171,10,Mesero,2013-09-10,,2021-06-26
-5001,5358,703,PE,Pensionado,2021-06-26,,
+5001,5358,703,45,Pensionado,2021-06-26,,
 5002,5361,530,10,Encargado de almacén,2024-06-30,,2026-03-25
 5003,5361,365,10,Promotor,2026-11-05,,
 5004,5364,398,10,Almacenista,2016-01-24,,2016-09-12
@@ -5020,12 +5020,12 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 5019,5378,162,10,Asesor financiero,1986-02-11,,1987-06-21
 5020,5378,398,10,Capturista de datos,1987-06-21,,1998-12-21
 5021,5378,530,10,Farmacéutico,1998-12-21,,2005-03-22
-5022,5378,703,PE,Pensionado,2005-03-22,,
+5022,5378,703,45,Pensionado,2005-03-22,,
 5023,5382,549,10,Hostess,1978-11-03,,2000-02-10
 5024,5382,365,10,Supervisor,2000-02-10,,2013-10-05
 5025,5382,530,10,Nutriólogo,2014-09-27,,2016-07-18
 5026,5382,364,10,Soporte técnico,2017-07-18,,2017-11-03
-5027,5382,703,PE,Pensionado,2017-11-03,,
+5027,5382,703,45,Pensionado,2017-11-03,,
 5028,5386,531,10,Trabajador social,1981-03-25,,1989-06-01
 5029,5386,530,10,Supervisor,1989-06-01,,1992-07-20
 5030,5386,364,10,Repartidor,1993-02-05,,1995-08-12
@@ -5057,7 +5057,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 5056,5399,398,10,Técnico en refrigeración,2011-01-15,,2013-03-17
 5057,5399,550,10,Velador,2013-03-17,,2018-06-10
 5058,5399,398,10,Agente de call center,2019-07-31,,2022-11-18
-5059,5399,703,PE,Pensionado,2022-11-18,,
+5059,5399,703,45,Pensionado,2022-11-18,,
 5060,5403,398,10,Instalador de redes,1978-12-24,,1979-08-29
 5061,5403,398,10,Técnico en refrigeración,1979-08-29,,1987-09-19
 5062,5403,162,10,Instalador de redes,1987-09-19,,1989-08-09
@@ -5066,7 +5066,7 @@ afiliacion_id,derechohabiente_id,registro_patronal_id,modalidad_clave,puesto_tra
 5065,5403,162,10,Agente de call center,2002-10-29,,2003-11-02
 5066,5403,364,10,Ejecutivo de ventas,2004-10-15,,2006-08-18
 5067,5403,550,10,Hostess,2006-08-18,,2017-12-24
-5068,5403,703,PE,Pensionado,2017-12-24,,
+5068,5403,703,45,Pensionado,2017-12-24,,
 5069,5408,549,10,Lavaplatos,1986-09-19,,1999-11-22
 5070,5408,365,10,Secretaria,1999-11-22,,2020-01-21
 5071,5408,398,10,Gerente de recursos humanos,2020-01-21,,

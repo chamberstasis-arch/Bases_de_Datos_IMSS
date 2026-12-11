@@ -27,7 +27,7 @@ SELECT 'Egreso anterior al ingreso', count(*)
   FROM egreso e JOIN ingreso i USING (ingreso_id) WHERE e.fecha_hora_egreso < i.fecha_hora_ingreso
 UNION ALL
 SELECT 'Cita en atención o atendida sin médico (salvo las de laboratorio o gabinete)', count(*)
-  FROM v_cita WHERE estatus IN ('en_atencion', 'atendida') AND empleado_matricula IS NULL AND tipo <> 'estudio'
+  FROM v_cita WHERE estatus IN ('en_atencion', 'atendida') AND empleado_id IS NULL AND tipo <> 'estudio'
 UNION ALL
 SELECT 'Cita posterior a la fecha de defunción del paciente', count(*)
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.fecha_hora::date > d.fecha_defuncion
@@ -194,10 +194,10 @@ WITH corte AS (SELECT max(fecha_hora) AS t FROM cita WHERE estatus <> 'programad
                    JOIN ingreso i USING (ingreso_id) JOIN cita c USING (cita_id)
                   WHERE e.tipo_egreso = 'defuncion'),
      -- el personal que puede procesar un estudio
-     tecnico AS (SELECT matricula FROM empleado WHERE puesto IN ('laboratorista', 'tecnico_radiologo', 'quimico'))
+     tecnico AS (SELECT empleado_id FROM empleado WHERE puesto IN ('laboratorista', 'tecnico_radiologo', 'quimico'))
 -- ---- Organización
 SELECT 'Subdelegación que depende de un órgano que no es OOAD', count(*)
-  FROM subdelegacion s JOIN organo_desconcentrado o ON o.organo_id = s.ooad_id WHERE o.tipo <> 'OOAD'
+  FROM subdelegacion s JOIN organo_desconcentrado o ON o.organo_desconcentrado_id = s.organo_desconcentrado_id WHERE o.tipo <> 'OOAD'
 -- ---- Derechohabiencia y afiliación
 UNION ALL
 SELECT 'NSS compartido por dos personas que cotizan', count(*)
@@ -228,13 +228,13 @@ UNION ALL
 SELECT 'Derechohabiente con afiliación vigente a la fecha de corte y sin adscripción vigente', count(*)
   FROM derechohabiente d, corte
  WHERE d.fecha_defuncion IS NULL
-   AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.modalidad_clave NOT IN ('40', '17')
+   AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.modalidad_id NOT IN (40, 17)
                   AND a.fecha_baja IS NULL AND coalesce(a.fecha_fin_vigencia, 'infinity') >= corte.t::date)
    AND NOT EXISTS (SELECT 1 FROM adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_fin IS NULL)
 UNION ALL
 SELECT 'Beneficiario sin baja de un titular cuya modalidad no admite beneficiarios', count(*)
   FROM beneficiario r
-  JOIN (SELECT a.derechohabiente_id FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
+  JOIN (SELECT a.derechohabiente_id FROM afiliacion a JOIN modalidad m ON m.modalidad_id = a.modalidad_id
          WHERE a.fecha_baja IS NULL GROUP BY a.derechohabiente_id
         HAVING count(*) FILTER (WHERE m.permite_beneficiarios) = 0) s ON s.derechohabiente_id = r.titular_id
  WHERE r.fecha_baja IS NULL
@@ -250,7 +250,7 @@ UNION ALL
 SELECT 'Registro patronal con un número que no es del formato del IMSS o una fracción que no es de tres dígitos', count(*)
   FROM registro_patronal r
  WHERE r.numero_registro !~ '^[A-Z][0-9]{10}$' OR r.fraccion !~ '^[0-9]{3}$'
-    OR fn_modalidad_registro(r.numero_registro) NOT IN (SELECT clave FROM modalidad)
+    OR fn_modalidad_registro(r.numero_registro) NOT IN (SELECT modalidad_id::text FROM modalidad)
 UNION ALL
 SELECT 'Fracción con registros patronales de distinta clase de riesgo', count(*)
   FROM (SELECT fraccion FROM registro_patronal GROUP BY fraccion HAVING count(DISTINCT clase) > 1) x
@@ -265,23 +265,23 @@ UNION ALL
 SELECT 'Afiliación con una modalidad que no corresponde a su registro patronal', count(*)
   FROM afiliacion a JOIN registro_patronal r USING (registro_patronal_id)
  WHERE NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x
-                    WHERE x.modalidad = a.modalidad_clave AND x.registro = fn_modalidad_registro(r.numero_registro))
+                    WHERE x.modalidad = a.modalidad_id AND x.registro = fn_modalidad_registro(r.numero_registro))
 UNION ALL
 SELECT 'Seguro facultativo sin fin de vigencia, o a la vez que otra afiliación de la persona', count(*)
   FROM afiliacion a
- WHERE a.modalidad_clave = '32'
+ WHERE a.modalidad_id = 32
    AND (a.fecha_fin_vigencia IS NULL
         OR EXISTS (SELECT 1 FROM afiliacion b
                     WHERE b.derechohabiente_id = a.derechohabiente_id AND b.afiliacion_id <> a.afiliacion_id
-                      AND b.modalidad_clave <> '40'
+                      AND b.modalidad_id <> 40
                       AND b.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)
                       AND a.fecha_alta < fn_fin_afiliacion(b.fecha_baja, b.fecha_fin_vigencia)))
 UNION ALL
 SELECT 'Continuación voluntaria (40) sin 52 semanas cotizadas en los 5 años previos a la baja, o junto con un empleo o pensión', count(*)
   FROM afiliacion a
- WHERE a.modalidad_clave = '40'
+ WHERE a.modalidad_id = 40
    AND (NOT fn_continuacion_permitida(a.derechohabiente_id, a.fecha_alta)
-        OR EXISTS (SELECT 1 FROM afiliacion b JOIN modalidad m ON m.clave = b.modalidad_clave
+        OR EXISTS (SELECT 1 FROM afiliacion b JOIN modalidad m ON m.modalidad_id = b.modalidad_id
                     WHERE b.derechohabiente_id = a.derechohabiente_id AND m.regimen = 'obligatorio'
                       AND b.fecha_alta < fn_fin_afiliacion(a.fecha_baja, a.fecha_fin_vigencia)
                       AND a.fecha_alta < fn_fin_afiliacion(b.fecha_baja, b.fecha_fin_vigencia)))
@@ -335,29 +335,29 @@ SELECT 'Cita en una fecha sin derecho a servicio médico', count(*)
   FROM cita c
  WHERE NOT EXISTS (SELECT 1 FROM afiliacion a                       -- afiliación propia ese día (la 40 y la 17 no dan servicio)
                     WHERE a.derechohabiente_id = c.derechohabiente_id AND a.fecha_alta <= c.fecha_hora::date
-                      AND a.modalidad_clave NOT IN ('40', '17')
+                      AND a.modalidad_id NOT IN (40, 17)
                       AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.fecha_hora::date)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.fecha_hora::date))
    AND NOT EXISTS (SELECT 1 FROM beneficiario r                     -- o beneficiario de un asegurado
                      JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
                     WHERE r.familiar_id = c.derechohabiente_id
                       AND (r.fecha_baja IS NULL OR r.fecha_baja >= c.fecha_hora::date)
-                      AND a.fecha_alta <= c.fecha_hora::date AND a.modalidad_clave NOT IN ('40', '17')
+                      AND a.fecha_alta <= c.fecha_hora::date AND a.modalidad_id NOT IN (40, 17)
                       AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.fecha_hora::date)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.fecha_hora::date))
 UNION ALL
 SELECT 'Médico o paciente con dos citas a la misma hora', count(*)
-  FROM (SELECT 1 FROM cita WHERE empleado_matricula IS NOT NULL GROUP BY empleado_matricula, fecha_hora HAVING count(*) > 1
+  FROM (SELECT 1 FROM cita WHERE empleado_id IS NOT NULL GROUP BY empleado_id, fecha_hora HAVING count(*) > 1
         UNION ALL
         SELECT 1 FROM cita c JOIN derechohabiente d USING (derechohabiente_id)       -- por persona (CURP)
          GROUP BY d.curp, c.fecha_hora HAVING count(*) > 1) x
 UNION ALL
 SELECT 'Cita atendida por alguien que no es médico', count(*)
-  FROM cita c JOIN empleado e ON e.matricula = c.empleado_matricula WHERE e.puesto <> 'medico'
+  FROM cita c JOIN empleado e ON e.empleado_id = c.empleado_id WHERE e.puesto <> 'medico'
 UNION ALL
 -- horas de cada turno en datos/reglas/turnos.csv; la hospitalización no entra (su cita es el ingreso, no una consulta)
 SELECT 'Cita de consulta o de urgencias fuera del turno de su médico', count(*)
-  FROM cita c JOIN empleado e ON e.matricula = c.empleado_matricula
+  FROM cita c JOIN empleado e ON e.empleado_id = c.empleado_id
   JOIN area_unidad au USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
   JOIN regla_turnos t ON t.turno = e.turno
  WHERE m.categoria IN ('medicina_familiar', 'consulta_externa', 'urgencias')
@@ -405,7 +405,7 @@ SELECT 'Tipo de nota que no corresponde a una consulta o a una urgencia', count(
     OR (c.tipo <> 'urgencia' AND n.tipo IN ('choque_reanimacion', 'observacion', 'egreso'))
 UNION ALL
 SELECT 'Nota médica redactada por alguien que no es médico', count(*)
-  FROM nota_medica n JOIN empleado e ON e.matricula = n.empleado_matricula WHERE e.puesto <> 'medico'
+  FROM nota_medica n JOIN empleado e ON e.empleado_id = n.empleado_id WHERE e.puesto <> 'medico'
 UNION ALL
 SELECT 'Nota médica en el expediente de otra persona que la de su cita', count(*)
   FROM nota_medica n JOIN expediente x USING (expediente_id) JOIN cita c USING (cita_id)
@@ -456,13 +456,13 @@ SELECT 'Surtido fuera del horario de la unidad de su farmacia', count(*)
 UNION ALL
 SELECT 'Estudio realizado o liberado por quien no puede', count(*)
   FROM detalle_solicitud d
- WHERE d.empleado_realiza_matricula NOT IN (SELECT matricula FROM tecnico)
-    OR d.empleado_libera_matricula NOT IN (SELECT matricula FROM tecnico)
+ WHERE d.empleado_realiza_id NOT IN (SELECT empleado_id FROM tecnico)
+    OR d.empleado_libera_id NOT IN (SELECT empleado_id FROM tecnico)
 UNION ALL
 SELECT 'Estudio realizado y liberado por personal de distintas unidades', count(*)
   FROM detalle_solicitud d
-  JOIN v_empleado r ON r.matricula = d.empleado_realiza_matricula
-  JOIN v_empleado l ON l.matricula = d.empleado_libera_matricula
+  JOIN v_empleado r ON r.empleado_id = d.empleado_realiza_id
+  JOIN v_empleado l ON l.empleado_id = d.empleado_libera_id
  WHERE r.unidad_medica_id <> l.unidad_medica_id
 UNION ALL
 SELECT 'Estudio de gabinete liberado sin interpretación, o interpretación en un estudio que no la lleva', count(*)
@@ -478,7 +478,7 @@ UNION ALL
 SELECT 'Estudio realizado en una unidad de menor nivel de atención que el que pide el estudio', count(*)
   FROM detalle_solicitud d JOIN estudio e USING (estudio_id) JOIN v_cita r ON r.cita_id = d.cita_id
   JOIN unidad_medica u ON u.unidad_medica_id = r.unidad_medica_id
-  JOIN tipo_unidad_medica t ON t.clave = u.tipo_unidad_medica_clave
+  JOIN tipo_unidad_medica t ON t.tipo_unidad_medica_id = u.tipo_unidad_medica_id
  WHERE d.fecha_hora_realizacion IS NOT NULL AND t.nivel_atencion < e.nivel_atencion_minimo
 UNION ALL
 SELECT 'Estudio realizado antes de que se admitiera su solicitud', count(*)
@@ -518,13 +518,13 @@ SELECT 'Estudio realizado antes de su cita, o en una cita que no está en atenci
 UNION ALL
 SELECT 'Estudio realizado por personal de otra unidad que la de su cita', count(*)
   FROM detalle_solicitud d JOIN v_cita r ON r.cita_id = d.cita_id
-  JOIN v_empleado x ON x.matricula = d.empleado_realiza_matricula
+  JOIN v_empleado x ON x.empleado_id = d.empleado_realiza_id
  WHERE x.unidad_medica_id <> r.unidad_medica_id
 UNION ALL
 SELECT 'Cita de laboratorio o gabinete con médico, nota, receta, solicitud, ingreso o incapacidad', count(*)
   FROM v_cita c
  WHERE c.tipo = 'estudio'
-   AND (c.empleado_matricula IS NOT NULL
+   AND (c.empleado_id IS NOT NULL
         OR EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = c.cita_id)
         OR EXISTS (SELECT 1 FROM receta x WHERE x.cita_id = c.cita_id)
         OR EXISTS (SELECT 1 FROM solicitud_estudio x WHERE x.cita_id = c.cita_id)
@@ -558,7 +558,7 @@ SELECT 'Asignación de una cama no censable', count(*)
   FROM asigna a JOIN cama c USING (cama_id) WHERE NOT c.censable
 UNION ALL
 SELECT 'Médico tratante que no es médico', count(*)
-  FROM medico_trata t JOIN empleado e ON e.matricula = t.empleado_matricula WHERE e.puesto <> 'medico'
+  FROM medico_trata t JOIN empleado e ON e.empleado_id = t.empleado_id WHERE e.puesto <> 'medico'
 UNION ALL
 SELECT 'Médico tratante fuera del periodo de la estancia', count(*)
   FROM medico_trata t JOIN ingreso i USING (ingreso_id)
@@ -568,23 +568,23 @@ SELECT 'Médico tratante fuera del periodo de la estancia', count(*)
 -- ---- La misma unidad: el personal trabaja en la unidad donde atiende
 UNION ALL
 SELECT 'Cita atendida por un médico de otra unidad', count(*)
-  FROM v_cita c JOIN v_empleado m ON m.matricula = c.empleado_matricula
+  FROM v_cita c JOIN v_empleado m ON m.empleado_id = c.empleado_id
  WHERE m.unidad_medica_id <> c.unidad_medica_id
 UNION ALL
 SELECT 'Nota de consulta firmada por otro médico que el que atendió la cita', count(*)
   FROM nota_medica n JOIN v_cita c USING (cita_id)
- WHERE c.tipo <> 'urgencia' AND n.empleado_matricula IS DISTINCT FROM c.empleado_matricula
+ WHERE c.tipo <> 'urgencia' AND n.empleado_id IS DISTINCT FROM c.empleado_id
 UNION ALL
 SELECT 'Nota de urgencias firmada por un médico de otra unidad', count(*)
   FROM nota_medica n JOIN v_cita c USING (cita_id)
-  JOIN v_empleado m ON m.matricula = n.empleado_matricula
+  JOIN v_empleado m ON m.empleado_id = n.empleado_id
  WHERE c.tipo = 'urgencia' AND m.unidad_medica_id <> c.unidad_medica_id
 UNION ALL
 SELECT 'Cama o médico tratante de otra unidad que la del ingreso', count(*)
   FROM ingreso i JOIN v_cita c USING (cita_id)
   JOIN (SELECT a.ingreso_id, k.area_unidad_id FROM asigna a JOIN cama k USING (cama_id)
         UNION ALL
-        SELECT t.ingreso_id, m.area_unidad_id FROM medico_trata t JOIN v_empleado m ON m.matricula = t.empleado_matricula) x
+        SELECT t.ingreso_id, m.area_unidad_id FROM medico_trata t JOIN v_empleado m ON m.empleado_id = t.empleado_id) x
        USING (ingreso_id)
   JOIN area_unidad ax ON ax.area_unidad_id = x.area_unidad_id
  WHERE ax.unidad_medica_id <> c.unidad_medica_id
@@ -831,11 +831,11 @@ SELECT 'Hermanos nacidos con pocos meses de diferencia sin ser gemelos', count(*
 UNION ALL
 SELECT 'Puesto de trabajo que no corresponde a la modalidad o a la actividad del patrón', count(*)
   FROM afiliacion a JOIN registro_patronal r USING (registro_patronal_id)
-  JOIN (SELECT x.modalidad_clave, x.fraccion, x.puesto_trabajo
-          FROM (SELECT DISTINCT a2.modalidad_clave, r2.fraccion, a2.puesto_trabajo
+  JOIN (SELECT x.modalidad_id, x.fraccion, x.puesto_trabajo
+          FROM (SELECT DISTINCT a2.modalidad_id, r2.fraccion, a2.puesto_trabajo
                   FROM afiliacion a2 JOIN registro_patronal r2 USING (registro_patronal_id)) x
-         WHERE NOT fn_puesto_valido(x.modalidad_clave, x.fraccion, x.puesto_trabajo)) malo
-    ON malo.modalidad_clave = a.modalidad_clave AND malo.fraccion = r.fraccion
+         WHERE NOT fn_puesto_valido(x.modalidad_id, x.fraccion, x.puesto_trabajo)) malo
+    ON malo.modalidad_id = a.modalidad_id AND malo.fraccion = r.fraccion
    AND malo.puesto_trabajo IS NOT DISTINCT FROM a.puesto_trabajo
 UNION ALL
 SELECT 'Código postal que no corresponde al estado del domicilio (derechohabiente, patrón o unidad médica)', count(*)
@@ -874,7 +874,7 @@ SELECT 'Regla de medicamentos (medicamentos.csv) que no toca ningún medicamento
 UNION ALL
 SELECT 'Regla de modalidad (modalidad_registro.csv o puestos.csv) con una modalidad que no está en el catálogo', count(*)
   FROM (SELECT modalidad FROM regla_modalidad_registro UNION ALL SELECT modalidad FROM regla_puestos) x
- WHERE x.modalidad IS NOT NULL AND NOT EXISTS (SELECT 1 FROM modalidad m WHERE m.clave = x.modalidad)
+ WHERE x.modalidad IS NOT NULL AND NOT EXISTS (SELECT 1 FROM modalidad m WHERE m.modalidad_id = x.modalidad)
 $$;
 COMMENT ON FUNCTION fn_revisar_clinica() IS
     'Coherencia clínica y de contenido según las reglas de datos/reglas (todas deben dar 0)';

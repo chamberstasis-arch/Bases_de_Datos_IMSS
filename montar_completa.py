@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta la base completa: 1,000,000 de derechohabientes ficticios (unos 35 millones de filas), con todos los datos
+"""Monta la base completa: 1,000,000 de derechohabientes ficticios (unos 38 millones de filas), con todos los datos
 de los catálogos en uso. Por omisión el proyecto construye la pequeña (5,000 derechohabientes).
 
     python3 montar_completa.py                con Docker: reemplaza la base del contenedor por la completa

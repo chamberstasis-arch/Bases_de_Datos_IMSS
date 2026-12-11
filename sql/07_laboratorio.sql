@@ -62,7 +62,6 @@ CREATE INDEX ix_detalle_estudio_parametro_id ON detalle_estudio (parametro_id);
 
 CREATE TABLE solicitud_estudio (
     solicitud_estudio_id   SERIAL      CONSTRAINT pk_solicitud_estudio PRIMARY KEY,
-    folio                  VARCHAR(20) NOT NULL CONSTRAINT uq_solicitud_estudio_folio UNIQUE,
     cita_id                INTEGER     NOT NULL CONSTRAINT fk_solicitud_estudio_cita REFERENCES cita,
     fecha_orden            DATE        NOT NULL,
     diagnostico_presuntivo TEXT        NOT NULL,
@@ -85,8 +84,8 @@ CREATE TABLE detalle_solicitud (
     solicitud_estudio_id   INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_solicitud_estudio REFERENCES solicitud_estudio,
     estudio_id             INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_estudio REFERENCES estudio,
     cita_id                INTEGER CONSTRAINT fk_detalle_solicitud_cita REFERENCES cita,
-    empleado_realiza_matricula VARCHAR(12) CONSTRAINT fk_detalle_solicitud_empleado_realiza REFERENCES empleado,
-    empleado_libera_matricula  VARCHAR(12) CONSTRAINT fk_detalle_solicitud_empleado_libera REFERENCES empleado,
+    empleado_realiza_id    INTEGER     CONSTRAINT fk_detalle_solicitud_empleado_realiza REFERENCES empleado,
+    empleado_libera_id     INTEGER     CONSTRAINT fk_detalle_solicitud_empleado_libera REFERENCES empleado,
     metodo                 VARCHAR(80),
     fecha_hora_realizacion TIMESTAMP,
     fecha_hora_liberacion  TIMESTAMP,
@@ -95,8 +94,8 @@ CREATE TABLE detalle_solicitud (
     archivo                VARCHAR(255),
     CONSTRAINT uq_detalle_solicitud_solicitud_estudio UNIQUE (solicitud_estudio_id, estudio_id),
     CONSTRAINT ck_detalle_solicitud_cita CHECK (fecha_hora_realizacion IS NULL OR cita_id IS NOT NULL),
-    CONSTRAINT ck_detalle_solicitud_realiza CHECK ((empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)),
-    CONSTRAINT ck_detalle_solicitud_libera CHECK ((empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)),
+    CONSTRAINT ck_detalle_solicitud_realiza CHECK ((empleado_realiza_id IS NULL) = (fecha_hora_realizacion IS NULL)),
+    CONSTRAINT ck_detalle_solicitud_libera CHECK ((empleado_libera_id IS NULL) = (fecha_hora_liberacion IS NULL)),
     CONSTRAINT ck_detalle_solicitud_fechas CHECK (
         (fecha_hora_liberacion IS NULL OR (fecha_hora_realizacion IS NOT NULL AND fecha_hora_liberacion >= fecha_hora_realizacion))
         AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_liberacion)))
@@ -105,8 +104,8 @@ COMMENT ON TABLE detalle_solicitud IS '[ASOCIATIVA] {laboratorio} Un estudio ped
 CREATE INDEX ix_detalle_solicitud_solicitud_estudio_id ON detalle_solicitud (solicitud_estudio_id);
 CREATE INDEX ix_detalle_solicitud_estudio_id ON detalle_solicitud (estudio_id);
 CREATE INDEX ix_detalle_solicitud_cita_id ON detalle_solicitud (cita_id);
-CREATE INDEX ix_detalle_solicitud_empleado_realiza_matricula ON detalle_solicitud (empleado_realiza_matricula);
-CREATE INDEX ix_detalle_solicitud_empleado_libera_matricula ON detalle_solicitud (empleado_libera_matricula);
+CREATE INDEX ix_detalle_solicitud_empleado_realiza_id ON detalle_solicitud (empleado_realiza_id);
+CREATE INDEX ix_detalle_solicitud_empleado_libera_id ON detalle_solicitud (empleado_libera_id);
 
 CREATE TABLE resultado (
     resultado_id         SERIAL CONSTRAINT pk_resultado PRIMARY KEY,

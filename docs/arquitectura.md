@@ -6,12 +6,29 @@ en `Desarrollo/12_guia_relacional_v20.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**40 tablas, 279 columnas, 52 llaves foráneas y 13 circuitos**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**40 tablas, 276 columnas, 52 llaves foráneas y 13 circuitos**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
 El diagrama v20 no trae el E-R. El último, el del v15 (página 3 de `modelo/IMSS_relacional_v15.drawio`), quedó en el
 historial de git (hasta el commit 6f46c72) y no está actualizado.
+
+### Llaves enteras (11 de diciembre)
+
+Toda llave primaria es `tabla_id`, entera y autoincremental (en `estudio_laboratorio` y `estudio_gabinete`, el ID del
+estudio). Sustituye a las llaves de código de v18 (abajo):
+
+| Tabla | Antes | Ahora |
+|---|---|---|
+| `empleado` | `matricula` (`F0000123`) | `empleado_id` (123); sus FK: `empleado_id`, `empleado_realiza_id`, `empleado_libera_id` |
+| `modalidad` | `clave` (`'10'`, `'PE'`) | `modalidad_id`: el número oficial del IMSS; pensionados, 45 |
+| `tipo_unidad_medica` | `clave` (`'UMF'`) | `tipo_unidad_medica_id` (1 a 33, en el orden de su catálogo; UMF es 30) |
+| `organo_desconcentrado` | `organo_id` | `organo_desconcentrado_id`; `subdelegacion.ooad_id` también toma ese nombre |
+| `receta`, `solicitud_estudio` | `folio` (UNIQUE) | se quita: el folio es el ID |
+| `incapacidad` | `serie_folio` (UNIQUE) | se quita: el folio es `incapacidad_id` |
+
+Quedan 40 tablas, 276 columnas y 52 llaves foráneas. Los apartados siguientes describen cada cambio como se hizo en su
+momento, con los nombres de entonces.
 
 ### Cambios del módulo de estudios (R11)
 
@@ -172,7 +189,7 @@ ingreso con médico tratante) y la coherencia clínica de `datos/reglas`.
 
 La única fuente de catálogos es `datos/fuentes/` (las entregas del equipo, `Parte-*.zip`, y los complementos escritos
 a mano). `datos/depurar_catalogos.py` los depura con reglas con nombre, los valida y los escribe en `datos/catalogos/`
-con un manifiesto; de ese manifiesto sale `sql/20_carga_catalogos.sql`, que carga las 14 tablas de catálogo (25,779
+con un manifiesto; de ese manifiesto sale `sql/20_carga_catalogos.sql`, que carga las 17 tablas de catálogo (31,099
 filas). El generador de datos ficticios lee los mismos CSV (apoyo y reglas). Todo está en [catálogos](catalogos.md).
 
 Las plantillas de los estudios de gabinete (método e interpretación) se conservan en `datos/plantillas_gabinete.csv`.
@@ -194,11 +211,11 @@ Lo que cambió respecto a v15:
 | `tipo_sangre` | pasa del expediente a la persona |
 | `signos_vitales` | una toma por consulta y por triage, con frecuencia respiratoria |
 | Alergias y padecimientos | no están en v16 |
-| Afiliación (catálogos v18) | cada afiliación en un registro de su modalidad: los empleos (10) en registros de empresas, con un puesto general o del giro del patrón; los estudiantes (32, seguro facultativo) en el de una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (PE), Seguro de Salud para la Familia (33) y continuación voluntaria (40) en un registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad (Veracruz); y un 1.5 % de titulares en las otras nueve modalidades con registro (13, 14, 17, 30, 35, 36, 42, 43 y 44: campo, cañeros, reversión de cuotas, incorporación voluntaria de patrones, gobiernos, ejidatarios e independientes), en un registro de su modalidad, con el puesto de la modalidad o de la actividad del patrón |
+| Afiliación (catálogos v18) | cada afiliación en un registro de su modalidad: los empleos (10) en registros de empresas, con un puesto general o del giro del patrón; los estudiantes (32, seguro facultativo) en el de una institución educativa de su estado, con fin de vigencia y sin otra afiliación; pensionados (45), Seguro de Salud para la Familia (33) y continuación voluntaria (40) en un registro del IMSS; trabajadores del gobierno (38) donde hay registros de esa modalidad (Veracruz); y un 1.5 % de titulares en las otras nueve modalidades con registro (13, 14, 17, 30, 35, 36, 42, 43 y 44: campo, cañeros, reversión de cuotas, incorporación voluntaria de patrones, gobiernos, ejidatarios e independientes), en un registro de su modalidad, con el puesto de la modalidad o de la actividad del patrón |
 | Modalidad 40 (continuación voluntaria) | cotiza para la pensión, pero no da servicio médico ni admite beneficiarios: no cuenta para el derecho a servicio (`fn_tiene_derecho`, `v_derechohabiente`) ni como empleo para una incapacidad. En los datos, algunos asegurados la usan después de su último empleo, si tienen 52 semanas cotizadas en los cinco años previos; la mitad sigue vigente al corte cuando el titular no tiene beneficiarios |
 | Modalidad 17 (reversión de cuotas) | el patrón da el servicio médico con sus propios medios (LSS art. 89): igual que la 40, no cuenta para el derecho a servicio ni para las citas, y sus beneficiarios tampoco las tienen (su derecho sale del titular). Sí admite beneficiarios y cotiza. En el catálogo, `servicio_medico = false` sale de `datos/fuentes/complementos/modalidad_sin_servicio.csv` (D11, 11 de diciembre) |
 | Cobertura (carga completa) | cada dato de los catálogos se usa al menos una vez: todo servicio de toda unidad tiene personal; las 75 especialidades, las modalidades que tienen registro patronal, los 805 registros (en la masiva, cada registro de un estado recibe al menos una afiliación antes de sortear los demás), los 187 medicamentos (cada uno con al menos un diagnóstico en `datos/reglas/medicamentos_diagnostico.csv` o en urgencias, ninguno solo por el respaldo oral genérico; los inyectables, en urgencias), los 74 estudios y sus parámetros aparecen en los datos. Lo exige `sql/33_cobertura.sql`, que no cuenta lo que el catálogo hace imposible: los 7 renglones del Perfil Prenatal con rangos de hombres o de niños (`datos/reglas/estudios.csv`) y las 4 áreas médicas que ninguna unidad tiene en `area_unidad` (61 a 64, pendientes en [catálogos](catalogos.md)) |
-| Cifras del millón | corrida del 10 de diciembre de 2026: 1,000,000 de derechohabientes en 1,144,715 registros, 34,864,261 filas ficticias, 3.6 GB de CSV, unos 16 GB de disco al construir y unos 40 minutos con 2 núcleos |
+| Cifras del millón | base del 11 de diciembre de 2026, ya con las llaves enteras: 1,000,000 de derechohabientes en 1,079,371 registros, 38,153,357 filas ficticias (38,184,456 con los catálogos) y 6.9 GB de base. La corrida del 10 de diciembre tomó unos 40 minutos con 2 núcleos y unos 16 GB de disco al construir |
 | Adscripción y domicilio | en la masiva, todas las UMF de cada estado tienen pacientes, en proporción a su capacidad (áreas en `area_unidad`, con un piso del 30 % del promedio del estado); en la básica, una muestra de UMF. El domicilio se toma del catálogo de direcciones solo en el municipio de la UMF de adscripción, nunca en otro estado. Por eso nadie vive en un municipio sin UMF: el catálogo no trae coordenadas para calcular la UMF más cercana a un domicilio |
 | Modalidades ligadas a un centro de trabajo | las 13, 14, 17, 30, 35, 36, 42, 43 y 44 (campo, cañeros, reversión de cuotas, incorporación voluntaria, gobiernos, ejidos, independientes) solo se usan en estados con registros vigentes de esa modalidad: nadie cotiza en un ingenio o un ejido de otro estado. Los registros del IMSS (33, 40 y pensionados) pueden ser de otro estado, porque el catálogo trae pocos. Lo exige `sql/36` |
 | Consultas y parentescos | una consulta (medicina familiar o especialidad) por persona al día; están los ocho parentescos, incluido el hijo mayor de 16 con incapacidad (`HINC`, LSS art. 84 fr. VI), que sigue de beneficiario sin límite de edad y no trabaja. Lo exige `sql/36`, que además muestra la cadena completa de una persona de cada parentesco |

@@ -59,7 +59,7 @@ CREATE INDEX ix_asigna_cama_id ON asigna (cama_id);
 CREATE TABLE medico_trata (
     medico_trata_id   SERIAL CONSTRAINT pk_medico_trata PRIMARY KEY,
     ingreso_id        INTEGER     NOT NULL CONSTRAINT fk_medico_trata_ingreso REFERENCES ingreso,
-    empleado_matricula VARCHAR(12) NOT NULL CONSTRAINT fk_medico_trata_empleado REFERENCES empleado,
+    empleado_id        INTEGER     NOT NULL CONSTRAINT fk_medico_trata_empleado REFERENCES empleado,
     rol               VARCHAR(20) NOT NULL CONSTRAINT ck_medico_trata_rol CHECK (rol IN ('tratante', 'residente', 'interconsultante')),
     fecha_hora_inicio TIMESTAMP   NOT NULL,
     fecha_hora_fin    TIMESTAMP,
@@ -70,4 +70,4 @@ CREATE TABLE medico_trata (
 );
 COMMENT ON TABLE medico_trata IS '[ASOCIATIVA] {hospitalizacion} Médicos que atienden un ingreso y en qué papel';
 CREATE INDEX ix_medico_trata_ingreso_id ON medico_trata (ingreso_id);
-CREATE INDEX ix_medico_trata_empleado_matricula ON medico_trata (empleado_matricula);
+CREATE INDEX ix_medico_trata_empleado_id ON medico_trata (empleado_id);

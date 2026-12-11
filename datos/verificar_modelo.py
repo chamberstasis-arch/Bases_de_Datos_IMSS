@@ -91,7 +91,7 @@ def leer_diagrama():
 
 def consulta(sql):
     r = subprocess.run(['psql', '-XAtq', '-F', '\t', '-v', 'ON_ERROR_STOP=1', '-c', sql],
-                       check=True, capture_output=True, text=True)
+                       check=True, capture_output=True, text=True, encoding='utf-8')
     return [linea.split('\t') for linea in r.stdout.splitlines() if linea]
 
 

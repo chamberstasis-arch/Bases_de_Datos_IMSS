@@ -25,7 +25,6 @@ COMMENT ON TABLE farmacia IS '[ENTIDAD] {farmacia} Farmacia de una unidad médic
 
 CREATE TABLE receta (
     receta_id        SERIAL      CONSTRAINT pk_receta PRIMARY KEY,
-    folio            VARCHAR(20) NOT NULL CONSTRAINT uq_receta_folio UNIQUE,
     cita_id          INTEGER     NOT NULL CONSTRAINT fk_receta_cita REFERENCES cita,
     fecha_expedicion TIMESTAMP   NOT NULL CONSTRAINT ck_receta_expedicion CHECK (fecha_expedicion::date <= CURRENT_DATE),
     fecha_vencimiento DATE       NOT NULL,       -- M8: hasta cuándo se puede surtir (por partes si hace falta)

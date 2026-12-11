@@ -134,8 +134,8 @@ insertar. Se usa una u otra en cada base (las dos juntas chocarían en los IDs).
 
 | | Carga básica | Carga masiva |
 |---|---|---|
-| Derechohabientes | 5,000 (5,713 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,144,715 registros) |
-| Filas ficticias | 193,296 | unos 35 millones (34,864,261 en la corrida del 10 de diciembre de 2026; con 20,000, 851,579) |
+| Derechohabientes | 5,000 (5,420 registros: quien cotiza y fue beneficiario tiene dos) | 1,000,000 (1,079,371 registros) |
+| Filas ficticias | 274,907 | unos 38 millones (38,153,357 en la base del 11 de diciembre de 2026) |
 | CSV | `datos/csv_basica/` (**en git**) | `datos/csv_masiva/` (3.6 GB, se genera). Si hay una huella de referencia (`--actualizar-huella` escribe `datos/csv_masiva.sha256`), se compara archivo por archivo |
 | Script | `sql/21_carga_basica.sql` | `sql/22_carga_masiva.sql` |
 | Cómo inserta | `\copy` con todo activo: cada fila pasa por llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones de los disparadores (en modo carga, sin los automáticos: ver [disparadores](disparadores.md)) | como `pg_restore`: `\copy` sin llaves foráneas, índices secundarios ni disparadores; las llaves primarias, UNIQUE y CHECK siguen activos. Al final repone índices y llaves foráneas, y PostgreSQL revisa cada llave contra todas las filas |

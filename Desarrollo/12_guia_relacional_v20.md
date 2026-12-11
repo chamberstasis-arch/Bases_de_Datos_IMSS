@@ -46,7 +46,7 @@ El v20 se dibuja con otras reglas que el v19 (y que el v15–v18), pensadas para
 Lo que no se puede evitar: sin puntos fijos draw.io no esquiva las tablas, así que si se mueve una tabla de lugar una línea
 puede pasar por encima de otra (y las 10 con puntos no siguen a su tabla); se arregla arrastrando su segmento o volviendo a
 generar el dibujo. Varias líneas de una misma tabla que salen por el mismo lado comparten unos píxeles, y las que llegan a
-una misma llave (`cita_id`, `matricula`) se juntan en un tronco.
+una misma llave (`cita_id`, `empleado_id`) se juntan en un tronco.
 
 ## A tener en cuenta
 
@@ -87,6 +87,11 @@ Todo esto espera al profesor o al equipo; el modelo no se tocó para no adelanta
 > `solicitud_estudio` usa `solicitud_estudio_id` como PK (el `folio` queda `UNIQUE`) y `detalle_solicitud.solicitud_estudio_id`
 > es su FK. Dos tablas y cinco llaves más que el v20; los circuitos pasan a 13.
 
+> **Llaves enteras (11 de diciembre).** Toda llave primaria es `tabla_id` entera: la matrícula pasa a `empleado_id`, las
+> claves de modalidad y tipo de unidad a `modalidad_id` y `tipo_unidad_medica_id`, `organo_id` a
+> `organo_desconcentrado_id`, y salen los folios (el folio es el ID). Quedan 276 columnas. Las fichas ya traen los nombres
+> nuevos; sus notas de «Cambios» cuentan la historia con los nombres de cada momento.
+
 ## Tablas
 
 En negritas, las columnas que cambian en v20.
@@ -100,7 +105,7 @@ En negritas, las columnas que cambian en v20.
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `organo_id` | SERIAL | PK | no |  |
+| `organo_desconcentrado_id` | SERIAL | PK | no |  |
 | `tipo` | VARCHAR(4) |  | no | 'OOAD' o 'UMAE'; sustituye a las tablas ooad y umae |
 | `nombre` | VARCHAR(120) | UQ | no |  |
 | `nombre_director` | VARCHAR(120) |  | sí | viene de ooad.nombre_director y umae.director |
@@ -119,7 +124,7 @@ Cambios: Sin cambios respecto a v19.
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
 | `subdelegacion_id` | SERIAL | PK | no |  |
-| `ooad_id` | INTEGER | FK → `organo_desconcentrado` | no | apunta a un órgano de tipo OOAD |
+| `organo_desconcentrado_id` | INTEGER | FK → `organo_desconcentrado` | no | apunta a un órgano de tipo OOAD |
 | `nombre` | VARCHAR(120) |  | no |  |
 | `municipio` | VARCHAR(80) |  | no |  |
 | `telefono` | VARCHAR(15) |  | sí |  |
@@ -134,7 +139,7 @@ Cambios: Sin cambios respecto a v19.
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `clave` | VARCHAR(10) | PK | no | sustituye a tipo_unidad_medica_id |
+| `tipo_unidad_medica_id` | SERIAL | PK | no | 1 a 33, en el orden del catálogo (UMF = 30) |
 | `nombre` | VARCHAR(80) |  | no |  |
 | `nivel_atencion` | SMALLINT |  | no | 1, 2 o 3 |
 
@@ -149,8 +154,8 @@ Cambios: Sin cambios respecto a v19.
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
 | `unidad_medica_id` | SERIAL | PK | no |  |
-| `tipo_unidad_medica_clave` | VARCHAR(10) | FK → `tipo_unidad_medica` | no | antes tipo_unidad_medica_id |
-| `organo_id` | INTEGER | FK → `organo_desconcentrado` | no |  |
+| `tipo_unidad_medica_id` | INTEGER | FK → `tipo_unidad_medica` | no |  |
+| `organo_desconcentrado_id` | INTEGER | FK → `organo_desconcentrado` | no |  |
 | `numero_unidad` | VARCHAR(10) | UQ | no |  |
 | `nombre` | VARCHAR(120) |  | no |  |
 | `hora_apertura` | TIME |  | sí |  |
@@ -233,7 +238,7 @@ Cambios: Sin cambios respecto a v19.
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `matricula` | VARCHAR(12) | PK | no | sustituye a empleado_id |
+| `empleado_id` | SERIAL | PK | no | el número del empleado |
 | `consultorio_id` | INTEGER | FK → `consultorio` | sí | donde está adscrito; su área y su unidad son las del consultorio |
 | `especialidad_id` | INTEGER | FK → `especialidad` | sí |  |
 | `curp` | CHAR(18) | UQ | no |  |
@@ -372,7 +377,7 @@ Cambios: Sin cambios respecto a v19.
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `clave` | VARCHAR(5) | PK | no | sustituye a modalidad_id |
+| `modalidad_id` | SERIAL | PK | no | el número oficial del IMSS; pensionados, 45 |
 | `regimen` | VARCHAR(20) |  | no |  |
 | `descripcion` | TEXT |  | sí |  |
 | `permite_beneficiarios` | BOOLEAN |  | no | dato de la ley; no genera disparador |
@@ -390,7 +395,7 @@ Cambios: Sin cambios respecto a v19.
 | `afiliacion_id` | SERIAL | PK | no |  |
 | `derechohabiente_id` | INTEGER | FK → `derechohabiente` | no | antes asegurado_id |
 | `registro_patronal_id` | INTEGER | FK → `registro_patronal` | no |  |
-| `modalidad_clave` | VARCHAR(5) | FK → `modalidad` | no | antes modalidad_id |
+| `modalidad_id` | INTEGER | FK → `modalidad` | no |  |
 | `puesto_trabajo` | VARCHAR(80) |  | sí |  |
 | `fecha_alta` | DATE |  | no | aviso de alta; antes fecha_inicio_vigencia |
 | `fecha_fin_vigencia` | DATE |  | sí | cuotas pagadas hasta (voluntarios) |
@@ -411,7 +416,7 @@ Cambios: Sin cambios respecto a v19.
 | `cita_id` | SERIAL | PK | no |  |
 | `derechohabiente_id` | INTEGER | FK → `derechohabiente` | no | de quién es la atención |
 | `area_unidad_id` | INTEGER | FK → `area_unidad` | no | servicio donde se atiende |
-| `empleado_matricula` | VARCHAR(12) | FK → `empleado` | sí | médico que atiende; vacío en las citas de laboratorio y gabinete |
+| `empleado_id` | INTEGER | FK → `empleado` | sí | médico que atiende; vacío en las citas de laboratorio y gabinete |
 | `fecha_hora` | TIMESTAMP |  | no |  |
 | `motivo` | TEXT |  | sí |  |
 | `estatus` | VARCHAR(12) |  | no |  |
@@ -466,7 +471,7 @@ Cambios: Sin cambios respecto a v19.
 | `nota_medica_id` | SERIAL | PK | no |  |
 | `cita_id` | INTEGER | FK → `cita` | no | antes en nota_consulta y nota_urgencia |
 | `expediente_id` | INTEGER | FK → `expediente` | no | el expediente que la guarda |
-| `empleado_matricula` | VARCHAR(12) | FK → `empleado` | no | quien la elabora y firma |
+| `empleado_id` | INTEGER | FK → `empleado` | no | quien la elabora y firma |
 | `tipo` | VARCHAR(20) |  | no | antes tipo_nota_id |
 | `fecha_hora` | TIMESTAMP |  | no |  |
 | `sintomas` | TEXT |  | sí |  |
@@ -539,13 +544,12 @@ Cambios: Tabla nueva (v21 de farmacia): la receta se surte en una farmacia, y la
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `receta_id` | SERIAL | PK | no | vuelve a ser la llave (M1); antes lo era el folio |
-| `folio` | VARCHAR(20) | UQ | no | el que se imprime en el documento |
+| `receta_id` | SERIAL | PK | no | es el folio de la receta |
 | `cita_id` | INTEGER | FK → `cita` | no |  |
 | `fecha_expedicion` | TIMESTAMP |  | no |  |
 | **`fecha_vencimiento`** | DATE |  | no | último día para surtirla |
 
-Restricciones: `UNIQUE folio` · `fecha_expedicion <= CURRENT_DATE` · `fecha_vencimiento >= fecha_expedicion` · disparadores: `tg_documento`, `tg_vencimiento`
+Restricciones: `fecha_expedicion <= CURRENT_DATE` · `fecha_vencimiento >= fecha_expedicion` · disparadores: `tg_documento`, `tg_vencimiento`
 
 Cambios: M1: `receta_id` (SERIAL) es la llave y el `folio` es UNIQUE NOT NULL. Después: sale `fecha_surtido` (se calcula de los surtidos) y entra `fecha_vencimiento` (el plazo de surtido, 15 días naturales por omisión; la receta que vence con piezas sin surtir es un caso fijo).
 
@@ -669,15 +673,14 @@ Cambios: `estudio_id` apunta ahora a `estudio_laboratorio` (solo el laboratorio 
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| **`solicitud_estudio_id`** | SERIAL | PK | no | vuelve a ser la llave; antes lo era el folio |
-| `folio` | VARCHAR(20) | UQ | no | el que se imprime en el documento |
+| **`solicitud_estudio_id`** | SERIAL | PK | no | es el folio de la solicitud |
 | `cita_id` | INTEGER | FK → `cita` | no |  |
 | `fecha_orden` | DATE |  | no |  |
 | `diagnostico_presuntivo` | TEXT |  | no | sospecha que motiva el estudio |
 | `fecha_hora_admision` | TIMESTAMP |  | sí | primera admisión: la hora del primer estudio que se realiza; la llegada de cada cita es su estatus |
 | `fecha_hora_cancelacion` | TIMESTAMP |  | sí | cuándo se canceló; el estatus se calcula (v_solicitud_estudio) |
 
-Restricciones: `UNIQUE folio` · `(fecha_hora_cancelacion IS NULL) OR (fecha_hora_admision IS NULL)` · `(fecha_hora_cancelacion IS NULL) OR (fecha_hora_cancelacion >= fecha_orden)` · `btrimdiagnostico_presuntivo <> ''` · disparadores: `tg_documento`
+Restricciones: `(fecha_hora_cancelacion IS NULL) OR (fecha_hora_admision IS NULL)` · `(fecha_hora_cancelacion IS NULL) OR (fecha_hora_cancelacion >= fecha_orden)` · `btrimdiagnostico_presuntivo <> ''` · disparadores: `tg_documento`
 
 Cambios: `solicitud_estudio_id` (SERIAL) es la llave y `folio` pasa a ser `UNIQUE NOT NULL` (módulo de estudios, igual que M1 en receta e incapacidad).
 
@@ -691,8 +694,8 @@ Cambios: `solicitud_estudio_id` (SERIAL) es la llave y `folio` pasa a ser `UNIQU
 | **`solicitud_estudio_id`** | INTEGER | FK → `solicitud_estudio` | no | antes solicitud_estudio_folio |
 | `estudio_id` | INTEGER | FK → `estudio` | no |  |
 | `cita_id` | INTEGER | FK → `cita` | sí | cita en que se realiza (vacía mientras no se agenda) |
-| `empleado_realiza_matricula` | VARCHAR(12) | FK → `empleado` | sí | antes empleado_realiza_id |
-| `empleado_libera_matricula` | VARCHAR(12) | FK → `empleado` | sí | antes empleado_libera_id |
+| `empleado_realiza_id` | INTEGER | FK → `empleado` | sí |  |
+| `empleado_libera_id` | INTEGER | FK → `empleado` | sí |  |
 | `metodo` | VARCHAR(80) |  | sí |  |
 | `fecha_hora_realizacion` | TIMESTAMP |  | sí |  |
 | `fecha_hora_liberacion` | TIMESTAMP |  | sí | antes «fecha_hora_validacion» |
@@ -700,7 +703,7 @@ Cambios: `solicitud_estudio_id` (SERIAL) es la llave y `folio` pasa a ser `UNIQU
 | `interpretacion` | TEXT |  | sí | informe de gabinete; lo escribe quien libera |
 | `archivo` | VARCHAR(255) |  | sí | ruta de la imagen (DICOM) o del informe (PDF) |
 
-Restricciones: `UNIQUE (solicitud_estudio_id, estudio_id)` · `(fecha_hora_realizacion IS NULL) OR (cita_id IS NOT NULL)` · `((fecha_hora_liberacion IS NULL) OR ((fecha_hora_realizacion IS NOT NULL) AND (fecha_hora_liberacion >= fecha_hora_realizacion))) AND ((fecha_hora_entrega IS NULL) OR ((fecha_hora_liberacion IS NOT NULL) AND (fecha_hora_entrega >= fecha_hora_liberacion)))` · `(empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)` · `(empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)` · disparadores: `tg_automatico`, `tg_validar`
+Restricciones: `UNIQUE (solicitud_estudio_id, estudio_id)` · `(fecha_hora_realizacion IS NULL) OR (cita_id IS NOT NULL)` · `((fecha_hora_liberacion IS NULL) OR ((fecha_hora_realizacion IS NOT NULL) AND (fecha_hora_liberacion >= fecha_hora_realizacion))) AND ((fecha_hora_entrega IS NULL) OR ((fecha_hora_liberacion IS NOT NULL) AND (fecha_hora_entrega >= fecha_hora_liberacion)))` · `(empleado_libera_id IS NULL) = (fecha_hora_liberacion IS NULL)` · `(empleado_realiza_id IS NULL) = (fecha_hora_realizacion IS NULL)` · disparadores: `tg_automatico`, `tg_validar`
 
 Cambios: `solicitud_estudio_id` (INTEGER) sustituye a `solicitud_estudio_folio` como llave foránea. Nueva regla de nivel de atención (H10).
 
@@ -798,7 +801,7 @@ Cambios: Sin cambios respecto a v19.
 |---|---|---|---|---|
 | `medico_trata_id` | SERIAL | PK | no |  |
 | `ingreso_id` | INTEGER | FK → `ingreso` | no |  |
-| `empleado_matricula` | VARCHAR(12) | FK → `empleado` | no | antes empleado_id |
+| `empleado_id` | INTEGER | FK → `empleado` | no |  |
 | `rol` | VARCHAR(20) |  | no |  |
 | `fecha_hora_inicio` | TIMESTAMP |  | no |  |
 | `fecha_hora_fin` | TIMESTAMP |  | sí |  |
@@ -815,8 +818,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| **`incapacidad_id`** | SERIAL | PK | no | la llave; antes lo era serie_folio |
-| `serie_folio` | VARCHAR(20) | UQ | no | el que se imprime en el certificado |
+| **`incapacidad_id`** | SERIAL | PK | no | es el folio del certificado |
 | `cita_id` | INTEGER | FK → `cita` | no |  |
 | `ramo_seguro` | VARCHAR(3) |  | no | antes ramo_seguro_id |
 | `tipo` | VARCHAR(3) |  | no | antes tipo_incapacidad_id |
@@ -825,7 +827,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `dias_autorizados` | SMALLINT |  | no |  |
 | `fecha_fin` | DATE |  | sí | fecha_inicio + dias - 1 |
 
-Restricciones: `UNIQUE serie_folio` · `dias_autorizados > 0` · `fecha_expedicion <= CURRENT_DATE` · `(ramo_seguro <> 'MAT') OR (tipo <> 'REC')` · `ramo_seguro IN ('EG', 'RT', 'MAT')` · `tipo IN ('INI', 'SUB', 'REC')` · `fecha_fin GENERADA: (fecha_inicio + dias_autorizados - 1)` · disparadores: `tg_documento`, `tg_validar`
+Restricciones: `dias_autorizados > 0` · `fecha_expedicion <= CURRENT_DATE` · `(ramo_seguro <> 'MAT') OR (tipo <> 'REC')` · `ramo_seguro IN ('EG', 'RT', 'MAT')` · `tipo IN ('INI', 'SUB', 'REC')` · `fecha_fin GENERADA: (fecha_inicio + dias_autorizados - 1)` · disparadores: `tg_documento`, `tg_validar`
 
 Cambios: M1: `incapacidad_id` (SERIAL) es la llave y `serie_folio` es UNIQUE NOT NULL. `fecha_fin` es columna generada (inicio + días − 1).
 

@@ -42,7 +42,7 @@ UNION ALL
 SELECT 'area_unidad: Atención Médica Continua de una UMF (con citas)', count(*),
        count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM cita c WHERE c.area_unidad_id = a.area_unidad_id))
   FROM area_unidad a JOIN area_medica m USING (area_medica_id) JOIN unidad_medica u USING (unidad_medica_id)
- WHERE m.nombre = 'Atención Médica Continua' AND u.tipo_unidad_medica_clave = 'UMF'
+ WHERE m.nombre = 'Atención Médica Continua' AND u.tipo_unidad_medica_id = 30  -- UMF
 UNION ALL
 SELECT 'area_medica (con alguna unidad)', count(*),
        count(*) FILTER (WHERE area_medica_id NOT IN (SELECT a.area_medica_id FROM area_unidad a JOIN servicio_usado USING (area_unidad_id)))
@@ -50,12 +50,12 @@ SELECT 'area_medica (con alguna unidad)', count(*),
  WHERE EXISTS (SELECT 1 FROM area_unidad a WHERE a.area_medica_id = m.area_medica_id)
 UNION ALL
 SELECT 'tipo_unidad_medica (con unidades)', count(*),
-       count(*) FILTER (WHERE clave NOT IN (SELECT u.tipo_unidad_medica_clave FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)))
-  FROM tipo_unidad_medica t WHERE EXISTS (SELECT 1 FROM unidad_medica u WHERE u.tipo_unidad_medica_clave = t.clave)
+       count(*) FILTER (WHERE tipo_unidad_medica_id NOT IN (SELECT u.tipo_unidad_medica_id FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)))
+  FROM tipo_unidad_medica t WHERE EXISTS (SELECT 1 FROM unidad_medica u WHERE u.tipo_unidad_medica_id = t.tipo_unidad_medica_id)
 UNION ALL
 SELECT 'organo_desconcentrado', count(*),
-       count(*) FILTER (WHERE organo_id NOT IN (SELECT u.organo_id FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)
-                                               UNION SELECT s.ooad_id FROM subdelegacion s JOIN registro_patronal r USING (subdelegacion_id)
+       count(*) FILTER (WHERE organo_desconcentrado_id NOT IN (SELECT u.organo_desconcentrado_id FROM unidad_medica u JOIN unidad_usada USING (unidad_medica_id)
+                                               UNION SELECT s.organo_desconcentrado_id FROM subdelegacion s JOIN registro_patronal r USING (subdelegacion_id)
                                                  JOIN registro_usado USING (registro_patronal_id)))
   FROM organo_desconcentrado
 UNION ALL
@@ -66,10 +66,10 @@ UNION ALL
 SELECT 'especialidad', count(*), count(*) FILTER (WHERE especialidad_id NOT IN (SELECT especialidad_id FROM empleado WHERE especialidad_id IS NOT NULL))
   FROM especialidad
 UNION ALL
-SELECT 'modalidad (con registro patronal)', count(*), count(*) FILTER (WHERE clave NOT IN (SELECT modalidad_clave FROM afiliacion))
+SELECT 'modalidad (con registro patronal)', count(*), count(*) FILTER (WHERE modalidad_id NOT IN (SELECT modalidad_id FROM afiliacion))
   FROM modalidad m
  WHERE EXISTS (SELECT 1 FROM regla_modalidad_registro x JOIN registro_patronal r ON fn_modalidad_registro(r.numero_registro) = x.registro
-                WHERE x.modalidad = m.clave)
+                WHERE x.modalidad = m.modalidad_id)
 UNION ALL
 SELECT 'registro_patronal', count(*), count(*) FILTER (WHERE registro_patronal_id NOT IN (SELECT registro_patronal_id FROM registro_usado))
   FROM registro_patronal

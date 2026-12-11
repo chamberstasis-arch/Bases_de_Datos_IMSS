@@ -1714,6 +1714,17 @@ def generar_estado(k):
             if not afil[t]:
                 afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
 
+    def caso_X6():
+        """Recién nacido (D6): madre asegurada de 28 años con empleo vigente; el bebé nace el 29 de agosto de 2026 y se registra
+        como HIJO cinco días después. Su embarazo, el parto, la incapacidad y los controles se arman en casos_x6()."""
+        t, nac, sexo, ap1, ap2, hogar = caso_titular('X6', 'OR', 28, sexo='M')
+        afiliar(t, tomar(del_registro('10')), modalidad['10'], date(2024, 1, 15))      # empleo vigente durante todo el embarazo
+        nh = date(2026, 8, 29)
+        hijo = persona(R.choice('HM'), nh, ap1, ap2, hogar, 'hijo')
+        if hijo and registrar(t, hijo, 'HIJO', nh + timedelta(days=5), anios(nh, 16) - timedelta(days=1)):
+            personas[t]['x6'], personas[hijo]['x6'] = 'madre', 'bebe'
+            personas[t]['x6_hijo'] = hijo
+
     def caso_modalidad_17():
         """Titular de la modalidad 17 (reversión de cuotas) con su esposa y un hijo vigentes."""
         hogar = hogar_nuevo()
@@ -1776,7 +1787,7 @@ def generar_estado(k):
             caso = pendientes_x.pop()
             if objetivo - len(personas) >= 24:                  # en una carga muy chica no caben todos
                 {'X1': lambda: caso_X('X1'), 'X2': lambda: caso_X('X2'), 'X3': caso_X3, 'X4': caso_X4, 'X9': caso_X9,
-                 'X10': caso_X10}[caso]()
+                 'X10': caso_X10, 'X6': caso_X6}[caso]()
             continue
         u = elegir(umfs, umf_acum)
         i = R.randrange(len(G.consultorios[(u, 1)]))
@@ -2241,6 +2252,140 @@ def generar_estado(k):
                 fh = agendar(p, medico, d)
                 if fh:
                     nueva_cita(p, u, area, cid, medico, fh, tipo, 'programada', clin)
+    def disponible(p, d):
+        """Día hábil en que la persona tiene derecho, empleo vigente con subsidio (D4) y ninguna otra consulta."""
+        v = vigentes(p, d)
+        return (es_habil(d) and d < HOY and cubierto(p, d) and v and any(a[3] not in G.sin_incapacidad for a in v)
+                and (p, d) not in dia_consulta)
+
+    def planear(p, d0, largos):
+        """[(inicio, días)] de una serie sin huecos: cada subsecuente empieza el día siguiente al fin de la anterior, que se
+        alarga hasta que ese día sea hábil. None si algún inicio no se puede."""
+        plan, ini = [], d0
+        for k_, dias in enumerate(largos):
+            if k_ < len(largos) - 1:
+                while not es_habil(ini + timedelta(days=dias)):
+                    dias += 1
+            if not disponible(p, ini) or any(x[0] <= ini + timedelta(days=dias - 1) and ini <= x[1] for x in episodios[p]):
+                return None
+            plan.append((ini, dias))
+            ini += timedelta(days=dias)
+        return plan
+
+    def serie(p, ramo, plan, clin, tipo0='INI', inicial=None):
+        """Las citas de una serie de incapacidad: la primera expide la inicial (o la recaída) y las demás, subsecuentes."""
+        citas_s = []
+        for k_, (ini, dias) in enumerate(plan):
+            u, (cid, pl) = adscrito(p, ini)
+            medico = quien(pl, ini)
+            fh = agendar(p, medico, ini, hora=R.randrange(8, 12))
+            if fh is None:
+                return citas_s
+            c = nueva_cita(p, u, 1, cid, medico, fh, 'medicina_familiar', 'atendida',
+                           clin if k_ == 0 else dict(clin, motivo='Seguimiento de incapacidad temporal'))
+            c['incap'] = (tipo0 if k_ == 0 else 'SUB', ramo, ini, dias)
+            if k_ == 0 and tipo0 == 'REC':
+                c['inicial'] = inicial
+            elif k_ > 0:
+                c['inicial'] = citas_s[0]
+            citas_s.append(c)
+            episodios[p].append([ini, ini + timedelta(days=dias - 1), ramo, citas_s[0] if tipo0 == 'INI' else inicial])
+        return citas_s
+
+    def casos_incapacidad(p15):
+        """X15: incapacidad por enfermedad general con subsecuentes en el paciente de X11. X18: la serie de riesgo de trabajo más
+        larga (inicial, 10 subsecuentes, alta y recaída meses después)."""
+        info = personas[p15]
+        for mes in range(6, 10):
+            plan = planear(p15, date(2026, mes, 14), [7, 14, 21])
+            if plan:
+                for _ in range(20):
+                    clin = clinica(info, plan[0][0], 'consulta')
+                    if clin['plan'] is None and not G.re_sin_incapacidad.match(clin['dx']) and clin['cat'] != 'Factores que influyen':
+                        break
+                serie(p15, 'EG', plan, clin)
+                break
+        for x in sorted(personas):
+            i = personas[x]
+            if x == p15 or i['muerte'] or calidad.get(x) != 'OR' or i.get('x6') or not 25 <= edad(i['nac'], date(2026, 1, 12)) <= 55:
+                continue
+            if not any(a[3] in G.obligatorias for a in vigentes(x, date(2026, 1, 12))):
+                continue
+            plan = planear(x, date(2026, 1, 12), [14] + [10] * 10)
+            if not plan:
+                continue
+            fin = plan[-1][0] + timedelta(days=plan[-1][1] - 1)
+            rec = planear(x, plan[-1][0] + timedelta(days=plan[-1][1] + 100), [21])
+            if not rec:
+                continue
+            e = edad(i['nac'], plan[0][0])
+            dx = [d for d in (dx_de('Traumatismos', i['sexo'], e) or G.dx_trauma) if all(
+                G.edad_dx[G.dx[d][0]][0] <= edad(i['nac'], f) <= G.edad_dx[G.dx[d][0]][1] for f in (plan[0][0], rec[0][0]))]
+            if not dx:
+                continue
+            clin = con_sintomas(R.choice(dx), i, plan[0][0], 'consulta')
+            clin['plan'] = 'trabajo'
+            cs = serie(x, 'RT', plan, clin)
+            if len(cs) == len(plan):
+                serie(x, 'RT', rec, clin, 'REC', cs[0])
+                break
+
+    def casos_x6():
+        """X6: la cadena del embarazo de la madre del bebé registrado: control prenatal (6 consultas con su diagnóstico),
+        parto en el hospital (urgencias con ingreso), incapacidad por maternidad de 84 días (42 + 42) que empieza en la última
+        consulta prenatal y sigue en la revisión posparto, y los controles del niño sano del bebé."""
+        madres = [x for x, i in personas.items() if i.get('x6') == 'madre']
+        if not madres:
+            return
+        m = madres[0]
+        info, bebe = personas[m], personas[m]['x6_hijo']
+        d0 = date(2026, 7, 20)                                  # lunes: 42 días antes del parto y de la revisión posparto
+        parto = d0 + timedelta(days=40)
+        prenatales = []
+        for k_ in (105, 84, 63, 42, 21):                        # el primer día disponible desde cada fecha objetivo
+            d = d0 - timedelta(days=k_)
+            while d < d0 - timedelta(days=k_ - 5) and not disponible(m, d):
+                d += timedelta(days=1)
+            prenatales.append(d)
+        dx_pre = [i for i in G.dx_prenatal if apto_dx(i, 'M', edad(info['nac'], d0))]
+        dx_pos = [i for i, d in enumerate(G.dx) if d[2].startswith('Z39.2')]
+        dx_parto = [i for i, d in enumerate(G.dx) if d[2].startswith('O80')]
+        if not (dx_pre and dx_pos and dx_parto) or not all(disponible(m, d) for d in prenatales + [d0, d0 + timedelta(days=42)]):
+            return
+        for d in prenatales:                                    # 5 consultas de control prenatal antes de la incapacidad
+            dx = R.choice(dx_pre)
+            registrar_dx(info, dx, d)
+            u, (cid, pl) = adscrito(m, d)
+            medico = quien(pl, d)
+            fh = agendar(m, medico, d, hora=R.randrange(8, 12))
+            if fh:
+                nueva_cita(m, u, 1, cid, medico, fh, 'medicina_familiar', 'atendida', con_sintomas(dx, info, d, 'consulta', 'prenatal'))
+        dx = R.choice(dx_pre)
+        registrar_dx(info, dx, d0)
+        serie(m, 'MAT', [(d0, 42), (d0 + timedelta(days=42), 42)], con_sintomas(dx, info, d0, 'consulta', 'prenatal'))
+        for c in citas_de_p[m] + [c for c in citas if c['p'] == m]:
+            if c['fh'].date() == d0 + timedelta(days=42) and c.get('incap'):
+                dxp = dx_pos[0]
+                registrar_dx(info, dxp, c['fh'].date())
+                c.update({k2: v for k2, v in con_sintomas(dxp, info, c['fh'].date(), 'consulta').items() if k2 in ('dx', 'cat', 'sint', 'grav')})
+                c['plan'] = None
+        dxp = dx_parto[0]                                       # el parto: urgencias que termina en hospitalización
+        registrar_dx(info, dxp, parto)
+        c = urgencia_en(m, parto, hora=R.randrange(2, 7), clin=con_sintomas(dxp, info, parto, 'urgencia'))
+        if c:
+            c['x6'] = 'parto'
+        for d in (date(2026, 10, 5), date(2026, 11, 9)):        # control del niño sano
+            while not es_habil(d):
+                d += timedelta(days=1)
+            if cubierto(bebe, d) and G.dx_nino_sano:
+                u, (cid, pl) = adscrito(bebe, d)
+                medico = quien(pl, d)
+                fh = agendar(bebe, medico, d, hora=R.randrange(8, 12))
+                if fh:
+                    registrar_dx(personas[bebe], G.dx_nino_sano[0], d)
+                    nueva_cita(bebe, u, 1, cid, medico, fh, 'medicina_familiar', 'atendida',
+                               con_sintomas(G.dx_nino_sano[0], personas[bebe], d, 'consulta', 'nino'))
+
     def casos_fijos():
         """X11 (el paciente con 5 crónicos y todos los estatus y tipos de cita), X13 (sus recetas extremas), X16 (urgencia
         extrema hasta la defunción) y X17 (azul sin Glasgow, triage en curso al corte, defunción en urgencias)."""
@@ -2303,6 +2448,8 @@ def generar_estado(k):
             c = urgencia_en(p, d, hora=23, clin=clinica(info, d, 'urgencia'))
             if c:
                 c['x17'] = 'en_curso'
+        if vivos:
+            casos_incapacidad(p)
         for q in sorted(terminal):                              # X16: la defunción tras hospitalización que ya existe
             if terminal[q] == 'hospital':
                 for c in citas_de_p[q]:
@@ -2314,6 +2461,7 @@ def generar_estado(k):
     for c in citas:
         citas_de_p[c['p']].append(c)
     casos_fijos()
+    casos_x6()
     agenda = None
 
     citas.sort(key=lambda c: (c['fh'], c['p']))
@@ -2495,6 +2643,9 @@ def generar_estado(k):
             c['estado'], egreso, destino = 'en_atencion', None, None
         if c.get('color_forzado'):
             color = c['color_forzado']
+        if c.get('x6'):                                         # X6: el parto se atiende en el hospital y la madre se hospitaliza
+            color, destino = 'amarillo', 'hospitalizacion'
+            egreso = c['fh'] + timedelta(hours=6)
         if c.get('x16'):                                        # X16: rojo, observación de más de 24 h, hospitalización y defunción
             color, egreso = 'rojo', c['fh'] + timedelta(hours=27)
         c['egreso_urg'], c['destino'], c['color'] = egreso, destino, color
@@ -3557,6 +3708,7 @@ def main():
     G.casos_estado[por_poblacion[0]] = ['X1', 'X3', 'X12']             # los casos extremos de población (plan_por_etapas §13): siempre
     G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
     G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
+    G.casos_estado[por_poblacion[0]].append('X6')
     if a.casos_minimos:
         G.casos_estado[por_poblacion[0]].append('D2')
         con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))

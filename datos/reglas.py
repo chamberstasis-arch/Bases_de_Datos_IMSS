@@ -65,8 +65,8 @@ _VIRALES = r'A9[0-2]|B0[156]|B08\.4|B26'
 
 def _excluye(nombre):
     n = nombre.lower()
-    if re.search(r'estreptomicina|kanamicina', n):
-        return ''
+    if re.search(r'estreptomicina|kanamicina', n):          # antifímicos: sí en tuberculosis, no en las virales
+        return rf'^({_VIRALES})'
     if _ANTIBIOTICO.search(n):
         return rf'^({_VIRALES}|A1[5-9])'
     if _AINE.search(n):

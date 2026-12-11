@@ -131,7 +131,7 @@ P_COMUN = 0.62                          # de las consultas sin padecimiento cró
 P_TRIAGE_SIN_GLASGOW = 0.05             # de los triages amarillo, verde y azul, los que no llevan Glasgow (ck_triage_glasgow_completo lo permite)
 PLAZO_RECETA, PLAZO_MAXIMO = 15, 30     # días naturales para surtir una receta (IMSS: receta-vale); en antibióticos, su duración
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
-P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
+P_CONTINUACION_VIGENTE = 0.8            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
 P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida de un asegurado abra una incapacidad
 CARPETA = PARTES = None                 # las fija main() según la carga
 # diagnósticos que solo llevan los medicamentos de su propia lista (datos/reglas/medicamentos_diagnostico.csv), sin los
@@ -1109,12 +1109,12 @@ def en_estado(d, e):
 # ---------------------------------------------------------------------------------------------- un estado
 # ---- Población: hogares, edades y modalidades (plan de aleatorización §4.1 y §4.3; Desarrollo/nuevos-alcances/margenes.csv)
 # Hijos vigentes (0 a 10) y ascendientes (ninguno, solo MADR, solo PADR, ambos) según la edad del titular (D13)
-HIJOS_POR_EDAD = {'menor de 25': {0: 70, 1: 22, 2: 7, 3: 1},
+HIJOS_POR_EDAD = {'menor de 25': {0: 66, 1: 24, 2: 8.5, 3: 1.5},
                   '25 a 54': {0: 18, 1: 25, 2: 27, 3: 14.7, 4: 7, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
                   '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
-                  '65 y más': {0: 92, 1: 7, 2: 1}}
+                  '65 y más': {0: 95.5, 1: 4, 2: 0.5}}
 ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
-P_PAREJA = {True: 61.2, False: 74.2}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
+P_PAREJA = {True: 72, False: 95}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
 TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
@@ -1124,7 +1124,7 @@ BANDAS_EDAD = {'OR': ((18, 24, 14), (25, 34, 30), (35, 44, 25), (45, 54, 17), (5
                'PE': ((55, 59, 4), (60, 64, 20), (65, 69, 27), (70, 74, 22), (75, 79, 14), (80, 84, 8), (85, 89, 4.5), (90, 94, 0.5)),
                'ES': ((16, 19, 30), (20, 24, 50), (25, 30, 20)),
                'FA': ((25, 70, 1),), 'VO': ((25, 64, 1),), 'OM': ((22, 64, 1),)}
-PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 14.5, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
+PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 16.0, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
 ESTUDIA = (0.90, 0.85, 0.70, 0.55, 0.48, 0.42, 0.35, 0.25, 0.15, 0.08)          # de los de 16 a 25 años, quién estudia
 P_HINC = 0.01                                # de los hijos de 16 o más, los incapacitados de por vida
 A_GOMPERTZ, B_GOMPERTZ = 4.0e-5, 0.095
@@ -1148,7 +1148,7 @@ def grupo_titular(e):
 
 def min_edad_para_hijos(k):
     """Edad mínima de un titular para tener k hijos vigentes (el primero a los 18, uno cada ~10 meses)."""
-    return 0 if k == 0 else 19 + math.ceil(0.9 * k)
+    return 0 if k == 0 else 17 + k
 
 
 def pesos_hijo(e, sexo):
@@ -1450,8 +1450,9 @@ def generar_estado(k):
         cercano (el catálogo no tiene coordenadas); con un piso de 5 direcciones por zona, que se completa con las más
         cercanas de las zonas vecinas del mismo municipio."""
         por_muni = defaultdict(list)
-        for x in umfs:
-            por_muni[plano(texto(G.unidades[x]['municipio']) or '')].append(x)
+        for x, r_ in G.unidades.items():                        # todas las UMF del estado: la misma definición que el medidor
+            if G.estado_u[x] == estado and texto(r_['tipo_unidad_medica_clave']) == 'UMF':
+                por_muni[plano(texto(r_['municipio']) or '')].append(x)
         for muni, us in por_muni.items():
             dirs = G.dir_muni.get((estado, muni), [])
             if len(us) == 1:
@@ -1479,6 +1480,10 @@ def generar_estado(k):
         ops = (zona.get(u) or G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or '')))
                or sin_umf or G.dir_estado.get(estado))
         calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
+        for _ in range(6):                                      # «Centro» solo con su peso real
+            if colonia.strip().lower() != 'centro' or R.random() < 0.25:
+                break
+            calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
         numero = 'S/N' if R.random() < 0.03 else str(min(int(R.expovariate(1 / 350)) + 1, 9999))
         interior = (R.choice(['A', 'B', 'C', '1', '2', '3', '4', '101', '102', '201', '202', '301']) if R.random() < 0.12
                     else R.choice(['Depto ', 'Int. ', 'Casa ', 'Lote ']) + str(R.randrange(1, 40)) if R.random() < 0.05 else None)
@@ -1745,7 +1750,15 @@ def generar_estado(k):
         registrar(pareja, hijo, 'HIJO', cambio, anios(nh, 16) - timedelta(days=1))
 
     pendientes_x = []
+    celdas_pend = []
+    if objetivo >= 300 and not G.pequena:                       # una celda de hogar por titular, repartidas entre los estados
+        todas = [(pa, k_, a_) for pa in (None, 'CONY', 'CONC', 'UCIV') for k_ in range(11) for a_ in ('', 'M', 'P', 'MP')]
+        grandes = [e_ for e_ in sorted(G.estados, key=lambda e_: -G.objetivo[e_]) if G.objetivo[e_] >= 300]
+        if estado in grandes:
+            celdas_pend = [c_ for i_, c_ in enumerate(todas) if grandes[i_ % len(grandes)] == estado]
     for caso in G.casos_estado.get(estado, ()):
+        if caso == 'X12':
+            continue                                            # lo toma la hospitalización
         if caso[0] == 'X':
             pendientes_x.append(caso)                           # después de las primeras familias: las pruebas de sql/31 toman al primer titular
         else:
@@ -1753,6 +1766,12 @@ def generar_estado(k):
 
     primero = G.pequena                                         # cargas chicas: el primer titular de cada estado, sin pareja y ordinario (sql/31 lo toma)
     while len(personas) < objetivo:
+        if celdas_pend and len(personas) >= 25:
+            pa, k_, a_ = celdas_pend.pop()
+            e_ = 30 if k_ <= 2 else 38 if k_ <= 4 else 50
+            t_, nac_, sx_, a1_, a2_, h_ = caso_titular('celda', 'OR', e_)
+            armar_hogar(t_, nac_, sx_, a1_, a2_, h_, k_, (pa, False) if pa else None, a_)
+            continue
         if pendientes_x and len(personas) >= min(20, max(0, objetivo - 40)):
             caso = pendientes_x.pop()
             if objetivo - len(personas) >= 24:                  # en una carga muy chica no caben todos
@@ -1791,7 +1810,7 @@ def generar_estado(k):
             ultima = max(a[7] or HOY for a in afil[t])
             falta_40 = any(x in pend for x in del_registro('40'))  # masiva: registro 40 del estado sin afiliación
             # el primero de cada estado que puede, la toma y sigue en ella: el caso existe aun en la básica
-            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 0.04))
+            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 1.0))
                     and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
                 # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
                 # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
@@ -1885,6 +1904,9 @@ def generar_estado(k):
         prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
         if info['muerte'] is not None:
             continue                                            # defunción fija de un caso extremo
+        if info['rol'] != 'padre' and anio < 1971 and R.random() < 0.15:    # defunciones recientes, para que haya egresos por defunción
+            info['muerte'] = fecha_entre(max(date(2026, 2, 1), info['nac'] + timedelta(days=365 * 55)), HOY - timedelta(days=5))
+            continue
         if info['rol'] == 'padre':
             prob = 0.05                                         # su derecho se mantiene mientras viven
         if R.random() >= prob:
@@ -2088,22 +2110,29 @@ def generar_estado(k):
             return any(x is not propio and x[0] <= fin and ini <= x[1] for x in episodios[p])
 
         previo = max((x for x in episodios[p] if x[1] < d), key=lambda x: x[1], default=None)
-        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.4
+        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.25
         if not recaida and R.random() > P_INCAPACIDAD:
             return
         obligatoria = any(a[3] in G.obligatorias for a in vigentes(p, d))
         if recaida:
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
-        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.15:
+        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.11:
             tipo, ramo = 'INI', 'MAT'
-        elif obligatoria and R.random() < 0.14:
+        elif obligatoria and R.random() < 0.085:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
         else:
             tipo, ramo = 'INI', 'EG'
         if ramo == 'EG' and G.re_sin_incapacidad.match(c['dx']):
             return
-        dias = R.choice([42, 84]) if ramo == 'MAT' else R.randrange(7, 46) if ramo == 'RT' else R.choice([1, 2, 3, 3, 5, 7, 14, 28])
-        if choca(d, dias) or (personas[p]['muerte'] and d + timedelta(days=dias) >= personas[p]['muerte']):
+        # días con cola larga: lognormal (EG: mediana 4; RT: mediana 14); maternidad: 84 días, 42 antes y 42 después del parto
+        dias = (42 if ramo == 'MAT' else min(120, max(7, round(R.lognormvariate(2.6, 0.7)))) if ramo == 'RT'
+                else min(90, max(1, round(R.lognormvariate(1.4, 0.9)))))
+        # inicio el mismo día casi siempre; a veces posterior (hasta 3 días) o retroactivo (hasta 3 días)
+        desfase = R.choices([0, -1, -2, -3, 1, 2, 3], [90, 3, 2, 1, 2, 1, 1])[0]
+        if desfase and not vigentes(p, d + timedelta(days=desfase)):
+            desfase = 0
+        ini = d + timedelta(days=desfase)
+        if choca(ini, dias) or (personas[p]['muerte'] and d + timedelta(days=dias) >= personas[p]['muerte']):
             return
         e = edad(personas[p]['nac'], d)
         if ramo == 'RT':                                        # el diagnóstico es la lesión del accidente
@@ -2112,15 +2141,17 @@ def generar_estado(k):
             c['plan'] = 'trabajo'
         elif ramo == 'MAT' and G.dx_prenatal:
             c.update(con_sintomas(R.choice(G.dx_prenatal), personas[p], d, 'consulta', 'prenatal'))
-        c['incap'] = (tipo, ramo, d, dias)
+        c['incap'] = (tipo, ramo, ini, dias)
         inicial = previo[3] if recaida else c                   # la recaída continúa la serie de su riesgo de trabajo
         if recaida:
             c['inicial'] = inicial
-        episodio = [d, d + timedelta(days=dias - 1), ramo, inicial]
+        episodio = [ini, ini + timedelta(days=dias - 1), ramo, inicial]
         episodios[p].append(episodio)
-        while ramo != 'MAT' and R.random() < 0.3:               # subsecuente: seguimiento al día siguiente del fin
+        seguir = ramo == 'MAT'                                  # maternidad: la segunda mitad (42 días) es la subsecuente
+        while seguir or (ramo != 'MAT' and R.random() < 0.3):
+            seguir = False               # subsecuente: seguimiento al día siguiente del fin
             dia = episodio[1] + timedelta(days=1)
-            dias = R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14])
+            dias = 42 if ramo == 'MAT' else R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14, 14, 21, 30])
             lo, hi = G.edad_dx[c['dx']]
             if (dia >= HOY or not es_habil(dia) or (p, dia) in dia_consulta or not cubierto(p, dia) or not vigentes(p, dia)
                     or choca(dia, dias, episodio)
@@ -2158,8 +2189,8 @@ def generar_estado(k):
         tope = HOY - timedelta(days=1)
         if d_muerte:
             tope = min(tope, d_muerte - timedelta(days=1))
-            if R.random() < 0.4 and d_muerte - timedelta(days=15) >= INICIO and cubierto(p, d_muerte - timedelta(days=14)):
-                terminal[p] = R.choice(['urgencia', 'hospital'])
+            if R.random() < 0.95 and d_muerte - timedelta(days=15) >= INICIO and cubierto(p, d_muerte - timedelta(days=14)):
+                terminal[p] = R.choice(['urgencia', 'hospital', 'hospital', 'hospital'])
                 tope = d_muerte - timedelta(days=15)            # nada más en sus últimas dos semanas
         # perfil oculto: decide cuántas citas tiene (binomial negativa: gamma-Poisson); el 20 % que más consulta genera la mayoría
         ncr = len(info['cronicos'])
@@ -2488,7 +2519,7 @@ def generar_estado(k):
     hospitales_con_cama = set(hospitales) | set(altas)
     for c in citas:
         if (c['tipo'] == 'especialidad' and c['estado'] == 'atendida' and c['u'] in hospitales_con_cama
-                and not G.re_ambulatorio.match(c['dx']) and R.random() < 0.025):
+                and not G.re_ambulatorio.match(c['dx']) and R.random() < 0.45):
             hosp_candidatas.append((c, c['fh'] + timedelta(hours=3)))
 
     # ------------------------------------------------------------------ hospitalización
@@ -2525,8 +2556,10 @@ def generar_estado(k):
         f = fin or datetime.max
         return all(f <= a or ini >= (b or datetime.max) for a, b in intervalos)
 
+    x12_pendiente = 'X12' in G.casos_estado.get(estado, ())
     for c, ingreso in sorted(hosp_candidatas, key=lambda x: (x[1], x[0]['id'])):
         u, p = c['u'], c['p']
+        x12 = False
         e = edad(personas[p]['nac'], ingreso.date())
         ops = [a for a in AREAS_HOSPITAL if a in areas[u] and permitida(a, personas[p]['sexo'], e)]
         if e < 16 and 14 in ops:
@@ -2534,7 +2567,12 @@ def generar_estado(k):
         if c['id'] in forzadas:                                 # termina en defunción
             fin = datetime.combine(personas[p]['muerte'], datetime.min.time()) + timedelta(hours=R.randrange(1, 23))
         else:
-            fin = ingreso + timedelta(days=R.choices([1, 2, 3, 5, 8, 12], [28, 25, 20, 15, 8, 4])[0], hours=R.randrange(8))
+            # estancia lognormal por diagnóstico: promedio de 4 a 5 días y cola de más de 60 (sepsis, EVC y neumonía, más largas)
+            largo = 1.8 if re.match(r'A4[01]|I6[0-4]|J1[2-8]|K65|N17', c['dx']) else 1.0
+            dias_e = min(90.0, max(0.5, R.lognormvariate(1.0, 0.95) * largo))
+            if x12_pendiente and c['tipo'] == 'urgencia':
+                dias_e, x12 = R.uniform(18, 30), True               # X12: estancia larga, 3 o más camas y los 3 roles de médico
+            fin = ingreso + timedelta(days=dias_e)
             if fin >= AHORA:
                 fin = None
             muere = personas[p]['muerte']
@@ -2552,29 +2590,39 @@ def generar_estado(k):
         if c['tipo'] == 'urgencia':
             via = 'urgencias'
         else:                                                   # traslado: llega referido de otra unidad
-            via = R.choices(['programado', 'consulta_externa', 'traslado'], [45, 40, 15])[0]
+            via = R.choices(['programado', 'consulta_externa', 'traslado'], [60, 29, 11])[0]
         filas['ingreso'].append((iid, c['id'], ingreso, via, c['dx']))
         au = areas[u][area_h]
-        if fin and fin - ingreso > timedelta(days=3) and R.random() < 0.2:      # cambio de cama
-            medio = (ingreso + (fin - ingreso) / 2).replace(second=0, microsecond=0)
-            c1 = ocupar(au, ingreso, medio)
-            asignar(iid, c1, ingreso, medio, R.choice(P.MOTIVOS_CAMBIO_CAMA))
-            asignar(iid, ocupar(au, medio, fin, excluir=c1), medio, fin)
+        n_camas = 1 + min(5, int((fin - ingreso).days // 4)) if fin and R.random() < 0.8 else 1   # cambios de cama según la estancia
+        if x12:
+            n_camas = max(n_camas, 3)
+        if fin and n_camas > 1:
+            cortes = [ingreso] + [(ingreso + (fin - ingreso) * k3 / n_camas).replace(second=0, microsecond=0)
+                                  for k3 in range(1, n_camas)] + [fin]
+            previa = None
+            for k3 in range(n_camas):
+                cama = ocupar(au, cortes[k3], cortes[k3 + 1], excluir=previa)
+                asignar(iid, cama, cortes[k3], cortes[k3 + 1], R.choice(P.MOTIVOS_CAMBIO_CAMA) if k3 < n_camas - 1 else None)
+                previa = cama
         else:
             asignar(iid, ocupar(au, ingreso, fin), ingreso, fin)
-        equipo = R.sample(G.plazas_medico[u], min(len(G.plazas_medico[u]), R.randrange(1, 4)))
+        equipo = R.sample(G.plazas_medico[u], min(len(G.plazas_medico[u]), 3 if x12 else R.randrange(1, 4)))
         for k3, pl in enumerate(equipo):
-            filas['medico_trata'].append((len(filas['medico_trata']) + 1, iid, quien(pl, ingreso.date()),
-                                          'tratante' if k3 == 0 else R.choice(['residente', 'interconsultante']), ingreso, fin))
+            rol = ['tratante', 'residente', 'interconsultante'][k3] if x12 else (
+                'tratante' if k3 == 0 else R.choice(['residente', 'interconsultante']))
+            filas['medico_trata'].append((len(filas['medico_trata']) + 1, iid, quien(pl, ingreso.date()), rol, ingreso, fin))
+        if x12:
+            x12_pendiente = False
         if fin:
             if c['id'] in forzadas:
                 tipo, condicion, indicaciones, recibe = 'defuncion', None, None, 'Familiar responsable (ficticio)'
             elif R.random() < 0.015:
                 tipo, condicion, indicaciones, recibe = 'fuga', R.choice(['estable', 'delicado']), None, None
             else:
-                tipo = R.choices(['curacion', 'mejoria', 'alta_voluntaria', 'traslado'], [35, 55, 5, 5])[0]
+                tipo = R.choices(['curacion', 'mejoria', 'alta_voluntaria', 'traslado'], [35, 52, 8, 5])[0]
                 condicion = (R.choice(['delicado', 'grave']) if tipo == 'traslado'
-                             else 'estable' if tipo == 'alta_voluntaria' else R.choice(['mejorado', 'estable']))
+                             else R.choices(['estable', 'delicado', 'grave'], [60, 28, 12])[0] if tipo == 'alta_voluntaria'
+                             else R.choice(['mejorado', 'estable']))
                 indicaciones = '; '.join(R.sample([x for x in P.INDICACIONES_EGRESO if procede(x, p, e, c['dx'])],
                                                   R.randrange(1, 4)))
                 recibe = 'El propio paciente' if e >= 18 and R.random() < 0.5 else 'Familiar responsable (ficticio)'
@@ -3510,7 +3558,7 @@ def main():
     G.pequena = n < 20_000                                      # cargas chicas: más 33 y 40, para que las pruebas de sql/31 tengan caso
     G.casos_estado = {}                                         # estado -> casos que se generan ahí
     por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
-    G.casos_estado[por_poblacion[0]] = ['X1', 'X3']             # los casos extremos de población (plan_por_etapas §13): siempre
+    G.casos_estado[por_poblacion[0]] = ['X1', 'X3', 'X12']             # los casos extremos de población (plan_por_etapas §13): siempre
     G.casos_estado[por_poblacion[1]] = ['X2', 'X4']
     G.casos_estado[por_poblacion[2]] = ['X9', 'X10']
     if a.casos_minimos:

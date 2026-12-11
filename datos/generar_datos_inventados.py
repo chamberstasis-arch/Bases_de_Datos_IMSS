@@ -1760,11 +1760,19 @@ def generar_estado(k):
         baja a los 25; ahora es asegurado y tiene esposa y 3 hijos."""
         t, nac, sexo, ap1, ap2, hogar = caso_titular('X5', 'PE', 68, sexo='M')
         armar_hogar(t, nac, sexo, ap1, ap2, hogar, 0, None, 'MP')
-        nh = fecha_de_edad(44)
+        otros = [personas[r[2]]['nac'] for r in registros if r[1] == t and r[3] in ('HIJO', 'HEST', 'HINC')]
+        for _ in range(60):                                     # lejos de los hijos que ya tiene (ex beneficiarios)
+            nh = fecha_de_edad(44)
+            if all(abs((nh - x).days) >= G.intervalo_hermanos for x in otros):
+                break
+        else:
+            return
         hijo = persona('H', nh, apellido(), ap1, hogar, 'hijo')
         if not hijo:
             return
         nh = personas[hijo]['nac']
+        if any(abs((nh - x).days) < G.intervalo_hermanos - 30 for x in otros):
+            return
         registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1))
         registrar(t, hijo, 'HEST', anios(nh, 16), anios(nh, 25))
         calidad[hijo] = 'OR'
@@ -2231,6 +2239,8 @@ def generar_estado(k):
             return
         if all(a[3] in G.sin_incapacidad for a in vigentes(p, d)):
             return                                              # D4: solo con un empleo vigente
+        if personas[p].get('x6') == 'madre':
+            return                                              # su maternidad se arma después, en casos_x6()
 
         def choca(ini, dias, propio=None):
             fin = ini + timedelta(days=dias - 1)

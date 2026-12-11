@@ -1297,7 +1297,8 @@ SELECT n, claves::text AS claves, peso::numeric AS peso, edad_min::numeric AS ed
     (14, 'J45', '1.2', NULL, NULL, NULL, NULL, NULL, 'asma'),
     (15, 'J30;L20;L30', '1.5', NULL, NULL, NULL, NULL, NULL, 'alergias y dermatitis'),
     (16, 'H10;H66', '1.5', '0', NULL, NULL, NULL, NULL, 'conjuntivitis y otitis'),
-    (17, 'F41;F32', '1.2', '15', NULL, NULL, NULL, NULL, 'ansiedad y depresión')
+    (17, 'F41;F32', '1.2', '15', NULL, NULL, NULL, NULL, 'ansiedad y depresión'),
+    (18, 'A90;A91', '0.5', NULL, NULL, NULL, '8;9;10', '8', 'dengue: de agosto a octubre')
   ) AS t (n, claves, peso, edad_min, edad_max, sexo, meses, factor_meses, fuente);
 
 CREATE VIEW public.regla_diagnosticos_sexo AS

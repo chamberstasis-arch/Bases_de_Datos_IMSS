@@ -1172,6 +1172,8 @@ PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 16.0, 'FA': 0.69, 'VO': 1.3}      
 ESTUDIA = (0.90, 0.85, 0.70, 0.55, 0.48, 0.42, 0.35, 0.25, 0.15, 0.08)          # de los de 16 a 25 años, quién estudia
 P_HINC = 0.01                                # de los hijos de 16 o más, los incapacitados de por vida
 A_GOMPERTZ, B_GOMPERTZ = 4.0e-5, 0.095
+MICROORGANISMOS = ('Escherichia coli', 'Staphylococcus aureus', 'Klebsiella pneumoniae', 'Pseudomonas aeruginosa', 'Proteus mirabilis',
+                  'Enterococcus faecalis', 'Streptococcus pneumoniae', 'Staphylococcus epidermidis')
 
 
 def supervivencia(x):
@@ -3380,12 +3382,21 @@ def generar_estado(k):
             if not listo:
                 continue
             e_orden = edad(personas[p]['nac'], orden.date())
+            crece = R.random() < 0.3                            # identificación bacteriana: con desarrollo o sin él (los dos parámetros coinciden)
             for de, par in G.renglones[i]:
                 if not aplica_parametro(par, personas[p]['sexo'], e_orden):
                     continue                                    # el renglón de otro sexo o edad
                 numero = palabra = None
                 regla, patron, marcador = G.resultado_regla.get(texto(par['nombre']), (None, None, None))
                 referencia = rango_referencia(par)
+                if texto(par['nombre']) == 'Microorganismo identificado':
+                    palabra = R.choice(MICROORGANISMOS) if crece else 'Sin desarrollo'
+                    filas['resultado'].append((len(filas['resultado']) + 1, did, par['parametro_id'], None, palabra))
+                    continue
+                if texto(par['nombre']) == 'Cuenta de colonias':
+                    numero = str(R.randrange(10000, 1000000)) if crece else '0'     # UFC/mL; sin desarrollo, 0
+                    filas['resultado'].append((len(filas['resultado']) + 1, did, par['parametro_id'], numero, None))
+                    continue
                 if regla in ('grupo_sanguineo', 'factor_rh') and p in sin_sangre0:
                     continue                                    # sin grupo sanguíneo registrado, no hay resultado que coincida
                 if regla == 'grupo_sanguineo':

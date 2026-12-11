@@ -2016,6 +2016,13 @@ def generar_estado(k):
             t += timedelta(minutes=15)
         return None
 
+    citas_p = defaultdict(list)                                 # persona -> sus citas, en el orden en que se crean
+
+    def con_embarazo(p, d):
+        """¿Tiene la persona, antes del día d, una consulta atendida con diagnóstico de embarazo o control prenatal?"""
+        return any(c['estado'] == 'atendida' and c['fh'].date() < d and (c['plan'] == 'prenatal' or c['cat'] == 'Embarazo'
+                   or re.match(r'(?i)control prenatal|embarazo|supervisi[oó]n de embarazo', c['dx'])) for c in citas_p[p])
+
     def nueva_cita(p, u, area, cons, medico, fh, tipo, estado_c, clin):
         c = dict(p=p, u=u, area=area, cons=cons, medico=medico, fh=fh, tipo=tipo, estado=estado_c, **clin)
         if tipo in ('medicina_familiar', 'especialidad'):
@@ -2023,6 +2030,7 @@ def generar_estado(k):
         if tipo == 'medicina_familiar' and estado_c == 'atendida':
             primera_mf[p] = min(primera_mf.get(p, fh), fh)
         citas.append(c)
+        citas_p[p].append(c)
         return c
 
     def medico_de(u, area, d, hora=None):
@@ -2127,7 +2135,7 @@ def generar_estado(k):
         obligatoria = any(a[3] in G.obligatorias for a in vigentes(p, d))
         if recaida:
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
-        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.11:
+        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.11 and con_embarazo(p, d):
             tipo, ramo = 'INI', 'MAT'
         elif obligatoria and R.random() < 0.085:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio

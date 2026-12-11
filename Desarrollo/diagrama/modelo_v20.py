@@ -178,8 +178,7 @@ tabla('derechohabiente', 'derechohabiencia', 'Persona con derecho a atención m�
     ('nss', 'CHAR(11)', 'NN NUEVO', 'el beneficiario lleva el NSS de su titular'),
     ('agregado_medico', 'VARCHAR(10)', 'NN NUEVO', 'solo aquí; en un registro de beneficiario se recalcula con cada '
                                                    'registro nuevo en beneficiario'),
-    ('tipo_registro', 'VARCHAR(12)', 'NN NUEVO', 'asegurado o beneficiario; no cambia'),
-    ('curp', 'CHAR(18)', 'NN NUEVO', 'sin UNIQUE: hasta dos registros por persona, uno de cada tipo_registro'),
+    ('curp', 'CHAR(18)', 'NN NUEVO', 'sin UNIQUE de la columna: hasta dos registros por persona, uno de cada clase (el índice único usa la clase del agregado médico)'),
     ('nombres', 'VARCHAR(80)', 'NN', ''),
     ('primer_apellido', 'VARCHAR(60)', 'NN', ''),
     ('segundo_apellido', 'VARCHAR(60)', '', ''),
@@ -200,8 +199,8 @@ tabla('derechohabiente', 'derechohabiencia', 'Persona con derecho a atención m�
     ('telefono', 'VARCHAR(15)', '', ''),
     ('correo_electronico', 'VARCHAR(100)', '', ''),
 ], ['UNIQUE (nss, agregado_medico)',
-    'UNIQUE (curp, tipo_registro)  (a lo más un registro de asegurado y uno de beneficiario por persona)',
-    "nss ~ '^[0-9]{11}$'", "tipo_registro IN ('asegurado', 'beneficiario')", CURP, "sexo IN ('H', 'M')",
+    'UNIQUE (curp, fn_es_asegurado(agregado_medico))  (índice con expresión: a lo más un registro de asegurado y uno de beneficiario por persona)',
+    "nss ~ '^[0-9]{11}$'", CURP, "sexo IN ('H', 'M')",
     'fecha_nacimiento <= CURRENT_DATE', 'fecha_alta >= fecha_nacimiento',
     'fecha_defuncion IS NULL OR fecha_defuncion >= fecha_nacimiento',
     "tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')", CP, TEL, CORREO,
@@ -604,6 +603,11 @@ CAMBIAN_V20 = {
                           '«este no va aquí»): el estudio no pertenece a un área. El área que lo pide sale de la cita de '
                           'la solicitud, y la que lo realiza, de su cita de realización. Se va una llave foránea y, con '
                           'ella, dos circuitos.'),
+    'derechohabiente': (set(),
+                        'M4 (11 de diciembre): se quita `tipo_registro`. Era redundante: el final del agregado médico ya dice si '
+                        'el registro es de asegurado (OR, ES, PE, FA, VO) o de beneficiario (el parentesco). La UNIQUE (curp, '
+                        'tipo_registro) pasa a un índice único sobre la CURP y esa clase (`fn_es_asegurado(agregado_medico)`), '
+                        'así que sigue habiendo a lo más dos registros por persona, uno de cada clase.'),
     'receta': ({'receta_id', 'folio'},
                'M1 (11 de diciembre): `receta_id` (SERIAL) vuelve a ser la llave y el `folio` pasa a UNIQUE NOT NULL. El '
                'folio identifica al documento y es lo que se muestra; el ID es la llave para ligar tablas, y evita que el '
@@ -717,7 +721,7 @@ def restricciones(t):
     for r in T[t]['reglas']:
         if r.startswith('UNIQUE'):
             dentro = re.match(r'UNIQUE (?:NULLS NOT DISTINCT )?\((.*?)\)(?: WHERE|  \(|$)', r).group(1)
-            if ' WHERE ' in r or '~' in dentro:
+            if ' WHERE ' in r or '~' in dentro or '(' in dentro:
                 for c in nombradas(dentro):
                     salida[c].append('UQ*')
             else:

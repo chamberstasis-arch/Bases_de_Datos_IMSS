@@ -221,8 +221,8 @@ PERFORM pg_temp.debe_fallar('La misma pareja de titular y familiar dos veces sin
       FROM (SELECT * FROM beneficiario WHERE parentesco = 'HIJO' ORDER BY beneficiario_id LIMIT 1) b, generate_series(1, 2) n$q$);
 PERFORM pg_temp.debe_fallar('Registro de beneficiario con baja anterior a su alta',
   $q$UPDATE beneficiario SET fecha_baja = fecha_alta - 1 WHERE beneficiario_id = 1$q$);
-PERFORM pg_temp.debe_fallar('Tipo de registro que no es asegurado ni beneficiario',
-  $q$UPDATE derechohabiente SET tipo_registro = 'otro' WHERE derechohabiente_id = 1$q$);
+PERFORM pg_temp.debe_fallar('Agregado médico que no termina en un tipo de asegurado ni en un parentesco',
+  $q$UPDATE derechohabiente SET agregado_medico = substr(agregado_medico, 1, 6) || 'XX' WHERE derechohabiente_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Turno de adscripción que no es matutino ni vespertino',
   $q$UPDATE adscripcion SET turno = 'nocturno' WHERE adscripcion_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Segunda adscripción vigente desde el mismo día',
@@ -407,19 +407,16 @@ PERFORM pg_temp.debe_fallar('Subdelegación que depende de un órgano que no es 
       WHERE subdelegacion_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Agregado médico que no corresponde al sexo o al año de nacimiento',
   $q$UPDATE derechohabiente SET agregado_medico = '9M1800OR' WHERE derechohabiente_id = 1$q$);
-PERFORM pg_temp.debe_fallar('Agregado médico con parentesco en un registro de asegurado',
+PERFORM pg_temp.debe_fallar('Cambiar un registro de asegurado a beneficiario (su agregado pasa a terminar en un parentesco)',
   $q$UPDATE derechohabiente SET agregado_medico = '9' || substr(agregado_medico, 2, 5) || 'CONY'
-      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente WHERE tipo_registro = 'asegurado')$q$);
-PERFORM pg_temp.debe_fallar('Cambiar el tipo de registro',
-  $q$UPDATE derechohabiente SET tipo_registro = 'beneficiario', agregado_medico = '9' || substr(agregado_medico, 2, 5) || 'CONY'
-      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente WHERE tipo_registro = 'asegurado')$q$);
+      WHERE derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente WHERE fn_es_asegurado(agregado_medico))$q$);
 PERFORM pg_temp.debe_fallar('Afiliación en un registro de beneficiario',
   $q$UPDATE afiliacion SET derechohabiente_id = (SELECT min(derechohabiente_id) FROM derechohabiente
-                                                 WHERE tipo_registro = 'beneficiario')
+                                                 WHERE NOT fn_es_asegurado(agregado_medico))
       WHERE afiliacion_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Titular que es un registro de beneficiario',
   $q$UPDATE beneficiario b SET titular_id = (SELECT min(derechohabiente_id) FROM derechohabiente
-                                             WHERE tipo_registro = 'beneficiario' AND derechohabiente_id <> b.familiar_id)
+                                             WHERE NOT fn_es_asegurado(agregado_medico) AND derechohabiente_id <> b.familiar_id)
       WHERE beneficiario_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Parentesco que no corresponde a la edad o al sexo del beneficiario',
   $q$UPDATE beneficiario SET parentesco = 'PADR'
@@ -540,9 +537,9 @@ PERFORM pg_temp.debe_fallar('Cita sin ingreso hospitalario con más de una incap
 
 -- ---- Disparadores automáticos: flujos de captura a mano que entran completos
 PERFORM pg_temp.debe_cumplir('Alta de derechohabiente: se abre su expediente',
-  $q$INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
+  $q$INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
                                  fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado)
-    SELECT '99999999990', agregado_medico, tipo_registro, 'ZZZZ' || substr(curp, 5, 13) || fn_curp_digito('ZZZZ' || substr(curp, 5, 13)),
+    SELECT '99999999990', agregado_medico, 'ZZZZ' || substr(curp, 5, 13) || fn_curp_digito('ZZZZ' || substr(curp, 5, 13)),
            nombres, primer_apellido, sexo, fecha_nacimiento,
            fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado
       FROM derechohabiente WHERE derechohabiente_id = 1$q$,
@@ -664,10 +661,10 @@ PERFORM pg_temp.debe_cumplir('Una persona como asegurado y como beneficiario: do
            AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
                             WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND NOT m.permite_beneficiarios)
          ORDER BY 1 LIMIT 1;
-        INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido,
+        INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido,
                                      sexo, fecha_nacimiento, fecha_alta, tipo_sangre, calle, numero_exterior, colonia,
                                      codigo_postal, municipio, estado)
-        VALUES (t.nss, '9' || substr(x.agregado_medico, 2, 5) || 'CONY', 'beneficiario', x.curp, x.nombres, x.primer_apellido,
+        VALUES (t.nss, '9' || substr(x.agregado_medico, 2, 5) || 'CONY', x.curp, x.nombres, x.primer_apellido,
                 x.segundo_apellido, x.sexo, x.fecha_nacimiento, CURRENT_DATE, x.tipo_sangre, x.calle, x.numero_exterior,
                 x.colonia, x.codigo_postal, x.municipio, x.estado);
         INSERT INTO beneficiario (titular_id, familiar_id, parentesco)
@@ -683,11 +680,11 @@ PERFORM pg_temp.debe_cumplir('Registro nuevo de beneficiario con otro titular: q
     BEGIN
         -- un registro de beneficiario adulto con su registro vigente, y otro titular cuya modalidad admite beneficiarios
         SELECT d.* INTO f FROM derechohabiente d JOIN beneficiario b ON b.familiar_id = d.derechohabiente_id
-         WHERE d.tipo_registro = 'beneficiario' AND d.fecha_defuncion IS NULL AND b.fecha_baja IS NULL
+         WHERE NOT fn_es_asegurado(d.agregado_medico) AND d.fecha_defuncion IS NULL AND b.fecha_baja IS NULL
            AND b.fecha_alta < CURRENT_DATE AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
          ORDER BY 1 LIMIT 1;
         SELECT d.* INTO t FROM derechohabiente d
-         WHERE d.tipo_registro = 'asegurado' AND d.fecha_defuncion IS NULL AND d.nss <> f.nss
+         WHERE fn_es_asegurado(d.agregado_medico) AND d.fecha_defuncion IS NULL AND d.nss <> f.nss
            AND EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
                         WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_baja IS NULL AND m.permite_beneficiarios)
            AND NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
@@ -702,19 +699,19 @@ PERFORM pg_temp.debe_cumplir('Registro nuevo de beneficiario con otro titular: q
                       AND f.nss = t.nss AND f.agregado_medico ~ '^[1-9][MF][0-9]{4}CONC$'
                       AND (SELECT count(*) FROM beneficiario h WHERE h.familiar_id = f.derechohabiente_id) >= 2)$q$);
 PERFORM pg_temp.debe_fallar('Dos registros de beneficiario de la misma persona (a lo más uno de cada tipo)',
-  $q$INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido,
+  $q$INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido,
                                sexo, fecha_nacimiento, fecha_alta, tipo_sangre, calle, numero_exterior, colonia,
                                codigo_postal, municipio, estado)
-    SELECT d.nss, '8' || substr(d.agregado_medico, 2), d.tipo_registro, d.curp, d.nombres, d.primer_apellido, d.segundo_apellido, d.sexo,
+    SELECT d.nss, '8' || substr(d.agregado_medico, 2), d.curp, d.nombres, d.primer_apellido, d.segundo_apellido, d.sexo,
            d.fecha_nacimiento, d.fecha_alta, d.tipo_sangre, d.calle, d.numero_exterior, d.colonia, d.codigo_postal,
            d.municipio, d.estado
-      FROM derechohabiente d WHERE d.tipo_registro = 'beneficiario' ORDER BY 1 LIMIT 1$q$);
+      FROM derechohabiente d WHERE NOT fn_es_asegurado(d.agregado_medico) ORDER BY 1 LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Segundo registro de una persona con otros datos personales',
-  $q$INSERT INTO derechohabiente (nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
+  $q$INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, sexo, fecha_nacimiento,
                                fecha_alta, calle, numero_exterior, colonia, codigo_postal, municipio, estado)
-    SELECT d.nss, '9' || substr(d.agregado_medico, 2, 5) || 'CONY', 'beneficiario', d.curp, 'OTRO NOMBRE', d.primer_apellido, d.sexo,
+    SELECT d.nss, '9' || substr(d.agregado_medico, 2, 5) || 'CONY', d.curp, 'OTRO NOMBRE', d.primer_apellido, d.sexo,
            d.fecha_nacimiento, d.fecha_alta, d.calle, d.numero_exterior, d.colonia, d.codigo_postal, d.municipio, d.estado
-      FROM derechohabiente d WHERE d.tipo_registro = 'asegurado' AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
+      FROM derechohabiente d WHERE fn_es_asegurado(d.agregado_medico) AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
      ORDER BY 1 LIMIT 1$q$);
 PERFORM pg_temp.debe_cumplir('Farmacia: al entregar piezas, la receta queda surtida',
   $q$UPDATE detalle_receta SET cantidad_surtida = cantidad

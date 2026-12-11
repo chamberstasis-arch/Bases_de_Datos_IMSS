@@ -205,21 +205,20 @@ SELECT 'Registro de beneficiario sin el NSS del titular o el parentesco de su re
   LEFT JOIN LATERAL (SELECT t.nss, b.parentesco FROM beneficiario b JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id
                       WHERE b.familiar_id = d.derechohabiente_id
                       ORDER BY b.fecha_alta DESC, b.beneficiario_id DESC LIMIT 1) u ON true
- WHERE d.tipo_registro = 'beneficiario'
+ WHERE NOT fn_es_asegurado(d.agregado_medico)
    AND (u.nss IS NULL OR u.nss <> d.nss OR right(d.agregado_medico, 4) <> u.parentesco)
 UNION ALL
 SELECT 'Agregado médico que no corresponde al sexo, al año de nacimiento o al tipo de registro', count(*)
   FROM derechohabiente d
- WHERE d.agregado_medico !~ CASE d.tipo_registro WHEN 'asegurado' THEN '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO)$'
-                              ELSE '^[0-9][MF][0-9]{4}(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$' END
+ WHERE d.agregado_medico !~ '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO|CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'
     OR substr(d.agregado_medico, 2, 1) <> CASE d.sexo WHEN 'H' THEN 'M' ELSE 'F' END
     OR substr(d.agregado_medico, 3, 4) <> to_char(d.fecha_nacimiento, 'YYYY')
 UNION ALL
 SELECT 'Afiliación de un registro de beneficiario', count(*)
-  FROM afiliacion a JOIN derechohabiente d USING (derechohabiente_id) WHERE d.tipo_registro <> 'asegurado'
+  FROM afiliacion a JOIN derechohabiente d USING (derechohabiente_id) WHERE NOT fn_es_asegurado(d.agregado_medico)
 UNION ALL
 SELECT 'Titular que no es un registro de asegurado', count(*)
-  FROM beneficiario b JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id WHERE t.tipo_registro <> 'asegurado'
+  FROM beneficiario b JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id WHERE NOT fn_es_asegurado(t.agregado_medico)
 UNION ALL
 SELECT 'Derechohabiente con afiliación vigente a la fecha de corte y sin adscripción vigente', count(*)
   FROM derechohabiente d, corte

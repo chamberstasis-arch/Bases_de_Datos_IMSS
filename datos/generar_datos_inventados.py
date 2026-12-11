@@ -157,7 +157,7 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('consultorio', 'consultorio_id area_unidad_id numero', False),
     ('empleado', 'empleado_id consultorio_id especialidad_id matricula curp nombres primer_apellido segundo_apellido '
                  'puesto tipo_contrato turno cedula_profesional cedula_especialidad telefono correo_electronico', False),
-    ('derechohabiente', 'derechohabiente_id nss agregado_medico tipo_registro curp nombres primer_apellido segundo_apellido sexo '
+    ('derechohabiente', 'derechohabiente_id nss agregado_medico curp nombres primer_apellido segundo_apellido sexo '
                         'fecha_nacimiento lugar_nacimiento fecha_alta fecha_defuncion tipo_sangre ' + DOMICILIO +
                         ' telefono correo_electronico', True),
     ('beneficiario', 'beneficiario_id titular_id familiar_id parentesco fecha_alta fecha_baja', True),
@@ -2483,11 +2483,11 @@ def generar_estado(k):
         propias = [a[5] for a in afil.get(p, [])]
         altas_ = propias + [r[4] for r in reg_de.get(p, [])]
         if propias:
-            numero, calidad_, tipo_registro = f'{min(propias):%y}{info["nac"]:%y}', calidad[p], 'asegurado'
+            numero, calidad_ = f'{min(propias):%y}{info["nac"]:%y}', calidad[p]
         else:
-            numero, calidad_, tipo_registro = f'={manda[p][1]}', manda[p][3], 'beneficiario'
+            numero, calidad_ = f'={manda[p][1]}', manda[p][3]
         agregado = f'{"M" if info["sexo"] == "H" else "F"}{info["nac"]:%Y}{calidad_}'
-        filas['derechohabiente'].append((p, numero, agregado, tipo_registro,
+        filas['derechohabiente'].append((p, numero, agregado,
                                          f'={gemelo[p]}' if p in gemelo else      # la CURP de su otro registro
                                          curp_base(info['nom'], info['ap1'], info['ap2'], info['nac'], info['sexo']),
                                          info['nom'], info['ap1'], info['ap2'], info['sexo'], info['nac'], nacio,

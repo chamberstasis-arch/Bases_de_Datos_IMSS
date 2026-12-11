@@ -161,18 +161,17 @@ CREATE FUNCTION fn_derechohabiente_validar() RETURNS trigger LANGUAGE plpgsql AS
 BEGIN
     -- agregado médico: número, sexo (M/F), año de nacimiento y tipo de asegurado (registro de asegurado) o
     -- parentesco (registro de beneficiario)
-    IF NEW.agregado_medico !~ (CASE NEW.tipo_registro WHEN 'asegurado' THEN '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO)$'
-                                   ELSE '^[0-9][MF][0-9]{4}(CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$' END)
+    IF NEW.agregado_medico !~ '^[0-9][MF][0-9]{4}(OR|ES|PE|FA|VO|CONY|CONC|UCIV|HIJO|HEST|HINC|PADR|MADR)$'
        OR substr(NEW.agregado_medico, 2, 1) <> (CASE NEW.sexo WHEN 'H' THEN 'M' ELSE 'F' END)
        OR substr(NEW.agregado_medico, 3, 4) <> to_char(NEW.fecha_nacimiento, 'YYYY') THEN
-        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo, al año de nacimiento o al registro de %s',
-                                   NEW.agregado_medico, NEW.tipo_registro));
+        PERFORM fn_rechazar(format('El agregado médico %s no corresponde al sexo ni al año de nacimiento, o no termina en un tipo de asegurado ni en un parentesco',
+                                   NEW.agregado_medico));
     END IF;
     IF NOT fn_cp_del_estado(NEW.codigo_postal, NEW.estado) THEN
         PERFORM fn_rechazar(format('El código postal %s no es del estado %s', NEW.codigo_postal, NEW.estado));
     END IF;
-    IF TG_OP = 'UPDATE' AND NEW.tipo_registro <> OLD.tipo_registro THEN
-        PERFORM fn_rechazar('El tipo de registro no cambia: la persona puede tener otro registro del otro tipo');
+    IF TG_OP = 'UPDATE' AND fn_es_asegurado(NEW.agregado_medico) <> fn_es_asegurado(OLD.agregado_medico) THEN
+        PERFORM fn_rechazar('Un registro de asegurado no pasa a beneficiario ni al revés: la persona puede tener otro registro de la otra clase');
     END IF;
     -- el segundo registro de una persona (CURP) lleva sus mismos datos personales; al cambiarlos en uno, el
     -- automático los copia al otro
@@ -260,7 +259,7 @@ BEGIN
     IF baja > LEAST(b.fecha_defuncion, t.fecha_defuncion) THEN
         PERFORM fn_rechazar('El beneficiario sigue vigente después de la defunción del titular o del familiar');
     END IF;
-    IF t.tipo_registro <> 'asegurado' THEN
+    IF NOT fn_es_asegurado(t.agregado_medico) THEN
         PERFORM fn_rechazar(format('El titular %s es un registro de beneficiario: el titular es un registro de asegurado',
                                    NEW.titular_id));
     END IF;
@@ -291,7 +290,7 @@ BEGIN
     SELECT nss INTO numero FROM derechohabiente WHERE derechohabiente_id = r.titular_id;
     UPDATE derechohabiente
        SET nss = numero, agregado_medico = fn_agregado_medico(derechohabiente_id, numero, r.parentesco)
-     WHERE derechohabiente_id = NEW.familiar_id AND tipo_registro = 'beneficiario'
+     WHERE derechohabiente_id = NEW.familiar_id AND NOT fn_es_asegurado(agregado_medico)
        AND (nss, right(agregado_medico, 4)) IS DISTINCT FROM (numero, r.parentesco);
     RETURN NULL;
 END $$;
@@ -400,7 +399,7 @@ DECLARE p derechohabiente; reg registro_patronal; fin date := fn_fin_afiliacion(
 BEGIN
     SELECT * INTO p FROM derechohabiente WHERE derechohabiente_id = NEW.derechohabiente_id;
     SELECT * INTO reg FROM registro_patronal WHERE registro_patronal_id = NEW.registro_patronal_id;
-    IF p.tipo_registro <> 'asegurado' THEN
+    IF NOT fn_es_asegurado(p.agregado_medico) THEN
         PERFORM fn_rechazar(format('El derechohabiente %s es un registro de beneficiario: la afiliación va en su registro de asegurado',
                                    NEW.derechohabiente_id));
     END IF;

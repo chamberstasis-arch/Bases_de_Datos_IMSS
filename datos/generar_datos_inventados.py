@@ -57,6 +57,8 @@ consecutivos desde 1 en cada tabla (sin huecos) y un expediente por derechohabie
 Salida:  básica → datos/csv_basica/*.csv y sql/21_carga_basica.sql
          masiva → datos/csv_masiva/*.csv y sql/22_carga_masiva.sql
 Uso:     python3 datos/generar_datos_inventados.py --carga basica|masiva [--derechohabientes N] [--procesos N]
+         --salida CARPETA: los CSV y su script (carga.sql) van a esa carpeta y no se toca ni datos/csv_* ni sql/ (pruebas);
+         en ese caso el proceso es uno solo, salvo que se pida otro número
 """
 import argparse
 import bisect
@@ -1220,6 +1222,51 @@ def generar_estado(k):
     def borrar(p):
         del personas[p]
         afil.pop(p, None)
+
+    # ---- casos mínimos (solo con --casos-minimos, para las pruebas chicas): dos familias fijas que con pocas personas
+    # no saldrían solas; pasan por las mismas reglas que todas las demás
+    def hogar_nuevo():
+        u = elegir(umfs, umf_acum)
+        return dict(periodos=[[u, R.choice(G.consultorios[(u, 1)]), 'matutino' if R.random() < 0.6 else 'vespertino', None]],
+                    dir=domicilio(u))
+
+    def caso_modalidad_17():
+        """Titular de la modalidad 17 (reversión de cuotas) con su esposa y un hijo vigentes."""
+        hogar = hogar_nuevo()
+        nac = nacimiento_con_edad(35, 50)
+        ap1 = apellido()
+        t = persona('H', nac, ap1, apellido(), hogar, 'titular')
+        afiliar(t, tomar(del_registro('17')), modalidad['17'], fecha_entre(date(2015, 1, 1), date(2024, 12, 31)))
+        calidad[t] = tipo_de('17')
+        union = fecha_entre(max(anios(nac, 22), date(2005, 1, 1)), HOY - timedelta(days=400))
+        pareja = persona('M', max(anios(nac, R.randint(-4, 2)), NAC_MIN), apellido(), apellido(), hogar, 'pareja')
+        registrar(t, pareja, 'CONY', union)
+        nh = fecha_entre(HOY - timedelta(days=11 * 365), HOY - timedelta(days=2 * 365))
+        hijo = persona(R.choice('HM'), nh, ap1, personas[pareja]['ap1'], hogar, 'hijo')
+        registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1))
+
+    def caso_cambio_de_titular():
+        """Una pareja donde los dos cotizan y su hijo: se registra con el padre y, el mismo día que termina ese
+        registro, empieza el de la madre (el hijo cambia de titular sin traslape)."""
+        hogar = hogar_nuevo()
+        nac = nacimiento_con_edad(32, 45)
+        ap1 = apellido()
+        t = persona('H', nac, ap1, apellido(), hogar, 'titular')
+        calidad[t] = 'OR'
+        afiliar(t, tomar(del_registro('10')), modalidad['10'], max(anios(nac, 22), date(1990, 1, 1)))
+        np_ = max(anios(nac, R.randint(-4, 2)), NAC_MIN)
+        pareja = persona('M', np_, apellido(), apellido(), hogar, 'pareja')
+        registrar(t, pareja, 'CONY', fecha_entre(max(anios(nac, 22), date(2005, 1, 1)), HOY - timedelta(days=1500)))
+        calidad[pareja] = 'OR'
+        afiliar(pareja, tomar(del_registro('10')), modalidad['10'], max(anios(np_, 22), date(1990, 1, 1)))
+        nh = fecha_entre(HOY - timedelta(days=11 * 365), HOY - timedelta(days=3 * 365))
+        hijo = persona(R.choice('HM'), nh, ap1, personas[pareja]['ap1'], hogar, 'hijo')
+        cambio = nh + timedelta(days=(HOY - nh).days // 2)
+        registrar(t, hijo, 'HIJO', nh, cambio)
+        registrar(pareja, hijo, 'HIJO', cambio, anios(nh, 16) - timedelta(days=1))
+
+    for caso in G.casos_estado.get(estado, ()):
+        {'17': caso_modalidad_17, 'D2': caso_cambio_de_titular}[caso]()
 
     while len(personas) < objetivo:
         u = elegir(umfs, umf_acum)
@@ -2601,15 +2648,22 @@ def nss(anios_, consecutivo):
     raise RuntimeError('Sin NSS libres')
 
 
-def escribir_sql(carga, n):
+def escribir_sql(carga, n, salida=None):
     """El script de carga de sql/: la básica inserta con todo activo; la masiva, como pg_restore. Ambas exigen
-    todas las reglas (fn_exigir_reglas) antes del COMMIT: si algo no cumple, no se guarda nada."""
+    todas las reglas (fn_exigir_reglas) antes del COMMIT: si algo no cumple, no se guarda nada.
+    Con una carpeta de salida (pruebas), el script es carga.sql en esa carpeta y sus rutas son las de esa carpeta."""
     script, carpeta = CARGAS[carga]['script'], CARGAS[carga]['carpeta']
+    if salida:
+        carpeta = os.path.relpath(salida, RAIZ) if os.path.commonpath([salida, RAIZ]) == RAIZ else salida
+        carpeta = carpeta.replace(os.sep, '/')
+        script = f'{carpeta}/carga.sql'
+    else:
+        carpeta = f'datos/{carpeta}'
     tablas = [t for t, _, _ in PLAN]
     sql = [f'-- Carga {carga.upper()} de datos ficticios: {n:,} derechohabientes ({len(tablas)} tablas)',
            '-- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,',
            '-- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos depurados (sql/20):',
-           f'--   psql -v ON_ERROR_STOP=1 -d imss -f sql/{script}']
+           f'--   psql -v ON_ERROR_STOP=1 -d imss -f {script if salida else "sql/" + script}']
     if carga == 'basica':
         sql += ['-- Cada fila entra con todo activo: llaves primarias, UNIQUE, CHECK, llaves foráneas y las validaciones',
                 '-- de los disparadores. En modo carga (imss.carga) no corren los automáticos: los CSV ya traen los',
@@ -2627,7 +2681,7 @@ def escribir_sql(carga, n):
                 f'DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY[{lista}]::regclass[]); END $$;', '']
     for tabla, columnas, _ in PLAN:
         sql.append(f"\\echo '  {tabla}'")
-        sql.append(f"\\copy {tabla} ({', '.join(publicar(tabla, columnas.split())[0])}) FROM 'datos/{carpeta}/{tabla}.csv' "
+        sql.append(f"\\copy {tabla} ({', '.join(publicar(tabla, columnas.split())[0])}) FROM '{carpeta}/{tabla}.csv' "
                    f"WITH (FORMAT csv, HEADER true)")
     # bloques DO con PERFORM: SQL puro, sin salida y sin \\g /dev/null (que no existe en psql de Windows)
     sql += ['', '-- Los IDs se insertaron explícitos: avanzar las secuencias.', 'DO $$', 'BEGIN']
@@ -2641,23 +2695,34 @@ def escribir_sql(carga, n):
     else:
         sql += ['', r"\echo '  índices, llaves foráneas y reglas del modelo'",
                 'DO $$ BEGIN PERFORM fn_carga_masiva_fin(); END $$;', '', 'COMMIT;', '']
-    with open(os.path.join(RAIZ, 'sql', script), 'w', encoding='utf-8') as f:
+    with open(os.path.join(RAIZ, script) if salida else os.path.join(RAIZ, 'sql', script), 'w', encoding='utf-8') as f:
         f.write('\n'.join(sql))
 
 
 def main():
     global CARPETA, PARTES
     ap = argparse.ArgumentParser(description='Genera los datos ficticios de una carga (CSV y su script en sql/).')
+    ap.add_argument('--casos-minimos', action='store_true',
+                    help='forzar dos familias que con pocas personas no salen (titular de la modalidad 17 con beneficiarios; '
+                         'hijo que cambia de titular el mismo día): pruebas chicas')
+    ap.add_argument('--salida', help='carpeta para los CSV y su script (carga.sql), en vez de datos/csv_* y sql/: pruebas')
     ap.add_argument('--carga', choices=sorted(CARGAS), default='masiva',
                     help='basica: 5,000 derechohabientes, versionada en git; masiva: 1,000,000 (por omisión)')
     ap.add_argument('--derechohabientes', type=int, help='total de derechohabientes (por omisión, el de la carga)')
-    ap.add_argument('--procesos', type=int, default=min(8, os.cpu_count() or 1), help='procesos en paralelo')
+    ap.add_argument('--procesos', type=int, help='procesos en paralelo (por omisión, hasta 8; con --salida, uno)')
     a = ap.parse_args()
+    a.procesos = a.procesos or (1 if a.salida else min(8, os.cpu_count() or 1))
     n = a.derechohabientes or CARGAS[a.carga]['derechohabientes']
-    CARPETA = os.path.join(RAIZ, 'datos', CARGAS[a.carga]['carpeta'])
+    CARPETA = os.path.abspath(a.salida) if a.salida else os.path.join(RAIZ, 'datos', CARGAS[a.carga]['carpeta'])
     PARTES = os.path.join(CARPETA, '.partes')
     t0 = time.time()
     globales = preparar(n, cobertura=a.carga == 'masiva')
+    G.casos_estado = {}                                         # estado -> casos mínimos que se generan ahí
+    if a.casos_minimos:
+        por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
+        G.casos_estado[por_poblacion[0]] = ['D2']
+        con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))
+        G.casos_estado.setdefault(con_17, []).append('17')
     os.makedirs(CARPETA, exist_ok=True)
     for viejo in os.listdir(CARPETA):                           # todo lo de la carpeta es generado
         if viejo.endswith('.csv'):
@@ -2693,7 +2758,7 @@ def main():
     with ctx.Pool(a.procesos) as pool:
         totales = dict(pool.imap_unordered(unir_tabla, tareas))
     shutil.rmtree(PARTES, ignore_errors=True)
-    escribir_sql(a.carga, n)                                    # personas (con su segundo registro hay más filas)
+    escribir_sql(a.carga, n, CARPETA if a.salida else None)  # personas (con su segundo registro hay más filas)
 
     total = 0
     for tabla, _, por_estado in PLAN:

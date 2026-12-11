@@ -21,3 +21,7 @@ sql/sql_puro/
 # Carga masiva de datos ficticios: se regenera con construir.py (4 GB). La básica (datos/csv_basica) sí se versiona.
 datos/csv_masiva/
 servidor_temporal_*/
+
+# Pruebas por etapas (datos/csv_etapas y .etapas/): chicas, se regeneran en segundos y no se versionan
+datos/csv_etapas/
+.etapas/

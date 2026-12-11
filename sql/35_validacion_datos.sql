@@ -22,7 +22,8 @@ SELECT c.cita_id, c.derechohabiente_id AS pac, c.fecha_hora, c.fecha_hora::date 
 CREATE TEMP VIEW habil AS SELECT fecha::date AS dia, es_dia_habil = 'si' AS habil FROM regla_calendario_laboral;
 
 -- la UMF de adscripción del paciente el día de cada cita y el servicio que la cita usa: la AMC, o el área de
--- laboratorio o de gabinete de un estudio pedido en una UMF (lo que pide un hospital se hace en el mismo hospital)
+-- laboratorio o de gabinete de un estudio pedido en una UMF (lo que pide un hospital se hace en el mismo hospital). Solo
+-- cuentan las citas cuyos estudios son todos de nivel 1: los de nivel 2 o 3 los hace un hospital, no la UMF
 CREATE TEMP VIEW servicio AS
 SELECT v.cita_id, v.u, a.umf, v.area, CASE WHEN v.area = 'Atención Médica Continua' THEN 'AMC' ELSE v.categoria END AS servicio
   FROM vc v
@@ -34,7 +35,9 @@ SELECT v.cita_id, v.u, a.umf, v.area, CASE WHEN v.area = 'Atención Médica Cont
  WHERE v.area = 'Atención Médica Continua'
     OR (v.categoria IN ('laboratorio', 'gabinete')
         AND EXISTS (SELECT 1 FROM detalle_solicitud d JOIN solicitud_estudio so ON so.solicitud_estudio_id = d.solicitud_estudio_id
-                      JOIN vc o ON o.cita_id = so.cita_id WHERE d.cita_id = v.cita_id AND o.tipo = 'UMF'));
+                      JOIN vc o ON o.cita_id = so.cita_id WHERE d.cita_id = v.cita_id AND o.tipo = 'UMF')
+        AND NOT EXISTS (SELECT 1 FROM detalle_solicitud d JOIN estudio e USING (estudio_id)
+                         WHERE d.cita_id = v.cita_id AND e.nivel_atencion_minimo > 1));
 
 -- ===================================================================================================== violaciones
 INSERT INTO r (tipo, regla, cantidad)

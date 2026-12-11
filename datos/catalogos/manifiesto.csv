@@ -21,8 +21,8 @@ laboratorio/estudio_area.csv,apoyo,,631,Parte-0.zip:Catalogos_BD_IMSS_v18/01_car
 laboratorio/estudio_laboratorio.csv,carga,estudio_laboratorio,469,depuración,subtipo laboratorio: grupo y muestra
 laboratorio/estudio_gabinete.csv,carga,estudio_gabinete,162,depuración,"subtipo gabinete: modalidad, contraste y preparación"
 laboratorio/equivalencia_estudio.csv,apoyo,,74,depuración,cada estudio del proyecto (1–74) y los estudio_id oficiales en que se reparte (apoya al generador)
-laboratorio/parametro.csv,carga,parametro,426,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/05_parametro.csv,parámetros de los estudios con sus valores de referencia
-laboratorio/detalle_estudio.csv,carga,detalle_estudio,430,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/13_detalle_estudio.csv,parámetros de cada estudio
+laboratorio/parametro.csv,carga,parametro,668,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/05_parametro.csv,parámetros de los estudios con sus valores de referencia
+laboratorio/detalle_estudio.csv,carga,detalle_estudio,684,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/13_detalle_estudio.csv,parámetros de cada estudio
 clinica/especialidad.csv,carga,especialidad,75,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/04_especialidad.csv,especialidades médicas
 clinica/medicamento.csv,carga,medicamento,1864,Parte-2.zip:Catalogos final v20/07_medicamentos_cbm/medicamento_clave_final.csv + datos/reglas/medicamentos.csv + complementos/medicamentos_nuevos.csv,"presentaciones del cuadro básico (nombre, presentación y vía)"
 clinica/farmacia.csv,carga,farmacia,1472,datos/fuentes/farmacia.csv,"farmacia de cada unidad: su área de categoría farmacia, con su nombre"
@@ -38,7 +38,7 @@ clinica/obesidad.csv,regla,,4,Parte-1.zip:Catalogos final v20/05_urgencias_signo
 reglas/modalidad.csv,regla,,15,Parte-2.zip:Catalogos final v20/modulo_1/complementos/modalidad.csv,en qué registro va cada modalidad y si da servicio médico
 reglas/registro_grupo.csv,regla,,4,Parte-2.zip:Catalogos final v20/modulo_1/complementos/registro_grupo.csv,qué modalidades admite cada grupo de patrones
 reglas/parametros.csv,regla,,4,datos/fuentes/complementos,umbrales sueltos
-reglas/metodos.csv,regla,,309,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/metodos.csv,método de cada estudio de laboratorio
+reglas/metodos.csv,regla,,469,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/metodos.csv,método de cada estudio de laboratorio
 reglas/resultados.csv,regla,,4,Parte-2.zip:Catalogos final v20/03_laboratorio_y_gabinete/resultados.csv,estudios cuyo resultado depende del paciente
 reglas/calendario_laboral.csv,regla,,1095,Parte-2.zip:Catalogos final v20/06_calendario_laboral/calendario_laboral.csv,calendario 2025–2027 con días hábiles
 reglas/dias_festivos.csv,regla,,28,Parte-2.zip:Catalogos final v20/06_calendario_laboral/dias_festivos.csv,días de descanso obligatorio (LFT art. 74)
@@ -46,7 +46,7 @@ apartados/patron.csv,apartado,,3,depuración,
 apartados/registro_patronal.csv,apartado,,4,depuración,
 apartados/afiliacion.csv,apartado,,31,depuración,
 apartados/direccion.csv,apartado,,1,depuración,
-bitacora.csv,control,,9417,depuración,
+bitacora.csv,control,,9659,depuración,
 observaciones.csv,control,,15,depuración,
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/modulo_1/cambios_modulo_1.csv,"los 1,464 cambios del equipo al módulo 1 (por qué cada fila es como es)"
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad_filas_quitadas.csv,las 27 áreas de hospital que el equipo quitó de UMF

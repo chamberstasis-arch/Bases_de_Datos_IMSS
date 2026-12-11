@@ -1,0 +1,255 @@
+clave,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref_max,valor_ref_texto,metodo
+40.01.006,Proteínas en Líquido Cefalorraquídeo,mg/dL,A,0,,15,45,15 - 45 mg/dL,Colorimetría con rojo de pirogalol
+40.01.025,Creatinquinasa Fracción MB (CK-MB masa),ng/mL,A,0,,0,5.0,0 - 5.0 ng/mL,Inmunoensayo por quimioluminiscencia
+40.01.036,Ceruloplasmina Sérica,mg/dL,A,0,,20,60,20 - 60 mg/dL,Nefelometría
+40.01.037,Amonio Plasmático,µmol/L,A,0,,15,45,15 - 45 µmol/L,Cinética enzimática con glutamato deshidrogenasa
+40.01.039,Ácidos Biliares Totales en Ayuno,µmol/L,A,0,,0,10,0 - 10 µmol/L,Fotometría enzimática automatizada
+40.01.039,Ácidos Biliares Totales Posprandiales,µmol/L,A,0,,0,25,0 - 25 µmol/L,Fotometría enzimática automatizada
+40.01.040,Oxalato Urinario de 24 Horas,mg/24h,A,0,,7,44,7 - 44 mg/24h,Cromatografía iónica
+40.01.041,Citrato Urinario de 24 Horas,mg/24h,A,0,,320,1240,320 - 1240 mg/24h,Fotometría enzimática automatizada
+40.01.042,Fosfatasa Alcalina Ósea,µg/L,H,18,,3.7,20.9,Hombres (>= 18 años): 3.7 - 20.9 µg/L,Inmunoensayo por quimioluminiscencia
+40.01.042,Fosfatasa Alcalina Ósea,µg/L,M,18,,2.9,14.5,Mujeres (>= 18 años): 2.9 - 14.5 µg/L,Inmunoensayo por quimioluminiscencia
+40.01.043,Aldolasa Sérica,U/L,A,0,,1.0,7.5,1.0 - 7.5 U/L,Cinética enzimática
+40.01.044,Colinesterasa Sérica,U/L,A,0,,5320,12920,5320 - 12920 U/L,Cinética enzimática con butiriltiocolina
+40.01.045,Fosfatidilglicerol en Líquido Amniótico,,A,0,,,,Presente (madurez pulmonar fetal); ausente indica inmadurez,Cromatografía en capa fina
+40.01.045,Relación Lecitina / Esfingomielina (L/E),Razón,A,0,,2.0,,Mayor a 2.0 Razón,Cromatografía en capa fina
+40.01.047,Alfa 1 Antitripsina Sérica,mg/dL,A,0,,90,200,90 - 200 mg/dL,Nefelometría
+40.01.048,Azúcares Reductores en Heces,,A,0,,,,Negativo (menos de 0.25 g/dL),Reacción de Benedict
+40.01.048,pH Fecal,Unidades pH,A,0,,5.5,7.5,5.5 - 7.5 Unidades pH,Reacción de Benedict
+40.01.049,Grasas Totales en Heces de 72 Horas,g/24h,A,0,,0,7,0 - 7 g/24h,Van de Kamer (titulación de grasas)
+40.01.049,Coeficiente de Absorción de Grasa,%,A,0,,95,100,95 - 100 %,Van de Kamer (titulación de grasas)
+40.03.003,Tiempo de Protrombina (TP),seg,A,0,,11.0,14.5,11.0 - 14.5 segundos,Coagulometría con dispositivo de punto de atención
+40.03.003,INR (Índice Internacional Normalizado),Razón,A,0,,0.8,1.2,Sin anticoagulación: 0.8 - 1.2; Anticoagulado: 2.0 - 3.0,Coagulometría con dispositivo de punto de atención
+40.06.002,pH Arterial,Unidades pH,A,0,,7.35,7.45,7.35 - 7.45,Electrodos selectivos de iones y potenciometría
+40.06.002,Presión Parcial de CO2 (PaCO2),mmHg,A,0,,35.0,45.0,35 - 45 mmHg (a nivel del mar; CDMX: 30 - 36 mmHg),Electrodos selectivos de iones y potenciometría
+40.06.002,Presión Parcial de Oxígeno (PaO2),mmHg,A,0,,80.0,100.0,80 - 100 mmHg (CDMX: 65 - 75 mmHg),Electrodos selectivos de iones y potenciometría
+40.06.002,Bicarbonato Arterial (HCO3-),mEq/L,A,0,,22.0,26.0,22 - 26 mEq/L,Electrodos selectivos de iones y potenciometría
+40.06.002,Exceso de Base (EB),mEq/L,A,0,,-2.0,2.0,-2.0 a +2.0 mEq/L,Electrodos selectivos de iones y potenciometría
+40.06.002,Saturación Arterial de Oxígeno (SaO2),%,A,0,,95.0,100.0,95 - 100 % (CDMX: >= 92 %),Electrodos selectivos de iones y potenciometría
+40.06.003,Oxihemoglobina (O2Hb),%,A,0,,94,98,94 - 98 %,Co-oximetría espectrofotométrica
+40.06.003,Carboxihemoglobina (COHb),%,A,0,,0.5,1.5,0.5 - 1.5 %,Co-oximetría espectrofotométrica
+40.06.003,Metahemoglobina (MetHb),%,A,0,,0,1.5,0 - 1.5 %,Co-oximetría espectrofotométrica
+40.06.003,Desoxihemoglobina (HHb),%,A,0,,0,5,0 - 5 %,Co-oximetría espectrofotométrica
+40.09.002,Péptido Natriurético Tipo B (BNP) Semicuantitativo,pg/mL,A,0,,0,100,Menor a 100 pg/mL (descarta insuficiencia cardiaca),Inmunocromatografía semicuantitativa
+40.09.003,Mioglobina Semicuantitativa en Sangre Total,ng/mL,A,0,,0,70,Negativo (menor a 70 ng/mL),Inmunocromatografía semicuantitativa
+40.09.004,Procalcitonina Semicuantitativa,ng/mL,A,0,,0,0.5,Menor a 0.5 ng/mL (infección bacteriana sistémica poco probable),Inmunocromatografía semicuantitativa
+40.09.006,Cistatina C Sérica,mg/L,A,0,,0.53,0.95,0.53 - 0.95 mg/L,Inmunoturbidimetría
+40.09.006,Tasa de Filtración Glomerular por Cistatina C,mL/min/1.73m²,A,0,,90,120,90 - 120 mL/min/1.73m²,Inmunoturbidimetría
+40.09.007,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,18,24,116,358,Edad 18-24 años: 116 - 358 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.007,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,25,39,83,246,Edad 25-39 años: 83 - 246 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.007,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,40,54,63,222,Edad 40-54 años: 63 - 222 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.007,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,55,,45,200,Edad >= 55 años: 45 - 200 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.008,Hormona del Crecimiento (GH) Basal,ng/mL,H,18,,0.05,3.0,Hombres (>= 18 años): 0.05 - 3.0 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.008,Hormona del Crecimiento (GH) Basal,ng/mL,M,18,,0.05,8.0,Mujeres (>= 18 años): 0.05 - 8.0 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.015,Tiroglobulina Sérica,ng/mL,A,0,,3.5,77,3.5 - 77 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.016,Hormona Paratiroidea Intacta (PTH),pg/mL,A,0,,15,65,15 - 65 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.017,Proteína Relacionada con la Paratohormona (PTHrP),pmol/L,A,0,,0,2.0,0 - 2.0 pmol/L,Inmunoensayo inmunorradiométrico (IRMA)
+40.09.018,Corticotropina (ACTH) Matutina,pg/mL,A,0,,7.2,63.3,Mañana (07:00 - 10:00 h): 7.2 - 63.3 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.020,Cortisol Libre en Orina de 24 Horas,µg/24h,A,0,,3.5,45,3.5 - 45 µg/24h,Cromatografía líquida con espectrometría de masas
+40.09.021,17-Hidroxiprogesterona,ng/dL,H,18,,50,250,Hombres (>= 18 años): 50 - 250 ng/dL,Cromatografía líquida con espectrometría de masas
+40.09.021,17-Hidroxiprogesterona,ng/dL,M,18,49,15,290,Mujeres (18-49 años): fase folicular 15 - 70 ng/dL; fase lútea 35 - 290 ng/dL,Cromatografía líquida con espectrometría de masas
+40.09.021,17-Hidroxiprogesterona,ng/dL,M,50,,0,51,Mujeres (>= 50 años): 0 - 51 ng/dL,Cromatografía líquida con espectrometría de masas
+40.09.022,17-Cetoesteroides Totales,mg/24h,H,18,,9,22,Hombres (>= 18 años): 9 - 22 mg/24h,Cromatografía de gases
+40.09.022,17-Cetoesteroides Totales,mg/24h,M,18,,4,15,Mujeres (>= 18 años): 4 - 15 mg/24h,Cromatografía de gases
+40.09.023,Aldosterona Sérica en Decúbito,ng/dL,A,0,,3.0,16.0,3.0 - 16.0 ng/dL,Inmunoensayo por quimioluminiscencia
+40.09.023,Aldosterona Sérica de Pie,ng/dL,A,0,,7.0,30.0,7.0 - 30.0 ng/dL,Inmunoensayo por quimioluminiscencia
+40.09.025,Hormona Folículo Estimulante (FSH),mUI/mL,H,18,,1.5,12.4,Hombres (>= 18 años): 1.5 - 12.4 mUI/mL,Inmunoensayo por quimioluminiscencia
+40.09.025,Hormona Folículo Estimulante (FSH),mUI/mL,M,18,49,3.5,12.5,"Mujeres (18-49 años), fase folicular: 3.5 - 12.5 mUI/mL",Inmunoensayo por quimioluminiscencia
+40.09.025,Hormona Folículo Estimulante (FSH),mUI/mL,M,50,,25.8,134.8,"Mujeres (>= 50 años), posmenopausia: 25.8 - 134.8 mUI/mL",Inmunoensayo por quimioluminiscencia
+40.09.026,Hormona Luteinizante (LH),mUI/mL,H,18,,1.7,8.6,Hombres (>= 18 años): 1.7 - 8.6 mUI/mL,Inmunoensayo por quimioluminiscencia
+40.09.026,Hormona Luteinizante (LH),mUI/mL,M,18,49,2.4,12.6,"Mujeres (18-49 años), fase folicular: 2.4 - 12.6 mUI/mL",Inmunoensayo por quimioluminiscencia
+40.09.026,Hormona Luteinizante (LH),mUI/mL,M,50,,7.7,58.5,"Mujeres (>= 50 años), posmenopausia: 7.7 - 58.5 mUI/mL",Inmunoensayo por quimioluminiscencia
+40.09.027,Progesterona Sérica,ng/mL,H,18,,0.2,1.4,Hombres (>= 18 años): 0.2 - 1.4 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.027,Progesterona Sérica,ng/mL,M,18,49,0.2,27.0,Mujeres: fase folicular 0.2 - 1.5 ng/mL; fase lútea 1.7 - 27.0 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.027,Progesterona Sérica,ng/mL,M,50,,0.1,0.8,Mujeres (>= 50 años): 0.1 - 0.8 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.028,Estrógenos Totales,pg/mL,H,18,,20,80,Hombres (>= 18 años): 20 - 80 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.028,Estrógenos Totales,pg/mL,M,18,49,60,400,Mujeres (18-49 años): fase folicular 60 - 200 pg/mL; fase lútea 160 - 400 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.028,Estrógenos Totales,pg/mL,M,50,,0,30,Mujeres (>= 50 años): 0 - 30 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.029,Estradiol (E2),pg/mL,H,18,,11,44,Hombres (>= 18 años): 11 - 44 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.029,Estradiol (E2),pg/mL,M,18,49,12,498,Mujeres: folicular 12-166; ovulación 85-498; lútea 43-211 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.029,Estradiol (E2),pg/mL,M,50,,0,30,Mujeres (>= 50 años): 0 - 30 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.030,Estriol Libre No Conjugado (uE3) en Segundo Trimestre,MoM,M,15,49,0.5,2.0,"Gestantes (15-49 años), tamiz del segundo trimestre: 0.5 - 2.0 MoM",Inmunoensayo por quimioluminiscencia
+40.09.033,Testosterona Total,ng/dL,H,18,,264,916,Hombres (>= 18 años): 264 - 916 ng/dL,Inmunoensayo por quimioluminiscencia
+40.09.033,Testosterona Total,ng/dL,M,18,,15,70,Mujeres (>= 18 años): 15 - 70 ng/dL,Inmunoensayo por quimioluminiscencia
+40.09.034,Testosterona Libre,pg/mL,H,18,,50,210,Hombres (>= 18 años): 50 - 210 pg/mL,Inmunoensayo con diálisis de equilibrio
+40.09.034,Testosterona Libre,pg/mL,M,18,,1.0,8.5,Mujeres (>= 18 años): 1.0 - 8.5 pg/mL,Inmunoensayo con diálisis de equilibrio
+40.09.035,Androstenediona,ng/mL,H,18,,0.6,3.1,Hombres (>= 18 años): 0.6 - 3.1 ng/mL,Cromatografía líquida con espectrometría de masas
+40.09.035,Androstenediona,ng/mL,M,18,,0.3,3.3,Mujeres (>= 18 años): 0.3 - 3.3 ng/mL,Cromatografía líquida con espectrometría de masas
+40.09.036,Dehidroepiandrosterona (DHEA),ng/mL,H,18,,1.7,11.2,Hombres (>= 18 años): 1.7 - 11.2 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.036,Dehidroepiandrosterona (DHEA),ng/mL,M,18,,1.3,9.8,Mujeres (>= 18 años): 1.3 - 9.8 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.037,Globulina Fijadora de Hormonas Sexuales (SHBG),nmol/L,H,18,,18.3,54.1,Hombres (>= 18 años): 18.3 - 54.1 nmol/L,Inmunoensayo por quimioluminiscencia
+40.09.037,Globulina Fijadora de Hormonas Sexuales (SHBG),nmol/L,M,18,,32.4,128,Mujeres (>= 18 años): 32.4 - 128 nmol/L,Inmunoensayo por quimioluminiscencia
+40.09.038,Gastrina Sérica en Ayuno,pg/mL,A,0,,0,100,0 - 100 pg/mL,Radioinmunoensayo
+40.09.040,Péptido C en Ayuno,ng/mL,A,0,,1.1,4.4,1.1 - 4.4 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.041,Apolipoproteína A-I,mg/dL,H,18,,104,202,Hombres (>= 18 años): 104 - 202 mg/dL,Inmunoturbidimetría
+40.09.041,Apolipoproteína A-I,mg/dL,M,18,,108,225,Mujeres (>= 18 años): 108 - 225 mg/dL,Inmunoturbidimetría
+40.09.042,Apolipoproteína B,mg/dL,H,18,,66,133,Hombres (>= 18 años): 66 - 133 mg/dL,Inmunoturbidimetría
+40.09.042,Apolipoproteína B,mg/dL,M,18,,60,117,Mujeres (>= 18 años): 60 - 117 mg/dL,Inmunoturbidimetría
+40.09.043,Factor de Crecimiento Vascular Endotelial (VEGF),pg/mL,A,0,,0,115,0 - 115 pg/mL,Inmunoensayo enzimático (ELISA)
+40.09.044,Inhibina A en Segundo Trimestre,MoM,M,15,49,0.5,2.0,"Gestantes (15-49 años), tamiz del segundo trimestre: 0.5 - 2.0 MoM",Inmunoensayo por quimioluminiscencia
+40.09.045,Proteína A Plasmática Asociada al Embarazo (PAPP-A) en Primer Trimestre,MoM,M,15,49,0.5,2.0,"Gestantes (15-49 años), tamiz del primer trimestre: 0.5 - 2.0 MoM",Inmunoensayo por fluorescencia con resolución temporal
+40.09.046,Factor de Crecimiento Placentario (PlGF),pg/mL,M,15,49,100,,"Gestantes, sem. 20-35: > 100 pg/mL; < 12 pg/mL, riesgo muy alto",Inmunoensayo por quimioluminiscencia
+40.09.047,Relación sFlt-1 / PlGF,Razón,A,0,,0,38,Menor a 38 (descarta preeclampsia en una semana),Inmunoensayo por quimioluminiscencia
+40.09.047,Tirosina Cinasa 1 Soluble Similar a FMS (sFlt-1),pg/mL,A,0,,0,3500,0 - 3500 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.048,Colecalciferol (Vitamina D3) 25-Hidroxi,ng/mL,A,0,,30,100,Suficiencia 30-100; insuficiencia 20-29; deficiencia < 20 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.049,Cobalamina (Vitamina B12),pg/mL,A,0,,200,900,200 - 900 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.050,Folatos Séricos,ng/mL,A,0,,3.1,17.5,3.1 - 17.5 ng/mL,Inmunoensayo por quimioluminiscencia
+40.09.051,"1,25 Dihidroxivitamina D",pg/mL,A,0,,19.6,54.3,19.6 - 54.3 pg/mL,Cromatografía líquida con espectrometría de masas
+40.09.052,Hormona Paratiroidea Intacta (PTH),pg/mL,A,0,,15,65,15 - 65 pg/mL,Inmunoensayo por quimioluminiscencia
+40.09.055,Troponina I de Alta Sensibilidad,ng/L,A,0,,0.0,19.0,Normal: < 19 ng/L (Negativo para lesión miocárdica aguda),Inmunoensayo por quimioluminiscencia
+40.10.001,Antígeno CA 15-3,U/mL,A,0,,0,30,0 - 30 U/mL,Inmunoensayo por quimioluminiscencia
+40.10.002,Cyfra 21-1 (Fragmento de Citoqueratina 19),ng/mL,A,0,,0,3.3,0 - 3.3 ng/mL,Inmunoensayo por quimioluminiscencia
+40.10.003,Antígeno CA 19-9,U/mL,A,0,,0,37,0 - 37 U/mL,Inmunoensayo por quimioluminiscencia
+40.10.004,Antígeno Carcinoembrionario (CEA),ng/mL,A,0,,0,3.0,No fumadores: menor a 3.0 ng/mL; fumadores: menor a 5.0 ng/mL,Inmunoensayo por quimioluminiscencia
+40.10.005,Alfa Fetoproteína (AFP),ng/mL,A,0,,0,8.5,0 - 8.5 ng/mL,Inmunoensayo por quimioluminiscencia
+40.10.006,Antígeno CA 125,U/mL,A,0,,0,35,0 - 35 U/mL,Inmunoensayo por quimioluminiscencia
+40.10.009,Fosfatasa Ácida Total,U/L,A,0,,0,6.5,0 - 6.5 U/L,Fotometría enzimática automatizada
+40.10.009,Fosfatasa Ácida Prostática,U/L,A,0,,0,3.5,0 - 3.5 U/L,Fotometría enzimática automatizada
+40.10.010,Calcitonina Sérica,pg/mL,H,18,,0,8.4,Hombres (>= 18 años): 0 - 8.4 pg/mL,Inmunoensayo por quimioluminiscencia
+40.10.010,Calcitonina Sérica,pg/mL,M,18,,0,5.0,Mujeres (>= 18 años): 0 - 5.0 pg/mL,Inmunoensayo por quimioluminiscencia
+40.10.011,Beta 2 Microglobulina Sérica,mg/L,A,0,,0.8,2.2,0.8 - 2.2 mg/L,Inmunoturbidimetría
+40.10.012,Osteocalcina Sérica,ng/mL,A,0,,11,46,11 - 46 ng/mL,Inmunoensayo por quimioluminiscencia
+40.10.013,Enolasa Neuronal Específica (NSE),ng/mL,A,0,,0,16.3,0 - 16.3 ng/mL,Inmunoensayo por quimioluminiscencia
+40.10.014,Ácido 5-Hidroxiindolacético (5-HIAA) Urinario de 24 Horas,mg/24h,A,0,,2,8,2 - 8 mg/24h,Cromatografía líquida de alta resolución
+40.10.015,Cromogranina A,ng/mL,A,0,,0,102,0 - 102 ng/mL,Inmunoensayo enzimático (ELISA)
+40.13.001,Sirolimus (Concentración Valle),ng/mL,A,0,,4,20,4 - 20 ng/mL,Cromatografía líquida con espectrometría de masas
+40.13.002,Tacrolimus (Concentración Valle),ng/mL,A,0,,5,15,5 - 15 ng/mL,Inmunoensayo por quimioluminiscencia
+40.13.003,Ciclosporina (Concentración Valle),ng/mL,A,0,,100,400,100 - 400 ng/mL,Inmunoensayo por quimioluminiscencia
+40.13.004,Ácido Micofenólico (Concentración Valle),µg/mL,A,0,,1.0,3.5,1.0 - 3.5 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.005,Metotrexato a las 24 Horas,µmol/L,A,0,,0,10,0 - 10 µmol/L,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.005,Metotrexato a las 48 Horas,µmol/L,A,0,,0,1.0,0 - 1.0 µmol/L,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.005,Metotrexato a las 72 Horas,µmol/L,A,0,,0,0.1,0 - 0.1 µmol/L,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.006,Ácido Valproico (Valproato),µg/mL,A,0,,50,100,50 - 100 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.007,Difenilhidantoína (Fenitoína),µg/mL,A,0,,10,20,10 - 20 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.008,Fenobarbital,µg/mL,A,0,,15,40,15 - 40 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.009,Carbamacepina,µg/mL,A,0,,4,12,4 - 12 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.010,Digoxina,ng/mL,A,0,,0.8,2.0,0.8 - 2.0 ng/mL,Inmunoensayo por quimioluminiscencia
+40.13.011,Anfetaminas en Suero,,A,0,,,,Negativo,Inmunocromatografía
+40.13.011,Cocaína (Benzoilecgonina) en Suero,,A,0,,,,Negativo,Inmunocromatografía
+40.13.011,Cannabinoides (THC) en Suero,,A,0,,,,Negativo,Inmunocromatografía
+40.13.011,Opiáceos en Suero,,A,0,,,,Negativo,Inmunocromatografía
+40.13.011,Benzodiacepinas en Suero,,A,0,,,,Negativo,Inmunocromatografía
+40.13.012,Litio Sérico,mEq/L,A,0,,0.6,1.2,0.6 - 1.2 mEq/L,Ión selectivo / fotometría
+40.13.013,Teofilina,µg/mL,A,0,,10,20,10 - 20 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.014,Vancomicina (Concentración Valle),µg/mL,A,0,,10,20,10 - 20 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.014,Vancomicina (Concentración Pico),µg/mL,A,0,,30,40,30 - 40 µg/mL,Inmunoensayo enzimático homogéneo (EMIT)
+40.13.015,Busulfán (Concentración en Estado Estable),ng/mL,A,0,,600,900,600 - 900 ng/mL,Cromatografía líquida con espectrometría de masas
+40.17.001,Hemoglobina A,%,A,0,,95,98,95 - 98 %,Cromatografía líquida de alta resolución
+40.17.001,Hemoglobina A2,%,A,0,,1.5,3.5,1.5 - 3.5 %,Cromatografía líquida de alta resolución
+40.17.001,Hemoglobina Fetal (HbF),%,A,0,,0,2,0 - 2 %,Cromatografía líquida de alta resolución
+40.17.001,Hemoglobina S,,A,0,,,,Ausente,Cromatografía líquida de alta resolución
+40.17.001,Hemoglobina C,,A,0,,,,Ausente,Cromatografía líquida de alta resolución
+40.17.002,Proteínas Totales en Orina de 24 Horas,mg/24h,A,0,,0,150,0 - 150 mg/24h,Electroforesis en gel de agarosa
+40.17.002,Patrón Electroforético de Proteínas en Orina,,A,0,,,,Normal (sin banda monoclonal),Electroforesis en gel de agarosa
+40.17.003,Inmunofijación en Orina,,A,0,,,,Negativo (sin banda monoclonal),Inmunofijación en gel de agarosa
+40.17.003,Cadenas Ligeras Libres en Orina (Proteína de Bence Jones),,A,0,,,,Negativo,Inmunofijación en gel de agarosa
+40.17.004,Albúmina por Electroforesis,%,A,0,,55.8,66.1,55.8 - 66.1 %,Electroforesis capilar
+40.17.004,Alfa 1 Globulinas,%,A,0,,2.9,4.9,2.9 - 4.9 %,Electroforesis capilar
+40.17.004,Alfa 2 Globulinas,%,A,0,,7.1,11.8,7.1 - 11.8 %,Electroforesis capilar
+40.17.004,Beta Globulinas,%,A,0,,8.4,13.1,8.4 - 13.1 %,Electroforesis capilar
+40.17.004,Gamma Globulinas,%,A,0,,11.1,18.8,11.1 - 18.8 %,Electroforesis capilar
+40.17.004,Componente Monoclonal (Pico M),,A,0,,,,Ausente,Electroforesis capilar
+40.17.005,"Inmunofijación en Suero (IgG, IgA, IgM, Kappa, Lambda)",,A,0,,,,Sin banda monoclonal,Inmunofijación en gel de agarosa
+40.17.005,Relación Kappa / Lambda de Cadenas Ligeras Libres,Razón,A,0,,0.26,1.65,0.26 - 1.65 Razón,Inmunofijación en gel de agarosa
+40.17.006,Quilomicrones por Electroforesis,,A,0,,,,Ausentes,Electroforesis en gel de agarosa
+40.17.006,Lipoproteínas Alfa (HDL),%,A,0,,25,45,25 - 45 %,Electroforesis en gel de agarosa
+40.17.006,Lipoproteínas Pre-Beta (VLDL),%,A,0,,5,25,5 - 25 %,Electroforesis en gel de agarosa
+40.17.006,Lipoproteínas Beta (LDL),%,A,0,,40,60,40 - 60 %,Electroforesis en gel de agarosa
+40.23.001,Heparina No Fraccionada (Actividad Anti-Xa),UI/mL,A,0,,0.3,0.7,0.3 - 0.7 UI/mL,Cromogénico anti-Xa
+40.23.002,Eritropoyetina Sérica,mUI/mL,A,0,,4.3,29,4.3 - 29 mUI/mL,Inmunoensayo por quimioluminiscencia
+40.23.003,Repeticiones CAG del Gen HTT,Repeticiones,A,0,,10,26,Normal 10-26; intermedio 27-35; reducida 36-39; completa >= 40,PCR y electroforesis capilar de fragmentos
+40.23.004,Ácido Vanililmandélico (VMA) Urinario de 24 Horas,mg/24h,A,0,,1.4,6.5,1.4 - 6.5 mg/24h,Cromatografía líquida de alta resolución
+40.23.005,Epinefrina Urinaria de 24 Horas,µg/24h,A,0,,0,20,0 - 20 µg/24h,Cromatografía líquida de alta resolución
+40.23.005,Norepinefrina Urinaria de 24 Horas,µg/24h,A,0,,15,80,15 - 80 µg/24h,Cromatografía líquida de alta resolución
+40.23.005,Dopamina Urinaria de 24 Horas,µg/24h,A,0,,65,400,65 - 400 µg/24h,Cromatografía líquida de alta resolución
+40.23.006,Anticuerpos IgG contra Strongyloides,Índice,A,0,,0,0.9,Negativo: índice menor a 0.9,Inmunoensayo enzimático (ELISA)
+40.23.007,Actividad de Alfa Galactosidasa A en Plasma,nmol/h/mL,A,0,,3.0,,Normal: mayor a 3.0 nmol/h/mL; varones afectados: menor a 1.5 nmol/h/mL,Fluorometría enzimática
+40.23.008,Antígeno NS1 de Dengue,,A,0,,,,No reactivo (negativo),Inmunocromatografía
+40.23.009,Epinefrina Plasmática,pg/mL,A,0,,0,50,0 - 50 pg/mL,Cromatografía líquida de alta resolución
+40.23.009,Norepinefrina Plasmática,pg/mL,A,0,,110,410,110 - 410 pg/mL,Cromatografía líquida de alta resolución
+40.23.009,Dopamina Plasmática,pg/mL,A,0,,0,30,0 - 30 pg/mL,Cromatografía líquida de alta resolución
+40.23.010,Leptina Sérica,ng/mL,H,18,,0.5,13.8,Hombres (>= 18 años): 0.5 - 13.8 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.010,Leptina Sérica,ng/mL,M,18,,1.1,27.5,Mujeres (>= 18 años): 1.1 - 27.5 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.011,Metanefrina Urinaria de 24 Horas,µg/24h,A,0,,52,341,52 - 341 µg/24h,Cromatografía líquida con espectrometría de masas
+40.23.011,Normetanefrina Urinaria de 24 Horas,µg/24h,A,0,,88,444,88 - 444 µg/24h,Cromatografía líquida con espectrometría de masas
+40.23.012,Metanefrina Libre Plasmática,pg/mL,A,0,,0,88,0 - 88 pg/mL,Cromatografía líquida con espectrometría de masas
+40.23.012,Normetanefrina Libre Plasmática,pg/mL,A,0,,0,200,0 - 200 pg/mL,Cromatografía líquida con espectrometría de masas
+40.23.013,Actividad de Renina Plasmática,ng/mL/h,A,0,,0.2,3.3,0.2 - 3.3 ng/mL/h,Inmunoensayo por quimioluminiscencia
+40.23.014,Ácido Homovanílico (HVA) Urinario,mg/24h,A,0,,1.4,8.8,1.4 - 8.8 mg/24h,Cromatografía líquida de alta resolución
+40.23.015,Adiponectina Sérica,µg/mL,H,18,,4,26,Hombres (>= 18 años): 4 - 26 µg/mL,Inmunoensayo enzimático (ELISA)
+40.23.015,Adiponectina Sérica,µg/mL,M,18,,5,37,Mujeres (>= 18 años): 5 - 37 µg/mL,Inmunoensayo enzimático (ELISA)
+40.23.016,Angiotensina II Plasmática,pg/mL,A,0,,10,60,10 - 60 pg/mL,Radioinmunoensayo
+40.23.017,Anticuerpos contra Transportador de Zinc 8 (ZnT8),U/mL,A,0,,0,15,0 - 15 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.018,Lipocalina Asociada a Gelatinasa de Neutrófilos (NGAL) Sérica,ng/mL,A,0,,37,106,37 - 106 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.019,Pepsinógeno II,ng/mL,A,0,,3.0,15.0,3.0 - 15.0 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.020,Péptido Intestinal Vasoactivo (VIP),pg/mL,A,0,,0,75,0 - 75 pg/mL,Radioinmunoensayo
+40.23.021,Polipéptido Pancreático en Ayuno,pg/mL,A,0,,0,300,0 - 300 pg/mL,Radioinmunoensayo
+40.23.022,Perfil de Ácidos Orgánicos en Orina,,A,0,,,,Normal (sin ácidos orgánicos patológicos),Cromatografía de gases con espectrometría de masas
+40.23.023,Cloruros en Sudor,mmol/L,A,0,,0,29,Normal < 30 mmol/L; intermedio 30-59; fibrosis quística >= 60,Conductimetría
+40.23.024,Actividad de Biotinidasa,nmol/min/mL,A,0,,5.0,,Normal: 5.0 nmol/min/mL o más,Colorimetría enzimática
+40.23.025,Actividad de Galactosa 1 Fosfato Uridil Transferasa (GALT),µmol/h/g Hb,A,0,,18.5,,Mayor a 18.5 µmol/h/g Hb,Fluorometría enzimática
+40.23.025,Galactosa 1 Fosfato en Eritrocitos,mg/dL,A,0,,0,1.0,0 - 1.0 mg/dL,Fluorometría enzimática
+40.23.026,Galactosa Total,mg/dL,A,0,,0,7,0 - 7 mg/dL,Fluorometría enzimática
+40.23.027,Actividad de Glucosa 6 Fosfato Deshidrogenasa (G6PD),U/g Hb,A,0,,4.6,13.5,4.6 - 13.5 U/g Hb,Espectrofotometría cinética
+40.23.028,Glucosaminoglicanos Urinarios Totales,mg/g creatinina,A,18,,0,10,Edad >= 18 años: 0 - 10 mg/g creatinina,Colorimetría con azul de dimetilmetileno
+40.23.029,Tripsina Inmunorreactiva Neonatal (IRT),ng/mL,A,0,,0,60,Menor a 60 ng/mL (valor de corte del tamiz neonatal),Inmunoensayo por fluorescencia con resolución temporal
+40.23.030,Haptoglobina Sérica,mg/dL,A,0,,30,200,30 - 200 mg/dL,Nefelometría
+40.23.031,Fenilalanina Plasmática,µmol/L,A,0,,35,85,35 - 85 µmol/L,Cromatografía de intercambio iónico
+40.23.031,Tirosina Plasmática,µmol/L,A,0,,34,112,34 - 112 µmol/L,Cromatografía de intercambio iónico
+40.23.031,Leucina Plasmática,µmol/L,A,0,,72,201,72 - 201 µmol/L,Cromatografía de intercambio iónico
+40.23.031,Metionina Plasmática,µmol/L,A,0,,10,40,10 - 40 µmol/L,Cromatografía de intercambio iónico
+40.23.031,Citrulina Plasmática,µmol/L,A,0,,10,45,10 - 45 µmol/L,Cromatografía de intercambio iónico
+40.23.032,Anticuerpos IgA contra Beta 2 Glicoproteína 1,U/mL,A,0,,0,20,0 - 20 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.033,Anticuerpos IgG contra Beta 2 Glicoproteína 1,U/mL,A,0,,0,20,0 - 20 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.034,Anticuerpos IgM contra Beta 2 Glicoproteína 1,U/mL,A,0,,0,20,0 - 20 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.035,Anticuerpos IgG contra Membrana Basal Glomerular,U/mL,A,0,,0,20,0 - 20 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.036,Anticuerpos contra 21 Hidroxilasa,U/mL,A,0,,0,1.0,0 - 1.0 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.037,Anticuerpos contra Glutamato Descarboxilasa (GAD),U/mL,A,0,,0,5,0 - 5 U/mL,Inmunoensayo enzimático (ELISA)
+40.23.038,Bandas Oligoclonales en Líquido Cefalorraquídeo,,A,0,,,,Negativo (sin bandas oligoclonales exclusivas del LCR),Isoelectroenfoque con inmunofijación
+40.23.038,Índice de IgG en LCR,Razón,A,0,,0.3,0.7,0.3 - 0.7 Razón,Isoelectroenfoque con inmunofijación
+40.23.039,Inmunoglobulina Inhibidora de la Unión a Tirotropina (TBII),U/L,A,0,,0,1.0,0 - 1.0 U/L,Inmunoensayo por quimioluminiscencia
+40.23.040,Anticuerpos IgM contra Chikungunya,,A,0,,,,No reactivo (índice menor a 0.8),Inmunoensayo enzimático (ELISA)
+40.23.040,Anticuerpos IgG contra Chikungunya,,A,0,,,,No reactivo (índice menor a 0.8),Inmunoensayo enzimático (ELISA)
+40.23.041,Carnitina Libre (C0),µmol/L,A,0,,10,50,10 - 50 µmol/L,Espectrometría de masas en tándem
+40.23.041,Acetilcarnitina (C2),µmol/L,A,0,,2.0,17.0,2.0 - 17.0 µmol/L,Espectrometría de masas en tándem
+40.23.041,Octanoilcarnitina (C8),µmol/L,A,0,,0,0.25,0 - 0.25 µmol/L,Espectrometría de masas en tándem
+40.23.041,Palmitoilcarnitina (C16),µmol/L,A,0,,0,0.2,0 - 0.2 µmol/L,Espectrometría de masas en tándem
+40.23.042,D-Xilosa Sérica a las 2 Horas,mg/dL,A,0,,25,40,25 - 40 mg/dL,Colorimetría
+40.23.042,D-Xilosa en Orina de 5 Horas,g,A,0,,4.0,,Mayor a 4.0 g,Colorimetría
+40.23.043,Elastasa Pancreática Fecal,µg/g,A,0,,200,,Normal >= 200 µg/g; insuficiencia 100-200; grave < 100 µg/g,Inmunoensayo enzimático (ELISA)
+40.23.044,Uroporfirinas Urinarias,µg/24h,A,0,,0,30,0 - 30 µg/24h,Cromatografía líquida de alta resolución
+40.23.044,Coproporfirinas Urinarias,µg/24h,A,0,,0,150,0 - 150 µg/24h,Cromatografía líquida de alta resolución
+40.23.045,Ácido Aminolevulínico (ALA) Urinario,mg/24h,A,0,,1.0,7.0,1.0 - 7.0 mg/24h,Cromatografía de intercambio iónico
+40.23.046,Complemento Hemolítico Total (CH50),U/mL,A,0,,31.6,57.6,31.6 - 57.6 U/mL,Hemólisis en medio líquido
+40.23.047,Porfobilinógeno Plasmático,µmol/L,A,0,,0,0.12,0 - 0.12 µmol/L,Cromatografía de intercambio iónico
+40.23.048,Actividad Anti-Xa de Heparina de Bajo Peso Molecular (Profilaxis),UI/mL,A,0,,0.2,0.5,0.2 - 0.5 UI/mL,Cromogénico anti-Xa
+40.23.048,Actividad Anti-Xa de Heparina de Bajo Peso Molecular (Terapéutica),UI/mL,A,0,,0.5,1.0,0.5 - 1.0 UI/mL,Cromogénico anti-Xa
+40.23.049,Ácidos Grasos Libres,mmol/L,A,0,,0.1,0.6,0.1 - 0.6 mmol/L,Fotometría enzimática automatizada
+40.23.050,Inmunoglobulina D (IgD),mg/dL,A,0,,0.3,14,0.3 - 14 mg/dL,Nefelometría
+40.23.051,Inmunoglobulina E (IgE) Total,UI/mL,A,0,,0,100,0 - 100 UI/mL,Inmunoensayo por fluorescencia
+40.23.052,Inhibidor de C1 Esterasa (Antigénico),mg/dL,A,0,,21,39,21 - 39 mg/dL,Nefelometría
+40.23.052,Actividad Funcional del Inhibidor de C1 Esterasa,%,A,0,,70,,Mayor a 70 %,Nefelometría
+40.23.053,Interleucina 1 Beta,pg/mL,A,0,,0,5.0,0 - 5.0 pg/mL,Inmunoensayo enzimático (ELISA)
+40.23.054,Interleucina 6,pg/mL,A,0,,0,7.0,0 - 7.0 pg/mL,Inmunoensayo por quimioluminiscencia
+40.23.055,Interleucina 8,pg/mL,A,0,,0,62,0 - 62 pg/mL,Inmunoensayo enzimático (ELISA)
+40.23.056,Interleucina 12 (p70),pg/mL,A,0,,0,5.0,0 - 5.0 pg/mL,Inmunoensayo enzimático (ELISA)
+40.23.057,Subclase IgG1,mg/dL,A,0,,382,929,382 - 929 mg/dL,Nefelometría
+40.23.057,Subclase IgG2,mg/dL,A,0,,242,700,242 - 700 mg/dL,Nefelometría
+40.23.057,Subclase IgG3,mg/dL,A,0,,22,176,22 - 176 mg/dL,Nefelometría
+40.23.057,Subclase IgG4,mg/dL,A,0,,4,86,4 - 86 mg/dL,Nefelometría
+40.23.058,Proteína 3 Fijadora de IGF (IGFBP-3),µg/mL,A,0,,3.4,7.8,3.4 - 7.8 µg/mL,Inmunoensayo por quimioluminiscencia
+40.23.059,Delta sobre la Línea Basal (DOB) de ¹³CO2,‰,A,0,,0,3.5,Menor a 3.5 ‰ (negativo para H. pylori),Espectrometría de infrarrojo no dispersivo (¹³C-urea)
+40.23.060,Dopamina Plasmática,pg/mL,A,0,,0,30,0 - 30 pg/mL,Cromatografía líquida de alta resolución
+40.23.061,Telopéptido C de Colágeno Tipo 1 (CTX),ng/mL,H,18,,0.115,0.748,Hombres (>= 18 años): 0.115 - 0.748 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.061,Telopéptido C de Colágeno Tipo 1 (CTX),ng/mL,M,18,49,0.025,0.573,Mujeres (18-49 años): 0.025 - 0.573 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.061,Telopéptido C de Colágeno Tipo 1 (CTX),ng/mL,M,50,,0.104,1.008,Mujeres (>= 50 años): 0.104 - 1.008 ng/mL,Inmunoensayo enzimático (ELISA)
+40.23.062,Telopéptido N de Colágeno Tipo 1 (NTX),nmol BCE/L,H,18,,5.4,24.2,Hombres (>= 18 años): 5.4 - 24.2 nmol BCE/L,Inmunoensayo enzimático (ELISA)
+40.23.062,Telopéptido N de Colágeno Tipo 1 (NTX),nmol BCE/L,M,18,49,6.2,19.0,Mujeres (18-49 años): 6.2 - 19.0 nmol BCE/L,Inmunoensayo enzimático (ELISA)
+40.23.062,Telopéptido N de Colágeno Tipo 1 (NTX),nmol BCE/L,M,50,,7.3,25.8,Mujeres (>= 50 años): 7.3 - 25.8 nmol BCE/L,Inmunoensayo enzimático (ELISA)
+40.23.063,Vasopresina (Hormona Antidiurética),pg/mL,A,0,,0,4.7,0 - 4.7 pg/mL,Radioinmunoensayo
+40.23.064,Puntaje NASH-FibroTest,Puntaje,A,0,,0,0.25,Menor a 0.25 (sin esteatohepatitis),Algoritmo de biomarcadores (FibroMax)
+40.23.065,Puntaje de Fibrosis (FibroTest),Puntaje,A,0,,0,0.27,0.00 - 0.27 (F0-F1 de METAVIR: sin fibrosis significativa),Algoritmo de biomarcadores (FibroMax)
+40.23.066,Puntaje de Actividad Necroinflamatoria (ActiTest),Puntaje,A,0,,0,0.29,0.00 - 0.29 (A0-A1 de METAVIR: actividad mínima),Algoritmo de biomarcadores (FibroMax)
+40.23.067,Puntaje de Resistencia a la Insulina (Quantose IR),Puntaje,A,0,,0,62,Menor a 63 (sensible a la insulina),Algoritmo de biomarcadores (Quantose)
+40.23.068,Proteína 14-3-3 en Líquido Cefalorraquídeo,,A,0,,,,Negativo (no se detecta proteína 14-3-3),Western blot / RT-QuIC
+40.23.069,Péptido Beta Amiloide 1-42 en Líquido Cefalorraquídeo,pg/mL,A,0,,500,,Mayor a 500 pg/mL (valores menores sugieren depósito amiloide),Inmunoensayo enzimático (ELISA)

@@ -255,9 +255,9 @@ AREA_GAB = {'Imagenología': 46, 'Imagenología intervencionista': 62, 'Gabinete
 # K2b: parámetros de claves pedibles que quedaron sin ninguno (40.07.002 Identificación bacteriana, 40.01.022 Mioglobina): no vienen de los zip
 EXTRA_PARAMETROS = [
     ('40.07.002', dict(nombre='Microorganismo identificado', unidad_medida='', sexo='A', edad_min='0', edad_max='', valor_ref_min='',
-                       valor_ref_max='', valor_ref_texto='Sin desarrollo (ningún microorganismo identificado); si hay desarrollo, género y especie')),
+                       valor_ref_max='', valor_ref_texto='Sin desarrollo; si lo hay, género y especie del microorganismo')),
     ('40.07.002', dict(nombre='Cuenta de colonias', unidad_medida='UFC/mL', sexo='A', edad_min='0', edad_max='', valor_ref_min='0',
-                       valor_ref_max='10000', valor_ref_texto='Sin desarrollo; en urocultivo ≥ 100,000 UFC/mL es bacteriuria significativa y < 10,000 UFC/mL no significativa')),
+                       valor_ref_max='10000', valor_ref_texto='Sin desarrollo; en urocultivo >= 100,000 UFC/mL es significativa')),
     ('40.01.022', dict(nombre='Mioglobina Sérica', unidad_medida='ng/mL', sexo='H', edad_min='18', edad_max='', valor_ref_min='28',
                        valor_ref_max='72', valor_ref_texto='Hombres (>= 18 años): 28 - 72 ng/mL')),
     ('40.01.022', dict(nombre='Mioglobina Sérica', unidad_medida='ng/mL', sexo='M', edad_min='18', edad_max='', valor_ref_min='25',

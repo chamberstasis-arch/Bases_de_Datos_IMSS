@@ -178,8 +178,8 @@ parametro_id,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref
 177,Tinción de Ziehl-Neelsen (BAAR),,A,0,,,,Negativo (No se observan bacilos ácido-alcohol resistentes en 100 campos)
 178,Clasificación Citológica Bethesda,,M,0,,,,Negativo para lesión intraepitelial o malignidad (NILM)
 179,Calidad de la Muestra Citológica,,M,0,,,,Satisfactoria para evaluación
-180,Microorganismo identificado,,A,0,,,,"Sin desarrollo (ningún microorganismo identificado); si hay desarrollo, género y especie"
-181,Cuenta de colonias,UFC/mL,A,0,,0,10000,"Sin desarrollo; en urocultivo ≥ 100,000 UFC/mL es bacteriuria significativa y < 10,000 UFC/mL no significativa"
+180,Microorganismo identificado,,A,0,,,,"Sin desarrollo; si lo hay, género y especie del microorganismo"
+181,Cuenta de colonias,UFC/mL,A,0,,0,10000,"Sin desarrollo; en urocultivo >= 100,000 UFC/mL es significativa"
 182,Mioglobina Sérica,ng/mL,H,18,,28,72,Hombres (>= 18 años): 28 - 72 ng/mL
 183,Mioglobina Sérica,ng/mL,M,18,,25,58,Mujeres (>= 18 años): 25 - 58 ng/mL
 184,Factor II de la coagulación,%,A,0,,50,150,50 - 150 %
@@ -425,3 +425,245 @@ parametro_id,nombre,unidad_medida,sexo,edad_min,edad_max,valor_ref_min,valor_ref
 424,Núcleos con alteración: Gen TCF3/PBX1 t (1;19) (q23; p13),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración
 425,Núcleos con alteración: Pérdida del gen TP53; del(17p13),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración
 426,Núcleos con alteración: Translocación de IGH/FGFR3 t(4;14) (p16;q32),%,A,0,,0,10,Normal: < 10 % de núcleos con la alteración
+427,Proteínas en Líquido Cefalorraquídeo,mg/dL,A,0,,15,45,15 - 45 mg/dL
+428,Creatinquinasa Fracción MB (CK-MB masa),ng/mL,A,0,,0,5.0,0 - 5.0 ng/mL
+429,Ceruloplasmina Sérica,mg/dL,A,0,,20,60,20 - 60 mg/dL
+430,Amonio Plasmático,µmol/L,A,0,,15,45,15 - 45 µmol/L
+431,Ácidos Biliares Totales en Ayuno,µmol/L,A,0,,0,10,0 - 10 µmol/L
+432,Ácidos Biliares Totales Posprandiales,µmol/L,A,0,,0,25,0 - 25 µmol/L
+433,Oxalato Urinario de 24 Horas,mg/24h,A,0,,7,44,7 - 44 mg/24h
+434,Citrato Urinario de 24 Horas,mg/24h,A,0,,320,1240,320 - 1240 mg/24h
+435,Fosfatasa Alcalina Ósea,µg/L,H,18,,3.7,20.9,Hombres (>= 18 años): 3.7 - 20.9 µg/L
+436,Fosfatasa Alcalina Ósea,µg/L,M,18,,2.9,14.5,Mujeres (>= 18 años): 2.9 - 14.5 µg/L
+437,Aldolasa Sérica,U/L,A,0,,1.0,7.5,1.0 - 7.5 U/L
+438,Colinesterasa Sérica,U/L,A,0,,5320,12920,5320 - 12920 U/L
+439,Fosfatidilglicerol en Líquido Amniótico,,A,0,,,,Presente (madurez pulmonar fetal); ausente indica inmadurez
+440,Relación Lecitina / Esfingomielina (L/E),Razón,A,0,,2.0,,Mayor a 2.0 Razón
+441,Alfa 1 Antitripsina Sérica,mg/dL,A,0,,90,200,90 - 200 mg/dL
+442,Azúcares Reductores en Heces,,A,0,,,,Negativo (menos de 0.25 g/dL)
+443,pH Fecal,Unidades pH,A,0,,5.5,7.5,5.5 - 7.5 Unidades pH
+444,Grasas Totales en Heces de 72 Horas,g/24h,A,0,,0,7,0 - 7 g/24h
+445,Coeficiente de Absorción de Grasa,%,A,0,,95,100,95 - 100 %
+446,Oxihemoglobina (O2Hb),%,A,0,,94,98,94 - 98 %
+447,Carboxihemoglobina (COHb),%,A,0,,0.5,1.5,0.5 - 1.5 %
+448,Metahemoglobina (MetHb),%,A,0,,0,1.5,0 - 1.5 %
+449,Desoxihemoglobina (HHb),%,A,0,,0,5,0 - 5 %
+450,Péptido Natriurético Tipo B (BNP) Semicuantitativo,pg/mL,A,0,,0,100,Menor a 100 pg/mL (descarta insuficiencia cardiaca)
+451,Mioglobina Semicuantitativa en Sangre Total,ng/mL,A,0,,0,70,Negativo (menor a 70 ng/mL)
+452,Procalcitonina Semicuantitativa,ng/mL,A,0,,0,0.5,Menor a 0.5 ng/mL (infección bacteriana sistémica poco probable)
+453,Cistatina C Sérica,mg/L,A,0,,0.53,0.95,0.53 - 0.95 mg/L
+454,Tasa de Filtración Glomerular por Cistatina C,mL/min/1.73m²,A,0,,90,120,90 - 120 mL/min/1.73m²
+455,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,18,24,116,358,Edad 18-24 años: 116 - 358 ng/mL
+456,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,25,39,83,246,Edad 25-39 años: 83 - 246 ng/mL
+457,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,40,54,63,222,Edad 40-54 años: 63 - 222 ng/mL
+458,Factor de Crecimiento Similar a Insulina tipo 1 (IGF-1),ng/mL,A,55,,45,200,Edad >= 55 años: 45 - 200 ng/mL
+459,Hormona del Crecimiento (GH) Basal,ng/mL,H,18,,0.05,3.0,Hombres (>= 18 años): 0.05 - 3.0 ng/mL
+460,Hormona del Crecimiento (GH) Basal,ng/mL,M,18,,0.05,8.0,Mujeres (>= 18 años): 0.05 - 8.0 ng/mL
+461,Tiroglobulina Sérica,ng/mL,A,0,,3.5,77,3.5 - 77 ng/mL
+462,Hormona Paratiroidea Intacta (PTH),pg/mL,A,0,,15,65,15 - 65 pg/mL
+463,Proteína Relacionada con la Paratohormona (PTHrP),pmol/L,A,0,,0,2.0,0 - 2.0 pmol/L
+464,Corticotropina (ACTH) Matutina,pg/mL,A,0,,7.2,63.3,Mañana (07:00 - 10:00 h): 7.2 - 63.3 pg/mL
+465,Cortisol Libre en Orina de 24 Horas,µg/24h,A,0,,3.5,45,3.5 - 45 µg/24h
+466,17-Hidroxiprogesterona,ng/dL,H,18,,50,250,Hombres (>= 18 años): 50 - 250 ng/dL
+467,17-Hidroxiprogesterona,ng/dL,M,18,49,15,290,Mujeres (18-49 años): fase folicular 15 - 70 ng/dL; fase lútea 35 - 290 ng/dL
+468,17-Hidroxiprogesterona,ng/dL,M,50,,0,51,Mujeres (>= 50 años): 0 - 51 ng/dL
+469,17-Cetoesteroides Totales,mg/24h,H,18,,9,22,Hombres (>= 18 años): 9 - 22 mg/24h
+470,17-Cetoesteroides Totales,mg/24h,M,18,,4,15,Mujeres (>= 18 años): 4 - 15 mg/24h
+471,Aldosterona Sérica en Decúbito,ng/dL,A,0,,3.0,16.0,3.0 - 16.0 ng/dL
+472,Aldosterona Sérica de Pie,ng/dL,A,0,,7.0,30.0,7.0 - 30.0 ng/dL
+473,Hormona Folículo Estimulante (FSH),mUI/mL,H,18,,1.5,12.4,Hombres (>= 18 años): 1.5 - 12.4 mUI/mL
+474,Hormona Folículo Estimulante (FSH),mUI/mL,M,18,49,3.5,12.5,"Mujeres (18-49 años), fase folicular: 3.5 - 12.5 mUI/mL"
+475,Hormona Folículo Estimulante (FSH),mUI/mL,M,50,,25.8,134.8,"Mujeres (>= 50 años), posmenopausia: 25.8 - 134.8 mUI/mL"
+476,Hormona Luteinizante (LH),mUI/mL,H,18,,1.7,8.6,Hombres (>= 18 años): 1.7 - 8.6 mUI/mL
+477,Hormona Luteinizante (LH),mUI/mL,M,18,49,2.4,12.6,"Mujeres (18-49 años), fase folicular: 2.4 - 12.6 mUI/mL"
+478,Hormona Luteinizante (LH),mUI/mL,M,50,,7.7,58.5,"Mujeres (>= 50 años), posmenopausia: 7.7 - 58.5 mUI/mL"
+479,Progesterona Sérica,ng/mL,H,18,,0.2,1.4,Hombres (>= 18 años): 0.2 - 1.4 ng/mL
+480,Progesterona Sérica,ng/mL,M,18,49,0.2,27.0,Mujeres: fase folicular 0.2 - 1.5 ng/mL; fase lútea 1.7 - 27.0 ng/mL
+481,Progesterona Sérica,ng/mL,M,50,,0.1,0.8,Mujeres (>= 50 años): 0.1 - 0.8 ng/mL
+482,Estrógenos Totales,pg/mL,H,18,,20,80,Hombres (>= 18 años): 20 - 80 pg/mL
+483,Estrógenos Totales,pg/mL,M,18,49,60,400,Mujeres (18-49 años): fase folicular 60 - 200 pg/mL; fase lútea 160 - 400 pg/mL
+484,Estrógenos Totales,pg/mL,M,50,,0,30,Mujeres (>= 50 años): 0 - 30 pg/mL
+485,Estradiol (E2),pg/mL,H,18,,11,44,Hombres (>= 18 años): 11 - 44 pg/mL
+486,Estradiol (E2),pg/mL,M,18,49,12,498,Mujeres: folicular 12-166; ovulación 85-498; lútea 43-211 pg/mL
+487,Estradiol (E2),pg/mL,M,50,,0,30,Mujeres (>= 50 años): 0 - 30 pg/mL
+488,Estriol Libre No Conjugado (uE3) en Segundo Trimestre,MoM,M,15,49,0.5,2.0,"Gestantes (15-49 años), tamiz del segundo trimestre: 0.5 - 2.0 MoM"
+489,Testosterona Total,ng/dL,H,18,,264,916,Hombres (>= 18 años): 264 - 916 ng/dL
+490,Testosterona Total,ng/dL,M,18,,15,70,Mujeres (>= 18 años): 15 - 70 ng/dL
+491,Testosterona Libre,pg/mL,H,18,,50,210,Hombres (>= 18 años): 50 - 210 pg/mL
+492,Testosterona Libre,pg/mL,M,18,,1.0,8.5,Mujeres (>= 18 años): 1.0 - 8.5 pg/mL
+493,Androstenediona,ng/mL,H,18,,0.6,3.1,Hombres (>= 18 años): 0.6 - 3.1 ng/mL
+494,Androstenediona,ng/mL,M,18,,0.3,3.3,Mujeres (>= 18 años): 0.3 - 3.3 ng/mL
+495,Dehidroepiandrosterona (DHEA),ng/mL,H,18,,1.7,11.2,Hombres (>= 18 años): 1.7 - 11.2 ng/mL
+496,Dehidroepiandrosterona (DHEA),ng/mL,M,18,,1.3,9.8,Mujeres (>= 18 años): 1.3 - 9.8 ng/mL
+497,Globulina Fijadora de Hormonas Sexuales (SHBG),nmol/L,H,18,,18.3,54.1,Hombres (>= 18 años): 18.3 - 54.1 nmol/L
+498,Globulina Fijadora de Hormonas Sexuales (SHBG),nmol/L,M,18,,32.4,128,Mujeres (>= 18 años): 32.4 - 128 nmol/L
+499,Gastrina Sérica en Ayuno,pg/mL,A,0,,0,100,0 - 100 pg/mL
+500,Péptido C en Ayuno,ng/mL,A,0,,1.1,4.4,1.1 - 4.4 ng/mL
+501,Apolipoproteína A-I,mg/dL,H,18,,104,202,Hombres (>= 18 años): 104 - 202 mg/dL
+502,Apolipoproteína A-I,mg/dL,M,18,,108,225,Mujeres (>= 18 años): 108 - 225 mg/dL
+503,Apolipoproteína B,mg/dL,H,18,,66,133,Hombres (>= 18 años): 66 - 133 mg/dL
+504,Apolipoproteína B,mg/dL,M,18,,60,117,Mujeres (>= 18 años): 60 - 117 mg/dL
+505,Factor de Crecimiento Vascular Endotelial (VEGF),pg/mL,A,0,,0,115,0 - 115 pg/mL
+506,Inhibina A en Segundo Trimestre,MoM,M,15,49,0.5,2.0,"Gestantes (15-49 años), tamiz del segundo trimestre: 0.5 - 2.0 MoM"
+507,Proteína A Plasmática Asociada al Embarazo (PAPP-A) en Primer Trimestre,MoM,M,15,49,0.5,2.0,"Gestantes (15-49 años), tamiz del primer trimestre: 0.5 - 2.0 MoM"
+508,Factor de Crecimiento Placentario (PlGF),pg/mL,M,15,49,100,,"Gestantes, sem. 20-35: > 100 pg/mL; < 12 pg/mL, riesgo muy alto"
+509,Relación sFlt-1 / PlGF,Razón,A,0,,0,38,Menor a 38 (descarta preeclampsia en una semana)
+510,Tirosina Cinasa 1 Soluble Similar a FMS (sFlt-1),pg/mL,A,0,,0,3500,0 - 3500 pg/mL
+511,Colecalciferol (Vitamina D3) 25-Hidroxi,ng/mL,A,0,,30,100,Suficiencia 30-100; insuficiencia 20-29; deficiencia < 20 ng/mL
+512,Cobalamina (Vitamina B12),pg/mL,A,0,,200,900,200 - 900 pg/mL
+513,Folatos Séricos,ng/mL,A,0,,3.1,17.5,3.1 - 17.5 ng/mL
+514,"1,25 Dihidroxivitamina D",pg/mL,A,0,,19.6,54.3,19.6 - 54.3 pg/mL
+515,Antígeno CA 15-3,U/mL,A,0,,0,30,0 - 30 U/mL
+516,Cyfra 21-1 (Fragmento de Citoqueratina 19),ng/mL,A,0,,0,3.3,0 - 3.3 ng/mL
+517,Antígeno CA 19-9,U/mL,A,0,,0,37,0 - 37 U/mL
+518,Antígeno Carcinoembrionario (CEA),ng/mL,A,0,,0,3.0,No fumadores: menor a 3.0 ng/mL; fumadores: menor a 5.0 ng/mL
+519,Alfa Fetoproteína (AFP),ng/mL,A,0,,0,8.5,0 - 8.5 ng/mL
+520,Antígeno CA 125,U/mL,A,0,,0,35,0 - 35 U/mL
+521,Fosfatasa Ácida Total,U/L,A,0,,0,6.5,0 - 6.5 U/L
+522,Fosfatasa Ácida Prostática,U/L,A,0,,0,3.5,0 - 3.5 U/L
+523,Calcitonina Sérica,pg/mL,H,18,,0,8.4,Hombres (>= 18 años): 0 - 8.4 pg/mL
+524,Calcitonina Sérica,pg/mL,M,18,,0,5.0,Mujeres (>= 18 años): 0 - 5.0 pg/mL
+525,Beta 2 Microglobulina Sérica,mg/L,A,0,,0.8,2.2,0.8 - 2.2 mg/L
+526,Osteocalcina Sérica,ng/mL,A,0,,11,46,11 - 46 ng/mL
+527,Enolasa Neuronal Específica (NSE),ng/mL,A,0,,0,16.3,0 - 16.3 ng/mL
+528,Ácido 5-Hidroxiindolacético (5-HIAA) Urinario de 24 Horas,mg/24h,A,0,,2,8,2 - 8 mg/24h
+529,Cromogranina A,ng/mL,A,0,,0,102,0 - 102 ng/mL
+530,Sirolimus (Concentración Valle),ng/mL,A,0,,4,20,4 - 20 ng/mL
+531,Tacrolimus (Concentración Valle),ng/mL,A,0,,5,15,5 - 15 ng/mL
+532,Ciclosporina (Concentración Valle),ng/mL,A,0,,100,400,100 - 400 ng/mL
+533,Ácido Micofenólico (Concentración Valle),µg/mL,A,0,,1.0,3.5,1.0 - 3.5 µg/mL
+534,Metotrexato a las 24 Horas,µmol/L,A,0,,0,10,0 - 10 µmol/L
+535,Metotrexato a las 48 Horas,µmol/L,A,0,,0,1.0,0 - 1.0 µmol/L
+536,Metotrexato a las 72 Horas,µmol/L,A,0,,0,0.1,0 - 0.1 µmol/L
+537,Ácido Valproico (Valproato),µg/mL,A,0,,50,100,50 - 100 µg/mL
+538,Difenilhidantoína (Fenitoína),µg/mL,A,0,,10,20,10 - 20 µg/mL
+539,Fenobarbital,µg/mL,A,0,,15,40,15 - 40 µg/mL
+540,Carbamacepina,µg/mL,A,0,,4,12,4 - 12 µg/mL
+541,Digoxina,ng/mL,A,0,,0.8,2.0,0.8 - 2.0 ng/mL
+542,Anfetaminas en Suero,,A,0,,,,Negativo
+543,Cocaína (Benzoilecgonina) en Suero,,A,0,,,,Negativo
+544,Cannabinoides (THC) en Suero,,A,0,,,,Negativo
+545,Opiáceos en Suero,,A,0,,,,Negativo
+546,Benzodiacepinas en Suero,,A,0,,,,Negativo
+547,Litio Sérico,mEq/L,A,0,,0.6,1.2,0.6 - 1.2 mEq/L
+548,Teofilina,µg/mL,A,0,,10,20,10 - 20 µg/mL
+549,Vancomicina (Concentración Valle),µg/mL,A,0,,10,20,10 - 20 µg/mL
+550,Vancomicina (Concentración Pico),µg/mL,A,0,,30,40,30 - 40 µg/mL
+551,Busulfán (Concentración en Estado Estable),ng/mL,A,0,,600,900,600 - 900 ng/mL
+552,Hemoglobina A,%,A,0,,95,98,95 - 98 %
+553,Hemoglobina A2,%,A,0,,1.5,3.5,1.5 - 3.5 %
+554,Hemoglobina Fetal (HbF),%,A,0,,0,2,0 - 2 %
+555,Hemoglobina S,,A,0,,,,Ausente
+556,Hemoglobina C,,A,0,,,,Ausente
+557,Proteínas Totales en Orina de 24 Horas,mg/24h,A,0,,0,150,0 - 150 mg/24h
+558,Patrón Electroforético de Proteínas en Orina,,A,0,,,,Normal (sin banda monoclonal)
+559,Inmunofijación en Orina,,A,0,,,,Negativo (sin banda monoclonal)
+560,Cadenas Ligeras Libres en Orina (Proteína de Bence Jones),,A,0,,,,Negativo
+561,Albúmina por Electroforesis,%,A,0,,55.8,66.1,55.8 - 66.1 %
+562,Alfa 1 Globulinas,%,A,0,,2.9,4.9,2.9 - 4.9 %
+563,Alfa 2 Globulinas,%,A,0,,7.1,11.8,7.1 - 11.8 %
+564,Beta Globulinas,%,A,0,,8.4,13.1,8.4 - 13.1 %
+565,Gamma Globulinas,%,A,0,,11.1,18.8,11.1 - 18.8 %
+566,Componente Monoclonal (Pico M),,A,0,,,,Ausente
+567,"Inmunofijación en Suero (IgG, IgA, IgM, Kappa, Lambda)",,A,0,,,,Sin banda monoclonal
+568,Relación Kappa / Lambda de Cadenas Ligeras Libres,Razón,A,0,,0.26,1.65,0.26 - 1.65 Razón
+569,Quilomicrones por Electroforesis,,A,0,,,,Ausentes
+570,Lipoproteínas Alfa (HDL),%,A,0,,25,45,25 - 45 %
+571,Lipoproteínas Pre-Beta (VLDL),%,A,0,,5,25,5 - 25 %
+572,Lipoproteínas Beta (LDL),%,A,0,,40,60,40 - 60 %
+573,Heparina No Fraccionada (Actividad Anti-Xa),UI/mL,A,0,,0.3,0.7,0.3 - 0.7 UI/mL
+574,Eritropoyetina Sérica,mUI/mL,A,0,,4.3,29,4.3 - 29 mUI/mL
+575,Repeticiones CAG del Gen HTT,Repeticiones,A,0,,10,26,Normal 10-26; intermedio 27-35; reducida 36-39; completa >= 40
+576,Ácido Vanililmandélico (VMA) Urinario de 24 Horas,mg/24h,A,0,,1.4,6.5,1.4 - 6.5 mg/24h
+577,Epinefrina Urinaria de 24 Horas,µg/24h,A,0,,0,20,0 - 20 µg/24h
+578,Norepinefrina Urinaria de 24 Horas,µg/24h,A,0,,15,80,15 - 80 µg/24h
+579,Dopamina Urinaria de 24 Horas,µg/24h,A,0,,65,400,65 - 400 µg/24h
+580,Anticuerpos IgG contra Strongyloides,Índice,A,0,,0,0.9,Negativo: índice menor a 0.9
+581,Actividad de Alfa Galactosidasa A en Plasma,nmol/h/mL,A,0,,3.0,,Normal: mayor a 3.0 nmol/h/mL; varones afectados: menor a 1.5 nmol/h/mL
+582,Epinefrina Plasmática,pg/mL,A,0,,0,50,0 - 50 pg/mL
+583,Norepinefrina Plasmática,pg/mL,A,0,,110,410,110 - 410 pg/mL
+584,Dopamina Plasmática,pg/mL,A,0,,0,30,0 - 30 pg/mL
+585,Leptina Sérica,ng/mL,H,18,,0.5,13.8,Hombres (>= 18 años): 0.5 - 13.8 ng/mL
+586,Leptina Sérica,ng/mL,M,18,,1.1,27.5,Mujeres (>= 18 años): 1.1 - 27.5 ng/mL
+587,Metanefrina Urinaria de 24 Horas,µg/24h,A,0,,52,341,52 - 341 µg/24h
+588,Normetanefrina Urinaria de 24 Horas,µg/24h,A,0,,88,444,88 - 444 µg/24h
+589,Metanefrina Libre Plasmática,pg/mL,A,0,,0,88,0 - 88 pg/mL
+590,Normetanefrina Libre Plasmática,pg/mL,A,0,,0,200,0 - 200 pg/mL
+591,Actividad de Renina Plasmática,ng/mL/h,A,0,,0.2,3.3,0.2 - 3.3 ng/mL/h
+592,Ácido Homovanílico (HVA) Urinario,mg/24h,A,0,,1.4,8.8,1.4 - 8.8 mg/24h
+593,Adiponectina Sérica,µg/mL,H,18,,4,26,Hombres (>= 18 años): 4 - 26 µg/mL
+594,Adiponectina Sérica,µg/mL,M,18,,5,37,Mujeres (>= 18 años): 5 - 37 µg/mL
+595,Angiotensina II Plasmática,pg/mL,A,0,,10,60,10 - 60 pg/mL
+596,Anticuerpos contra Transportador de Zinc 8 (ZnT8),U/mL,A,0,,0,15,0 - 15 U/mL
+597,Lipocalina Asociada a Gelatinasa de Neutrófilos (NGAL) Sérica,ng/mL,A,0,,37,106,37 - 106 ng/mL
+598,Pepsinógeno II,ng/mL,A,0,,3.0,15.0,3.0 - 15.0 ng/mL
+599,Péptido Intestinal Vasoactivo (VIP),pg/mL,A,0,,0,75,0 - 75 pg/mL
+600,Polipéptido Pancreático en Ayuno,pg/mL,A,0,,0,300,0 - 300 pg/mL
+601,Perfil de Ácidos Orgánicos en Orina,,A,0,,,,Normal (sin ácidos orgánicos patológicos)
+602,Cloruros en Sudor,mmol/L,A,0,,0,29,Normal < 30 mmol/L; intermedio 30-59; fibrosis quística >= 60
+603,Actividad de Biotinidasa,nmol/min/mL,A,0,,5.0,,Normal: 5.0 nmol/min/mL o más
+604,Actividad de Galactosa 1 Fosfato Uridil Transferasa (GALT),µmol/h/g Hb,A,0,,18.5,,Mayor a 18.5 µmol/h/g Hb
+605,Galactosa 1 Fosfato en Eritrocitos,mg/dL,A,0,,0,1.0,0 - 1.0 mg/dL
+606,Galactosa Total,mg/dL,A,0,,0,7,0 - 7 mg/dL
+607,Actividad de Glucosa 6 Fosfato Deshidrogenasa (G6PD),U/g Hb,A,0,,4.6,13.5,4.6 - 13.5 U/g Hb
+608,Glucosaminoglicanos Urinarios Totales,mg/g creatinina,A,18,,0,10,Edad >= 18 años: 0 - 10 mg/g creatinina
+609,Tripsina Inmunorreactiva Neonatal (IRT),ng/mL,A,0,,0,60,Menor a 60 ng/mL (valor de corte del tamiz neonatal)
+610,Haptoglobina Sérica,mg/dL,A,0,,30,200,30 - 200 mg/dL
+611,Fenilalanina Plasmática,µmol/L,A,0,,35,85,35 - 85 µmol/L
+612,Tirosina Plasmática,µmol/L,A,0,,34,112,34 - 112 µmol/L
+613,Leucina Plasmática,µmol/L,A,0,,72,201,72 - 201 µmol/L
+614,Metionina Plasmática,µmol/L,A,0,,10,40,10 - 40 µmol/L
+615,Citrulina Plasmática,µmol/L,A,0,,10,45,10 - 45 µmol/L
+616,Anticuerpos IgA contra Beta 2 Glicoproteína 1,U/mL,A,0,,0,20,0 - 20 U/mL
+617,Anticuerpos IgG contra Beta 2 Glicoproteína 1,U/mL,A,0,,0,20,0 - 20 U/mL
+618,Anticuerpos IgM contra Beta 2 Glicoproteína 1,U/mL,A,0,,0,20,0 - 20 U/mL
+619,Anticuerpos IgG contra Membrana Basal Glomerular,U/mL,A,0,,0,20,0 - 20 U/mL
+620,Anticuerpos contra 21 Hidroxilasa,U/mL,A,0,,0,1.0,0 - 1.0 U/mL
+621,Anticuerpos contra Glutamato Descarboxilasa (GAD),U/mL,A,0,,0,5,0 - 5 U/mL
+622,Bandas Oligoclonales en Líquido Cefalorraquídeo,,A,0,,,,Negativo (sin bandas oligoclonales exclusivas del LCR)
+623,Índice de IgG en LCR,Razón,A,0,,0.3,0.7,0.3 - 0.7 Razón
+624,Inmunoglobulina Inhibidora de la Unión a Tirotropina (TBII),U/L,A,0,,0,1.0,0 - 1.0 U/L
+625,Anticuerpos IgM contra Chikungunya,,A,0,,,,No reactivo (índice menor a 0.8)
+626,Anticuerpos IgG contra Chikungunya,,A,0,,,,No reactivo (índice menor a 0.8)
+627,Carnitina Libre (C0),µmol/L,A,0,,10,50,10 - 50 µmol/L
+628,Acetilcarnitina (C2),µmol/L,A,0,,2.0,17.0,2.0 - 17.0 µmol/L
+629,Octanoilcarnitina (C8),µmol/L,A,0,,0,0.25,0 - 0.25 µmol/L
+630,Palmitoilcarnitina (C16),µmol/L,A,0,,0,0.2,0 - 0.2 µmol/L
+631,D-Xilosa Sérica a las 2 Horas,mg/dL,A,0,,25,40,25 - 40 mg/dL
+632,D-Xilosa en Orina de 5 Horas,g,A,0,,4.0,,Mayor a 4.0 g
+633,Elastasa Pancreática Fecal,µg/g,A,0,,200,,Normal >= 200 µg/g; insuficiencia 100-200; grave < 100 µg/g
+634,Uroporfirinas Urinarias,µg/24h,A,0,,0,30,0 - 30 µg/24h
+635,Coproporfirinas Urinarias,µg/24h,A,0,,0,150,0 - 150 µg/24h
+636,Ácido Aminolevulínico (ALA) Urinario,mg/24h,A,0,,1.0,7.0,1.0 - 7.0 mg/24h
+637,Complemento Hemolítico Total (CH50),U/mL,A,0,,31.6,57.6,31.6 - 57.6 U/mL
+638,Porfobilinógeno Plasmático,µmol/L,A,0,,0,0.12,0 - 0.12 µmol/L
+639,Actividad Anti-Xa de Heparina de Bajo Peso Molecular (Profilaxis),UI/mL,A,0,,0.2,0.5,0.2 - 0.5 UI/mL
+640,Actividad Anti-Xa de Heparina de Bajo Peso Molecular (Terapéutica),UI/mL,A,0,,0.5,1.0,0.5 - 1.0 UI/mL
+641,Ácidos Grasos Libres,mmol/L,A,0,,0.1,0.6,0.1 - 0.6 mmol/L
+642,Inmunoglobulina D (IgD),mg/dL,A,0,,0.3,14,0.3 - 14 mg/dL
+643,Inmunoglobulina E (IgE) Total,UI/mL,A,0,,0,100,0 - 100 UI/mL
+644,Inhibidor de C1 Esterasa (Antigénico),mg/dL,A,0,,21,39,21 - 39 mg/dL
+645,Actividad Funcional del Inhibidor de C1 Esterasa,%,A,0,,70,,Mayor a 70 %
+646,Interleucina 1 Beta,pg/mL,A,0,,0,5.0,0 - 5.0 pg/mL
+647,Interleucina 6,pg/mL,A,0,,0,7.0,0 - 7.0 pg/mL
+648,Interleucina 8,pg/mL,A,0,,0,62,0 - 62 pg/mL
+649,Interleucina 12 (p70),pg/mL,A,0,,0,5.0,0 - 5.0 pg/mL
+650,Subclase IgG1,mg/dL,A,0,,382,929,382 - 929 mg/dL
+651,Subclase IgG2,mg/dL,A,0,,242,700,242 - 700 mg/dL
+652,Subclase IgG3,mg/dL,A,0,,22,176,22 - 176 mg/dL
+653,Subclase IgG4,mg/dL,A,0,,4,86,4 - 86 mg/dL
+654,Proteína 3 Fijadora de IGF (IGFBP-3),µg/mL,A,0,,3.4,7.8,3.4 - 7.8 µg/mL
+655,Delta sobre la Línea Basal (DOB) de ¹³CO2,‰,A,0,,0,3.5,Menor a 3.5 ‰ (negativo para H. pylori)
+656,Telopéptido C de Colágeno Tipo 1 (CTX),ng/mL,H,18,,0.115,0.748,Hombres (>= 18 años): 0.115 - 0.748 ng/mL
+657,Telopéptido C de Colágeno Tipo 1 (CTX),ng/mL,M,18,49,0.025,0.573,Mujeres (18-49 años): 0.025 - 0.573 ng/mL
+658,Telopéptido C de Colágeno Tipo 1 (CTX),ng/mL,M,50,,0.104,1.008,Mujeres (>= 50 años): 0.104 - 1.008 ng/mL
+659,Telopéptido N de Colágeno Tipo 1 (NTX),nmol BCE/L,H,18,,5.4,24.2,Hombres (>= 18 años): 5.4 - 24.2 nmol BCE/L
+660,Telopéptido N de Colágeno Tipo 1 (NTX),nmol BCE/L,M,18,49,6.2,19.0,Mujeres (18-49 años): 6.2 - 19.0 nmol BCE/L
+661,Telopéptido N de Colágeno Tipo 1 (NTX),nmol BCE/L,M,50,,7.3,25.8,Mujeres (>= 50 años): 7.3 - 25.8 nmol BCE/L
+662,Vasopresina (Hormona Antidiurética),pg/mL,A,0,,0,4.7,0 - 4.7 pg/mL
+663,Puntaje NASH-FibroTest,Puntaje,A,0,,0,0.25,Menor a 0.25 (sin esteatohepatitis)
+664,Puntaje de Fibrosis (FibroTest),Puntaje,A,0,,0,0.27,0.00 - 0.27 (F0-F1 de METAVIR: sin fibrosis significativa)
+665,Puntaje de Actividad Necroinflamatoria (ActiTest),Puntaje,A,0,,0,0.29,0.00 - 0.29 (A0-A1 de METAVIR: actividad mínima)
+666,Puntaje de Resistencia a la Insulina (Quantose IR),Puntaje,A,0,,0,62,Menor a 63 (sensible a la insulina)
+667,Proteína 14-3-3 en Líquido Cefalorraquídeo,,A,0,,,,Negativo (no se detecta proteína 14-3-3)
+668,Péptido Beta Amiloide 1-42 en Líquido Cefalorraquídeo,pg/mL,A,0,,500,,Mayor a 500 pg/mL (valores menores sugieren depósito amiloide)

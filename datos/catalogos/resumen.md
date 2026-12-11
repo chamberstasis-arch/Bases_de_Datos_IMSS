@@ -29,8 +29,8 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `laboratorio/estudio_gabinete.csv` | 162 |
 | `laboratorio/equivalencia_estudio.csv` | 74 |
 | `laboratorio/estudio_area.csv` | 631 |
-| `laboratorio/parametro.csv` | 426 |
-| `laboratorio/detalle_estudio.csv` | 430 |
+| `laboratorio/parametro.csv` | 668 |
+| `laboratorio/detalle_estudio.csv` | 684 |
 | `clinica/especialidad.csv` | 75 |
 | `clinica/medicamento.csv` | 1,864 |
 | `clinica/farmacia.csv` | 1,472 |
@@ -46,7 +46,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `reglas/modalidad.csv` | 15 |
 | `reglas/registro_grupo.csv` | 4 |
 | `reglas/parametros.csv` | 4 |
-| `reglas/metodos.csv` | 309 |
+| `reglas/metodos.csv` | 469 |
 | `reglas/resultados.csv` | 4 |
 | `reglas/calendario_laboral.csv` | 1,095 |
 | `reglas/dias_festivos.csv` | 28 |
@@ -54,7 +54,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `apartados/registro_patronal.csv` | 4 |
 | `apartados/afiliacion.csv` | 31 |
 | `apartados/direccion.csv` | 1 |
-| `bitacora.csv` | 9,417 |
+| `bitacora.csv` | 9,659 |
 | `observaciones.csv` | 15 |
 | `manifiesto.csv` | 59 |
 
@@ -76,7 +76,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | H8/H9 | estudio_laboratorio | 5 |
 | K2 | detalle_estudio | 1 |
 | K2b | parametro | 4 |
-| K2c | parametro | 243 |
+| K2c | parametro | 485 |
 | amc_b_con_laboratorio | area_unidad | 306 |
 | amc_c_mayor_capacidad | area_unidad | 49 |
 | catalogo_ampliado_M5 | medicamento | 1 |

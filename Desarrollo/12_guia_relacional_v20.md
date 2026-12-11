@@ -248,7 +248,7 @@ Cambios: Sin cambios respecto a v19.
 | `telefono` | VARCHAR(15) |  | sí |  |
 | `correo_electronico` | VARCHAR(100) |  | sí |  |
 
-Restricciones: CURP con formato y dígito verificador · `puesto IN` (médico, enfermería, laboratorista, técnico radiólogo, químico, farmacéutico, asistente médica, administrativo…) · `tipo_contrato IN ('base','confianza','eventual','sustituto','residente')` · `turno IN ('matutino','vespertino','nocturno')` · un médico lleva cédula profesional; una especialidad, cédula de especialidad
+Restricciones: `UNIQUE cedula_especialidad` · `UNIQUE cedula_profesional` · `UNIQUE curp` · `correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'` · `curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'` · `"right"(curp, 1) = fn_curp_digitocurp` · `(especialidad_id IS NULL) OR (cedula_especialidad IS NOT NULL)` · `(puesto <> 'medico') OR (cedula_profesional IS NOT NULL)` · `(btrimnombres <> '') AND (btrimprimer_apellido <> '')` · `puesto IN ('medico', 'enfermeria', 'laboratorista', 'tecnico_radiologo', 'quimico', 'farmaceutico', 'asistente_medica', 'trabajo_social', 'administrativo')` · `telefono ~ '^[0-9]{10}$'` · `tipo_contrato IN ('base', 'confianza', 'eventual', 'sustituto', 'residente')` · `turno IN ('matutino', 'vespertino', 'nocturno')`
 
 Cambios: Plantilla (R7): enfermería por cama y turno en hospitalización, una enfermera por médico en consulta y asistente médica por consultorio; el turno nocturno cubre urgencias y hospital; el contrato `residente` y el médico nocturno que también es derechohabiente (X20); Medicina Nuclear y Hemodinamia tienen su médico y su técnico.
 
@@ -284,7 +284,7 @@ Cambios: Plantilla (R7): enfermería por cama y turno en hospitalización, una e
 | `telefono` | VARCHAR(15) |  | sí |  |
 | `correo_electronico` | VARCHAR(100) |  | sí |  |
 
-Restricciones: `UNIQUE (nss, agregado_medico)` · CURP con formato, dígito verificador, fecha y sexo que coinciden y siglo · NSS de 11 dígitos con dígito verificador · sexo H o M · código postal de 5 dígitos · teléfono de 10 · tipo de sangre del catálogo · textos no vacíos
+Restricciones: `UNIQUE (nss, agregado_medico)` · `fecha_alta >= fecha_nacimiento` · `codigo_postal ~ '^[0-9]{5}$'` · `correo_electronico ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'` · `curp ~ '^[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[A-Z0-9][0-9]$'` · `(substr(curp, 5, 6) = to_char(fecha_nacimiento, 'YYMMDD')) AND (substr(curp, 11, 1) = sexo)` · `"right"(curp, 1) = fn_curp_digitocurp` · `(substr(curp, 17, 1) ~ '[0-9]') = (fecha_nacimiento < '2000-01-01')` · `(fecha_defuncion IS NULL) OR (fecha_defuncion >= fecha_nacimiento)` · `fecha_nacimiento <= CURRENT_DATE` · `nss ~ '^[0-9]{11}$'` · `"right"(nss, 1) = fn_nss_digitonss` · `sexo IN ('H', 'M')` · `telefono ~ '^[0-9]{10}$'` · `(btrimnombres <> '') AND (btrimprimer_apellido <> '') AND (btrimcalle <> '') AND (btrimnumero_exterior <> '') AND (btrimcolonia <> '') AND (btrimmunicipio <> '') AND (btrimestado <> '')` · `tipo_sangre IN ('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')` · disparadores: `tg_validar`, `tg_automatico`
 
 Cambios: R12: el agregado médico y el NSS del beneficiario son campos capturados: la base ya no los recalcula (se quitó el recálculo de `sql/11`) y solo valida que correspondan al sexo, al año de nacimiento y al parentesco del registro más reciente. Sin `tipo_registro` (M4): la clase del registro sale del agregado médico y el índice único va sobre la CURP y esa clase.
 
@@ -318,7 +318,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `fecha_inicio` | DATE |  | no |  |
 | `fecha_fin` | DATE |  | sí |  |
 
-Restricciones: `turno IN ('matutino', 'vespertino')` · `fecha_fin IS NULL OR fecha_fin >= fecha_inicio` · `UNIQUE (derechohabiente_id) WHERE fecha_fin IS NULL  (índice parcial: una adscripción vigente)`
+Restricciones: `turno IN ('matutino', 'vespertino')` · `fecha_fin IS NULL OR fecha_fin >= fecha_inicio` · `UNIQUE derechohabiente_id WHERE fecha_fin IS NULL  (índice parcial: una adscripción vigente)`
 
 Cambios: Sin cambios respecto a v19.
 
@@ -474,7 +474,7 @@ Cambios: Sin cambios respecto a v19.
 | `pronostico` | TEXT |  | sí |  |
 | `recomendaciones` | TEXT |  | sí |  |
 
-Restricciones: `tipo IN ('historia_clinica', 'inicial', 'evolucion', 'interconsulta', 'referencia_traslado', 'contrarreferencia', 'control_prenatal', 'control_nino_sano', 'control_cronico', 'salud_trabajo', 'choque_reanimacion', 'observacion', 'egreso')` · `btrim(diagnostico) <> ''`
+Restricciones: `tipo IN ('historia_clinica', 'inicial', 'evolucion', 'interconsulta', 'referencia_traslado', 'contrarreferencia', 'control_prenatal', 'control_nino_sano', 'control_cronico', 'salud_trabajo', 'choque_reanimacion', 'observacion', 'egreso')` · `btrimdiagnostico <> ''`
 
 Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de diciembre): diagnóstico no vacío.
 
@@ -515,7 +515,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `presentacion` | VARCHAR(80) |  | no |  |
 | `via_administracion` | VARCHAR(20) |  | no |  |
 
-Restricciones: `UNIQUE (nombre, presentacion)` · `via_administracion IN` (25 vías: oral, intravenosa, intramuscular, subcutánea, tópica, inhalada, oftálmica, ótica, rectal, sublingual, nasal, transdérmica…)
+Restricciones: `UNIQUE (nombre, presentacion)` · `via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', 'oftalmica', 'otica', 'rectal', 'sublingual', 'transdermica', 'vaginal', 'nasal', 'subdermica', 'intraperitoneal', 'intratecal', 'intrauterina', 'intravitrea', 'epidural', 'intravesical', 'intraarticular', 'intralesional', 'intratraqueal', 'intradermica', 'bucal')`
 
 Cambios: M5/M6: el catálogo pasa de 187 a 1,864 presentaciones (con 15 vías nuevas); la dosis máxima, el uso y el riesgo en el embarazo no se guardan aquí, viven en `datos/reglas` y llegan a la base como `regla_medicamentos` mientras haya vistas. Toda presentación tiene una regla de receta o está en la lista de exención (anestésicos generales, contrastes, soluciones intrahospitalarias).
 
@@ -529,7 +529,7 @@ Cambios: M5/M6: el catálogo pasa de 187 a 1,864 presentaciones (con 15 vías nu
 | **`area_unidad_id`** | INTEGER | FK → `area_unidad` | no |  |
 | **`nombre`** | VARCHAR(80) |  | no |  |
 
-Restricciones: `UNIQUE (area_unidad_id)` (una farmacia por área) · `btrim(nombre) <> ''`
+Restricciones: `UNIQUE area_unidad_id` · `btrimnombre <> ''` · disparadores: `tg_validar`
 
 Cambios: Tabla nueva (v21 de farmacia): la receta se surte en una farmacia, y la farmacia es un área de la unidad. Reglas: surte lo del nivel que corresponde a su unidad.
 
@@ -545,7 +545,7 @@ Cambios: Tabla nueva (v21 de farmacia): la receta se surte en una farmacia, y la
 | `fecha_expedicion` | TIMESTAMP |  | no |  |
 | **`fecha_vencimiento`** | DATE |  | no | último día para surtirla |
 
-Restricciones: `UNIQUE (folio)` · `fecha_expedicion::date <= CURRENT_DATE` · `fecha_vencimiento >= fecha_expedicion::date`
+Restricciones: `UNIQUE folio` · `fecha_expedicion <= CURRENT_DATE` · `fecha_vencimiento >= fecha_expedicion` · disparadores: `tg_documento`, `tg_vencimiento`
 
 Cambios: M1: `receta_id` (SERIAL) es la llave y el `folio` es UNIQUE NOT NULL. Después: sale `fecha_surtido` (se calcula de los surtidos) y entra `fecha_vencimiento` (el plazo de surtido, 15 días naturales por omisión; la receta que vence con piezas sin surtir es un caso fijo).
 
@@ -563,7 +563,7 @@ Cambios: M1: `receta_id` (SERIAL) es la llave y el `folio` es UNIQUE NOT NULL. D
 | `duracion_dias` | SMALLINT |  | no |  |
 | `cantidad` | SMALLINT |  | no |  |
 
-Restricciones: `UNIQUE (receta_id, medicamento_id)` · `duracion_dias > 0` · `cantidad > 0` · `btrim(dosis) <> '' AND btrim(frecuencia) <> ''`
+Restricciones: `UNIQUE (receta_id, medicamento_id)` · `cantidad > 0` · `duracion_dias > 0` · `(btrimdosis <> '') AND (btrimfrecuencia <> '')` · `receta_id → receta ON DELETE CASCADE`
 
 Cambios: Sin `cantidad_surtida`: lo surtido sale de `surtido`.
 
@@ -579,7 +579,7 @@ Cambios: Sin `cantidad_surtida`: lo surtido sale de `surtido`.
 | **`fecha_hora`** | TIMESTAMP |  | no |  |
 | **`cantidad`** | SMALLINT |  | no |  |
 
-Restricciones: `cantidad > 0` · `fecha_hora::date <= CURRENT_DATE` · el surtido cabe en la cantidad recetada y dentro del plazo de la receta (disparador)
+Restricciones: `cantidad > 0` · `fecha_hora <= CURRENT_DATE` · disparadores: `tg_validar`
 
 Cambios: Tabla nueva: sustituye a `detalle_receta.cantidad_surtida` (que sale) y a `receta.fecha_surtido`. La cantidad surtida es la suma de sus surtidos; los surtidos parciales y complementarios por desabasto son uno por entrega.
 
@@ -597,7 +597,7 @@ Cambios: Tabla nueva: sustituye a `detalle_receta.cantidad_surtida` (que sale) y
 | **`nivel_atencion_minimo`** | SMALLINT |  | no | 1 a 3; se compara con el nivel de la unidad que lo realiza |
 | `preparacion` | TEXT |  | no | qué hace el paciente antes (ayuno…) |
 
-Restricciones: `UNIQUE (clave)` · `UNIQUE (nombre)` · `nivel_atencion_minimo BETWEEN 1 AND 3` · disparadores: exclusividad (no está en los dos subtipos) y totalidad (está en uno, diferido)
+Restricciones: `UNIQUE clave` · `UNIQUE nombre` · `(nivel_atencion_minimo >= 1) AND (nivel_atencion_minimo <= 3)` · disparadores: `tg_total`
 
 Cambios: Módulo de estudios (decisión del usuario, 11 de diciembre): sale `tipo`; entran `clave` (la oficial), `nivel_atencion_minimo` (el estudio solo se realiza en una unidad de ese nivel o mayor) y `preparacion` pasa a ser obligatoria. El nombre cabe en 160 caracteres. El catálogo trae los 631 estudios oficiales.
 
@@ -611,7 +611,7 @@ Cambios: Módulo de estudios (decisión del usuario, 11 de diciembre): sale `tip
 | **`grupo`** | VARCHAR(60) |  | no | química clínica, hormonas, serología… |
 | **`muestra`** | VARCHAR(40) |  | no | suero o plasma, orina, sangre total… |
 
-Restricciones: PK y FK a `estudio` con `ON DELETE CASCADE`
+Restricciones: `estudio_id → estudio ON DELETE CASCADE` · disparadores: `tg_exclusivo`, `tg_total`
 
 Cambios: Tabla nueva (módulo de estudios): 469 estudios. Solo el laboratorio lleva parámetros (`detalle_estudio`).
 
@@ -625,7 +625,7 @@ Cambios: Tabla nueva (módulo de estudios): 469 estudios. Solo el laboratorio ll
 | **`modalidad`** | VARCHAR(40) |  | no | radiología simple, tomografía, resonancia, ultrasonido, endoscopía… |
 | **`medio_contraste`** | BOOLEAN |  | no |  |
 
-Restricciones: PK y FK a `estudio` con `ON DELETE CASCADE`
+Restricciones: `estudio_id → estudio ON DELETE CASCADE` · disparadores: `tg_exclusivo`, `tg_total`
 
 Cambios: Tabla nueva (módulo de estudios): 162 estudios.
 
@@ -659,7 +659,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `estudio_id` | INTEGER | FK → `estudio_laboratorio` | no |  |
 | `parametro_id` | INTEGER | FK → `parametro` | no |  |
 
-Restricciones: `UNIQUE (estudio_id, parametro_id)`
+Restricciones: `UNIQUE (estudio_id, parametro_id)` · `estudio_id → estudio_laboratorio ON DELETE CASCADE`
 
 Cambios: `estudio_id` apunta ahora a `estudio_laboratorio` (solo el laboratorio lleva parámetros). Un parámetro compartido por dos claves no se repite.
 
@@ -677,7 +677,7 @@ Cambios: `estudio_id` apunta ahora a `estudio_laboratorio` (solo el laboratorio 
 | `fecha_hora_admision` | TIMESTAMP |  | sí | primera admisión: la hora del primer estudio que se realiza; la llegada de cada cita es su estatus |
 | `fecha_hora_cancelacion` | TIMESTAMP |  | sí | cuándo se canceló; el estatus se calcula (v_solicitud_estudio) |
 
-Restricciones: `UNIQUE (folio)` · `fecha_hora_cancelacion IS NULL OR fecha_hora_admision IS NULL  (no se cancela una solicitud admitida)` · `fecha_hora_cancelacion IS NULL OR fecha_hora_cancelacion::date >= fecha_orden` · `btrim(diagnostico_presuntivo) <> ''`
+Restricciones: `UNIQUE folio` · `(fecha_hora_cancelacion IS NULL) OR (fecha_hora_admision IS NULL)` · `(fecha_hora_cancelacion IS NULL) OR (fecha_hora_cancelacion >= fecha_orden)` · `btrimdiagnostico_presuntivo <> ''` · disparadores: `tg_documento`
 
 Cambios: `solicitud_estudio_id` (SERIAL) es la llave y `folio` pasa a ser `UNIQUE NOT NULL` (módulo de estudios, igual que M1 en receta e incapacidad).
 
@@ -700,7 +700,7 @@ Cambios: `solicitud_estudio_id` (SERIAL) es la llave y `folio` pasa a ser `UNIQU
 | `interpretacion` | TEXT |  | sí | informe de gabinete; lo escribe quien libera |
 | `archivo` | VARCHAR(255) |  | sí | ruta de la imagen (DICOM) o del informe (PDF) |
 
-Restricciones: `UNIQUE (solicitud_estudio_id, estudio_id)` · un estudio realizado tiene cita · quien realiza y quien libera tienen su fecha · realización ≤ liberación ≤ entrega · al realizarse, la unidad del área de la cita tiene nivel de atención ≥ `estudio.nivel_atencion_minimo` (disparador)
+Restricciones: `UNIQUE (solicitud_estudio_id, estudio_id)` · `(fecha_hora_realizacion IS NULL) OR (cita_id IS NOT NULL)` · `((fecha_hora_liberacion IS NULL) OR ((fecha_hora_realizacion IS NOT NULL) AND (fecha_hora_liberacion >= fecha_hora_realizacion))) AND ((fecha_hora_entrega IS NULL) OR ((fecha_hora_liberacion IS NOT NULL) AND (fecha_hora_entrega >= fecha_hora_liberacion)))` · `(empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)` · `(empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)` · disparadores: `tg_automatico`, `tg_validar`
 
 Cambios: `solicitud_estudio_id` (INTEGER) sustituye a `solicitud_estudio_folio` como llave foránea. Nueva regla de nivel de atención (H10).
 
@@ -734,7 +734,7 @@ Cambios: Sin cambios respecto a v19.
 | `via_procedencia` | VARCHAR(20) |  | no |  |
 | `diagnostico_ingreso` | TEXT |  | no |  |
 
-Restricciones: `via_procedencia IN ('urgencias', 'consulta_externa', 'traslado', 'programado')` · `btrim(diagnostico_ingreso) <> ''`
+Restricciones: `via_procedencia IN ('urgencias', 'consulta_externa', 'traslado', 'programado')` · `btrimdiagnostico_ingreso <> ''`
 
 Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de diciembre): diagnóstico de ingreso no vacío.
 
@@ -753,7 +753,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `indicaciones` | TEXT |  | sí |  |
 | `persona_recibe` | VARCHAR(120) |  | sí |  |
 
-Restricciones: `tipo_egreso IN ('curacion', 'mejoria', 'traslado', 'alta_voluntaria', 'fuga', 'defuncion')` · `condicion_clinica IN ('mejorado', 'estable', 'delicado', 'grave')` · `(tipo_egreso = 'defuncion') = (condicion_clinica IS NULL)` · `btrim(diagnostico_egreso) <> ''`
+Restricciones: `tipo_egreso IN ('curacion', 'mejoria', 'traslado', 'alta_voluntaria', 'fuga', 'defuncion')` · `condicion_clinica IN ('mejorado', 'estable', 'delicado', 'grave')` · `(tipo_egreso = 'defuncion') = (condicion_clinica IS NULL)` · `btrimdiagnostico_egreso <> ''`
 
 Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de diciembre): diagnóstico de egreso no vacío.
 
@@ -786,7 +786,7 @@ Cambios: Sin cambios respecto a v19.
 | `fecha_hora_fin` | TIMESTAMP |  | sí |  |
 | `motivo_cambio` | VARCHAR(120) |  | sí |  |
 
-Restricciones: `fecha_hora_fin IS NULL OR fecha_hora_fin > fecha_hora_inicio` · `EXCLUDE USING gist (cama_id WITH =, tsrange(fecha_hora_inicio, fecha_hora_fin) WITH &&)` · `UNIQUE (cama_id) WHERE fecha_hora_fin IS NULL` · `UNIQUE (ingreso_id) WHERE fecha_hora_fin IS NULL`
+Restricciones: `fecha_hora_fin IS NULL OR fecha_hora_fin > fecha_hora_inicio` · `EXCLUDE USING gist (cama_id WITH =, tsrange(fecha_hora_inicio, fecha_hora_fin) WITH &&)` · `UNIQUE cama_id WHERE fecha_hora_fin IS NULL` · `UNIQUE ingreso_id WHERE fecha_hora_fin IS NULL`
 
 Cambios: Sin cambios respecto a v19.
 
@@ -825,7 +825,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 | `dias_autorizados` | SMALLINT |  | no |  |
 | `fecha_fin` | DATE |  | sí | fecha_inicio + dias - 1 |
 
-Restricciones: `UNIQUE (serie_folio)` · `dias_autorizados > 0` · `fecha_expedicion <= CURRENT_DATE` · `ramo_seguro IN ('EG','RT','MAT')` · `tipo IN ('INI','SUB','REC')` · la maternidad no tiene recaída
+Restricciones: `UNIQUE serie_folio` · `dias_autorizados > 0` · `fecha_expedicion <= CURRENT_DATE` · `(ramo_seguro <> 'MAT') OR (tipo <> 'REC')` · `ramo_seguro IN ('EG', 'RT', 'MAT')` · `tipo IN ('INI', 'SUB', 'REC')` · `fecha_fin GENERADA: (fecha_inicio + dias_autorizados - 1)` · disparadores: `tg_documento`, `tg_validar`
 
 Cambios: M1: `incapacidad_id` (SERIAL) es la llave y `serie_folio` es UNIQUE NOT NULL. `fecha_fin` es columna generada (inicio + días − 1).
 

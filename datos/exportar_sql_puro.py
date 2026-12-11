@@ -34,7 +34,7 @@ BLOQUES = [
     (['beneficiario', 'adscripcion', 'afiliacion'], None),
     (['cita'], 'cita_id'),
     (['triage'], 'cita_id'),
-    (['receta', 'detalle_receta'], None),
+    (['receta', 'detalle_receta', 'surtido'], None),
     (['solicitud_estudio', 'detalle_solicitud', 'resultado'], None),
     (['cama', 'ingreso', 'asigna', 'medico_trata', 'egreso'], None),
     (['expediente'], 'expediente_id'),

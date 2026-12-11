@@ -88,8 +88,9 @@ INICIO_VIDA = date(2000, 1, 1)          # las defunciones y las afiliaciones con
 HORIZONTE = (date(2027, 2, 28) - HOY).days    # días hacia adelante con citas programadas: hasta febrero de 2027
 ESTABLE = 240                           # días después del corte sin vencimientos (el estatus guardado sigue valiendo)
 FIN_ABIERTO = HOY + timedelta(days=HORIZONTE + 1)
-NAC_MIN = date(1928, 1, 1)              # nadie llega a los 100 años (ni al corte ni durante 2027)
-NAC_MAX = date(2025, 12, 2)             # todos cumplieron al menos 1 año al corte
+NAC_MIN = date(1921, 12, 3)             # edades de 0 a 105 años al corte (D6)
+NAC_MAX = date(2026, 11, 25)            # hay recién nacidos de días (D6)
+PRIMERA_AFILIACION = date(1943, 1, 19)  # el IMSS empezó a operar el 19 de enero de 1943 (G5): ninguna afiliación antes
 # Dos cargas con las mismas reglas; solo cambian el volumen y la forma de insertar (ver escribir_sql)
 CARGAS = {
     'basica': dict(derechohabientes=5_000, carpeta='csv_basica', script='21_carga_basica.sql'),
@@ -116,7 +117,7 @@ PISO_UMF = 0.3                          # masiva: peso mínimo de una UMF, como 
 N_ALTA = 12                             # hospitales de alta especialidad (UMAE) con pacientes
 ESCALA_CITAS = 1.9                      # multiplica las tasas anuales de consulta por edad (≈ 5 citas por persona de
                                         # enero de 2026 a febrero de 2027, con los estudios)
-P_OTRAS_MOD = 1.5                       # % de titulares en las demás modalidades con registros (campo, cañeros, …)
+P_OTRAS_MOD = 4.3                       # % de titulares en las demás modalidades con registros (campo, cañeros, …)
 P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estudian, los que siguen de beneficiarios por
                                         # una incapacidad (HINC)
 P_ERRADICACION = 0.3                    # de las recetas de úlcera o gastritis crónica (K25, K26, K29.5), las que
@@ -970,6 +971,69 @@ def en_estado(d, e):
 
 
 # ---------------------------------------------------------------------------------------------- un estado
+# ---- Población: hogares, edades y modalidades (plan de aleatorización §4.1 y §4.3; Desarrollo/nuevos-alcances/margenes.csv)
+# Hijos vigentes (0 a 10) y ascendientes (ninguno, solo MADR, solo PADR, ambos) según la edad del titular (D13)
+HIJOS_POR_EDAD = {'menor de 25': {0: 70, 1: 22, 2: 7, 3: 1},
+                  '25 a 54': {0: 18, 1: 25, 2: 27, 3: 14.7, 4: 7, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
+                  '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
+                  '65 y más': {0: 92, 1: 7, 2: 1}}
+ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
+P_PAREJA = {True: 61.2, False: 74.2}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
+TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
+P_MISMO_SEXO = 2                             # % de las parejas
+P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
+P_EXHIJOS = 80                               # % de los titulares de 45 o más con hijos que ya no son beneficiarios
+P_HEST_CON_32 = 82                           # % de los HEST con Seguro Facultativo propio (70 % de los estudiantes son de familias)
+BANDAS_EDAD = {'OR': ((18, 24, 14), (25, 34, 30), (35, 44, 25), (45, 54, 17), (55, 64, 14)),
+               'PE': ((55, 59, 4), (60, 64, 20), (65, 69, 27), (70, 74, 22), (75, 79, 14), (80, 84, 8), (85, 89, 4.5), (90, 94, 0.5)),
+               'ES': ((16, 19, 30), (20, 24, 50), (25, 30, 20)),
+               'FA': ((25, 70, 1),), 'VO': ((25, 64, 1),), 'OM': ((22, 64, 1),)}
+PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 14.5, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
+ESTUDIA = (0.90, 0.85, 0.70, 0.55, 0.48, 0.42, 0.35, 0.25, 0.15, 0.08)          # de los de 16 a 25 años, quién estudia
+P_HINC = 0.01                                # de los hijos de 16 o más, los incapacitados de por vida
+A_GOMPERTZ, B_GOMPERTZ = 4.0e-5, 0.095
+
+
+def supervivencia(x):
+    return math.exp(-(A_GOMPERTZ / B_GOMPERTZ) * (math.exp(B_GOMPERTZ * x) - 1))
+
+
+def _normal(media, sd, lo, hi):
+    return {x: math.exp(-0.5 * ((x - media) / sd) ** 2) for x in range(lo, hi + 1)}
+
+
+EDAD_AL_NACER = {'M': _normal(26.5, 5.8, 17, 45), 'H': _normal(29.5, 6.5, 17, 60)}
+_CACHE_HIJOS = {}
+
+
+def grupo_titular(e):
+    return 'menor de 25' if e < 25 else '25 a 54' if e < 55 else '55 a 64' if e < 65 else '65 y más'
+
+
+def min_edad_para_hijos(k):
+    """Edad mínima de un titular para tener k hijos vigentes (el primero a los 18, uno cada ~10 meses)."""
+    return 0 if k == 0 else 19 + math.ceil(0.9 * k)
+
+
+def pesos_hijo(e, sexo):
+    """(edades, tipos, pesos) del hijo vigente de un titular de e años: HIJO (menos de 16), HEST (16 a 25, si estudia) o
+    HINC (incapacitado, a cualquier edad desde los 16)."""
+    if (e, sexo) not in _CACHE_HIJOS:
+        edades, tipos, pesos = [], [], []
+        for c in range(0, e - 16):
+            f = EDAD_AL_NACER[sexo].get(e - c, 0)
+            if not f:
+                continue
+            if c < 16:
+                edades.append(c), tipos.append('HIJO'), pesos.append(f * (1 - P_HINC))
+            else:
+                if c <= 25:
+                    edades.append(c), tipos.append('HEST'), pesos.append(f * (1 - P_HINC) * ESTUDIA[c - 16])
+                edades.append(c), tipos.append('HINC'), pesos.append(f * P_HINC)
+        _CACHE_HIJOS[(e, sexo)] = (edades, tipos, pesos)
+    return _CACHE_HIJOS[(e, sexo)]
+
+
 def generar_estado(k):
     """Toda la historia de la población de un estado, con IDs locales (1, 2, …). Escribe sus CSV parciales."""
     global R, R2
@@ -1241,6 +1305,134 @@ def generar_estado(k):
         return dict(periodos=[[u, R.choice(G.consultorios[(u, 1)]), 'matutino' if R.random() < 0.6 else 'vespertino', None]],
                     dir=domicilio(u))
 
+    def fecha_de_edad(e):
+        """Nacimiento de quien hoy tiene e años cumplidos."""
+        return acotar_nacimiento(anios(HOY, -e) - timedelta(days=R.randrange(0, 364)))
+
+    def ascendiente(t, nac, ap1, ap2, sx, hogar):
+        """Padre ('P') o madre ('M') vivo del titular: su edad sale de la que tenía al nacer el titular y de que siga vivo."""
+        mu, sd, lo, hi = (26.5, 5.8, 17, 45) if sx == 'M' else (29.5, 6.5, 17, 60)
+        e_t = edad(nac)
+        for _ in range(40):
+            g_ = min(max(round(R.gauss(mu, sd)), lo), hi)
+            if e_t + g_ <= 103 and R.random() < supervivencia(e_t + g_) / supervivencia(g_):
+                break
+        else:
+            return
+        x = e_t + g_
+        padre = persona('H' if sx == 'P' else 'M', fecha_de_edad(x), ap1 if sx == 'P' else ap2, apellido(), hogar, 'padre')
+        if padre and not registrar(t, padre, 'PADR' if sx == 'P' else 'MADR',
+                                   fecha_entre(max(anios(nac, 18), PRIMERA_AFILIACION), HOY - timedelta(days=60))):
+            borrar(padre)
+
+    def armar_hogar(t, nac, sexo, ap1, ap2, hogar, n_hijos, pareja, asc, fijos=None):
+        """Pareja vigente (tipo, mismo sexo), n_hijos hijos vigentes (HIJO, HEST o HINC; fijos = [(edad, tipo)] los fuerza),
+        ascendientes ('', 'M', 'P', 'MP') y, en los hogares con pareja y en los mayores, una pareja anterior (B2) o hijos
+        que ya no son beneficiarios. Nunca un familiar con dos titulares a la vez."""
+        e_t = edad(nac)
+        par = None
+        if pareja:
+            tipo, igual = pareja
+            e_p = min(max(18, round(R.gauss(e_t - 1, 4.5))), 95)
+            par = persona(sexo if igual else ('M' if sexo == 'H' else 'H'), fecha_de_edad(e_p), apellido(), apellido(), hogar, 'pareja')
+            if par:
+                np_ = personas[par]['nac']
+                desde = max(anios(nac, 19), anios(np_, 19), PRIMERA_AFILIACION)
+                if R.random() * 100 < P_EXPAREJA and desde + timedelta(days=1500) < HOY:     # B2: antes tuvo otra pareja
+                    antes = persona('M' if sexo == 'H' else 'H', fecha_de_edad(min(max(18, e_t + R.randint(-5, 5)), 95)),
+                                    apellido(), apellido(), hogar, 'pareja')
+                    if antes:
+                        ini1 = max(desde, anios(personas[antes]['nac'], 19))
+                        fin1 = ini1 + timedelta(days=R.randrange(700, 1400))
+                        if fin1 < HOY - timedelta(days=800) and registrar(t, antes, R.choice(['CONY', 'CONC']), ini1, fin1):
+                            desde = fin1 + timedelta(days=1)
+                        else:
+                            borrar(antes)
+                if desde < HOY - timedelta(days=60) and registrar(t, par, tipo, fecha_entre(desde, HOY - timedelta(days=60))):
+                    if R.random() < 0.03 and edad(np_) <= 64:
+                        calidad[par] = 'OR'
+                        trabajar(par, max(anios(np_, R.randint(18, 26)), PRIMERA_AFILIACION))
+                else:
+                    borrar(par)
+                    par = None
+        if sexo == 'H':
+            ap_hijo = (ap1, personas[par]['ap1'] if par and not pareja[1] else None)
+        else:
+            ap_hijo = (personas[par]['ap1'], ap1) if par and not pareja[1] else (ap1, ap2)
+        nacidos, edades_ = [], list(fijos or [])
+        pe_, pt_, pw_ = pesos_hijo(e_t, sexo)
+        for j in range(n_hijos):
+            for _ in range(60):
+                c, tipo_h = edades_[j] if fijos else (lambda i_: (pe_[i_], pt_[i_]))(R.choices(range(len(pw_)), pw_)[0])
+                nh = fecha_de_edad(c)
+                if fuera_de_ventana(anios(nh, 16)) or fuera_de_ventana(anios(nh, 25)):
+                    nh += timedelta(days=300)               # que no cumpla 16 o 25 justo después del corte
+                if nh <= NAC_MAX and nh >= anios(nac, 17) and all(abs((nh - x).days) >= G.intervalo_hermanos for x in nacidos):
+                    break
+            else:
+                continue
+            nacidos.append(nh)
+            hijo = persona(R.choice('HM'), nh, ap_hijo[0], ap_hijo[1] or apellido(), hogar, 'hijo')
+            if hijo is None:
+                break
+            nh = personas[hijo]['nac']
+            # HIJO es «menor de 16»: vence la víspera de cumplirlos; ese día empieza, si sigue estudiando, HEST
+            if not registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1)):
+                borrar(hijo)
+                continue
+            if tipo_h == 'HEST' and anios(nh, 16) <= HOY < anios(nh, 25):
+                registrar(t, hijo, 'HEST', anios(nh, 16), anios(nh, 25))
+                if R.random() * 100 < P_HEST_CON_32 and del_registro('32'):     # B14: estudiante con Seguro Facultativo propio
+                    calidad[hijo] = 'ES'
+                    afiliar(hijo, tomar(del_registro('32')), modalidad['32'],
+                            fecha_entre(max(anios(nh, 16), date(2010, 1, 1)), HOY - timedelta(days=30)), fin=date(2027, 7, 31))
+                elif edad(nh) >= 18 and R.random() < 0.05:
+                    calidad[hijo] = 'OR'
+                    trabajar(hijo, max(anios(nh, R.randint(18, 25)), PRIMERA_AFILIACION))
+            elif tipo_h == 'HINC' and anios(nh, 16) <= HOY:
+                registrar(t, hijo, 'HINC', anios(nh, 16))
+        # hijos que ya no son beneficiarios: dejaron de estudiar o pasaron de los 25 (algunos ya cotizan)
+        if e_t >= 40 and R.random() * 100 < P_EXHIJOS and not fijos:
+            for _ in range(R.choices([1, 2, 3, 4], [30, 35, 25, 10])[0]):
+                nh = fecha_de_edad(R.randint(17, max(17, min(e_t - 18, 45))))
+                if fuera_de_ventana(anios(nh, 25)) or nh < anios(nac, 17) or nh > NAC_MAX or any(
+                        abs((nh - x).days) < G.intervalo_hermanos for x in nacidos):
+                    continue
+                nacidos.append(nh)
+                ex = persona(R.choice('HM'), nh, ap_hijo[0], ap_hijo[1] or apellido(), hogar, 'hijo')
+                if ex is None:
+                    break
+                nh = personas[ex]['nac']
+                fin_h = anios(nh, 16) - timedelta(days=1)
+                if edad(nh) >= 16 and R.random() < 0.4:
+                    fin_h = anios(nh, 16) - timedelta(days=1)
+                if not registrar(t, ex, 'HIJO', nh, fin_h):
+                    borrar(ex)
+                    continue
+                if edad(nh) >= 17 and R.random() < 0.4:
+                    registrar(t, ex, 'HEST', anios(nh, 16), min(anios(nh, 25), anios(nh, R.randint(17, 25))))
+                if edad(nh) >= 20 and R.random() < 0.04:
+                    calidad[ex] = 'OR'
+                    trabajar(ex, max(anios(nh, R.randint(18, 25)), PRIMERA_AFILIACION))
+        for sx in asc:
+            ascendiente(t, nac, ap1, ap2, sx, hogar)
+
+    def caso_X(tag):
+        """X1 y X2: el hogar que lo tiene todo: pareja, 10 hijos vigentes (HIJO, HEST y HINC), padre y madre.
+        X1, con matrimonio; X2, con concubinato de la titular con otra mujer."""
+        hogar = hogar_nuevo()
+        sexo = 'H' if tag == 'X1' else 'M'
+        nac = nacimiento_con_edad(52, 52)
+        ap1, ap2 = apellido(), apellido()
+        t = persona(sexo, nac, ap1, ap2, hogar, 'titular')
+        calidad[t] = 'OR'
+        trabajar(t, max(anios(nac, 22), PRIMERA_AFILIACION))
+        if not afil[t]:
+            afiliar(t, tomar(del_registro('10')), modalidad['10'], anios(nac, 22))
+        fijos = [(0, 'HIJO'), (2, 'HIJO'), (4, 'HIJO'), (7, 'HIJO'), (10, 'HIJO'), (13, 'HIJO'), (17, 'HEST'), (19, 'HEST'),
+                 (22, 'HEST'), (28, 'HINC')]
+        armar_hogar(t, nac, sexo, ap1, ap2, hogar, 10, ('CONY', False) if tag == 'X1' else ('CONC', True), 'MP', fijos)
+
     def caso_modalidad_17():
         """Titular de la modalidad 17 (reversión de cuotas) con su esposa y un hijo vigentes."""
         hogar = hogar_nuevo()
@@ -1276,10 +1468,18 @@ def generar_estado(k):
         registrar(t, hijo, 'HIJO', nh, cambio)
         registrar(pareja, hijo, 'HIJO', cambio, anios(nh, 16) - timedelta(days=1))
 
+    pendientes_x = []
     for caso in G.casos_estado.get(estado, ()):
-        {'17': caso_modalidad_17, 'D2': caso_cambio_de_titular}[caso]()
+        if caso in ('X1', 'X2'):
+            pendientes_x.append(caso)                           # después de las primeras familias: las pruebas de sql/31 toman al primer titular
+        else:
+            {'17': caso_modalidad_17, 'D2': caso_cambio_de_titular}[caso]()
 
+    primero = G.pequena                                         # cargas chicas: el primer titular de cada estado, sin pareja y ordinario (sql/31 lo toma)
     while len(personas) < objetivo:
+        if pendientes_x and len(personas) >= min(30, max(0, objetivo - 20)):
+            caso_X(pendientes_x.pop())
+            continue
         u = elegir(umfs, umf_acum)
         i = R.randrange(len(G.consultorios[(u, 1)]))
         hogar = dict(periodos=[[u, G.consultorios[(u, 1)][i], 'matutino' if R.random() < 0.6 else 'vespertino', None]],
@@ -1290,18 +1490,20 @@ def generar_estado(k):
             hogar['periodos'][0][3] = fecha_entre(date(2003, 1, 1), date(2024, 12, 31))
             hogar['periodos'].insert(0, [u2, R.choice(G.consultorios[(u2, 1)]), R.choice(['matutino', 'vespertino']), None])
         forzado = calidad_forzada() if pend else None
-        calid = forzado[0] if forzado else R.choices(['OR', 'ES', 'PE', 'FA', 'VO', 'OM'], [64.5, 8, 18, 4, 4, P_OTRAS_MOD])[0]
+        calid = forzado[0] if forzado else R.choices(['OR', 'ES', 'PE', 'FA', 'VO', 'OM'], [*(PESOS_CALIDAD if not G.pequena else dict(PESOS_CALIDAD, FA=4, VO=4)).values(), P_OTRAS_MOD])[0]
         if calid == 'VO' and not G.reg_vigente['38'].get(estado):
             calid = 'OR'                                        # incorporación voluntaria: solo donde hay registros 38
         if calid == 'OM' and not forzado and not otras_aqui:
             calid = 'OR'                                        # otras modalidades: solo donde hay registros suyos
-        lo, hi = {'OR': (19, 64), 'ES': (16, 24), 'PE': (60, 92), 'FA': (25, 70), 'VO': (25, 64), 'OM': (22, 64)}[calid]
-        sexo, nac = R.choice('HM'), nacimiento_con_edad(lo, hi)
+        if primero and not forzado:
+            calid = 'OR'
+        banda = R.choices(BANDAS_EDAD[calid], [b[2] for b in BANDAS_EDAD[calid]])[0]
+        sexo, nac = R.choice('HM'), nacimiento_con_edad(banda[0], banda[1])
         ap1, ap2 = apellido(), apellido()
         t = persona(sexo, nac, ap1, ap2, hogar, 'titular')
         calidad[t] = calid
         if calid == 'OR':
-            inicio = min(max(anios(nac, R.randint(17, 25)), date(1985, 1, 1)), HOY - timedelta(days=R.randrange(60, 400)))
+            inicio = min(max(anios(nac, R.randint(17, 25)), PRIMERA_AFILIACION), HOY - timedelta(days=R.randrange(60, 400)))
             # masiva, registro 40 sin afiliación: el último empleo terminó hace más de 400 días (continuación voluntaria)
             hasta = HOY - timedelta(days=R.randrange(420, 900)) if forzado and G.reg_clave[forzado[1]] == '40' else None
             trabajar(t, inicio, hasta)
@@ -1310,7 +1512,7 @@ def generar_estado(k):
             ultima = max(a[7] or HOY for a in afil[t])
             falta_40 = any(x in pend for x in del_registro('40'))  # masiva: registro 40 del estado sin afiliación
             # el primero de cada estado que puede, la toma y sigue en ella: el caso existe aun en la básica
-            if (ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < 0.15)
+            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 0.04))
                     and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
                 # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
                 # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
@@ -1325,7 +1527,7 @@ def generar_estado(k):
                     continue                                    # sigue en la continuación, que no admite beneficiarios
         elif calid == 'PE':
             retiro = min(anios(nac, R.randint(60, 65)), HOY - timedelta(days=30))
-            trabajar(t, max(anios(nac, R.randint(17, 25)), date(1980, 1, 1)), retiro)
+            trabajar(t, max(anios(nac, R.randint(17, 25)), PRIMERA_AFILIACION), retiro)
             afiliar(t, tomar(del_registro('33')), modalidad['PE'], retiro)
         elif calid == 'ES':
             # seguro facultativo: en el registro de una institución educativa pública de su estado, hasta el fin del
@@ -1359,70 +1561,18 @@ def generar_estado(k):
         if not afil[t]:
             borrar(t)
             continue
-        # pareja
+        # hogar: hijos vigentes, pareja y ascendientes según la edad del titular (D13)
+        e_t = edad(nac)
+        cuotas = HIJOS_POR_EDAD[grupo_titular(e_t)]
+        n_hijos = R.choices(list(cuotas), list(cuotas.values()))[0]
+        while n_hijos and e_t < min_edad_para_hijos(n_hijos):
+            n_hijos -= 1
         pareja = None
-        if edad(nac) >= 22 and R.random() < 0.6:
-            union = max(anios(nac, R.randint(20, 35)), date(1975, 1, 1))
-            if union < HOY:
-                s = 'M' if sexo == 'H' else 'H'
-                np_ = max(min(anios(nac, R.randint(-6, 6)) + timedelta(days=R.randrange(-150, 150)), anios(union, -18)), NAC_MIN)
-                pareja = persona(s, np_, apellido(), apellido(), hogar, 'pareja')
-                if pareja:
-                    separable = union + timedelta(days=700) < HOY - timedelta(days=30)     # la separación ya ocurrió
-                    fin = fecha_entre(union + timedelta(days=700), HOY - timedelta(days=30)) if separable and R.random() < 0.06 else None
-                    if registrar(t, pareja, R.choices(['CONY', 'CONC', 'UCIV'], [70, 27, 3])[0], union, fin):
-                        if R.random() < 0.3 and edad(personas[pareja]['nac']) <= 64:
-                            calidad[pareja] = 'OR'
-                            trabajar(pareja, max(anios(personas[pareja]['nac'], R.randint(18, 26)), date(1985, 1, 1)))
-                    else:
-                        borrar(pareja)
-                        pareja = None
-        # hijos: primer apellido del padre y segundo de la madre
-        if edad(nac) >= 20:
-            if sexo == 'H':
-                ap_hijo = (ap1, personas[pareja]['ap1'] if pareja else None)
-            else:
-                ap_hijo = (personas[pareja]['ap1'], ap1) if pareja else (ap1, ap2)
-            nacidos = []
-            for _ in range(R.choices([0, 1, 2, 3, 4], [22, 28, 30, 14, 6])[0]):
-                nh = anios(nac, R.randint(18, 42)) + timedelta(days=R.randrange(365))
-                if nh > NAC_MAX:
-                    continue
-                if fuera_de_ventana(anios(nh, 16)) or fuera_de_ventana(anios(nh, 25)):
-                    nh -= timedelta(days=300)                   # que no cumpla 16 o 25 justo después del corte
-                nh = acotar_nacimiento(nh)
-                if any(abs((nh - x).days) < G.intervalo_hermanos for x in nacidos):
-                    continue                                    # no caben dos embarazos tan juntos
-                nacidos.append(nh)
-                hijo = persona(R.choice('HM'), nh, ap_hijo[0], ap_hijo[1] or apellido(), hogar, 'hijo')
-                if hijo is None:
-                    break
-                nh = personas[hijo]['nac']
-                # HIJO es «menor de 16»: vence la víspera de cumplirlos; ese día empieza, si sigue estudiando, HEST
-                if not registrar(t, hijo, 'HIJO', nh, anios(nh, 16) - timedelta(days=1)):
-                    borrar(hijo)
-                    continue
-                incapaz = False
-                if anios(nh, 16) <= HOY and R.random() < 0.6:   # sigue estudiando: hijo estudiante hasta los 25
-                    fin = min(anios(nh, 25), anios(nh, R.randint(18, 25)))
-                    if fuera_de_ventana(fin):
-                        fin = HOY - timedelta(days=R.randrange(5, 120))
-                    registrar(t, hijo, 'HEST', anios(nh, 16), fin)
-                elif anios(nh, 16) <= HOY and R.random() < P_HIJO_INCAPACITADO:
-                    # no puede mantenerse por una enfermedad crónica o una discapacidad (LSS art. 84 fr. VI): sigue de
-                    # beneficiario sin límite de edad y no trabaja
-                    incapaz = registrar(t, hijo, 'HINC', anios(nh, 16))
-                if not incapaz and edad(nh) >= 18 and R.random() < 0.5:   # ya trabaja: también es asegurado
-                    calidad[hijo] = 'OR'
-                    trabajar(hijo, max(anios(nh, R.randint(18, 25)), date(1985, 1, 1)))
-        # padre o madre
-        if edad(nac) >= 30 and R.random() < 0.12:
-            s = R.choice('HM')
-            np_ = anios(nac, -R.randint(20, 38)) - timedelta(days=R.randrange(365))
-            if np_ >= NAC_MIN:
-                padre = persona(s, np_, ap1 if s == 'H' else ap2, apellido(), hogar, 'padre')
-                if padre and not registrar(t, padre, 'PADR' if s == 'H' else 'MADR', anios(nac, R.randint(25, 50))):
-                    borrar(padre)
+        if e_t >= 19 and not primero and R.random() * 100 < P_PAREJA[n_hijos > 0]:
+            pareja = (R.choices(*TIPO_PAREJA)[0], R.random() * 100 < P_MISMO_SEXO)
+        asc = R.choices(['', 'M', 'P', 'MP'], ASC_POR_EDAD[grupo_titular(e_t)])[0]
+        armar_hogar(t, nac, sexo, ap1, ap2, hogar, n_hijos, pareja, asc)
+        primero = False
 
     # renumerar personas (se borraron algunas) conservando el orden
     nuevo = {p: i for i, p in enumerate(sorted(personas), 1)}
@@ -1454,6 +1604,8 @@ def generar_estado(k):
             continue                                            # nadie deja beneficiarios sin titular
         anio = info['nac'].year
         prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
+        if info['rol'] == 'padre':
+            prob = 0.05                                         # su derecho se mantiene mientras viven
         if R.random() >= prob:
             continue
         desde = max(INICIO_VIDA, anios(info['nac'], 70 if anio < 1957 else 1), *(r[4] + timedelta(days=30) for r in reg_de[p]),
@@ -1742,7 +1894,7 @@ def generar_estado(k):
                 tipo, u, area, cid, medico, clin = consulta(p, d)
                 fh = agendar(p, medico, d)
                 c = fh and nueva_cita(p, u, area, cid, medico, fh, tipo,
-                                      R.choices(['atendida', 'cancelada', 'no_asistio'], [88, 5, 7])[0], clin)
+                                      R.choices(['atendida', 'cancelada', 'no_asistio'], [72, 9, 19])[0], clin)
             if c and c['estado'] == 'atendida':
                 incapacitar(c)
         if p in terminal:                                       # último episodio: urgencias o urgencias + hospital
@@ -1756,7 +1908,7 @@ def generar_estado(k):
                 c['terminal'] = terminal[p]
             else:
                 del terminal[p]
-        if not d_muerte and cubierto(p, HOY) and R.random() < 0.15:  # una cita programada a futuro
+        if not d_muerte and cubierto(p, HOY) and R.random() < 0.22:  # una cita programada a futuro
             d = dia_habil(fecha_entre(HOY, HOY + timedelta(days=HORIZONTE)), HOY, HOY + timedelta(days=HORIZONTE))
             if d is not None:
                 tipo, u, area, cid, medico, clin = consulta(p, d)
@@ -1888,8 +2040,8 @@ def generar_estado(k):
         if c.get('amc'):                                        # la AMC de una UMF no hospitaliza
             color = R.choice(['verde', 'verde', 'azul'])
         destino = R.choices(['alta_domicilio', 'hospitalizacion', 'traslado', 'alta_voluntaria'],
-                            [40, 45, 10, 5] if color in ('rojo', 'naranja') else
-                            [85, 0 if ambulatorio or c.get('amc') else 9, 3, 3])[0]
+                            [40, 47, 11, 2] if color in ('rojo', 'naranja') else
+                            [80, 0 if ambulatorio or c.get('amc') else 14, 4, 2])[0]
         egreso = c['fh'] + timedelta(hours=R.randrange(2, 11) if not c.get('amc') else R.randrange(1, 3))
         if c.get('terminal') == 'urgencia':                     # fallece en urgencias al día siguiente de llegar
             color, destino = 'rojo', 'defuncion'
@@ -2479,6 +2631,20 @@ def generar_estado(k):
         if b[2] not in manda or (b[4], b[0]) > (manda[b[2]][4], manda[b[2]][0]):
             manda[b[2]] = b
     contacto = {}
+    sin_ap2, sin_sangre = set(), set()
+    for p, info in sorted(personas.items()):
+        raiz = gemelo.get(p, p)
+        if raiz == p:
+            tiene_madre = any(r[3] == 'MADR' for r in reg_titular.get(p, ()))
+            if R2.random() < 0.012 and not tiene_madre and info['rol'] in ('titular', 'pareja', 'padre'):
+                sin_ap2.add(p)
+            if R2.random() < 0.2:
+                sin_sangre.add(p)
+    for q, p in gemelo.items():
+        if p in sin_ap2:
+            sin_ap2.add(q)
+        if p in sin_sangre:
+            sin_sangre.add(q)
     for p, info in personas.items():
         d = info['hogar']['dir']
         if p in gemelo:                                         # segundo registro: los datos de la misma persona
@@ -2506,9 +2672,9 @@ def generar_estado(k):
         agregado = f'{"M" if info["sexo"] == "H" else "F"}{info["nac"]:%Y}{calidad_}'
         filas['derechohabiente'].append((p, numero, agregado,
                                          f'={gemelo[p]}' if p in gemelo else      # la CURP de su otro registro
-                                         curp_base(info['nom'], info['ap1'], info['ap2'], info['nac'], info['sexo']),
-                                         info['nom'], info['ap1'], info['ap2'], info['sexo'], info['nac'], nacio,
-                                         min(altas_), info['muerte'], sangre[p], *d, tel, mail))
+                                         curp_base(info['nom'], info['ap1'], None if p in sin_ap2 else info['ap2'], info['nac'], info['sexo']),
+                                         info['nom'], info['ap1'], None if p in sin_ap2 else info['ap2'], info['sexo'], info['nac'], nacio,
+                                         min(altas_), info['muerte'], None if p in sin_sangre else sangre[p], *d, tel, mail))
 
     validar_estado(filas, personas, calidad)
 
@@ -2732,10 +2898,13 @@ def main():
     PARTES = os.path.join(CARPETA, '.partes')
     t0 = time.time()
     globales = preparar(n, cobertura=a.carga == 'masiva')
-    G.casos_estado = {}                                         # estado -> casos mínimos que se generan ahí
+    G.pequena = n < 20_000                                      # cargas chicas: más 33 y 40, para que las pruebas de sql/31 tengan caso
+    G.casos_estado = {}                                         # estado -> casos que se generan ahí
+    por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
+    G.casos_estado[por_poblacion[0]] = ['X1']                   # los hogares que lo tienen todo (X1, X2): siempre
+    G.casos_estado[por_poblacion[1]] = ['X2']
     if a.casos_minimos:
-        por_poblacion = sorted(G.estados, key=lambda e: -G.objetivo[e])
-        G.casos_estado[por_poblacion[0]] = ['D2']
+        G.casos_estado[por_poblacion[0]].append('D2')
         con_17 = next(e for e in por_poblacion if G.reg_vigente['17'].get(e))
         G.casos_estado.setdefault(con_17, []).append('17')
     os.makedirs(CARPETA, exist_ok=True)

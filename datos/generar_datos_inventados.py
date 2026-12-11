@@ -118,6 +118,9 @@ PISO_UMF = 0.3                          # masiva: peso mínimo de una UMF, como 
 N_ALTA = 12                             # hospitales de alta especialidad (UMAE) con pacientes
 ESCALA_CITAS = 1.9                      # multiplica las tasas anuales de consulta por edad (≈ 5 citas por persona de
                                         # enero de 2026 a febrero de 2027, con los estudios)
+# peso de cada una de las demás modalidades (margenes.csv); la 13 (campo) pesa doble en los estados que tienen sus registros
+CAMPO_X = 6                              # en los estados con registros del campo (13), las otras modalidades pesan 6 veces más
+PESO_OTRA_MOD = {'13': 6.6, '36': 0.9, '14': 0.13, '30': 0.13, '42': 0.2, '43': 0.13, '44': 0.07, '35': 0.04, '17': 0.02}
 P_OTRAS_MOD = 4.3                       # % de titulares en las demás modalidades con registros (campo, cañeros, …)
 P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estudian, los que siguen de beneficiarios por
                                         # una incapacidad (HINC)
@@ -1166,20 +1169,20 @@ def en_estado(d, e):
 # Hijos vigentes (0 a 10) y ascendientes (ninguno, solo MADR, solo PADR, ambos) según la edad del titular (D13)
 HIJOS_POR_EDAD = {'menor de 25': {0: 68, 1: 23, 2: 7.5, 3: 1.5},
                   '25 a 54': {0: 12.5, 1: 25, 2: 30.5, 3: 16, 4: 7.5, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
-                  '55 a 64': {0: 63, 1: 25, 2: 8.5, 3: 2.5, 4: 0.7, 5: 0.3},
+                  '55 a 64': {0: 58, 1: 26.5, 2: 10.5, 3: 3.7, 4: 1, 5: 0.3},
                   '65 y más': {0: 92.7, 1: 6.3, 2: 1}}
-ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
+ASC_POR_EDAD = {'menor de 25': (86, 6, 3, 5), '25 a 54': (84, 7.5, 3.5, 5), '55 a 64': (91, 5, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
 P_PAREJA = {True: 66, False: 97}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
-TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
+TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 0.9))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
 P_EXHIJOS = 80                               # % de los titulares de 45 o más con hijos que ya no son beneficiarios
-P_HEST_CON_32 = 82                           # % de los HEST con Seguro Facultativo propio (70 % de los estudiantes son de familias)
+P_HEST_CON_32 = 58                           # % de los HEST con Seguro Facultativo propio (70 % de los estudiantes son de familias)
 BANDAS_EDAD = {'OR': ((18, 24, 14), (25, 34, 30), (35, 44, 25), (45, 54, 17), (55, 64, 14)),
                'PE': ((55, 59, 4), (60, 64, 20), (65, 69, 27), (70, 74, 22), (75, 79, 14), (80, 84, 8), (85, 89, 4.5), (90, 94, 0.5)),
                'ES': ((16, 19, 30), (20, 24, 50), (25, 30, 20)),
                'FA': ((25, 70, 1),), 'VO': ((25, 64, 1),), 'OM': ((22, 64, 1),)}
-PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 16.0, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
+PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 15.8, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
 ESTUDIA = (0.90, 0.85, 0.70, 0.55, 0.48, 0.42, 0.35, 0.25, 0.15, 0.08)          # de los de 16 a 25 años, quién estudia
 P_HINC = 0.01                                # de los hijos de 16 o más, los incapacitados de por vida
 A_GOMPERTZ, B_GOMPERTZ = 4.0e-5, 0.095
@@ -1214,7 +1217,7 @@ def pesos_hijo(e, sexo):
     if (e, sexo) not in _CACHE_HIJOS:
         edades, tipos, pesos = [], [], []
         for c in range(0, e - 16):
-            f = EDAD_AL_NACER[sexo].get(e - c, 0) * (1.5 if c >= 12 else 1)     # los hijos de 12 o más pesan más: baja la parte de 0 a 14 años
+            f = EDAD_AL_NACER[sexo].get(e - c, 0) * (8.0 if c >= 15 else 2.5 if c >= 12 else 1)     # los hijos de 12 o más pesan más: baja la parte de 0 a 14 años
             if not f:
                 continue
             if e >= 65:
@@ -1478,6 +1481,8 @@ def generar_estado(k):
                 return
             fin = min(fin, HOY - timedelta(days=R.randrange(30, 400)))
             if fin <= t:
+                if blindar[0]:                                  # el titular de una celda de hogar termina con empleo vigente
+                    afiliar(p, tomar(del_registro('10')), diez, t)
                 return
             afiliar(p, tomar(del_registro('10', vigentes=False)), diez, t, baja=fin)
             if hasta and fin >= hasta:
@@ -1646,7 +1651,7 @@ def generar_estado(k):
                         else:
                             borrar(antes)
                 if desde < HOY - timedelta(days=60) and registrar(t, par, tipo, fecha_entre(desde, HOY - timedelta(days=60))):
-                    vive_aparte(par, {'CONY': 5, 'UCIV': 7}.get(tipo, 0), hogar)
+                    vive_aparte(par, {'CONY': 5, 'UCIV': 5}.get(tipo, 0), hogar)
                     if R.random() < 0.03 and edad(np_) <= 64:
                         calidad[par] = 'OR'
                         trabajar(par, max(anios(np_, R.randint(18, 26)), PRIMERA_AFILIACION))
@@ -1969,7 +1974,7 @@ def generar_estado(k):
             hogar['periodos'][0][3] = fecha_entre(date(2003, 1, 1), date(2024, 12, 31))
             hogar['periodos'].insert(0, [u2, R.choice(G.consultorios[(u2, 1)]), R.choice(['matutino', 'vespertino']), None])
         forzado = calidad_forzada() if pend else None
-        calid = forzado[0] if forzado else R.choices(['OR', 'ES', 'PE', 'FA', 'VO', 'OM'], [*(PESOS_CALIDAD if not G.pequena else dict(PESOS_CALIDAD, FA=4, VO=4)).values(), P_OTRAS_MOD])[0]
+        calid = forzado[0] if forzado else R.choices(['OR', 'ES', 'PE', 'FA', 'VO', 'OM'], [*(PESOS_CALIDAD if not G.pequena else dict(PESOS_CALIDAD, FA=4, VO=4)).values(), P_OTRAS_MOD * (CAMPO_X if '13' in otras_aqui else 1)])[0]
         if calid == 'VO' and not G.reg_vigente['38'].get(estado):
             calid = 'OR'                                        # incorporación voluntaria: solo donde hay registros 38
         if calid == 'OM' and not forzado and not otras_aqui:
@@ -2027,7 +2032,7 @@ def generar_estado(k):
             # afiliación terminó y sigue en otro registro vigente de la misma modalidad del estado o, si no hay, en un
             # empleo (modalidad 10).
             r = forzado[1] if forzado else None
-            clave = G.reg_clave[r] if r else R.choice(otras_aqui)
+            clave = G.reg_clave[r] if r else R.choices(otras_aqui, [PESO_OTRA_MOD.get(c, 0.1) for c in otras_aqui])[0]
             alta = fecha_entre(max(anios(nac, 18), date(2000, 1, 1)), date(2023, 12, 31))
             if r is not None and r not in G.reg_vigente[clave].get(estado, ()):
                 baja = fecha_entre(alta + timedelta(days=180), HOY - timedelta(days=400))
@@ -2304,7 +2309,7 @@ def generar_estado(k):
             return any(x is not propio and x[0] <= fin and ini <= x[1] for x in episodios[p])
 
         previo = max((x for x in episodios[p] if x[1] < d), key=lambda x: x[1], default=None)
-        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.25
+        recaida = previo and previo[2] == 'RT' and 15 <= (d - previo[1]).days <= 180 and R.random() < 0.2
         if not recaida and R.random() > P_INCAPACIDAD:
             return
         obligatoria = any(a[3] in G.obligatorias for a in vigentes(p, d))
@@ -2312,7 +2317,7 @@ def generar_estado(k):
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
         elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and con_embarazo(p, d) and R.random() < 0.7:
             tipo, ramo = 'INI', 'MAT'
-        elif obligatoria and R.random() < 0.085:
+        elif obligatoria and R.random() < 0.076:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
         else:
             tipo, ramo = 'INI', 'EG'
@@ -2815,8 +2820,8 @@ def generar_estado(k):
         if c.get('amc'):                                        # la AMC de una UMF no hospitaliza
             color = R.choice(['verde', 'verde', 'azul'])
         destino = R.choices(['alta_domicilio', 'hospitalizacion', 'traslado', 'alta_voluntaria'],
-                            [40, 47, 11, 2] if color in ('rojo', 'naranja') else
-                            [80, 0 if ambulatorio or c.get('amc') else 14, 4, 2])[0]
+                            [38, 49, 11, 2] if color in ('rojo', 'naranja') else
+                            [78, 0 if ambulatorio or c.get('amc') else 16, 4, 2])[0]
         egreso = c['fh'] + timedelta(hours=R.randrange(2, 11) if not c.get('amc') else R.randrange(1, 3))
         if c.get('terminal') == 'urgencia':                     # fallece en urgencias al día siguiente de llegar
             color, destino = 'rojo', 'defuncion'

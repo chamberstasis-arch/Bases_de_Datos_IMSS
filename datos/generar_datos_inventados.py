@@ -2020,8 +2020,8 @@ def generar_estado(k):
 
     def con_embarazo(p, d):
         """¿Tiene la persona, antes del día d, una consulta atendida con diagnóstico de embarazo o control prenatal?"""
-        return any(c['estado'] == 'atendida' and c['fh'].date() < d and (c['plan'] == 'prenatal' or c['cat'] == 'Embarazo'
-                   or re.match(r'(?i)control prenatal|embarazo|supervisi[oó]n de embarazo', c['dx'])) for c in citas_p[p])
+        return any(c['estado'] == 'atendida' and d - timedelta(days=280) <= c['fh'].date() < d and c.get('dx')
+                   and re.match(r'O(09|[1-7]\d|8[0-4])|Z3[2-6]', c['dx']) for c in citas_p[p])
 
     def nueva_cita(p, u, area, cons, medico, fh, tipo, estado_c, clin):
         c = dict(p=p, u=u, area=area, cons=cons, medico=medico, fh=fh, tipo=tipo, estado=estado_c, **clin)
@@ -2135,7 +2135,7 @@ def generar_estado(k):
         obligatoria = any(a[3] in G.obligatorias for a in vigentes(p, d))
         if recaida:
             tipo, ramo = 'REC', 'RT'                            # reagudización de un riesgo de trabajo dado de alta
-        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and R.random() < 0.11 and con_embarazo(p, d):
+        elif personas[p]['sexo'] == 'M' and edad(personas[p]['nac'], d) <= 45 and con_embarazo(p, d) and R.random() < 0.7:
             tipo, ramo = 'INI', 'MAT'
         elif obligatoria and R.random() < 0.085:
             tipo, ramo = 'INI', 'RT'                            # riesgo de trabajo: solo régimen obligatorio
@@ -2172,7 +2172,7 @@ def generar_estado(k):
             dia = episodio[1] + timedelta(days=1)
             dias = 42 if ramo == 'MAT' else R.randrange(7, 31) if ramo == 'RT' else R.choice([3, 5, 7, 14, 14, 21, 30])
             lo, hi = G.edad_dx[c['dx']]
-            if (dia >= HOY or not es_habil(dia) or (p, dia) in dia_consulta or not cubierto(p, dia) or not vigentes(p, dia)
+            if (dia >= HOY or dia <= d or not es_habil(dia) or (p, dia) in dia_consulta or not cubierto(p, dia) or not vigentes(p, dia)
                     or choca(dia, dias, episodio)
                     or not lo <= edad(personas[p]['nac'], dia) <= hi
                     or (personas[p]['muerte'] and dia + timedelta(days=dias) >= personas[p]['muerte'] - timedelta(days=15))):

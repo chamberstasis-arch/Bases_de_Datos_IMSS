@@ -6,7 +6,7 @@ en `Desarrollo/12_guia_relacional_v20.md`. Para construir y ejecutar, ver la [gu
 
 ## 1. Resumen
 
-**36 tablas, 266 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
+**36 tablas, 268 columnas, 47 llaves foráneas**, todas en el esquema `public`. Los módulos solo agrupan el diagrama;
 el de cada tabla queda en su comentario, entre llaves (`[ENTIDAD] {consulta} …`). `datos/verificar_modelo.py` compara
 la base con el diagrama en cada construcción y no admite diferencias.
 
@@ -29,18 +29,23 @@ La solicitud sigue apuntando a la cita que la pide; el estudio apunta a la que l
 urgencias, la misma urgencia). Esa cita no lleva médico ni nota, y `v_solicitud_estudio` agrega el estatus `agendada`.
 Detalle: `Desarrollo/10_guia_relacional_v19.md`, en el historial de git (hasta el commit 6f46c72).
 
+### Cambios de v20: M1 (11 de diciembre)
+
+`receta` e `incapacidad` vuelven a tener un ID numérico como llave (`receta_id`, `incapacidad_id`, SERIAL); el folio de
+la receta y la serie y folio de la incapacidad pasan a UNIQUE NOT NULL. El folio identifica al documento y es lo que se
+muestra; el ID es la llave para ligar tablas: `detalle_receta` apunta a `receta_id`, y los disparadores, las vistas y las
+revisiones comparan por ID. `solicitud_estudio` conserva su folio como llave hasta el módulo de estudios.
+
 ### Cambios de v18
 
-Seis tablas usan su propio código como llave primaria y ya no tienen ID numérico:
+Seis tablas usaron su propio código como llave primaria sin ID numérico; `receta` e `incapacidad` volvieron al ID en v20 (M1, arriba):
 
 | Tabla | Antes (v17) | Ahora | La referencian con |
 |---|---|---|---|
 | `tipo_unidad_medica` | `tipo_unidad_medica_id` | `clave` | `tipo_unidad_medica_clave` |
 | `modalidad` | `modalidad_id` | `clave` | `modalidad_clave` |
 | `empleado` | `empleado_id` | `matricula` | `empleado_matricula`, `empleado_realiza_matricula`, `empleado_libera_matricula` |
-| `receta` | `receta_id` | `folio` | `receta_folio` |
 | `solicitud_estudio` | `solicitud_estudio_id` | `folio` | `solicitud_estudio_folio` |
-| `incapacidad` | `incapacidad_id` | `serie_folio` | ninguna tabla |
 
 Sin `ON UPDATE CASCADE`: un código que ya se usa en otra tabla no se puede corregir.
 

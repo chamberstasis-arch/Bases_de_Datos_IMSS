@@ -415,7 +415,8 @@ tabla('medicamento', 'farmacia', 'Medicamento del cuadro básico', [
     'que solo se aplica en urgencias (soluciones, anestésicos, inyectables intravenosos).'])
 
 tabla('receta', 'farmacia', 'Prescripción emitida en una atención', [
-    ('folio', 'VARCHAR(20)', 'PK NUEVO', 'sustituye a receta_id'),
+    ('receta_id', 'SERIAL', 'PK NUEVO', 'vuelve a ser la llave (M1); antes lo era el folio'),
+    ('folio', 'VARCHAR(20)', 'NN UQ NUEVO', 'el que se imprime en el documento'),
     ('cita_id', 'INTEGER', 'FK:cita NN', ''),
     ('fecha_expedicion', 'TIMESTAMP', 'NN', ''),
     ('fecha_surtido', 'TIMESTAMP', '', ''),
@@ -425,14 +426,14 @@ tabla('receta', 'farmacia', 'Prescripción emitida en una atención', [
 
 tabla('detalle_receta', 'farmacia', 'Un medicamento recetado y cuánto se surtió', [
     ('detalle_receta_id', 'SERIAL', 'PK', ''),
-    ('receta_folio', 'VARCHAR(20)', 'FK:receta NN NUEVO', 'antes receta_id'),
+    ('receta_id', 'INTEGER', 'FK:receta NN NUEVO', 'M1: apunta al ID de la receta, no a su folio'),
     ('medicamento_id', 'INTEGER', 'FK:medicamento NN', ''),
     ('dosis', 'VARCHAR(40)', 'NN', ''),
     ('frecuencia', 'VARCHAR(40)', 'NN', ''),
     ('duracion_dias', 'SMALLINT', 'NN', ''),
     ('cantidad', 'SMALLINT', 'NN', ''),
     ('cantidad_surtida', 'SMALLINT', 'NN', ''),
-], ['UNIQUE (receta_folio, medicamento_id)', 'duracion_dias > 0', 'cantidad > 0',
+], ['UNIQUE (receta_id, medicamento_id)', 'duracion_dias > 0', 'cantidad > 0',
     'cantidad_surtida BETWEEN 0 AND cantidad', 'FK receta ON DELETE CASCADE',
     "btrim(dosis) <> '' AND btrim(frecuencia) <> ''"], [NOTA + 'dosis y frecuencia no vacías.'])
 
@@ -581,7 +582,8 @@ tabla('medico_trata', 'hospitalizacion', 'Médicos que atienden un ingreso y en 
 
 # ---- Incapacidades
 tabla('incapacidad', 'incapacidad', 'Días de reposo autorizados en una atención', [
-    ('serie_folio', 'VARCHAR(20)', 'PK NUEVO', 'sustituye a incapacidad_id'),
+    ('incapacidad_id', 'SERIAL', 'PK NUEVO', 'vuelve a ser la llave (M1); antes lo era la serie y folio'),
+    ('serie_folio', 'VARCHAR(20)', 'NN UQ NUEVO', 'el que se imprime en el certificado'),
     ('cita_id', 'INTEGER', 'FK:cita NN', ''),
     ('ramo_seguro', 'VARCHAR(3)', 'NN NUEVO', 'antes ramo_seguro_id'),
     ('tipo', 'VARCHAR(3)', 'NN NUEVO', 'antes tipo_incapacidad_id'),
@@ -611,6 +613,15 @@ CAMBIAN_V20 = {
                     'salen de la posología de cada presentación (CNIS 2025). Con `uso` se distingue lo que se receta '
                     'para casa de lo que solo se aplica durante la atención en urgencias (soluciones, anestésicos, '
                     'inyectables intravenosos).'),
+    'receta': ({'receta_id', 'folio'},
+               'M1 (11 de diciembre): `receta_id` (SERIAL) vuelve a ser la llave y el `folio` pasa a UNIQUE NOT NULL. El '
+               'folio identifica al documento y es lo que se muestra; el ID es la llave para ligar tablas, y evita que el '
+               'detalle repita un texto de hasta 20 caracteres en cada renglón.'),
+    'detalle_receta': ({'receta_id'}, 'M1: `receta_id` (INTEGER) sustituye a `receta_folio` como llave foránea de `receta`.'),
+    'incapacidad': ({'incapacidad_id', 'serie_folio'},
+                    'M1 (11 de diciembre): `incapacidad_id` (SERIAL) vuelve a ser la llave y `serie_folio` pasa a UNIQUE NOT '
+                    'NULL. Nadie la referencia, pero los disparadores y las vistas comparaban por folio; el folio se '
+                    'muestra, el ID liga.'),
     'detalle_solicitud': (set(), 'Sin cambios respecto a v19: `cita_id` es de v19 (la cita de laboratorio o gabinete en '
                                  'que se realiza el estudio, o la misma urgencia que lo pidió).'),
 }

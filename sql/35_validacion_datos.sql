@@ -105,7 +105,7 @@ SELECT 'violación', x.regla, x.n FROM (
   -- H. pylori con el esquema completo
   UNION ALL
   SELECT 'Antibiótico o AINE recetado en dengue, chikungunya, varicela, sarampión, rubéola, mano-pie-boca o parotiditis', count(*)
-    FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id JOIN detalle_receta d ON d.receta_folio = r.folio
+    FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id JOIN detalle_receta d ON d.receta_id = r.receta_id
     JOIN medicamento m ON m.medicamento_id = d.medicamento_id
    WHERE n.diagnostico ~ '^(A9[0-2]|B01|B05|B06|B08\.4|B26)'
      AND m.nombre ~* '(cilina|^cef|penem|micina|amikacina|floxacino|ciclina|trimetoprima|sulfametoxazol|metronidazol|nitrofuranto|linezolid|diclofenaco|naproxeno|ibuprofeno|ketorolaco|metamizol|acetilsalic|indometacina|meloxicam|piroxicam|celecoxib|ketoprofeno)'
@@ -116,7 +116,7 @@ SELECT 'violación', x.regla, x.n FROM (
   SELECT 'Úlcera o gastritis crónica (K25, K26, K29.5) con amoxicilina o claritromicina sin las dos y un inhibidor de la bomba de protones', count(*)
     FROM (SELECT r.folio, bool_or(m.nombre = 'Amoxicilina') AS amox, bool_or(m.nombre = 'Claritromicina') AS clari,
                  bool_or(m.nombre IN ('Omeprazol', 'Pantoprazol')) AS ibp
-            FROM receta r JOIN detalle_receta d ON d.receta_folio = r.folio JOIN medicamento m USING (medicamento_id)
+            FROM receta r JOIN detalle_receta d ON d.receta_id = r.receta_id JOIN medicamento m USING (medicamento_id)
            WHERE EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(K25|K26|K29\.5)')
            GROUP BY r.folio) x
    WHERE (amox OR clari) AND NOT (amox AND clari AND ibp)
@@ -181,12 +181,12 @@ SELECT 'caso', x.regla, x.n FROM (
          (SELECT count(*) FROM receta WHERE fecha_surtido - fecha_expedicion <= interval '72 hours')
   UNION ALL SELECT 'Dengue con receta de paracetamol',
          (SELECT count(*) FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id
-            JOIN detalle_receta d ON d.receta_folio = r.folio JOIN medicamento m USING (medicamento_id)
+            JOIN detalle_receta d ON d.receta_id = r.receta_id JOIN medicamento m USING (medicamento_id)
            WHERE n.diagnostico ~ '^A9[01]' AND m.nombre = 'Paracetamol')
   UNION ALL SELECT 'Exantemática (varicela, sarampión, rubéola o mano-pie-boca) con receta',
          (SELECT count(*) FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id WHERE n.diagnostico ~ '^(B01|B05|B06|B08\.4)')
   UNION ALL SELECT 'Erradicación de H. pylori con el esquema completo (inhibidor de la bomba, amoxicilina y claritromicina)',
-         (SELECT count(*) FROM (SELECT r.folio FROM receta r JOIN detalle_receta d ON d.receta_folio = r.folio
+         (SELECT count(*) FROM (SELECT r.folio FROM receta r JOIN detalle_receta d ON d.receta_id = r.receta_id
                                   JOIN medicamento m USING (medicamento_id)
                                  WHERE EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id
                                                  AND n.diagnostico ~ '^(K25|K26|K29\.5)')

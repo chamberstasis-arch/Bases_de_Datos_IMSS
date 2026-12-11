@@ -503,6 +503,15 @@ PERFORM pg_temp.debe_fallar('Incapacidades traslapadas de la misma persona',
   $q$INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
     SELECT cita_id, 'PRUEBA-T', ramo_seguro, 'INI', fecha_expedicion, fecha_inicio, dias_autorizados
       FROM incapacidad ORDER BY serie_folio LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Receta con un folio que ya existe (el folio es UNIQUE: la llave es receta_id)',
+  $q$INSERT INTO receta (folio, cita_id, fecha_expedicion)
+    SELECT folio, cita_id, fecha_expedicion FROM receta ORDER BY receta_id LIMIT 1$q$,
+  ARRAY['receta'::regclass]);               -- sin disparadores: prueba la restricción sola
+PERFORM pg_temp.debe_fallar('Incapacidad con una serie y folio que ya existen (UNIQUE: la llave es incapacidad_id)',
+  $q$INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
+    SELECT cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados
+      FROM incapacidad ORDER BY incapacidad_id LIMIT 1$q$,
+  ARRAY['incapacidad'::regclass]);
 PERFORM pg_temp.debe_fallar('Incapacidad por maternidad de un hombre',
   $q$UPDATE incapacidad SET ramo_seguro = 'MAT'
       WHERE serie_folio = (SELECT min(i.serie_folio) FROM v_incapacidad i JOIN derechohabiente d USING (derechohabiente_id)
@@ -706,14 +715,14 @@ PERFORM pg_temp.debe_fallar('Segundo registro de una persona con otros datos per
      ORDER BY 1 LIMIT 1$q$);
 PERFORM pg_temp.debe_cumplir('Farmacia: al entregar piezas, la receta queda surtida',
   $q$UPDATE detalle_receta SET cantidad_surtida = cantidad
-      WHERE detalle_receta_id = (SELECT min(d.detalle_receta_id) FROM detalle_receta d JOIN receta r ON r.folio = d.receta_folio
+      WHERE detalle_receta_id = (SELECT min(d.detalle_receta_id) FROM detalle_receta d JOIN receta r ON r.receta_id = d.receta_id
                                   WHERE r.fecha_surtido IS NULL)$q$,
-  $q$SELECT NOT EXISTS (SELECT 1 FROM receta r JOIN detalle_receta d ON d.receta_folio = r.folio
+  $q$SELECT NOT EXISTS (SELECT 1 FROM receta r JOIN detalle_receta d ON d.receta_id = r.receta_id
                          WHERE r.fecha_surtido IS NULL AND d.cantidad_surtida > 0)$q$);
 
 -- ---- Cardinalidad, coherencia y políticas: entran (el disparador no las ve), pero la revisión las detecta
 PERFORM pg_temp.debe_detectar('Detalla (1:N): receta sin medicamentos',
-  $q$DELETE FROM detalle_receta WHERE receta_folio = (SELECT min(folio) FROM receta)$q$);
+  $q$DELETE FROM detalle_receta WHERE receta_id = (SELECT min(receta_id) FROM receta)$q$);
 PERFORM pg_temp.debe_detectar('Desglosa (1:N): solicitud de estudios sin estudios',
   $q$DELETE FROM detalle_solicitud WHERE solicitud_estudio_folio =
       (SELECT min(s.folio) FROM solicitud_estudio s WHERE NOT EXISTS (
@@ -954,8 +963,8 @@ PERFORM pg_temp.debe_cumplir('Solicitud de estudios: con todos sus estudios en u
 -- ---- Coherencia clínica y de contenido (datos/reglas)
 PERFORM pg_temp.debe_detectar_clinica('Receta que repite un principio activo o junta dos antiinflamatorios',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, d.receta_folio, m2.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias, d.cantidad, 0
-      FROM detalle_receta d JOIN receta r ON r.folio = d.receta_folio JOIN medicamento m USING (medicamento_id)
+    SELECT 2000000000, d.receta_id, m2.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias, d.cantidad, 0
+      FROM detalle_receta d JOIN receta r ON r.receta_id = d.receta_id JOIN medicamento m USING (medicamento_id)
       JOIN medicamento m2 ON m2.nombre = m.nombre AND m2.medicamento_id <> m.medicamento_id
      WHERE r.fecha_surtido IS NULL ORDER BY d.detalle_receta_id LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Talla de un adulto que cambia más de lo admitido entre mediciones',
@@ -980,38 +989,38 @@ PERFORM pg_temp.debe_detectar_clinica('Consulta de especialidad en un área que 
      WHERE cita.cita_id = x.cita_id$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado por debajo de su edad mínima',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Tramadol'),
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Tramadol'),
            '1', 'cada 8 horas', 3, 1, 0
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
      WHERE r.fecha_surtido IS NULL AND r.fecha_expedicion < d.fecha_nacimiento + INTERVAL '10 years' ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento con una frecuencia que no le corresponde',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Metotrexato'),
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Metotrexato'),
            '1', 'cada 8 horas', 3, 1, 0
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
      WHERE r.fecha_surtido IS NULL ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado sin el diagnóstico que lo justifica',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Insulina glargina'),
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Insulina glargina'),
            '1', 'cada 24 horas', 3, 1, 0
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
      WHERE r.fecha_surtido IS NULL AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(E1|O24)') ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado con un diagnóstico que lo contraindica',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Ibuprofeno'),
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Ibuprofeno'),
            '1 tableta', 'cada 8 horas', 3, 1, 0
       FROM receta r
      WHERE r.fecha_surtido IS NULL AND EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(O|I2[0-5])')
        AND NOT EXISTS (SELECT 1 FROM detalle_receta d JOIN medicamento m USING (medicamento_id)
-                        WHERE d.receta_folio = r.folio AND m.nombre = 'Ibuprofeno') ORDER BY r.folio LIMIT 1$q$);
+                        WHERE d.receta_id = r.receta_id AND m.nombre = 'Ibuprofeno') ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento con una dosis o una duración fuera de su posología',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, r.folio, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Paracetamol'),
+    SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Paracetamol'),
            '9 tabletas', 'cada 8 horas', 3, 1, 0
       FROM receta r
      WHERE r.fecha_surtido IS NULL
        AND NOT EXISTS (SELECT 1 FROM detalle_receta d JOIN medicamento m USING (medicamento_id)
-                        WHERE d.receta_folio = r.folio AND m.nombre = 'Paracetamol') ORDER BY r.folio LIMIT 1$q$);
+                        WHERE d.receta_id = r.receta_id AND m.nombre = 'Paracetamol') ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Diagnóstico de un solo sexo en una persona del otro',
   $q$UPDATE nota_medica SET diagnostico = 'N40 Hiperplasia de la próstata'
       WHERE nota_medica_id = (SELECT min(n.nota_medica_id) FROM nota_medica n JOIN cita c USING (cita_id)
@@ -1139,7 +1148,7 @@ PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos ex
   'uq_expediente_derechohabiente');
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: llave foránea revisada al reponerla (detalle de una receta inexistente)',
   'detalle_receta',
-  $q$INSERT INTO detalle_receta VALUES (2000000000, 'NO-EXISTE', 1, 'x', 'x', 1, 1, 0)$q$, 'fk_detalle_receta_receta');
+  $q$INSERT INTO detalle_receta VALUES (2000000000, 2000000000, 1, 'x', 'x', 1, 1, 0)$q$, 'fk_detalle_receta_receta');
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: índice único parcial revisado al reponerlo (dos adscripciones vigentes)',
   'adscripcion',
   $q$INSERT INTO adscripcion SELECT 2000000000, derechohabiente_id, consultorio_id, turno, fecha_inicio

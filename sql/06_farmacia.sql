@@ -19,7 +19,8 @@ COMMENT ON COLUMN medicamento.uso IS 'ambulatorio: se receta para casa; urgencia
 COMMENT ON COLUMN medicamento.riesgo_embarazo IS 'Categoría de riesgo en el embarazo (A, B, C, D o X) según el CNIS 2025';
 
 CREATE TABLE receta (
-    folio            VARCHAR(20) CONSTRAINT pk_receta PRIMARY KEY,
+    receta_id        SERIAL      CONSTRAINT pk_receta PRIMARY KEY,
+    folio            VARCHAR(20) NOT NULL CONSTRAINT uq_receta_folio UNIQUE,
     cita_id          INTEGER     NOT NULL CONSTRAINT fk_receta_cita REFERENCES cita,
     fecha_expedicion TIMESTAMP   NOT NULL CONSTRAINT ck_receta_expedicion CHECK (fecha_expedicion::date <= CURRENT_DATE),
     fecha_surtido    TIMESTAMP,
@@ -30,7 +31,7 @@ CREATE INDEX ix_receta_cita_id ON receta (cita_id);
 
 CREATE TABLE detalle_receta (
     detalle_receta_id SERIAL CONSTRAINT pk_detalle_receta PRIMARY KEY,
-    receta_folio      VARCHAR(20) NOT NULL CONSTRAINT fk_detalle_receta_receta REFERENCES receta ON DELETE CASCADE,
+    receta_id         INTEGER     NOT NULL CONSTRAINT fk_detalle_receta_receta REFERENCES receta ON DELETE CASCADE,
     medicamento_id    INTEGER     NOT NULL CONSTRAINT fk_detalle_receta_medicamento REFERENCES medicamento,
     dosis             VARCHAR(40) NOT NULL,
     frecuencia        VARCHAR(40) NOT NULL,
@@ -39,8 +40,8 @@ CREATE TABLE detalle_receta (
     cantidad_surtida  SMALLINT    NOT NULL,
     CONSTRAINT ck_detalle_receta_surtida CHECK (cantidad_surtida BETWEEN 0 AND cantidad),
     CONSTRAINT ck_detalle_receta_indicacion CHECK (btrim(dosis) <> '' AND btrim(frecuencia) <> ''),
-    CONSTRAINT uq_detalle_receta_receta_medicamento UNIQUE (receta_folio, medicamento_id)
+    CONSTRAINT uq_detalle_receta_receta_medicamento UNIQUE (receta_id, medicamento_id)
 );
 COMMENT ON TABLE detalle_receta IS '[ASOCIATIVA] {farmacia} Un medicamento recetado y cuánto se surtió';
-CREATE INDEX ix_detalle_receta_receta_folio ON detalle_receta (receta_folio);
+CREATE INDEX ix_detalle_receta_receta_id ON detalle_receta (receta_id);
 CREATE INDEX ix_detalle_receta_medicamento_id ON detalle_receta (medicamento_id);

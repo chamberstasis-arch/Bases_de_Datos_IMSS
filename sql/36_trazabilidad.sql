@@ -102,7 +102,7 @@ SELECT 'violación', x.regla, x.n FROM (
          (SELECT count(*) FROM v_ingreso WHERE dias_estancia > 365)
        + (SELECT count(*) FROM incapacidad WHERE fecha_fin <> fecha_inicio + dias_autorizados - 1)
        + (SELECT count(*) FROM receta r WHERE r.fecha_surtido < r.fecha_expedicion
-             OR EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_folio = r.folio AND d.cantidad_surtida > d.cantidad))
+             OR EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_id = r.receta_id AND d.cantidad_surtida > d.cantidad))
 ) x;
 
 -- =================================================================================== casos (al menos uno)

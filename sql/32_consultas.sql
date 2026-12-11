@@ -67,7 +67,7 @@ SELECT c.fecha_hora, c.tipo, c.estatus, u.nombre AS unidad, am.nombre AS area,
   LEFT JOIN LATERAL (SELECT x.diagnostico FROM nota_medica x WHERE x.cita_id = c.cita_id
                       ORDER BY x.fecha_hora LIMIT 1) n ON true
   LEFT JOIN receta rc ON rc.cita_id = c.cita_id
-  LEFT JOIN detalle_receta dr ON dr.receta_folio = rc.folio
+  LEFT JOIN detalle_receta dr ON dr.receta_id = rc.receta_id
   LEFT JOIN medicamento med ON med.medicamento_id = dr.medicamento_id
  WHERE c.derechohabiente_id = (SELECT derechohabiente_id FROM cita                  -- ← cámbialo: el que tiene más citas
                                 WHERE derechohabiente_id <= 2000                    --   de los primeros 2,000
@@ -122,7 +122,7 @@ SELECT med.nombre, med.presentacion, count(*) AS recetas, sum(dr.cantidad) AS pi
        sum(dr.cantidad_surtida) AS piezas_surtidas
   FROM detalle_receta dr
   JOIN medicamento med USING (medicamento_id)
-  JOIN receta rc ON rc.folio = dr.receta_folio
+  JOIN receta rc ON rc.receta_id = dr.receta_id
   JOIN cita c USING (cita_id)
   JOIN area_unidad au USING (area_unidad_id)
   JOIN unidad_medica u USING (unidad_medica_id)
@@ -168,9 +168,9 @@ SELECT t.color, coalesce(u.destino_urgencias, '(sigue en urgencias)') AS destino
 
 -- 12. Incapacidades por ramo y patrón (los empleos vigentes al iniciar): certificados y días autorizados.
 SELECT i.ramo_seguro AS ramo, p.razon_social AS patron,
-       count(DISTINCT i.serie_folio) AS certificados, sum(i.dias_autorizados) AS dias
+       count(DISTINCT i.incapacidad_id) AS certificados, sum(i.dias_autorizados) AS dias
   FROM incapacidad i
-  JOIN v_incapacidad_empleo e USING (serie_folio)
+  JOIN v_incapacidad_empleo e USING (incapacidad_id)
   JOIN registro_patronal rp ON rp.registro_patronal_id = e.registro_patronal_id
   JOIN patron p ON p.patron_id = rp.patron_id
  GROUP BY i.ramo_seguro, p.razon_social

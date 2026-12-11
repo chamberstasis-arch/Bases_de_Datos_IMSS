@@ -28,9 +28,9 @@ SET LOCAL imss.carga = 'on';
 \echo '  triage'
 \copy triage (triage_id, cita_id, fecha_hora_inicio, fecha_hora_fin, color, apertura_ocular, respuesta_verbal, respuesta_motora) FROM 'datos/csv_basica/triage.csv' WITH (FORMAT csv, HEADER true)
 \echo '  receta'
-\copy receta (cita_id, folio, fecha_expedicion, fecha_surtido) FROM 'datos/csv_basica/receta.csv' WITH (FORMAT csv, HEADER true)
+\copy receta (receta_id, cita_id, folio, fecha_expedicion, fecha_surtido) FROM 'datos/csv_basica/receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_receta'
-\copy detalle_receta (detalle_receta_id, receta_folio, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida) FROM 'datos/csv_basica/detalle_receta.csv' WITH (FORMAT csv, HEADER true)
+\copy detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida) FROM 'datos/csv_basica/detalle_receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  solicitud_estudio'
 \copy solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_basica/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_solicitud'
@@ -54,7 +54,7 @@ SET LOCAL imss.carga = 'on';
 \echo '  signos_vitales'
 \copy signos_vitales (signos_vitales_id, cita_id, fecha_hora, peso, talla, presion_sistolica, presion_diastolica, temperatura, frecuencia_cardiaca, frecuencia_respiratoria, glucosa, saturacion_oxigeno) FROM 'datos/csv_basica/signos_vitales.csv' WITH (FORMAT csv, HEADER true)
 \echo '  incapacidad'
-\copy incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados) FROM 'datos/csv_basica/incapacidad.csv' WITH (FORMAT csv, HEADER true)
+\copy incapacidad (incapacidad_id, cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados) FROM 'datos/csv_basica/incapacidad.csv' WITH (FORMAT csv, HEADER true)
 
 -- Los IDs se insertaron explícitos: avanzar las secuencias.
 DO $$
@@ -66,6 +66,7 @@ BEGIN
     PERFORM setval(pg_get_serial_sequence('afiliacion', 'afiliacion_id'), (SELECT max(afiliacion_id) FROM afiliacion));
     PERFORM setval(pg_get_serial_sequence('cita', 'cita_id'), (SELECT max(cita_id) FROM cita));
     PERFORM setval(pg_get_serial_sequence('triage', 'triage_id'), (SELECT max(triage_id) FROM triage));
+    PERFORM setval(pg_get_serial_sequence('receta', 'receta_id'), (SELECT max(receta_id) FROM receta));
     PERFORM setval(pg_get_serial_sequence('detalle_receta', 'detalle_receta_id'), (SELECT max(detalle_receta_id) FROM detalle_receta));
     PERFORM setval(pg_get_serial_sequence('detalle_solicitud', 'detalle_solicitud_id'), (SELECT max(detalle_solicitud_id) FROM detalle_solicitud));
     PERFORM setval(pg_get_serial_sequence('resultado', 'resultado_id'), (SELECT max(resultado_id) FROM resultado));
@@ -77,6 +78,7 @@ BEGIN
     PERFORM setval(pg_get_serial_sequence('expediente', 'expediente_id'), (SELECT max(expediente_id) FROM expediente));
     PERFORM setval(pg_get_serial_sequence('nota_medica', 'nota_medica_id'), (SELECT max(nota_medica_id) FROM nota_medica));
     PERFORM setval(pg_get_serial_sequence('signos_vitales', 'signos_vitales_id'), (SELECT max(signos_vitales_id) FROM signos_vitales));
+    PERFORM setval(pg_get_serial_sequence('incapacidad', 'incapacidad_id'), (SELECT max(incapacidad_id) FROM incapacidad));
 END $$;
 
 ANALYZE consultorio, empleado, derechohabiente, beneficiario, adscripcion, afiliacion, cita, triage, receta, detalle_receta, solicitud_estudio, detalle_solicitud, resultado, cama, ingreso, asigna, medico_trata, egreso, expediente, nota_medica, signos_vitales, incapacidad;

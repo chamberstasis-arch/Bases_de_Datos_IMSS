@@ -10,8 +10,9 @@ el [esquema relacional](esquema-relacional.md).
 
 - **No escribas los `*_id`.** Esas llaves son `SERIAL`: la base pone el número. Para usar después la fila recién
   creada, búscala por un dato propio, como la CURP. Así lo hacen todos los ejemplos.
-- **Seis llaves son un código que sí escribes tú:** `empleado.matricula`, `modalidad.clave`,
-  `tipo_unidad_medica.clave`, `receta.folio`, `solicitud_estudio.folio` e `incapacidad.serie_folio`.
+- **Cuatro llaves son un código que sí escribes tú:** `empleado.matricula`, `modalidad.clave`,
+  `tipo_unidad_medica.clave` y `solicitud_estudio.folio`. `receta` e `incapacidad` tienen su ID (`receta_id`,
+  `incapacidad_id`) y además un folio (`receta.folio`, `incapacidad.serie_folio`) que escribes tú y no se repite.
 - **La base completa sola lo que el negocio exige siempre.** No lo insertes tú:
 
   | Al hacer… | La base crea o cambia… |
@@ -296,14 +297,14 @@ INSERT INTO receta (cita_id, folio, fecha_expedicion)
 SELECT max(c.cita_id), 'R-000123', LOCALTIMESTAMP(0)                               -- folio único
   FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE d.curp = 'PELJ900101HDFRPN07';
 
-INSERT INTO detalle_receta (receta_folio, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
-VALUES ('R-000123', 1, '500 mg', 'cada 8 horas', 3, 1, 0);                       -- ← medicamento de §1
+INSERT INTO detalle_receta (receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida)
+VALUES ((SELECT receta_id FROM receta WHERE folio = 'R-000123'), 1, '500 mg', 'cada 8 horas', 3, 1, 0);                       -- ← medicamento de §1
 
 COMMIT;
 
 -- En farmacia: al surtir piezas, la receta queda surtida (automático)
 UPDATE detalle_receta SET cantidad_surtida = cantidad
- WHERE receta_folio = 'R-000123';
+ WHERE receta_id = (SELECT receta_id FROM receta WHERE folio = 'R-000123');
 ```
 
 `cantidad_surtida` va de 0 a `cantidad`, y un medicamento no se repite en la misma receta.

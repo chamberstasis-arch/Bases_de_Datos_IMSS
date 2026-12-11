@@ -116,7 +116,7 @@ SELECT i.*, c.derechohabiente_id, c.empleado_matricula AS empleado_autoriza_matr
 
 -- Una pensión (modalidad PE) no es un empleo, ni la continuación voluntaria (40)
 CREATE VIEW v_incapacidad_empleo AS
-SELECT i.serie_folio, a.afiliacion_id, a.registro_patronal_id, a.modalidad_clave
+SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_clave
   FROM incapacidad i
   JOIN cita c USING (cita_id)
   JOIN afiliacion a ON a.derechohabiente_id = c.derechohabiente_id

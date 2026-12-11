@@ -76,7 +76,7 @@ Todo esto espera al profesor o al equipo; el modelo no se tocó para no adelanta
 | v17 | 36 | 266 | 47 | 12 |
 | v18 | 36 | 262 | 47 | 12 |
 | v19 | 36 | 263 | 48 | 13 |
-| **v20** | **36** | **266** | **47** | **12** |
+| **v20** | **36** | **268** | **47** | **12** |
 <!-- /CONTEO -->
 
 ## Tablas
@@ -521,14 +521,15 @@ Cambios: Gana `dosis_maxima_dia`, `uso` y `riesgo_embarazo` (punto 4, clínica):
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `folio` | VARCHAR(20) | PK | no | sustituye a receta_id |
+| **`receta_id`** | SERIAL | PK | no | vuelve a ser la llave (M1); antes lo era el folio |
+| **`folio`** | VARCHAR(20) | UQ | no | el que se imprime en el documento |
 | `cita_id` | INTEGER | FK → `cita` | no |  |
 | `fecha_expedicion` | TIMESTAMP |  | no |  |
 | `fecha_surtido` | TIMESTAMP |  | sí |  |
 
 Restricciones: `fecha_expedicion::date <= CURRENT_DATE` · `fecha_surtido IS NULL OR fecha_surtido >= fecha_expedicion`
 
-Cambios: Sin cambios respecto a v19.
+Cambios: M1 (11 de diciembre): `receta_id` (SERIAL) vuelve a ser la llave y el `folio` pasa a UNIQUE NOT NULL. El folio identifica al documento y es lo que se muestra; el ID es la llave para ligar tablas, y evita que el detalle repita un texto de hasta 20 caracteres en cada renglón.
 
 #### `detalle_receta`
 
@@ -537,7 +538,7 @@ Cambios: Sin cambios respecto a v19.
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
 | `detalle_receta_id` | SERIAL | PK | no |  |
-| `receta_folio` | VARCHAR(20) | FK → `receta` | no | antes receta_id |
+| **`receta_id`** | INTEGER | FK → `receta` | no | M1: apunta al ID de la receta, no a su folio |
 | `medicamento_id` | INTEGER | FK → `medicamento` | no |  |
 | `dosis` | VARCHAR(40) |  | no |  |
 | `frecuencia` | VARCHAR(40) |  | no |  |
@@ -545,9 +546,9 @@ Cambios: Sin cambios respecto a v19.
 | `cantidad` | SMALLINT |  | no |  |
 | `cantidad_surtida` | SMALLINT |  | no |  |
 
-Restricciones: `UNIQUE (receta_folio, medicamento_id)` · `duracion_dias > 0` · `cantidad > 0` · `cantidad_surtida BETWEEN 0 AND cantidad` · `btrim(dosis) <> '' AND btrim(frecuencia) <> ''`
+Restricciones: `UNIQUE (receta_id, medicamento_id)` · `duracion_dias > 0` · `cantidad > 0` · `cantidad_surtida BETWEEN 0 AND cantidad` · `btrim(dosis) <> '' AND btrim(frecuencia) <> ''`
 
-Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de diciembre): dosis y frecuencia no vacías.
+Cambios: M1: `receta_id` (INTEGER) sustituye a `receta_folio` como llave foránea de `receta`. Restricciones nuevas (PR del equipo, 10 de diciembre): dosis y frecuencia no vacías.
 
 ### Laboratorio y gabinete
 
@@ -751,7 +752,8 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 
 | Columna | Tipo | Llave | Nulo | Nota |
 |---|---|---|---|---|
-| `serie_folio` | VARCHAR(20) | PK | no | sustituye a incapacidad_id |
+| **`incapacidad_id`** | SERIAL | PK | no | vuelve a ser la llave (M1); antes lo era la serie y folio |
+| **`serie_folio`** | VARCHAR(20) | UQ | no | el que se imprime en el certificado |
 | `cita_id` | INTEGER | FK → `cita` | no |  |
 | `ramo_seguro` | VARCHAR(3) |  | no | antes ramo_seguro_id |
 | `tipo` | VARCHAR(3) |  | no | antes tipo_incapacidad_id |
@@ -762,7 +764,7 @@ Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de 
 
 Restricciones: `ramo_seguro IN ('EG', 'RT', 'MAT')` · `tipo IN ('INI', 'SUB', 'REC')` · `fecha_expedicion <= CURRENT_DATE` · `dias_autorizados > 0` · `fecha_fin GENERATED ALWAYS AS (fecha_inicio + dias_autorizados - 1) STORED` · `ramo_seguro <> 'MAT' OR tipo <> 'REC'  (la maternidad no tiene recaída)`
 
-Cambios: Sin cambios respecto a v19. Restricciones nuevas (PR del equipo, 10 de diciembre): la maternidad no tiene recaída, y solo la recibe una mujer (disparador).
+Cambios: M1 (11 de diciembre): `incapacidad_id` (SERIAL) vuelve a ser la llave y `serie_folio` pasa a UNIQUE NOT NULL. Nadie la referencia, pero los disparadores y las vistas comparaban por folio; el folio se muestra, el ID liga. Restricciones nuevas (PR del equipo, 10 de diciembre): la maternidad no tiene recaída, y solo la recibe una mujer (disparador).
 <!-- /TABLAS -->
 
 ## Orden de creación

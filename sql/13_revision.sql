@@ -116,7 +116,7 @@ SELECT 'Realiza (1:N): cita de laboratorio o gabinete sin estudios agendados', c
 UNION ALL
 SELECT 'Detalla (1:N): receta sin medicamentos', count(*)
   FROM receta r
- WHERE NOT EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_folio = r.folio)
+ WHERE NOT EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_id = r.receta_id)
 UNION ALL
 SELECT 'Desglosa (1:N): solicitud de estudios sin estudios', count(*)
   FROM solicitud_estudio s
@@ -428,7 +428,7 @@ SELECT 'Triage o nota de urgencias fuera del periodo de la urgencia', count(*)
 UNION ALL
 SELECT 'Receta surtida sin piezas entregadas, o no surtida con piezas', count(*)
   FROM receta r
- WHERE (r.fecha_surtido IS NOT NULL) <> EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_folio = r.folio AND d.cantidad_surtida > 0)
+ WHERE (r.fecha_surtido IS NOT NULL) <> EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_id = r.receta_id AND d.cantidad_surtida > 0)
 UNION ALL
 SELECT 'Estudio realizado o liberado por quien no puede', count(*)
   FROM detalle_solicitud d
@@ -557,7 +557,7 @@ SELECT 'Cama o médico tratante de otra unidad que la del ingreso', count(*)
 UNION ALL
 SELECT 'Incapacidad sin un empleo vigente al iniciar', count(*)
   FROM incapacidad i
- WHERE NOT EXISTS (SELECT 1 FROM v_incapacidad_empleo e WHERE e.serie_folio = i.serie_folio)
+ WHERE NOT EXISTS (SELECT 1 FROM v_incapacidad_empleo e WHERE e.incapacidad_id = i.incapacidad_id)
 UNION ALL
 SELECT 'Incapacidad por maternidad de quien no es mujer', count(*)
   FROM v_incapacidad i JOIN derechohabiente d USING (derechohabiente_id)
@@ -583,7 +583,7 @@ SELECT 'Cita sin ingreso hospitalario con más de una incapacidad', count(*)
 UNION ALL
 SELECT 'Incapacidades traslapadas de la misma persona', count(*)
   FROM v_incapacidad a JOIN derechohabiente da ON da.derechohabiente_id = a.derechohabiente_id
-  JOIN v_incapacidad b ON b.serie_folio > a.serie_folio
+  JOIN v_incapacidad b ON b.incapacidad_id > a.incapacidad_id
   JOIN derechohabiente db ON db.derechohabiente_id = b.derechohabiente_id AND db.curp = da.curp   -- misma persona
  WHERE a.fecha_inicio <= b.fecha_fin AND b.fecha_inicio <= a.fecha_fin
 UNION ALL
@@ -605,10 +605,10 @@ umbral AS (SELECT nombre, valor FROM regla_parametros),
 -- diagnóstico de cada cita atendida o en atención (una fila por nota)
 dx_cita AS (SELECT cita_id, diagnostico FROM nota_medica),
 -- cada renglón recetado con la edad del paciente
-recetado AS (SELECT d.detalle_receta_id, d.receta_folio, d.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias,
+recetado AS (SELECT d.detalle_receta_id, d.receta_id, d.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias,
                     r.cita_id, c.derechohabiente_id,
                     date_part('year', age(r.fecha_expedicion, h.fecha_nacimiento)) AS edad
-               FROM detalle_receta d JOIN receta r ON r.folio = d.receta_folio
+               FROM detalle_receta d JOIN receta r ON r.receta_id = d.receta_id
                JOIN cita c USING (cita_id) JOIN derechohabiente h USING (derechohabiente_id)),
 -- las reglas de medicamentos.csv que le tocan a cada medicamento del catálogo
 farmaco AS (SELECT m.medicamento_id, x.edad_min, x.frecuencias, x.requiere_dx, x.excluye_dx, x.familia, x.dosis,
@@ -652,7 +652,7 @@ hijo AS (SELECT r.titular_id, h.derechohabiente_id, h.fecha_nacimiento
 -- ---- Recetas
 SELECT 'Receta que repite un principio activo o junta dos antiinflamatorios', count(*)
   FROM detalle_receta a JOIN detalle_receta b
-    ON b.receta_folio = a.receta_folio AND b.detalle_receta_id > a.detalle_receta_id
+    ON b.receta_id = a.receta_id AND b.detalle_receta_id > a.detalle_receta_id
   JOIN activos x ON x.medicamento_id = a.medicamento_id JOIN activos y ON y.medicamento_id = b.medicamento_id
  WHERE x.a && y.a
 UNION ALL

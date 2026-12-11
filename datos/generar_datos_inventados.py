@@ -191,15 +191,13 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('incapacidad', 'incapacidad_id cita_id serie_folio ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados',
      True),
 ]
-# Llaves que en la base son un código y no un número (v18). El generador trabaja por dentro con consecutivos (PLAN) y
+# Llaves que en la base son un código y no un número (v18; receta e incapacidad ya tienen ID propio, M1). El generador trabaja por dentro con consecutivos (PLAN) y
 # publicar() los cambia al escribir cada CSV: el ID propio de estas tablas desaparece y quien las referencia lleva el código.
-SIN_ID = {'empleado': 'empleado_id', 'receta': 'receta_id', 'solicitud_estudio': 'solicitud_estudio_id',
-          'incapacidad': 'incapacidad_id'}
+SIN_ID = {'empleado': 'empleado_id', 'solicitud_estudio': 'solicitud_estudio_id'}
 CODIGOS = {   # columna interna -> (columna en la base, consecutivo -> código)
     'empleado_id': ('empleado_matricula', lambda n: f'F{n:07d}'),
     'empleado_realiza_id': ('empleado_realiza_matricula', lambda n: f'F{n:07d}'),
     'empleado_libera_id': ('empleado_libera_matricula', lambda n: f'F{n:07d}'),
-    'receta_id': ('receta_folio', lambda n: f'FIC-R{n:08d}'),
     'solicitud_estudio_id': ('solicitud_estudio_folio', lambda n: f'FIC-S{n:08d}'),
     'modalidad_id': ('modalidad_clave', lambda n: next(c for c, i in G.modalidad.items() if i == n)),
 }

@@ -725,7 +725,7 @@ CREATE FUNCTION fn_detalle_receta_automatico() RETURNS trigger LANGUAGE plpgsql 
 BEGIN
     IF NOT fn_en_carga() AND NEW.cantidad_surtida > 0 THEN
         UPDATE receta SET fecha_surtido = GREATEST(LOCALTIMESTAMP(0), fecha_expedicion)
-         WHERE folio = NEW.receta_folio AND fecha_surtido IS NULL;
+         WHERE receta_id = NEW.receta_id AND fecha_surtido IS NULL;
     END IF;
     RETURN NULL;
 END $$;
@@ -950,9 +950,9 @@ CREATE TRIGGER tg_automatico AFTER INSERT ON egreso FOR EACH ROW EXECUTE FUNCTIO
 -- ======================================== Incapacidades
 CREATE FUNCTION fn_incapacidad_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE paciente integer; muerte date; fin date := NEW.fecha_inicio + NEW.dias_autorizados - 1;
-        propia varchar;     -- folio con el que ya está guardada la fila que se actualiza (nulo al insertar)
+        propia integer;     -- ID con el que ya está guardada la fila que se actualiza (nulo al insertar)
 BEGIN
-    IF TG_OP = 'UPDATE' THEN propia := OLD.serie_folio; END IF;
+    IF TG_OP = 'UPDATE' THEN propia := OLD.incapacidad_id; END IF;
     SELECT c.derechohabiente_id, d.fecha_defuncion INTO paciente, muerte
       FROM cita c JOIN derechohabiente d USING (derechohabiente_id) WHERE c.cita_id = NEW.cita_id;
     IF NOT EXISTS (SELECT 1 FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
@@ -969,21 +969,21 @@ BEGIN
     END IF;
     IF EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id) JOIN derechohabiente o USING (derechohabiente_id)
                 WHERE o.curp = (SELECT curp FROM derechohabiente WHERE derechohabiente_id = paciente)
-                  AND i.serie_folio IS DISTINCT FROM propia
+                  AND i.incapacidad_id IS DISTINCT FROM propia
                   AND i.fecha_inicio <= fin AND NEW.fecha_inicio <= i.fecha_fin) THEN
         PERFORM fn_rechazar('La incapacidad se traslapa con otra de la misma persona');
     END IF;
     IF NEW.tipo = 'SUB' AND NOT EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
                                          WHERE c.derechohabiente_id = paciente AND i.ramo_seguro = NEW.ramo_seguro
-                                           AND i.fecha_fin = NEW.fecha_inicio - 1 AND i.serie_folio IS DISTINCT FROM propia) THEN
+                                           AND i.fecha_fin = NEW.fecha_inicio - 1 AND i.incapacidad_id IS DISTINCT FROM propia) THEN
         PERFORM fn_rechazar('Una subsecuente empieza al día siguiente de que termina otra incapacidad de su ramo');
     END IF;
     IF NEW.tipo = 'REC' AND NOT EXISTS (SELECT 1 FROM incapacidad i JOIN cita c USING (cita_id)
                                          WHERE c.derechohabiente_id = paciente AND i.ramo_seguro = NEW.ramo_seguro
-                                           AND i.fecha_fin < NEW.fecha_inicio AND i.serie_folio IS DISTINCT FROM propia) THEN
+                                           AND i.fecha_fin < NEW.fecha_inicio AND i.incapacidad_id IS DISTINCT FROM propia) THEN
         PERFORM fn_rechazar('Una recaída necesita una incapacidad anterior de su ramo');
     END IF;
-    IF EXISTS (SELECT 1 FROM incapacidad i WHERE i.cita_id = NEW.cita_id AND i.serie_folio IS DISTINCT FROM propia)
+    IF EXISTS (SELECT 1 FROM incapacidad i WHERE i.cita_id = NEW.cita_id AND i.incapacidad_id IS DISTINCT FROM propia)
        AND NOT EXISTS (SELECT 1 FROM ingreso h WHERE h.cita_id = NEW.cita_id) THEN
         PERFORM fn_rechazar('Una cita sin hospitalización expide una sola incapacidad');
     END IF;

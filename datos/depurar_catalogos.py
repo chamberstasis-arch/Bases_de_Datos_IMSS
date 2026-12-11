@@ -137,6 +137,7 @@ SALIDAS = {
     'afiliacion/modalidad': FUENTES['modalidad'][1],
     'laboratorio/estudio': 'estudio_id,clave,nombre,nivel_atencion_minimo,preparacion',
     'laboratorio/estudio_area': 'estudio_id,area_medica_id',
+    'clinica/medicamento_zip': 'medicamento_id,clave,grupo,nivel_atencion,riesgo_cbm',
     'laboratorio/estudio_laboratorio': 'estudio_id,grupo,muestra',
     'laboratorio/estudio_gabinete': 'estudio_id,modalidad,medio_contraste',
     'laboratorio/equivalencia_estudio': 'estudio_proyecto_id,nombre_proyecto,estudio_ids,tipo_equivalencia',
@@ -268,7 +269,7 @@ EXTRA_PARAMETROS = [
 # Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
 APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
          'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco',
-         'laboratorio/equivalencia_estudio', 'laboratorio/estudio_area'}
+         'laboratorio/equivalencia_estudio', 'laboratorio/estudio_area', 'clinica/medicamento_zip'}
 REFERENCIAS_SALIDA = {'afiliacion/afiliacion'}
 
 # Nombres de estado que no son los del INEGI y a cuál equivalen
@@ -889,6 +890,7 @@ class Depuracion:
                if m['via_administracion'] in ('intravenosa', 'intramuscular', 'subcutanea')}
         usados = {(m['nombre'].lower(), m['presentacion'].lower()) for m in self.medicamento}
         siguiente = max(int(m['medicamento_id']) for m in self.medicamento)
+        self.medicamento_zip = []
         grupos = {}
         for r in sorted(universo, key=lambda r: r['clave']):
             if r['clave_sin_envase'] not in cubiertas:
@@ -939,7 +941,17 @@ class Depuracion:
             siguiente += 1
             usados.add((nombre.lower(), presentacion.lower()))
             nuevos.append(dict(medicamento_id=str(siguiente), nombre=nombre, presentacion=presentacion, via_administracion=via))
+            self.medicamento_zip.append(dict(medicamento_id=str(siguiente), clave=k, grupo=r['grupo'], nivel_atencion=r['nivel_atencion'],
+                                             riesgo_cbm=r['riesgo_embarazo']))
         self.medicamento.extend(nuevos)
+        ya = {x['medicamento_id'] for x in self.medicamento_zip}
+        for r in sorted(zip_, key=lambda r: r['clave']):                 # los 187 de siempre: su fila del zip (a veces varias claves por ID)
+            for i in r['medicamento_id_proyecto'].split(';') if r['medicamento_id_proyecto'] else []:
+                if i not in ya:
+                    ya.add(i)
+                    self.medicamento_zip.append(dict(medicamento_id=i, clave=r['clave_sin_envase'], grupo=r['grupo'],
+                                                     nivel_atencion=r['nivel_atencion'], riesgo_cbm=r['riesgo_embarazo']))
+        self.medicamento_zip.sort(key=lambda r: int(r['medicamento_id']))
         self.cambio('medicamento', '*', '(filas)', '187', str(187 + len(nuevos)),
                     f'catalogo_ampliado_M5: {len(nuevos)} medicamentos nuevos de Estudios.zip (una fila por clave sin envase, CNIS 2025, sin '
                     f'vacunas, inmunoglobulinas ni BCG); {len(fuera)} claves fuera por no poder nombrarlas: {";".join(fuera[:10])}')
@@ -975,6 +987,12 @@ class Depuracion:
                 continue
             self.modalidad.append(m)
         self.diagnostico = sorted(self.d['diagnostico'], key=lambda r: int(r['diagnostico_id']))
+        # diagnósticos que el catálogo del zip no trae y que las reglas de medicamentos piden (complementos/diagnosticos_nuevos.csv)
+        ya = {r['clave_cie10'] for r in self.diagnostico}
+        for r in leer_csv(COMPLEMENTOS / 'diagnosticos_nuevos.csv', 'clave_cie10,descripcion,categoria,fuente'):
+            if r['clave_cie10'] not in ya:
+                self.diagnostico.append({'diagnostico_id': str(len(self.diagnostico) + 1), 'clave_cie10': r['clave_cie10'],
+                                         'descripcion': r['descripcion'], 'categoria': r['categoria']})
         self.sintoma = sorted(self.d['sintoma'], key=lambda r: int(r['sintoma_id']))
         self.direcciones()
 
@@ -1402,7 +1420,8 @@ class Depuracion:
             'laboratorio/estudio_area': self.estudio_area,
             'laboratorio/parametro': self.parametro,
             'laboratorio/detalle_estudio': self.detalle_estudio,
-            'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento, 'clinica/farmacia': self.farmacia,
+            'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento,
+            'clinica/medicamento_zip': self.medicamento_zip, 'clinica/farmacia': self.farmacia,
             'clinica/diagnostico': self.diagnostico, 'clinica/sintoma': self.sintoma,
             'clinica/triage_color': self.colores, 'clinica/triage_signo': self.triage_signo,
             'clinica/triage_gravedad': self.triage_gravedad, 'clinica/signos_normales_menores': self.signos_normales,
@@ -2025,7 +2044,7 @@ FUENTE_DE = {
     'afiliacion/fraccion': 'racerf', 'afiliacion/afiliacion': 'afiliacion', 'afiliacion/ocupacion_sinco': 'puestos',
     'afiliacion/puesto': 'puestos', 'afiliacion/modalidad': 'modalidad', 'laboratorio/estudio': 'estudio',
     'laboratorio/parametro': 'parametro', 'laboratorio/detalle_estudio': 'detalle_estudio', 'clinica/especialidad': 'especialidad',
-    'laboratorio/estudio_area': 'estudio', 'clinica/medicamento': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
+    'laboratorio/estudio_area': 'estudio', 'clinica/medicamento': 'medicamento_clave', 'clinica/medicamento_zip': 'medicamento_clave', 'clinica/diagnostico': 'diagnostico', 'clinica/sintoma': 'sintoma',
     'clinica/triage_signo': 'triage_colores', 'clinica/triage_gravedad': 'triage_gravedad',
     'clinica/signos_normales_menores': 'signos_vitales', 'clinica/crecimiento': 'crecimiento', 'clinica/imc_menores': 'imc_menores',
     'clinica/obesidad': 'obesidad', 'reglas/modalidad': 'modalidad_regla', 'reglas/registro_grupo': 'registro_grupo',
@@ -2034,6 +2053,7 @@ FUENTE_DE = {
 }
 DESCRIPCION = {
     'laboratorio/estudio_area': 'área médica que realiza cada estudio (apoya al generador)',
+    'clinica/medicamento_zip': 'clave del catálogo, grupo terapéutico y nivel de atención (Estudios.zip) de cada medicamento (apoya a las reglas)',
     'laboratorio/equivalencia_estudio': 'cada estudio del proyecto (1–74) y los estudio_id oficiales en que se reparte (apoya al generador)',
     'laboratorio/estudio_laboratorio': 'subtipo laboratorio: grupo y muestra', 'laboratorio/estudio_gabinete': 'subtipo gabinete: modalidad, contraste y preparación',
     'organizacion/area_medica': 'servicios médicos (medicina familiar, urgencias, laboratorio…) con su categoría',

@@ -161,6 +161,8 @@ def main():
     if a.completo:
         revisar_31(a.base)
         correr('Correr las consultas de ejemplo (sql/32)', psql('-d', a.base, '-f', 'sql/32_consultas.sql'))
+        correr('Quitar las vistas (sql/39) y repetir las consultas sin ellas', psql('-d', a.base, '-f', 'sql/39_quitar_vistas.sql'))
+        correr('Consultas de ejemplo sin vistas (sql/32)', psql('-d', a.base, '-f', 'sql/32_consultas.sql'))
     print('\n→ Filas por tabla')
     print(consulta(a.base, "SELECT string_agg(format('%s %s', t, n), ' · ' ORDER BY t) FROM ("
                            " SELECT relname AS t, n_live_tup AS n FROM pg_stat_user_tables WHERE n_live_tup > 0) x"))

@@ -1,0 +1,514 @@
+nombre,presentacion,nivel,cie10,edad_min,frecuencias,dosis,dosis_nino,dias,dosis_maxima_dia,uso,riesgo_embarazo,fuente
+Benzatina bencilpenicilina,Suspensión inyectable 600 000 UI,1,A51;A53;J02;J03;I00;I01;A46,,dosis única;cada 7 días,1 frasco ámpula,,1;21,2.4 millones UI,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nicotina,Tableta masticable 2.0 mg,1,F17;Z72,18,cada 24 horas,1 pieza,,60;90,24 piezas o inhalaciones,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nicotina,Solución 10.0 mg,1,F17;Z72,18,cada 24 horas,1 pieza,,60;90,24 piezas o inhalaciones,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nicotina,Parche 36 mg,2,F17;Z72,18,cada 24 horas,1 pieza,,60;90,24 piezas o inhalaciones,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nicotina,Parche cm2 78 mg,2,F17;Z72,18,cada 24 horas,1 pieza,,60;90,24 piezas o inhalaciones,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nicotina,Parche 114 mg,2,F17;Z72,18,cada 24 horas,1 pieza,,60;90,24 piezas o inhalaciones,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Vareniclina,Tableta 0.5 mg,2,F17;Z72,18,cada 12 horas,1 tableta,,84,2 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Vareniclina,Tableta 1 mg,2,F17;Z72,18,cada 12 horas,1 tableta,,84,2 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ácido acetilsalicílico,Tableta soluble o efervescente 300 mg,1,R50;M25;R52;I20;I25;I63,18,cada 24 horas,1 tableta,,3;30,4 g (analgesia); 100 mg (antiagregante),ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lidocaína,Solución inyectable al 1% 500 mg,1,,,dosis única,1 ampolleta,,1,300 mg (4.5 mg/kg),urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lidocaína,Solución inyectable al 5% 100 mg / 150 mg,1,,,dosis única,1 ampolleta,,1,300 mg (4.5 mg/kg),urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lidocaína,Solución al 10% 10.0 g,1,,,dosis única,5 mL,,1,300 mg (4.5 mg/kg),urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Lidocaína, epinefrina",Solución inyectable al 2% 1 g / 0.25 mg,1,,,dosis única,1 ampolleta,,1,7 mg/kg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Lidocaína, epinefrina",Solución inyectable al 2% 36 mg / 0.018 mg,1,,,dosis única,1 ampolleta,,1,7 mg/kg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aminofilina,Solución inyectable 250 mg,1,,,cada 8 horas,1 ampolleta,,1;3,600 mg,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Terbutalina,Solución inyectable 0.25 mg,2,J45;J44;J20;O60,6,cada 8 horas,1 ampolleta,,3;7,15 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Terbutalina,Tableta 5 mg,1,J45;J44;J20;O60,6,cada 8 horas,1 tableta,,3;7,15 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Terbutalina,Polvo 0.5 mg,2,J45;J44;J20;O60,6,cada 8 horas,1 sobre,,3;7,15 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fluticasona,Suspension en aerosol 50µg,2,J45;J30;J32,4,cada 12 horas,2 inhalaciones,,30;90,"1,000 µg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Salmeterol,Suspension en aerosol 0.330 mg,2,J45;J44,4,cada 12 horas,2 inhalaciones,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Salmeterol, fluticasona",Polvo 50 µg / 100 µg,2,J45;J44,4,cada 12 horas,1 sobre,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Salmeterol, fluticasona",Suspension en aerosol 25 µg / 50 µg,2,J45;J44,4,cada 12 horas,1 inhalación,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida-formoterol,Polvo 90 mg / 5 mg,2,J45;J44,6,cada 12 horas,1 sobre,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida-formoterol,g cada una. polvo 180 mg / 5 mg,2,J45;J44,6,cada 12 horas,1 sobre,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Salmeterol, fluticasona",Polvo 50 µg / 500 µg,2,J45;J44,4,cada 12 horas,1 sobre,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fluticasona,Suspension en aerosol 50µg (010.000.0450),2,J45;J30;J32,4,cada 12 horas,2 inhalaciones,,30;90,"1,000 µg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Beclometasona, dipropionato de",Suspensión en aerosol Dipropionato de Beclometasona 50,1,J45;J44;J30;J31,5,cada 12 horas,2 inhalaciones,,30;90,800 µg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de potasio,Solución inyectable 1.49 g / 20 mEq,2,,,cada 6 horas,1 ampolleta,,1;3,40 mEq,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Heparina,Solución inyectable Heparina sódica equivalente a 25 000 de,2,,18,cada 12 horas;cada 8 horas,1 ampolleta,,3;7,"20,000 UI",urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Protamina,Solución inyectable 71.5 mg,1,,,dosis única,1 ampolleta,,1,50 mg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fitomenadiona,Solución o emulsion inyectable 10 mg,1,,,cada 24 horas,1 ampolleta,,1;3,10 mg,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Alantoina y alquitrán de hulla,Suspensión dérmica 20.0 mg / 9.4 mg,1,L40;L21;L30,2,cada 12 horas,5 mL,,14;28,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bencilo,Emulsión dérmica 300 mg,1,B86;B85,,dosis única;cada 7 días,Aplicar en todo el cuerpo,,1;14,2 aplicaciones,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Clioquinol,Crema 30 mg,1,B35;L30;L08,2,cada 12 horas,Aplicar capa delgada,,14;28,2 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Podofilina,Solución dérmica 250 mg,1,A63;B07,12,cada 7 días,5 mL,,28,0.5 mL por sesión,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ácido retinoico,Crema 0.05 g,2,L70;L57,12,cada 24 horas,Aplicar capa delgada,,28;56,1 aplicación al día,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dapsona,Tableta 100 mg,1,A30;L13;B20,2,cada 24 horas,1 tableta,,30;90,100 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lanolina y aceite mineral,Ungüento oftálmico 3.0 g,1,H04;H16;H18,,cada 8 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aceite de almendras dulces,"Crema aceite CREMA Aceite de almendras dulces, lanoli",1,L85;L30;L21,,cada 12 horas,Aplicar capa delgada,,14;30,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Diyodohidroxi- quinoleína,Tableta 650 mg,1,A06;A07,6,cada 8 horas,1 tableta,,10;20,2 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Diyodohidroxi- quinoleína,Suspensión oral 210 mg,1,A06;A07,6,cada 8 horas,5 mL,,10;20,2 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Quinfamida,Tableta 300 mg,1,A06;A07,8,dosis única,1 tableta,,1,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prazicuantel,Tableta 150 mg,1,B65;B66;B67;B68;B69,4,dosis única;cada 8 horas,1 tableta,,1;3,60 mg/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Albendazol,Tableta 200 mg (010.000.1347),1,B65;B67;B68;B69;B71;B76;B77;B78;B79;B80;B81;A06,2,cada 24 horas;cada 12 horas,2 tabletas,,1;3,800 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fumarato ferroso,Suspensión oral 29 mg / 9.53 mg,1,D50;D64;O99;E61,,cada 24 horas,5 mL,,30;90,6 mg/kg de hierro elemental,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Hierro dextrán,Solución inyectable 100 mg,2,D50;D63;O99,4,cada 24 horas;cada 7 días,1 ampolleta,,7;30,100 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Hidroxocobalamina,Solución inyectable 100 µg,2,D51;E53;D52;G62,,cada 24 horas;cada 7 días,1 ampolleta,,7;30,"1,000 µg",ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fitomenadiona,Solución o emulsion inyectable 2 mg,1,,,cada 24 horas,1 ampolleta,,1;3,10 mg,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Menadiona,Tableta 2 mg,1,D68;K83;P53,,cada 24 horas,1 tableta,,3;7,10 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bencilpenicilina procaínica con bencilpenicilina cristalina,Suspensión inyectable 300 000 UI / 100 000 UI,1,J01;J03;L03;J15,,cada 12 horas,1 frasco ámpula,,5;7,1.2 millones UI,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bencilpenicilina benzatínica compuesta,Suspensión inyectable 600 000 UI / 300 000 UI,1,A51;A53;J02;J03;I00;I01,,dosis única;cada 7 días,1 frasco ámpula,,1;21,2.4 millones UI,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sulfato de kanamicina,Solución inyectable 1 g,1,A15;A16;A19,,cada 24 horas,1 ampolleta,,30;60,1 g,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Gentamicina,Solución inyectable 20 mg,1,,,cada 24 horas,1 ampolleta,,5;7,5 mg/kg,urgencias,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Amikacina,Solución inyectable 100 mg,2,,,cada 24 horas,1 ampolleta,,5;7,15 mg/kg (1.5 g),urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+N: estearato o etilsuccinato o estolato eritromicina,Suspensión oral 250 mg,1,J02;J03;J15;A38;A37;L01,,cada 6 horas,5 mL,,7;10,2 g,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Clindamicina,Solución inyectable 900 mg,2,,,cada 8 horas,1 ampolleta,,7;10,2.7 g,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tetraciclina,Tableta o cápsula 250 mg,1,A56;A75;L70;A04;K29,8,cada 6 horas,1 cápsula,,7;14,2 g,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloranfenicol,Cápsula 500 mg,1,A01;A75;G00,,cada 6 horas,1 cápsula,,7;10,4 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloroquina,Tableta 150 mg,1,B50;B51;B52;B53;B54;K75,,cada 24 horas;cada 7 días,1 tableta,,3;28,1 g (dosis de ataque),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Primaquina,Tableta 5 mg,1,B50;B51;B52;B53,,cada 24 horas,1 tableta,,7;14,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Primaquina,Tableta 15 mg,1,B50;B51;B52;B53,,cada 24 horas,1 tableta,,7;14,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Quinina,Tableta 300 mg,1,B50;B54;M62,,cada 8 horas,1 tableta,,7,2 g,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prazicuantel,Tableta 600 mg,1,B65;B66;B67;B68;B69,4,dosis única;cada 8 horas,1 tableta,,1;3,60 mg/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Neostigmina,Tableta 15 mg,2,G70;K56;N31,18,cada 6 horas,1 tableta,,3;7,15 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aceite de almendras dulces,Crema aceite CREMA Aceite de almendras dulces e hidró,1,L85;L30;L21,,cada 12 horas,Aplicar capa delgada,,14;30,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Betametasona,Ungüento 64 mg / 50 mg,2,L20;L23;L30;L40;M79;J30,,cada 12 horas;cada 24 horas,Aplicar capa delgada,,3;7,1 aplicación o 1 ampolleta al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Higroplex,Crema higroplex CREMA Higroplex (complejo humectante).,2,L85;L30,,cada 12 horas,Aplicar capa delgada,,14;28,2 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lecitina vegetal,Jabón Lecitina vegetal (fosfolípidos).,2,L85;L30;L21,,cada 12 horas,Aplicar capa delgada,,14;28,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lecitina vegetal,Crema Lecitina vegetal (fosfolípidos).,2,L85;L30;L21,,cada 12 horas,Aplicar capa delgada,,14;28,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Mupirocina,Ungüento 2 g,2,L01;L08;L02;L03,,cada 8 horas,Aplicar capa delgada,,5;10,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Padimato, parsol mcx y parsol 1789","Crema padimato, CREMA Padimato, parsol MCX y parsol 1789",2,L56;L81;L57,6,cada 24 horas,Aplicar capa delgada,,30;60,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Claritromicina,Tableta 250 mg,1,J01;J02;J15;J18;A56;K29,6,cada 12 horas,1 tableta,,7;10,1 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Roxitromicina,Comprimido 150 mg,2,J01;J02;J03;J15;A56,12,cada 12 horas,1 comprimido,,7;10,300 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nadroparina,Solución inyectable 2 850 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,171 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dextrometorfano,Jarabe 200 mg,1,R05;J00;J06;J20,6,cada 8 horas,10 mL,,3;5,120 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Alcohol polivinílico,Solución oftálmica 14 mg,1,H04;H16;H10,,cada 6 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Betaxolol,Solución oftálmica Clorhidrato de betaxolol 0.5,2,H40,18,cada 12 horas,1 gota,,30;60,2 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ciprofloxacino,Solución oftálmica 3.0 mg,2,H10;H16;H01;N30;N39;A09;J15,18,cada 12 horas,1 gota,,3;7,1.5 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloranfenicol-sulfacetamida sódica,Suspensión oftálmica 0.5 g / 10 g,1,H10;H16;H01,,cada 6 horas,1 gota,,5;7,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dipivefrina,Solución oftálmica Clorhidrato de dipivefrina 0.1,2,H40,18,cada 12 horas,1 gota,,30;60,2 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Feniramina-nafazolina,Solución oftálmica 0.300 g / 0.016 g,2,H10;J30,12,cada 8 horas,1 gota,,5;7,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fluorometalona,Solución oftálmica 100 mg,2,H10;H16;H20,2,cada 8 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levobunolol-alcohol polivinílico,Solución oftálmica 1.4 g,2,H40,18,cada 12 horas,1 gota,,30;60,2 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levocabastina,Suspensión oftálmica 50 mg,2,H10;J30,12,cada 12 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levoepinefrina,Solución oftálmica 0.200 g,2,H40,18,cada 12 horas,1 gota,,30;60,2 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Medrisona,Solución oftálmica 1.0 g,2,H10;H16;H20,2,cada 8 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prednisolona,Ungüento oftálmico 5 mg,2,H10;H16;H20;H30;L20;J45;N15,2,cada 8 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prednisolona-sulfacetamida,Suspensión oftálmica 5 mg / 100 mg,2,H10;H16;H01;H20,2,cada 6 horas,1 gota,,5;7,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ipratropio,Solución 25 mg,2,J45;J44;J20,,cada 6 horas,5 mL,,1;7,2 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sulfato de tobramicina,Solución oftálmica 3.0 mg,1,H10;H16;H01,,cada 6 horas,1 gota,,5;7,4 aplicaciones al día,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ipratropio-salbutamol,Suspensión en aerosol 0.286 mg / 1.423 mg,2,J45;J44;J20,6,cada 6 horas,2 inhalaciones,,3;7,8 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Penicilamina,Tableta 300 mg,2,E83;M05;T56,18,cada 12 horas,1 tableta,,30;90,2 g,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Deferasirox,Comprimido 125 mg,2,D56;D57;D58;E83;D64,2,cada 24 horas,1 comprimido,,30;90,40 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Deferasirox,Comprimido 250 mg,2,D56;D57;D58;E83;D64,2,cada 24 horas,1 comprimido,,30;90,40 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Deferasirox,Comprimido 500 mg,2,D56;D57;D58;E83;D64,2,cada 24 horas,1 comprimido,,30;90,40 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel,Polvo el 52 mg,2,Z30;Z31;N92;N94,14,dosis única;cada 24 horas,1 sobre,,1;21,1.5 mg en anticoncepción de emergencia,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel,Comprimido o tableta 0.750 mg,1,Z30;Z31;N92;N94,14,dosis única;cada 24 horas,1 comprimido,,1;21,1.5 mg en anticoncepción de emergencia,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Metiltionino, cloruro de (azul de metileno)",Solución inyectable 100 mg,2,,,dosis única,1 ampolleta,,1,2 mg/kg,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Carbón activado,Polvo Carbón activado 1 kg.,1,,,dosis única,50 g,,1,1 g/kg,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromuro de tiotropio,Polvo 18 µg,2,J44;J45,18,cada 24 horas,1 sobre,,30;90,1 cápsula,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromuro de tiotropio,Polvo 18 µg (010.000.2263),2,J44;J45,18,cada 24 horas,1 sobre,,30;90,1 cápsula,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ácido nalidíxico,Tableta 500 mg,2,N30;N39;A09;A04,3,cada 6 horas,1 tableta,,7;14,4 g,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Estreptomicina,Solucion inyectable 1 g,1,A15;A16;A19;A21,,cada 24 horas,1 frasco ámpula,,60;90,1 g,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Isoniazida,Tableta 100 mg,1,A15;A16;A17;A18;A19;Z29,,cada 24 horas,1 tableta,,60;180,300 mg (niños 10 mg/kg),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Etambutol,Tableta 400 mg,1,A15;A16;A17;A18;A19,6,cada 24 horas,1 tableta,,60;180,"1,600 mg",ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rifampicina,"Cápsula, comprimido o tableta recubierta. 300 mg",1,A15;A16;A17;A19;A30,,cada 24 horas,1 cápsula,,60;180,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+N: rifampicina,Suspensión oral 100 mg,1,A15;A16;A17;A19;A30,,cada 24 horas,5 mL,,60;180,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Pirazinamida,Tableta 500 mg,1,A15;A16;A17;A19,6,cada 24 horas,1 tableta,,56;60,2 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rifampicina-isoniazida-pirazinamida,Tableta o gragea 150 mg / 75 mg / 400 mg,1,A15;A16;A19,6,cada 24 horas,1 gragea,,56;60,4 tabletas,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Isoniazida y rifampicina,Comprimido o cápsula 200 mg / 150 mg,1,A15;A16;A19,6,cada 24 horas,1 cápsula,,60;180,3 tabletas,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Isoniazida y etambutol,Comprimido o gragea 100 mg / 300 mg,1,A15;A16;A19,6,cada 24 horas,1 gragea,,60;180,1 tableta por cada 20 kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Isoniazida y rifampicina,Tableta recubierta 400 mg / 300 mg,1,A15;A16;A19,6,cada 24 horas,1 tableta,,60;180,3 tabletas,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Isoniazida, rifampicina, pirazinamida, etambutol",Tableta 75 mg / 150 mg / 400 mg / 300 mg,1,A15;A16;A19,6,cada 24 horas,1 tableta,,56;60,4 tabletas,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Benzonatato,Supositorio 50 mg,1,R05;J20;J06,10,cada 8 horas,1 supositorio,,3;5,3 supositorios,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sodio bicarbonato de-potasio cloruro de,Tableta efervescente 500 mg / 375 mg,2,A09;E86;E87,,cada 6 horas,1 tableta efervescente,,1;3,1 L al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Benzatina bencilpenicilina,Suspensión inyectable 2 400 000 UI,1,A51;A53;J02;J03;I00;I01;A46,,dosis única;cada 7 días,1 frasco ámpula,,1;21,2.4 millones UI,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bencilpenicilina procaínica,Suspensión inyectable 2 400 000 UI,1,A51;A53;J01;J15;L03,,cada 12 horas,1 frasco ámpula,,7;10,2.4 millones UI,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nitazoxanida,Tableta 200 mg,1,A07;A06;A04;B80;A08,,cada 12 horas,1 tableta,,3,1 g,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zinc y fenilefrina,Solución oftálmica 2.5 mg / 1.2 mg,1,H10;H04,12,cada 8 horas,1 gota,,5;7,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nafazolina,Solución oftálmica Clorhidrato de Nafazolina 1,1,H10;J30;J34,6,cada 8 horas,1 gota,,3;5,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloranfenicol,Ungüento oftálmico 5 mg,1,A01;A75;G00,,cada 6 horas,1 gota,,7;10,4 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Neomicina, polimixina b y gramicidina",Solución oftálmica 1.75 mg / 5 000 U / 25 µg,1,H10;H16;H01,2,cada 6 horas,1 gota,,5;7,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Neomicina, polimixina b y bacitracina",Ungüento oftálmico 3.5 mg / 5 000 U / 400 U,2,H01;H10;H16,2,cada 8 horas,1 gota,,5;7,4 aplicaciones al día,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Idoxuridina,Ungüento oftálmico al 0.5 % 0.5 g,2,B00;H16,2,cada 4 horas,1 gota,,7;14,5 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Idoxuridina,Solución oftálmica al 0.1% 0.1 g,2,B00;H16,2,cada 4 horas,1 gota,,7;14,5 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Gentamicina,Solución oftálmica 3 mg,2,H10;H16;H01;A41;N10;J15,,cada 24 horas,1 gota,,5;7,5 mg/kg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sulfacetamida,Solución oftálmica 0.1 g,1,H10;H16;H01,2,cada 6 horas,1 gota,,5;7,4 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aciclovir,Ungüento oftálmico 3 g,2,B00;B01;B02;H16,2,cada 4 horas;cada 8 horas,1 tableta,,5;7,4 g (herpes zóster); 1 g (herpes simple),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prednisolona,Solución oftálmica 5 mg,2,H10;H16;H20;H30;L20;J45;N15,2,cada 8 horas,1 gota,,7;14,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Pilocarpina,Solución oftálmica al 2% 20 mg,2,H40,18,cada 6 horas,1 gota,,30;60,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Pilocarpina,Solución oftálmica al 4% 40 mg,2,H40,18,cada 6 horas,1 gota,,30;60,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fenilefrina,Solución oftálmica 100 mg,2,H52;H20;J30;J34,12,cada 8 horas,1 gota,,3;7,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Atropina,Solución oftálmica 10 mg,2,H20;H52;H21,,cada 12 horas,1 gota,,7;14,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Atropina,Ungüento oftálmico 10 mg,2,H20;H52;H21,,cada 12 horas,1 gota,,7;14,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Homatropina,Solución oftálmica 2 g,2,H20;H52,2,cada 12 horas,1 gota,,3;7,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Hipromelosa,Solución oftálmica al 2% 20 mg,1,H04;H16;H10,,cada 6 horas,1 gota,,14;30,4 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Pomada o solución edema oftálmica 50 mg,2,,,cada 6 horas,1 gota,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Flupentixol,Gragea 5 mg,2,F20;F25;F32,18,cada 14 días;cada 24 horas,1 gragea,,28;56,3 mg (oral); 40 mg cada 2 semanas (depósito),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ziprasidona,Cápsula 40 mg,2,F20;F25;F31,18,cada 12 horas,1 cápsula,,30;90,160 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ziprasidona,Envase con 28 cápsulas. cápsula 80 mg,2,F20;F25;F31,18,cada 12 horas,1 cápsula,,30;90,160 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Noretisterona,Solución inyectable oleosa 200 mg,2,Z30,14,cada 60 días,1 ampolleta,,60;120,200 mg por inyección,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Desogestrel y etinilestradiol,Tableta 0.15 mg / 0.03 mg,1,Z30;N92;N94;E28,14,cada 24 horas,1 tableta,,21;84,1 tableta al día,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Noretisterona y etinilestradiol,Tableta o gragea 0.400 mg / 0.035 mg,1,Z30;N92;N94,14,cada 24 horas,1 gragea,,21;84,1 tableta al día,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel y etinilestradiol,Gragea 0.15 mg / 0.03 mg (010.000.3507),1,Z30;N92;N94;E28,14,cada 24 horas,1 gragea,,21;84,1 gragea al día,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Desogestrel y etinilestradiol,Tableta 0.15 mg / 0.03 mg (010.000.3508),1,Z30;N92;N94;E28,14,cada 24 horas,1 tableta,,21;84,1 tableta al día,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Medroxiprogesterona y cipionato de estradiol,Suspensión inyectable 25 mg / 5 mg,1,Z30,14,cada 30 días,1 ampolleta,,30;90,1 inyección al mes,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Etonogestrel,Implante el 68.0 mg,1,Z30,14,cada 3 años,1 implante,,1095,1 implante,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Norelgestromina-etinilestradiol,Parche 6.00 mg / 0.60 mg,1,Z30;N92,14,cada 7 días,1 parche,,21;84,1 parche por semana,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Noretisterona y estradiol,Solución inyectable 5 mg,1,Z30,14,cada 30 días,1 ampolleta,,30;90,1 inyección al mes,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Solución inyectable al 5 % 5.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 25.0 g solución inyectable al 5% 5 g / 5.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Solución inyectable al 10% 10.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 50.0 g. solución inyectable al 10% 10.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 2.5 g solución inyectable al 50 % 50 g / 100 mL,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 50.0 g solución inyectable al 50 % 50.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Solución inyectable al 0.9% 0.9 g / 100 mL,1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Contiene: sodio 38.5 meq cloruro 38.5 meq solución inyectable al 0.9% 0.9 g / 10,1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio y glucosa,Solución inyectable 0.9 g / 5.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio y glucosa,Contiene: sodio 38.5 meq cloruro 38.5 meq glucosa 12.5 g solución inyectable 0.9,1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio y glucosa,Solución inyectable 0.9 g / 5.0 g (010.000.3613),1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Solución hartmann,Solución inyectable 0.600 g / 0.030 g / 0.020 g / 0.310 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Solución hartmann,Miliequivalentes por litro: sodio 130 potasio 4 calcio 2.72-3 cloruro 109 lactat,1,,,cada 6 horas,1 unidad,,1;3,3 L al día,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fosfato de potasio,Solución inyectable 1.550 g / 0.300 g / 20 mEq,2,,,cada 8 horas,1 ampolleta,,1;3,40 mEq,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bicarbonato de sodio,Envase con 50 ampolletas de 10 ml. 8.9 mEq / 3.75 g,2,,,cada 6 horas,1 unidad,,1;3,150 mEq,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bicarbonato de sodio,Solución inyectable al 7.5% 0.75 g,2,,,cada 6 horas,1 ampolleta,,1;3,150 mEq,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Gluconato de calcio,Solución inyectable 1 g / 0.093 g,2,,,cada 8 horas,1 ampolleta,,1;3,3 g,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa anhidra o glucosa,Polvo (fórmula de osmolaridad baja) 1.5 g / 2.6 g,1,A09;E86,,cada 6 horas,1 sobre,,1;3,2 L al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Solución 20.0 g / 1.5 g / 3.5 g,1,,,cada 6 horas,5 mL,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 5.0 g solución inyectable al 5% 5 g / 5.0 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 100.0 g solución inyectable al 5% 5 g / 5.0 g,2,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Solución inyectable al 0.9% 0.9 g / 100 mL (010.000.3626),1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Solución inyectable al 0.9% 0.9 g / 100 mL (010.000.3627),1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Contiene: glucosa 125 g solución inyectable al 5% 5 g,2,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glucosa,Solución inyectable al 5% 5 g,1,,,cada 6 horas,1 ampolleta,,1;3,3 L al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Solucion inyectable 900 mg / 100 mL,2,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Solucion inyectable 900 mg / 100 mL (010.000.3634),2,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Solución inyectable 0.9% 0.09 g / 1.54 mEq,1,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Clonixinato de lisina,Solución inyectable 100 mg,2,,12,cada 8 horas,1 ampolleta,,3;5,300 mg al día,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Capsaicina,Crema 0.035 g,2,B02;G53;M79,18,cada 8 horas,Aplicar capa delgada,,14;28,3 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Etofenamato,Solucion inyectable 1 g,2,,18,cada 24 horas,1 ampolleta,,1;3,1 g al día,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Prilocaína, felipresina",Solución inyectable 54 mg / 0.054 UI,2,,,dosis única,1 ampolleta,,1,8 mg/kg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tacalcitol,Ungüento 0.417 mg,2,L40,18,cada 24 horas,Aplicar capa delgada,,28,10 g al día,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Pimecrolimus,Crema 1 g,2,L20;L30,3,cada 12 horas,Aplicar capa delgada,,14;28,2 aplicaciones al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Mometasona,Loción 0.100 g,1,L20;L23;L30;J30;J32,2,cada 24 horas,Aplicar capa delgada,,7;14,1 aplicación al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Hidroquinona,Crema 4.0 g,1,L81;L80,12,cada 12 horas,Aplicar capa delgada,,28;56,2 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tretinoína,Crema 0.05 g,2,L70;L57;C92,12,cada 24 horas,Aplicar capa delgada,,28;56,1 aplicación al día; 45 mg/m² en cápsulas,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Imiquimod,Crema al 5% 12.5 mg,2,B07;A63;L57,12,cada 24 horas;cada 48 horas,Aplicar capa delgada,,28;42,3 aplicaciones por semana,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Neomicina,Cápsula o tableta 250 mg,2,K72;K76;A04,18,cada 6 horas,1 cápsula,,5;14,12 g,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fondaparinux,Solución inyectable 2.5 mg,2,I80;I82;I26;I21,18,cada 24 horas,1 jeringa,,7;28,7.5 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nadroparina,Solución inyectable 15 200 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,171 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nadroparina,Solucion inyectable 5700 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,171 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nadroparina,Solucion inyectable 3800 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,171 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Enoxaparina,Solución inyectable 60 mg,2,I80;I82;I26;I21;I20;Z29,18,cada 24 horas,1 jeringa,,7;28,1.5 mg/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ácido aminocaproico,Solución inyectable 5 g,2,,,cada 6 horas,1 ampolleta,,3;7,24 g,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Enoxaparina,Solución inyectable 20 mg,2,I80;I82;I26;I21;I20;Z29,18,cada 24 horas,1 jeringa,,7;28,1.5 mg/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Moxifloxacino,Tableta 400 mg,2,J15;J18;J01;A15,18,cada 24 horas,1 tableta,,5;10,400 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ciprofloxacino,Cápsula o tableta 250 mg,1,H10;H16;H01;N30;N39;A09;J15,18,cada 12 horas,1 cápsula,,3;7,1.5 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Talidomida,Tableta o cápsula 100 mg,2,A30;L51;C90,18,cada 24 horas,1 cápsula,,30;90,400 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zidovudina,Cápsula 100 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 cápsula,,30;90,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ciprofloxacino,Suspensión oral 250 mg,2,H10;H16;H01;N30;N39;A09;J15,18,cada 12 horas,5 mL,,3;7,1.5 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aciclovir,Comprimido o tableta 200 mg,2,B00;B01;B02;H16,2,cada 4 horas;cada 8 horas,1 tableta,,5;7,4 g (herpes zóster); 1 g (herpes simple),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aciclovir,Solución inyectable Aciclovir sódico equivalente a 250 de ac,2,B00;B01;B02;H16,2,cada 4 horas;cada 8 horas,1 tableta,,5;7,4 g (herpes zóster); 1 g (herpes simple),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Atazanavir,Cápsula 300 mg,2,B20;B21;B22;B23;B24;Z21,6,cada 24 horas,1 cápsula,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Atazanavir,Cápsula 200 mg,2,B20;B21;B22;B23;B24;Z21,6,cada 24 horas,1 cápsula,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lamivudina / zidovudina,Tableta 150 mg / 300 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 12 horas,1 tableta,,30;90,2 tabletas,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Enfuvirtida,Solución inyectable 108 mg,2,B20;B21;B22;B23;B24;Z21,6,cada 12 horas,1 inyección,,30;90,180 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lamivudina,Solución 1 g,2,B20;B21;B22;B23;B24;Z21;B18,3,cada 12 horas,5 mL,,30;90,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Abacavir,Solución o jarabe n: Sulfato de abacavir equivalente a de,2,B20;B21;B22;B23;B24;Z21,3,cada 12 horas,5 mL,,30;90,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Abacavir,Tableta 300 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 12 horas,1 tableta,,30;90,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tipranavir,Cápsula 250 mg,2,B20;B21;B22;B23;B24;Z21,2,cada 12 horas,1 cápsula,,30;90,"1,000 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Amprenavir,Cápsula 150 mg,2,B20;B21;B22;B23;B24;Z21,4,cada 12 horas,1 cápsula,,30;90,"2,400 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emtricitabina,Cápsula 200 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 24 horas,1 cápsula,,30;90,200 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tenofovir,Tableta 300 mg,2,B20;B21;B22;B23;B24;Z21;B18,12,cada 24 horas,1 tableta,,30;90,300 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fosamprenavir,Tableta recubierta 700 mg,2,B20;B21;B22;B23;B24;Z21,6,cada 12 horas,1 tableta,,30;90,"1,400 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Darunavir,Tableta 600 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 12 horas,1 tableta,,30;90,"1,200 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Linezolid,Tableta 600 mg,2,J15;L03;A41,,cada 12 horas,1 tableta,,10;14,"1,200 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levofloxacino,Tableta 750 mg,2,J15;J18;J44;N10;N39;A41;J01,18,cada 24 horas,1 tableta,,5;10,750 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Acetilcisteína,Solucion al 20% 400 mg,2,,2,cada 6 horas,5 mL,,3;5,600 mg al día (mucolítico); 150 mg/kg (intoxicación),urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Montelukast,Comprimido masticable 5 mg,2,J45;J30;J31,2,cada 24 horas,1 comprimido,,30;90,10 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zafirlukast,Tableta 20 mg,2,J45,12,cada 12 horas,1 tableta,,30;90,40 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida,Suspension para nebulizar 0.250 mg,2,J45;J44;J05;J30,6,cada 12 horas,2 inhalaciones,,14;30,800 µg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida,Polvo 100 µg,2,J45;J44;J05;J30,6,cada 12 horas,1 sobre,,14;30,800 µg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Montelukast,Granulado 4 mg,2,J45;J30;J31,2,cada 24 horas,5 mL,,30;90,10 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Omalizumab,Solución inyectable 202.5 mg,2,J45;L50,6,cada 14 días;cada 28 días,1 jeringa,,56;112,375 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Abacavir-lamivudina-zidovudina,Tableta 300 mg / 150 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 12 horas,1 tableta,,30;90,2 tabletas,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Efavirenz,Comprimido recubierto 600 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 24 horas,1 comprimido,,30;90,600 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Abacavir-lamivudina,Tableta 600 mg / 300 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta (600 mg / 300 mg),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Valaciclovir,Comprimido recubierto 500 mg,2,B00;B01;B02;A60,12,cada 12 horas,1 comprimido,,3;7,3 g,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Valganciclovir,Comprimido 450 mg,2,B25;B20;Z94,18,cada 12 horas,1 comprimido,,21;90,"1,800 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zanamivir,Polvo 5 mg,2,J09;J10;J11,7,cada 12 horas,1 sobre,,5,20 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Adefovir,Tableta 10 mg,2,B18,12,cada 24 horas,1 tableta,,30;90,10 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Entecavir,Tableta 0.50 mg,2,B18,16,cada 24 horas,1 tableta,,30;90,1 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Entecavir,Tableta 1 mg,2,B18,16,cada 24 horas,1 tableta,,30;90,1 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emtricitabina-tenofovir disoproxil o emtricitabina-tenofovir disoproxil fumarato,Tableta recubierta 245 mg / 300 mg / 200 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tropicamida,Solución oftálmica 1 g,2,H52;H20,,dosis única,1 gota,,1,2 aplicaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dorzolamida,Solución oftálmica 20 mg,2,H40,18,cada 8 horas,1 gota,,30;60,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Latanoprost,Solución oftálmica 50 µg,2,H40,18,cada 24 horas,1 gota,,30;60,1 aplicación al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dorzolamida y timolol,Solución oftálmica 20 mg / 5 mg,2,H40,18,cada 12 horas,1 gota,,30;60,2 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Brimonidina,Solución oftálmica Tartrato de brimonidina 2.0,2,H40,2,cada 12 horas,1 gota,,30;60,3 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Travoprost,Solucion oftálmica 40 µg,2,H40,18,cada 24 horas,1 gota,,30;60,1 aplicación al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Brimonidina - timolol,Solución oftálmica 6.80 mg,2,H40,18,cada 12 horas,1 gota,,30;60,2 aplicaciones al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Duloxetina,Cápsula de liberación retardada 60 mg,2,F32;F33;F41;G62;M79,18,cada 24 horas,1 cápsula,,30;60,120 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Reboxetina,Tableta 4 mg,2,F32;F33,18,cada 12 horas,1 tableta,,30;60,12 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Venlafaxina,Cápsula o gragea de liberacion prolongada 75 mg,2,F32;F33;F41;F40,18,cada 24 horas,1 cápsula,,30;60,225 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aripiprazol,Tableta 15 mg,2,F20;F25;F31;F32,13,cada 24 horas,1 tableta,,30;60,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aripiprazol,Tableta 20 mg,2,F20;F25;F31;F32,13,cada 24 horas,1 tableta,,30;60,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aripiprazol,Tableta 30 mg,2,F20;F25;F31;F32,13,cada 24 horas,1 tableta,,30;60,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Adalimumab,Solución inyectable 40 mg,2,L40;M05;M06;K50;K51,4,cada 14 días,1 pluma,,28;56,40 mg cada 14 días,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel,Gragea 0.03 mg,1,Z30;Z31;N92;N94,14,dosis única;cada 24 horas,1 gragea,,1;21,1.5 mg en anticoncepción de emergencia,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rimantadina,Solución oral 5 g,2,J09;J10;J11,,cada 12 horas,5 mL,,5;7,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rimantadina,Cápsula 100 mg,2,J09;J10;J11,,cada 12 horas,1 cápsula,,5;7,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oseltamivir,Capsula 45 mg,2,J09;J10;J11,,cada 12 horas,1 cápsula,,5,150 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oseltamivir,Capsula 30 mg,2,J09;J10;J11,,cada 12 horas,1 cápsula,,5,150 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oseltamivir,Suspension 0.9 g,2,J09;J10;J11,,cada 12 horas,5 mL,,5,150 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Teofilina,Elíxir 533 mg,1,J45;J44,6,cada 12 horas,10 mL,,14;30,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Metoxaleno,Cápsula o tableta 10 mg,2,L40;L80,12,cada 24 horas,1 cápsula,,28;56,0.6 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Antralina,Ungüento 20 mg,2,L40,12,cada 24 horas,Aplicar capa delgada,,14;28,1 aplicación al día,ambulatorio,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Alantoina, alquitrán de hulla y clioquinol",Crema 0.2 g / 3.0 g,1,L30;L40;L21;B35,2,cada 12 horas,Aplicar capa delgada,,14;28,2 aplicaciones al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ranibizumab,Solución inyectable 2.3 mg,2,H35;E11,18,cada 28 días,1 inyección intravítrea,,28;56,0.5 mg por inyección,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Interferón,Solucion inyectable 9 millones,2,B18;B17;C43;C92;G35,18,cada 7 días;cada 48 horas,1 jeringa,,28;84,9 millones UI por semana,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nevirapina,Suspension 1 g,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,5 mL,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Pirimetamina,Tableta 25 mg,2,B58;B50,,cada 24 horas,1 tableta,,28;42,75 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Didanosina,Tableta masticable 100 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 tableta,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zidovudina,Solución oral 1 g,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,5 mL,,30;90,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zidovudina,Cápsula 250 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 cápsula,,30;90,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Etravirina,Tableta 100 mg,2,B20;B21;B22;B23;B24;Z21,6,cada 12 horas,1 tableta,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lopinavir-ritonavir,Solucion 8.0 g / 2.0 g,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,5 mL,,30;90,800 mg / 200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Raltegravir,Comprimido 400 mg,2,B20;B21;B22;B23;B24;Z21,2,cada 12 horas,1 comprimido,,30;90,800 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ritonavir,Cápsula o tableta 100 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 cápsula,,30;90,"1,200 mg",ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lamivudina,Tableta 150 mg,2,B20;B21;B22;B23;B24;Z21;B18,3,cada 12 horas,1 tableta,,30;90,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lopinavir-ritonavir,Tableta 100 mg / 25 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 tableta,,30;90,800 mg / 200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lopinavir-ritonavir,Tableta 200 mg / 50 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 tableta,,30;90,800 mg / 200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Saquinavir,Comprimido 500 mg,2,B20;B21;B22;B23;B24;Z21,16,cada 12 horas,1 comprimido,,30;90,"2,000 mg",ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nevirapina,Tableta 200 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 tableta,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Efavirenz,Cápsula 200 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 24 horas,1 cápsula,,30;90,600 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Voriconazol,Tableta 50 mg,2,B44;B37;B49,12,cada 12 horas,1 tableta,,14;28,800 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Voriconazol,Tableta 200 mg,2,B44;B37;B49,12,cada 12 horas,1 tableta,,14;28,800 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Didanosina,Cápsula con gránulos con capa entérica 200 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 cápsula,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Didanosina,Cápsula con gránulos con capa entérica 250 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 cápsula,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Didanosina,Cápsula con gránulos con capa entérica 400 mg,2,B20;B21;B22;B23;B24;Z21,,cada 12 horas,1 cápsula,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Maraviroc,Tableta 150 mg,2,B20;B21;B22;B23;B24;Z21,18,cada 12 horas,1 tableta,,30;90,600 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Maraviroc,Tableta 300 mg,2,B20;B21;B22;B23;B24;Z21,18,cada 12 horas,1 tableta,,30;90,600 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Alfa-dornasa,Solución para inhalación 2.5 mg,2,E84,5,cada 24 horas,2 inhalaciones,,30;90,2.5 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cloruro de sodio,Contiene: sodio 154 meq cloruro 154 meq solución inyectable al 17.7% 0.177 g,2,,,cada 6 horas,1 ampolleta,,1;3,3 L,urgencias,A,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zuclopentixol,Tableta 25 mg,2,F20;F25;F23,18,cada 14 días;cada 8 horas,1 tableta,,14;30,150 mg (oral); 400 mg cada 2 semanas (depósito),ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Olanzapina,Tableta 5 mg,2,F20;F25;F31,13,cada 24 horas,1 tableta,,30;90,20 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Olanzapina,Tableta 10 mg,2,F20;F25;F31,13,cada 24 horas,1 tableta,,30;90,20 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Quetiapina,Tableta 100 mg,2,F20;F31;F32;F51,13,cada 12 horas,1 tableta,,30;90,800 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Mirtazapina,Tableta o tableta dispersable 30 mg,2,F32;F33;F41,18,cada 24 horas,1 tableta,,30;60,45 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Quetiapina,Tableta de liberacion prolongada 300 mg,2,F20;F31;F32;F51,13,cada 12 horas,1 tableta,,30;90,800 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rivaroxabán,Comprimido 10 mg,2,I48;I26;I80;I82;I21;I20,18,cada 24 horas;cada 12 horas,1 comprimido,,30;90,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dabigatrán etexilato,Cápsula 75 mg,2,I48;I26;I80;I82,18,cada 12 horas,1 cápsula,,30;90,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dabigatrán etexilato,Cápsula 110 mg,2,I48;I26;I80;I82,18,cada 12 horas,1 cápsula,,30;90,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bosentan,Tableta 62.5 mg,2,I27,3,cada 12 horas,1 tableta,,30;90,250 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bosentan,Tableta 125 mg,2,I27,3,cada 12 horas,1 tableta,,30;90,250 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prasugrel,Tableta 5 mg,2,I21;I20;I25,18,cada 24 horas,1 tableta,,30;90,10 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Prasugrel,Tableta 10 mg,2,I21;I20;I25,18,cada 24 horas,1 tableta,,30;90,10 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Calcipotriol, betametasona",Ungüento 5 mg / 50 mg,2,L40,18,cada 24 horas,Aplicar capa delgada,,28,15 g al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Romiplostim,Solucion inyectable 375 µg,2,D69,18,cada 7 días,1 inyección,,28;84,10 µg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Clopidogrel, ácido acetilsalicílico",Tableta 75 mg / 100 mg,2,I21;I20;I25;I63,18,cada 24 horas,1 tableta,,30;90,1 tableta al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bemiparina de sodio,Solucion inyectable 3 500 UI,2,I80;I82;Z29;I26,18,cada 24 horas,1 jeringa,,7;28,115 UI/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Eltrombopag,Tableta 25 mg,2,D69;B18;D61,,cada 24 horas,1 tableta,,30;90,75 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Eltrombopag,Tableta 50 mg,2,D69;B18;D61,,cada 24 horas,1 tableta,,30;90,75 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Efavirenz, emtricitabina, tenofovir disoproxilo",Tableta 600 mg / 200 mg / 300 mg / 245 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ustekinumab,Solucion inyectable 45 mg,2,L40;K50;M07,12,cada 12 semanas,1 jeringa,,84;168,90 mg por dosis,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Paracetamol,Solución inyectable 500 mg,2,,,cada 6 horas,1 ampolleta,10-15 mg/kg,1;3,4 g,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Paracetamol,Solución inyectable 1 g,2,,,cada 6 horas,1 ampolleta,10-15 mg/kg,1;3,4 g,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ticagrelor,Tableta 90 mg,2,I21;I20;I25;I63,18,cada 12 horas,1 tableta,,30;90,180 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Apixabán,Tableta 2.5 mg,2,I48;I26;I80;I82;Z86,18,cada 12 horas,1 tableta,,30;90,10 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Apixabán,Tableta 5 mg,2,I48;I26;I80;I82;Z86,18,cada 12 horas,1 tableta,,30;90,10 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rivaroxabán,Comprimido 15 mg,2,I48;I26;I80;I82;I21;I20,18,cada 24 horas;cada 12 horas,1 comprimido,,30;90,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rivaroxabán,Comprimido 20 mg,2,I48;I26;I80;I82;I21;I20,18,cada 24 horas;cada 12 horas,1 comprimido,,30;90,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rivaroxabán,Comprimido 2.5 mg,2,I48;I26;I80;I82;I21;I20,18,cada 24 horas;cada 12 horas,1 comprimido,,30;90,30 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Indacaterol,Cápsula 150µg,2,J44,18,cada 24 horas,1 cápsula,,30;90,300 µg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Indacaterol,Cápsula 300µg,2,J44,18,cada 24 horas,1 cápsula,,30;90,300 µg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Iloprost,Solución para nebulizar 0.0134 mg / 0.010 mg,2,I27,18,cada 4 horas,1 inhalación nebulizada,,30;90,9 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Darunavir,Tableta 400 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 12 horas,1 tableta,,30;90,"1,200 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Darunavir,Tableta 75 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 12 horas,1 tableta,,30;90,"1,200 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Darunavir,Tableta 150 mg,2,B20;B21;B22;B23;B24;Z21,3,cada 12 horas,1 tableta,,30;90,"1,200 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Terbinafina,Solución tópica 10.0 mg,2,B35;B36;L30,12,cada 24 horas,5 mL,,14;28,1 aplicación al día,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ribavirina,Cápsula o tableta 200 mg,2,B17;B18;B34,3,cada 12 horas,1 cápsula,,84;168,"1,200 mg",ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Enoxaparina sódica,Solución inyectable 80 mg,2,I80;I82;I26;I21;I20;Z29,18,cada 24 horas,1 jeringa,,7;28,1.5 mg/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dabigatrán,Cápsula 150 mg,2,I48;I26;I80;I82,18,cada 12 horas,1 cápsula,,30;90,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ibuprofeno,Tableta o cápsula 200 mg,2,M54;M25;R50;R52;K08,6,cada 8 horas,1 cápsula,5-10 mg/kg,3;5,"1,200 mg (niños 30-40 mg/kg/día)",ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ibuprofeno,Tableta o cápsula 600 mg,2,M54;M25;R50;R52;K08,6,cada 8 horas,1 cápsula,5-10 mg/kg,3;5,"1,200 mg (niños 30-40 mg/kg/día)",ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ibuprofeno,Suspensión oral 2 g,2,M54;M25;R50;R52;K08,6,cada 8 horas,5 mL,5-10 mg/kg,3;5,"1,200 mg (niños 30-40 mg/kg/día)",ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ibuprofeno,Suspensión oral 40 mg,2,M54;M25;R50;R52;K08,6,cada 8 horas,5 mL,5-10 mg/kg,3;5,"1,200 mg (niños 30-40 mg/kg/día)",ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Fluticasona, vilanterol",Polvo para inhalación 100 µg / 25 µg,2,J45;J44,12,cada 24 horas,1 inhalación,,30;90,1 inhalación,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aflibercept,Solución inyectable 40 mg,2,H35;E11,18,cada 28 días,1 inyección intravítrea,,28;56,2 mg por inyección,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tinzaparina sódica,Solución inyectable 10 000 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,175 UI/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tinzaparina sódica,Solución inyectable 14 000 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,175 UI/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tinzaparina sódica,Solución inyectable 18 000 UI,2,I80;I82;I26;Z29,18,cada 24 horas,1 jeringa,,7;28,175 UI/kg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dolutegravir,Tableta 50 mg,2,B20;B21;B22;B23;B24;Z21,4,cada 24 horas,1 tableta,,30;90,50 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Simeprevir,Cápsula 150 mg,2,B17;B18,18,cada 24 horas,1 cápsula,,84,150 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Indacaterol / glicopirronio,Cápsula 110 µg / 50 µg,2,J44,18,cada 24 horas,1 cápsula,,30;90,1 cápsula,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Macitentán,Tableta 10 mg,2,I27,18,cada 24 horas,1 tableta,,30;90,10 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromuro de glicopirronio,Cápsula con polvo para inhalación 50 µg,2,J44,18,cada 24 horas,1 cápsula inhalada,,30;90,1 inhalación,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ombitasvir / paritaprevir / ritonavir / dasabuvir,Tableta 12.5 mg / 75.0 mg / 50.0 mg / 250.0 mg,2,B17;B18,18,cada 24 horas,1 tableta,,84,2 tabletas,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Asunaprevir,Cápsula 100 mg,2,B17;B18,18,cada 12 horas,1 cápsula,,84,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Daclatasvir,Tableta 60 mg,2,B17;B18,18,cada 24 horas,1 tableta,,84,60 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sofosbuvir,Tableta 400 mg,2,B17;B18,18,cada 24 horas,1 tableta,,84,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Sofosbuvir, ledipasvir",Tableta 400 mg / 90 mg,2,B17;B18,18,cada 24 horas,1 tableta,,84,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Gestodeno / etinilestradiol,Parche 2.10 mg / 0.55 mg,2,Z30;N92,14,cada 7 días,1 parche,,21;84,1 parche por semana,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nintedanib,Cápsula 120.4 mg / 100.0 mg,2,J84;M34,18,cada 12 horas,1 cápsula,,30;90,300 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nintedanib,Cápsula 180.6 mg / 150.0 mg,2,J84;M34,18,cada 12 horas,1 cápsula,,30;90,300 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Pirfenidona,Tableta de liberación prolongada 600 mg,2,J84,18,cada 8 horas,1 tableta,,30;90,"2,403 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Etravirina,Tableta 200 mg,2,B20;B21;B22;B23;B24;Z21,6,cada 12 horas,1 tableta,,30;90,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel,Implante 75.0 mg,2,Z30;Z31;N92;N94,14,dosis única;cada 24 horas,1 implante,,1;21,1.5 mg en anticoncepción de emergencia,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Secukinumab,Solución inyectable 150 mg,2,L40;M07;M45,18,cada 28 días,2 plumas,,84;168,300 mg por dosis,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emtricitabina/rilpivirina/tenofovir,Tableta 200 mg / 25 mg / 245 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromuro de aclidinio/formoterol,Polvo para inhalación 340 µg,2,J44,18,cada 12 horas,1 inhalación,,30;90,2 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Darunavir / cobicistat,Tableta 800 mg / 150 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta (800 mg / 150 mg),ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Riociguat,Comprimido 0.5 mg,2,I27,18,cada 8 horas,1 comprimido,,30;90,7.5 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Riociguat,Comprimido 1.0 mg,2,I27,18,cada 8 horas,1 comprimido,,30;90,7.5 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Riociguat,Comprimido 1.5 mg,2,I27,18,cada 8 horas,1 comprimido,,30;90,7.5 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Riociguat,Comprimido 2.0 mg,2,I27,18,cada 8 horas,1 comprimido,,30;90,7.5 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Riociguat,Comprimido 2.5 mg,2,I27,18,cada 8 horas,1 comprimido,,30;90,7.5 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dolutegravir / abacavir / lamivudina,Tableta 50 mg / 600 mg / 300 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zidovudina,Solución inyectable 200 mg,2,,,cada 12 horas,1 ampolleta,,30;90,600 mg,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Elvitegravir / cobicistat / emtricitabina / tenofovir,Tableta 150 mg / 200 mg / 245 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Grazoprevir / elbasvir,Tableta hidrato 102.3 mg / 100.0 mg / 50.0 mg,2,B17;B18,18,cada 24 horas,1 tableta,,84,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Sofosbuvir, velpatasvir",Tableta 400 mg / 100 mg,2,B17;B18,18,cada 24 horas,1 tableta,,84,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Rilpivirina,Tableta 25 mg,2,B20;B21;B22;B23;B24;Z21,2,cada 24 horas,1 tableta,,30;90,25 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bosentan,Tableta 32 mg,2,I27,3,cada 12 horas,1 tableta,,30;90,250 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida,Aerosol para inhalación bucal 4.285 mg,2,J45;J44;J05;J30,6,cada 12 horas,2 inhalaciones,,14;30,800 µg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Factor de crecimiento epidérmico humano recombinante (fcehr),Solución inyectable 0.075 mg,2,E11;I83;L97,18,cada 24 horas,1 ampolleta,,14;28,75 µg al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Beclometasona/ formoterol,Aerosol para inhalación bucal 1.724 mg / 0.103 mg,2,J45;J44,18,cada 12 horas,2 inhalaciones,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel,Polvo el 19.5 mg,2,Z30;Z31;N92;N94,14,dosis única;cada 24 horas,1 sobre,,1;21,1.5 mg en anticoncepción de emergencia,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Elvitegravir / cobicistat / emtricitabina / tenofovir alafenamida,Tableta 150 mg / 200 mg / 11.2 mg / 10 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emtricitabina / tenofovir alafenamida,Tableta 11.2 mg / 10 mg / 200 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emtricitabina / tenofovir alafenamida,Tableta 28 mg / 25 mg / 200 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Glecaprevir / pibrentasvir,Tableta 100 mg / 40 mg,2,B17;B18,12,cada 24 horas,1 tableta,,56;84,3 tabletas,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ixekizumab,Solución inyectable 80 mg,2,L40;M07,18,cada 28 días,1 pluma,,84;168,160 mg en dosis inicial; después 80 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emicizumab,Solucion inyectable 30 mg,2,D66,,cada 7 días;cada 14 días;cada 28 días,1 jeringa,,28;84,6 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emicizumab,Solucion inyectable 60 mg,2,D66,,cada 7 días;cada 14 días;cada 28 días,1 jeringa,,28;84,6 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emicizumab,Solucion inyectable 105 mg,2,D66,,cada 7 días;cada 14 días;cada 28 días,1 jeringa,,28;84,6 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Emicizumab,Solucion inyectable 150 mg,2,D66,,cada 7 días;cada 14 días;cada 28 días,1 jeringa,,28;84,6 mg/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bictegravir / emtricitabina / tenofovir /alafenamida,Tableta bictegravir 52.5 mg / 50 mg / 200 mg / 25 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Raltegravir,Comprimido 600 mg,2,B20;B21;B22;B23;B24;Z21,2,cada 12 horas,1 comprimido,,30;90,800 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tenofovir alafenamida,Tableta oral 28.04 mg / 25 mg,2,B20;B21;B22;B23;B24;Z21;B18,6,cada 24 horas,1 tableta,,30;90,25 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Heparina,Solución inyectable Heparina sódica equivalente a 1000,2,,18,cada 12 horas;cada 8 horas,1 ampolleta,,3;7,"20,000 UI",urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Heparina,Solución inyectable Heparina sódica equivalente a 5000,2,,18,cada 12 horas;cada 8 horas,1 ampolleta,,3;7,"20,000 UI",urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Claritromicina,Suspensión el 2.50 g,2,J01;J02;J15;J18;A56;K29,6,cada 12 horas,5 mL,,7;10,1 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+N: azitromicina,Suspensión 200 mg,1,J01;J02;J15;A56;A04;A75,6,cada 24 horas,5 mL,,3;5,500 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Claritromicina,Cada tableta 500 mg,2,J01;J02;J15;J18;A56;K29,6,cada 12 horas,1 tableta,,7;10,1 g,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Quetiapina,Cada tableta 25 mg,2,F20;F31;F32;F51,13,cada 12 horas,1 tableta,,30;90,800 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Amoxicilina / ácido clavulánico,Suspensión oral 6.0 g / 0.429 mg,2,J01;J15;J18;N30;N39;L03;H66;K65,3,cada 8 horas,5 mL,,5;7,1.75 g de amoxicilina,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Hidroxicloroquina,Tableta 200 mg,2,M05;M32;B50;L93;M35,6,cada 12 horas,1 tableta,,30;90,400 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Benralizumab,Solución inyectable 30 mg,2,J45,12,cada 28 días;cada 56 días,1 jeringa,,56;112,30 mg por dosis,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Mepolizumab,Solución inyectable: 100 mg,2,J45,6,cada 28 días,1 jeringa,,56;112,100 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dolutegravir,Tableta 5 mg / 10 mg,2,B20;B21;B22;B23;B24;Z21,4,cada 24 horas,1 tableta,,30;90,50 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dolutegravir,Tableta 26.3 mg / 25 mg,2,B20;B21;B22;B23;B24;Z21,4,cada 24 horas,1 tableta,,30;90,50 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Doravirina,Tableta 100 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,100 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Doravirina / lamivudina / tenofovir disoproxil fumarato,Tableta 100 mg / 300 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromuro de tiotropio,Solución para inhalación 0.226 mg,2,J44;J45,18,cada 24 horas,1 cápsula inhalada,,30;90,1 cápsula,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromuro de ipratropio/fenoterol,Aerosol 0.394 mg / 0.938 mg,2,J44;J45;J20,6,cada 8 horas,2 inhalaciones,,3;7,8 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Claritromicina,Solución inyectable 500 mg,2,,6,cada 12 horas,1 ampolleta,,7;10,1 g,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cefixima,Cápsula 200 mg,2,J01;J15;N30;N39;A09;A54;J02,6,cada 12 horas;cada 24 horas,1 cápsula,,5;7,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cefixima,Cada cápsula 400 mg,2,J01;J15;N30;N39;A09;A54;J02,6,cada 12 horas;cada 24 horas,1 cápsula,,5;7,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Cefixima,Suspensión oral 100 mg,2,J01;J15;N30;N39;A09;A54;J02,6,cada 12 horas;cada 24 horas,5 mL,,5;7,400 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Lidocaína,Parche adhesivo 700 mg,2,,,dosis única,1 parche,,1,300 mg (4.5 mg/kg),urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Adalimumab,Solución inyectable 20 mg,2,L40;M05;M06;K50;K51,4,cada 14 días,1 pluma,,28;56,40 mg cada 14 días,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida-formoterol,/4.5g cada una. aerosol 1.220 mg / 0.700 mg,2,J45;J44,6,cada 12 horas,2 inhalaciones,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida-formoterol,Aerosol 2.430 mg / 0.700 mg,2,J45;J44,6,cada 12 horas,2 inhalaciones,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ustekinumab,Solución inyectable 90 mg,2,L40;K50;M07,12,cada 12 semanas,1 jeringa,,84;168,90 mg por dosis,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Doxiciclina,Solución solución 25.370 mg / 20 mg,2,A56;A27;A75;J15;A92;A77;L70,8,cada 12 horas,5 mL,,7;14,200 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Liofilizado estandarizado de lisados bacterianos,Cápsula 3.5 mg,2,J40;J44;J31;J35;J03,6,cada 24 horas,1 cápsula,,30;90,7 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Furoato de fluticasona/umeclidinio/vilanterol,Polvo 100 mcg / 74.200 mcg / 62.5 mcg / 40 mcg,2,J44;J45,18,cada 24 horas,1 sobre,,30;90,1 inhalación,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dupilumab,Solución inyectable 300 mg,2,L20;J45;J33,6,cada 14 días,1 jeringa,,28;84,600 mg en dosis inicial; después 300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Omalizumab,Solución inyectable 75 mg/0.5 mL,2,J45;L50,6,cada 14 días;cada 28 días,1 jeringa,,56;112,375 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Omalizumab,Solución inyectable 150 mg/1 mL,2,J45;L50,6,cada 14 días;cada 28 días,1 jeringa,,56;112,375 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Vortioxetina,Tableta recubierta 10 mg,2,F32;F33,18,cada 24 horas,1 tableta,,30;60,20 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Brexpiprazol,Tableta 0.50mg,2,F20;F32;F33,18,cada 24 horas,1 tableta,,30;60,4 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Brexpiprazol,Tableta 1.00 mg,2,F20;F32;F33,18,cada 24 horas,1 tableta,,30;60,4 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Brexpiprazol,Tableta 2.00 mg,2,F20;F32;F33,18,cada 24 horas,1 tableta,,30;60,4 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Brexpiprazol,Tableta 3.00 mg,2,F20;F32;F33,18,cada 24 horas,1 tableta,,30;60,4 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ácido tranexámico,Solución inyectable indicado de las general 100 mg / 1 mL / 5 mL,2,,,cada 8 horas,1 ampolleta,,3;5,4 g,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Adalimumab,Solución inyectable 80 mg,2,L40;M05;M06;K50;K51,4,cada 14 días,1 pluma,,28;56,40 mg cada 14 días,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dolutegravir / lamivudina,Tableta 50 mg / 300 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ácido tranexámico,Solución inyectable 500 mg / 5mL,2,,,cada 8 horas,1 ampolleta,,3;5,4 g,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Carboximaltosa férrica,Solucion inyectable 500 mg,2,D50;D63;N18,14,dosis única;cada 7 días,1 ampolleta,,1;14,"1,000 mg por semana",ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Risankizumab,Solución la 150 mg,2,L40,18,cada 12 semanas,5 mL,,84;168,150 mg por dosis,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Damoctocog alfa pegol,Solución inyectable 500 UI,2,D66,12,cada 7 días;cada 3 días,1 frasco ámpula,,28;56,50 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Damoctocog alfa pegol,"Ui de polvo liofilizado, jeringa prellenada con 2.5 ml de diluyente, adaptador",2,D66,12,cada 7 días;cada 3 días,1 sobre,,28;56,50 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Damoctocog alfa pegol,Solución inyectable Damoctocog alfa pegol 2000,2,D66,12,cada 7 días;cada 3 días,1 frasco ámpula,,28;56,50 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Damoctocog alfa pegol,Solución inyectable Damoctocog alfa pegol 3000,2,D66,12,cada 7 días;cada 3 días,1 frasco ámpula,,28;56,50 UI/kg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dolutegravir,Tableta dispersable. 5.260 mg / 5 mg,2,B20;B21;B22;B23;B24;Z21,4,cada 24 horas,1 tableta,,30;90,50 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Faricimab,Solución inyectable 6 mg,2,H35;E11,18,cada 28 días,1 inyección intravítrea,,28;56,6 mg por inyección,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levonorgestrel,Sistema de 52 mg,2,Z30;Z31;N92;N94,14,dosis única;cada 24 horas,1 unidad,,1;21,1.5 mg en anticoncepción de emergencia,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Budesonida/ glicopirronio/ fumarato de formoterol,Suspensión para inhalación 160 µg / 9.0 µg / 7.2 µg / 5.0 µg,2,J44,18,cada 12 horas,2 inhalaciones,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Abrocitinib,Tableta 100 mg,2,L20,12,cada 24 horas,1 tableta,,30;60,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Abrocitinib,Tableta 200 mg,2,L20,12,cada 24 horas,1 tableta,,30;60,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bimekizumab,Solución inyectable 160 mg / 1 mL,2,L40;M07,18,cada 28 días,2 jeringas,,84;168,320 mg por dosis,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tiotropio/olodaterol,Solución para inhalación Bromuro de Tiotropio monohidrato (Tiotro,2,J44,18,cada 24 horas,2 inhalaciones,,30;90,2 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Desvenlafaxina,Tableta 50 mg,2,F32;F33;F41,18,cada 24 horas,1 tableta,,30;60,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Desvenlafaxina,Tableta 100 mg,2,F32;F33;F41,18,cada 24 horas,1 tableta,,30;60,200 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Melatonina,Tableta 3.0 mg,2,G47;F51,18,cada 24 horas,1 tableta,,14;30,5 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Melatonina,Capsula 3.0 mg,2,G47;F51,18,cada 24 horas,1 cápsula,,14;30,5 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Melatonina,Capsula 5.0 mg,2,G47;F51,18,cada 24 horas,1 cápsula,,14;30,5 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Zolpidem,Tableta. 10 mg,2,G47;F51,18,cada 24 horas,1 tableta,,3;7,10 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Efavirenz/lamivudina/tenofovir disoproxil fumarato,Tableta 400 mg / 300 mg,2,B20;B21;B22;B23;B24;Z21,12,cada 24 horas,1 tableta,,30;90,1 tableta,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Erdosteína,Cápsula 300 mg,2,J40;J44;J20,18,cada 12 horas,1 cápsula,,7;10,600 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+"Calcipotriol, betametasona",Envase con 30 g. espuma 5 mg / 50 mg,2,L40,18,cada 24 horas,Aplicar capa delgada,,28,15 g al día,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dupilumab,Solución inyectable 200 mg,2,L20;J45;J33,6,cada 14 días,1 jeringa,,28;84,600 mg en dosis inicial; después 300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tezepelumab,Solución inyectable 210 mg/ 1.91 mL,2,J45,12,cada 28 días,1 jeringa,,56;112,210 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ibuprofeno,Solucion inyectable 400 mg/100 mL,2,,6,cada 8 horas,1 ampolleta,5-10 mg/kg,3;5,"1,200 mg (niños 30-40 mg/kg/día)",urgencias,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ibuprofeno,Con instructivo anexo solucion inyectable 600 mg/100 mL,2,,6,cada 8 horas,1 ampolleta,5-10 mg/kg,3;5,"1,200 mg (niños 30-40 mg/kg/día)",urgencias,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Aflibercept,Solución inyectable 114.3 mg,2,H35;E11,18,cada 28 días,1 inyección intravítrea,,28;56,2 mg por inyección,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nirmatrelvir/ritonavir,Tableta 150 mg / 100 mg,2,U07;B34,12,cada 12 horas,3 tabletas (2 nirmat. + 1 riton.),,5,300 mg / 100 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fostemsavir,Tableta liberación prolongada 724.56 mg / 600.00 mg,2,B20;B21;B22;B23;B24;Z21,18,cada 12 horas,1 tableta,,30;90,"1,200 mg",ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Beclometasona/ formoterol/ glicopirronio,Cada dosis 87 µg / 5 µg / 9 µg,2,J44;J45,18,cada 12 horas,1 unidad,,30;90,4 inhalaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Dextropropoxifeno,Cápsula o comprimido 65 mg,2,R52;M54;G89,18,cada 8 horas,1 cápsula,,3;5,390 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Nalbufina,Solución inyectable 10 mg,2,,18,cada 6 horas,1 ampolleta,,1,160 mg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Naloxona,Solución inyectable 0.4 mg,2,,,dosis única,1 ampolleta,,1,10 mg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tramadol-paracetamol,Tableta 37.5 mg / 325.0 mg,2,M54;R52;G89,16,cada 8 horas,1 tableta,,3;5,8 tabletas (300 mg de tramadol),ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Buprenorfina,Parche 30 mg,2,G89;C80;M54,18,cada 7 días;cada 12 horas,1 parche,,7;14,20 µg/h en parche; 1.6 mg al día sublingual,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Buprenorfina,Parche 20 mg,2,G89;C80;M54,18,cada 7 días;cada 12 horas,1 parche,,7;14,20 µg/h en parche; 1.6 mg al día sublingual,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Buprenorfina,Tableta sublingual 0.2 mg,2,G89;C80;M54,18,cada 7 días;cada 12 horas,1 tableta,,7;14,20 µg/h en parche; 1.6 mg al día sublingual,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Morfina,Tableta o cápsula de liberación prolongada 100 mg,2,C80;G89;R52,18,cada 4 horas;cada 12 horas,1 cápsula,,14;30,120 mg (por especialista),ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Morfina,Tableta o cápsula de liberación prolongada 60 mg,2,C80;G89;R52,18,cada 4 horas;cada 12 horas,1 cápsula,,14;30,120 mg (por especialista),ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Midazolam,Tableta 7.5 mg,2,F51;G47,18,cada 24 horas,1 tableta,,3;7,15 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Hidromorfona,Tableta 2 mg,2,C80;G89;R52,18,cada 12 horas;cada 24 horas,1 tableta,,14;30,64 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Codeína con efedrina,Tableta 20 mg / 10 mg,2,R05;J20;J40,12,cada 8 horas,1 tableta,,3;5,240 mg de codeína,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Alprazolam,Tableta 2.0 mg,1,F41;F40;F51,18,cada 8 horas,1 tableta,,14;30,4 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Ciclopentolato,Solución oftálmica Clorhidrato de Ciclopentolato mg.,2,H52;H20,,dosis única,1 gota,,1,2 aplicaciones,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Levomepromazina,Tableta 25 mg,2,F20;F23;F41;F51,18,cada 8 horas,1 tableta,,14;30,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Triazolam,Tableta 0.125 mg,1,G47;F51,18,cada 24 horas,1 tableta,,3;7,0.25 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Trifluoperazina,Gragea o tableta 5 mg,2,F20;F41;F23,6,cada 12 horas,1 gragea,,30,20 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Haloperidol,Solución inyectable 5 mg,2,,3,cada 8 horas;cada 12 horas,1 ampolleta,,14;30,20 mg,urgencias,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Litio,Tableta 300 mg,2,F31;F25,12,cada 8 horas,1 tableta,,30;90,"1,800 mg",ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Clozapina,Comprimido 100 mg,2,F20;F25,18,cada 12 horas,1 comprimido,,30;90,900 mg,ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Risperidona,Solucion oral 1 mg,2,F20;F25;F31;F84,5,cada 12 horas,5 mL,,30;90,6 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Imipramina,Gragea o tableta 25 mg,1,F32;F33;F41;N39;F98,6,cada 24 horas,1 gragea,,30;60,150 mg (niños 2.5 mg/kg),ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fentanilo,Parche 4.2 mg,2,C80;G89;R52,18,cada 72 horas;cada 8 horas,1 parche,,30,100 µg/h en parche; 400 µg cada 4 horas en dolor irruptivo,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Morfina,Tableta 30 mg,2,C80;G89;R52,18,cada 4 horas;cada 12 horas,1 tableta,,14;30,120 mg (por especialista),ambulatorio,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oxicodona,Tableta de liberación prolongada Clorhidrato de Oxicodona 20,2,C80;G89;R52,18,cada 12 horas,1 tableta,,14;30,80 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oxicodona,Tableta de liberación prolongada Clorhidrato de Oxicodona 10,2,C80;G89;R52,18,cada 12 horas,1 tableta,,14;30,80 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Flumazenil,Solución inyectable 0.5 mg,2,,,dosis única,1 ampolleta,,1,1 mg,urgencias,B,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Isotretinoina,Cápsula 20 mg,2,L70,12,cada 24 horas,1 cápsula,,120;180,1 mg/kg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Haloperidol,Solución oral 2 mg,2,F20;F23;F29;F10,3,cada 8 horas;cada 12 horas,5 mL,,14;30,20 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Flunitrazepam,Comprimido 1 mg,1,F51;G47,18,cada 24 horas,1 comprimido,,3;7,2 mg,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Bromazepam,Comprimido 3 mg,1,F41;F40,18,cada 12 horas,1 comprimido,,14;30,18 mg,ambulatorio,D,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Anfebutamona o bupropión,Tableta o gragea de liberación prolongada 150 mg,2,F32;F33;F17,18,cada 24 horas,1 gragea,,30;60,300 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Metadona,Solución 10 mg,2,F11;C80;G89,18,cada 12 horas,5 mL,,30,120 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tapentadol,Tableta de liberación prolongada 50 mg,2,C80;G89;M54,18,cada 12 horas,1 tableta,,14;30,500 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tapentadol,Tableta de liberación prolongada 100 mg,2,C80;G89;M54,18,cada 12 horas,1 tableta,,14;30,500 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Buprenorfina,Parche 5 mg,2,G89;C80;M54,18,cada 7 días;cada 12 horas,1 parche,,7;14,20 µg/h en parche; 1.6 mg al día sublingual,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Buprenorfina,Velocidad nominal de liberación: 5µg/h (a través de un periodo de 7 días). parch,2,G89;C80;M54,18,cada 7 días;cada 12 horas,1 unidad,,7;14,20 µg/h en parche; 1.6 mg al día sublingual,ambulatorio,X,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oxicodona,Tableta de liberación prolongada Clorhidrato de oxicodona 40,2,C80;G89;R52,18,cada 12 horas,1 tableta,,14;30,80 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tramadol,Tableta de liberación prolongada 150 mg,2,C80;G89;M54;R52,12,cada 12 horas,1 tableta,,7;14,400 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Tramadol,Tableta de liberación prolongada 200 mg,2,C80;G89;M54;R52,12,cada 12 horas,1 tableta,,7;14,400 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oxicodona / naloxona,Tableta de liberación prolongada 5 mg,2,C80;G89;R52,18,cada 12 horas,1 tableta,,14;30,80 mg de oxicodona,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oxicodona / naloxona,Tableta de liberación prolongada 10 mg / 5 mg,2,C80;G89;R52,18,cada 12 horas,1 tableta,,14;30,80 mg de oxicodona,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Oxicodona / naloxona,Tableta de liberación prolongada 20 mg,2,C80;G89;R52,18,cada 12 horas,1 tableta,,14;30,80 mg de oxicodona,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fentanilo,Tableta bucal efervescente 0.157 mg / 0.100 mg,2,C80;G89;R52,18,cada 72 horas;cada 8 horas,1 tableta,,30,100 µg/h en parche; 400 µg cada 4 horas en dolor irruptivo,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fentanilo,Tableta bucal efervescente bucal 0.314 mg / 0.200 mg,2,C80;G89;R52,18,cada 72 horas;cada 8 horas,1 tableta,,30,100 µg/h en parche; 400 µg cada 4 horas en dolor irruptivo,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fentanilo,Tableta bucal efervescente bucal 0.628 mg / 0.400 mg,2,C80;G89;R52,18,cada 72 horas;cada 8 horas,1 tableta,,30,100 µg/h en parche; 400 µg cada 4 horas en dolor irruptivo,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fentanilo,Tableta bucal efervescente bucal 0.943 mg / 0.600 mg,2,C80;G89;R52,18,cada 72 horas;cada 8 horas,1 tableta,,30,100 µg/h en parche; 400 µg cada 4 horas en dolor irruptivo,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Fentanilo,Tableta bucal efervescente bucal 1.257 mg / 0.800 mg,2,C80;G89;R52,18,cada 72 horas;cada 8 horas,1 tableta,,30,100 µg/h en parche; 400 µg cada 4 horas en dolor irruptivo,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sulpirida,Tabletas o cápsulas 50 mg,2,F20;F32;K30;R42,12,cada 8 horas,1 cápsula,,14;30,800 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Sulpirida,Cada cápsula 200 mg,2,F20;F32;K30;R42,12,cada 8 horas,1 cápsula,,14;30,800 mg,ambulatorio,C,CNIS 2025; nivel de atención: CByC 2011; posología: ficha técnica
+Flupentixol,Solucion inyectable Decanoato de flupentixol 20,2,F20;F25;F29;F31,18,cada 21 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Zuclopentixol,Solución inyectable 200 mg,2,F20;F25;F29;F31,18,cada 14 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Risperidona,Suspensión inyectable de liberación prolongada 25 mg,2,F20;F25;F29;F31,18,cada 14 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Haloperidol,Solución inyectable 50 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspension inyectable de liberacion prolongada 150 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspension inyectable de liberacion prolongada 100 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspension inyectable de liberacion prolongada 75 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspension inyectable de liberacion prolongada 50 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspensión inyectable de liberación prolongada 525 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspensión inyectable de liberación prolongada 350 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspensión inyectable de liberación prolongada 263 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad
+Paliperidona,Suspensión inyectable de liberación prolongada 175 mg,2,F20;F25;F29;F31,18,cada 28 días,1 aplicación (la aplica enfermería),,28,Según la ficha; una aplicación por intervalo,ambulatorio,C,CNIS 2025; antipsicótico de depósito: se receta y enfermería lo aplica en la unidad

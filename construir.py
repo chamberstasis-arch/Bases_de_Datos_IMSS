@@ -165,6 +165,7 @@ def construir_base(base, recrear, carga):
     salida = paso('Listar lo que falta por investigar (sql/34_pendientes.sql)', psql('-f', 'sql/34_pendientes.sql'))
     print('\n'.join('    ' + linea for linea in salida.rstrip().split('\n')[-8:]))
     print('    (el detalle de cada pendiente: psql -d imss -f sql/34_pendientes.sql)')
+    paso('Quitar las vistas, que solo servían para validar (sql/39_quitar_vistas.sql)', psql('-f', 'sql/39_quitar_vistas.sql'))
     paso('Generar el diagrama y el esquema en texto', script('modelo/generar_diagrama.py'), mostrar=True)
 
 def main():

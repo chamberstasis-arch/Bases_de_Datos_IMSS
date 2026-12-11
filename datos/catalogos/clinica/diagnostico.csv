@@ -1003,3 +1003,11 @@ diagnostico_id,clave_cie10,descripcion,categoria
 1002,N71.9,Enfermedad inflamatoria del útero no especificada (endometritis),Enfermedades del sistema genitourinario
 1003,N73.9,Enfermedad inflamatoria pélvica femenina no especificada,Enfermedades del sistema genitourinario
 1004,N97.9,Infertilidad femenina de origen no especificado,Enfermedades del sistema genitourinario
+1005,B85.0,Pediculosis debida a Pediculus humanus capitis,Enfermedades infecciosas y parasitarias
+1006,B86,Escabiosis,Enfermedades infecciosas y parasitarias
+1007,E23.0,Hipopituitarismo (incluye déficit de hormona de crecimiento),"Enfermedades endocrinas, nutricionales y metabólicas"
+1008,E29.1,Hipofunción testicular (hipogonadismo masculino),"Enfermedades endocrinas, nutricionales y metabólicas"
+1009,E72.0,Trastornos del transporte de aminoácidos (incluye cistinosis),"Enfermedades endocrinas, nutricionales y metabólicas"
+1010,E84.0,Fibrosis quística con manifestaciones pulmonares,Afecciones perinatales y anomalías congénitas
+1011,D84.1,Defecto del sistema del complemento (angioedema hereditario),Enfermedades de la sangre y órganos hematopoyéticos
+1012,G89.2,Dolor crónico no clasificado en otra parte,Enfermedades del sistema nervioso

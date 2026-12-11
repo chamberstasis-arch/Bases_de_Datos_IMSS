@@ -132,7 +132,7 @@ Lo que debe cumplirse:
 | `curp` | formato oficial, con su dígito verificador; las posiciones 5 a 10 son la fecha de nacimiento (AAMMDD) y la 11 el sexo. Una persona puede tener hasta dos registros, uno como asegurado y otro como beneficiario (ver §3) |
 | `nss` | 11 dígitos; el último es el verificador (algoritmo de Luhn). Quien cotiza tiene el suyo; un beneficiario lleva el de su titular |
 | `tipo_registro` | `asegurado` (quien cotiza, con su NSS) o `beneficiario` (familiar, con el NSS de su titular). No cambia después del alta |
-| `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un registro de beneficiario va su parentesco: `CONY`, `HIJO`…, y se recalcula solo (§3). Ejemplo: `1M1990OR` |
+| `agregado_medico` | número de la persona dentro del NSS (1, 2…), sexo (`M` hombre, `F` mujer), año de nacimiento y tipo de asegurado: `OR` ordinario, `ES` estudiante, `PE` pensionado, `FA` familiar, `VO` voluntario. En un registro de beneficiario va su parentesco: `CONY`, `HIJO`…, y lo captura quien da de alta el registro (§3); la base lo valida. Ejemplo: `1M1990OR` |
 | `sexo` | `H` o `M`, el mismo que dice la CURP |
 | nombre y domicilio | `nombres`, `primer_apellido`, `calle`, `numero_exterior`, `colonia`, `municipio` y `estado` no van en blanco |
 | `codigo_postal` | 5 dígitos, del estado del domicilio (la Ciudad de México va de 01 a 16): lo exige un disparador |
@@ -159,7 +159,7 @@ SELECT t.derechohabiente_id, f.derechohabiente_id, 'CONY'
   FROM derechohabiente t, derechohabiente f
  WHERE t.curp = 'PELJ900101HDFRPN07' AND t.tipo_registro = 'asegurado'
    AND f.curp = 'GAMA920315MDFRRN02' AND f.tipo_registro = 'beneficiario';
--- automático: el registro de beneficiario de Ana toma el NSS del titular y su agregado se recalcula
+-- el registro de Ana ya trae el NSS de su titular y su agregado: la base los valida, no los calcula
 
 INSERT INTO adscripcion (derechohabiente_id, consultorio_id, turno, fecha_inicio)
 SELECT derechohabiente_id, 25, 'matutino', CURRENT_DATE FROM derechohabiente WHERE curp = 'GAMA920315MDFRRN02';
@@ -181,9 +181,10 @@ que su modalidad admita beneficiarios.
 **Historial y agregado médico.** `beneficiario` guarda un registro por alta: al cambiar de titular o de parentesco
 (un `HIJO` que cumple 16 y pasa a `HEST`), se da de baja el registro vigente (`fecha_baja`) y se inserta uno nuevo.
 La misma pareja de titular y familiar puede repetirse, pero solo una vez sin baja. El agregado médico vive solo en
-`derechohabiente`: cada registro nuevo recalcula, en el registro de beneficiario del familiar, el NSS (el del
-titular) y el agregado (primer número libre en ese NSS, sexo, año de nacimiento y parentesco) con el registro de
-fecha de alta más reciente. El agregado anterior no se guarda: el historial es el de `beneficiario`.
+`derechohabiente`, y es un campo capturado (R12): quien da de alta un registro de beneficiario escribe en el registro del
+familiar el NSS del titular y el agregado (número libre en ese NSS, sexo, año de nacimiento y parentesco del registro de
+fecha de alta más reciente). La base ya no los recalcula: valida el formato, el sexo y el año al insertar, y la revisión en
+bloque señala el NSS o el parentesco que no coinciden con el titular. El historial es el de `beneficiario`.
 
 **Si el familiar ya es asegurado.** Una persona puede tener dos registros: el suyo como asegurado y otro como
 beneficiario, con el NSS de su titular y su parentesco en el agregado médico. Cada registro tiene su expediente.

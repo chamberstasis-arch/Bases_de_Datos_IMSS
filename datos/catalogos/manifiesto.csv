@@ -18,6 +18,7 @@ afiliacion/puesto.csv,regla,,189,Parte-2.zip:Catalogos final v20/modulo_1/puesto
 afiliacion/modalidad.csv,carga,modalidad,15,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/06_modalidad.csv,modalidades de aseguramiento
 laboratorio/estudio.csv,carga,estudio,631,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,estudios de laboratorio y de gabinete
 laboratorio/estudio_area.csv,apoyo,,631,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/11_estudio.csv,área médica que realiza cada estudio (apoya al generador)
+clinica/medicamento_zip.csv,apoyo,,1847,Parte-2.zip:Catalogos final v20/07_medicamentos_cbm/medicamento_clave_final.csv,"clave del catálogo, grupo terapéutico y nivel de atención (Estudios.zip) de cada medicamento (apoya a las reglas)"
 laboratorio/estudio_laboratorio.csv,carga,estudio_laboratorio,469,depuración,subtipo laboratorio: grupo y muestra
 laboratorio/estudio_gabinete.csv,carga,estudio_gabinete,162,depuración,"subtipo gabinete: modalidad, contraste y preparación"
 laboratorio/equivalencia_estudio.csv,apoyo,,74,depuración,cada estudio del proyecto (1–74) y los estudio_id oficiales en que se reparte (apoya al generador)
@@ -26,7 +27,7 @@ laboratorio/detalle_estudio.csv,carga,detalle_estudio,684,Parte-2.zip:Catalogos 
 clinica/especialidad.csv,carga,especialidad,75,Parte-0.zip:Catalogos_BD_IMSS_v18/01_carga_directa_postgresql/04_especialidad.csv,especialidades médicas
 clinica/medicamento.csv,carga,medicamento,1864,Parte-2.zip:Catalogos final v20/07_medicamentos_cbm/medicamento_clave_final.csv + datos/reglas/medicamentos.csv + complementos/medicamentos_nuevos.csv,"presentaciones del cuadro básico (nombre, presentación y vía)"
 clinica/farmacia.csv,carga,farmacia,1472,datos/fuentes/farmacia.csv,"farmacia de cada unidad: su área de categoría farmacia, con su nombre"
-clinica/diagnostico.csv,apoyo,,1004,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/diagnostico.csv,claves CIE-10 del catálogo
+clinica/diagnostico.csv,apoyo,,1012,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/diagnostico.csv,claves CIE-10 del catálogo
 clinica/sintoma.csv,apoyo,,1000,Parte-0.zip:Catalogos_BD_IMSS_v18/02_catalogos_apoyo_poblado/sintoma.csv,síntomas para las notas médicas
 clinica/triage_color.csv,regla,,5,datos/fuentes/complementos,colores del triage con su tiempo máximo
 clinica/triage_signo.csv,regla,,41,Parte-1.zip:Catalogos final v20/05_urgencias_signos_vitales/triage_colores.csv,rangos de cada signo por color

@@ -1905,7 +1905,10 @@ def generar_estado(k):
         if info['muerte'] is not None:
             continue                                            # defunción fija de un caso extremo
         if info['rol'] != 'padre' and anio < 1971 and R.random() < 0.15:    # defunciones recientes, para que haya egresos por defunción
-            info['muerte'] = fecha_entre(max(date(2026, 2, 1), info['nac'] + timedelta(days=365 * 55)), HOY - timedelta(days=5))
+            desde = max(date(2026, 2, 1), info['nac'] + timedelta(days=365 * 55), *(r[4] + timedelta(days=30) for r in reg_de[p]),
+                        *(a[5] + timedelta(days=30) for a in afil[p]))     # después de su último registro o afiliación
+            if desde < HOY - timedelta(days=5):
+                info['muerte'] = fecha_entre(desde, HOY - timedelta(days=5))
             continue
         if info['rol'] == 'padre':
             prob = 0.05                                         # su derecho se mantiene mientras viven

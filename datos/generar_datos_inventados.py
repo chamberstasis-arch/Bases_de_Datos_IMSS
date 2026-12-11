@@ -155,7 +155,9 @@ ESPECIALIDAD_DEL_AREA = {'Pediatría Médica': 'Pediatría', 'Oncología Quirúr
 # quién libera los estudios de cada área (la regla admite laboratorista, técnico radiólogo o químico)
 LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: ('quimico', 1),
           46: ('tecnico_radiologo', 2), 50: ('tecnico_radiologo', 1), 52: ('tecnico_radiologo', 1),
-          53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1)}
+          53: ('tecnico_radiologo', 1), 54: ('tecnico_radiologo', 1), 61: ('tecnico_radiologo', 1), 62: ('tecnico_radiologo', 2)}
+# Gabinete de alta especialidad: además del técnico, su médico (Medicina Nuclear y Hemodinamia, R6)
+ESPECIALISTA_GABINETE = {61: 'Medicina Nuclear e Imagenología Molecular', 62: 'Cardiología Intervencionista'}
 # Triage: los rangos que definen cada color y el color según la gravedad están en datos/reglas (triage_colores.csv,
 # triage_gravedad.csv); se leen en G.triage y G.color_por_gravedad.
 COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
@@ -903,6 +905,9 @@ def preparar(n_total, cobertura=False):
         for area, (puesto, cuantos) in LIBERA.items():
             if area in G.areas[u]:
                 G.liberadores[(u, area)] = [plaza(u, area, puesto) for _ in range(cuantos * extra)]
+        for area, esp in ESPECIALISTA_GABINETE.items():
+            if area in G.areas[u] and esp in G.especialidad:
+                plaza(u, area, 'medico', esp)
         if 46 in G.areas[u] and not es_umf:
             plaza(u, 46, 'medico', 'Imagenología Diagnóstica y Terapéutica')
         if 47 in G.areas[u]:
@@ -1121,6 +1126,7 @@ def preparar_listas(h):
 
     G.med_clave, G.med_cat = tabla('medicamentos_diagnostico', med, 'medicamento')
     G.est_clave, G.est_cat = tabla('estudios_diagnostico', lambda x: buscar_en(est_id, texto(x['estudio']), 'estudios_diagnostico'), 'estudio')
+    G.est_clave_piso, _ = tabla('estudios_diagnostico_piso', lambda x: buscar_en(est_id, texto(x['estudio']), 'estudios_diagnostico_piso'), 'estudio')
     G.med_urg, G.med_iny = [], defaultdict(list)
     for x in RG.leer('medicamentos_urgencias'):
         m = med(x)
@@ -3261,7 +3267,7 @@ def generar_estado(k):
                 filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, cant))
 
     # ------------------------------------------------------------------ estudios
-    def unidad_de(u, n, urgente):
+    def unidad_de(u, n, urgente, referir=False):
         """Unidad donde se hace el estudio n (estudio_id nuevo) pedido en u: la misma en urgencias y en un hospital; desde una
         UMF, ella misma si tiene el área del estudio o, si no, su unidad de referencia (laboratorio o imagenología).
         Debe ser de un nivel de atención >= estudio.nivel_atencion_minimo (H10); si no lo es, None."""
@@ -3270,16 +3276,16 @@ def generar_estado(k):
         if not urgente and (u, 'lab') in G.ref:
             candidatas.append(G.ref[(u, 'lab' if e['clase'] == 'laboratorio' else 'img')])
         sirve = next((x for x in candidatas if x is not None and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
-        if sirve is None and not urgente:                      # referencia a un hospital o UMAE del estado del nivel que pide
+        if sirve is None and referir and not urgente:         # referencia a un hospital o UMAE del estado del nivel que pide
             sirve = next((x for x in sorted(hospitales + altas) if e['area'] in G.areas[x] and (x, e['area']) in G.liberadores
                           and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
         return sirve
 
-    def apto_est(i, sexo, e, u, urgente):
+    def apto_est(i, sexo, e, u, urgente, referir=False):
         """¿Se puede pedir el pedido i a una persona de ese sexo y edad en la unidad u? (unidad de nivel suficiente, con el área
         y con quién libere; regla de sexo y edad)"""
         regla = G.estudio_regla.get(i)
-        lugares = [(unidad_de(u, n, urgente), G.est_nuevo[n]['area']) for n in G.equiv[i]]
+        lugares = [(unidad_de(u, n, urgente, referir), G.est_nuevo[n]['area']) for n in G.equiv[i]]
         return (all(ur is not None and area in areas[ur] and (ur, area) in G.liberadores for ur, area in lugares)
                 and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
 
@@ -3327,9 +3333,10 @@ def generar_estado(k):
         # estado cubre los estudios que le tocan (id módulo número de estados), con pacientes de su sexo y edad, en una unidad
         # del nivel que pide, prefiriendo una cita con un diagnóstico de los suyos (estudios_diagnostico.csv).
         dx_de_pedido = defaultdict(set)
-        for clave_dx, lista in G.est_clave.items():
-            for i_ in lista:
-                dx_de_pedido[i_].add(clave_dx)
+        for tabla_dx in (G.est_clave, G.est_clave_piso):
+            for clave_dx, lista in tabla_dx.items():
+                for i_ in lista:
+                    dx_de_pedido[i_].add(clave_dx)
         barajadas = [c for c in citas if c['estado'] == 'atendida' and c.get('destino') != 'defuncion' and c['tipo'] != 'urgencia'
                      and c['fh'].date() <= HOY - timedelta(days=45) and muerte_dt(c['p']) > c['fh'] + timedelta(days=30)]
         R.shuffle(barajadas)
@@ -3344,7 +3351,7 @@ def generar_estado(k):
             for paso in range(min(len(barajadas), 6000)):
                 c_ = barajadas[(inicio + paso) % len(barajadas)]
                 sx_, ed_ = personas[c_['p']]['sexo'], edad(personas[c_['p']]['nac'], c_['fh'].date())
-                if apto_est(pid, sx_, ed_, c_['u'], False):
+                if apto_est(pid, sx_, ed_, c_['u'], False, True):
                     candidatas.append((c_, sx_, ed_))
                     if len(candidatas) >= 60:
                         break
@@ -3421,13 +3428,13 @@ def generar_estado(k):
         cita_area = {}                                          # área -> (cita, hora agendada)
         if estado_s != 'cancelada':
             estado_c = {'completada': 'atendida', 'en_proceso': 'atendida', 'recibida': 'en_atencion'}.get(estado_s, 'programada')
-            for k3, (ur, area_e) in enumerate(dict.fromkeys((unidad_de(u, n, urgente), G.est_nuevo[n]['area']) for n in claves_orden)):
+            for k3, (ur, area_e) in enumerate(dict.fromkeys((unidad_de(u, n, urgente, modo == 'piso'), G.est_nuevo[n]['area']) for n in claves_orden)):
                 cita_area[(ur, area_e)] = ((c['id'], c['fh']) if urgente
                                            else cita_estudios(p, ur, area_e, cita_lab + timedelta(minutes=5 * k3), estado_c, clase_))
         for k_det, i in enumerate(claves_orden):                # i: estudio_id nuevo
             did = len(filas['detalle_solicitud']) + 1
             area_e = G.est_nuevo[i]['area']
-            ur = unidad_de(u, i, urgente)
+            ur = unidad_de(u, i, urgente, modo == 'piso')
             cid_e, fh_e = cita_area.get((ur, area_e), (None, None))
             listo = estado_s == 'completada'
             hecho, validado, entregado = estado_s in ('completada', 'en_proceso'), listo, listo

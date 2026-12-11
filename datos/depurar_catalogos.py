@@ -33,6 +33,7 @@ from pathlib import Path, PurePosixPath
 AQUI = Path(__file__).resolve().parent            # datos/
 RAIZ = AQUI.parent
 FUENTES_DIR = AQUI / 'fuentes'                     # entregas del equipo (Parte-*.zip), sin tocar
+HGZ_CON_HEMODINAMIA = 12                           # HGZ y HGR de mayor capacidad que además tienen Hemodinamia
 COMPLEMENTOS = FUENTES_DIR / 'complementos'        # lo que se escribe a mano
 SALIDA = AQUI / 'catalogos'                        # catálogos depurados: se regeneran completos
 MARCA = '.generado_por_depurar'          # solo se borra una carpeta de salida que tenga esta marca
@@ -615,6 +616,7 @@ class Depuracion:
         self.area_unidad = ordena(self.d['area_unidad'], 'area_unidad_id')
         self.sub_ids = {s['subdelegacion_id'] for s in self.subdelegacion}
         self.amc_en_umf()
+        self.gabinete_de_alta_especialidad()
 
     def amc_en_umf(self):
         """Criterio del equipo para area_unidad (docs/catalogos.md, «Atención Médica Continua en las UMF»). El laboratorio
@@ -677,6 +679,35 @@ class Depuracion:
         for estado in sin_lab:
             self.observar('ooad_sin_laboratorio_en_umf', 'area_unidad', estado,
                           f'ninguna UMF de {estado} tiene laboratorio clínico: sus estudios se hacen en un hospital de su OOAD (criterio del equipo)')
+
+    def gabinete_de_alta_especialidad(self):
+        """R6: Medicina Nuclear y Hemodinamia no estaban en ninguna unidad y 14 estudios de gabinete (gammagrafías, PET y
+        cateterismo) no tenían dónde hacerse. Medicina Nuclear va en los hospitales de especialidades y de oncología y en el
+        de cardiología (tercer nivel); Hemodinamia, en los de especialidades, el de cardiología y el general de alta
+        especialidad, más los HGZ y HGR de mayor capacidad (más áreas), como en la red real. Las filas nuevas van después del
+        último id (no se renumera nada, ni la AMC)."""
+        id_nuc = next(a['area_medica_id'] for a in self.area_medica if a['nombre'] == 'Medicina Nuclear')
+        id_hemo = next(a['area_medica_id'] for a in self.area_medica if a['nombre'] == 'Hemodinamia')
+        areas = defaultdict(set)
+        for r in self.area_unidad:
+            areas[r['unidad_medica_id']].add(r['area_medica_id'])
+        tipo = {u['unidad_medica_id']: u['tipo_unidad_medica_clave'] for u in self.unidad_medica}
+        nuc = [u for u in sorted(tipo, key=int) if tipo[u] in ('HESP', 'HG_UMAE', 'HONCO', 'HCARD')]
+        hemo = [u for u in sorted(tipo, key=int) if tipo[u] in ('HESP', 'HG_UMAE', 'HCARD')]
+        grandes = sorted((u for u in tipo if tipo[u] in ('HGZ', 'HGZMF', 'HGR', 'HGRMF')), key=lambda u: (-len(areas[u]), int(u)))
+        hemo += sorted(grandes[:HGZ_CON_HEMODINAMIA], key=int)
+        nuevo_id = max(int(r['area_unidad_id']) for r in self.area_unidad)
+        for area, unidades, piso, texto in ((id_nuc, nuc, 'Planta Baja - Medicina Nuclear', 'hospitales de especialidades, de oncología y de cardiología (tercer nivel)'),
+                                            (id_hemo, hemo, 'Piso 1 - Hemodinamia', 'hospitales de tercer nivel y los HGZ y HGR de mayor capacidad')):
+            for u in unidades:
+                if area in areas[u]:
+                    continue
+                nuevo_id += 1
+                fila = dict(area_unidad_id=str(nuevo_id), unidad_medica_id=u, area_medica_id=area, piso_ala=piso, estatus='activa')
+                self.area_unidad.append(fila)
+                self.cambio('area_unidad', fila['area_unidad_id'], '(fila)', '', f'unidad {u}, área {area}', f'gabinete_alta_especialidad: {texto}')
+        self.observar('gabinete_alta_especialidad', 'area_unidad', '*',
+                      f'Medicina Nuclear en {len(nuc)} unidades y Hemodinamia en {len(hemo)} (de ellas {HGZ_CON_HEMODINAMIA} HGZ o HGR de mayor capacidad)')
 
     # -------------------------------------------------------------------------------------------- laboratorio
     def laboratorio(self):

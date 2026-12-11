@@ -16,7 +16,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `organizacion/subdelegacion.csv` | 133 |
 | `organizacion/tipo_unidad_medica.csv` | 33 |
 | `organizacion/unidad_medica.csv` | 1,476 |
-| `organizacion/area_unidad.csv` | 21,883 |
+| `organizacion/area_unidad.csv` | 21,922 |
 | `afiliacion/patron.csv` | 566 |
 | `afiliacion/registro_patronal.csv` | 805 |
 | `afiliacion/fraccion.csv` | 276 |
@@ -54,8 +54,8 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `apartados/registro_patronal.csv` | 4 |
 | `apartados/afiliacion.csv` | 31 |
 | `apartados/direccion.csv` | 1 |
-| `bitacora.csv` | 9,659 |
-| `observaciones.csv` | 15 |
+| `bitacora.csv` | 9,698 |
+| `observaciones.csv` | 16 |
 | `manifiesto.csv` | 59 |
 
 ## Para qué sirve cada archivo (manifiesto.csv)
@@ -91,6 +91,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | estado_nombre_inegi | patron | 29 |
 | estado_solo_del_ooad | organo_desconcentrado | 25 |
 | facultativo_exclusivo | afiliacion | 9 |
+| gabinete_alta_especialidad | area_unidad | 39 |
 | modalidad_34_sin_confirmar | puesto | 4 |
 | modalidad_34_sin_confirmar | reglas/registro_grupo | 1 |
 | modalidad_en_registro_imss | afiliacion | 24 |
@@ -122,6 +123,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | amc_empate_de_capacidad | 1 |
 | amc_en_umf | 1 |
 | fuente_sustituida | 1 |
+| gabinete_alta_especialidad | 1 |
 | ooad_sin_laboratorio_en_umf | 1 |
 | posologia_sin_presentacion | 1 |
 | puesto_sin_sinco | 1 |

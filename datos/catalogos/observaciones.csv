@@ -2,6 +2,7 @@ tipo,archivo,llave,detalle
 amc_empate_de_capacidad,area_unidad,11,el corte del orden por capacidad cae dentro de las 35 UMF de 11 áreas: se desempata por la de menor unidad_medica_id
 amc_en_umf,area_unidad,*,"1062 UMF; AMC en 380 (a: 25 que ya la tenían, b: 306 con laboratorio, c: 49 por capacidad, d: 0 por OOAD); laboratorio en 326"
 ooad_sin_laboratorio_en_umf,area_unidad,Colima,ninguna UMF de Colima tiene laboratorio clínico: sus estudios se hacen en un hospital de su OOAD (criterio del equipo)
+gabinete_alta_especialidad,area_unidad,*,Medicina Nuclear en 14 unidades y Hemodinamia en 25 (de ellas 12 HGZ o HGR de mayor capacidad)
 registro_imss_sin_criterio,afiliacion,5134,la PE pasó al registro 669 del IMSS sin criterio geográfico: ni la persona ni la subdelegación 75 tienen uno; revisar con el catálogo de subdelegaciones
 registro_imss_sin_criterio,afiliacion,5146,la PE pasó al registro 669 del IMSS sin criterio geográfico: ni la persona ni la subdelegación 75 tienen uno; revisar con el catálogo de subdelegaciones
 registro_imss_sin_criterio,afiliacion,5180,la PE pasó al registro 669 del IMSS sin criterio geográfico: ni la persona ni la subdelegación 75 tienen uno; revisar con el catálogo de subdelegaciones

@@ -8,7 +8,7 @@ organizacion/organo_desconcentrado.csv,carga,organo_desconcentrado,60,Parte-2.zi
 organizacion/subdelegacion.csv,carga,subdelegacion,133,Parte-2.zip:Catalogos final v20/09_subdelegacion.csv,oficinas de trámites de cada OOAD
 organizacion/tipo_unidad_medica.csv,carga,tipo_unidad_medica,33,Parte-2.zip:Catalogos final v20/02_unidades_medicas/tipo_unidad_medica.csv,clases de unidad médica y su nivel de atención
 organizacion/unidad_medica.csv,carga,unidad_medica,1476,Parte-2.zip:Catalogos final v20/10_unidad_medica.csv,unidades médicas del IMSS
-organizacion/area_unidad.csv,carga,area_unidad,21883,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad.csv,servicios instalados en cada unidad médica
+organizacion/area_unidad.csv,carga,area_unidad,21922,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad.csv,servicios instalados en cada unidad médica
 afiliacion/patron.csv,carga,patron,566,Parte-2.zip:Catalogos final v20/modulo_1/patron_2026_2.csv,patrones con su RFC y domicilio
 afiliacion/registro_patronal.csv,carga,registro_patronal,805,Parte-2.zip:Catalogos final v20/modulo_1/registro_patronal_2026_12.csv,registros patronales (los dígitos 9 y 10 son su modalidad)
 afiliacion/fraccion.csv,apoyo,,276,Parte-2.zip:Catalogos final v20/modulo_1/catalogo_actividades_racerf.csv,fracciones del RACERF (art. 196) con su clase de riesgo
@@ -46,8 +46,8 @@ apartados/patron.csv,apartado,,3,depuración,
 apartados/registro_patronal.csv,apartado,,4,depuración,
 apartados/afiliacion.csv,apartado,,31,depuración,
 apartados/direccion.csv,apartado,,1,depuración,
-bitacora.csv,control,,9659,depuración,
-observaciones.csv,control,,15,depuración,
+bitacora.csv,control,,9698,depuración,
+observaciones.csv,control,,16,depuración,
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/modulo_1/cambios_modulo_1.csv,"los 1,464 cambios del equipo al módulo 1 (por qué cada fila es como es)"
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad_filas_quitadas.csv,las 27 áreas de hospital que el equipo quitó de UMF
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/ReglasNegocio/crecimiento.csv,"peso, estatura e IMC por edad y sexo (M/F): formato distinto del crecimiento.csv de urgencias (H/M); se decide en la fase 5 cuál usa el generador"

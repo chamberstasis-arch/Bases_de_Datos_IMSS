@@ -121,7 +121,7 @@ P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estud
                                         # una incapacidad (HINC)
 P_ERRADICACION = 0.3                    # de las recetas de úlcera o gastritis crónica (K25, K26, K29.5), las que
                                         # erradican H. pylori: siempre el esquema completo
-P_RESURTIBLE = 0.35                     # de las recetas de un control crónico, las que son resurtibles (tres surtidos)
+PLAZO_RECETA = 15                       # días para surtir una receta (M8): el plazo de la receta-vale del IMSS
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
 P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
 P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida de un asegurado abra una incapacidad
@@ -168,9 +168,10 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
              'destino_urgencias', True),
     ('triage', 'triage_id cita_id fecha_hora_inicio fecha_hora_fin color apertura_ocular respuesta_verbal '
                'respuesta_motora', True),
-    ('receta', 'receta_id cita_id folio fecha_expedicion fecha_surtido', True),
+    ('receta', 'receta_id cita_id folio fecha_expedicion fecha_vencimiento', True),
     ('detalle_receta', 'detalle_receta_id receta_id medicamento_id dosis frecuencia duracion_dias cantidad '
-                       'cantidad_surtida', True),
+                       '', True),
+    ('surtido', 'surtido_id detalle_receta_id farmacia_id fecha_hora cantidad', True),
     ('solicitud_estudio', 'solicitud_estudio_id cita_id folio fecha_orden diagnostico_presuntivo fecha_hora_admision '
                           'fecha_hora_cancelacion', True),
     ('detalle_solicitud', 'detalle_solicitud_id solicitud_estudio_id estudio_id cita_id empleado_realiza_id empleado_libera_id '
@@ -227,6 +228,7 @@ DESPLAZA = {
     'triage': {'triage_id': 'triage', 'cita_id': 'cita'},
     'receta': {'receta_id': 'receta', 'cita_id': 'cita'},
     'detalle_receta': {'detalle_receta_id': 'detalle_receta', 'receta_id': 'receta'},
+    'surtido': {'surtido_id': 'surtido', 'detalle_receta_id': 'detalle_receta'},
     'solicitud_estudio': {'solicitud_estudio_id': 'solicitud_estudio', 'cita_id': 'cita'},
     'detalle_solicitud': {'detalle_solicitud_id': 'detalle_solicitud', 'solicitud_estudio_id': 'solicitud_estudio',
                           'cita_id': 'cita'},
@@ -492,6 +494,8 @@ def preparar(n_total, cobertura=False):
     # seguro facultativo, 32), según el catálogo; el generador trata esas modalidades aparte
     with open(os.path.join(RG.CATALOGO, 'modalidad.csv'), newline='', encoding='utf-8') as f:
         G.sin_servicio = {G.modalidad[x['clave']] for x in csv.DictReader(f) if x['servicio_medico'] == 'false'}
+    # sin subsidio, y por eso sin incapacidad: pensionados, continuación voluntaria, facultativo y Seguro de Salud para la Familia (D4)
+    G.sin_incapacidad = {G.modalidad[c] for c in ('PE', '40', '32', '33')}
     sin_benef = {texto(r['clave']) for r in modalidades if texto(r['permite_beneficiarios']) == 'false'}
     assert G.sin_servicio == {G.modalidad['40'], G.modalidad['17']} and sin_benef == {'32', '40'}, (G.sin_servicio, sin_benef)
 
@@ -755,6 +759,11 @@ def preparar(n_total, cobertura=False):
         G.farmacia_de[u] = fid
         base = sorted(G.med) if G.nivel[u] >= 2 else no_iv
         G.surtido[fid] = set(m for m in base if R.random() > (0.04 if G.nivel[u] >= 2 else 0.08))
+    # la farmacia del catálogo (M2) de cada unidad con farmacia, y el horario de la unidad (M7: la entrega cae en él)
+    por_area = {entero(r['area_unidad_id']): entero(r['farmacia_id']) for r in h('farmacia')}
+    G.farmacia_real = {u: por_area[G.areas[u][55]] for u in G.farmacia_de}
+    hora = lambda x: datetime.strptime(x, '%H:%M:%S').time()
+    G.horario = {u: (hora(texto(G.unidades[u]['hora_apertura'])), hora(texto(G.unidades[u]['hora_cierre']))) for u in G.farmacia_de}
 
     # ------------------------------------------------------------------ registros patronales por estado
     # La modalidad de un registro está en las posiciones 9 y 10 de su número: 10 empresas, 32 instituciones educativas
@@ -1627,6 +1636,8 @@ def generar_estado(k):
         p, d = c['p'], c['fh'].date()
         if calidad.get(p) not in ('OR', 'VO') or not 18 <= edad(personas[p]['nac'], d) <= 65 or not vigentes(p, d):
             return
+        if all(a[3] in G.sin_incapacidad for a in vigentes(p, d)):
+            return                                              # D4: solo con un empleo vigente
 
         def choca(ini, dias, propio=None):
             fin = ini + timedelta(days=dias - 1)
@@ -2073,6 +2084,15 @@ def generar_estado(k):
             return R.choice(['cada 8 horas', 'cada 6 horas', 'cada 12 horas en caso de dolor']), R.choice([3, 5, 5, 7])
         return R.choice(['cada 8 horas', 'cada 12 horas', 'cada 24 horas', 'por la noche']), R.choice([5, 7, 10, 14, 30])
 
+    def en_horario(u, cuando):
+        """La hora a la que abre la farmacia si cuando cae antes de abrir o después de cerrar (el día siguiente)."""
+        ap, ci = G.horario[u]
+        if cuando.time() < ap:
+            return datetime.combine(cuando.date(), ap) + timedelta(minutes=R.randrange(0, 60))
+        if cuando.time() > ci:
+            return datetime.combine(cuando.date() + timedelta(days=1), ap) + timedelta(minutes=R.randrange(0, 60))
+        return cuando
+
     for c in citas:
         if c['estado'] != 'atendida' or c['u'] not in G.farmacia_de or c.get('destino') == 'defuncion' or R.random() > 0.57:
             continue
@@ -2082,8 +2102,12 @@ def generar_estado(k):
         fid = G.farmacia_de[c['u']]
         if R.random() > 0.85 or fs > min(AHORA, muerte_dt(c['p'])):
             fs = None
-        fid_s = None if fs is None else fid                     # sin fecha de surtido, nada se entregó
-        filas['receta'].append((rid, c['id'], '', exp, fs))
+        if fs is not None:
+            fs = en_horario(c['u'], fs)                         # la farmacia solo surte en el horario de su unidad
+            if fs > min(AHORA, muerte_dt(c['p'])):
+                fs = None
+        fid_s = None if fs is None else fid                     # sin surtido, nada se entregó
+        filas['receta'].append((rid, c['id'], '', exp, exp.date() + timedelta(days=PLAZO_RECETA)))
         e = edad(personas[c['p']]['nac'], exp.date())
         cronico = c['plan'] == 'cronico'
         ops = medicamentos(c['dx'].split(' ', 1)[0], c['cat'], e, fid, c['tipo'] == 'urgencia')
@@ -2121,20 +2145,9 @@ def generar_estado(k):
                 dada = cant
             else:                                               # surtido parcial; el primero siempre se entrega
                 dada = R.randrange(1 if k3 == 0 else 0, cant) if cant > 1 else (1 if k3 == 0 else 0)
-            filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid, m, dosis(m, e), frec, dur, cant, dada))
-        if cronico and fs is not None and not erradicar and R.random() < P_RESURTIBLE:
-            # receta resurtible: tres recetas de la misma cita, con la misma fecha de expedición y los mismos
-            # medicamentos, que se surten con unos 30 días de diferencia (las que aún no llegan, sin surtir)
-            propios = filas['detalle_receta'][-len(recetados):]
-            fs_k = fs
-            for k4 in (1, 2):
-                fs_k = fs_k + timedelta(days=30 + R.randrange(-2, 3))     # a 28-32 días del surtido anterior
-                surtida = fs_k <= min(AHORA, muerte_dt(c['p']))
-                rid2 = len(filas['receta']) + 1
-                filas['receta'].append((rid2, c['id'], '', exp, fs_k if surtida else None))
-                for x in propios:
-                    filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid2, x[2], x[3], x[4], x[5], x[6],
-                                                    x[6] if surtida else 0))
+            filas['detalle_receta'].append((len(filas['detalle_receta']) + 1, rid, m, dosis(m, e), frec, dur, cant))
+            if dada:                                            # un surtido por renglón entregado, en la farmacia de la unidad
+                filas['surtido'].append((len(filas['surtido']) + 1, len(filas['detalle_receta']), G.farmacia_real[c['u']], fs, dada))
 
     # ------------------------------------------------------------------ estudios
     def unidad_de(u, i, urgente):

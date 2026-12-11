@@ -1,4 +1,4 @@
--- Carga MASIVA de datos ficticios: 1,000,000 derechohabientes (22 tablas)
+-- Carga MASIVA de datos ficticios: 1,000,000 derechohabientes (23 tablas)
 -- ARCHIVO GENERADO por datos/generar_datos_inventados.py. Ejecutar desde la carpeta raíz del proyecto,
 -- en una base con la estructura (sql/instalar_esquema.sql) y los catálogos depurados (sql/20):
 --   psql -v ON_ERROR_STOP=1 -d imss -f sql/22_carga_masiva.sql
@@ -13,14 +13,14 @@ SET synchronous_commit = off;
 BEGIN;
 SET LOCAL imss.carga = 'on';
 
-DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'derechohabiente', 'beneficiario', 'adscripcion', 'afiliacion', 'cita', 'triage', 'receta', 'detalle_receta', 'solicitud_estudio', 'detalle_solicitud', 'resultado', 'cama', 'ingreso', 'asigna', 'medico_trata', 'egreso', 'expediente', 'nota_medica', 'signos_vitales', 'incapacidad']::regclass[]); END $$;
+DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'derechohabiente', 'beneficiario', 'adscripcion', 'afiliacion', 'cita', 'triage', 'receta', 'detalle_receta', 'surtido', 'solicitud_estudio', 'detalle_solicitud', 'resultado', 'cama', 'ingreso', 'asigna', 'medico_trata', 'egreso', 'expediente', 'nota_medica', 'signos_vitales', 'incapacidad']::regclass[]); END $$;
 
 \echo '  consultorio'
 \copy consultorio (consultorio_id, area_unidad_id, numero) FROM 'datos/csv_masiva/consultorio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  empleado'
 \copy empleado (consultorio_id, especialidad_id, matricula, curp, nombres, primer_apellido, segundo_apellido, puesto, tipo_contrato, turno, cedula_profesional, cedula_especialidad, telefono, correo_electronico) FROM 'datos/csv_masiva/empleado.csv' WITH (FORMAT csv, HEADER true)
 \echo '  derechohabiente'
-\copy derechohabiente (derechohabiente_id, nss, agregado_medico, tipo_registro, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, fecha_defuncion, tipo_sangre, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_masiva/derechohabiente.csv' WITH (FORMAT csv, HEADER true)
+\copy derechohabiente (derechohabiente_id, nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido, sexo, fecha_nacimiento, lugar_nacimiento, fecha_alta, fecha_defuncion, tipo_sangre, calle, numero_exterior, numero_interior, colonia, codigo_postal, ciudad, municipio, estado, telefono, correo_electronico) FROM 'datos/csv_masiva/derechohabiente.csv' WITH (FORMAT csv, HEADER true)
 \echo '  beneficiario'
 \copy beneficiario (beneficiario_id, titular_id, familiar_id, parentesco, fecha_alta, fecha_baja) FROM 'datos/csv_masiva/beneficiario.csv' WITH (FORMAT csv, HEADER true)
 \echo '  adscripcion'
@@ -32,9 +32,11 @@ DO $$ BEGIN PERFORM fn_carga_masiva_inicio(ARRAY['consultorio', 'empleado', 'der
 \echo '  triage'
 \copy triage (triage_id, cita_id, fecha_hora_inicio, fecha_hora_fin, color, apertura_ocular, respuesta_verbal, respuesta_motora) FROM 'datos/csv_masiva/triage.csv' WITH (FORMAT csv, HEADER true)
 \echo '  receta'
-\copy receta (receta_id, cita_id, folio, fecha_expedicion, fecha_surtido) FROM 'datos/csv_masiva/receta.csv' WITH (FORMAT csv, HEADER true)
+\copy receta (receta_id, cita_id, folio, fecha_expedicion, fecha_vencimiento) FROM 'datos/csv_masiva/receta.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_receta'
-\copy detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad, cantidad_surtida) FROM 'datos/csv_masiva/detalle_receta.csv' WITH (FORMAT csv, HEADER true)
+\copy detalle_receta (detalle_receta_id, receta_id, medicamento_id, dosis, frecuencia, duracion_dias, cantidad) FROM 'datos/csv_masiva/detalle_receta.csv' WITH (FORMAT csv, HEADER true)
+\echo '  surtido'
+\copy surtido (surtido_id, detalle_receta_id, farmacia_id, fecha_hora, cantidad) FROM 'datos/csv_masiva/surtido.csv' WITH (FORMAT csv, HEADER true)
 \echo '  solicitud_estudio'
 \copy solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo, fecha_hora_admision, fecha_hora_cancelacion) FROM 'datos/csv_masiva/solicitud_estudio.csv' WITH (FORMAT csv, HEADER true)
 \echo '  detalle_solicitud'
@@ -72,6 +74,7 @@ BEGIN
     PERFORM setval(pg_get_serial_sequence('triage', 'triage_id'), (SELECT max(triage_id) FROM triage));
     PERFORM setval(pg_get_serial_sequence('receta', 'receta_id'), (SELECT max(receta_id) FROM receta));
     PERFORM setval(pg_get_serial_sequence('detalle_receta', 'detalle_receta_id'), (SELECT max(detalle_receta_id) FROM detalle_receta));
+    PERFORM setval(pg_get_serial_sequence('surtido', 'surtido_id'), (SELECT max(surtido_id) FROM surtido));
     PERFORM setval(pg_get_serial_sequence('detalle_solicitud', 'detalle_solicitud_id'), (SELECT max(detalle_solicitud_id) FROM detalle_solicitud));
     PERFORM setval(pg_get_serial_sequence('resultado', 'resultado_id'), (SELECT max(resultado_id) FROM resultado));
     PERFORM setval(pg_get_serial_sequence('cama', 'cama_id'), (SELECT max(cama_id) FROM cama));

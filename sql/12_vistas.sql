@@ -52,11 +52,6 @@ CREATE VIEW v_triage AS
 SELECT t.*, t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora AS glasgow
   FROM triage t;
 
--- El plazo de 72 horas es una política: aquí es solo informativo
-CREATE VIEW v_receta AS
-SELECT r.*, r.fecha_expedicion + INTERVAL '72 hours' AS fecha_hora_limite
-  FROM receta r;
-
 -- El tipo ya es una columna del estudio; la vista se conserva para las consultas que la usan
 CREATE VIEW v_estudio AS
 SELECT e.*
@@ -121,7 +116,7 @@ SELECT i.incapacidad_id, a.afiliacion_id, a.registro_patronal_id, a.modalidad_cl
   JOIN cita c USING (cita_id)
   JOIN afiliacion a ON a.derechohabiente_id = c.derechohabiente_id
   JOIN modalidad m ON m.clave = a.modalidad_clave
- WHERE m.clave NOT IN ('PE', '40')
+ WHERE m.clave NOT IN ('PE', '40', '32', '33')
    AND a.fecha_alta <= i.fecha_inicio
    AND (a.fecha_baja IS NULL OR a.fecha_baja > i.fecha_inicio)
    AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= i.fecha_inicio);

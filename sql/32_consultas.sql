@@ -58,7 +58,7 @@ SELECT u.estado, u.nombre AS unidad, count(*) AS estudios,
 -- 4. Historial de un paciente: cada cita con su unidad, médico, diagnóstico de la nota y medicamentos recetados.
 SELECT c.fecha_hora, c.tipo, c.estatus, u.nombre AS unidad, am.nombre AS area,
        m.nombres || ' ' || m.primer_apellido AS medico, n.diagnostico,
-       string_agg(med.nombre || ' (' || dr.cantidad_surtida || '/' || dr.cantidad || ')', '; ') AS medicamentos_surtidos_de_recetados
+       string_agg(med.nombre || ' (' || coalesce((SELECT sum(s.cantidad) FROM surtido s WHERE s.detalle_receta_id = dr.detalle_receta_id), 0) || '/' || dr.cantidad || ')', '; ') AS medicamentos_surtidos_de_recetados
   FROM v_cita c
   JOIN area_unidad au USING (area_unidad_id)
   JOIN unidad_medica u ON u.unidad_medica_id = au.unidad_medica_id
@@ -119,7 +119,7 @@ SELECT p.rfc, p.razon_social, o.nombre AS ooad, count(DISTINCT a.derechohabiente
 
 -- 8. Medicamentos más recetados en un estado, y qué parte se surtió.
 SELECT med.nombre, med.presentacion, count(*) AS recetas, sum(dr.cantidad) AS piezas_recetadas,
-       sum(dr.cantidad_surtida) AS piezas_surtidas
+       sum(coalesce((SELECT sum(s.cantidad) FROM surtido s WHERE s.detalle_receta_id = dr.detalle_receta_id), 0)) AS piezas_surtidas
   FROM detalle_receta dr
   JOIN medicamento med USING (medicamento_id)
   JOIN receta rc ON rc.receta_id = dr.receta_id
@@ -342,3 +342,16 @@ SELECT i.derechohabiente_id, i.serie_folio, i.tipo, i.ramo_seguro AS ramo, i.fec
   FROM v_incapacidad i
  WHERE i.derechohabiente_id IN (SELECT derechohabiente_id FROM v_incapacidad GROUP BY 1 ORDER BY count(*) DESC, 1 LIMIT 3)
  ORDER BY i.derechohabiente_id, i.fecha_inicio;
+
+-- 26. Qué farmacia ha surtido más medicamentos (M7). Se agrupa por farmacia_id y no por nombre: hay un nombre repetido.
+SELECT f.farmacia_id, f.nombre,
+       sum(s.cantidad)                     AS piezas_surtidas,
+       count(*)                            AS surtidos,
+       count(DISTINCT s.detalle_receta_id) AS renglones_surtidos,
+       count(DISTINCT d.medicamento_id)    AS medicamentos_distintos
+  FROM surtido s
+  JOIN farmacia f       ON f.farmacia_id = s.farmacia_id
+  JOIN detalle_receta d ON d.detalle_receta_id = s.detalle_receta_id
+ GROUP BY f.farmacia_id, f.nombre
+ ORDER BY piezas_surtidas DESC
+ LIMIT 1;

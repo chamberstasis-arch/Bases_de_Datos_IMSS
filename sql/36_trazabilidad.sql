@@ -98,11 +98,11 @@ SELECT 'violación', x.regla, x.n FROM (
               OR s.frecuencia_respiratoria NOT BETWEEN 5 AND 80 OR s.presion_sistolica <= s.presion_diastolica
               OR s.peso NOT BETWEEN 0.4 AND 300 OR s.talla NOT BETWEEN 0.25 AND 2.3 OR s.glucosa NOT BETWEEN 20 AND 800
               OR (s.imc IS NOT NULL AND abs(s.imc - s.peso / (s.talla * s.talla)) > 0.15))
-  UNION ALL SELECT 'Hospitalización de más de un año, incapacidad con un fin que no da sus días, o receta con más piezas surtidas que recetadas',
+  UNION ALL SELECT 'Hospitalización de más de un año, incapacidad con un fin que no da sus días, o renglón de receta con más piezas surtidas que recetadas',
          (SELECT count(*) FROM v_ingreso WHERE dias_estancia > 365)
        + (SELECT count(*) FROM incapacidad WHERE fecha_fin <> fecha_inicio + dias_autorizados - 1)
-       + (SELECT count(*) FROM receta r WHERE r.fecha_surtido < r.fecha_expedicion
-             OR EXISTS (SELECT 1 FROM detalle_receta d WHERE d.receta_id = r.receta_id AND d.cantidad_surtida > d.cantidad))
+       + (SELECT count(*) FROM detalle_receta d
+           WHERE (SELECT sum(s.cantidad) FROM surtido s WHERE s.detalle_receta_id = d.detalle_receta_id) > d.cantidad)
 ) x;
 
 -- =================================================================================== casos (al menos uno)

@@ -229,9 +229,11 @@ PERFORM pg_temp.debe_fallar('Segunda adscripción vigente desde el mismo día',
   $q$INSERT INTO adscripcion (adscripcion_id, derechohabiente_id, consultorio_id, turno, fecha_inicio)
     SELECT 2000000000, derechohabiente_id, consultorio_id, turno, fecha_inicio FROM adscripcion WHERE fecha_fin IS NULL LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Receta surtida antes de expedirse',
-  $q$UPDATE receta SET fecha_surtido = fecha_expedicion - INTERVAL '1 hour' WHERE folio = 'FIC-R00000001'$q$);
+  $q$UPDATE surtido SET fecha_hora = (SELECT r.fecha_expedicion - INTERVAL '1 hour' FROM detalle_receta d JOIN receta r USING (receta_id)
+                                       WHERE d.detalle_receta_id = surtido.detalle_receta_id) WHERE surtido_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Surtir más piezas de las recetadas',
-  $q$UPDATE detalle_receta SET cantidad_surtida = cantidad + 1 WHERE detalle_receta_id = 1$q$);
+  $q$UPDATE surtido SET cantidad = (SELECT d.cantidad + 1 FROM detalle_receta d WHERE d.detalle_receta_id = surtido.detalle_receta_id)
+      WHERE surtido_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Estudio liberado sin haberse realizado',
   $q$UPDATE detalle_solicitud SET empleado_realiza_matricula = NULL, fecha_hora_realizacion = NULL
      WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_liberacion IS NOT NULL)$q$);
@@ -477,8 +479,8 @@ PERFORM pg_temp.debe_fallar('Estudio realizado en una solicitud cancelada',
                                        JOIN solicitud_estudio s2 ON s2.folio = d2.solicitud_estudio_folio
                                       WHERE s2.fecha_hora_cancelacion IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Receta en una cita que no se atendió',
-  $q$INSERT INTO receta (cita_id, folio, fecha_expedicion)
-    SELECT cita_id, 'PRUEBA-X', fecha_hora FROM cita WHERE estatus = 'cancelada' ORDER BY cita_id LIMIT 1$q$);
+  $q$INSERT INTO receta (cita_id, folio, fecha_expedicion, fecha_vencimiento)
+    SELECT cita_id, 'PRUEBA-X', fecha_hora, fecha_hora::date + 15 FROM cita WHERE estatus = 'cancelada' ORDER BY cita_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Estudio realizado o liberado por quien no puede',
   $q$UPDATE detalle_solicitud SET empleado_libera_matricula = (SELECT min(matricula) FROM empleado WHERE puesto = 'medico')
      WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_liberacion IS NOT NULL)$q$);
@@ -504,8 +506,8 @@ PERFORM pg_temp.debe_fallar('Incapacidades traslapadas de la misma persona',
     SELECT cita_id, 'PRUEBA-T', ramo_seguro, 'INI', fecha_expedicion, fecha_inicio, dias_autorizados
       FROM incapacidad ORDER BY serie_folio LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Receta con un folio que ya existe (el folio es UNIQUE: la llave es receta_id)',
-  $q$INSERT INTO receta (folio, cita_id, fecha_expedicion)
-    SELECT folio, cita_id, fecha_expedicion FROM receta ORDER BY receta_id LIMIT 1$q$,
+  $q$INSERT INTO receta (folio, cita_id, fecha_expedicion, fecha_vencimiento)
+    SELECT folio, cita_id, fecha_expedicion, fecha_vencimiento FROM receta ORDER BY receta_id LIMIT 1$q$,
   ARRAY['receta'::regclass]);               -- sin disparadores: prueba la restricción sola
 PERFORM pg_temp.debe_fallar('Incapacidad con una serie y folio que ya existen (UNIQUE: la llave es incapacidad_id)',
   $q$INSERT INTO incapacidad (cita_id, serie_folio, ramo_seguro, tipo, fecha_expedicion, fecha_inicio, dias_autorizados)
@@ -713,16 +715,11 @@ PERFORM pg_temp.debe_fallar('Segundo registro de una persona con otros datos per
            d.fecha_nacimiento, d.fecha_alta, d.calle, d.numero_exterior, d.colonia, d.codigo_postal, d.municipio, d.estado
       FROM derechohabiente d WHERE fn_es_asegurado(d.agregado_medico) AND d.fecha_nacimiento < CURRENT_DATE - INTERVAL '25 years'
      ORDER BY 1 LIMIT 1$q$);
-PERFORM pg_temp.debe_cumplir('Farmacia: al entregar piezas, la receta queda surtida',
-  $q$UPDATE detalle_receta SET cantidad_surtida = cantidad
-      WHERE detalle_receta_id = (SELECT min(d.detalle_receta_id) FROM detalle_receta d JOIN receta r ON r.receta_id = d.receta_id
-                                  WHERE r.fecha_surtido IS NULL)$q$,
-  $q$SELECT NOT EXISTS (SELECT 1 FROM receta r JOIN detalle_receta d ON d.receta_id = r.receta_id
-                         WHERE r.fecha_surtido IS NULL AND d.cantidad_surtida > 0)$q$);
 
 -- ---- Cardinalidad, coherencia y políticas: entran (el disparador no las ve), pero la revisión las detecta
 PERFORM pg_temp.debe_detectar('Detalla (1:N): receta sin medicamentos',
-  $q$DELETE FROM detalle_receta WHERE receta_id = (SELECT min(receta_id) FROM receta)$q$);
+  $q$DELETE FROM detalle_receta WHERE receta_id = (SELECT min(r.receta_id) FROM receta r WHERE NOT EXISTS (
+         SELECT 1 FROM surtido s JOIN detalle_receta d USING (detalle_receta_id) WHERE d.receta_id = r.receta_id))$q$);
 PERFORM pg_temp.debe_detectar('Desglosa (1:N): solicitud de estudios sin estudios',
   $q$DELETE FROM detalle_solicitud WHERE solicitud_estudio_folio =
       (SELECT min(s.folio) FROM solicitud_estudio s WHERE NOT EXISTS (
@@ -911,8 +908,8 @@ PERFORM pg_temp.debe_fallar('Nota médica en una cita de laboratorio o gabinete'
            'J00 Rinofaringitis aguda [resfriado común]'
       FROM v_cita WHERE tipo = 'estudio' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Receta en una cita de laboratorio o gabinete',
-  $q$INSERT INTO receta (folio, cita_id, fecha_expedicion)
-    SELECT 'PRUEBA-R', cita_id, fecha_hora FROM v_cita WHERE tipo = 'estudio' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
+  $q$INSERT INTO receta (folio, cita_id, fecha_expedicion, fecha_vencimiento)
+    SELECT 'PRUEBA-R', cita_id, fecha_hora, fecha_hora::date + 15 FROM v_cita WHERE tipo = 'estudio' AND estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Estudio realizado sin la cita en que se realizó',
   $q$UPDATE detalle_solicitud SET cita_id = NULL
       WHERE detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE fecha_hora_realizacion IS NOT NULL)$q$);
@@ -963,10 +960,10 @@ PERFORM pg_temp.debe_cumplir('Solicitud de estudios: con todos sus estudios en u
 -- ---- Coherencia clínica y de contenido (datos/reglas)
 PERFORM pg_temp.debe_detectar_clinica('Receta que repite un principio activo o junta dos antiinflamatorios',
   $q$INSERT INTO detalle_receta
-    SELECT 2000000000, d.receta_id, m2.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias, d.cantidad, 0
+    SELECT 2000000000, d.receta_id, m2.medicamento_id, d.dosis, d.frecuencia, d.duracion_dias, d.cantidad
       FROM detalle_receta d JOIN receta r ON r.receta_id = d.receta_id JOIN medicamento m USING (medicamento_id)
       JOIN medicamento m2 ON m2.nombre = m.nombre AND m2.medicamento_id <> m.medicamento_id
-     WHERE r.fecha_surtido IS NULL ORDER BY d.detalle_receta_id LIMIT 1$q$);
+     WHERE TRUE ORDER BY d.detalle_receta_id LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Talla de un adulto que cambia más de lo admitido entre mediciones',
   $q$UPDATE signos_vitales SET talla = talla + 0.20
       WHERE signos_vitales_id = (SELECT min(x.signos_vitales_id) FROM signos_vitales x JOIN cita c USING (cita_id)
@@ -990,35 +987,35 @@ PERFORM pg_temp.debe_detectar_clinica('Consulta de especialidad en un área que 
 PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado por debajo de su edad mínima',
   $q$INSERT INTO detalle_receta
     SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Tramadol'),
-           '1', 'cada 8 horas', 3, 1, 0
+           '1', 'cada 8 horas', 3, 1
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
-     WHERE r.fecha_surtido IS NULL AND r.fecha_expedicion < d.fecha_nacimiento + INTERVAL '10 years' ORDER BY r.folio LIMIT 1$q$);
+     WHERE r.fecha_expedicion < d.fecha_nacimiento + INTERVAL '10 years' ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento con una frecuencia que no le corresponde',
   $q$INSERT INTO detalle_receta
     SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Metotrexato'),
-           '1', 'cada 8 horas', 3, 1, 0
+           '1', 'cada 8 horas', 3, 1
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
-     WHERE r.fecha_surtido IS NULL ORDER BY r.folio LIMIT 1$q$);
+     WHERE TRUE ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado sin el diagnóstico que lo justifica',
   $q$INSERT INTO detalle_receta
     SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Insulina glargina'),
-           '1', 'cada 24 horas', 3, 1, 0
+           '1', 'cada 24 horas', 3, 1
       FROM receta r JOIN cita c USING (cita_id) JOIN derechohabiente d USING (derechohabiente_id)
-     WHERE r.fecha_surtido IS NULL AND NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(E1|O24)') ORDER BY r.folio LIMIT 1$q$);
+     WHERE NOT EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(E1|O24)') ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento recetado con un diagnóstico que lo contraindica',
   $q$INSERT INTO detalle_receta
     SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Ibuprofeno'),
-           '1 tableta', 'cada 8 horas', 3, 1, 0
+           '1 tableta', 'cada 8 horas', 3, 1
       FROM receta r
-     WHERE r.fecha_surtido IS NULL AND EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(O|I2[0-5])')
+     WHERE EXISTS (SELECT 1 FROM nota_medica n WHERE n.cita_id = r.cita_id AND n.diagnostico ~ '^(O|I2[0-5])')
        AND NOT EXISTS (SELECT 1 FROM detalle_receta d JOIN medicamento m USING (medicamento_id)
                         WHERE d.receta_id = r.receta_id AND m.nombre = 'Ibuprofeno') ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Medicamento con una dosis o una duración fuera de su posología',
   $q$INSERT INTO detalle_receta
     SELECT 2000000000, r.receta_id, (SELECT min(medicamento_id) FROM medicamento WHERE nombre = 'Paracetamol'),
-           '9 tabletas', 'cada 8 horas', 3, 1, 0
+           '9 tabletas', 'cada 8 horas', 3, 1
       FROM receta r
-     WHERE r.fecha_surtido IS NULL
+     WHERE TRUE
        AND NOT EXISTS (SELECT 1 FROM detalle_receta d JOIN medicamento m USING (medicamento_id)
                         WHERE d.receta_id = r.receta_id AND m.nombre = 'Paracetamol') ORDER BY r.folio LIMIT 1$q$);
 PERFORM pg_temp.debe_detectar_clinica('Diagnóstico de un solo sexo en una persona del otro',
@@ -1148,15 +1145,15 @@ PERFORM pg_temp.carga_debe_fallar('Carga masiva: UNIQUE activo al copiar (dos ex
   'uq_expediente_derechohabiente');
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: llave foránea revisada al reponerla (detalle de una receta inexistente)',
   'detalle_receta',
-  $q$INSERT INTO detalle_receta VALUES (2000000000, 2000000000, 1, 'x', 'x', 1, 1, 0)$q$, 'fk_detalle_receta_receta');
+  $q$INSERT INTO detalle_receta VALUES (2000000000, 2000000000, 1, 'x', 'x', 1, 1)$q$, 'fk_detalle_receta_receta');
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: índice único parcial revisado al reponerlo (dos adscripciones vigentes)',
   'adscripcion',
   $q$INSERT INTO adscripcion SELECT 2000000000, derechohabiente_id, consultorio_id, turno, fecha_inicio
       FROM adscripcion WHERE fecha_fin IS NULL LIMIT 1$q$, 'uq_adscripcion_vigente');
 PERFORM pg_temp.carga_debe_fallar('Carga masiva: cardinalidad exigida antes del COMMIT (receta sin medicamentos)',
   'receta',
-  $q$INSERT INTO receta (cita_id, folio, fecha_expedicion)
-      SELECT cita_id, 'PRUEBA-R', fecha_hora FROM cita WHERE estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$,
+  $q$INSERT INTO receta (cita_id, folio, fecha_expedicion, fecha_vencimiento)
+      SELECT cita_id, 'PRUEBA-R', fecha_hora, fecha_hora::date + 15 FROM cita WHERE estatus = 'atendida' ORDER BY cita_id LIMIT 1$q$,
   'receta sin medicamentos');
 
 END $pruebas$;

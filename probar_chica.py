@@ -119,6 +119,7 @@ def main():
     p.add_argument('--derechohabientes', type=int, default=500, help='personas (por omisión 500)')
     p.add_argument('--completo', action='store_true', help='también sql/31 y sql/32')
     p.add_argument('--sin-casos-minimos', action='store_true', help='no forzar los casos mínimos')
+    p.add_argument('--sin-diagrama', action='store_true', help='no comparar la base con modelo/IMSS_relacional_v20.drawio')
     p.add_argument('--sin-regenerar', action='store_true', help='usar los CSV que ya están en datos/csv_etapas')
     a = p.parse_args()
     if a.base in ('imss', 'postgres', 'template0', 'template1'):
@@ -143,7 +144,8 @@ def main():
         correr(f'Borrar la base {a.base}', ['dropdb', '--force', a.base])
     correr(f'Crear la base {a.base}', ['createdb', '--encoding=UTF8', '--template=template0', a.base])
     correr('Estructura, reglas y vistas', psql('-1', '-d', a.base, '-f', 'sql/instalar_esquema.sql'))
-    correr('Comparar la base contra el diagrama', py + ['datos/verificar_modelo.py'], entorno={'PGDATABASE': a.base}, mostrar=True)
+    if not a.sin_diagrama:
+        correr('Comparar la base contra el diagrama', py + ['datos/verificar_modelo.py'], entorno={'PGDATABASE': a.base}, mostrar=True)
     correr('Cargar los catálogos depurados', psql('-d', a.base, '-f', 'sql/20_carga_catalogos.sql'))
     correr('Cargar los datos con todo activo (y fn_exigir_reglas)', psql('-d', a.base, '-f', 'datos/csv_etapas/carga.sql'))
     correr('Verificar los datos cargados (sql/30)', psql('-d', a.base, '-f', 'sql/30_verificacion.sql'))

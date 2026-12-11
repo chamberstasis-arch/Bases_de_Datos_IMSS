@@ -140,6 +140,7 @@ SALIDAS = {
     'laboratorio/detalle_estudio': FUENTES['detalle_estudio'][1],
     'clinica/especialidad': FUENTES['especialidad'][1],
     'clinica/medicamento': 'medicamento_id,nombre,presentacion,via_administracion',
+    'clinica/farmacia': 'farmacia_id,area_unidad_id,nombre',
     'clinica/diagnostico': FUENTES['diagnostico'][1],
     'clinica/sintoma': FUENTES['sintoma'][1],
     'clinica/triage_color': 'color,prioridad,tiempo_maximo_min,fuente',
@@ -174,6 +175,7 @@ CARGA = {
     'organizacion/subdelegacion': 'subdelegacion', 'organizacion/unidad_medica': 'unidad_medica',
     'laboratorio/estudio': 'estudio', 'organizacion/area_unidad': 'area_unidad',
     'laboratorio/detalle_estudio': 'detalle_estudio', 'afiliacion/registro_patronal': 'registro_patronal',
+    'clinica/farmacia': 'farmacia',
 }   # en este orden se cargan (llaves foráneas)
 # Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
 APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
@@ -643,6 +645,27 @@ class Depuracion:
                           f'{len(sin_medicamento)} filas de posología no corresponden a ninguna presentación del catálogo: '
                           f'{"; ".join(sin_medicamento[:8])}{"…" if len(sin_medicamento) > 8 else ""}')
 
+    # -------------------------------------------------------------------------------------------- farmacia
+    def farmacias(self):
+        """Catálogo de farmacias (M2) de datos/fuentes/farmacia.csv: solo su ID, su área y su nombre. El número de área del
+        archivo no se toma por bueno: cada farmacia se empareja con el área de categoría «farmacia» de su unidad, y si no
+        coincide (por ejemplo si se renumera area_unidad) se detiene la depuración."""
+        farmacia_area = {r['area_medica_id'] for r in self.d['area_medica'] if r['categoria'] == 'farmacia'}
+        por_unidad = defaultdict(list)
+        for r in self.area_unidad:
+            if r['area_medica_id'] in farmacia_area:
+                por_unidad[r['unidad_medica_id']].append(r['area_unidad_id'])
+        self.farmacia = []
+        for f in sorted(leer_csv(FUENTES_DIR / 'farmacia.csv'), key=lambda x: int(x['farmacia_id'])):
+            areas = por_unidad.get(f['unidad_medica_id'], [])
+            if areas != [f['area_unidad_id']]:
+                raise SystemExit(f"✗ la farmacia {f['farmacia_id']} ({f['nombre']}) dice el área {f['area_unidad_id']} y la unidad "
+                                 f"{f['unidad_medica_id']} tiene como farmacia {areas or 'ninguna'} en area_unidad")
+            self.farmacia.append(dict(farmacia_id=f['farmacia_id'], area_unidad_id=f['area_unidad_id'], nombre=f['nombre']))
+        sin = sorted(a for lista in por_unidad.values() for a in lista if a not in {f['area_unidad_id'] for f in self.farmacia})
+        if sin:
+            self.observar('area_de_farmacia_sin_farmacia', 'clinica/farmacia', '*', f'{len(sin)} áreas de farmacia sin fila en farmacia.csv: {sin[:8]}')
+
     # -------------------------------------------------------------------------------------------- catálogos de apoyo
     def apoyo(self):
         self.especialidad = sorted(self.d['especialidad'], key=lambda r: int(r['especialidad_id']))
@@ -1078,7 +1101,7 @@ class Depuracion:
             'laboratorio/estudio': self.estudio, 'laboratorio/estudio_area': self.estudio_area,
             'laboratorio/parametro': self.parametro,
             'laboratorio/detalle_estudio': self.detalle_estudio,
-            'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento,
+            'clinica/especialidad': self.especialidad, 'clinica/medicamento': self.medicamento, 'clinica/farmacia': self.farmacia,
             'clinica/diagnostico': self.diagnostico, 'clinica/sintoma': self.sintoma,
             'clinica/triage_color': self.colores, 'clinica/triage_signo': self.triage_signo,
             'clinica/triage_gravedad': self.triage_gravedad, 'clinica/signos_normales_menores': self.signos_normales,
@@ -1103,6 +1126,7 @@ class Depuracion:
         self.clinica()
         self.apoyo()
         self.medicamentos()
+        self.farmacias()
         self.revisar()
         return self.tablas()
 
@@ -1141,6 +1165,7 @@ class Validacion:
         self.unidades()
         self.laboratorio()
         self.medicamento()
+        self.farmacia()
         self.apoyo()
         self.afiliacion()
         self.clinica()
@@ -1314,6 +1339,18 @@ class Validacion:
             for c, n in (('nombre', 120), ('presentacion', 80)):
                 if len(r[c]) > n:
                     self.error('clinica/medicamento', r['medicamento_id'], f'{c} de más de {n} caracteres')
+
+    # ---------------------------------------------------------------------------------------- farmacia
+    def farmacia(self):
+        self.llave('clinica/farmacia', 'farmacia_id')
+        self.llave('clinica/farmacia', 'area_unidad_id')            # una farmacia por área
+        self.requeridos('clinica/farmacia', 'area_unidad_id,nombre', 'farmacia_id')
+        areas = {r['area_unidad_id'] for r in self.t['organizacion/area_unidad']}
+        for r in self.t['clinica/farmacia']:
+            if r['area_unidad_id'] not in areas:
+                self.error('clinica/farmacia', r['farmacia_id'], f'área {r["area_unidad_id"]} inexistente')
+            if len(r['nombre']) > 80:
+                self.error('clinica/farmacia', r['farmacia_id'], 'nombre de más de 80 caracteres')
 
     # ---------------------------------------------------------------------------------------- apoyo
     def apoyo(self):
@@ -1672,6 +1709,7 @@ DESCRIPCION = {
     'afiliacion/patron': 'patrones con su RFC y domicilio', 'afiliacion/registro_patronal': 'registros patronales (los dígitos 9 y 10 son su modalidad)',
     'afiliacion/modalidad': 'modalidades de aseguramiento', 'laboratorio/estudio': 'estudios de laboratorio y de gabinete',
     'laboratorio/parametro': 'parámetros de los estudios con sus valores de referencia', 'laboratorio/detalle_estudio': 'parámetros de cada estudio',
+    'clinica/farmacia': 'farmacia de cada unidad: su área de categoría farmacia, con su nombre',
     'clinica/especialidad': 'especialidades médicas', 'clinica/medicamento': 'presentaciones del cuadro básico (nombre, presentación y vía)',
     'geografia/estado': 'las 32 entidades con su clave INEGI y su clave RENAPO', 'geografia/municipio': 'municipios y alcaldías (INEGI)',
     'geografia/codigo_postal': 'código postal de cada municipio', 'geografia/direccion': 'domicilios para los datos ficticios',
@@ -1709,6 +1747,8 @@ def manifiesto(tablas, origen, referencias):
             uso, tabla = 'regla', ''
         clave = FUENTE_DE.get(nombre)
         de = origen.get(clave, '') if clave else ('datos/fuentes/complementos' if nombre.startswith(('reglas/', 'clinica/triage_color', 'geografia/estado')) else 'depuración')
+        if nombre == 'clinica/farmacia':
+            de = 'datos/fuentes/farmacia.csv'
         if nombre == 'clinica/medicamento':
             de += ' + datos/reglas/medicamentos.csv + complementos/medicamentos_nuevos.csv'
         filas.append(dict(archivo=f'{nombre}.csv', uso=uso, tabla=tabla, filas=str(len(tablas[nombre])), origen=de,

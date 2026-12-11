@@ -67,7 +67,10 @@ CREATE TABLE beneficiario (
     CONSTRAINT ex_beneficiario_una_pareja EXCLUDE USING gist
                (titular_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('CONY', 'CONC', 'UCIV')),
     CONSTRAINT ex_beneficiario_un_padre EXCLUDE USING gist
-               (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR'))
+               (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR')),
+    -- D1: un familiar tiene un titular a la vez; la baja con uno y el alta con otro el mismo día no se traslapan
+    CONSTRAINT ex_beneficiario_un_titular EXCLUDE USING gist
+               (familiar_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&)
 );
 COMMENT ON TABLE beneficiario IS '[ASOCIATIVA] {derechohabiencia} Quién es beneficiario de quién y con qué parentesco, con historial';
 CREATE UNIQUE INDEX uq_beneficiario_vigente ON beneficiario (titular_id, familiar_id) WHERE fecha_baja IS NULL;

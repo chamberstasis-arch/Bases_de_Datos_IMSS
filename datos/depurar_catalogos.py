@@ -252,6 +252,18 @@ AREA_LAB = {'Microbiología': 51, 'Citología (LRCE)': 47, 'Inmunohematología (
 AREA_GAB = {'Imagenología': 46, 'Imagenología intervencionista': 62, 'Gabinete de endoscopía': 50, 'Gabinete de cardiología': 52,
             'Gabinete de neumología': 53, 'Gabinete de neurofisiología': 54}
 
+# K2b: parámetros de claves pedibles que quedaron sin ninguno (40.07.002 Identificación bacteriana, 40.01.022 Mioglobina): no vienen de los zip
+EXTRA_PARAMETROS = [
+    ('40.07.002', dict(nombre='Microorganismo identificado', unidad_medida='', sexo='A', edad_min='0', edad_max='', valor_ref_min='',
+                       valor_ref_max='', valor_ref_texto='Sin desarrollo (ningún microorganismo identificado); si hay desarrollo, género y especie')),
+    ('40.07.002', dict(nombre='Cuenta de colonias', unidad_medida='UFC/mL', sexo='A', edad_min='0', edad_max='', valor_ref_min='0',
+                       valor_ref_max='10000', valor_ref_texto='Sin desarrollo; en urocultivo ≥ 100,000 UFC/mL es bacteriuria significativa y < 10,000 UFC/mL no significativa')),
+    ('40.01.022', dict(nombre='Mioglobina Sérica', unidad_medida='ng/mL', sexo='H', edad_min='18', edad_max='', valor_ref_min='28',
+                       valor_ref_max='72', valor_ref_texto='Hombres (>= 18 años): 28 - 72 ng/mL')),
+    ('40.01.022', dict(nombre='Mioglobina Sérica', unidad_medida='ng/mL', sexo='M', edad_min='18', edad_max='', valor_ref_min='25',
+                       valor_ref_max='58', valor_ref_texto='Mujeres (>= 18 años): 25 - 58 ng/mL')),
+]
+
 # Archivos que solo apoyan al generador (catálogos de apoyo del v18, referencia de verificación) y reglas que salen de los zip
 APOYO = {'geografia/estado', 'geografia/municipio', 'geografia/codigo_postal', 'geografia/direccion', 'clinica/diagnostico',
          'clinica/sintoma', 'afiliacion/fraccion', 'afiliacion/ocupacion_sinco',
@@ -729,6 +741,13 @@ class Depuracion:
                                   estudio_ids=';'.join(str(id_de[c]) for c in nuevos_ids[e['estudio_id']]),
                                   tipo_equivalencia=e['tipo_equivalencia'])
                              for e in sorted(eq_zip, key=lambda r: int(r['estudio_id']))]
+        siguiente = max(int(r['parametro_id']) for r in self.d['parametro']) + 1
+        for c, fila in EXTRA_PARAMETROS:
+            pid = str(siguiente)
+            siguiente += 1
+            self.d['parametro'].append(dict(parametro_id=pid, **fila))
+            asignado[pid] = c
+            self.cambio('parametro', pid, '(fila)', 'no existía', fila['nombre'], f'K2b: parámetro de {c}, que quedó sin parámetros al repartir los perfiles')
         nuevos = sorted(((id_de[c], pid) for pid, c in asignado.items()), key=lambda x: (x[0], int(x[1])))
         self.detalle_estudio = [dict(detalle_estudio_id=str(n), estudio_id=str(e), parametro_id=pid) for n, (e, pid) in enumerate(nuevos, 1)]
         self.cambio('detalle_estudio', '*', 'estudio_id', 'estudio del proyecto (1–74)', 'estudio oficial por clave',

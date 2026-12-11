@@ -391,6 +391,10 @@ estudio_laboratorio,40.07.003,muestra,suero o plasma,según el sitio,H8/H9: la m
 estudio_laboratorio,40.07.009,muestra,suero o plasma,según el sitio,H8/H9: la muestra no es suero o plasma
 estudio_laboratorio,40.07.010,muestra,suero o plasma,según el sitio,H8/H9: la muestra no es suero o plasma
 estudio_laboratorio,40.23.005,muestra,suero o plasma,orina,H8/H9: la muestra no es suero o plasma
+parametro,180,(fila),no existía,Microorganismo identificado,"K2b: parámetro de 40.07.002, que quedó sin parámetros al repartir los perfiles"
+parametro,181,(fila),no existía,Cuenta de colonias,"K2b: parámetro de 40.07.002, que quedó sin parámetros al repartir los perfiles"
+parametro,182,(fila),no existía,Mioglobina Sérica,"K2b: parámetro de 40.01.022, que quedó sin parámetros al repartir los perfiles"
+parametro,183,(fila),no existía,Mioglobina Sérica,"K2b: parámetro de 40.01.022, que quedó sin parámetros al repartir los perfiles"
 detalle_estudio,*,estudio_id,estudio del proyecto (1–74),estudio oficial por clave,K2: cada parámetro pasa a la clave que lo mide; un parámetro compartido por varios perfiles va una sola vez
 patron,4,rfc,UAM740101643,UAM740101646,rfc_digito_verificador
 patron,8,estado,Estado de México,México,estado_nombre_inegi

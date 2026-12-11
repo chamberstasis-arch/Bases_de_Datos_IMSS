@@ -19,6 +19,7 @@ clave,estudio,metodo,fuente
 40.01.019,"Colesterol, Lipoproteínas de Alta Densidad (HDL)",Fotometría enzimática colorimétrica,
 40.01.020,"Colesterol, Lipoproteínas de Baja Densidad (LDL)",Fotometría enzimática colorimétrica,
 40.01.021,Triglicéridos,Fotometría enzimática automatizada,
+40.01.022,"Mioglobina, cuantitativa",Inmunoensayo por quimioluminiscencia,
 40.01.023,Creatin Fosfoquinasa (CPK) Total,Inmunoensayo por quimioluminiscencia,
 40.01.024,"CPK, fracción MB enzimática (CPK-MBe)",Inmunoensayo por quimioluminiscencia,
 40.01.026,Potasio,Potenciometría con electrodo ion selectivo (ISE),
@@ -40,6 +41,7 @@ clave,estudio,metodo,fuente
 40.05.001,Examen General de Orina,Fotometría de reflexión (tira reactiva) y microscopía del sedimento,https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
 40.06.001,Gases en sangre,"Electroquímica (electrodos de pH, pO2 y pCO2)",
 40.07.001,Cultivo (sólo aislamiento),"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
+40.07.002,Identificación bacteriana,"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
 40.07.003,Sensibilidad bacteriana,"Cultivo, identificación y antibiograma automatizado",https://reposipot.imss.gob.mx/OOAD/TABASCO/1ER%20TRIMESTRE%202025/SEIT252804170010_050GYR015T04025-001-00_VERSION%20PUBLICA.pdf
 40.08.006,Factor reumatoide,Inmunoturbidimetría,
 40.08.008,"Proteína C Reactiva, cuantitativa",Inmunoturbidimetría,

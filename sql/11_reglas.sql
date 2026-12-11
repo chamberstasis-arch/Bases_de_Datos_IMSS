@@ -59,27 +59,27 @@ CREATE FUNCTION fn_modalidad_registro(numero text) RETURNS text LANGUAGE sql IMM
     SELECT substr(numero, 9, 2)
 $$;
 
--- ¿El código postal es del estado? Sus dos primeros dígitos (SEPOMEX) están en el rango del estado (regla_cp_estados).
+-- ¿El código postal es del estado? Sus dos primeros dígitos (SEPOMEX) están en el rango del estado (fn_regla_cp_estados).
 -- Un estado que no está en la regla (nombre no oficial) no se admite.
 CREATE FUNCTION fn_cp_del_estado(cp text, entidad text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
 BEGIN
-    RETURN coalesce((SELECT left(cp, 2)::int BETWEEN x.cp_min AND x.cp_max FROM regla_cp_estados x WHERE x.estado = entidad),
+    RETURN coalesce((SELECT left(cp, 2)::int BETWEEN x.cp_min AND x.cp_max FROM fn_regla_cp_estados() x WHERE x.estado = entidad),
                     false);
 END $$;
 
--- Grupo de un patrón por su razón social o su RFC (regla_registros): imss, educativa o gobierno. NULL: una empresa, que no
+-- Grupo de un patrón por su razón social o su RFC (fn_regla_registros): imss, educativa o gobierno. NULL: una empresa, que no
 -- pertenece a ningún grupo con nombre.
 CREATE FUNCTION fn_grupo_patron(rfc_ text, razon_social_ text) RETURNS text LANGUAGE plpgsql STABLE AS $$
 BEGIN
-    RETURN (SELECT x.grupo FROM regla_registros x
+    RETURN (SELECT x.grupo FROM fn_regla_registros() x
              WHERE x.rfc = rfc_ OR razon_social_ ~ x.razon_social ORDER BY x.n LIMIT 1);
 END $$;
 
 -- ¿Un patrón de ese grupo puede tener un registro de esa modalidad? Cada grupo admite las modalidades que le asigna
--- regla_registros (imss 33 y 40; educativa 32 y 17; gobierno 36, 38 y 42); las empresas, las del grupo «empresa».
+-- fn_regla_registros (imss 33 y 40; educativa 32 y 17; gobierno 36, 38 y 42); las empresas, las del grupo «empresa».
 CREATE FUNCTION fn_registro_del_grupo(grupo_ text, modalidad text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
 BEGIN
-    RETURN EXISTS (SELECT 1 FROM regla_registros x WHERE x.grupo = coalesce(grupo_, 'empresa') AND x.registro = modalidad);
+    RETURN EXISTS (SELECT 1 FROM fn_regla_registros() x WHERE x.grupo = coalesce(grupo_, 'empresa') AND x.registro = modalidad);
 END $$;
 
 -- Fin del periodo en que una afiliación da cobertura: la baja o, si es antes, el fin de vigencia (cuotas pagadas o
@@ -88,17 +88,17 @@ CREATE FUNCTION fn_fin_afiliacion(baja date, fin_vigencia date) RETURNS date LAN
     SELECT LEAST(coalesce(baja, 'infinity'), coalesce(fin_vigencia, 'infinity'))
 $$;
 
--- ¿El puesto de trabajo corresponde a la afiliación? (regla_puestos) Si la modalidad tiene puestos propios, uno de
+-- ¿El puesto de trabajo corresponde a la afiliación? (fn_regla_puestos) Si la modalidad tiene puestos propios, uno de
 -- ellos (vacío = sin puesto: Seguro de Salud para la Familia y continuación voluntaria); si es un empleo, uno general
 -- o uno de la actividad del patrón: la regla da el inicio de la fracción del registro (Catálogo de Actividades del
 -- RACERF, art. 196: un dígito es la división económica, dos el grupo, tres la fracción).
 CREATE FUNCTION fn_puesto_valido(modalidad text, fraccion text, puesto text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM regla_puestos x WHERE x.modalidad = fn_puesto_valido.modalidad) THEN
-        RETURN EXISTS (SELECT 1 FROM regla_puestos x
+    IF EXISTS (SELECT 1 FROM fn_regla_puestos() x WHERE x.modalidad = fn_puesto_valido.modalidad) THEN
+        RETURN EXISTS (SELECT 1 FROM fn_regla_puestos() x
                         WHERE x.modalidad = fn_puesto_valido.modalidad AND x.puesto IS NOT DISTINCT FROM fn_puesto_valido.puesto);
     END IF;
-    RETURN EXISTS (SELECT 1 FROM regla_puestos x
+    RETURN EXISTS (SELECT 1 FROM fn_regla_puestos() x
                     WHERE x.modalidad IS NULL AND (x.actividad IS NULL OR fraccion LIKE x.actividad || '%')
                       AND x.puesto = fn_puesto_valido.puesto);
 END $$;
@@ -109,8 +109,8 @@ END $$;
 CREATE FUNCTION fn_continuacion_permitida(persona integer, alta date) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
 DECLARE baja date; semanas numeric; anios numeric;
 BEGIN
-    SELECT valor INTO semanas FROM regla_parametros WHERE nombre = 'continuacion_semanas_minimas';
-    SELECT valor INTO anios FROM regla_parametros WHERE nombre = 'continuacion_anios';
+    SELECT valor INTO semanas FROM fn_regla_parametros() WHERE nombre = 'continuacion_semanas_minimas';
+    SELECT valor INTO anios FROM fn_regla_parametros() WHERE nombre = 'continuacion_anios';
     SELECT max(a.fecha_baja) INTO baja
       FROM afiliacion a JOIN modalidad m ON m.clave = a.modalidad_clave
      WHERE a.derechohabiente_id = persona AND m.regimen = 'obligatorio' AND a.modalidad_clave <> 'PE'
@@ -358,7 +358,7 @@ BEGIN
     IF TG_OP = 'UPDATE' AND (NEW.numero_registro, NEW.fraccion) IS DISTINCT FROM (OLD.numero_registro, OLD.fraccion)
        AND EXISTS (SELECT 1 FROM afiliacion a
                     WHERE a.registro_patronal_id = NEW.registro_patronal_id
-                      AND (NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x
+                      AND (NOT EXISTS (SELECT 1 FROM fn_regla_modalidad_registro() x
                                         WHERE x.modalidad = a.modalidad_clave AND x.registro = fn_modalidad_registro(NEW.numero_registro))
                            OR NOT fn_puesto_valido(a.modalidad_clave, NEW.fraccion, a.puesto_trabajo))) THEN
         PERFORM fn_rechazar(format('El registro %s tiene afiliaciones de otra modalidad o con puestos de otra actividad',
@@ -388,7 +388,7 @@ BEGIN
     END IF;
     -- la modalidad es la del registro patronal (posiciones 9 y 10 de su número); los registros del IMSS (33) también
     -- admiten pensionados (PE) y continuación voluntaria (40)
-    IF NOT EXISTS (SELECT 1 FROM regla_modalidad_registro x
+    IF NOT EXISTS (SELECT 1 FROM fn_regla_modalidad_registro() x
                     WHERE x.modalidad = NEW.modalidad_clave AND x.registro = fn_modalidad_registro(reg.numero_registro)) THEN
         PERFORM fn_rechazar(format('La modalidad %s no corresponde al registro patronal %s, que es de la modalidad %s',
                                    NEW.modalidad_clave, reg.numero_registro, fn_modalidad_registro(reg.numero_registro)));
@@ -543,7 +543,12 @@ BEGIN
     IF fn_en_carga() THEN
         RETURN NULL;
     END IF;
-    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    SELECT ct.*, CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                                WHEN 'laboratorio' THEN 'estudio' WHEN 'gabinete' THEN 'estudio' ELSE 'especialidad' END AS tipo,
+           a.unidad_medica_id
+      INTO c
+      FROM cita ct JOIN area_unidad a USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+     WHERE ct.cita_id = NEW.cita_id;
     IF NOT FOUND THEN
         RETURN NULL;                                                    -- se borró en la misma transacción
     END IF;
@@ -567,7 +572,12 @@ CREATE CONSTRAINT TRIGGER tg_cierre AFTER INSERT OR UPDATE ON cita
 CREATE FUNCTION fn_triage_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE c record;
 BEGIN
-    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    SELECT ct.*, CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                                WHEN 'laboratorio' THEN 'estudio' WHEN 'gabinete' THEN 'estudio' ELSE 'especialidad' END AS tipo,
+           a.unidad_medica_id
+      INTO c
+      FROM cita ct JOIN area_unidad a USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+     WHERE ct.cita_id = NEW.cita_id;
     IF c.tipo <> 'urgencia' THEN
         PERFORM fn_rechazar(format('La cita %s no es de un área de urgencias: no lleva triage', NEW.cita_id));
     END IF;
@@ -600,7 +610,12 @@ BEGIN
     IF TG_OP = 'DELETE' THEN
         PERFORM fn_rechazar('Una nota médica no se borra: se corrige con otra nota (NOM-004)');
     END IF;
-    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    SELECT ct.*, CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                                WHEN 'laboratorio' THEN 'estudio' WHEN 'gabinete' THEN 'estudio' ELSE 'especialidad' END AS tipo,
+           a.unidad_medica_id
+      INTO c
+      FROM cita ct JOIN area_unidad a USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+     WHERE ct.cita_id = NEW.cita_id;
     IF NEW.expediente_id IS NULL THEN                                   -- captura a mano: basta con la cita
         SELECT x.expediente_id INTO NEW.expediente_id FROM expediente x WHERE x.derechohabiente_id = c.derechohabiente_id;
     END IF;
@@ -674,7 +689,12 @@ CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON signos_vitales FOR EACH ROW
 CREATE FUNCTION fn_documento_validar() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE c record; cuando timestamp;
 BEGIN
-    SELECT * INTO c FROM v_cita WHERE cita_id = NEW.cita_id;
+    SELECT ct.*, CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                                WHEN 'laboratorio' THEN 'estudio' WHEN 'gabinete' THEN 'estudio' ELSE 'especialidad' END AS tipo,
+           a.unidad_medica_id
+      INTO c
+      FROM cita ct JOIN area_unidad a USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+     WHERE ct.cita_id = NEW.cita_id;
     cuando := CASE TG_TABLE_NAME
                   WHEN 'receta' THEN (to_jsonb(NEW) ->> 'fecha_expedicion')::timestamp
                   WHEN 'solicitud_estudio' THEN (to_jsonb(NEW) ->> 'fecha_orden')::date + INTERVAL '1 day' - INTERVAL '1 second'
@@ -838,7 +858,12 @@ BEGIN
     IF NEW.cita_id IS NOT NULL THEN
         SELECT x.cita_id, x.fecha_orden, c.derechohabiente_id INTO s
           FROM solicitud_estudio x JOIN cita c USING (cita_id) WHERE x.solicitud_estudio_id = NEW.solicitud_estudio_id;
-        SELECT * INTO r FROM v_cita WHERE cita_id = NEW.cita_id;
+        SELECT ct.*, CASE m.categoria WHEN 'urgencias' THEN 'urgencia' WHEN 'medicina_familiar' THEN 'medicina_familiar'
+                                WHEN 'laboratorio' THEN 'estudio' WHEN 'gabinete' THEN 'estudio' ELSE 'especialidad' END AS tipo,
+           a.unidad_medica_id
+      INTO r
+      FROM cita ct JOIN area_unidad a USING (area_unidad_id) JOIN area_medica m USING (area_medica_id)
+     WHERE ct.cita_id = NEW.cita_id;
         -- otro paciente es otra persona (otra CURP): quien deja de ser beneficiario entre la orden y el estudio se
         -- realiza el estudio con su registro de asegurado
         IF (SELECT curp FROM derechohabiente WHERE derechohabiente_id = r.derechohabiente_id)

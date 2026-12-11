@@ -12,6 +12,7 @@
 \ir 08_hospitalizacion.sql
 \ir 09_expediente.sql
 \ir 10_incapacidad.sql
+\ir 11_constantes.sql
 \ir 11_reglas.sql
 \ir 12_vistas.sql
 \ir 12_reglas_datos.sql

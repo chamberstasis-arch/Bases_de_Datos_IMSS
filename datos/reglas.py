@@ -16,6 +16,9 @@ import re
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, 'datos', 'reglas')
 SALIDA = os.path.join(RAIZ, 'sql', '12_reglas_datos.sql')
+SALIDA_CONSTANTES = os.path.join(RAIZ, 'sql', '11_constantes.sql')
+# reglas que los disparadores leen (R13: las vistas solo sirven para validar): se instalan como funciones con sus valores
+CONSTANTES = ('registros', 'puestos', 'cp_estados', 'modalidad_registro', 'parametros')
 # columnas que en SQL son números; las demás son texto
 NUMERICAS = {'edad_min', 'edad_max', 'inicio_min', 'inicio_max', 'p_menor_15', 'p_15_39', 'p_40_59', 'p_60_mas',
              'sistolica_min', 'sistolica_max', 'diastolica_min', 'diastolica_max', 'fc_min', 'fc_max', 'cp_min',
@@ -121,6 +124,18 @@ def _vista(nombre):
             f'  ) AS t (n, {", ".join(columnas)});\n')
 
 
+def _funcion(nombre):
+    filas = crudas(nombre)
+    columnas = list(filas[0])
+    valores = ',\n'.join(
+        f"    ({n}, " + ', '.join('NULL' if f[c] == '' else "'" + f[c].replace("'", "''") + "'" for c in columnas) + ')'
+        for n, f in enumerate(filas, 1))
+    tipos = ', '.join(f'{c} {"numeric" if c in NUMERICAS else "text"}' for c in columnas)
+    campos = ', '.join(f'{c}::{"numeric" if c in NUMERICAS else "text"}' for c in columnas)
+    return (f'CREATE FUNCTION public.fn_regla_{nombre}() RETURNS TABLE (n integer, {tipos}) LANGUAGE sql IMMUTABLE AS $$\n'
+            f'SELECT t.n, {campos}\n  FROM (VALUES\n{valores}\n  ) AS t (n, {", ".join(columnas)})\n$$;\n')
+
+
 def main():
     nombres = [os.path.basename(r)[:-4] for r in glob.glob(os.path.join(CARPETA, '*.csv'))
                if not re.match(r'medicamentos_(extra|exencion)_', os.path.basename(r))]
@@ -129,7 +144,12 @@ def main():
         f.write('-- ARCHIVO GENERADO por datos/reglas.py a partir de datos/reglas/*.csv y datos/catalogos/reglas: no editar aquí.\n'
                 '-- Reglas clínicas y de negocio que usa public.fn_revisar_clinica() (13_revision.sql). Son vistas de\n'
                 '-- apoyo en public; no forman parte del modelo.\n\n' + '\n'.join(vistas))
-    print(f'  sql/12_reglas_datos.sql: {len(vistas)} archivos de reglas')
+    with open(SALIDA_CONSTANTES, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('-- ARCHIVO GENERADO por datos/reglas.py a partir de datos/reglas/*.csv y datos/catalogos/reglas: no editar aquí.\n'
+                '-- Las reglas de catálogo que leen los disparadores de 11_reglas.sql, como funciones con sus valores (las vistas\n'
+                '-- regla_* solo sirven para validar y se quitan al final: sql/39_quitar_vistas.sql).\n\n'
+                + '\n'.join(_funcion(n) for n in CONSTANTES))
+    print(f'  sql/12_reglas_datos.sql: {len(vistas)} archivos de reglas; sql/11_constantes.sql: {len(CONSTANTES)} funciones')
 
 
 if __name__ == '__main__':

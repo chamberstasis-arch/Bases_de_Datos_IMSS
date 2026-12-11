@@ -1114,7 +1114,7 @@ PERFORM pg_temp.revision_detecta('Puesto de trabajo que no corresponde a la moda
       WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion WHERE modalidad_clave = '32')$q$);
 PERFORM pg_temp.revision_detecta('Estudio pedido para un paciente fuera del sexo o la edad del estudio',
   ARRAY['detalle_solicitud'::regclass],
-  $q$UPDATE detalle_solicitud SET estudio_id = (SELECT estudio_id FROM estudio WHERE nombre = 'Perfil Prenatal Básico IMSS')
+  $q$UPDATE detalle_solicitud SET estudio_id = (SELECT estudio_id FROM estudio WHERE nombre = 'Citología cervical (Papanicolaou)')
       WHERE detalle_solicitud_id = (SELECT min(ds.detalle_solicitud_id)
                                       FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.solicitud_estudio_id = ds.solicitud_estudio_id
                                       JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente d USING (derechohabiente_id)

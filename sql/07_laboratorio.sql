@@ -42,7 +42,7 @@ CREATE TABLE parametro (
     edad_max        SMALLINT,
     valor_ref_min   NUMERIC(10, 3),
     valor_ref_max   NUMERIC(10, 3),
-    valor_ref_texto VARCHAR(80),
+    valor_ref_texto VARCHAR(160),
     CONSTRAINT ck_parametro_rango CHECK (valor_ref_min IS NULL OR valor_ref_max IS NULL OR valor_ref_min <= valor_ref_max),
     CONSTRAINT ck_parametro_edades CHECK (edad_max IS NULL OR edad_max >= edad_min),
     CONSTRAINT ck_parametro_con_referencia CHECK (num_nonnulls(valor_ref_min, valor_ref_max, valor_ref_texto) > 0),

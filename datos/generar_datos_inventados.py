@@ -131,7 +131,7 @@ P_COMUN = 0.62                          # de las consultas sin padecimiento cró
 P_TRIAGE_SIN_GLASGOW = 0.05             # de los triages amarillo, verde y azul, los que no llevan Glasgow (ck_triage_glasgow_completo lo permite)
 PLAZO_RECETA, PLAZO_MAXIMO = 15, 30     # días naturales para surtir una receta (IMSS: receta-vale); en antibióticos, su duración
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
-P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
+P_CONTINUACION_VIGENTE = 0.8            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
 P_INCAPACIDAD = 0.08                    # probabilidad de que una cita atendida de un asegurado abra una incapacidad
 CARPETA = PARTES = None                 # las fija main() según la carga
 # diagnósticos que solo llevan los medicamentos de su propia lista (datos/reglas/medicamentos_diagnostico.csv), sin los
@@ -1109,12 +1109,12 @@ def en_estado(d, e):
 # ---------------------------------------------------------------------------------------------- un estado
 # ---- Población: hogares, edades y modalidades (plan de aleatorización §4.1 y §4.3; Desarrollo/nuevos-alcances/margenes.csv)
 # Hijos vigentes (0 a 10) y ascendientes (ninguno, solo MADR, solo PADR, ambos) según la edad del titular (D13)
-HIJOS_POR_EDAD = {'menor de 25': {0: 70, 1: 22, 2: 7, 3: 1},
+HIJOS_POR_EDAD = {'menor de 25': {0: 66, 1: 24, 2: 8.5, 3: 1.5},
                   '25 a 54': {0: 18, 1: 25, 2: 27, 3: 14.7, 4: 7, 5: 4, 6: 2, 7: 1, 8: 0.5, 9: 0.4, 10: 0.4},
                   '55 a 64': {0: 60, 1: 25, 2: 10, 3: 3, 4: 1.5, 5: 0.5},
-                  '65 y más': {0: 92, 1: 7, 2: 1}}
+                  '65 y más': {0: 95.5, 1: 4, 2: 0.5}}
 ASC_POR_EDAD = {'menor de 25': (85, 6, 3, 6), '25 a 54': (83, 8, 3.5, 5.5), '55 a 64': (90, 6, 2, 2), '65 y más': (98, 1.5, 0.5, 0)}
-P_PAREJA = {True: 61.2, False: 74.2}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
+P_PAREJA = {True: 66, False: 90}         # % con pareja vigente, según tenga o no hijos vigentes (23 % con hijos y sin pareja)
 TIPO_PAREJA = (('CONY', 'CONC', 'UCIV'), (45, 20, 1.5))
 P_MISMO_SEXO = 2                             # % de las parejas
 P_EXPAREJA = 5                               # % de los hogares con pareja que antes tuvieron otra (B2)
@@ -1124,7 +1124,7 @@ BANDAS_EDAD = {'OR': ((18, 24, 14), (25, 34, 30), (35, 44, 25), (45, 54, 17), (5
                'PE': ((55, 59, 4), (60, 64, 20), (65, 69, 27), (70, 74, 22), (75, 79, 14), (80, 84, 8), (85, 89, 4.5), (90, 94, 0.5)),
                'ES': ((16, 19, 30), (20, 24, 50), (25, 30, 20)),
                'FA': ((25, 70, 1),), 'VO': ((25, 64, 1),), 'OM': ((22, 64, 1),)}
-PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 14.5, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
+PESOS_CALIDAD = {'OR': 53.3, 'ES': 7.8, 'PE': 16.0, 'FA': 0.69, 'VO': 1.3}      # titulares; el resto, P_OTRAS_MOD (campo, cañeros…)
 ESTUDIA = (0.90, 0.85, 0.70, 0.55, 0.48, 0.42, 0.35, 0.25, 0.15, 0.08)          # de los de 16 a 25 años, quién estudia
 P_HINC = 0.01                                # de los hijos de 16 o más, los incapacitados de por vida
 A_GOMPERTZ, B_GOMPERTZ = 4.0e-5, 0.095
@@ -1148,7 +1148,7 @@ def grupo_titular(e):
 
 def min_edad_para_hijos(k):
     """Edad mínima de un titular para tener k hijos vigentes (el primero a los 18, uno cada ~10 meses)."""
-    return 0 if k == 0 else 19 + math.ceil(0.9 * k)
+    return 0 if k == 0 else 17 + k
 
 
 def pesos_hijo(e, sexo):
@@ -1450,8 +1450,9 @@ def generar_estado(k):
         cercano (el catálogo no tiene coordenadas); con un piso de 5 direcciones por zona, que se completa con las más
         cercanas de las zonas vecinas del mismo municipio."""
         por_muni = defaultdict(list)
-        for x in umfs:
-            por_muni[plano(texto(G.unidades[x]['municipio']) or '')].append(x)
+        for x, r_ in G.unidades.items():                        # todas las UMF del estado: la misma definición que el medidor
+            if G.estado_u[x] == estado and texto(r_['tipo_unidad_medica_clave']) == 'UMF':
+                por_muni[plano(texto(r_['municipio']) or '')].append(x)
         for muni, us in por_muni.items():
             dirs = G.dir_muni.get((estado, muni), [])
             if len(us) == 1:
@@ -1479,6 +1480,10 @@ def generar_estado(k):
         ops = (zona.get(u) or G.dir_muni.get((estado, plano(texto(G.unidades[u]['municipio']) or '')))
                or sin_umf or G.dir_estado.get(estado))
         calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
+        for _ in range(6):                                      # «Centro» solo con su peso real
+            if colonia.strip().lower() != 'centro' or R.random() < 0.25:
+                break
+            calle, colonia, cpostal, ciudad, municipio, est = R.choice(ops)
         numero = 'S/N' if R.random() < 0.03 else str(min(int(R.expovariate(1 / 350)) + 1, 9999))
         interior = (R.choice(['A', 'B', 'C', '1', '2', '3', '4', '101', '102', '201', '202', '301']) if R.random() < 0.12
                     else R.choice(['Depto ', 'Int. ', 'Casa ', 'Lote ']) + str(R.randrange(1, 40)) if R.random() < 0.05 else None)
@@ -1745,6 +1750,12 @@ def generar_estado(k):
         registrar(pareja, hijo, 'HIJO', cambio, anios(nh, 16) - timedelta(days=1))
 
     pendientes_x = []
+    celdas_pend = []
+    if objetivo >= 300 and not G.pequena:                       # una celda de hogar por titular, repartidas entre los estados
+        todas = [(pa, k_, a_) for pa in (None, 'CONY', 'CONC', 'UCIV') for k_ in range(11) for a_ in ('', 'M', 'P', 'MP')]
+        grandes = [e_ for e_ in sorted(G.estados, key=lambda e_: -G.objetivo[e_]) if G.objetivo[e_] >= 300]
+        if estado in grandes:
+            celdas_pend = [c_ for i_, c_ in enumerate(todas) if grandes[i_ % len(grandes)] == estado]
     for caso in G.casos_estado.get(estado, ()):
         if caso == 'X12':
             continue                                            # lo toma la hospitalización
@@ -1755,6 +1766,12 @@ def generar_estado(k):
 
     primero = G.pequena                                         # cargas chicas: el primer titular de cada estado, sin pareja y ordinario (sql/31 lo toma)
     while len(personas) < objetivo:
+        if celdas_pend and len(personas) >= 25:
+            pa, k_, a_ = celdas_pend.pop()
+            e_ = 30 if k_ <= 2 else 38 if k_ <= 4 else 50
+            t_, nac_, sx_, a1_, a2_, h_ = caso_titular('celda', 'OR', e_)
+            armar_hogar(t_, nac_, sx_, a1_, a2_, h_, k_, (pa, False) if pa else None, a_)
+            continue
         if pendientes_x and len(personas) >= min(20, max(0, objetivo - 40)):
             caso = pendientes_x.pop()
             if objetivo - len(personas) >= 24:                  # en una carga muy chica no caben todos
@@ -1793,7 +1810,7 @@ def generar_estado(k):
             ultima = max(a[7] or HOY for a in afil[t])
             falta_40 = any(x in pend for x in del_registro('40'))  # masiva: registro 40 del estado sin afiliación
             # el primero de cada estado que puede, la toma y sigue en ella: el caso existe aun en la básica
-            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 0.04))
+            if (not primero and ultima < HOY - timedelta(days=400) and (falta_40 or not con_40 or R.random() < (0.15 if G.pequena else 0.6))
                     and semanas_cotizadas(t, ultima) >= RG.parametro('continuacion_semanas_minimas')):
                 # sin empleo: continuación voluntaria (modalidad 40, LSS art. 218: 52 semanas en los cinco años previos
                 # a la baja) en un registro del IMSS; cotiza para la pensión pero no da servicio médico ni admite
@@ -1887,6 +1904,9 @@ def generar_estado(k):
         prob = 0.7 if anio < 1937 else 0.5 if anio < 1946 else 0.25 if anio < 1957 else 0.08 if anio < 1967 else 0.012
         if info['muerte'] is not None:
             continue                                            # defunción fija de un caso extremo
+        if info['rol'] != 'padre' and anio < 1971 and R.random() < 0.22:    # defunciones recientes, para que haya egresos por defunción
+            info['muerte'] = fecha_entre(max(date(2026, 2, 1), info['nac'] + timedelta(days=365 * 55)), HOY - timedelta(days=5))
+            continue
         if info['rol'] == 'padre':
             prob = 0.05                                         # su derecho se mantiene mientras viven
         if R.random() >= prob:

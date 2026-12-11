@@ -43,8 +43,8 @@ CREATE TABLE derechohabiente (
 COMMENT ON TABLE derechohabiente IS '[ENTIDAD] {derechohabiencia} Persona con derecho a atención médica';
 -- Una persona física (CURP) tiene a lo más dos registros, uno de cada clase: asegurado (su NSS; el agregado
 -- médico termina en OR, ES, PE, FA o VO y no cambia) y beneficiario (el NSS de su titular; el agregado termina en
--- su parentesco). El agregado médico vive solo aquí: en un registro de beneficiario se recalcula, junto con el NSS,
--- cada vez que se da de alta un registro nuevo en beneficiario (disparador); el historial queda en beneficiario.
+-- su parentesco). El agregado médico vive solo aquí y es un campo capturado: quien da de alta un registro nuevo en
+-- beneficiario también pone el NSS de su titular y el agregado (la base los valida, no los recalcula); el historial queda en beneficiario.
 -- La clase la dice el agregado médico (fn_es_asegurado), por eso no hay una columna aparte (M4) y el índice único va sobre
 -- la CURP y esa clase. Cada registro tiene su expediente: una persona llega a tener dos. Sus datos personales coinciden (disparador).
 CREATE UNIQUE INDEX uq_derechohabiente_curp_clase ON derechohabiente (curp, fn_es_asegurado(agregado_medico));

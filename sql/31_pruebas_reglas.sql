@@ -676,7 +676,8 @@ PERFORM pg_temp.debe_cumplir('Una persona como asegurado y como beneficiario: do
     END $d$$q$,
   $q$SELECT (SELECT count(*) FROM expediente e JOIN derechohabiente d USING (derechohabiente_id) WHERE d.nombres = 'PRUEBA') = 2
             AND (SELECT count(DISTINCT curp) FROM derechohabiente WHERE nombres = 'PRUEBA') = 1$q$);
-PERFORM pg_temp.debe_cumplir('Registro nuevo de beneficiario con otro titular: queda el historial y se recalculan NSS y agregado médico',
+-- R12: la base ya no recalcula el NSS ni el agregado del beneficiario: si el alta con otro titular no los trae, la revisión en bloque lo señala
+PERFORM pg_temp.debe_detectar('Registro de beneficiario sin el NSS del titular o el parentesco de su registro más reciente',
   $q$DO $d$
     DECLARE f derechohabiente; t derechohabiente;
     BEGIN
@@ -694,12 +695,7 @@ PERFORM pg_temp.debe_cumplir('Registro nuevo de beneficiario con otro titular: q
          ORDER BY 1 LIMIT 1;
         UPDATE beneficiario SET fecha_baja = CURRENT_DATE WHERE familiar_id = f.derechohabiente_id AND fecha_baja IS NULL;
         INSERT INTO beneficiario (titular_id, familiar_id, parentesco) VALUES (t.derechohabiente_id, f.derechohabiente_id, 'CONC');
-    END $d$$q$,
-  $q$SELECT EXISTS (SELECT 1 FROM beneficiario b JOIN derechohabiente f ON f.derechohabiente_id = b.familiar_id
-                     JOIN derechohabiente t ON t.derechohabiente_id = b.titular_id
-                    WHERE b.beneficiario_id = (SELECT max(beneficiario_id) FROM beneficiario)
-                      AND f.nss = t.nss AND f.agregado_medico ~ '^[1-9][MF][0-9]{4}CONC$'
-                      AND (SELECT count(*) FROM beneficiario h WHERE h.familiar_id = f.derechohabiente_id) >= 2)$q$);
+    END $d$$q$);
 PERFORM pg_temp.debe_fallar('Dos registros de beneficiario de la misma persona (a lo más uno de cada tipo)',
   $q$INSERT INTO derechohabiente (nss, agregado_medico, curp, nombres, primer_apellido, segundo_apellido,
                                sexo, fecha_nacimiento, fecha_alta, tipo_sangre, calle, numero_exterior, colonia,

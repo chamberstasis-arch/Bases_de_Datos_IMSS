@@ -267,35 +267,9 @@ BEGIN
 END $$;
 CREATE TRIGGER tg_validar BEFORE INSERT OR UPDATE ON beneficiario FOR EACH ROW EXECUTE FUNCTION fn_beneficiario_validar();
 
--- Agregado médico de una persona dentro de un NSS: el primer número libre, sexo (M/F), año de nacimiento y tipo
-CREATE FUNCTION fn_agregado_medico(persona integer, numero char(11), tipo text) RETURNS varchar LANGUAGE sql STABLE AS $$
-SELECT n || r.resto
-  FROM (SELECT CASE d.sexo WHEN 'H' THEN 'M' ELSE 'F' END || to_char(d.fecha_nacimiento, 'YYYY') || tipo AS resto
-          FROM derechohabiente d WHERE d.derechohabiente_id = persona) r,
-       generate_series(1, 9) n
- WHERE NOT EXISTS (SELECT 1 FROM derechohabiente o
-                    WHERE o.nss = numero AND o.agregado_medico = n || r.resto AND o.derechohabiente_id <> persona)
- ORDER BY n LIMIT 1
-$$;
-
--- Registro nuevo (o corregido) en beneficiario: el registro de beneficiario del familiar toma el NSS del titular y se
--- recalcula su agregado médico con el registro más reciente (fecha de alta). Los anteriores quedan como historial.
-CREATE FUNCTION fn_beneficiario_automatico() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE r beneficiario; numero char(11);
-BEGIN
-    IF fn_en_carga() THEN
-        RETURN NULL;
-    END IF;
-    SELECT * INTO r FROM beneficiario WHERE familiar_id = NEW.familiar_id ORDER BY fecha_alta DESC, beneficiario_id DESC LIMIT 1;
-    SELECT nss INTO numero FROM derechohabiente WHERE derechohabiente_id = r.titular_id;
-    UPDATE derechohabiente
-       SET nss = numero, agregado_medico = fn_agregado_medico(derechohabiente_id, numero, r.parentesco)
-     WHERE derechohabiente_id = NEW.familiar_id AND NOT fn_es_asegurado(agregado_medico)
-       AND (nss, right(agregado_medico, 4)) IS DISTINCT FROM (numero, r.parentesco);
-    RETURN NULL;
-END $$;
-CREATE TRIGGER tg_automatico AFTER INSERT OR UPDATE OF titular_id, parentesco, fecha_alta ON beneficiario
-    FOR EACH ROW EXECUTE FUNCTION fn_beneficiario_automatico();
+-- El NSS y el agregado médico de un registro de beneficiario ya no se recalculan aquí (R12): los captura quien carga los
+-- datos (el NSS es el de su titular) y la base solo los valida: fn_derechohabiente_validar (formato, sexo y año) y, en bloque,
+-- sql/13 («Registro de beneficiario sin el NSS del titular o el parentesco de su registro más reciente»).
 
 -- Cambio de consultorio: la adscripción nueva cierra la vigente el día anterior
 CREATE FUNCTION fn_adscripcion_automatico() RETURNS trigger LANGUAGE plpgsql AS $$

@@ -18,7 +18,7 @@ La base se carga de `datos/catalogos/`. Los datos ficticios (derechohabientes, c
 |---|---|---|
 | `datos/fuentes/Parte-N.zip` | entregas del equipo. **Parte-0:** lo del v18 que la Parte-2 no trae (especialidad, parámetro, modalidad, estudio, diagnósticos, síntomas, direcciones, CBM y catálogo de UMF en PDF). **Parte-1:** módulo 1, geografía y áreas. **Parte-2:** el `Catalogo_Final` sin los archivos repetidos de la Parte-1 | no: nunca se modifican |
 | `datos/fuentes/inventario.csv` | cada archivo de origen con su huella y a dónde fue | no |
-| `datos/fuentes/complementos/` | clave RENAPO, tiempos del triage, parámetros (`umf_con_amc`), medicamentos nuevos | sí |
+| `datos/fuentes/complementos/` | clave RENAPO, tiempos del triage, parámetros (`umf_con_amc`), medicamentos nuevos, modalidades sin servicio médico (la 17, D11) | sí |
 | `datos/depurar_catalogos.py` | identifica cada archivo por su ruta, depura, escribe y valida | sí (es código) |
 | `datos/catalogos/` | catálogos limpios + `manifiesto.csv`, `bitacora.csv`, `apartados/`, `observaciones.csv`, `resumen.md` | **no**: se regenera |
 

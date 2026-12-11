@@ -484,23 +484,23 @@ egreso_id,ingreso_id,fecha_hora_egreso,tipo_egreso,diagnostico_egreso,condicion_
 483,486,2026-10-23 23:15:00,mejoria,C71.9 Tumor maligno de encéfalo,estable,Incapacidad por el tiempo indicado; Dieta para diabético; Retiro de puntos en 10 días,Familiar responsable (ficticio)
 484,487,2026-11-16 10:15:00,mejoria,G62.1 Polineuropatía alcohólica,mejorado,Tomar los medicamentos indicados,El propio paciente
 485,488,2026-11-17 01:00:00,defuncion,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA II,,,Familiar responsable (ficticio)
-486,489,2026-01-06 21:00:00,mejoria,R57.2 Choque séptico de foco abdominal,mejorado,Dieta blanda,El propio paciente
-487,490,2026-02-18 10:15:00,mejoria,O86.0 Infección de herida quirúrgica obstétrica,estable,Tomar los medicamentos indicados; Curación diaria de la herida,El propio paciente
-488,491,2026-03-10 17:15:00,mejoria,A09.0 Gastroenteritis y colitis infecciosa aguda,estable,Retiro de puntos en 10 días,El propio paciente
-489,492,2026-03-14 09:30:00,mejoria,R05 Tos crónica en estudio (> 8 semanas),estable,Vigilar la temperatura; Uso de faja abdominal,Familiar responsable (ficticio)
-490,493,2026-03-21 20:30:00,mejoria,H33.0 Desprendimiento de retina regmatógeno,mejorado,Uso de faja abdominal,Familiar responsable (ficticio)
-491,494,2026-03-30 23:45:00,mejoria,E11.1 Diabetes mellitus tipo 2 con cetoacidosis,estable,Retiro de puntos en 10 días; Acudir a urgencias ante datos de alarma,El propio paciente
-492,495,2026-04-11 00:45:00,traslado,E87.0 Hipernatremia,delicado,Reposo relativo en casa; Dieta blanda; Evitar esfuerzos por 4 semanas,El propio paciente
-493,496,2026-06-07 06:15:00,curacion,J42 Bronquitis crónica simple,estable,Dieta blanda; Incapacidad por el tiempo indicado,El propio paciente
-494,497,2026-07-24 07:45:00,curacion,S42.2 Fractura cerrada de extremo proximal del húmero izquierdo,estable,Reposo relativo en casa,Familiar responsable (ficticio)
-495,498,2026-09-16 14:45:00,mejoria,I05.0 Estenosis mitral reumática,mejorado,Curación diaria de la herida; Vigilar la temperatura; Uso de faja abdominal,Familiar responsable (ficticio)
-496,499,2026-09-29 15:15:00,mejoria,K61.0 Absceso perianal,estable,Acudir a su UMF en 7 días; Uso de faja abdominal,Familiar responsable (ficticio)
-497,500,2026-10-16 11:00:00,mejoria,G20 Enfermedad de Parkinson,mejorado,Retiro de puntos en 10 días; Curación diaria de la herida; Vigilar la temperatura,El propio paciente
-498,501,2026-10-26 18:15:00,mejoria,A04.9 Infección intestinal bacteriana no especificada,estable,Cita a consulta externa de la especialidad; Dieta blanda,Familiar responsable (ficticio)
-499,502,2026-11-01 21:30:00,mejoria,R42 Mareo y síndrome vertiginoso en estudio,estable,Acudir a su UMF en 7 días,Familiar responsable (ficticio)
-500,503,2026-11-23 11:45:00,mejoria,J35.2 Hipertrofia de adenoides,mejorado,Acudir a su UMF en 7 días,Familiar responsable (ficticio)
-501,504,2026-11-27 19:30:00,traslado,M54.3 Ciática (lumbociatalgia derecha),delicado,Incapacidad por el tiempo indicado,El propio paciente
-502,505,2026-11-29 23:30:00,curacion,M62.4 Contractura muscular paravertebral cervical,mejorado,Tomar los medicamentos indicados; Dieta blanda; Vigilar la temperatura,El propio paciente
+486,489,2026-01-06 14:00:00,mejoria,R57.2 Choque séptico de foco abdominal,estable,Acudir a urgencias ante datos de alarma; Incapacidad por el tiempo indicado,El propio paciente
+487,490,2026-01-20 11:00:00,curacion,S72.1 Fractura cerrada de trocantérica de fémur derecho,mejorado,Acudir a urgencias ante datos de alarma; Rehabilitación física,El propio paciente
+488,491,2026-02-09 15:45:00,mejoria,I26.9 Tromboembolia pulmonar aguda (TEP),estable,Rehabilitación física; Cita a consulta externa de la especialidad; Incapacidad por el tiempo indicado,El propio paciente
+489,492,2026-02-24 15:15:00,fuga,E03.1 Hipotiroidismo congénito en seguimiento,estable,,
+490,493,2026-04-10 19:45:00,curacion,E87.0 Hipernatremia,estable,Incapacidad por el tiempo indicado,El propio paciente
+491,494,2026-04-11 14:00:00,curacion,S42.3 Fractura cerrada de diáfisis del húmero izquierdo,mejorado,Dieta blanda; Acudir a urgencias ante datos de alarma,Familiar responsable (ficticio)
+492,495,2026-05-04 17:45:00,mejoria,F60.3 Trastorno límite de la personalidad,mejorado,Cita a consulta externa de la especialidad; Control de glucosa capilar; Acudir a su UMF en 7 días,Familiar responsable (ficticio)
+493,496,2026-05-11 19:30:00,mejoria,M06.9 Artritis reumatoide en control,mejorado,Curación diaria de la herida; Acudir a urgencias ante datos de alarma; Incapacidad por el tiempo indicado,Familiar responsable (ficticio)
+494,497,2026-06-02 02:45:00,curacion,J31.0 Rinitis crónica vasomotora,estable,Dieta blanda,El propio paciente
+495,498,2026-07-24 20:00:00,mejoria,I50.9 Insuficiencia cardíaca crónica clase funcional NYHA III,estable,Evitar esfuerzos por 4 semanas; Curación diaria de la herida,Familiar responsable (ficticio)
+496,499,2026-09-03 22:00:00,mejoria,C56 Tumor maligno de ovario,estable,Vigilar la temperatura; Acudir a su UMF en 7 días; Retiro de puntos en 10 días,Familiar responsable (ficticio)
+497,500,2026-09-04 18:30:00,mejoria,R80 Proteinuria aislada en estudio,estable,Rehabilitación física,El propio paciente
+498,501,2026-10-04 11:15:00,alta_voluntaria,K58.0 Síndrome de intestino irritable con diarrea,estable,Curación diaria de la herida; Uso de faja abdominal; Rehabilitación física,Familiar responsable (ficticio)
+499,502,2026-10-20 17:00:00,mejoria,K58.9 Síndrome de intestino irritable con estreñimiento,mejorado,Cita a consulta externa de la especialidad,Familiar responsable (ficticio)
+500,503,2026-10-30 23:00:00,curacion,S52.1 Fractura cerrada de cabeza del radio izquierdo,estable,Acudir a urgencias ante datos de alarma,El propio paciente
+501,504,2026-11-17 21:45:00,curacion,J18.0 Bronconeumonía aguda,mejorado,Dieta para diabético; Vigilar la temperatura; Cita a consulta externa de la especialidad,Familiar responsable (ficticio)
+502,505,2026-11-21 06:15:00,mejoria,I10 Hipertensión arterial resistente al tratamiento,estable,Acudir a su UMF en 7 días; Dieta blanda; Acudir a urgencias ante datos de alarma,Familiar responsable (ficticio)
 503,506,2026-01-19 14:30:00,mejoria,L51.9 Eritema multiforme,estable,Acudir a urgencias ante datos de alarma; Curación diaria de la herida,El propio paciente
 504,507,2026-01-21 17:00:00,mejoria,I10 Hipertensión arterial estadio 1 de reciente diagnóstico,estable,Incapacidad por el tiempo indicado; Acudir a urgencias ante datos de alarma,Familiar responsable (ficticio)
 505,508,2026-02-17 22:45:00,curacion,G56.3 Parálisis del nervio radial,mejorado,Rehabilitación física; Vigilar la temperatura; Evitar esfuerzos por 4 semanas,El propio paciente

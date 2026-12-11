@@ -2,7 +2,7 @@ clave,regimen,registro,servicio_medico
 10,obligatorio,10,true
 13,obligatorio,13,true
 14,obligatorio,14,true
-17,obligatorio,17,true
+17,obligatorio,17,false
 30,obligatorio,30,true
 32,voluntario,32,true
 33,voluntario,33,true

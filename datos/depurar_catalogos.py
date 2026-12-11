@@ -430,6 +430,14 @@ class Depuracion:
         self.modalidades = {m['clave']: m for m in self.d['modalidad_regla'] if m['clave'] not in MODALIDAD_SIN_CONFIRMAR}
         for clave in MODALIDAD_SIN_CONFIRMAR:
             self.cambio('reglas/modalidad', clave, '(fila)', 'regla', 'apartada', 'modalidad_34_sin_confirmar')
+        # D11 (11 de diciembre): la 17 (reversión de cuotas) no da servicio médico del IMSS. La fuente (Parte-2) no se edita:
+        # el cambio es una regla de negocio y vive en complementos/modalidad_sin_servicio.csv
+        for r in comp('modalidad_sin_servicio', 'clave,motivo,fuente'):
+            m = self.modalidades[r['clave']]
+            if m['servicio_medico'] != 'false':
+                self.cambio('reglas/modalidad', r['clave'], 'servicio_medico', m['servicio_medico'], 'false',
+                            'modalidad_sin_servicio: ' + r['motivo'])
+                m['servicio_medico'] = 'false'
         self.grupos = []
         for g in sorted(self.d['registro_grupo'], key=lambda g: int(g['orden'])):
             g = dict(g)
@@ -873,7 +881,8 @@ class Depuracion:
             por_persona[a['derechohabiente_id']].append(a)
 
         # 4. Seguro facultativo (32): solo para quien no tiene otra afiliación con servicio médico; termina cuando empieza otra
-        con_servicio = {c for c, m in self.modalidades.items() if m['servicio_medico'] == 'true'}
+        # lo que excluye al facultativo es cualquier afiliación menos la 40 (sql/11): no depende de servicio_medico (la 17 ya no lo da, D11)
+        con_servicio = {c for c in self.modalidades if c != '40'}
         for a in sorted(afis, key=lambda a: (a['fecha_alta'], int(a['afiliacion_id']))):
             if a['modalidad_clave'] != '32' or a['afiliacion_id'] in fuera:
                 continue
@@ -1504,7 +1513,7 @@ class Validacion:
         afis = t[tabla]
         por_persona = defaultdict(list)
         obligatorias = {c for c, m in mods.items() if m['regimen'] == 'obligatorio'}
-        con_servicio = {c for c, m in mods.items() if m['servicio_medico'] == 'true'}
+        con_servicio = {c for c in mods if c != '40'}              # como arriba: la regla del facultativo excluye todo menos la 40
         for a in afis:
             k = a['afiliacion_id']
             try:

@@ -4762,7 +4762,7 @@ adscripcion_id,derechohabiente_id,consultorio_id,turno,fecha_inicio,fecha_fin
 4761,4393,1578,matutino,2020-02-03,
 4762,4394,1578,matutino,1980-01-01,
 4763,4395,1578,matutino,1980-01-01,2010-10-06
-4764,4396,1578,matutino,1980-01-01,2000-07-06
+4764,4396,1578,matutino,1980-01-01,
 4765,4397,1579,vespertino,1980-01-01,
 4766,4398,1579,vespertino,1985-08-05,
 4767,4399,1578,matutino,2025-04-23,
@@ -4775,7 +4775,7 @@ adscripcion_id,derechohabiente_id,consultorio_id,turno,fecha_inicio,fecha_fin
 4774,4406,1579,matutino,2022-08-30,
 4775,4407,1579,vespertino,2026-05-04,
 4776,4408,1579,matutino,1986-06-09,
-4777,4409,1579,matutino,1986-06-09,2005-11-30
+4777,4409,1579,matutino,1986-06-09,
 4778,4410,1579,matutino,2016-05-03,
 4779,4411,1579,matutino,2008-07-24,
 4780,4412,1578,matutino,1996-10-26,2005-09-21
@@ -4798,7 +4798,7 @@ adscripcion_id,derechohabiente_id,consultorio_id,turno,fecha_inicio,fecha_fin
 4797,4427,1578,matutino,2018-09-16,
 4798,4428,1578,matutino,2023-04-26,
 4799,4429,1578,vespertino,2001-03-18,
-4800,4430,1578,vespertino,2006-09-23,2024-09-23
+4800,4430,1578,vespertino,2006-09-23,
 4801,4431,1578,vespertino,2020-10-02,
 4802,4432,1579,matutino,2002-05-02,
 4803,4433,1579,matutino,2009-05-02,
@@ -4817,7 +4817,7 @@ adscripcion_id,derechohabiente_id,consultorio_id,turno,fecha_inicio,fecha_fin
 4816,4445,1579,matutino,2023-08-09,
 4817,4446,1578,matutino,1993-05-01,
 4818,4447,1578,matutino,2005-05-01,
-4819,4448,1578,matutino,2000-06-17,
+4819,4448,1578,matutino,2000-06-17,2016-06-16
 4820,4449,1579,matutino,2012-04-14,
 4821,4450,1579,matutino,2021-04-14,
 4822,4451,1579,matutino,2012-04-14,
@@ -4844,7 +4844,7 @@ adscripcion_id,derechohabiente_id,consultorio_id,turno,fecha_inicio,fecha_fin
 4843,4468,1579,matutino,2026-07-14,
 4844,4469,1579,matutino,1985-01-01,
 4845,4470,1579,matutino,1987-09-02,
-4846,4471,1579,matutino,1985-01-01,
+4846,4471,1579,matutino,1985-01-01,1998-02-01
 4847,4472,1579,matutino,2024-09-12,
 4848,4473,1578,matutino,2014-06-26,
 4849,4474,1578,matutino,2020-06-26,
@@ -4856,7 +4856,7 @@ adscripcion_id,derechohabiente_id,consultorio_id,turno,fecha_inicio,fecha_fin
 4855,4478,1579,vespertino,2005-02-28,2020-08-27
 4856,4478,1578,matutino,2020-08-28,
 4857,4479,1579,vespertino,1985-03-01,2020-08-27
-4858,4479,1578,matutino,2020-08-28,2020-08-28
+4858,4479,1578,matutino,2020-08-28,
 4859,4480,1578,matutino,2007-02-12,2009-02-28
 4860,4480,1578,matutino,2009-03-01,
 4861,4481,1578,matutino,2012-01-30,

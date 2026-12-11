@@ -28,13 +28,13 @@ SELECT a.*,
 
 -- Derecho a servicio médico: sin fecha de defunción y con afiliación vigente propia o de su titular, o dentro de las
 -- ocho semanas de conservación de derechos posteriores a la baja (Ley del Seguro Social, art. 109). La modalidad 40
--- (continuación voluntaria) no da servicio médico.
+-- (continuación voluntaria) y la 17 (reversión de cuotas, D11) no dan servicio médico.
 -- Se arma como un LEFT JOIN contra el conjunto de personas con derecho: con EXISTS sobre un CTE materializado, el
 -- planificador podía recorrer el CTE completo por cada persona (cuadrático: no terminaba con un millón).
 CREATE VIEW v_derechohabiente AS
 WITH cubre AS NOT MATERIALIZED (
          SELECT derechohabiente_id FROM afiliacion a
-          WHERE a.modalidad_clave <> '40'
+          WHERE a.modalidad_clave NOT IN ('40', '17')
             AND (fecha_fin_vigencia IS NULL OR fecha_fin_vigencia >= CURRENT_DATE)
             AND (fecha_baja IS NULL OR fecha_baja >= CURRENT_DATE - 56)),
      con_derecho AS (

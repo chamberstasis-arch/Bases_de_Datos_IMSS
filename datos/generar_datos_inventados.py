@@ -488,12 +488,12 @@ def preparar(n_total, cobertura=False):
     modalidades = h('modalidad')
     G.modalidad = {texto(r['clave']): k for k, r in enumerate(modalidades, 1)}
     G.obligatorias = {G.modalidad[texto(r['clave'])] for r in modalidades if texto(r['regimen']) == 'obligatorio'}
-    # sin servicio médico (continuación voluntaria, 40) y sin beneficiarios (también el seguro facultativo, 32), según
-    # el catálogo; el generador trata esas dos modalidades aparte
+    # sin servicio médico (continuación voluntaria, 40, y reversión de cuotas, 17: D11) y sin beneficiarios (la 40 y el
+    # seguro facultativo, 32), según el catálogo; el generador trata esas modalidades aparte
     with open(os.path.join(RG.CATALOGO, 'modalidad.csv'), newline='', encoding='utf-8') as f:
         G.sin_servicio = {G.modalidad[x['clave']] for x in csv.DictReader(f) if x['servicio_medico'] == 'false'}
     sin_benef = {texto(r['clave']) for r in modalidades if texto(r['permite_beneficiarios']) == 'false'}
-    assert G.sin_servicio == {G.modalidad['40']} and sin_benef == {'32', '40'}, (G.sin_servicio, sin_benef)
+    assert G.sin_servicio == {G.modalidad['40'], G.modalidad['17']} and sin_benef == {'32', '40'}, (G.sin_servicio, sin_benef)
 
     # domicilios: calle, colonia, CP y municipio del catálogo; el número se sortea por hogar
     G.dir_estado, G.dir_muni = defaultdict(list), defaultdict(list)

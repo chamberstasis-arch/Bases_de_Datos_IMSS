@@ -42,7 +42,7 @@ apartados/patron.csv,apartado,,3,depuración,
 apartados/registro_patronal.csv,apartado,,4,depuración,
 apartados/afiliacion.csv,apartado,,31,depuración,
 apartados/direccion.csv,apartado,,1,depuración,
-bitacora.csv,control,,9163,depuración,
+bitacora.csv,control,,9164,depuración,
 observaciones.csv,control,,14,depuración,
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/modulo_1/cambios_modulo_1.csv,"los 1,464 cambios del equipo al módulo 1 (por qué cada fila es como es)"
 (se queda en el zip),referencia,,,Parte-2.zip:Catalogos final v20/02_unidades_medicas/area_unidad_filas_quitadas.csv,las 27 áreas de hospital que el equipo quitó de UMF

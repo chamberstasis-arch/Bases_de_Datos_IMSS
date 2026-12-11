@@ -265,7 +265,7 @@ SELECT e.nombre AS estudio, count(DISTINCT ds.detalle_solicitud_id) AS veces,
 --     Asegurado: afiliación vigente ese día. Beneficiario: de un asegurado vigente y sin baja a esa fecha.
 WITH f AS (SELECT DATE '2007-06-30' AS dia),                              -- ← cámbialo
      asegurados AS (SELECT DISTINCT a.derechohabiente_id AS id FROM afiliacion a, f
-                     WHERE a.fecha_alta <= f.dia AND a.modalidad_clave <> '40'                   -- la 40 no da servicio médico AND (a.fecha_baja IS NULL OR a.fecha_baja > f.dia)
+                     WHERE a.fecha_alta <= f.dia AND a.modalidad_clave NOT IN ('40', '17')       -- la 40 y la 17 no dan servicio médico AND (a.fecha_baja IS NULL OR a.fecha_baja > f.dia)
                        AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= f.dia)),
      beneficiarios AS (SELECT DISTINCT r.familiar_id AS id
                          FROM beneficiario r JOIN asegurados s ON s.id = r.titular_id

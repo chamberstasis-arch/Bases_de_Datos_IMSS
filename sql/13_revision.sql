@@ -224,7 +224,7 @@ UNION ALL
 SELECT 'Derechohabiente con afiliación vigente a la fecha de corte y sin adscripción vigente', count(*)
   FROM derechohabiente d, corte
  WHERE d.fecha_defuncion IS NULL
-   AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.modalidad_clave <> '40'
+   AND EXISTS (SELECT 1 FROM afiliacion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.modalidad_clave NOT IN ('40', '17')
                   AND a.fecha_baja IS NULL AND coalesce(a.fecha_fin_vigencia, 'infinity') >= corte.t::date)
    AND NOT EXISTS (SELECT 1 FROM adscripcion a WHERE a.derechohabiente_id = d.derechohabiente_id AND a.fecha_fin IS NULL)
 UNION ALL
@@ -329,16 +329,16 @@ UNION ALL
 -- con las ocho semanas de conservación de derechos posteriores a la baja
 SELECT 'Cita en una fecha sin derecho a servicio médico', count(*)
   FROM cita c
- WHERE NOT EXISTS (SELECT 1 FROM afiliacion a                       -- afiliación propia ese día (la 40 no da servicio)
+ WHERE NOT EXISTS (SELECT 1 FROM afiliacion a                       -- afiliación propia ese día (la 40 y la 17 no dan servicio)
                     WHERE a.derechohabiente_id = c.derechohabiente_id AND a.fecha_alta <= c.fecha_hora::date
-                      AND a.modalidad_clave <> '40'
+                      AND a.modalidad_clave NOT IN ('40', '17')
                       AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.fecha_hora::date)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.fecha_hora::date))
    AND NOT EXISTS (SELECT 1 FROM beneficiario r                     -- o beneficiario de un asegurado
                      JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
                     WHERE r.familiar_id = c.derechohabiente_id
                       AND (r.fecha_baja IS NULL OR r.fecha_baja >= c.fecha_hora::date)
-                      AND a.fecha_alta <= c.fecha_hora::date AND a.modalidad_clave <> '40'
+                      AND a.fecha_alta <= c.fecha_hora::date AND a.modalidad_clave NOT IN ('40', '17')
                       AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.fecha_hora::date)
                       AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.fecha_hora::date))
 UNION ALL

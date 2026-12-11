@@ -171,6 +171,14 @@ CASOS_MINIMOS = {
 }
 
 
+# Lo que los casos mínimos no deben tener: B3 (D11), citas de quien solo tiene la modalidad 17 o es su beneficiario
+SIN_CITAS_17 = ("SELECT count(*) FROM cita c WHERE EXISTS (SELECT 1 FROM afiliacion a WHERE a.modalidad_clave = '17' AND "
+                "(a.derechohabiente_id = c.derechohabiente_id OR EXISTS (SELECT 1 FROM beneficiario b WHERE b.familiar_id = "
+                "c.derechohabiente_id AND b.titular_id = a.derechohabiente_id))) AND NOT EXISTS (SELECT 1 FROM afiliacion o "
+                "WHERE o.modalidad_clave NOT IN ('40', '17') AND (o.derechohabiente_id = c.derechohabiente_id OR EXISTS "
+                "(SELECT 1 FROM beneficiario b2 WHERE b2.familiar_id = c.derechohabiente_id AND b2.titular_id = o.derechohabiente_id)))")
+
+
 def comprobar_casos_minimos(base):
     print('→ Casos mínimos forzados')
     for nombre, sql in CASOS_MINIMOS.items():
@@ -178,6 +186,10 @@ def comprobar_casos_minimos(base):
         print(f'    {nombre}: {n}')
         if n == 0:
             raise SystemExit(f'✗ Falta el caso mínimo «{nombre}»: la chica no lo tiene')
+    n = int(consulta(base, SIN_CITAS_17))
+    print(f'    citas de quien solo tiene la modalidad 17 o es su beneficiario: {n}')
+    if n:
+        raise SystemExit('✗ Hay citas de la modalidad 17 (D11: sin servicio médico del IMSS)')
 
 
 if __name__ == '__main__':

@@ -159,7 +159,7 @@ SELECT r.parentesco,
 \echo 'Citas por derechohabiente (de enero de 2026 a febrero de 2027, incluidas las programadas), según su derecho al corte'
 -- con derecho: lo mismo que fn_tiene_derecho(persona, corte), en una sola pasada (llamarla un millón de veces tarda)
 WITH vale AS (SELECT a.derechohabiente_id FROM afiliacion a, corte36 c
-               WHERE a.fecha_alta <= c.d AND a.modalidad_clave <> '40' AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.d)
+               WHERE a.fecha_alta <= c.d AND a.modalidad_clave NOT IN ('40', '17') AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= c.d)
                  AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= c.d)),
      con_derecho AS (SELECT derechohabiente_id FROM vale
                      UNION SELECT r.familiar_id FROM beneficiario r JOIN vale v ON v.derechohabiente_id = r.titular_id, corte36 c

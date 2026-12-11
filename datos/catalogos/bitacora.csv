@@ -4,6 +4,7 @@ fuentes,registro_patronal,archivo,Parte-1.zip:Catalogos final v20/registro_patro
 fuentes,afiliacion,archivo,Parte-1.zip:Catalogos final v20/afiliacion_2026_12_2.csv,Parte-2.zip:Catalogos final v20/modulo_1/afiliacion_2026_12_2.csv,precedencia_parte_mayor: el archivo de la parte de número mayor sustituye al de la menor
 fuentes,puestos,archivo,Parte-1.zip:Catalogos final v20/puestos.csv,Parte-2.zip:Catalogos final v20/modulo_1/puestos.csv,precedencia_parte_mayor: el archivo de la parte de número mayor sustituye al de la menor
 reglas/modalidad,34,(fila),regla,apartada,modalidad_34_sin_confirmar
+reglas/modalidad,17,servicio_medico,true,false,modalidad_sin_servicio: Reversión de cuotas: el patrón da el servicio médico con sus propios medios y el IMSS le devuelve una parte de las cuotas; sus trabajadores y beneficiarios no tienen consultas del IMSS en la base (D11)
 reglas/registro_grupo,empresa,modalidades,10;13;14;17;30;34;35;43;44,10;13;14;17;30;35;43;44,modalidad_34_sin_confirmar
 organo_desconcentrado,36,estado,Ciudad de México,,estado_solo_del_ooad: el modelo guarda el estado solo en el OOAD (ck_organo_desconcentrado_estado); el de la UMAE está en el de su unidad médica
 organo_desconcentrado,37,estado,Ciudad de México,,estado_solo_del_ooad: el modelo guarda el estado solo en el OOAD (ck_organo_desconcentrado_estado); el de la UMAE está en el de su unidad médica

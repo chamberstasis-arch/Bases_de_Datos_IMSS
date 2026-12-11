@@ -433,6 +433,15 @@ PERFORM pg_temp.debe_fallar('Cita sin derecho a servicio médico',
     SELECT a.derechohabiente_id, (SELECT min(area_unidad_id) FROM area_unidad), min(a.fecha_alta) - 1 + TIME '10:00', 'cancelada'
       FROM afiliacion a WHERE NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.familiar_id = a.derechohabiente_id)
      GROUP BY a.derechohabiente_id ORDER BY 1 LIMIT 1$q$);
+PERFORM pg_temp.debe_fallar('Cita de quien solo tiene la modalidad 17 (reversión de cuotas: sin servicio médico del IMSS)',
+  $q$INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, estatus)
+    SELECT a.derechohabiente_id, k.area_unidad_id, GREATEST(a.fecha_alta, s.fecha_inicio) + 1 + TIME '10:00', 'cancelada'
+      FROM afiliacion a JOIN adscripcion s ON s.derechohabiente_id = a.derechohabiente_id AND s.fecha_fin IS NULL
+      JOIN consultorio k USING (consultorio_id)
+     WHERE a.modalidad_clave = '17' AND a.fecha_baja IS NULL AND a.fecha_fin_vigencia IS NULL
+       AND NOT EXISTS (SELECT 1 FROM afiliacion o WHERE o.derechohabiente_id = a.derechohabiente_id AND o.modalidad_clave NOT IN ('40', '17'))
+       AND NOT EXISTS (SELECT 1 FROM beneficiario b WHERE b.familiar_id = a.derechohabiente_id)
+     ORDER BY a.derechohabiente_id LIMIT 1$q$);
 PERFORM pg_temp.debe_fallar('Cita atendida por alguien que no es médico',
   $q$UPDATE cita SET empleado_matricula = (SELECT min(matricula) FROM empleado WHERE puesto = 'enfermeria') WHERE cita_id = 1$q$);
 PERFORM pg_temp.debe_fallar('Cita atendida por un médico de otra unidad',

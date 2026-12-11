@@ -32,15 +32,16 @@ $$;
 
 -- Derecho a servicio médico en un día: afiliación propia, o ser beneficiario de quien la tiene, con las ocho
 -- semanas de conservación de derechos (Ley del Seguro Social, art. 109). La modalidad 40 (continuación voluntaria)
--- cotiza para la pensión, pero no da servicio médico.
+-- cotiza para la pensión, pero no da servicio médico; la 17 (reversión de cuotas) tampoco: el patrón da el servicio con
+-- sus propios medios (D11).
 CREATE FUNCTION fn_tiene_derecho(paciente integer, dia date) RETURNS boolean LANGUAGE sql STABLE AS $$
 SELECT EXISTS (SELECT 1 FROM afiliacion a
-                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_clave <> '40'
+                WHERE a.derechohabiente_id = paciente AND a.fecha_alta <= dia AND a.modalidad_clave NOT IN ('40', '17')
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
     OR EXISTS (SELECT 1 FROM beneficiario r JOIN afiliacion a ON a.derechohabiente_id = r.titular_id
                 WHERE r.familiar_id = paciente AND (r.fecha_baja IS NULL OR r.fecha_baja >= dia)
-                  AND a.fecha_alta <= dia AND a.modalidad_clave <> '40'
+                  AND a.fecha_alta <= dia AND a.modalidad_clave NOT IN ('40', '17')
                   AND (a.fecha_baja IS NULL OR a.fecha_baja + 56 >= dia)
                   AND (a.fecha_fin_vigencia IS NULL OR a.fecha_fin_vigencia >= dia))
 $$;

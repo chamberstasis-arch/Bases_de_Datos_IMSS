@@ -46,7 +46,7 @@ MODULOS = {
     'afiliacion': ('Afiliación', '#FFF2CC', [['patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
     'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [['derechohabiente'], ['beneficiario', 'adscripcion']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['triage']]),
-    'farmacia': ('Farmacia', '#D5E8D4', [['medicamento'], ['receta', 'detalle_receta']]),
+    'farmacia': ('Farmacia', '#D5E8D4', [['medicamento', 'farmacia'], ['receta', 'detalle_receta', 'surtido']]),
     'personal': ('Personal', '#D4F1F0', [['especialidad', 'empleado']]),
     'expediente': ('Expediente clínico', '#E8F0D8', [['expediente'], ['nota_medica', 'signos_vitales']]),
     'hospitalizacion': ('Hospitalización', '#FADBE7', [['ingreso', 'egreso'], ['asigna', 'medico_trata', 'cama']]),

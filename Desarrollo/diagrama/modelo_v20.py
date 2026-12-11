@@ -35,7 +35,7 @@ MODULOS = {  # clave: (título, color de v15, columnas de tablas dentro del recu
     'expediente': ('Expediente clínico', '#E8F0D8', [['expediente'], ['nota_medica', 'signos_vitales']]),
     'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
         ['solicitud_estudio', 'detalle_solicitud'], ['estudio', 'resultado'], ['detalle_estudio', 'parametro']]),
-    'farmacia': ('Farmacia', '#D5E8D4', [['medicamento'], ['receta', 'detalle_receta']]),
+    'farmacia': ('Farmacia', '#D5E8D4', [['medicamento', 'farmacia'], ['receta', 'detalle_receta', 'surtido']]),
     'incapacidad': ('Incapacidades', '#EDE5D3', [['incapacidad']]),
     'hospitalizacion': ('Hospitalización', '#FADBE7', [['ingreso', 'egreso'], ['medico_trata', 'asigna', 'cama']]),
 }
@@ -232,7 +232,8 @@ tabla('beneficiario', 'derechohabiencia', 'Quién es beneficiario de quién y co
     'titular_id <> familiar_id', 'fecha_baja IS NULL OR fecha_baja >= fecha_alta',
     "parentesco IN ('CONY', 'CONC', 'UCIV', 'HIJO', 'HEST', 'HINC', 'PADR', 'MADR')",
     "EXCLUDE USING gist (titular_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('CONY', 'CONC', 'UCIV'))",
-    "EXCLUDE USING gist (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR'))"],
+    "EXCLUDE USING gist (titular_id WITH =, parentesco WITH =, daterange(fecha_alta, fecha_baja) WITH &&) WHERE (parentesco IN ('PADR', 'MADR'))",
+    'EXCLUDE USING gist (familiar_id WITH =, daterange(fecha_alta, fecha_baja) WITH &&)'],
    [NOTA + 'a lo más una pareja, un padre y una madre a la vez por titular, también en el historial (exclusión de periodos que se traslapan).',
     'Es `registro_beneficiario` renombrada; sus dos llaves van a `derechohabiente`.',
     '`fecha_alta` pasa a `derechohabiente`.'])
@@ -404,22 +405,32 @@ tabla('medicamento', 'farmacia', 'Medicamento del cuadro básico', [
     ('via_administracion', 'VARCHAR(20)', 'NN', ''),
 ], ['UNIQUE (nombre, presentacion)',
     "via_administracion IN ('oral', 'intravenosa', 'intramuscular', 'subcutanea', 'topica', 'inhalada', "
-    "'oftalmica', 'otica', 'rectal', 'sublingual')"],
+    "'oftalmica', 'otica', 'rectal', 'sublingual', 'transdermica', 'vaginal', 'nasal', 'subdermica', 'intraperitoneal', "
+    "'intratecal', 'intrauterina', 'intravitrea', 'epidural', 'intravesical', 'intraarticular', 'intralesional', "
+    "'intratraqueal', 'intradermica', 'bucal')"],
    ['M6 (10 de diciembre): v20 había añadido `dosis_maxima_dia`, `uso` y `riesgo_embarazo`; se quitaron antes de usarse '
     '(ninguna regla de la base las leía). Siguen en `datos/reglas/medicamentos.csv`, de donde el generador toma la '
     'dosis, el riesgo en el embarazo y si el medicamento es solo de urgencias.'])
+
+tabla('farmacia', 'farmacia', 'Farmacia de una unidad médica: su área de categoría farmacia', [
+    ('farmacia_id', 'SERIAL', 'PK NUEVO', ''),
+    ('area_unidad_id', 'INTEGER', 'FK:area_unidad NN UQ NUEVO', 'el área de farmacia de la unidad; una farmacia por área'),
+    ('nombre', 'VARCHAR(80)', 'NN NUEVO', ''),
+], ["btrim(nombre) <> ''"],
+   ['M2 (11 de diciembre): tabla nueva. Antes la farmacia de una receta se deducía de la unidad de la cita; con los surtidos '
+    'en varias partes y en otra unidad (M7) hay que decir en cuál se entregó.'])
 
 tabla('receta', 'farmacia', 'Prescripción emitida en una atención', [
     ('receta_id', 'SERIAL', 'PK NUEVO', 'vuelve a ser la llave (M1); antes lo era el folio'),
     ('folio', 'VARCHAR(20)', 'NN UQ NUEVO', 'el que se imprime en el documento'),
     ('cita_id', 'INTEGER', 'FK:cita NN', ''),
     ('fecha_expedicion', 'TIMESTAMP', 'NN', ''),
-    ('fecha_surtido', 'TIMESTAMP', '', ''),
-], ['fecha_expedicion::date <= CURRENT_DATE', 'fecha_surtido IS NULL OR fecha_surtido >= fecha_expedicion'],
+    ('fecha_vencimiento', 'DATE', 'NN NUEVO', 'M8: hasta cuándo se puede surtir (por partes si hace falta)'),
+], ['fecha_expedicion::date <= CURRENT_DATE', 'fecha_vencimiento >= fecha_expedicion::date'],
    ['Se quitan `farmacia_id` (siempre la farmacia de la unidad de la cita: 10,264 de 10,264), `horas_limite` '
     '(siempre 72: política) y `fecha_hora_limite` (salía de ella).'])
 
-tabla('detalle_receta', 'farmacia', 'Un medicamento recetado y cuánto se surtió', [
+tabla('detalle_receta', 'farmacia', 'Un medicamento recetado', [
     ('detalle_receta_id', 'SERIAL', 'PK', ''),
     ('receta_id', 'INTEGER', 'FK:receta NN NUEVO', 'M1: apunta al ID de la receta, no a su folio'),
     ('medicamento_id', 'INTEGER', 'FK:medicamento NN', ''),
@@ -427,10 +438,18 @@ tabla('detalle_receta', 'farmacia', 'Un medicamento recetado y cuánto se surti�
     ('frecuencia', 'VARCHAR(40)', 'NN', ''),
     ('duracion_dias', 'SMALLINT', 'NN', ''),
     ('cantidad', 'SMALLINT', 'NN', ''),
-    ('cantidad_surtida', 'SMALLINT', 'NN', ''),
-], ['UNIQUE (receta_id, medicamento_id)', 'duracion_dias > 0', 'cantidad > 0',
-    'cantidad_surtida BETWEEN 0 AND cantidad', 'FK receta ON DELETE CASCADE',
+], ['UNIQUE (receta_id, medicamento_id)', 'duracion_dias > 0', 'cantidad > 0', 'FK receta ON DELETE CASCADE',
     "btrim(dosis) <> '' AND btrim(frecuencia) <> ''"], [NOTA + 'dosis y frecuencia no vacías.'])
+
+tabla('surtido', 'farmacia', 'Entrega de piezas de un medicamento recetado: cuánto, en qué farmacia y cuándo', [
+    ('surtido_id', 'SERIAL', 'PK NUEVO', ''),
+    ('detalle_receta_id', 'INTEGER', 'FK:detalle_receta NN NUEVO', ''),
+    ('farmacia_id', 'INTEGER', 'FK:farmacia NN NUEVO', 'la farmacia que entregó'),
+    ('fecha_hora', 'TIMESTAMP', 'NN NUEVO', ''),
+    ('cantidad', 'SMALLINT', 'NN NUEVO', 'piezas entregadas en esa vez'),
+], ['fecha_hora::date <= CURRENT_DATE', 'cantidad > 0'],
+   ['M7 (11 de diciembre): tabla nueva. Un renglón puede surtirse en varias partes; lo entregado es la suma de sus surtidos. '
+    'Sustituye a `receta.fecha_surtido` y `detalle_receta.cantidad_surtida`. Sin borrado en cascada: un surtido es una constancia.'])
 
 # ---- Laboratorio y gabinete
 tabla('estudio', 'laboratorio', 'Estudio de laboratorio o gabinete que se puede pedir', [
@@ -608,11 +627,20 @@ CAMBIAN_V20 = {
                         'el registro es de asegurado (OR, ES, PE, FA, VO) o de beneficiario (el parentesco). La UNIQUE (curp, '
                         'tipo_registro) pasa a un índice único sobre la CURP y esa clase (`fn_es_asegurado(agregado_medico)`), '
                         'así que sigue habiendo a lo más dos registros por persona, uno de cada clase.'),
-    'receta': ({'receta_id', 'folio'},
+    'farmacia': ({'farmacia_id', 'area_unidad_id', 'nombre'}, 'M2 (11 de diciembre): tabla nueva; la farmacia de una unidad es su área de categoría farmacia.'),
+    'surtido': ({'surtido_id', 'detalle_receta_id', 'farmacia_id', 'fecha_hora', 'cantidad'},
+                'M7 (11 de diciembre): tabla nueva con cada entrega de piezas de un renglón de receta (cuánto, dónde y cuándo).'),
+    'medicamento': (set(), 'M5 (11 de diciembre): la CHECK de `via_administracion` admite 15 vías más para el catálogo ampliado '
+                           '(D14 y la vía que dice la ficha del IMSS). Las columnas no cambian.'),
+    'receta': ({'receta_id', 'folio', 'fecha_vencimiento'},
                'M1 (11 de diciembre): `receta_id` (SERIAL) vuelve a ser la llave y el `folio` pasa a UNIQUE NOT NULL. El '
                'folio identifica al documento y es lo que se muestra; el ID es la llave para ligar tablas, y evita que el '
-               'detalle repita un texto de hasta 20 caracteres en cada renglón.'),
-    'detalle_receta': ({'receta_id'}, 'M1: `receta_id` (INTEGER) sustituye a `receta_folio` como llave foránea de `receta`.'),
+               'detalle repita un texto de hasta 20 caracteres en cada renglón. M7 y M8: se quita `fecha_surtido` (cada entrega es un '
+               '`surtido`) y se agrega `fecha_vencimiento`, el plazo para surtirla.'),
+    'detalle_receta': ({'receta_id'}, 'M1: `receta_id` (INTEGER) sustituye a `receta_folio` como llave foránea de `receta`. M7: se '
+                                      'quita `cantidad_surtida` (lo entregado es la suma de los surtidos).'),
+    'beneficiario': (set(), 'D1 (11 de diciembre): un familiar tiene un titular a la vez, también en el historial: exclusión de '
+                            'periodos que se traslapan sobre `familiar_id`.'),
     'incapacidad': ({'incapacidad_id', 'serie_folio'},
                     'M1 (11 de diciembre): `incapacidad_id` (SERIAL) vuelve a ser la llave y `serie_folio` pasa a UNIQUE NOT '
                     'NULL. Nadie la referencia, pero los disparadores y las vistas comparaban por folio; el folio se '
@@ -1083,6 +1111,9 @@ CIRCUITOS_JUSTIFICADOS = [  # (tablas del circuito, por qué se conserva)
     ('medico_trata → empleado ← cita ← ingreso', 'Médicos del internamiento contra el de la cita (distintos en 637 de 704).'),
     ('asigna → cama → area_unidad ← cita ← ingreso', 'Dónde está la cama contra dónde se originó el ingreso.'),
     ('adscripcion → consultorio → area_unidad ← cita → derechohabiente', 'Consultorio asignado contra dónde se atendió.'),
+    ('surtido → farmacia → area_unidad ← cita ← receta ← detalle_receta ← surtido',
+     'Dónde se entregó contra dónde se recetó: el surtido puede ser en la farmacia de otra unidad (la UMF del paciente) y '
+     'en partes, así que la farmacia no se deduce de la cita.'),
     ('afiliacion → registro_patronal → subdelegacion → organo_desconcentrado ← unidad_medica ← area_unidad ← cita '
      '→ derechohabiente', 'Trámite (dónde cotiza) contra atención (dónde se atiende).'),
 ]

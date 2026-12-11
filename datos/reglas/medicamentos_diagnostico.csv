@@ -556,3 +556,122 @@ Z35,,Ácido acetilsalicílico,Tableta 100 mg,Lista original del generador (plant
 ,Afecciones perinatales,Sales de rehidratación oral,Polvo para solución oral 20.5 g,"Respaldo por categoría (plantilla.py, depurado)"
 ,Afecciones perinatales,Nistatina,"Suspensión oral 100,000 UI/mL","Respaldo por categoría (plantilla.py, depurado)"
 ,Afecciones perinatales,Sulfato ferroso,Tableta 200 mg,"Respaldo por categoría (plantilla.py, depurado)"
+E11,,Metformina,Cada tableta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+E11,,Metformina,Cada tableta 750 mg,CNIS 2025 (primer nivel): alternativa de la familia
+E11,,Tolbutamida,Tableta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I10,,Amlodipino,Cada tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I11,,Amlodipino,Cada tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I10,,Propranolol,Tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+G43,,Propranolol,Tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I50,,Espironolactona,Tableta 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I11,,Espironolactona,Tableta 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I10,,Nifedipino,Cápsula de gelatina blanda 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+I10,,Felodipino,Tableta de liberación prolongada 5 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M10,,Alopurinol,Tableta 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J45,,Prednisona,Tableta 20 mg,CNIS 2025 (primer nivel): alternativa de la familia
+L20,,Prednisona,Tableta 20 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J45,,Salbutamol,Jarabe 2 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J20,,Salbutamol,Jarabe 2 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J20,,Bromhexina,Comprimido 8 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J20,,Bromhexina,Solución 80 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J20,,Benzonatato,Perla o cápsula 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J06,,Benzonatato,Perla o cápsula 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J45,,Teofilina,Comprimido o tableta o cápsula de liberación prolongada 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J44,,Teofilina,Comprimido o tableta o cápsula de liberación prolongada 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J00,,Clorfenamina,Jarabe 0.5 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J06,,Clorfenamina,Jarabe 0.5 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J30,,Clorfenamina,Jarabe 0.5 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J30,,Difenhidramina,Jarabe n: Clorhidrato de difenhidramina 250,CNIS 2025 (primer nivel): alternativa de la familia
+L50,,Difenhidramina,Jarabe n: Clorhidrato de difenhidramina 250,CNIS 2025 (primer nivel): alternativa de la familia
+L50,,Hidroxizina,Gragea o tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J30,,Hidroxizina,Gragea o tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J01,,Amoxicilina,Suspensión oral 7.5 g,CNIS 2025 (primer nivel): alternativa de la familia
+J02.0,,Amoxicilina,Suspensión oral 7.5 g,CNIS 2025 (primer nivel): alternativa de la familia
+J02.8,,Amoxicilina,Suspensión oral 7.5 g,CNIS 2025 (primer nivel): alternativa de la familia
+J03,,Amoxicilina,Suspensión oral 7.5 g,CNIS 2025 (primer nivel): alternativa de la familia
+H66,,Amoxicilina,Suspensión oral 7.5 g,CNIS 2025 (primer nivel): alternativa de la familia
+J18,,Amoxicilina,Suspensión oral 7.5 g,CNIS 2025 (primer nivel): alternativa de la familia
+J01,,Amoxicilina / ácido clavulánico,Suspensión oral 1.5 g / 375 mg,CNIS 2025 (primer nivel): alternativa de la familia
+H66,,Amoxicilina / ácido clavulánico,Suspensión oral 1.5 g / 375 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J03,,Amoxicilina / ácido clavulánico,Suspensión oral 1.5 g / 375 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J01,,Amoxicilina / ácido clavulánico,Cada tableta 875 mg / 125 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J18,,Amoxicilina / ácido clavulánico,Cada tableta 875 mg / 125 mg,CNIS 2025 (primer nivel): alternativa de la familia
+N39,,Amoxicilina / ácido clavulánico,Cada tableta 875 mg / 125 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J03,,Ampicilina,Suspensión oral 250 mg,CNIS 2025 (primer nivel): alternativa de la familia
+L70,,Doxiciclina,Cápsula o tableta 50 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A07,,Tinidazol,Tableta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A59,,Tinidazol,Tableta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A06,,Metronidazol,Suspensión oral 250 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A07,,Metronidazol,Suspensión oral 250 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A09,,Nitazoxanida,Gragea o tableta recubierta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A07,,Nitazoxanida,Gragea o tableta recubierta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A09,,Nitazoxanida,Suspensión oral 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A07,,Nitazoxanida,Suspensión oral 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+B80,,Mebendazol,Tableta 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+B82,,Mebendazol,Tableta 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+B80,,Pirantel,Tableta 250 mg,CNIS 2025 (primer nivel): alternativa de la familia
+B82,,Pirantel,Tableta 250 mg,CNIS 2025 (primer nivel): alternativa de la familia
+B35,,Ketoconazol,Tableta 200 mg,CNIS 2025 (primer nivel): alternativa de la familia
+B35,,Isoconazol,Crema 1 g,CNIS 2025 (primer nivel): alternativa de la familia
+B37,,Isoconazol,Crema 1 g,CNIS 2025 (primer nivel): alternativa de la familia
+B37,,Nistatina,Óvulo o tableta vaginal 100 000 UI,CNIS 2025 (primer nivel): alternativa de la familia
+N76,,Nistatina,Óvulo o tableta vaginal 100 000 UI,CNIS 2025 (primer nivel): alternativa de la familia
+N76,,Metronidazol,Óvulo o tableta vaginal 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A59,,Metronidazol,Óvulo o tableta vaginal 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+N39,,Nitrofurantoína,Suspensión oral 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+N39,,Fenazopiridina,Tableta Clorhidrato de fenazopiridina 100,CNIS 2025 (primer nivel): alternativa de la familia
+N39,,Metenamina,Tableta 500 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K21,,Ranitidina,Gragea o tableta 150 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K29,,Ranitidina,Gragea o tableta 150 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K30,,Ranitidina,Gragea o tableta 150 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K21,,Ranitidina,Jarabe 150 mg,CNIS 2025 (primer nivel): alternativa de la familia
+R11,,Metoclopramida,Solución 4 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A09,,Metoclopramida,Solución 4 mg,CNIS 2025 (primer nivel): alternativa de la familia
+A09,,Bismuto,Suspensión oral 1.750 g,CNIS 2025 (primer nivel): alternativa de la familia
+K21,,Aluminio y magnesio,Tableta masticable 200 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K29,,Aluminio y magnesio,Tableta masticable 200 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K30,,Aluminio y magnesio,Tableta masticable 200 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K59,,Senósidos a-b,Solucion oral 200 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K59,,Glicerol,Supositorio 2.632 g,CNIS 2025 (primer nivel): alternativa de la familia
+K59,,Glicerol,Supositorio 1.380 g,CNIS 2025 (primer nivel): alternativa de la familia
+K30,,Cinitaprida,Comprimido 1 mg,CNIS 2025 (primer nivel): alternativa de la familia
+K21,,Cinitaprida,Comprimido 1 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J00,,Paracetamol,Supositorio 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J06,,Paracetamol,Supositorio 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+R50,,Paracetamol,Supositorio 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M54,,Ketoprofeno,Cápsula 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M79,,Ketoprofeno,Cápsula 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M54,,Meloxicam,Tableta 15 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M17,,Meloxicam,Tableta 15 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M15,,Meloxicam,Tableta 15 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M16,,Meloxicam,Tableta 15 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M54,,Piroxicam,Cápsula o tableta 20 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M10,,Piroxicam,Cápsula o tableta 20 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M54,,Metocarbamol,Tableta 400 mg,CNIS 2025 (primer nivel): alternativa de la familia
+M79,,Metocarbamol,Tableta 400 mg,CNIS 2025 (primer nivel): alternativa de la familia
+J02,,Naproxeno,Suspensión oral 125 mg,CNIS 2025 (primer nivel): alternativa de la familia
+H66,,Naproxeno,Suspensión oral 125 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F32,,Escitalopram,Tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F41,,Escitalopram,Tableta 10 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F32,,Paroxetina,Tableta 20 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F41,,Paroxetina,Tableta 20 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F41,,Alprazolam,Tableta 0.25 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F41,,Alprazolam,Tableta 0.5 mg,CNIS 2025 (primer nivel): alternativa de la familia
+F41,,Lorazepam,Tableta 1 mg,CNIS 2025 (primer nivel): alternativa de la familia
+G40,,Carbamazepina,Tableta 400 mg,CNIS 2025 (primer nivel): alternativa de la familia
+G40,,Fenobarbital,Tableta 100 mg,CNIS 2025 (primer nivel): alternativa de la familia
+G40,,Primidona,Tableta 250 mg,CNIS 2025 (primer nivel): alternativa de la familia
+L20,,Hidrocortisona,Crema 17 Butirato de hidrocortisona 1,CNIS 2025 (primer nivel): alternativa de la familia
+L30,,Hidrocortisona,Crema 17 Butirato de hidrocortisona 1,CNIS 2025 (primer nivel): alternativa de la familia
+L20,,Fluocinolona,Crema 0.1 mg,CNIS 2025 (primer nivel): alternativa de la familia
+L30,,Fluocinolona,Crema 0.1 mg,CNIS 2025 (primer nivel): alternativa de la familia
+L20,,Mometasona,Ungüento 0.100 g,CNIS 2025 (primer nivel): alternativa de la familia
+L40,,Mometasona,Ungüento 0.100 g,CNIS 2025 (primer nivel): alternativa de la familia
+L70,,Clindamicina,Gel 1 g,CNIS 2025 (primer nivel): alternativa de la familia
+L70,,Benzoilo,Loción dérmica o gel dérmico 5 g,CNIS 2025 (primer nivel): alternativa de la familia
+B86,,Permetrina,Solucion 1 g,CNIS 2025 (primer nivel): alternativa de la familia
+B85,,Permetrina,Solucion 1 g,CNIS 2025 (primer nivel): alternativa de la familia
+Z30,,Levonorgestrel y etinilestradiol,Gragea 0.15 mg / 0.03 mg,CNIS 2025 (primer nivel): alternativa de la familia
+Z30,,Desogestrel,Tableta 0.075 mg,CNIS 2025 (primer nivel): alternativa de la familia
+D50,,Fumarato ferroso,Tableta 200 mg / 65.74 mg,CNIS 2025 (primer nivel): alternativa de la familia
+D50,,Sulfato ferroso,Solución 25 mg,CNIS 2025 (primer nivel): alternativa de la familia

@@ -638,7 +638,12 @@ def preparar(n_total, cobertura=False):
             for n in nuevos_de(texto(r.get('clave')) or r['estudio'], 'datos/plantillas_gabinete.csv'):
                 G.plantillas[n] = r
     # estudios de un solo sexo o de ciertas edades (datos/reglas/estudios.csv): pedido -> (sexo o None, edad mín., máx.)
-    G.estudio_regla = {G.pedido_por[x['estudio']]: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')}
+    # la regla es de cada estudio del catálogo; un pedido (que puede ser un perfil de varias claves) la lleva si todas
+    # sus claves la tienen
+    por_nuevo = {n: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')
+                 for n in nuevos_de(x['estudio'], 'datos/reglas/estudios.csv')}
+    G.estudio_regla = {p: por_nuevo[ns[0]] for p, ns in G.equiv.items()
+                       if ns and all(n in por_nuevo and por_nuevo[n] == por_nuevo[ns[0]] for n in ns)}
     # método de cada estudio de laboratorio (datos/reglas/metodos.csv, por clave o por nombre del estudio)
     G.metodo = {n: x['metodo'] for x in RG.leer('metodos') for n in nuevos_de(x['estudio'], 'datos/reglas/metodos.csv')}
     sin_metodo = sorted({n for ns in G.equiv.values() for n in ns

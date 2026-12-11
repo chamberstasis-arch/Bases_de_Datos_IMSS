@@ -107,6 +107,7 @@ SELECT 'violación', x.regla, x.n FROM (
     FROM nota_medica n JOIN receta r ON r.cita_id = n.cita_id JOIN detalle_receta d ON d.receta_id = r.receta_id
     JOIN medicamento m USING (medicamento_id)
    WHERE n.diagnostico ~ '^A1[5-9]' AND m.nombre ~* 'cilina|cef|micina|floxacino|metronidazol|sulfametoxazol|nitrofurant|doxiciclina|clindamicina|penem|vir$'
+     AND m.nombre !~* 'estreptomicina|kanamicina'   -- antifímicos del programa: ya tienen regla (R5)
   UNION ALL
   SELECT 'Úlcera o gastritis crónica (K25, K26, K29.5) con amoxicilina o claritromicina sin las dos y un inhibidor de la bomba de protones', count(*)
     FROM (SELECT r.folio, bool_or(m.nombre = 'Amoxicilina') AS amox, bool_or(m.nombre = 'Claritromicina') AS clari,

@@ -123,6 +123,7 @@ P_HIJO_INCAPACITADO = 0.05              # de los hijos de 16 o más que no estud
                                         # una incapacidad (HINC)
 P_ERRADICACION = 0.3                    # de las recetas de úlcera o gastritis crónica (K25, K26, K29.5), las que
                                         # erradican H. pylori: siempre el esquema completo
+P_PISO_RECETA = True                      # R5: cada presentación recetable se receta al menos una vez en cada estado (si hay un caso apto)
 P_RECETA_SIN_SURTIR = 0.007              # de las recetas, las que el paciente nunca recoge (vencen sin surtirse)
 P_DESABASTO = 0.15                      # de los renglones, los que caen en una semana de desabasto de su medicamento en la unidad
 P_COMPLEMENTO = 0.998                    # de los surtidos parciales por desabasto, los que se completan dentro del plazo
@@ -996,6 +997,7 @@ def preparar_reglas(h, con_prefijo):
     G.activos = {m: set(n.split(' / ')) for m, n in nombres.items()}
     G.med_edad, G.med_frecuencia, G.med_dx, G.med_excluye = {}, {}, {}, {}
     G.med_dosis, G.med_dosis_nino, G.med_dias, G.med_urgencias = {}, {}, {}, set()
+    G.med_riesgo = {}
     for x in RG.leer('medicamentos'):
         for m, n in nombres.items():
             if not re.search(x['patron'], n) or (x['presentacion'] and not re.search(x['presentacion'], G.med[m][1].lower())):
@@ -1010,6 +1012,8 @@ def preparar_reglas(h, con_prefijo):
                 G.med_dx[m] = x['requiere_dx']
             if x['excluye_dx']:
                 G.med_excluye.setdefault(m, []).append(x['excluye_dx'])
+            if x['riesgo_embarazo']:
+                G.med_riesgo[m] = x['riesgo_embarazo']
             if x['dosis']:
                 G.med_dosis[m] = x['dosis'].split(';')
             if x['dosis_nino']:
@@ -3063,6 +3067,17 @@ def generar_estado(k):
     def compatible(m, lista):
         return not any(G.activos[m] & G.activos[x] for x in lista)
 
+    piso_pend = set(G.med) if P_PISO_RECETA else set()           # R5: presentaciones recetables que aún no salen en este estado
+
+    def apto_piso(m, c, e, sexo, claves, urgente):
+        """Nivel de la unidad, y embarazo: un medicamento D o X no va a una mujer en edad fértil ni con diagnóstico de embarazo."""
+        if G.med_nivel[m] != '1' and G.nivel[c['u']] < 2:
+            return False
+        riesgo = G.med_riesgo.get(m)
+        if riesgo in ('D', 'X') and (any(re.match(r'O|Z3[2-6]', x) for x in claves) or (riesgo == 'X' and sexo == 'M' and 12 <= e <= 54)):
+            return False
+        return True
+
     conocidos = defaultdict(list)                               # persona -> [(día, padecimiento)] de sus citas atendidas
     for x in citas:
         if x['estado'] == 'atendida':
@@ -3180,7 +3195,19 @@ def generar_estado(k):
                         break
                     if G.med[m][2] == 'oral' and disponible(m) and apto(m, e, claves) and compatible(m, recetados):
                         recetados.append(m)
+        if piso_pend and not erradicar and not c.get('x13') and len(recetados) < 8 and P.por_clave(G.med_clave, cie) != []:   # sin lista vacía (sin receta)
+            # R5: piso de cobertura: una presentación que aún no sale en el estado y que es de un diagnóstico de esta cita
+            lista = ops                                         # lo que ya cumple las reglas del diagnóstico de esta cita
+            puestos = 0
+            for m in lista:
+                if m in piso_pend and disponible(m) and apto(m, e, claves) and compatible(m, recetados) \
+                        and apto_piso(m, c, e, personas[p]['sexo'], claves, urgente):
+                    recetados.append(m)
+                    puestos += 1
+                    if puestos == 3 or len(recetados) >= 8:
+                        break
         recetados = recetados[:8]
+        piso_pend.difference_update(recetados)
         if not recetados:                                       # control sin fármacos (p. ej. niño sano): sin receta
             continue
 

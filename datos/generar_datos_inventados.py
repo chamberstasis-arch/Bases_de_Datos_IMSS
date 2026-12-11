@@ -126,6 +126,8 @@ P_RECETA_SIN_SURTIR = 0.06              # de las recetas, las que el paciente nu
 P_DESABASTO = 0.08                      # de los renglones, los que caen en una semana de desabasto de su medicamento en la unidad
 P_COMPLEMENTO = 0.85                    # de los surtidos parciales por desabasto, los que se completan dentro del plazo
 P_SURTE_EN_SU_UMF = 0.08                # de las recetas con puros medicamentos de nivel 1, las que se surten en la UMF del paciente
+P_COMUN = 0.62                          # de las consultas sin padecimiento crónico, niño sano ni prenatal, las que salen de los diagnósticos más frecuentes
+P_TRIAGE_SIN_GLASGOW = 0.05             # de los triages amarillo, verde y azul, los que no llevan Glasgow (ck_triage_glasgow_completo lo permite)
 PLAZO_RECETA, PLAZO_MAXIMO = 15, 30     # días naturales para surtir una receta (IMSS: receta-vale); en antibióticos, su duración
 P_FIN_DE_SEMANA = 0.5                   # de las citas que caen en día inhábil, las que son consulta aguda (el resto pasa a día hábil)
 P_CONTINUACION_VIGENTE = 0.5            # de las continuaciones voluntarias (40), las que siguen vigentes al corte
@@ -157,6 +159,7 @@ LIBERA = {45: ('quimico', 2), 47: ('laboratorista', 1), 48: ('quimico', 1), 51: 
 # triage_gravedad.csv); se leen en G.triage y G.color_por_gravedad.
 COLORES = ['rojo', 'naranja', 'amarillo', 'verde', 'azul']
 
+MEDICAMENTO = re.compile(r'(?i)medicamento|tratamiento indicado|apego estricto al tratamiento')
 DOMICILIO = 'calle numero_exterior numero_interior colonia codigo_postal ciudad municipio estado'
 PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); en orden de carga
     ('consultorio', 'consultorio_id area_unidad_id numero', False),
@@ -1012,6 +1015,12 @@ def preparar_reglas(h, con_prefijo):
     G.coadyuvantes = [dict(x, medicamentos=candidatos(x['medicamento']), prob=x['prob']) for x in RG.leer('medicamentos_coadyuvantes')]
     nivel = {(x['nombre'].lower(), x['presentacion'].lower()): x['nivel'] for x in RG.leer('medicamentos_nivel')}
     G.med_nivel = {m: nivel[(x[0].lower(), x[1].lower())] for m, x in G.med.items()}
+    G.frecuentes = []                                           # diagnósticos más comunes: (índices de G.dx, regla)
+    for x in RG.leer('diagnosticos_frecuentes'):
+        idx = con_prefijo(tuple(x['claves'].split(';')))
+        if not idx:
+            raise SystemExit(f'diagnosticos_frecuentes: el catálogo no tiene {x["claves"]}')
+        G.frecuentes.append((idx, x, {int(m) for m in x['meses'].split(';')} if x['meses'] else set()))
 
 
 def preparar_listas(h):
@@ -1123,13 +1132,24 @@ def generar_estado(k):
         dx, plan = None, None
         if contexto == 'consulta':
             activos = [x for x in info['cronicos'] if x[1] <= d]
-            ops = activos and [i for i in G.padec[R.choice(activos)[0]][1] if apto_dx(i, s, e) and compatible(info, i)]
-            if ops and R.random() < 0.45:
-                dx, plan = R.choice(ops), 'cronico'
+            k_ = R.choice(activos)[0] if activos else None
+            ops = activos and [i for i in G.padec[k_][1] if apto_dx(i, s, e) and compatible(info, i)]
+            if ops and R.random() < 0.45:                       # el crónico repite su diagnóstico en cada control
+                fijo = info.setdefault('dx_control', {}).get(k_)
+                dx, plan = (fijo if fijo in ops else R.choice(ops)), 'cronico'
+                info['dx_control'][k_] = dx
             elif e < 6 and G.dx_nino_sano and R.random() < 0.35:
                 dx, plan = G.dx_nino_sano[0], 'nino'
             elif s == 'M' and 18 <= e <= 40 and G.dx_prenatal and R.random() < 0.06:
                 dx, plan = R.choice(G.dx_prenatal), 'prenatal'
+            elif R.random() < P_COMUN:                          # cola larga: unos pocos diagnósticos se llevan buena parte
+                pesos = [(0 if (x['edad_min'] is not None and e < x['edad_min']) or (x['edad_max'] is not None and e > x['edad_max'])
+                          or (x['sexo'] and x['sexo'] != s) else x['peso'] * (x['factor_meses'] if d.month in meses else 1), idx)
+                         for idx, x, meses in G.frecuentes]
+                if sum(w for w, _ in pesos):
+                    cand = [i for i in R.choices([i for _, i in pesos], [w for w, _ in pesos])[0] if apto_dx(i, s, e) and compatible(info, i)]
+                    if cand:
+                        dx = R.choice(cand)
         elif info['cronicos'] and R.random() < 0.25:
             activos = [x for x in info['cronicos'] if x[1] <= d]
             ops = activos and [i for i in G.padec[R.choice(activos)[0]][2] if apto_dx(i, s, e) and compatible(info, i)]
@@ -1197,7 +1217,13 @@ def generar_estado(k):
                  else 'trauma' if cat in ('Traumatismos', 'Enfermedades del sistema osteomuscular')
                  else 'mental' if cat == 'Trastornos mentales' else 'general')
         ops = [x for x in P.RECOMENDACIONES[grupo] + P.RECOMENDACIONES['general'][:4] if procede(x, c['p'], e, c['dx'])]
-        return '. '.join(R.sample(ops, R.choice([1, 2, 2, 3]))) + '.'
+        lleva = c['id'] in con_receta
+        if not lleva:                                           # sin receta, la nota no indica medicamentos
+            ops = [x for x in ops if not MEDICAMENTO.search(x)] or ['Acudir a urgencias si hay datos de alarma']
+        frases = R.sample(ops, min(len(ops), R.choice([1, 2, 2, 3])))
+        if lleva and R.random() < 0.35 and not any(MEDICAMENTO.search(x) for x in frases):
+            frases.append('Tomar los medicamentos en horario')
+        return '. '.join(frases) + '.'
 
     def pronostico(grav):
         ops, pesos = P.PRONOSTICOS[grav]
@@ -1945,7 +1971,37 @@ def generar_estado(k):
         filas['signos_vitales'].append((len(filas['signos_vitales']) + 1, cita_id, cuando, v['peso'], v['talla'], v['pas'],
                                         v['pad'], v['temp'], v['fc'], v['fr'], v['glu'], v['sat']))
 
-    def vitales_triage(p, cuando, color):
+    def glasgow_dx(color, cie):
+        """Glasgow del color (triage_colores.csv) y del diagnóstico: bajo en trauma craneal, EVC e intoxicación."""
+        lo, hi = G.triage[color]['glasgow']
+        neuro = bool(re.match(r'S0[0-9]|I6[0-9]|T3[6-9]|T[45][0-9]|G4[0-9]|R40', cie))
+        if color in ('amarillo', 'verde', 'azul') and R.random() < P_TRIAGE_SIN_GLASGOW:
+            return (None, None, None)
+        if color in ('verde', 'azul') or neuro:                 # verde y azul, 15; con lesión neurológica, todo el rango del color
+            return glasgow(lo, hi)
+        total = R.choices(range(lo, hi + 1), [1 + 3 * (t - lo) for t in range(lo, hi + 1)])[0]   # sin lesión neurológica, hacia lo alto
+        return glasgow(total, total)
+
+    def por_dx(v, cie, e, urgencia, diabetico=False):
+        """Colas ligadas al diagnóstico: crisis hipertensiva, fiebre, hipo e hiperglucemia, desaturación."""
+        r = R.random()
+        if re.match(r'I1[0-6]', cie) and e >= 18 and r < (0.15 if urgencia else 0.02):
+            v['pas'] = R.randint(180, 240)
+            v['pad'] = min(200, max(R.randint(110, 140), 30), v['pas'] - 30)
+        if (diabetico or re.match(r'E1[0-4]', cie)) and v.get('glu') is not None:
+            q = R.random()
+            if q < 0.03:
+                v['glu'] = R.randint(38, 53)
+            elif q < 0.09:
+                v['glu'] = R.randint(250, 400) if q < 0.065 else R.randint(401, 650)
+        if re.match(r'J|A0|B3|N39|H66|R50', cie) and R.random() < (0.25 if urgencia else 0.08):
+            v['temp'] = round(R.uniform(40.0, 40.9) if R.random() < 0.06 else R.uniform(38.2, 39.9), 1)
+            v['fc'] = max(v['fc'], min(250, R.randint(95, 125)))
+        if re.match(r'J1[2-8]|J44|J96', cie) and v.get('sat') is not None and R.random() < (0.6 if urgencia else 0.15):
+            v['sat'] = R.randint(70, 84) if R.random() < 0.4 else R.randint(85, 92)
+        return v
+
+    def vitales_triage(p, cuando, color, cie=''):
         """Uno o dos signos en el rango que define el color (triage_niveles.csv); el resto, normales."""
         normal, propio = G.triage['azul'], G.triage[color]
         clave_ = R.sample(['sat', 'fc', 'pas', 'temp', 'glu'], 1 if color in ('azul', 'verde') else 2)
@@ -1961,9 +2017,11 @@ def generar_estado(k):
             pad = round(pas * R.uniform(0.55, 0.7))
         return dict(peso=peso, talla=talla, pas=pas, pad=pad, temp=rango(v['temp'], 1), fc=fc,
                     fr=respiracion(e, color in ('rojo', 'naranja')), glu=rango(v['glu']), sat=rango(v['sat']),
-                    glasgow=glasgow(*propio['glasgow']))
+                    glasgow=glasgow_dx(color, cie))
 
-    def vitales(p, cuando, cronico=False):
+    diabeticos = {i for i, x in enumerate(G.padec) if x[0].startswith('Diabetes')}
+
+    def vitales(p, cuando, cronico=False, c=None):
         peso, talla = tallas(p, cuando)
         s = signos_de(edad(personas[p]['nac'], cuando))
         if s:
@@ -1973,9 +2031,15 @@ def generar_estado(k):
         else:
             pas = R.randrange(95, 150 if cronico else 135)
             pad, fc = R.randrange(60, min(pas - 20, 95)), R.randrange(60, 95)
-        return dict(peso=peso, talla=talla, pas=pas, pad=pad, fr=respiracion(edad(personas[p]['nac'], cuando)),
-                    temp=round(R.uniform(36.0, 37.4), 1), fc=fc,
-                    glu=R.randrange(90, 220) if cronico and R.random() < 0.5 else R.randrange(70, 125), sat=R.randrange(94, 101))
+        cie = c['dx'].split(' ', 1)[0] if c else ''
+        diabetico = any(k in diabeticos and d <= cuando for k, d in personas[p]['cronicos']) or bool(re.match(r'E1[0-4]', cie))
+        embarazo = bool(c and c['plan'] == 'prenatal') or bool(re.match(r'O|Z3[45]', cie))
+        respiratorio = bool(re.match(r'J|R0[5-9]', cie))
+        v = dict(peso=peso, talla=talla, pas=pas, pad=pad, fr=respiracion(edad(personas[p]['nac'], cuando)),
+                 temp=round(R.uniform(36.0, 37.4), 1), fc=fc,
+                 glu=(R.randrange(90, 220) if cronico and R.random() < 0.5 else R.randrange(70, 125)) if diabetico or embarazo else None,
+                 sat=R.randrange(94, 101) if respiratorio else None)
+        return por_dx(v, cie, edad(personas[p]['nac'], cuando), False, diabetico)
 
     hosp_candidatas, forzadas = [], set()
     for c in citas:
@@ -2006,8 +2070,11 @@ def generar_estado(k):
             niveles.append('naranja' if color == 'amarillo' else 'amarillo')
         for n, col in enumerate(niveles):
             ini = c['fh'] + timedelta(minutes=5 + n * 40)
-            v = vitales_triage(p, c['fh'].date(), col)
-            filas['triage'].append((len(filas['triage']) + 1, c['id'], ini, ini + timedelta(minutes=R.randrange(3, 12)),
+            v = por_dx(vitales_triage(p, c['fh'].date(), col, c['dx'].split(' ', 1)[0]), c['dx'].split(' ', 1)[0],
+                       edad(personas[p]['nac'], c['fh'].date()), True)
+            duracion = int(min(180, max(2, R.lognormvariate(1.9, 0.7))))        # mediana de 7 minutos, cola de hasta 3 horas
+            en_curso = c['estado'] == 'en_atencion' and n == len(niveles) - 1 and R.random() < 0.5
+            filas['triage'].append((len(filas['triage']) + 1, c['id'], ini, None if en_curso else ini + timedelta(minutes=duracion),
                                     col, *v['glasgow']))
             registrar_signos(c['id'], ini, v)
         if destino == 'hospitalizacion':
@@ -2540,9 +2607,13 @@ def generar_estado(k):
 
     def nota(p, tipo, quien_, fh, sintomas, diag, grav, e, c):
         nid = len(filas['nota_medica']) + 1
-        filas['nota_medica'].append((nid, c['id'], p, quien_, tipo, fh, sintomas, diag, pronostico(grav),
+        if tipo in ('egreso', 'referencia_traslado') and R.random() < 0.5:     # el egreso resume, no repite los síntomas
+            sintomas = None
+        pron = None if tipo in ('evolucion', 'observacion', 'interconsulta', 'contrarreferencia') and R.random() < 0.25 else pronostico(grav)
+        filas['nota_medica'].append((nid, c['id'], p, quien_, tipo, fh, sintomas, diag, pron,
                                      recomendaciones(c, edad(personas[p]['nac'], fh.date()))))
 
+    con_receta = {r[1] for r in filas['receta']}
     vistos = set()
     con_diabetes = {i for i, x in enumerate(G.padec) if x[0].startswith(('Diabetes', 'Hipertensión'))}
     for c in citas:
@@ -2567,14 +2638,16 @@ def generar_estado(k):
                 t = R.choices(['evolucion', 'referencia_traslado', 'contrarreferencia'], [90, 6, 4])[0]
             vistos.add(p)
             nota(p, t, c['medico'], c['fh'] + timedelta(minutes=10), texto_sintomas(c), c['dx'], c['grav'], e, c)
-            v = vitales(p, d, c['plan'] == 'cronico')
+            v = vitales(p, d, c['plan'] == 'cronico', c)
             registrar_signos(c['id'], c['fh'] + timedelta(minutes=10), v)
             continue
         pasos = ['inicial']
         if c['estado'] == 'atendida':
             if c['color'] == 'rojo':
                 pasos.append('choque_reanimacion')
-            if R.random() < 0.3:
+            if c['egreso_urg'] and c['egreso_urg'] - c['fh'] >= timedelta(hours=7) and R.random() < 0.12:
+                pasos += [R.choice(['evolucion', 'observacion']) for _ in range(R.randint(5, 8))]   # urgencias largas: 6 o más notas
+            elif R.random() < 0.3:
                 pasos.append(R.choice(['evolucion', 'observacion']))
         grav = 'Grave' if c['color'] in ('rojo', 'naranja') else c['grav']
         for k3, t in enumerate(pasos):
@@ -2587,6 +2660,26 @@ def generar_estado(k):
             fh = max(c['egreso_urg'] - timedelta(minutes=10), c['fh'] + timedelta(minutes=31))
             nota(p, t, c['medico'], min(fh, c['egreso_urg']), texto_sintomas(c), c['dx'],
                  'Moderada' if grav == 'Grave' else 'Leve', e, c)
+
+    # X19: signos vitales en la frontera de las reglas de sql/36 (obesidad mórbida, cetoacidosis, desaturación, hipotermia)
+    urgencia_de = {c['id'] for c in citas if c['tipo'] == 'urgencia'}
+    sv = filas['signos_vitales']
+    en_urg = [i for i, f in enumerate(sv) if f[1] in urgencia_de]
+    en_cons = [i for i, f in enumerate(sv) if f[1] not in urgencia_de and f[3] is not None]
+    tomados = set()
+    for caso, lista in (('peso', en_cons), ('glu', en_urg), ('sat', en_urg), ('temp', en_urg)):
+        for i in R.sample([x for x in lista if x not in tomados], 3):
+            tomados.add(i)
+            f = list(sv[i])
+            if caso == 'peso':
+                f[3], f[4] = round(R.uniform(250, 300), 1), round(R.uniform(1.62, 1.85), 2)
+            elif caso == 'glu':
+                f[10] = R.randint(700, 800)
+            elif caso == 'sat':
+                f[11] = R.randint(60, 69)
+            else:
+                f[7] = round(R.uniform(32.0, 34.9), 1)
+            sv[i] = tuple(f)
 
     # ------------------------------------------------------------------ afiliaciones y registros con ID
     for p in sorted(afil):

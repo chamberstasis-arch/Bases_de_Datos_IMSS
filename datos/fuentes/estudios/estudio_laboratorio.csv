@@ -1,0 +1,470 @@
+clave,grupo,nombre_grupo,nombre,muestra,procesamiento,nivel_atencion_minimo,en_contrato_segundo_nivel,en_contrato_tercer_nivel,fuente
+40.01.001,1,Química Clínica,Ácido Úrico,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.002,1,Química Clínica,Urea/Nitrógeno Ureico,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.003,1,Química Clínica,Creatinina,suero o plasma,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.004,1,Química Clínica,Microalbumina,suero o plasma,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.005,1,Química Clínica,Proteínas totales,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.006,1,Química Clínica,Microproteínas en líquidos,líquidos corporales,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.007,1,Química Clínica,Albúmina,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.008,1,Química Clínica,Bilirrubina Directa,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.009,1,Química Clínica,Bilirrubinas Totales,suero o plasma,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.010,1,Química Clínica,Fosfatasa Alcalina,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.011,1,Química Clínica,Gamma Glutamil Transferasa (GGT),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.012,1,Química Clínica,Aspartato Aminotransferasa (AST),suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.013,1,Química Clínica,Alanina Aminotransferasa (ALT),suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.014,1,Química Clínica,Lactato Deshidrogenasa (DHL),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.015,1,Química Clínica,Amilasa,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.016,1,Química Clínica,Lipasa,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.017,1,Química Clínica,Glucosa,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.018,1,Química Clínica,Colesterol,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.019,1,Química Clínica,"Colesterol, Lipoproteínas de Alta Densidad (HDL)",suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.020,1,Química Clínica,"Colesterol, Lipoproteínas de Baja Densidad (LDL)",suero o plasma,en sitio,1,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.021,1,Química Clínica,Triglicéridos,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.022,1,Química Clínica,"Mioglobina, cuantitativa",suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.023,1,Química Clínica,Creatin Fosfoquinasa (CPK) Total,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.024,1,Química Clínica,"CPK, fracción MB enzimática (CPK-MBe)",suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.025,1,Química Clínica,"CPK, fracción MB masa (CPK-MBm)",suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.026,1,Química Clínica,Potasio,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.027,1,Química Clínica,Sodio,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.028,1,Química Clínica,Cloro,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.029,1,Química Clínica,Calcio,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.030,1,Química Clínica,Fósforo,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.031,1,Química Clínica,Magnesio,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.01.032,1,Química Clínica,Hierro,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.033,1,Química Clínica,Ferritina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.034,1,Química Clínica,Transferrina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.035,1,Química Clínica,Capacidad de fijación de Hierro,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.036,1,Química Clínica,Ceruloplasmina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.037,1,Química Clínica,Amonio,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.039,1,Química Clínica,Ácidos Biliares totales y fraccionados,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.040,1,Química Clínica,Oxalato en orina de 24 horas,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.041,1,Química Clínica,Citrato en orina de 24 horas,orina,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.042,1,Química Clínica,Fosfatasa Alcalina Ósea (Ostasa),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.043,1,Química Clínica,Aldolasa,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.044,1,Química Clínica,Colinesterasa,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.045,1,Química Clínica,Fosfatidilglicerol,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.047,1,Química Clínica,Alfa 1 anti-Tripsina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.048,1,Química Clínica,Azúcares Reductores en Materia Fecal,heces,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.049,1,Química Clínica,Grasas Totales en Materia Fecal,heces,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.01.050,1,Química Clínica,Hemoglobina Fecal (FIT),heces,laboratorio de referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.02.001,2,Citometría Hemática,Citometría Hemática,sangre total,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.03.001,3,Coagulación,Tiempo de Protrombina (TP),suero o plasma,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.03.002,3,Coagulación,Tiempo de Tromboplastina Parcial activada (TTPa),suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.03.003,3,Coagulación,INR/Tiempo de Protrombina en sangre total,sangre total,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.001,4,Coagulación Especial,Factor II de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.002,4,Coagulación Especial,Factor Tisular Antigénico,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.003,4,Coagulación Especial,Factor V de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.004,4,Coagulación Especial,Factor VII de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.005,4,Coagulación Especial,Factor VIII de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.006,4,Coagulación Especial,Factor IX de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.007,4,Coagulación Especial,Factor X de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.008,4,Coagulación Especial,Factor XI de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.009,4,Coagulación Especial,Factor XII de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.010,4,Coagulación Especial,Factor XIII de la coagulación,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.011,4,Coagulación Especial,Inhibidor del Factor IX,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.012,4,Coagulación Especial,Inhibidor del Factor VIII,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.013,4,Coagulación Especial,Tiempo de Trombina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.014,4,Coagulación Especial,Tiempo de Reptilasa,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.015,4,Coagulación Especial,"Factor de Von Willebrand, actividad",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.016,4,Coagulación Especial,"Fibrinógeno, método de Clauss",suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.017,4,Coagulación Especial,Dímero D (cuantitativo),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.04.018,4,Coagulación Especial,Anticoagulante Lúpico,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.019,4,Coagulación Especial,"Anticoagulante Lúpico, prueba confirmatoria",suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.020,4,Coagulación Especial,Plasminógeno,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.021,4,Coagulación Especial,Resistencia a Proteína C activada,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.022,4,Coagulación Especial,Proteína C Antigénica,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.023,4,Coagulación Especial,Proteína S Antigénica,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.024,4,Coagulación Especial,Proteína C Coagulante,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.025,4,Coagulación Especial,Proteína S Coagulante,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.026,4,Coagulación Especial,Beta Tromboglobulina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.027,4,Coagulación Especial,Alfa 2 anti-plasmina (Inhibidor de Plasminógeno),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.028,4,Coagulación Especial,Antitrombina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.029,4,Coagulación Especial,"Agregación Plaquetaria con ADP, Ristocetina, Epinefrina y Colágeno",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.030,4,Coagulación Especial,"Factor de Von Willebrand, actividad cofactor de Ristocetina",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.031,4,Coagulación Especial,Multímeros de factor de Von Willebrand,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.032,4,Coagulación Especial,Homocisteína,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.034,4,Coagulación Especial,Alfa 2 Macroglobulina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.04.035,4,Coagulación Especial,Actividad de ADAMTS 13,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.05.001,5,Examen General de Orina,Examen General de Orina,orina,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.06.001,6,Gases en Sangre,Gases en sangre,sangre arterial,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.06.002,6,Gases en Sangre,Gases en sangre con analitos,sangre arterial,,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.06.003,6,Gases en Sangre,Gases en sangre con co-oximetría,sangre arterial,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.07.001,7,Microbiología,Cultivo (sólo aislamiento),según el sitio,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.07.002,7,Microbiología,Identificación bacteriana,suero o plasma,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.07.003,7,Microbiología,Sensibilidad bacteriana,suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.07.004,7,Microbiología,Frasco de Hemocultivo,según el sitio,,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.07.005,7,Microbiología,Detección de bacterias en líquidos corporales,líquidos corporales,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.07.007,7,Microbiología,Cultivo de micobacterias,según el sitio,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.07.008,7,Microbiología,Cultivo de exudado genital,exudado,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.07.009,7,Microbiología,Identificación de levaduras,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.07.010,7,Microbiología,Sensibilidad a levaduras,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.001,8,Inmunología,Complemento C3,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.002,8,Inmunología,Complemento C4,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.003,8,Inmunología,Inmunoglobulina A (IgA),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.004,8,Inmunología,Inmunoglobulina G (IgG),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.005,8,Inmunología,Inmunoglobulina M (IgM),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.006,8,Inmunología,Factor reumatoide,suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.007,8,Inmunología,"Proteína C Reactiva Ultrasensible, cuantitativa",suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.08.008,8,Inmunología,"Proteína C Reactiva, cuantitativa",suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.009,8,Inmunología,Anticuerpos contra Estreptolisina O,suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.08.010,8,Inmunología,Cadenas ligeras libres kappa y lambda (Freelite),suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.08.011,8,Inmunología,Reacciones febriles,suero o plasma,,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.001,9,Hormonas,Troponina I/T Semicuantitativa,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.002,9,Hormonas,Péptido Natriurético B (BNP) Semicuantitativo,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.003,9,Hormonas,"Mioglobina, semicuantitativa en sangre total",sangre total,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.004,9,Hormonas,Procalcitonina Semicuantitativa,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.005,9,Hormonas,"Propéptido Natriurético Cerebral N terminal, NT-proBNP",suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.006,9,Hormonas,Cistatina C,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.007,9,Hormonas,Factor de crecimiento similar a Insulina tipo 1 (IGF-1),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.008,9,Hormonas,"Somatropina, Hormona del crecimiento (GH)",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.009,9,Hormonas,"Tirotropina, Hormona Estimulante de la Tiroides (TSH)",suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.010,9,Hormonas,Triyodotironina (T3) Libre,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.011,9,Hormonas,Triyodotironina (T3) Total,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.013,9,Hormonas,Tiroxina (T4) Libre,suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.014,9,Hormonas,Tiroxina (T4) Total,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.015,9,Hormonas,Tiroglobulina,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.016,9,Hormonas,"Paratirina, Paratohormona (PTH)",suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.017,9,Hormonas,Proteína relacionada con la Paratohormona,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.018,9,Hormonas,"Corticotropina, Hormona Adrenocorticotropina (ACTH)",suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.019,9,Hormonas,Cortisol,suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.020,9,Hormonas,Cortisol en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.021,9,Hormonas,17-Hidroxiprogesterona,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.022,9,Hormonas,17-Cetoesteroides,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.023,9,Hormonas,Aldosterona,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.024,9,Hormonas,Prolactina,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.025,9,Hormonas,"Folitropina, Hormona Estimulante del Folículo (FSH)",suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.026,9,Hormonas,"Lutropina, Hormona Luteinizante (LH)",suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.027,9,Hormonas,Progesterona,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.028,9,Hormonas,Estrógenos,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.029,9,Hormonas,Estradiol (E2),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.030,9,Hormonas,Estriol libre (uE3),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.031,9,Hormonas,"Prueba rápida de embarazo, fracción beta de la HGC",suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.032,9,Hormonas,"Gonadotropina Coriónica, cuantitativa",suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.033,9,Hormonas,Testosterona Total,suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.09.034,9,Hormonas,Testosterona Libre,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.035,9,Hormonas,Androstenediona,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.036,9,Hormonas,Dehidroepiandrosterona (DHEA),suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.037,9,Hormonas,Globulina Fijadora de Hormonas Sexuales (SHGB),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.038,9,Hormonas,Gastrina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.039,9,Hormonas,Insulina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.040,9,Hormonas,Péptido C,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.041,9,Hormonas,Apolipoproteína A-I,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.042,9,Hormonas,Apolipoproteína B,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.043,9,Hormonas,Factor de Crecimiento Vascular Endotelial,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.044,9,Hormonas,Inhibina A,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.045,9,Hormonas,Proteína A Plasmática Asociada al Embarazo (PPAP-A),suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.046,9,Hormonas,Factor de Crecimiento Placentario,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.047,9,Hormonas,Tirosina cinasa 1 soluble similar a FMS (sFlt-1),suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.048,9,Hormonas,Colecalciferol (vitamina D3),suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.049,9,Hormonas,Cobalamina (vitamina B12),suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.050,9,Hormonas,Folatos,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.051,9,Hormonas,"1,25 Dihidroxivitamina D (Vitamina D activa)",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.052,9,Hormonas,Parathormona intacta,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.09.055,9,Hormonas,Troponina Ultrasensible,suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.001,10,Marcadores Tumorales,Antígeno CA 15-3,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.002,10,Marcadores Tumorales,Cyfra 21.1,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.003,10,Marcadores Tumorales,Antígeno CA 19-9,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.004,10,Marcadores Tumorales,Antígeno Carcinoembrionario (CEA),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.005,10,Marcadores Tumorales,Alfa 1 Feto Proteína (AFP),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.006,10,Marcadores Tumorales,Antígeno CA 125,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.007,10,Marcadores Tumorales,Antígeno Prostático Específico Total,suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.008,10,Marcadores Tumorales,Antígeno Prostático Específico Libre,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.10.009,10,Marcadores Tumorales,Fosfatasa Ácida,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.010,10,Marcadores Tumorales,Calcitonina,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.011,10,Marcadores Tumorales,Beta 2 Microglobulina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.012,10,Marcadores Tumorales,Osteocalcina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.013,10,Marcadores Tumorales,Enolasa Neuronal Específica (NE),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.014,10,Marcadores Tumorales,Ácido 5 Hidroxindolacético (5HIAA),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.10.015,10,Marcadores Tumorales,Cromogranina A,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.001,11,Autoinmunidad,Anticuerpos (IgG) contra Cardiolipina,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.002,11,Autoinmunidad,Anticuerpos (IgM) contra Cardiolipina,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.003,11,Autoinmunidad,Anticuerpos anti Nucleares (ANA),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.004,11,Autoinmunidad,Anticuerpos contra Músculo Liso,suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.005,11,Autoinmunidad,Anticuerpos contra Nucleosoma,suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.006,11,Autoinmunidad,Anticuerpos contra Ribonucleoproteína,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.007,11,Autoinmunidad,Anticuerpos contra Ro (SS-A),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.008,11,Autoinmunidad,Anticuerpos contra La (SS-B),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.009,11,Autoinmunidad,Anticuerpos contra SCL-70 (Anti-topoisomerasa 1),suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.010,11,Autoinmunidad,Anticuerpos contra Insulina,suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.011,11,Autoinmunidad,Anticuerpos contra Histidil-ARNt Sintetasa (Jo-1),suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.012,11,Autoinmunidad,"Anticuerpos contra Hígado, Riñón y Microsomal (LKM-1)",suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.013,11,Autoinmunidad,Anticuerpos contra Histona,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.014,11,Autoinmunidad,Anticuerpos contra Smith,suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.015,11,Autoinmunidad,Anticuerpos contra Mitocondria,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.016,11,Autoinmunidad,Anticuerpos contra Centrómero,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.017,11,Autoinmunidad,Anticuerpos contra ADN doble cadena (dsADN),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.018,11,Autoinmunidad,Anticuerpos contra Péptido Cíclico Citrulinado,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.019,11,Autoinmunidad,"Anticuerpos contra Citoplasma de Neutrófilo (ANCA), IFI",suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.020,11,Autoinmunidad,Anticuerpos contra Proteinasa 3 (c-ANCA),suero o plasma,,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.021,11,Autoinmunidad,Anticuerpos contra Mieloperoxidasa (p-ANCA),suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.022,11,Autoinmunidad,Antígeno 27 del HLA I grupo B (HLA-B27),suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.023,11,Autoinmunidad,Anticuerpos contra Tiroglobulina,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.024,11,Autoinmunidad,Anticuerpos contra Tiroperoxidasa,suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.11.025,11,Autoinmunidad,Anticuerpos contra Receptor de Tirotropina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.026,11,Autoinmunidad,Anticuerpos (IgG) contra Actina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.027,11,Autoinmunidad,Anticuerpos contra Proteína básica de Mielina en LCR,líquido cefalorraquídeo,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.028,11,Autoinmunidad,"Anticuerpos contra Acetilcolina, bloqueadores de receptor",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.029,11,Autoinmunidad,"Anticuerpos contra Acetilcolina, fijadores de receptor",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.030,11,Autoinmunidad,"Anticuerpos contra Acetilcolina, moduladores de receptor",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.031,11,Autoinmunidad,Anticuerpos contra Tirosina Quinasa Muscular (Musk),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.032,11,Autoinmunidad,Anticuerpos contra Gangliósido,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.033,11,Autoinmunidad,Anticuerpos (IgA) contra Endomisio,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.034,11,Autoinmunidad,Anticuerpos (IgA) contra Gliadina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.035,11,Autoinmunidad,Anticuerpos (IgG) contra Gliadina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.036,11,Autoinmunidad,Anticuerpos (IgA e IgG) contra Saccharomyces cerevisiae,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.037,11,Autoinmunidad,Anticuerpos (IgA) contra Transglutaminasa tisular,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.038,11,Autoinmunidad,Anticuerpos (IgG) contra Transglutaminasa tisular,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.039,11,Autoinmunidad,Anticuerpos contra Islote Pancreático (ICA),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.040,11,Autoinmunidad,Anticuerpos contra Tirosina Fosfatasa (IA-2),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.041,11,Autoinmunidad,Anticuerpos contra Aquaporina 4 (NMO),orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.042,11,Autoinmunidad,Anticuerpos (IgA) contra Fosfatidil Colina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.043,11,Autoinmunidad,Anticuerpos (IgG) contra Fosfatidil Colina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.044,11,Autoinmunidad,Anticuerpos (IgM) contra Fosfatidil Colina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.045,11,Autoinmunidad,Anticuerpos (IgA) contra Fosfatidil Serina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.046,11,Autoinmunidad,Anticuerpos (IgG) contra Fosfatidil Serina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.047,11,Autoinmunidad,Anticuerpos (IgM) contra Fosfatidil Serina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.048,11,Autoinmunidad,Anticuerpos contra Plaquetas,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.049,11,Autoinmunidad,Anticuerpos contra Hu (ANNA1),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.050,11,Autoinmunidad,Anticuerpos contra Yo (PCA-1),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.051,11,Autoinmunidad,Anticuerpos contra Ri (ANNA2),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.052,11,Autoinmunidad,Anticuerpos (IgG) contra Espermatozoide,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.053,11,Autoinmunidad,Anticuerpos contra células parietales,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.11.054,11,Autoinmunidad,Anticuerpos contra factor intrínseco,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.001,12,Serología,Anticuerpos (IgA e IgG) contra Virus Influenza A,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.002,12,Serología,Anticuerpos (IgM) contra Virus Influenza A,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.003,12,Serología,Anticuerpos (IgG) contra Virus Influenza B,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.004,12,Serología,Anticuerpos (IgM) contra Virus Influenza B,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.005,12,Serología,Anticuerpos (IgG) contra Adenovirus,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.006,12,Serología,Anticuerpos (IgM) contra Adenovirus,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.007,12,Serología,Anticuerpos (IgG) contra Citomegalovirus,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.008,12,Serología,Anticuerpos (IgM) contra Citomegalovirus,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.009,12,Serología,Anticuerpos (IgG) contra Antígeno Temprano (EA) de Epstein Barr,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.010,12,Serología,Anticuerpos contra Antígeno Nuclear de Epstein Barr,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.011,12,Serología,Anticuerpos (IgG) contra cápside (VCA) de Epstein Barr,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.012,12,Serología,Anticuerpos (IgM) contra cápside (VCA) de Epstein Barr,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.013,12,Serología,Anticuerpos (IgG) contra Herpes virus 1 y 2,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.014,12,Serología,Anticuerpos (IgM) contra Herpes virus 1 y 2,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.015,12,Serología,Anticuerpos (IgM) contra Virus de la Hepatitis A,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.016,12,Serología,Antígeno de superficie del Virus de Hepatitis B (HBsAg),suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.017,12,Serología,Anticuerpos contra Antígeno de superficie del Virus de Hepatitis B (anti-HBs),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.018,12,Serología,Anticuerpos Totales contra core del Virus de Hepatitis B (anti-HBc),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.019,12,Serología,Anticuerpos (IgM) contra core del Virus de Hepatitis B (anti-HBc),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.020,12,Serología,"Antígeno ""e"" del Virus de Hepatitis B (HBeAg)",suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.021,12,Serología,"Anticuerpos contra Antígeno ""e"" del Virus de Hepatitis B (anti-HBe)",suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.022,12,Serología,Anticuerpos Totales contra VHC (Anti-VHC),suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.023,12,Serología,Antígeno Core del VHC (VHC-Agc),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.024,12,Serología,Anticuerpos contra el Virus de la Hepatitis D (VHD),suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.025,12,Serología,Anticuerpos contra el Virus de la Hepatitis E (VHE),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.026,12,Serología,Anticuerpos contra VIH 1 y 2,suero o plasma,en sitio o referencia,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.027,12,Serología,Identificación de antígenos de VIH-1 (Western blot),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.028,12,Serología,Anticuerpos (IgM) contra Chlamydia trachomatis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.029,12,Serología,Antígeno de Chlamydia trachomatis,suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.030,12,Serología,Anticuerpos (IgG) contra Virus Varicela Zóster,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.031,12,Serología,Anticuerpos (IgM) contra Virus Varicela Zóster,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.032,12,Serología,Anticuerpos (IgG) contra Rubéola,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.033,12,Serología,Anticuerpos (IgM) contra Rubéola,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.034,12,Serología,Anticuerpos (IgG) contra Virus de la Parotiditis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.035,12,Serología,Anticuerpos (IgM) contra Virus de la Parotiditis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.036,12,Serología,Anticuerpos (IgG) contra Virus del Sarampión,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.037,12,Serología,Anticuerpos (IgM) contra Virus del Sarampión,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.038,12,Serología,Anticuerpos contra Borrelia burgdorferi,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.039,12,Serología,Anticuerpos (IgG) contra Toxoplasma gondii,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.040,12,Serología,Anticuerpos (IgM) contra Toxoplasma gondii,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.041,12,Serología,Anticuerpos (IgM) contra Toxocara canis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.042,12,Serología,2-mercapto-etanol (Confirmatoria Brucella spp.),suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.043,12,Serología,Anticuerpos (IgG) contra Trypanosoma cruzi,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.044,12,Serología,Anticuerpos (IgG) contra Virus Dengue,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.045,12,Serología,Anticuerpos (IgM) contra Virus Dengue,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.046,12,Serología,Antígeno NS1 Virus Dengue,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.047,12,Serología,Anticuerpos (IgG) contra Chlamydophila pneumoniae,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.048,12,Serología,Anticuerpos (IgM) contra Chlamydophila pneumoniae,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.049,12,Serología,Anticuerpos (IgG) contra Mycoplasma pneumoniae,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.050,12,Serología,Anticuerpos (IgM) contra Mycoplasma pneumoniae,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.051,12,Serología,Anticuerpos (IgA) contra Bordetella pertussis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.052,12,Serología,Anticuerpos (IgG) contra Bordetella pertussis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.053,12,Serología,Anticuerpos (IgM) contra Bordetella pertussis,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.054,12,Serología,Anticuerpos (IgG) contra Virus Sincitial Respiratorio,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.055,12,Serología,Anticuerpos (IgM) contra Virus Sincitial Respiratorio,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.056,12,Serología,Anticuerpos contra Cisticerco,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.057,12,Serología,Anticuerpos contra Giardia,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.058,12,Serología,Anticuerpos (IgM) contra Helicobacter pylori,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.059,12,Serología,Antígeno de Pneumocystis jirovecii,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.060,12,Serología,Anticuerpos (IgG) contra Parvovirus B19,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.061,12,Serología,Anticuerpos (IgM) contra Parvovirus B19,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.062,12,Serología,Anticuerpos (IgG) contra Rotavirus,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.063,12,Serología,Anticuerpos (IgM) contra Rotavirus,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.064,12,Serología,Antígeno de Rotavirus en heces,heces,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.065,12,Serología,Antígeno Helicobacter pylori en heces,heces,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.066,12,Serología,"Anticuerpos contra Streptococcus pneumoniae, panel con 14 serotipos",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.067,12,Serología,Glutamato Deshidrogenasa de Clostridium difficile,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.068,12,Serología,Toxinas A+B de Clostridium difficile,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.069,12,Serología,Anticuerpos (IgG) contra Coccidioides spp.,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.070,12,Serología,Anticuerpos (IgM) contra Coccidioides spp.,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.071,12,Serología,Galactomanano,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.072,12,Serología,Anticuerpos contra Reaginas (R.P.R./V.D.R.L.),suero o plasma,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.073,12,Serología,Anticuerpos (IgG) contra Treponema pallidum,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.074,12,Serología,Anticuerpos (IgM) contra Treponema pallidum,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.075,12,Serología,Absorción de Anticuerpos Treponémicos Fluorescentes (FTA ABS),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.076,12,Serología,Anticuerpos (IgG) contra Aspergillus,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.077,12,Serología,Anticuerpos contra Bartonella,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.078,12,Serología,Anticuerpos contra Entamoeba,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.079,12,Serología,Anticuerpos contra Histoplasma capsulatum,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.080,12,Serología,Anticuerpos contra antígeno Aviario,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.081,12,Serología,Anticuerpos contra Coxsackievirus,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.082,12,Serología,Anticuerpos contra Rickettsias,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.083,12,Serología,Anticuerpos (IgG) contra Rickettsia typhi,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.084,12,Serología,Anticuerpos (IgM) contra Rickettsia typhi,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.12.085,12,Serología,Prueba rápida de Antígeno de SARS-CoV-2 (nCoV-19),suero o plasma,en sitio,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.12.086,12,Serología,Calprotectina fecal,heces,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.001,13,Fármacos,Sirolimus,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.13.002,13,Fármacos,Tacrolimus,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.13.003,13,Fármacos,Ciclosporina,orina,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.13.004,13,Fármacos,Ácido Micofenólico,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.005,13,Fármacos,Metotrexate,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.006,13,Fármacos,Ácido valproico (Valproato),suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.13.007,13,Fármacos,Difenilhidantoína,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.008,13,Fármacos,Fenobarbital,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.009,13,Fármacos,Carbamacepina,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.13.010,13,Fármacos,Digoxina,suero o plasma,laboratorio de referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.13.011,13,Fármacos,"Drogas de abuso, cinco analitos",suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.012,13,Fármacos,Litio,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.013,13,Fármacos,Teofilina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.014,13,Fármacos,Vancomicina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.13.015,13,Fármacos,Busulfán,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.14.001,14,Hemoglobina Glucosilada,Hemoglobina A1c,sangre total,en sitio,1,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.15.001,15,Citometría de Flujo,Linfocitos T C4+,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.002,15,Citometría de Flujo,Linfocitos T C8+,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.003,15,Citometría de Flujo,CD45,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.004,15,Citometría de Flujo,CD117,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.005,15,Citometría de Flujo,CD34,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.006,15,Citometría de Flujo,Panel de orientación para diagnóstico de Leucemias Agudas,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.007,15,Citometría de Flujo,Inmunofenotipo para Leucemia Linfoblástica de linaje B,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.008,15,Citometría de Flujo,Inmunofenotipo para Leucemia Linfoblástica de linaje T,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.009,15,Citometría de Flujo,Inmunofenotipo para Leucemia Mieloide y Síndrome Mielodisplásico,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.010,15,Citometría de Flujo,Inmunofenotipo para Células NK y Células Plasmáticas,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.011,15,Citometría de Flujo,Enfermedad Mínima Residual Linaje Linfoide,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.012,15,Citometría de Flujo,Enfermedad Mínima Residual,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.013,15,Citometría de Flujo,"CD 235a, Anticuerpos contra Glicoforina A",orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.014,15,Citometría de Flujo,Inmunofenotipo para Hemoglobinuria Paroxística Nocturna,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.15.015,15,Citometría de Flujo,Panel de detección de Inmunodeficiencias congénitas,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.17.001,17,Electroforesis,Electroforesis de Hemoglobina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.17.002,17,Electroforesis,Electroforesis de Proteínas en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.17.003,17,Electroforesis,Electroforesis de Proteínas en orina (Inmunofijación),orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.17.004,17,Electroforesis,Electroforesis de Proteínas en suero,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.17.005,17,Electroforesis,Electroforesis de Proteínas en suero (Inmunofijación),suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.17.006,17,Electroforesis,Electroforesis de Lipoproteínas,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.001,20,Biología Molecular,PCR múltiple para la detección de patógenos respiratorios,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.002,20,Biología Molecular,PCR múltiple para la detección de patógenos digestivos,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.003,20,Biología Molecular,PCR múltiple para la detección de patógenos meníngeos,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.004,20,Biología Molecular,PCR múltiple para la detección de patógenos causantes de sepsis,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.005,20,Biología Molecular,PCR múltiple para la detección de patógenos causantes de neumonía,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.018,20,Biología Molecular,Cuantificación de BCR-ABL1 [t (9;22) (q34.1;q11)],suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.019,20,Biología Molecular,Mutación del gen del Factor V de Leyden,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.020,20,Biología Molecular,"Identificación de mutaciones en los genes de proteasa, integrasa, transcriptasa reversa nucleósido y no nucleósido del VIH por genotipificación",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.20.023,20,Biología Molecular,Amplificación de ácidos nucleicos del Virus Papiloma Humano(VPH),suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.001,21,Carga Viral,Carga Viral de VIH,suero o plasma,en sitio o referencia,2,S,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-Tabasco-HGZ2A-2025 y IMSS-UMAE-HE-Puebla-2025
+40.21.002,21,Carga Viral,Carga Viral de Hepatitis B,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.003,21,Carga Viral,Carga Viral de Hepatitis C,suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.004,21,Carga Viral,Carga Viral de Citomegalovirus,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.005,21,Carga Viral,Carga Viral de Herpes 1 y 2,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.006,21,Carga Viral,Carga Viral de Epstein Barr,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.007,21,Carga Viral,Carga Viral de virus BK,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.008,21,Carga Viral,Carga Viral de Parvovirus B19,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.21.009,21,Carga Viral,Carga Viral de JC Virus,suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.001,22,FISH,Trisomía 13,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.002,22,FISH,Trisomía 21,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.003,22,FISH,Trisomía 18,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.004,22,FISH,Síndrome de DiGeorge,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.005,22,FISH,Síndrome Prader-Willi,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.006,22,FISH,Síndrome de Williams,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.007,22,FISH,Síndrome de Turner,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.008,22,FISH,Síndrome Cri du chat,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.009,22,FISH,Síndrome de deleción 1p36,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.010,22,FISH,Síndrome de Miller-Dieker,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.011,22,FISH,Síndrome de Smith-Magenis,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.012,22,FISH,Ictiosis ligada al cromosoma X,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.013,22,FISH,Síndrome Wolf-Hirschhorn,médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.014,22,FISH,Gen de fusión BCR/ABL t (9;22) (q34.1;q11),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.015,22,FISH,Reordenamiento del gen RARα (17q21) y PML (15q22); t(15;17),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.016,22,FISH,Gen de fusión AML1/ETO t(8;21)(q22;q22),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.017,22,FISH,Reordenamientos del gen MLL/ALL1/HRX (11q23),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.018,22,FISH,Deleción de gen EGR1 del(5q31),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.019,22,FISH,Fusión del gen CBFβ/MYH11; inv(16)(p13q22),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.020,22,FISH,Gen TCF3/PBX1 t (1;19) (q23; p13),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.021,22,FISH,Pérdida del gen TP53; del(17p13),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.22.022,22,FISH,Translocación de IGH/FGFR3 t(4;14) (p16;q32),médula ósea o sangre,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.001,23,Estudios Especiales,Heparina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.002,23,Estudios Especiales,Eritropoyetina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.003,23,Estudios Especiales,Huntingtina (gen HTT),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.004,23,Estudios Especiales,Ácido Vanililmandélico en orina de 24 horas,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.005,23,Estudios Especiales,Catecolaminas Urinarias,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.006,23,Estudios Especiales,Anticuerpos contra Strongyloides,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.007,23,Estudios Especiales,Alfa Galactosidasa A,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.008,23,Estudios Especiales,Detección del antígeno NS1,suero o plasma,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.009,23,Estudios Especiales,Catecolaminas plasmáticas,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.010,23,Estudios Especiales,Leptina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.011,23,Estudios Especiales,Metanefrinas en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.012,23,Estudios Especiales,Metanefrinas en plasma,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.013,23,Estudios Especiales,Renina,suero o plasma,,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.014,23,Estudios Especiales,Ácido Homovanílico en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.015,23,Estudios Especiales,Adiponectina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.016,23,Estudios Especiales,Angiotensina II,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.017,23,Estudios Especiales,Anticuerpos contra Transportador 8 (ZnT-8),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.018,23,Estudios Especiales,Lipocalina asociada a Gelatinasa Neutrófilos (NGAL),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.019,23,Estudios Especiales,Pepsinógeno II,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.020,23,Estudios Especiales,Péptido Intestinal Vasoactivo,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.021,23,Estudios Especiales,Polipéptido pancreático,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.022,23,Estudios Especiales,Ácidos orgánicos en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.023,23,Estudios Especiales,Cloruros en sudor,sudor,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.024,23,Estudios Especiales,Biotinidasa,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.025,23,Estudios Especiales,Galactosa 1 Fosfato Uridil,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.026,23,Estudios Especiales,Galactosa,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.027,23,Estudios Especiales,Glucosa 6-Fosfato Deshidrogenasa (G6PDH),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.028,23,Estudios Especiales,Mucopolisacáridos,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.029,23,Estudios Especiales,Tripsina (Tripsinógeno) inmunorreactivo neonatal (IRT neonatal),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.030,23,Estudios Especiales,Haptoglobina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.031,23,Estudios Especiales,Cuantificación de Aminoácidos suero/plasma/orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.032,23,Estudios Especiales,Anticuerpos (IgA) contra Beta glicoproteína 1,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.033,23,Estudios Especiales,Anticuerpos (IgG) contra Beta glicoproteína 1,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.034,23,Estudios Especiales,Anticuerpos (IgM) contra Beta glicoproteína 1,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.035,23,Estudios Especiales,Anticuerpos (IgG) contra Membrana Glomerular,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.036,23,Estudios Especiales,Anticuerpos contra 21 hidroxilasa,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.037,23,Estudios Especiales,Anticuerpos contra Glutamato Descarboxilasa (GAD),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.038,23,Estudios Especiales,Bandas oligoclonales en líquido cefalorraquídeo,líquido cefalorraquídeo,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.039,23,Estudios Especiales,Inmunoglobulina Inhibidora de la Unión a Tirotropina (TBII),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.040,23,Estudios Especiales,Anticuerpos (IgG e IgM) contra Chikungunya,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.041,23,Estudios Especiales,Acilcarnitinas,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.042,23,Estudios Especiales,D-xilosa,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.043,23,Estudios Especiales,Elastasa fecal,heces,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.044,23,Estudios Especiales,Porfirinas en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.045,23,Estudios Especiales,Ácido Aminolevulínico en orina,orina,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.046,23,Estudios Especiales,Complemento CH50,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.047,23,Estudios Especiales,Porfobilinógeno plasmático,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.048,23,Estudios Especiales,Actividad de Heparina por anti-Xa,suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.049,23,Estudios Especiales,Ácidos Grasos Libres en suero,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.050,23,Estudios Especiales,Inmunoglobulina D (IgD),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.051,23,Estudios Especiales,Inmunoglobulina E (IgE),suero o plasma,en sitio o referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.052,23,Estudios Especiales,Inhibidor de C1 esterasa (complemento),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.053,23,Estudios Especiales,Interleucina 1,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.054,23,Estudios Especiales,Interleucina 6,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.055,23,Estudios Especiales,Interleucina 8,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.056,23,Estudios Especiales,Interleucina 12,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.057,23,Estudios Especiales,"Subclases de IgG (1, 2, 3 y 4)",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.058,23,Estudios Especiales,IGF unido a proteína 3 (IGFBP-3),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.059,23,Estudios Especiales,Prueba del aliento con urea para detección de H. pylori,aire espirado,en sitio,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.060,23,Estudios Especiales,Dopamina,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.061,23,Estudios Especiales,Telopéptido C de Colágeno tipo 1,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.062,23,Estudios Especiales,Telopéptido N de Colágeno,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.063,23,Estudios Especiales,"Vasopresina, Hormona Antidiurética",suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.064,23,Estudios Especiales,NASH-FibroTest (FibroMax),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.065,23,Estudios Especiales,FibroTest,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.066,23,Estudios Especiales,ActiTest,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.067,23,Estudios Especiales,Quantose RI,suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.068,23,Estudios Especiales,Proteína 14-3-3 en líquido cefalorraquídeo,líquido cefalorraquídeo,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+40.23.069,23,Estudios Especiales,Péptido Beta Amiloide 42 (Proteína),suero o plasma,laboratorio de referencia,3,N,S,SMI de Estudios de Laboratorio Clínico IMSS: IMSS-UMAE-HE-Puebla-2025
+LAB-C01,2,Citometría Hemática,Velocidad de Sedimentación Globular (VSG),sangre total,en sitio,1,,,complemento: estudio del proyecto fuera del catálogo del SMI de ELC
+LAB-C02,2,Citometría Hemática,Recuento de Reticulocitos,sangre total,en sitio,2,,,complemento: estudio del proyecto fuera del catálogo del SMI de ELC
+LAB-C03,,Inmunohematología (banco de sangre),Grupo sanguíneo y factor Rh,sangre total,en sitio,1,,,complemento: estudio del proyecto fuera del catálogo del SMI de ELC
+LAB-C04,,Parasitología,Coproparasitoscópico seriado (3 muestras),heces,en sitio,1,,,complemento: estudio del proyecto fuera del catálogo del SMI de ELC
+LAB-C05,,Micobacterias (programa de tuberculosis),Baciloscopía en expectoración (BAAR seriada),expectoración,en sitio,1,,,complemento: estudio del proyecto fuera del catálogo del SMI de ELC
+LAB-C06,,Citología (LRCE),Citología cervical (Papanicolaou),exudado cervical,en sitio,1,,,complemento: estudio del proyecto fuera del catálogo del SMI de ELC

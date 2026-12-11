@@ -200,14 +200,13 @@ PLAN = [  # tabla, columnas, generada por estado (True) o una sola vez (False); 
     ('incapacidad', 'incapacidad_id cita_id serie_folio ramo_seguro tipo fecha_expedicion fecha_inicio dias_autorizados',
      True),
 ]
-# Llaves que en la base son un código y no un número (v18; receta e incapacidad ya tienen ID propio, M1). El generador trabaja por dentro con consecutivos (PLAN) y
+# Llaves que en la base son un código y no un número (v18; receta, incapacidad y solicitud de estudio ya tienen ID propio, M1). El generador trabaja por dentro con consecutivos (PLAN) y
 # publicar() los cambia al escribir cada CSV: el ID propio de estas tablas desaparece y quien las referencia lleva el código.
-SIN_ID = {'empleado': 'empleado_id', 'solicitud_estudio': 'solicitud_estudio_id'}
+SIN_ID = {'empleado': 'empleado_id'}
 CODIGOS = {   # columna interna -> (columna en la base, consecutivo -> código)
     'empleado_id': ('empleado_matricula', lambda n: f'F{n:07d}'),
     'empleado_realiza_id': ('empleado_realiza_matricula', lambda n: f'F{n:07d}'),
     'empleado_libera_id': ('empleado_libera_matricula', lambda n: f'F{n:07d}'),
-    'solicitud_estudio_id': ('solicitud_estudio_folio', lambda n: f'FIC-S{n:08d}'),
     'modalidad_id': ('modalidad_clave', lambda n: next(c for c, i in G.modalidad.items() if i == n)),
 }
 
@@ -577,10 +576,47 @@ def preparar(n_total, cobertura=False):
         esp_a = ESPECIALIDAD_DEL_AREA.get(nombre_a, nombre_a)
         if a not in CONSULTA_AREAS and cat_a in ('consulta_externa', 'hospitalizacion') and esp_a in G.especialidad:
             CONSULTA_AREAS[a] = esp_a
-    # tipo de estudio (laboratorio o gabinete): la categoría de su área
+    # Estudios (K3, plan §18). El generador elige con los nombres de sus reglas («pedidos», los 74 de antes) y cada pedido se
+    # reparte en las claves oficiales de equivalencia_estudio.csv: estudio viejo -> lista de estudio_id nuevos (un perfil son
+    # varios renglones de detalle_solicitud). Sin ese archivo, cada estudio del catálogo es su propio pedido.
+    def opcional(n):
+        try:
+            return h(n)
+        except FileNotFoundError:
+            return None
+    est = {entero(r['estudio_id']): r for r in h('estudio')}
     area_de = {entero(r['estudio_id']): entero(r['area_medica_id']) for r in h('estudio_area')}
-    G.estudios = {entero(r['estudio_id']): (area_de[entero(r['estudio_id'])], G.area_info[area_de[entero(r['estudio_id'])]][1])
-                  for r in h('estudio')}
+    lab_, gab_ = opcional('estudio_laboratorio'), opcional('estudio_gabinete')
+    if lab_ is not None and gab_ is not None:
+        clase_de = {**{entero(r['estudio_id']): 'laboratorio' for r in lab_}, **{entero(r['estudio_id']): 'gabinete' for r in gab_}}
+    else:                                                       # catálogo anterior: estudio.tipo
+        clase_de = {i: texto(r['tipo']) for i, r in est.items()}
+    G.est_nuevo = {i: {'clave': texto(r.get('clave')), 'nivel': entero(r.get('nivel_atencion_minimo')) or 1,
+                       'area': area_de.get(i), 'clase': clase_de[i]} for i, r in est.items()}
+    filas_eq = opcional('equivalencia_estudio')
+    G.equiv, viejo = {}, {}                                     # pedido -> [estudio_id nuevos]; nombre de las reglas -> pedido
+    if filas_eq is None:
+        G.equiv = {i: [i] for i in est}
+        viejo = {texto(r['nombre']): i for i, r in est.items()}
+    else:
+        c_viejo, c_nuevos = list(filas_eq[0])[0], 'estudio_ids'
+        c_nombre = 'nombre_proyecto' if 'nombre_proyecto' in filas_eq[0] else 'nombre'
+        for r in filas_eq:
+            G.equiv[entero(r[c_viejo])] = [int(x) for x in re.findall(r'\d+', r[c_nuevos] or '')]
+            if texto(r.get(c_nombre)):
+                viejo[texto(r[c_nombre])] = entero(r[c_viejo])
+        for i, r in est.items():                                # una clave o nombre nuevo también se puede pedir: pedido -i
+            G.equiv[-i] = [i]
+            viejo.setdefault(texto(r['nombre']), -i)
+            if texto(r.get('clave')):
+                viejo.setdefault(texto(r['clave']), -i)
+    G.pedido_por = viejo
+    for i, nuevos in G.equiv.items():                           # áreas que faltan: las del primer estudio con área
+        for n in nuevos:
+            if G.est_nuevo[n]['area'] is None:
+                G.est_nuevo[n]['area'] = next((G.est_nuevo[m]['area'] for m in nuevos if G.est_nuevo[m]['area']), None)
+    G.estudios = {i: (G.est_nuevo[ns[0]]['area'], G.area_info[G.est_nuevo[ns[0]]['area']][1])
+                  for i, ns in G.equiv.items() if ns and G.est_nuevo[ns[0]]['area'] in G.area_info}
     # el catálogo ya trae un renglón por rango de referencia (por sexo o edad)
     parametros = {entero(r['parametro_id']): dict(r, parametro_id=entero(r['parametro_id']), edad_min=entero(r['edad_min']),
                                                    edad_max=entero(r['edad_max']))
@@ -590,17 +626,25 @@ def preparar(n_total, cobertura=False):
     for r in sorted((r for r in h('detalle_estudio') if r['detalle_estudio_id'] not in fuera),
                     key=lambda x: entero(x['detalle_estudio_id'])):
         G.renglones[entero(r['estudio_id'])].append((entero(r['detalle_estudio_id']), parametros[entero(r['parametro_id'])]))
-    # textos de cada estudio de gabinete (datos/plantillas_gabinete.csv, por nombre del estudio)
-    estudio_id = {texto(r['nombre']): entero(r['estudio_id']) for r in h('estudio')}
+    def nuevos_de(valor, archivo):
+        """Los estudio_id nuevos de un nombre de las reglas o de una clave."""
+        if valor not in G.pedido_por:
+            raise SystemExit(f'✗ {archivo} nombra un estudio que no está en el catálogo: {valor}')
+        return G.equiv[G.pedido_por[valor]]
+    # textos de cada estudio de gabinete (datos/plantillas_gabinete.csv, por clave del estudio o, si no la trae, por nombre)
+    G.plantillas = {}
     with open(os.path.join(RAIZ, 'datos', 'plantillas_gabinete.csv'), newline='', encoding='utf-8') as f:
-        G.plantillas = {estudio_id[r['estudio']]: r for r in csv.DictReader(f)}
-    # estudios de un solo sexo o de ciertas edades (datos/reglas/estudios.csv): id -> (sexo o None, edad mín., máx.)
-    G.estudio_regla = {estudio_id[x['estudio']]: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')}
-    # método de cada estudio de laboratorio (datos/reglas/metodos.csv, por nombre del estudio)
-    G.metodo = {estudio_id[x['estudio']]: x['metodo'] for x in RG.leer('metodos')}
-    sin_metodo = [i for i, (_, clase) in G.estudios.items() if clase == 'laboratorio' and i not in G.metodo]
+        for r in csv.DictReader(f):
+            for n in nuevos_de(texto(r.get('clave')) or r['estudio'], 'datos/plantillas_gabinete.csv'):
+                G.plantillas[n] = r
+    # estudios de un solo sexo o de ciertas edades (datos/reglas/estudios.csv): pedido -> (sexo o None, edad mín., máx.)
+    G.estudio_regla = {G.pedido_por[x['estudio']]: (x['sexo'], x['edad_min'], x['edad_max']) for x in RG.leer('estudios')}
+    # método de cada estudio de laboratorio (datos/reglas/metodos.csv, por clave o por nombre del estudio)
+    G.metodo = {n: x['metodo'] for x in RG.leer('metodos') for n in nuevos_de(x['estudio'], 'datos/reglas/metodos.csv')}
+    sin_metodo = sorted({n for ns in G.equiv.values() for n in ns
+                         if G.est_nuevo[n]['clase'] == 'laboratorio' and G.renglones.get(n) and n not in G.metodo})
     if sin_metodo:
-        raise SystemExit(f'✗ estudios de laboratorio sin método en datos/reglas/metodos.csv: {sin_metodo}')
+        raise SystemExit(f'✗ estudios de laboratorio con parámetros y sin método en datos/reglas/metodos.csv: {sin_metodo}')
     # la modalidad se lleva por dentro con un consecutivo; publicar() escribe su clave
     modalidades = h('modalidad')
     G.modalidad = {texto(r['clave']): k for k, r in enumerate(modalidades, 1)}
@@ -1051,7 +1095,7 @@ def preparar_reglas(h, con_prefijo):
 def preparar_listas(h):
     """Medicamentos, estudios y especialidad por diagnóstico (datos/reglas), de nombres a los IDs del catálogo."""
     med_id = {(G.med[m][0], G.med[m][1]): m for m in G.med}
-    est_id = {texto(r['nombre']): entero(r['estudio_id']) for r in h('estudio')}
+    est_id = G.pedido_por
     area_id = {texto(r['nombre']): entero(r['area_medica_id']) for r in h('area_medica')}
 
     def buscar_en(ids, llave, archivo):
@@ -3208,12 +3252,15 @@ def generar_estado(k):
                 filas['surtido'].append((len(filas['surtido']) + 1, did, destino[0], t0, cant))
 
     # ------------------------------------------------------------------ estudios
-    def unidad_de(u, i, urgente):
-        """Unidad donde se hace el estudio i pedido en u: la misma en urgencias y en un hospital; desde una UMF, ella misma
-        si tiene el área del estudio o, si no, su unidad de referencia (laboratorio o imagenología)."""
-        if urgente or (u, 'lab') not in G.ref or G.estudios[i][0] in G.areas[u]:
-            return u
-        return G.ref[(u, 'lab' if G.estudios[i][1] == 'laboratorio' else 'img')]
+    def unidad_de(u, n, urgente):
+        """Unidad donde se hace el estudio n (estudio_id nuevo) pedido en u: la misma en urgencias y en un hospital; desde una
+        UMF, ella misma si tiene el área del estudio o, si no, su unidad de referencia (laboratorio o imagenología).
+        Debe ser de un nivel de atención >= estudio.nivel_atencion_minimo (H10); si no lo es, None."""
+        e = G.est_nuevo[n]
+        candidatas = [u] if urgente or (u, 'lab') not in G.ref or e['area'] in G.areas[u] else []
+        if not urgente and (u, 'lab') in G.ref:
+            candidatas.append(G.ref[(u, 'lab' if e['clase'] == 'laboratorio' else 'img')])
+        return next((x for x in candidatas if x is not None and G.tipos[G.unidades[x]['tipo_unidad_medica_clave']] >= e['nivel']), None)
 
     def estudios_para(cie, cat, sexo, e, u, urgente):
         clave = (cie, cat, sexo, min(e, 100), u, urgente)
@@ -3221,8 +3268,8 @@ def generar_estado(k):
         if r is None:
             def apto(i):
                 regla = G.estudio_regla.get(i)
-                area, ur = G.estudios[i][0], unidad_de(u, i, urgente)
-                return (ur is not None and area in areas[ur] and (ur, area) in G.liberadores
+                lugares = [(unidad_de(u, n, urgente), G.est_nuevo[n]['area']) for n in G.equiv[i]]
+                return (all(ur is not None and area in areas[ur] and (ur, area) in G.liberadores for ur, area in lugares)
                         and (regla is None or ((regla[0] is None or regla[0] == sexo) and regla[1] <= e <= regla[2])))
             propios = P.por_clave(G.est_clave, cie)
             r = ([i for i in (propios if propios is not None else G.est_cat.get(cat, [])) if i in G.estudios and apto(i)]
@@ -3265,6 +3312,8 @@ def generar_estado(k):
         clase_ = G.estudios[R.choice(posibles)][1]              # cada solicitud es de un solo tipo
         posibles = [i for i in posibles if G.estudios[i][1] == clase_]
         elegidos = R.sample(posibles, min(len(posibles), R.choices([1, 2, 3], [50, 32, 18])[0]))
+        # cada pedido se reparte en sus claves oficiales (un perfil son varios renglones); una clave no se repite en la orden
+        claves_orden = list(dict.fromkeys(n for i in elegidos for n in G.equiv[i]))
         sid = len(filas['solicitud_estudio']) + 1
         orden = c['fh'] + timedelta(minutes=15)
         if urgente:
@@ -3293,12 +3342,12 @@ def generar_estado(k):
         cita_area = {}                                          # área -> (cita, hora agendada)
         if estado_s != 'cancelada':
             estado_c = {'completada': 'atendida', 'en_proceso': 'atendida', 'recibida': 'en_atencion'}.get(estado_s, 'programada')
-            for k3, (ur, area_e) in enumerate(dict.fromkeys((unidad_de(u, i, urgente), G.estudios[i][0]) for i in elegidos)):
+            for k3, (ur, area_e) in enumerate(dict.fromkeys((unidad_de(u, n, urgente), G.est_nuevo[n]['area']) for n in claves_orden)):
                 cita_area[(ur, area_e)] = ((c['id'], c['fh']) if urgente
                                            else cita_estudios(p, ur, area_e, cita_lab + timedelta(minutes=5 * k3), estado_c, clase_))
-        for i in elegidos:
+        for i in claves_orden:                                  # i: estudio_id nuevo
             did = len(filas['detalle_solicitud']) + 1
-            area_e = G.estudios[i][0]
+            area_e = G.est_nuevo[i]['area']
             ur = unidad_de(u, i, urgente)
             cid_e, fh_e = cita_area.get((ur, area_e), (None, None))
             listo = estado_s == 'completada'
@@ -3306,7 +3355,7 @@ def generar_estado(k):
             # entrega cuando la solicitud se completa; en proceso, ya se realizó pero no se ha validado
             realizacion = realiza = validacion = libera = None
             if estado_s in ('completada', 'en_proceso'):
-                realizacion = admision + timedelta(minutes=R2.randrange(5, 31) if clase_ == 'laboratorio' else R2.randrange(10, 91))
+                realizacion = admision + timedelta(minutes=R2.randrange(5, 31) if G.est_nuevo[i]['clase'] == 'laboratorio' else R2.randrange(10, 91))
                 if realizacion > AHORA:
                     realizacion = admision
                 realizacion = max(realizacion, fh_e)            # no antes de la hora de su cita
@@ -3315,8 +3364,8 @@ def generar_estado(k):
                 validacion = max(realizacion + timedelta(minutes=5), entrega - timedelta(minutes=R2.randrange(5, 61)))
                 libera = quien(R.choice(G.liberadores[(ur, area_e)]), validacion.date())
             fechas = (realizacion, validacion, entrega if listo else None)
-            if clase_ == 'gabinete':
-                pl = G.plantillas.get(i)
+            if G.est_nuevo[i]['clase'] == 'gabinete':
+                pl = G.plantillas.get(i)    # por clave del estudio
                 metodo = texto(pl['metodo'])[:80] if pl else 'Estudio de gabinete'
                 hallazgo = R.random() < 0.18
                 interp = (texto(pl['interpretacion_hallazgo' if hallazgo else 'interpretacion_normal']) if pl
@@ -3326,7 +3375,7 @@ def generar_estado(k):
                                                    interp, ext if listo else None))
                 continue
             R.randrange(11)     # el sorteo del método que ya no se usa: conserva la secuencia aleatoria (y los datos)
-            filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, G.metodo[i], *fechas,
+            filas['detalle_solicitud'].append((did, sid, i, cid_e, realiza, libera, G.metodo.get(i, 'Método de referencia del laboratorio'), *fechas,
                                                None, None))
             if not listo:
                 continue

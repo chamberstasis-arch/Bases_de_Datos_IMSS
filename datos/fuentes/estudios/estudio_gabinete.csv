@@ -1,0 +1,163 @@
+clave,nombre,modalidad,area,region,medio_contraste,nivel_atencion_minimo,cie9mc,cie9mc_descripcion,preparacion
+GAB-001,Radiografía de tórax PA,Radiología simple,Imagenología,Tórax,N,1,87.44,"Radiografía de tórax de rutina, así descrita",No requiere preparación; retirar objetos metálicos
+GAB-002,Radiografía de tórax PA y lateral,Radiología simple,Imagenología,Tórax,N,1,87.49,Otra radiografía de tórax,No requiere preparación; retirar objetos metálicos
+GAB-003,Radiografía de parrilla costal,Radiología simple,Imagenología,Tórax,N,1,87.43,"Radiografía de costillas, esternón y clavícula",No requiere preparación
+GAB-004,Radiografía de cráneo AP y lateral,Radiología simple,Imagenología,Cabeza,N,1,87.17,Otra radiografía de cráneo,"Retirar aretes, pasadores y prótesis removibles"
+GAB-005,Radiografía de senos paranasales (Waters y Caldwell),Radiología simple,Imagenología,Cabeza,N,1,87.16,Otra radiografía de huesos faciales,Retirar aretes y lentes
+GAB-006,Radiografía de huesos de la cara / huesos propios de la nariz,Radiología simple,Imagenología,Cabeza,N,1,87.16,Otra radiografía de huesos faciales,Retirar aretes y lentes
+GAB-007,Radiografía lateral de cuello para tejidos blandos (cavum),Radiología simple,Imagenología,Cuello,N,1,87.09,"Otra radiografía de tejidos blandos de cara, cabeza y cuello",No requiere preparación
+GAB-008,Radiografía dental periapical,Radiología simple,Imagenología,Cabeza,N,1,87.12,Otra radiografía dental,No requiere preparación
+GAB-009,Ortopantomografía (radiografía panorámica dental),Radiología simple,Imagenología,Cabeza,N,2,87.11,Radiografía dental de boca completa,Retirar prótesis dentales removibles
+GAB-010,Radiografía de columna cervical AP y lateral,Radiología simple,Imagenología,Columna,N,1,87.22,Otra radiografía de columna cervical,No requiere preparación
+GAB-011,Radiografía de columna dorsal AP y lateral,Radiología simple,Imagenología,Columna,N,1,87.23,Otra radiografía de columna torácica,No requiere preparación
+GAB-012,Radiografía de columna lumbosacra AP y lateral,Radiología simple,Imagenología,Columna,N,1,87.24,Otra radiografía de columna lumbosacra,Evacuar antes del estudio
+GAB-013,Radiografía de columna completa (escoliosis),Radiología simple,Imagenología,Columna,N,2,87.29,Otra radiografía de columna vertebral,No requiere preparación
+GAB-014,Radiografía simple de abdomen (de pie y decúbito),Radiología simple,Imagenología,Abdomen,N,1,88.19,Otra radiografía de abdomen,Ayuno de 4 horas
+GAB-015,Radiografía de pelvis / cadera AP,Radiología simple,Imagenología,Pelvis,N,1,88.26,Otra radiografía ósea de pelvis y cadera,No requiere preparación
+GAB-016,Radiografía de hombro y húmero,Radiología simple,Imagenología,Extremidad superior,N,1,88.21,Radiografía ósea de hombro y brazo,No requiere preparación
+GAB-017,Radiografía de codo y antebrazo,Radiología simple,Imagenología,Extremidad superior,N,1,88.22,Radiografía ósea de codo y antebrazo,No requiere preparación
+GAB-018,Radiografía de muñeca y mano,Radiología simple,Imagenología,Extremidad superior,N,1,88.23,Radiografía ósea de muñeca y mano,No requiere preparación
+GAB-019,Radiografía de mano para edad ósea,Radiología simple,Imagenología,Extremidad superior,N,1,88.23,Radiografía ósea de muñeca y mano,No requiere preparación
+GAB-020,"Radiografía de fémur, rodilla y pierna",Radiología simple,Imagenología,Extremidad inferior,N,1,88.27,"Radiografía ósea de muslo, rodilla y pierna",No requiere preparación
+GAB-021,Radiografía de tobillo y pie,Radiología simple,Imagenología,Extremidad inferior,N,1,88.28,Radiografía ósea de tobillo y pie,No requiere preparación
+GAB-022,Serie ósea (metastásica o metabólica),Radiología simple,Imagenología,Cuerpo entero,N,2,88.31,Serie ósea,No requiere preparación
+GAB-023,Pelvimetría radiológica,Radiología simple,Imagenología,Pelvis,N,2,88.25,Pelvimetría,No requiere preparación
+GAB-024,Esofagograma (trago de bario),Radiología contrastada / fluoroscopía,Imagenología,Digestivo,S,2,87.61,Tránsito con bario (esofagograma),Ayuno de 8 horas
+GAB-025,Serie esófago-gastro-duodenal (SEGD),Radiología contrastada / fluoroscopía,Imagenología,Digestivo,S,2,87.62,Serie gastrointestinal superior,Ayuno de 8 horas; no fumar
+GAB-026,Tránsito intestinal,Radiología contrastada / fluoroscopía,Imagenología,Digestivo,S,2,87.63,Serie de intestino delgado,Ayuno de 8 horas
+GAB-027,Colon por enema (enema baritado),Radiología contrastada / fluoroscopía,Imagenología,Digestivo,S,2,87.64,Serie gastrointestinal inferior,Dieta líquida 24 horas y preparación intestinal con laxante
+GAB-028,Urografía excretora,Radiología contrastada / fluoroscopía,Imagenología,Urinario,S,2,87.73,Pielografía intravenosa,"Ayuno de 8 horas, laxante la noche previa; creatinina sérica reciente"
+GAB-029,Uretrocistografía retrógrada y miccional,Radiología contrastada / fluoroscopía,Imagenología,Urinario,S,2,87.76,Cistouretrografía retrógrada,Urocultivo negativo reciente
+GAB-030,Pielografía retrógrada,Radiología contrastada / fluoroscopía,Imagenología,Urinario,S,3,87.74,Pielografía retrógrada,Ayuno de 8 horas
+GAB-031,Histerosalpingografía,Radiología contrastada / fluoroscopía,Imagenología,Ginecológico,S,2,87.83,Histerosalpingografía con contraste opaco,Entre los días 7 y 11 del ciclo; sin relaciones sexuales desde la menstruación
+GAB-032,Colangiografía por sonda en T,Radiología contrastada / fluoroscopía,Imagenología,Vías biliares,S,2,87.54,Otra colangiografía,Ayuno de 6 horas
+GAB-033,Colangiografía percutánea transhepática,Radiología contrastada / fluoroscopía,Imagenología,Vías biliares,S,3,87.51,Colangiografía hepática percutánea,Ayuno de 8 horas; tiempos de coagulación
+GAB-034,Mielografía,Radiología contrastada / fluoroscopía,Imagenología,Columna,S,3,87.21,Mielografía con contraste,Ayuno de 6 horas; suspender anticoagulantes
+GAB-035,Artrografía,Radiología contrastada / fluoroscopía,Imagenología,Articulaciones,S,2,88.32,Artrografía con contraste,No requiere preparación
+GAB-036,Dacriocistografía,Radiología contrastada / fluoroscopía,Imagenología,Cabeza,S,3,87.14,Radiografía de contraste de órbita,No requiere preparación
+GAB-037,Fistulografía,Radiología contrastada / fluoroscopía,Imagenología,Abdomen,S,2,88.03,Sinografía de pared abdominal,No requiere preparación
+GAB-038,Galactografía (ductografía mamaria),Radiología contrastada / fluoroscopía,Imagenología,Mama,S,3,87.35,Radiografía de contraste de conductos mamarios,No exprimir el pezón 48 horas antes
+GAB-039,Mastografía de tamizaje bilateral,Mastografía,Imagenología,Mama,N,1,87.37,Otra mamografía,"Sin desodorante, talco ni crema en axilas y mamas"
+GAB-040,Mastografía diagnóstica (con proyecciones adicionales),Mastografía,Imagenología,Mama,N,2,87.37,Otra mamografía,"Sin desodorante, talco ni crema; traer estudios previos"
+GAB-041,Mastografía con tomosíntesis,Mastografía,Imagenología,Mama,N,3,87.37,Otra mamografía,"Sin desodorante, talco ni crema"
+GAB-042,Ultrasonido abdominal completo,Ultrasonido,Imagenología,Abdomen,N,1,88.76,Ultrasonido diagnóstico de abdomen y retroperitoneo,Ayuno de 6 a 8 horas
+GAB-043,Ultrasonido de hígado y vías biliares,Ultrasonido,Imagenología,Abdomen,N,1,88.74,Ultrasonido diagnóstico del aparato digestivo,Ayuno de 8 horas
+GAB-044,Ultrasonido renal y de vías urinarias,Ultrasonido,Imagenología,Urinario,N,1,88.75,Ultrasonido diagnóstico del aparato urinario,Vejiga llena: tomar 1 litro de agua 1 hora antes
+GAB-045,Ultrasonido pélvico ginecológico (suprapúbico),Ultrasonido,Imagenología,Pelvis,N,1,88.79,Otro ultrasonido diagnóstico,Vejiga llena: tomar 1 litro de agua 1 hora antes
+GAB-046,Ultrasonido endovaginal,Ultrasonido,Imagenología,Pelvis,N,2,88.79,Otro ultrasonido diagnóstico,Vejiga vacía
+GAB-047,Ultrasonido obstétrico,Ultrasonido,Imagenología,Útero grávido,N,1,88.78,Ultrasonido diagnóstico de útero grávido,Primer trimestre con vejiga llena; después sin preparación
+GAB-048,Ultrasonido obstétrico estructural (segundo trimestre),Ultrasonido,Imagenología,Útero grávido,N,2,88.78,Ultrasonido diagnóstico de útero grávido,No requiere preparación
+GAB-049,Ultrasonido prostático suprapúbico,Ultrasonido,Imagenología,Pelvis,N,1,88.79,Otro ultrasonido diagnóstico,Vejiga llena
+GAB-050,Ultrasonido prostático transrectal,Ultrasonido,Imagenología,Pelvis,N,2,88.79,Otro ultrasonido diagnóstico,Enema evacuante 2 horas antes
+GAB-051,Ultrasonido testicular,Ultrasonido,Imagenología,Genital masculino,N,1,88.79,Otro ultrasonido diagnóstico,No requiere preparación
+GAB-052,Ultrasonido mamario bilateral,Ultrasonido,Imagenología,Mama,N,1,88.73,Ultrasonido diagnóstico de otros sitios del tórax,No requiere preparación
+GAB-053,Ultrasonido de tiroides y cuello,Ultrasonido,Imagenología,Cuello,N,1,88.71,Ultrasonido diagnóstico de cabeza y cuello,No requiere preparación
+GAB-054,Ultrasonido transfontanelar,Ultrasonido,Imagenología,Cabeza (neonato),N,2,88.71,Ultrasonido diagnóstico de cabeza y cuello,No requiere preparación
+GAB-055,Ultrasonido de tejidos blandos / pared abdominal,Ultrasonido,Imagenología,Tejidos blandos,N,1,88.79,Otro ultrasonido diagnóstico,No requiere preparación
+GAB-056,"Ultrasonido musculoesquelético (hombro, codo, rodilla)",Ultrasonido,Imagenología,Articulaciones,N,2,88.79,Otro ultrasonido diagnóstico,No requiere preparación
+GAB-057,Ultrasonido de cadera del lactante (displasia),Ultrasonido,Imagenología,Cadera,N,2,88.79,Otro ultrasonido diagnóstico,No requiere preparación
+GAB-058,Ultrasonido de tórax (derrame pleural),Ultrasonido,Imagenología,Tórax,N,2,88.73,Ultrasonido diagnóstico de otros sitios del tórax,No requiere preparación
+GAB-059,Ultrasonido ocular,Ultrasonido,Imagenología,Ojo,N,2,88.79,Otro ultrasonido diagnóstico,No requiere preparación
+GAB-060,Ultrasonido Doppler venoso de miembros inferiores,Ultrasonido Doppler,Imagenología,Vascular periférico,N,2,88.77,Ultrasonido diagnóstico del sistema vascular periférico,No requiere preparación
+GAB-061,Ultrasonido Doppler arterial de miembros inferiores,Ultrasonido Doppler,Imagenología,Vascular periférico,N,2,88.77,Ultrasonido diagnóstico del sistema vascular periférico,No requiere preparación
+GAB-062,Ultrasonido Doppler de miembros superiores,Ultrasonido Doppler,Imagenología,Vascular periférico,N,2,88.77,Ultrasonido diagnóstico del sistema vascular periférico,No requiere preparación
+GAB-063,Ultrasonido Doppler carotídeo,Ultrasonido Doppler,Imagenología,Cuello,N,2,88.71,Ultrasonido diagnóstico de cabeza y cuello,No requiere preparación
+GAB-064,Ultrasonido Doppler renal,Ultrasonido Doppler,Imagenología,Urinario,N,2,88.76,Ultrasonido diagnóstico de abdomen y retroperitoneo,Ayuno de 8 horas
+GAB-065,Ultrasonido Doppler hepático (portal),Ultrasonido Doppler,Imagenología,Abdomen,N,2,88.76,Ultrasonido diagnóstico de abdomen y retroperitoneo,Ayuno de 8 horas
+GAB-066,Ultrasonido Doppler obstétrico (flujometría),Ultrasonido Doppler,Imagenología,Útero grávido,N,2,88.78,Ultrasonido diagnóstico de útero grávido,No requiere preparación
+GAB-067,Ultrasonido Doppler testicular,Ultrasonido Doppler,Imagenología,Genital masculino,N,2,88.79,Otro ultrasonido diagnóstico,No requiere preparación
+GAB-068,Tomografía de cráneo simple,Tomografía computarizada,Imagenología,Cabeza,N,2,87.03,Tomografía axial computarizada de cabeza,Retirar objetos metálicos
+GAB-069,Tomografía de cráneo contrastada,Tomografía computarizada,Imagenología,Cabeza,S,2,87.03,Tomografía axial computarizada de cabeza,Ayuno de 6 horas; creatinina sérica reciente
+GAB-070,Tomografía de senos paranasales,Tomografía computarizada,Imagenología,Cabeza,N,2,87.03,Tomografía axial computarizada de cabeza,Retirar objetos metálicos
+GAB-071,Tomografía de oídos (peñascos),Tomografía computarizada,Imagenología,Cabeza,N,3,87.03,Tomografía axial computarizada de cabeza,Retirar objetos metálicos
+GAB-072,Tomografía de órbitas,Tomografía computarizada,Imagenología,Cabeza,N,3,87.03,Tomografía axial computarizada de cabeza,Retirar objetos metálicos
+GAB-073,Tomografía de cuello simple y contrastada,Tomografía computarizada,Imagenología,Cuello,S,2,88.38,Otra tomografía axial computarizada,Ayuno de 6 horas; creatinina sérica reciente
+GAB-074,Tomografía de tórax simple,Tomografía computarizada,Imagenología,Tórax,N,2,87.41,Tomografía axial computarizada de tórax,Retirar objetos metálicos
+GAB-075,Tomografía de tórax contrastada,Tomografía computarizada,Imagenología,Tórax,S,2,87.41,Tomografía axial computarizada de tórax,Ayuno de 6 horas; creatinina sérica reciente
+GAB-076,Tomografía de tórax de alta resolución,Tomografía computarizada,Imagenología,Tórax,N,2,87.41,Tomografía axial computarizada de tórax,Retirar objetos metálicos
+GAB-077,Tomografía de abdomen simple,Tomografía computarizada,Imagenología,Abdomen,N,2,88.01,Tomografía axial computarizada de abdomen,Ayuno de 6 horas
+GAB-078,Tomografía de abdomen y pelvis contrastada,Tomografía computarizada,Imagenología,Abdomen,S,2,88.01,Tomografía axial computarizada de abdomen,Ayuno de 6 horas; medio de contraste oral; creatinina sérica reciente
+GAB-079,Urotomografía,Tomografía computarizada,Imagenología,Urinario,S,2,87.71,Tomografía axial computarizada de riñón,Ayuno de 6 horas; creatinina sérica reciente
+GAB-080,Tomografía renal simple (litiasis),Tomografía computarizada,Imagenología,Urinario,N,2,87.71,Tomografía axial computarizada de riñón,No requiere preparación
+GAB-081,Tomografía de columna (un segmento),Tomografía computarizada,Imagenología,Columna,N,2,88.38,Otra tomografía axial computarizada,Retirar objetos metálicos
+GAB-082,Tomografía de extremidad o articulación,Tomografía computarizada,Imagenología,Extremidades,N,2,88.38,Otra tomografía axial computarizada,Retirar objetos metálicos
+GAB-083,Tomografía de pelvis ósea con reconstrucción 3D,Tomografía computarizada,Imagenología,Pelvis,N,2,88.38,Otra tomografía axial computarizada,Retirar objetos metálicos
+GAB-084,Angiotomografía (una región),Tomografía computarizada,Imagenología,Vascular,S,3,88.38,Otra tomografía axial computarizada,Ayuno de 6 horas; creatinina sérica reciente
+GAB-085,Angiotomografía pulmonar (tromboembolia),Tomografía computarizada,Imagenología,Tórax,S,2,88.38,Otra tomografía axial computarizada,Creatinina sérica reciente
+GAB-086,Angiotomografía coronaria,Tomografía computarizada,Imagenología,Corazón,S,3,88.38,Otra tomografía axial computarizada,Ayuno de 6 horas; frecuencia cardiaca controlada; creatinina reciente
+GAB-087,Colonografía por tomografía,Tomografía computarizada,Imagenología,Digestivo,S,3,88.38,Otra tomografía axial computarizada,Preparación intestinal como para colonoscopía
+GAB-088,Resonancia magnética de encéfalo simple,Resonancia magnética,Imagenología,Cabeza,N,2,88.91,Resonancia magnética de cerebro y tronco encefálico,"Retirar todo objeto metálico; cuestionario de seguridad (marcapasos, implantes)"
+GAB-089,Resonancia magnética de encéfalo contrastada,Resonancia magnética,Imagenología,Cabeza,S,2,88.91,Resonancia magnética de cerebro y tronco encefálico,Ayuno de 6 horas; creatinina sérica reciente; cuestionario de seguridad
+GAB-090,Resonancia magnética de silla turca (hipófisis),Resonancia magnética,Imagenología,Cabeza,S,3,88.91,Resonancia magnética de cerebro y tronco encefálico,Ayuno de 6 horas; cuestionario de seguridad
+GAB-091,Angiorresonancia cerebral,Resonancia magnética,Imagenología,Cabeza,N,3,88.91,Resonancia magnética de cerebro y tronco encefálico,Cuestionario de seguridad
+GAB-092,Resonancia magnética de columna cervical,Resonancia magnética,Imagenología,Columna,N,2,88.93,Resonancia magnética del conducto raquídeo,Cuestionario de seguridad
+GAB-093,Resonancia magnética de columna dorsal,Resonancia magnética,Imagenología,Columna,N,2,88.93,Resonancia magnética del conducto raquídeo,Cuestionario de seguridad
+GAB-094,Resonancia magnética de columna lumbosacra,Resonancia magnética,Imagenología,Columna,N,2,88.93,Resonancia magnética del conducto raquídeo,Cuestionario de seguridad
+GAB-095,Resonancia magnética de rodilla,Resonancia magnética,Imagenología,Articulaciones,N,2,88.94,Resonancia magnética musculoesquelética,Cuestionario de seguridad
+GAB-096,Resonancia magnética de hombro,Resonancia magnética,Imagenología,Articulaciones,N,2,88.94,Resonancia magnética musculoesquelética,Cuestionario de seguridad
+GAB-097,Resonancia magnética de otra articulación o extremidad,Resonancia magnética,Imagenología,Extremidades,N,2,88.94,Resonancia magnética musculoesquelética,Cuestionario de seguridad
+GAB-098,Resonancia magnética de pelvis,Resonancia magnética,Imagenología,Pelvis,S,2,88.95,"Resonancia magnética de pelvis, próstata y vejiga",Ayuno de 6 horas; cuestionario de seguridad
+GAB-099,Resonancia magnética multiparamétrica de próstata,Resonancia magnética,Imagenología,Pelvis,S,3,88.95,"Resonancia magnética de pelvis, próstata y vejiga",Enema evacuante; cuestionario de seguridad
+GAB-100,Resonancia magnética de abdomen,Resonancia magnética,Imagenología,Abdomen,S,2,88.97,Resonancia magnética de otros sitios y de sitios no especificados,Ayuno de 6 horas; cuestionario de seguridad
+GAB-101,Colangiorresonancia,Resonancia magnética,Imagenología,Vías biliares,N,2,88.97,Resonancia magnética de otros sitios y de sitios no especificados,Ayuno de 6 horas; cuestionario de seguridad
+GAB-102,Resonancia magnética de mama bilateral,Resonancia magnética,Imagenología,Mama,S,3,88.97,Resonancia magnética de otros sitios y de sitios no especificados,Entre los días 7 y 14 del ciclo; cuestionario de seguridad
+GAB-103,Resonancia magnética cardiaca,Resonancia magnética,Imagenología,Corazón,S,3,88.92,Resonancia magnética de tórax y miocardio,Ayuno de 4 horas; cuestionario de seguridad
+GAB-104,Resonancia magnética de tórax,Resonancia magnética,Imagenología,Tórax,S,3,88.92,Resonancia magnética de tórax y miocardio,Cuestionario de seguridad
+GAB-105,Resonancia magnética fetal,Resonancia magnética,Imagenología,Útero grávido,N,3,88.97,Resonancia magnética de otros sitios y de sitios no especificados,Cuestionario de seguridad
+GAB-106,Densitometría ósea de columna lumbar y cadera (DXA),Densitometría ósea,Imagenología,Esqueleto axial,N,2,88.98,Estudios de densidad mineral ósea,Sin calcio 24 horas antes; sin estudios con bario en la semana previa
+GAB-107,Gammagrafía ósea,Medicina nuclear,Imagenología,Esqueleto,S,3,92.14,Gammagrafía ósea,Hidratación abundante; vaciar la vejiga antes de la imagen
+GAB-108,Gammagrafía tiroidea,Medicina nuclear,Imagenología,Cuello,S,3,92.01,Gammagrafía y estudio funcional radioisotópico de tiroides,Suspender levotiroxina/antitiroideos según indicación; sin yodo 4 semanas
+GAB-109,Gammagrafía de perfusión miocárdica (SPECT),Medicina nuclear,Imagenología,Corazón,S,3,92.05,Gammagrafía y estudio funcional radioisotópico cardiovascular y hematopoyético,Ayuno de 4 horas; sin cafeína 24 horas
+GAB-110,Gammagrafía renal (DMSA / DTPA),Medicina nuclear,Imagenología,Urinario,S,3,92.03,Gammagrafía y estudio funcional radioisotópico renal,Hidratación
+GAB-111,Gammagrafía pulmonar ventilación/perfusión,Medicina nuclear,Imagenología,Tórax,S,3,92.15,Gammagrafía pulmonar,No requiere preparación
+GAB-112,Gammagrafía de vías biliares (HIDA),Medicina nuclear,Imagenología,Vías biliares,S,3,92.04,Gammagrafía y estudio funcional radioisotópico gastrointestinal,Ayuno de 6 horas
+GAB-113,Gammagrafía de cuerpo entero (rastreo con yodo-131),Medicina nuclear,Imagenología,Cuerpo entero,S,3,92.18,Gammagrafía de cuerpo entero,Dieta baja en yodo; suspensión de hormona tiroidea
+GAB-114,Gammagrafía cerebral de perfusión (SPECT),Medicina nuclear,Imagenología,Cabeza,S,3,92.11,Gammagrafía cerebral,Reposo en cuarto oscuro antes de la inyección
+GAB-115,Tomografía por emisión de positrones (PET-CT),Medicina nuclear,Imagenología,Cuerpo entero,S,3,92.18,Gammagrafía de cuerpo entero,Ayuno de 6 horas; glucosa capilar menor de 200 mg/dL
+GAB-116,Cateterismo cardiaco con coronariografía,Angiografía / hemodinamia,Imagenología intervencionista,Corazón,S,3,88.57,Otra arteriografía coronaria y la no especificada,"Ayuno de 8 horas; creatinina, tiempos de coagulación; suspender metformina"
+GAB-117,Angiografía cerebral (panangiografía),Angiografía / hemodinamia,Imagenología intervencionista,Cabeza,S,3,88.41,Arteriografía de arterias cerebrales,Ayuno de 8 horas; creatinina y tiempos de coagulación
+GAB-118,Arteriografía de miembros inferiores,Angiografía / hemodinamia,Imagenología intervencionista,Vascular periférico,S,3,88.48,Arteriografía femoral y de otras arterias de extremidad inferior,Ayuno de 8 horas; creatinina y tiempos de coagulación
+GAB-119,Arteriografía renal,Angiografía / hemodinamia,Imagenología intervencionista,Urinario,S,3,88.45,Arteriografía de arterias renales,Ayuno de 8 horas; creatinina y tiempos de coagulación
+GAB-120,Flebografía de miembros inferiores,Angiografía / hemodinamia,Imagenología intervencionista,Vascular periférico,S,3,88.66,Flebografía de venas femorales y otras de extremidad inferior con contraste,Creatinina reciente
+GAB-121,Electrocardiograma de 12 derivaciones en reposo,Cardiología no invasiva,Gabinete de cardiología,Corazón,N,1,89.52,Electrocardiograma,No requiere preparación; piel limpia sin cremas
+GAB-122,Monitoreo electrocardiográfico ambulatorio (Holter de 24 horas),Cardiología no invasiva,Gabinete de cardiología,Corazón,N,2,89.50,Monitorización cardiaca ambulatoria,Baño previo; no mojar el equipo
+GAB-123,Monitoreo ambulatorio de presión arterial (MAPA de 24 horas),Cardiología no invasiva,Gabinete de cardiología,Corazón,N,2,89.61,Monitorización de la presión arterial sistémica,Ropa de manga holgada; anotar actividades
+GAB-124,Prueba de esfuerzo en banda sin fin (ergometría),Cardiología no invasiva,Gabinete de cardiología,Corazón,N,2,89.41,Prueba de esfuerzo cardiovascular en banda sin fin,Ayuno de 3 horas; ropa y calzado deportivo; ajustar betabloqueador según indicación
+GAB-125,Ecocardiograma transtorácico,Cardiología no invasiva,Gabinete de cardiología,Corazón,N,2,88.72,Ultrasonido diagnóstico de corazón,No requiere preparación
+GAB-126,Ecocardiograma fetal,Cardiología no invasiva,Gabinete de cardiología,Corazón fetal,N,3,88.72,Ultrasonido diagnóstico de corazón,No requiere preparación
+GAB-127,Ecocardiograma con estrés farmacológico (dobutamina),Cardiología no invasiva,Gabinete de cardiología,Corazón,N,3,88.72,Ultrasonido diagnóstico de corazón,Ayuno de 4 horas
+GAB-128,Ecocardiograma transesofágico,Cardiología no invasiva,Gabinete de cardiología,Corazón,N,3,88.72,Ultrasonido diagnóstico de corazón,Ayuno de 6 horas; acompañante
+GAB-129,Prueba de mesa inclinada (tilt test),Cardiología no invasiva,Gabinete de cardiología,Corazón,N,3,89.59,Otras mediciones cardiacas y vasculares no quirúrgicas,Ayuno de 4 horas
+GAB-130,Electroencefalograma estándar,Neurofisiología,Gabinete de neurofisiología,Cabeza,N,2,89.14,Electroencefalograma,"Cabello limpio y seco, sin gel; desvelo parcial si se indica"
+GAB-131,Videoelectroencefalograma prolongado,Neurofisiología,Gabinete de neurofisiología,Cabeza,N,3,89.19,Monitorización electroencefalográfica por video y radiotelemetría,Cabello limpio; internamiento o estancia
+GAB-132,Electromiografía,Neurofisiología,Gabinete de neurofisiología,Neuromuscular,N,2,93.08,Electromiografía,Piel limpia sin cremas
+GAB-133,Velocidades de conducción nerviosa,Neurofisiología,Gabinete de neurofisiología,Neuromuscular,N,2,89.15,Otras pruebas no quirúrgicas de función neurológica,Piel limpia sin cremas
+GAB-134,"Potenciales evocados (visuales, auditivos o somatosensoriales)",Neurofisiología,Gabinete de neurofisiología,Neurológico,N,3,89.15,Otras pruebas no quirúrgicas de función neurológica,Cabello limpio; no suspender medicamentos
+GAB-135,Polisomnografía,Neurofisiología,Gabinete de neurofisiología,Sueño,N,3,89.17,Polisomnograma,Sin cafeína ni siesta el día del estudio
+GAB-136,Espirometría simple y con broncodilatador,Función pulmonar,Gabinete de neumología,Tórax,N,2,89.37,Determinación de capacidad vital,Sin broncodilatadores de acción corta 4 horas antes; no fumar
+GAB-137,Pletismografía y difusión de monóxido de carbono (DLCO),Función pulmonar,Gabinete de neumología,Tórax,N,3,89.38,Otras mediciones respiratorias no quirúrgicas,No fumar 24 horas antes
+GAB-138,Prueba de caminata de 6 minutos,Función pulmonar,Gabinete de neumología,Tórax,N,2,89.38,Otras mediciones respiratorias no quirúrgicas,Ropa y calzado cómodos
+GAB-139,Panendoscopía (esofagogastroduodenoscopía),Endoscopía,Gabinete de endoscopía,Digestivo alto,N,2,45.13,Otra endoscopia del intestino delgado (incluye esofagogastroduodenoscopia),Ayuno de 8 horas; acompañante
+GAB-140,Colonoscopía,Endoscopía,Gabinete de endoscopía,Colon,N,2,45.23,Colonoscopia,Dieta líquida 24 horas y preparación intestinal con polietilenglicol; acompañante
+GAB-141,Rectosigmoidoscopía flexible,Endoscopía,Gabinete de endoscopía,Colon,N,2,45.24,Sigmoidoscopia flexible,Enema evacuante 2 horas antes
+GAB-142,Colangiopancreatografía retrógrada endoscópica (CPRE),Endoscopía,Gabinete de endoscopía,Vías biliares,S,3,51.10,Colangiopancreatografía retrógrada endoscópica [CPRE],Ayuno de 8 horas; tiempos de coagulación; acompañante
+GAB-143,Ultrasonido endoscópico,Endoscopía,Gabinete de endoscopía,Digestivo alto,N,3,88.74,Ultrasonido diagnóstico del aparato digestivo,Ayuno de 8 horas; acompañante
+GAB-144,Panendoscopía con toma de biopsia,Endoscopía,Gabinete de endoscopía,Digestivo alto,N,2,45.16,Esofagogastroduodenoscopia con biopsia cerrada,Ayuno de 8 horas; acompañante
+GAB-145,Broncoscopía de fibra óptica,Endoscopía,Gabinete de endoscopía,Vías respiratorias,N,3,33.22,Broncoscopia de fibra óptica,Ayuno de 8 horas; tiempos de coagulación
+GAB-146,Laringoscopía (nasofibrolaringoscopía),Endoscopía,Gabinete de endoscopía,Vías respiratorias,N,2,31.42,Laringoscopia y otra traqueoscopia,No requiere preparación
+GAB-147,Cistoscopía,Endoscopía,Gabinete de endoscopía,Urinario,N,2,57.32,Otra cistoscopia,Urocultivo negativo reciente
+GAB-148,Histeroscopía diagnóstica,Endoscopía,Gabinete de endoscopía,Ginecológico,N,2,68.12,Histeroscopia,Fase proliferativa del ciclo
+GAB-149,Audiometría tonal,Audiología / otorrino,Gabinete de audiología,Oído,N,2,95.41,Audiometría,Sin exposición a ruido intenso 12 horas antes
+GAB-150,Logoaudiometría,Audiología / otorrino,Gabinete de audiología,Oído,N,2,95.41,Audiometría,No requiere preparación
+GAB-151,Impedanciometría (timpanometría),Audiología / otorrino,Gabinete de audiología,Oído,N,2,95.41,Audiometría,Conductos auditivos limpios
+GAB-152,Tamiz auditivo neonatal (emisiones otoacústicas),Audiología / otorrino,Gabinete de audiología,Oído,N,1,95.43,Evaluación audiológica,Recién nacido dormido o tranquilo
+GAB-153,Potenciales evocados auditivos de tallo cerebral,Audiología / otorrino,Gabinete de audiología,Oído,N,3,95.46,Otras pruebas de función auditiva y vestibular,Desvelo o sedación en niños según indicación
+GAB-154,Campimetría (campo visual computarizado),Oftalmología,Gabinete de oftalmología,Ojo,N,2,95.05,Estudio de campo visual,Traer lentes
+GAB-155,Fluorangiografía de retina,Oftalmología,Gabinete de oftalmología,Ojo,S,3,95.12,Angiografía con fluoresceína o angioscopia del ojo,Pupila dilatada; acompañante
+GAB-156,Fotografía de fondo de ojo (tamiz de retinopatía diabética),Oftalmología,Gabinete de oftalmología,Ojo,N,1,95.11,Fotografía de fondo de ojo,Pupila dilatada; acompañante
+GAB-157,Tomografía de coherencia óptica (OCT),Oftalmología,Gabinete de oftalmología,Ojo,N,3,95.03,Estudio oftalmológico ampliado,Pupila dilatada
+GAB-158,Topografía corneal / queratometría,Oftalmología,Gabinete de oftalmología,Ojo,N,3,95.03,Estudio oftalmológico ampliado,Sin lentes de contacto 1 semana antes
+GAB-159,Colposcopía,Ginecología,Gabinete de ginecología,Cérvix,N,2,70.21,Vaginoscopia (incluye colposcopia),Sin relaciones sexuales ni óvulos 48 horas antes; fuera de la menstruación
+GAB-160,Prueba sin estrés (cardiotocografía),Ginecología,Gabinete de ginecología,Útero grávido,N,2,75.34,Otra monitorización fetal,Haber comido 1 hora antes
+GAB-161,Uroflujometría,Urodinamia,Gabinete de urología,Urinario,N,2,89.24,Uroflujometría,Vejiga llena
+GAB-162,Cistometría / estudio urodinámico completo,Urodinamia,Gabinete de urología,Urinario,N,3,89.22,Cistometrograma,Urocultivo negativo reciente

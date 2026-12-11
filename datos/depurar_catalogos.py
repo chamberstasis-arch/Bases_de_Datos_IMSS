@@ -956,6 +956,12 @@ class Depuracion:
                 continue
             self.modalidad.append(m)
         self.diagnostico = sorted(self.d['diagnostico'], key=lambda r: int(r['diagnostico_id']))
+        # diagnósticos que el catálogo del zip no trae y que las reglas de medicamentos piden (complementos/diagnosticos_nuevos.csv)
+        ya = {r['clave_cie10'] for r in self.diagnostico}
+        for r in leer_csv(COMPLEMENTOS / 'diagnosticos_nuevos.csv', 'clave_cie10,descripcion,categoria,fuente'):
+            if r['clave_cie10'] not in ya:
+                self.diagnostico.append({'diagnostico_id': str(len(self.diagnostico) + 1), 'clave_cie10': r['clave_cie10'],
+                                         'descripcion': r['descripcion'], 'categoria': r['categoria']})
         self.sintoma = sorted(self.d['sintoma'], key=lambda r: int(r['sintoma_id']))
         self.direcciones()
 

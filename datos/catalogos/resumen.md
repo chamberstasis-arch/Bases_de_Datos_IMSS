@@ -35,7 +35,7 @@ Generado por `datos/depurar_catalogos.py`; no se edita a mano. Las decisiones y 
 | `clinica/medicamento.csv` | 1,864 |
 | `clinica/medicamento_zip.csv` | 1,847 |
 | `clinica/farmacia.csv` | 1,472 |
-| `clinica/diagnostico.csv` | 1,004 |
+| `clinica/diagnostico.csv` | 1,012 |
 | `clinica/sintoma.csv` | 1,000 |
 | `clinica/triage_color.csv` | 5 |
 | `clinica/triage_signo.csv` | 41 |

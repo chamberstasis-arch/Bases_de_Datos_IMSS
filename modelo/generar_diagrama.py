@@ -42,7 +42,7 @@ MODULOS = {
         ['organo_desconcentrado'], [130, 'subdelegacion', 'tipo_unidad_medica'], ['unidad_medica'],
         ['area_medica', 'area_unidad', 'consultorio']]),
     'laboratorio': ('Laboratorio y gabinete', '#FFE6CC', [
-        ['solicitud_estudio'], ['detalle_solicitud'], ['resultado', 'estudio'], ['detalle_estudio', 'parametro']]),
+        ['solicitud_estudio'], ['detalle_solicitud'], ['resultado', 'estudio'], ['detalle_estudio', 'parametro'], ['estudio_laboratorio', 'estudio_gabinete']]),
     'afiliacion': ('Afiliación', '#FFF2CC', [['patron'], ['registro_patronal', 'modalidad', 'afiliacion']]),
     'derechohabiencia': ('Derechohabiencia', '#E1D5E7', [['derechohabiente'], ['beneficiario', 'adscripcion']]),
     'consulta': ('Consulta y urgencias', '#F8CECC', [['cita'], ['triage']]),

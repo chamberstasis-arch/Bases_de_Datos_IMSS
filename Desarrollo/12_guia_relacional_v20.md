@@ -76,8 +76,16 @@ Todo esto espera al profesor o al equipo; el modelo no se tocó para no adelanta
 | v17 | 36 | 266 | 47 | 12 |
 | v18 | 36 | 262 | 47 | 12 |
 | v19 | 36 | 263 | 48 | 13 |
-| **v20** | **36** | **264** | **47** | **12** |
+| v20 | 36 | 264 | 47 | 12 |
+| **v20 + estudios (R11)** | **40** | **279** | **52** | **13** |
 <!-- /CONTEO -->
+
+> **Módulo de estudios (R11).** El v20 de arriba y las fichas de abajo son anteriores al módulo del usuario; el dibujo
+> (`modelo/IMSS_relacional_v20.drawio`) y `docs/esquema-relacional.md` ya lo traen. `estudio` pierde `tipo` y gana `clave`,
+> `nivel_atencion_minimo` y `preparacion` (obligatoria); nacen `estudio_laboratorio` (`grupo`, `muestra`) y `estudio_gabinete`
+> (`modalidad`, `medio_contraste`), con `estudio_id` como PK y FK a `estudio`; `detalle_estudio` apunta a `estudio_laboratorio`;
+> `solicitud_estudio` usa `solicitud_estudio_id` como PK (el `folio` queda `UNIQUE`) y `detalle_solicitud.solicitud_estudio_id`
+> es su FK. Dos tablas y cinco llaves más que el v20; los circuitos pasan a 13.
 
 ## Tablas
 

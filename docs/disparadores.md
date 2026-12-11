@@ -143,8 +143,8 @@ INSERT INTO egreso (ingreso_id, fecha_hora_egreso, tipo_egreso, diagnostico_egre
 ### Laboratorio y gabinete
 
 ```sql
-INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo) VALUES (…);
-INSERT INTO detalle_solicitud (solicitud_estudio_folio, estudio_id) VALUES (…);
+INSERT INTO solicitud_estudio (cita_id, folio, fecha_orden, diagnostico_presuntivo) VALUES (…);   -- solicitud_estudio_id es SERIAL
+INSERT INTO detalle_solicitud (solicitud_estudio_id, estudio_id) VALUES (…);   -- un perfil son varias claves, una por renglón
 -- se agenda: una cita en el área de laboratorio o gabinete, sin médico; en ella pueden ir varios estudios
 INSERT INTO cita (derechohabiente_id, area_unidad_id, fecha_hora, motivo, estatus) VALUES (…, 'programada');
 UPDATE detalle_solicitud SET cita_id = … WHERE …;
@@ -156,7 +156,7 @@ UPDATE detalle_solicitud SET empleado_realiza_matricula = …, fecha_hora_realiz
 
 Cada estudio guarda dos citas con papeles distintos: la que lo **pide** (`solicitud_estudio.cita_id`) y la que lo
 **realiza** (`detalle_solicitud.cita_id`). La de realización es del mismo paciente, no anterior a la orden y del área
-del tipo del estudio (laboratorio o gabinete); en urgencias puede ser la misma urgencia que lo pidió. `cita.fecha_hora`
+del tipo del estudio (laboratorio o gabinete, según el subtipo en que esté) y de una unidad cuyo nivel de atención no es menor que el `nivel_atencion_minimo` del estudio; en urgencias puede ser la misma urgencia que lo pidió. `cita.fecha_hora`
 es la hora agendada; `fecha_hora_realizacion`, la real (no antes de la cita). Un estudio realizado tiene cita
 (`CHECK`). Una cita de laboratorio o gabinete no lleva médico, nota médica, receta, solicitud, ingreso ni incapacidad.
 
@@ -164,7 +164,7 @@ es la hora agendada; `fecha_hora_realizacion`, la real (no antes de la cita). Un
 (`UPDATE detalle_solicitud SET cita_id = …`): la anterior se queda sin estudios y la revisión «cita de laboratorio o
 gabinete sin estudios agendados» no la señala, porque solo se la exige a las citas vigentes.
 
-El estatus de la solicitud no se guarda: lo calcula la vista `v_solicitud_estudio`.
+El estatus de la solicitud no se guarda: lo calcula `v_solicitud_estudio` (mientras la base tiene las vistas; ver la sección 6).
 
 | Estatus | Cuándo |
 |---|---|
@@ -308,3 +308,23 @@ cambiar con el paso del tiempo.
 | `no_debe_detectar_clinica` | 1 | un caso válido que la revisión clínica no debe señalar: una Beta-hCG alta con el diagnóstico de un tumor de testículo (C62), que es marcador y no embarazo |
 | `revision_detecta` | 13 | con los disparadores apagados, como en la carga masiva, la revisión en bloque encuentra lo mismo que el disparador (registro patronal, modalidad, puesto, facultativo, continuación voluntaria, código postal, maternidad) y la regla clínica de sexo y edad de cada estudio |
 | `carga_debe_fallar` | 4 | la carga masiva tampoco deja pasar un dato inválido |
+
+## 6. Cambios finales: estudios, agregado médico y base sin vistas
+
+**Estudios sin `tipo`.** El estudio ya no guarda su tipo: es de laboratorio si está en `estudio_laboratorio` y de gabinete si
+está en `estudio_gabinete`. Como la estructura no impide que esté en los dos o en ninguno, lo cuidan los disparadores:
+exclusividad (un disparador en cada subtipo) y totalidad (un `CONSTRAINT TRIGGER … DEFERRABLE INITIALLY DEFERRED` que se
+revisa al COMMIT; en la carga masiva, en bloque con `fn_exigir_reglas`). Lo que antes leía `estudio.tipo` (que
+`interpretacion` y `archivo` sean solo de gabinete, los resultados solo de laboratorio) ahora pregunta por el subtipo con
+`EXISTS`. Al realizarse, la unidad del área de la cita de realización debe tener `nivel_atencion` mayor o igual que el
+`nivel_atencion_minimo` del estudio.
+
+**Sin recálculo del agregado médico.** El agregado médico y el NSS del beneficiario son campos que captura quien carga: la
+base ya no los recalcula (se quitó el recálculo de `sql/11`), solo valida que correspondan al sexo, al año de nacimiento y al
+parentesco del registro más reciente.
+
+**Reglas como funciones y base final sin vistas.** Los disparadores ya no leen vistas: las reglas de datos son funciones
+`fn_regla_*` y `v_cita` va en línea. Las vistas `v_*` y `regla_*` (y las funciones de revisión que solo las leen) sirven
+únicamente para validar: `sql/39_quitar_vistas.sql` las quita al terminar las validaciones, y la base final queda con tablas,
+disparadores y las funciones `fn_regla_*`. `sql/32` (consultas de ejemplo) se escribe sobre las tablas y se corre también sin
+las vistas.

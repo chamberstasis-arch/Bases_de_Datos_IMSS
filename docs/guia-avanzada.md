@@ -205,7 +205,7 @@ ejecuta los archivos de `sql/sql_puro/` como script, en este orden:
 
 | Orden | Archivo | Qué esperar |
 |---|---|---|
-| 1 | `1_estructura.sql` | 36 tablas, reglas, vistas, funciones de revisión y de carga masiva |
+| 1 | `1_estructura.sql` | 40 tablas, reglas, vistas, funciones de revisión y de carga masiva |
 | 2 | `2_catalogos.sql` | catálogos depurados |
 | 3 | **Una** de las dos cargas: | |
 | | `3_carga_basica_01.sql` … `_04.sql`, **en orden** | carga básica con `INSERT`: corre en el editor de cualquier cliente. Cada archivo es una transacción; el último ajusta las secuencias y exige todas las reglas |

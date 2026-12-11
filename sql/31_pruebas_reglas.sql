@@ -474,9 +474,9 @@ PERFORM pg_temp.debe_fallar('Estudio realizado en una solicitud cancelada',
   $q$UPDATE detalle_solicitud d SET empleado_realiza_matricula = x.empleado_realiza_matricula, fecha_hora_realizacion = s.fecha_orden + TIME '23:00'
       FROM solicitud_estudio s,
            (SELECT empleado_realiza_matricula FROM detalle_solicitud WHERE empleado_realiza_matricula IS NOT NULL ORDER BY 1 LIMIT 1) x
-     WHERE s.folio = d.solicitud_estudio_folio
+     WHERE s.solicitud_estudio_id = d.solicitud_estudio_id
        AND d.detalle_solicitud_id = (SELECT min(d2.detalle_solicitud_id) FROM detalle_solicitud d2
-                                       JOIN solicitud_estudio s2 ON s2.folio = d2.solicitud_estudio_folio
+                                       JOIN solicitud_estudio s2 ON s2.solicitud_estudio_id = d2.solicitud_estudio_id
                                       WHERE s2.fecha_hora_cancelacion IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Receta en una cita que no se atendió',
   $q$INSERT INTO receta (cita_id, folio, fecha_expedicion, fecha_vencimiento)
@@ -642,7 +642,7 @@ PERFORM pg_temp.debe_cumplir('Solicitud de estudios: el estatus se calcula; canc
   $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio WHERE estatus = 'cancelada' AND fecha_hora_cancelacion = fecha_orden + TIME '23:59')
             AND NOT EXISTS (SELECT 1 FROM v_solicitud_estudio s
                              WHERE s.estatus = 'recibida'
-                               AND EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.solicitud_estudio_folio = s.folio
+                               AND EXISTS (SELECT 1 FROM detalle_solicitud d WHERE d.solicitud_estudio_id = s.solicitud_estudio_id
                                               AND d.fecha_hora_realizacion IS NOT NULL))$q$);
 PERFORM pg_temp.debe_cumplir('Una persona como asegurado y como beneficiario: dos registros, dos expedientes, y un cambio de nombre se copia al otro',
   $q$DO $d$
@@ -721,10 +721,10 @@ PERFORM pg_temp.debe_detectar('Detalla (1:N): receta sin medicamentos',
   $q$DELETE FROM detalle_receta WHERE receta_id = (SELECT min(r.receta_id) FROM receta r WHERE NOT EXISTS (
          SELECT 1 FROM surtido s JOIN detalle_receta d USING (detalle_receta_id) WHERE d.receta_id = r.receta_id))$q$);
 PERFORM pg_temp.debe_detectar('Desglosa (1:N): solicitud de estudios sin estudios',
-  $q$DELETE FROM detalle_solicitud WHERE solicitud_estudio_folio =
-      (SELECT min(s.folio) FROM solicitud_estudio s WHERE NOT EXISTS (
+  $q$DELETE FROM detalle_solicitud WHERE solicitud_estudio_id =
+      (SELECT min(s.solicitud_estudio_id) FROM solicitud_estudio s WHERE NOT EXISTS (
          SELECT 1 FROM detalle_solicitud d JOIN resultado r USING (detalle_solicitud_id)
-          WHERE d.solicitud_estudio_folio = s.folio))$q$);
+          WHERE d.solicitud_estudio_id = s.solicitud_estudio_id))$q$);
 PERFORM pg_temp.debe_detectar('Asigna: estancia con huecos o traslapes de cama (las camas cubren del ingreso al egreso)',
   $q$UPDATE asigna SET fecha_hora_inicio = fecha_hora_inicio + INTERVAL '1 minute'
       WHERE asigna_id = (SELECT min(asigna_id) FROM asigna WHERE fecha_hora_fin > fecha_hora_inicio + INTERVAL '1 hour')$q$);
@@ -856,9 +856,11 @@ PERFORM pg_temp.revision_detecta('Continuación voluntaria (40) sin 52 semanas c
 PERFORM pg_temp.debe_fallar('Afiliación en la modalidad 34, que ya no existe (trabajadoras del hogar: modalidad 10 desde 2022)',
   $q$UPDATE afiliacion SET modalidad_clave = '34' WHERE afiliacion_id = (SELECT min(afiliacion_id) FROM afiliacion)$q$);
 
--- ---- El estudio guarda su tipo, no un área: el área que lo realiza sale de su cita (reunión del 8 de diciembre)
-PERFORM pg_temp.debe_fallar('Estudio con un tipo que no es laboratorio ni gabinete',
-  $q$UPDATE estudio SET tipo = 'farmacia' WHERE estudio_id = (SELECT min(estudio_id) FROM estudio)$q$);
+-- ---- El estudio es de un subtipo, no de un área: el área que lo realiza sale de su cita (reunión del 8 de diciembre)
+PERFORM pg_temp.debe_fallar('Estudio de laboratorio que también es de gabinete',
+  $q$INSERT INTO estudio_gabinete (estudio_id, modalidad, medio_contraste) SELECT min(estudio_id), 'Prueba', false FROM estudio_laboratorio$q$);
+PERFORM pg_temp.debe_fallar('Estudio de gabinete que también es de laboratorio',
+  $q$INSERT INTO estudio_laboratorio (estudio_id, grupo, muestra) SELECT min(estudio_id), 'Prueba', 'sangre' FROM estudio_gabinete$q$);
 PERFORM pg_temp.debe_aceptar('El mismo estudio de laboratorio se realiza en otra área de laboratorio (Microbiología Clínica)',
   $q$UPDATE cita c SET area_unidad_id = (SELECT x.area_unidad_id FROM area_unidad x JOIN area_medica m USING (area_medica_id)
                                           WHERE x.unidad_medica_id = a.unidad_medica_id AND m.nombre = 'Microbiología Clínica')
@@ -871,9 +873,9 @@ PERFORM pg_temp.debe_aceptar('El mismo estudio de laboratorio se realiza en otra
                                         WHERE z.unidad_medica_id = y.unidad_medica_id AND w.nombre = 'Microbiología Clínica'))$q$);
 PERFORM pg_temp.debe_fallar('Estudio de gabinete en una cita de laboratorio',
   $q$UPDATE detalle_solicitud d
-        SET estudio_id = (SELECT min(estudio_id) FROM estudio WHERE tipo = 'gabinete'
+        SET estudio_id = (SELECT min(estudio_id) FROM estudio_gabinete WHERE true
                            AND estudio_id NOT IN (SELECT x.estudio_id FROM detalle_solicitud x
-                                                   WHERE x.solicitud_estudio_folio = d.solicitud_estudio_folio)),
+                                                   WHERE x.solicitud_estudio_id = d.solicitud_estudio_id)),
             interpretacion = CASE WHEN d.fecha_hora_liberacion IS NULL THEN NULL ELSE 'PRUEBA' END
       WHERE d.detalle_solicitud_id = (SELECT min(x.detalle_solicitud_id) FROM detalle_solicitud x JOIN v_cita c ON c.cita_id = x.cita_id
                                        JOIN area_unidad a ON a.area_unidad_id = c.area_unidad_id
@@ -887,9 +889,15 @@ PERFORM pg_temp.debe_detectar('Consulta de medicina familiar o de especialidad e
   $q$UPDATE cita SET fecha_hora = fecha_hora + (6 - extract(isodow FROM fecha_hora)::int) * INTERVAL '1 day'
       WHERE cita_id = (SELECT min(cita_id) FROM v_cita WHERE tipo = 'medicina_familiar' AND extract(isodow FROM fecha_hora) = 2)$q$);
 PERFORM pg_temp.debe_detectar('Estudio agendado en una cita que no es de su tipo (laboratorio o gabinete) ni la que lo pidió',
-  $q$UPDATE estudio SET tipo = 'gabinete'
-      WHERE estudio_id = (SELECT min(d.estudio_id) FROM detalle_solicitud d JOIN v_cita c ON c.cita_id = d.cita_id
-                           JOIN estudio e ON e.estudio_id = d.estudio_id WHERE c.tipo = 'estudio' AND e.tipo = 'laboratorio')$q$);
+  $q$UPDATE cita SET area_unidad_id = (SELECT g.area_unidad_id FROM area_unidad g JOIN area_medica m USING (area_medica_id)
+                                        JOIN area_unidad a ON a.unidad_medica_id = g.unidad_medica_id
+                                       WHERE m.categoria = 'gabinete' AND a.area_unidad_id = cita.area_unidad_id LIMIT 1)
+      WHERE cita_id = (SELECT min(d.cita_id) FROM detalle_solicitud d JOIN v_cita c ON c.cita_id = d.cita_id
+                        JOIN estudio_laboratorio e ON e.estudio_id = d.estudio_id
+                        JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
+                       WHERE c.tipo = 'estudio' AND c.cita_id <> s.cita_id
+                         AND EXISTS (SELECT 1 FROM area_unidad g JOIN area_medica m USING (area_medica_id)
+                                      WHERE m.categoria = 'gabinete' AND g.unidad_medica_id = c.unidad_medica_id))$q$);
 
 -- ---- La cita en que se realiza un estudio (detalle_solicitud.cita_id; reunión del 8 de diciembre)
 PERFORM pg_temp.debe_aceptar('Cita de laboratorio o gabinete atendida sin médico (y sin nota médica)',
@@ -918,11 +926,11 @@ PERFORM pg_temp.debe_fallar('Estudio agendado en una cita de otro paciente',
         SET cita_id = (SELECT min(x.cita_id) FROM v_cita x JOIN derechohabiente px USING (derechohabiente_id),
                               solicitud_estudio s JOIN cita o ON o.cita_id = s.cita_id
                               JOIN derechohabiente po ON po.derechohabiente_id = o.derechohabiente_id
-                        WHERE s.folio = d.solicitud_estudio_folio AND x.tipo = 'estudio' AND px.curp <> po.curp)
+                        WHERE s.solicitud_estudio_id = d.solicitud_estudio_id AND x.tipo = 'estudio' AND px.curp <> po.curp)
       WHERE d.detalle_solicitud_id = (SELECT min(detalle_solicitud_id) FROM detalle_solicitud WHERE cita_id IS NOT NULL)$q$);
 PERFORM pg_temp.debe_fallar('Estudio agendado en una consulta que no es de laboratorio o gabinete ni la que lo pidió',
   $q$WITH x AS (SELECT d.detalle_solicitud_id, min(c2.cita_id) AS otra
-                 FROM detalle_solicitud d JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+                 FROM detalle_solicitud d JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
                  JOIN cita o ON o.cita_id = s.cita_id
                  JOIN v_cita c2 ON c2.derechohabiente_id = o.derechohabiente_id AND c2.cita_id <> o.cita_id
                                AND c2.tipo = 'medicina_familiar'
@@ -952,9 +960,9 @@ PERFORM pg_temp.debe_cumplir('Reprogramar un estudio: la cita que se cancela se 
 PERFORM pg_temp.debe_cumplir('Solicitud de estudios: con todos sus estudios en una cita queda agendada; si uno pierde su cita, vuelve a solicitada',
   $q$UPDATE detalle_solicitud SET cita_id = NULL
       WHERE detalle_solicitud_id = (SELECT min(d.detalle_solicitud_id) FROM detalle_solicitud d
-                                      JOIN v_solicitud_estudio s ON s.folio = d.solicitud_estudio_folio
+                                      JOIN v_solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id
                                      WHERE s.estatus = 'agendada')$q$,
-  $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio s JOIN detalle_solicitud d ON d.solicitud_estudio_folio = s.folio
+  $q$SELECT EXISTS (SELECT 1 FROM v_solicitud_estudio s JOIN detalle_solicitud d ON d.solicitud_estudio_id = s.solicitud_estudio_id
                     WHERE d.cita_id IS NULL AND s.estatus = 'solicitada')$q$);
 
 -- ---- Coherencia clínica y de contenido (datos/reglas)
@@ -1050,27 +1058,27 @@ PERFORM pg_temp.debe_detectar_clinica('Prueba de embarazo que contradice el diag
   $q$UPDATE resultado SET valor_texto = 'Positivo'
       WHERE resultado_id = (SELECT min(r.resultado_id) FROM resultado r JOIN parametro p USING (parametro_id)
               JOIN detalle_solicitud ds USING (detalle_solicitud_id)
-              JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+              JOIN solicitud_estudio s ON s.solicitud_estudio_id = ds.solicitud_estudio_id
              WHERE p.nombre = 'Prueba Inmunológica de Embarazo en Orina' AND r.valor_texto = 'Negativo'
                AND s.diagnostico_presuntivo !~ '^(O|Z3)')$q$);
 -- Beta-hCG alta: con un diagnóstico que no es de embarazo se detecta; con el de un tumor de testículo (C62) es un marcador
 -- y se admite. La carga básica no trae ninguna Beta-hCG, así que cada prueba arma su caso.
 PERFORM pg_temp.revision_detecta('Prueba de embarazo que contradice el diagnóstico',
   ARRAY['resultado'::regclass, 'solicitud_estudio'::regclass],
-  $q$WITH t AS (SELECT r.resultado_id, ds.solicitud_estudio_folio AS folio
+  $q$WITH t AS (SELECT r.resultado_id, ds.solicitud_estudio_id AS folio
                   FROM resultado r JOIN detalle_solicitud ds USING (detalle_solicitud_id)
                  WHERE r.valor_numerico IS NOT NULL ORDER BY r.resultado_id LIMIT 1),
           s AS (UPDATE solicitud_estudio SET diagnostico_presuntivo = 'J00 Rinofaringitis aguda [resfriado común]'
-                 WHERE folio = (SELECT folio FROM t) RETURNING folio)
+                 WHERE solicitud_estudio_id = (SELECT folio FROM t) RETURNING solicitud_estudio_id)
      UPDATE resultado SET parametro_id = (SELECT min(parametro_id) FROM parametro WHERE nombre = 'Fracción Beta-hCG Cuantitativa'),
                           valor_numerico = 1500
       WHERE resultado_id = (SELECT resultado_id FROM t)$q$);
 PERFORM pg_temp.no_debe_detectar_clinica('Prueba de embarazo que contradice el diagnóstico',
-  $q$WITH t AS (SELECT r.resultado_id, ds.solicitud_estudio_folio AS folio
+  $q$WITH t AS (SELECT r.resultado_id, ds.solicitud_estudio_id AS folio
                   FROM resultado r JOIN detalle_solicitud ds USING (detalle_solicitud_id)
                  WHERE r.valor_numerico IS NOT NULL ORDER BY r.resultado_id LIMIT 1),
           s AS (UPDATE solicitud_estudio SET diagnostico_presuntivo = 'C62.9 Tumor maligno del testículo, sin otra especificación'
-                 WHERE folio = (SELECT folio FROM t) RETURNING folio)
+                 WHERE solicitud_estudio_id = (SELECT folio FROM t) RETURNING solicitud_estudio_id)
      UPDATE resultado SET parametro_id = (SELECT min(parametro_id) FROM parametro WHERE nombre = 'Fracción Beta-hCG Cuantitativa'),
                           valor_numerico = 1500
       WHERE resultado_id = (SELECT resultado_id FROM t)$q$,
@@ -1108,7 +1116,7 @@ PERFORM pg_temp.revision_detecta('Estudio pedido para un paciente fuera del sexo
   ARRAY['detalle_solicitud'::regclass],
   $q$UPDATE detalle_solicitud SET estudio_id = (SELECT estudio_id FROM estudio WHERE nombre = 'Perfil Prenatal Básico IMSS')
       WHERE detalle_solicitud_id = (SELECT min(ds.detalle_solicitud_id)
-                                      FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.folio = ds.solicitud_estudio_folio
+                                      FROM detalle_solicitud ds JOIN solicitud_estudio s ON s.solicitud_estudio_id = ds.solicitud_estudio_id
                                       JOIN cita c ON c.cita_id = s.cita_id JOIN derechohabiente d USING (derechohabiente_id)
                                      WHERE d.sexo = 'H')$q$);
 PERFORM pg_temp.revision_detecta('Código postal que no corresponde al estado del domicilio (derechohabiente, patrón o unidad médica)',

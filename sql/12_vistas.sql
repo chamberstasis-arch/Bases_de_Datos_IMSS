@@ -52,9 +52,10 @@ CREATE VIEW v_triage AS
 SELECT t.*, t.apertura_ocular + t.respuesta_verbal + t.respuesta_motora AS glasgow
   FROM triage t;
 
--- El tipo ya es una columna del estudio; la vista se conserva para las consultas que la usan
+-- El subtipo ya no es una columna: la vista lo calcula con los dos subtipos, para las consultas que la usan
 CREATE VIEW v_estudio AS
-SELECT e.*
+SELECT e.*, CASE WHEN EXISTS (SELECT 1 FROM estudio_gabinete g WHERE g.estudio_id = e.estudio_id)
+                 THEN 'gabinete' ELSE 'laboratorio' END AS tipo
   FROM estudio e;
 
 -- Estatus: cancelada si tiene fecha de cancelación; si no, solicitada (sin admitir y con algún estudio sin cita),
@@ -73,7 +74,7 @@ SELECT s.*, d.tipo_solicitud,
                              count(x.cita_id) AS agendados, count(x.fecha_hora_realizacion) AS realizados,
                              count(x.fecha_hora_entrega) AS entregados
                         FROM detalle_solicitud x JOIN v_estudio e USING (estudio_id)
-                       WHERE x.solicitud_estudio_folio = s.folio) d;
+                       WHERE x.solicitud_estudio_id = s.solicitud_estudio_id) d;
 
 -- ¿El renglón de un parámetro corresponde a una persona de ese sexo, nacida ese día, en esa fecha?
 CREATE FUNCTION fn_parametro_aplica(p_sexo char, p_edad_min smallint, p_edad_max smallint,

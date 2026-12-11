@@ -1,15 +1,34 @@
 -- Módulo 7: Laboratorio y gabinete
 
 -- El estudio no pertenece a un área: lo pueden pedir y hacer varias. El área que lo pide sale de la cita de la
--- solicitud, y la que lo realiza, de la cita de realización (detalle_solicitud.cita_id). Solo guarda su tipo, que
--- decide cómo se libera (gabinete con interpretación) y en qué citas se puede agendar.
+-- solicitud, y la que lo realiza, de la cita de realización (detalle_solicitud.cita_id). Es el supertipo: todo
+-- estudio es de laboratorio o de gabinete (uno solo, lo cuidan los disparadores de sql/11), y eso decide cómo se
+-- libera (gabinete con interpretación) y en qué citas se agenda. nivel_atencion_minimo: el nivel de la unidad
+-- más baja que lo puede realizar (el primer nivel no hace tomografía ni resonancia).
 CREATE TABLE estudio (
-    estudio_id  SERIAL CONSTRAINT pk_estudio PRIMARY KEY,
-    tipo        VARCHAR(12)  NOT NULL CONSTRAINT ck_estudio_tipo CHECK (tipo IN ('laboratorio', 'gabinete')),
-    nombre      VARCHAR(120) NOT NULL CONSTRAINT uq_estudio_nombre UNIQUE,
-    preparacion TEXT
+    estudio_id            SERIAL CONSTRAINT pk_estudio PRIMARY KEY,
+    clave                 VARCHAR(12)  NOT NULL CONSTRAINT uq_estudio_clave UNIQUE,
+    nombre                VARCHAR(160) NOT NULL CONSTRAINT uq_estudio_nombre UNIQUE,
+    nivel_atencion_minimo SMALLINT     NOT NULL CONSTRAINT ck_estudio_nivel CHECK (nivel_atencion_minimo BETWEEN 1 AND 3),
+    preparacion           TEXT         NOT NULL
 );
-COMMENT ON TABLE estudio IS '[ENTIDAD] {laboratorio} Estudio de laboratorio o gabinete que se puede pedir';
+COMMENT ON TABLE estudio IS '[ENTIDAD] {laboratorio} Estudio de laboratorio o gabinete que se puede pedir (supertipo)';
+
+CREATE TABLE estudio_laboratorio (
+    estudio_id INTEGER     CONSTRAINT pk_estudio_laboratorio PRIMARY KEY
+                           CONSTRAINT fk_estudio_laboratorio_estudio REFERENCES estudio ON DELETE CASCADE,
+    grupo      VARCHAR(60) NOT NULL,
+    muestra    VARCHAR(40) NOT NULL
+);
+COMMENT ON TABLE estudio_laboratorio IS '[ENTIDAD] {laboratorio} Subtipo del estudio: el que se hace sobre una muestra y lleva parámetros';
+
+CREATE TABLE estudio_gabinete (
+    estudio_id     INTEGER     CONSTRAINT pk_estudio_gabinete PRIMARY KEY
+                               CONSTRAINT fk_estudio_gabinete_estudio REFERENCES estudio ON DELETE CASCADE,
+    modalidad      VARCHAR(40) NOT NULL,
+    medio_contraste BOOLEAN    NOT NULL
+);
+COMMENT ON TABLE estudio_gabinete IS '[ENTIDAD] {laboratorio} Subtipo del estudio: imagen o prueba funcional que se libera con interpretación';
 
 -- Un renglón por rango de referencia: si el rango cambia con el sexo o la edad, el parámetro se repite (Hemoglobina
 -- para hombres y para mujeres) y cada estudio lleva todos sus renglones; el resultado usa el que corresponde al
@@ -33,16 +52,17 @@ COMMENT ON TABLE parametro IS '[ENTIDAD] {laboratorio} Valor que se mide y su ra
 
 CREATE TABLE detalle_estudio (
     detalle_estudio_id SERIAL CONSTRAINT pk_detalle_estudio PRIMARY KEY,
-    estudio_id         INTEGER NOT NULL CONSTRAINT fk_detalle_estudio_estudio REFERENCES estudio ON DELETE CASCADE,
+    estudio_id         INTEGER NOT NULL CONSTRAINT fk_detalle_estudio_estudio_laboratorio REFERENCES estudio_laboratorio ON DELETE CASCADE,
     parametro_id       INTEGER NOT NULL CONSTRAINT fk_detalle_estudio_parametro REFERENCES parametro,
     CONSTRAINT uq_detalle_estudio_estudio_parametro UNIQUE (estudio_id, parametro_id)
 );
-COMMENT ON TABLE detalle_estudio IS '[ASOCIATIVA] {laboratorio} Qué parámetros lleva un estudio';
+COMMENT ON TABLE detalle_estudio IS '[ASOCIATIVA] {laboratorio} Qué parámetros lleva un estudio de laboratorio';
 CREATE INDEX ix_detalle_estudio_estudio_id ON detalle_estudio (estudio_id);
 CREATE INDEX ix_detalle_estudio_parametro_id ON detalle_estudio (parametro_id);
 
 CREATE TABLE solicitud_estudio (
-    folio                  VARCHAR(20) CONSTRAINT pk_solicitud_estudio PRIMARY KEY,
+    solicitud_estudio_id   SERIAL      CONSTRAINT pk_solicitud_estudio PRIMARY KEY,
+    folio                  VARCHAR(20) NOT NULL CONSTRAINT uq_solicitud_estudio_folio UNIQUE,
     cita_id                INTEGER     NOT NULL CONSTRAINT fk_solicitud_estudio_cita REFERENCES cita,
     fecha_orden            DATE        NOT NULL,
     diagnostico_presuntivo TEXT        NOT NULL,
@@ -62,7 +82,7 @@ CREATE INDEX ix_solicitud_estudio_cita_id ON solicitud_estudio (cita_id);
 -- se realizan en la misma cita que los pide. cita.fecha_hora es la hora agendada; fecha_hora_realizacion, la real.
 CREATE TABLE detalle_solicitud (
     detalle_solicitud_id   SERIAL CONSTRAINT pk_detalle_solicitud PRIMARY KEY,
-    solicitud_estudio_folio VARCHAR(20) NOT NULL CONSTRAINT fk_detalle_solicitud_solicitud_estudio REFERENCES solicitud_estudio,
+    solicitud_estudio_id   INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_solicitud_estudio REFERENCES solicitud_estudio,
     estudio_id             INTEGER NOT NULL CONSTRAINT fk_detalle_solicitud_estudio REFERENCES estudio,
     cita_id                INTEGER CONSTRAINT fk_detalle_solicitud_cita REFERENCES cita,
     empleado_realiza_matricula VARCHAR(12) CONSTRAINT fk_detalle_solicitud_empleado_realiza REFERENCES empleado,
@@ -73,7 +93,7 @@ CREATE TABLE detalle_solicitud (
     fecha_hora_entrega     TIMESTAMP,
     interpretacion         TEXT,
     archivo                VARCHAR(255),
-    CONSTRAINT uq_detalle_solicitud_solicitud_estudio UNIQUE (solicitud_estudio_folio, estudio_id),
+    CONSTRAINT uq_detalle_solicitud_solicitud_estudio UNIQUE (solicitud_estudio_id, estudio_id),
     CONSTRAINT ck_detalle_solicitud_cita CHECK (fecha_hora_realizacion IS NULL OR cita_id IS NOT NULL),
     CONSTRAINT ck_detalle_solicitud_realiza CHECK ((empleado_realiza_matricula IS NULL) = (fecha_hora_realizacion IS NULL)),
     CONSTRAINT ck_detalle_solicitud_libera CHECK ((empleado_libera_matricula IS NULL) = (fecha_hora_liberacion IS NULL)),
@@ -82,7 +102,7 @@ CREATE TABLE detalle_solicitud (
         AND (fecha_hora_entrega IS NULL OR (fecha_hora_liberacion IS NOT NULL AND fecha_hora_entrega >= fecha_hora_liberacion)))
 );
 COMMENT ON TABLE detalle_solicitud IS '[ASOCIATIVA] {laboratorio} Un estudio pedido, la cita en que se realiza, quién lo hizo y su avance';
-CREATE INDEX ix_detalle_solicitud_solicitud_estudio_folio ON detalle_solicitud (solicitud_estudio_folio);
+CREATE INDEX ix_detalle_solicitud_solicitud_estudio_id ON detalle_solicitud (solicitud_estudio_id);
 CREATE INDEX ix_detalle_solicitud_estudio_id ON detalle_solicitud (estudio_id);
 CREATE INDEX ix_detalle_solicitud_cita_id ON detalle_solicitud (cita_id);
 CREATE INDEX ix_detalle_solicitud_empleado_realiza_matricula ON detalle_solicitud (empleado_realiza_matricula);

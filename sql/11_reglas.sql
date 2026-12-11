@@ -788,12 +788,46 @@ END $$;
 CREATE TRIGGER tg_vencimiento AFTER UPDATE OF fecha_vencimiento ON receta FOR EACH ROW EXECUTE FUNCTION fn_receta_vencimiento();
 
 -- ======================================== Laboratorio y gabinete
+-- Sin discriminador, la estructura no garantiza que un estudio sea de un solo subtipo (exclusividad: un disparador en
+-- cada subtipo) ni de alguno (totalidad: disparador diferido sobre los tres, que se revisa al cerrar la transacción;
+-- en la carga masiva lo revisa en bloque fn_exigir_reglas).
+CREATE FUNCTION fn_estudio_exclusivo() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF (TG_TABLE_NAME = 'estudio_laboratorio' AND EXISTS (SELECT 1 FROM estudio_gabinete WHERE estudio_id = NEW.estudio_id))
+       OR (TG_TABLE_NAME = 'estudio_gabinete' AND EXISTS (SELECT 1 FROM estudio_laboratorio WHERE estudio_id = NEW.estudio_id)) THEN
+        PERFORM fn_rechazar(format('El estudio %s ya es del otro subtipo: es de laboratorio o de gabinete, no de los dos', NEW.estudio_id));
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER tg_exclusivo BEFORE INSERT OR UPDATE ON estudio_laboratorio FOR EACH ROW EXECUTE FUNCTION fn_estudio_exclusivo();
+CREATE TRIGGER tg_exclusivo BEFORE INSERT OR UPDATE ON estudio_gabinete FOR EACH ROW EXECUTE FUNCTION fn_estudio_exclusivo();
+
+CREATE FUNCTION fn_estudio_total() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE id integer := CASE WHEN TG_OP = 'DELETE' THEN OLD.estudio_id ELSE NEW.estudio_id END;
+BEGIN
+    IF fn_en_carga() THEN
+        RETURN NULL;
+    END IF;
+    IF EXISTS (SELECT 1 FROM estudio WHERE estudio_id = id)
+       AND NOT EXISTS (SELECT 1 FROM estudio_laboratorio WHERE estudio_id = id UNION ALL
+                       SELECT 1 FROM estudio_gabinete WHERE estudio_id = id) THEN
+        PERFORM fn_rechazar(format('El estudio %s no es de laboratorio ni de gabinete', id));
+    END IF;
+    RETURN NULL;
+END $$;
+CREATE CONSTRAINT TRIGGER tg_total AFTER INSERT OR UPDATE ON estudio DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION fn_estudio_total();
+CREATE CONSTRAINT TRIGGER tg_total AFTER DELETE ON estudio_laboratorio DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION fn_estudio_total();
+CREATE CONSTRAINT TRIGGER tg_total AFTER DELETE ON estudio_gabinete DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION fn_estudio_total();
+
 -- Realizar un estudio admite la solicitud si aún no lo estaba
 CREATE FUNCTION fn_detalle_solicitud_antes() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     IF NOT fn_en_carga() AND NEW.fecha_hora_realizacion IS NOT NULL THEN
         UPDATE solicitud_estudio SET fecha_hora_admision = NEW.fecha_hora_realizacion
-         WHERE folio = NEW.solicitud_estudio_folio AND fecha_hora_admision IS NULL;
+         WHERE solicitud_estudio_id = NEW.solicitud_estudio_id AND fecha_hora_admision IS NULL;
     END IF;
     RETURN NEW;
 END $$;
@@ -815,27 +849,27 @@ BEGIN
         PERFORM fn_rechazar('Quien realiza y quien libera un estudio trabajan en la misma unidad');
     END IF;
     IF NEW.fecha_hora_realizacion < (SELECT fecha_hora_admision FROM solicitud_estudio
-                                      WHERE folio = NEW.solicitud_estudio_folio) THEN
+                                      WHERE solicitud_estudio_id = NEW.solicitud_estudio_id) THEN
         PERFORM fn_rechazar('El estudio se realizó antes de admitir la solicitud');
     END IF;
     IF NEW.fecha_hora_realizacion IS NOT NULL
-       AND (SELECT fecha_hora_cancelacion FROM solicitud_estudio WHERE folio = NEW.solicitud_estudio_folio) IS NOT NULL THEN
+       AND (SELECT fecha_hora_cancelacion FROM solicitud_estudio WHERE solicitud_estudio_id = NEW.solicitud_estudio_id) IS NOT NULL THEN
         PERFORM fn_rechazar('No se realiza un estudio de una solicitud cancelada');
     END IF;
-    SELECT tipo INTO categoria FROM estudio WHERE estudio_id = NEW.estudio_id;
+    categoria := CASE WHEN EXISTS (SELECT 1 FROM estudio_gabinete g WHERE g.estudio_id = NEW.estudio_id) THEN 'gabinete' ELSE 'laboratorio' END;
     IF (categoria = 'gabinete' AND (NEW.fecha_hora_liberacion IS NULL) <> (NEW.interpretacion IS NULL))
        OR (categoria <> 'gabinete' AND (NEW.interpretacion IS NOT NULL OR NEW.archivo IS NOT NULL)) THEN
         PERFORM fn_rechazar('Un estudio de gabinete se libera con su interpretación; uno de laboratorio no la lleva');
     END IF;
     IF NEW.cita_id IS NOT NULL THEN
         SELECT x.cita_id, x.fecha_orden, c.derechohabiente_id INTO s
-          FROM solicitud_estudio x JOIN cita c USING (cita_id) WHERE x.folio = NEW.solicitud_estudio_folio;
+          FROM solicitud_estudio x JOIN cita c USING (cita_id) WHERE x.solicitud_estudio_id = NEW.solicitud_estudio_id;
         SELECT * INTO r FROM v_cita WHERE cita_id = NEW.cita_id;
         -- otro paciente es otra persona (otra CURP): quien deja de ser beneficiario entre la orden y el estudio se
         -- realiza el estudio con su registro de asegurado
         IF (SELECT curp FROM derechohabiente WHERE derechohabiente_id = r.derechohabiente_id)
            <> (SELECT curp FROM derechohabiente WHERE derechohabiente_id = s.derechohabiente_id) THEN
-            PERFORM fn_rechazar(format('La cita %s es de otro paciente que la solicitud %s', NEW.cita_id, NEW.solicitud_estudio_folio));
+            PERFORM fn_rechazar(format('La cita %s es de otro paciente que la solicitud %s', NEW.cita_id, NEW.solicitud_estudio_id));
         END IF;
         IF r.cita_id <> s.cita_id AND (SELECT m.categoria FROM area_unidad a JOIN area_medica m USING (area_medica_id)
                                         WHERE a.area_unidad_id = r.area_unidad_id) IS DISTINCT FROM categoria THEN
@@ -856,6 +890,12 @@ BEGIN
             IF fn_unidad_empleado(NEW.empleado_realiza_matricula) <> r.unidad_medica_id THEN
                 PERFORM fn_rechazar('Quien realiza el estudio trabaja en otra unidad que la de su cita');
             END IF;
+            -- nivel de atención: el primer nivel no hace tomografía ni resonancia
+            IF (SELECT t.nivel_atencion FROM unidad_medica u JOIN tipo_unidad_medica t ON t.clave = u.tipo_unidad_medica_clave
+                 WHERE u.unidad_medica_id = r.unidad_medica_id)
+               < (SELECT nivel_atencion_minimo FROM estudio WHERE estudio_id = NEW.estudio_id) THEN
+                PERFORM fn_rechazar('La unidad de la cita no tiene el nivel de atención que pide el estudio');
+            END IF;
         END IF;
     END IF;
     RETURN NEW;
@@ -870,7 +910,7 @@ BEGIN
     END IF;
     IF NOT (SELECT fn_parametro_aplica(p.sexo, p.edad_min, p.edad_max, h.sexo, h.fecha_nacimiento, s.fecha_orden)
               FROM parametro p, detalle_solicitud d
-              JOIN solicitud_estudio s ON s.folio = d.solicitud_estudio_folio JOIN cita c ON c.cita_id = s.cita_id
+              JOIN solicitud_estudio s ON s.solicitud_estudio_id = d.solicitud_estudio_id JOIN cita c ON c.cita_id = s.cita_id
               JOIN derechohabiente h USING (derechohabiente_id)
              WHERE p.parametro_id = NEW.parametro_id AND d.detalle_solicitud_id = NEW.detalle_solicitud_id) THEN
         PERFORM fn_rechazar('El rango del parámetro no corresponde al sexo o a la edad del paciente');
